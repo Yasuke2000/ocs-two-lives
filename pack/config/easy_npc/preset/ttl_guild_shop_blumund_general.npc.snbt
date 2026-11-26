@@ -1,0 +1,84 @@
+{
+  PresetMetadata:{
+    access:"PUBLIC",
+    author:"OCS Two Lives",
+    category:"Shops",
+    created:1790000000000L,
+    description:"The general store on Blumund's market square: provisions, adventurer gear, maps, low potions.",
+    entityTypeId:"easy_npc:humanoid",
+    modified:1790000000000L,
+    name:"Blumund Grocer",
+    variantType:"FARMER_01",
+    version:"1.0.0"
+  },
+  data:{
+    ActionData:{
+      ActionEventSet:{
+        ON_INTERACTION:[
+          {
+            Type:"OPEN_DEFAULT_DIALOG"
+          }
+        ]
+      }
+    },
+    CustomName:'{"color":"#E67E22","text":"Blumund Grocer"}',
+    CustomNameVisible:1b,
+    DialogData:{
+      DialogDataSet:[
+        {
+          Buttons:[
+            {
+              Actions:[
+                {
+                  Cmd:"/ttl shop open blumund_general",
+                  ExecAsUser:1b,
+                  PermLevel:0,
+                  Type:"COMMAND"
+                },
+                {
+                  Type:"CLOSE_DIALOG"
+                }
+              ],
+              Label:"button_browse",
+              Name:"Browse wares"
+            },
+            {
+              Actions:[
+                {
+                  Type:"CLOSE_DIALOG"
+                }
+              ],
+              Label:"button_leave",
+              Name:"Goodbye"
+            }
+          ],
+          Label:"default",
+          Name:"Blumund General Store",
+          Priority:5,
+          Texts:[
+            {
+              Text:"Fresh bread, good rope, honest prices. Well, prices."
+            }
+          ]
+        }
+      ],
+      Type:"STANDARD"
+    },
+    EasyNPCVersion:3,
+    Invulnerable:1b,
+    ObjectiveData:{
+      ObjectiveDataSet:[
+        {
+          Type:"LOOK_AT_PLAYER"
+        },
+        {
+          Type:"LOOK_AT_RESET"
+        }
+      ]
+    },
+    PersistenceRequired:1b,
+    PresetUUID:[I;-1592572339,-1547085409,-2144862347,1624322989],
+    VariantType:"FARMER_01",
+    id:"easy_npc:humanoid"
+  }
+}

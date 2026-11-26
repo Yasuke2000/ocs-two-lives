@@ -16,12 +16,13 @@ ttl world expect milestone act2_reached no
 # The continent line (R11): Tempest and Dwargon's throne room are inside, 9000 0 and 0 9000 are open sea beyond Lerfing's map,
 # the Labyrinth counts as inside, the Mortal Realm (Life 1) is never part of it (the other dimensions' coordinates do not
 # matter: their rule is the dimension). Tempest, the throne room and the coast
-# points come from design/data/anchors.toml and design/data/lerfing/probes.toml (tests/anchors.env): the nation owns 128
-# blocks of coastal water, so 64 blocks off Sarion's south coast is inside and 200 blocks off it is not.
+# points come from design/data/anchors.toml and design/data/own/probes.toml (tests/anchors.env): the nation owns 128
+# blocks of coastal water, so 64 blocks off Sarion's south coast is inside and 200 blocks off it is not. (The coast probes
+# were Lerfing's until 25/11; his Sarion coast is open sea on the own world.)
 ttl world expect continent ${anchor:tempest} yes
 ttl world expect continent ${anchor:dwargon_throne} yes
-ttl world expect continent ${probe:coast_in} ${probe:coast_in.inside}
-ttl world expect continent ${probe:coast_out} ${probe:coast_out.inside}
+ttl world expect continent ${probe:own_coast_in} ${probe:own_coast_in.inside}
+ttl world expect continent ${probe:own_coast_out} ${probe:own_coast_out.inside}
 ttl world expect continent 9000 0 no
 ttl world expect continent 0 9000 no
 ttl world expect continentin tensura:labyrinth 9000 0 yes

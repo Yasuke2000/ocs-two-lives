@@ -1,0 +1,624 @@
+# Shops and store NPCs (EP1, market/shop.js TtlShop → TtlData.shops; ECONOMY_POLITICS_DESIGN §4). One shop engine for every
+# store NPC (and, in EP1b, Laplace). A shop is a /ttlmenu chest screen; a click runs `/ttl shop buy <shop> <good>`, which
+# re-checks everything server-side (Life 2, within `reach` of the shop's NPC, gates, stock, weekly limit, coins), charges
+# through TtlEcon.charge (a SINK) and gives the item. Shops are a money sink, never a reward (ER1): skills, races, uniques
+# and Tensura magic tomes are never sold (allow_tensura_tomes = false, ECONOMY §9 #1). Prices: §4.2; gates: §4.3; first
+# price table: §4.5 (first guesses, tune from /ttl econ). Edit, then run `python tools/gen_data.py`.
+#
+# [[good]] keys: id, item (a registry id), count, category, base (coin table), tier 1-4, stock (per shop per world_day;
+#   0 = unlimited), spell = { id, level } for irons_spellbooks:scroll (the spell_container component, Wave 0 probe `scroll`),
+#   gate = { guild = "<rank>", band = "<band>", renown = n, prosperity = n, any = true|false } overrides the tier defaults
+#   (any = true: one of guild/band is enough), limit = per soul per week (overrides the tier default).
+# [[shop]] keys: id, market (market.toml), title, goods (ids), buys (true: its keeper takes the market's wants, EP2),
+#   keepers (extra ttl.npc.<kind> tags that count as its keeper), rare = { pool, slots, mult } (Laplace).
+
+[settings]
+reach = 8                      # blocks from the shop's NPC (tag ttl.shop.<id>, or the spot tag of an npcs.toml kind with shop = <id>)
+coffer_pct = 0.40              # share of each purchase booked into the market's coffer (market.toml; still a sink until paid out)
+clamp = [0.5, 3.0]             # the price stays within these multiples of base
+demand_step = 0.02             # +2% per unit bought in this market today
+demand_cap = 1.5
+allow_tensura_tomes = false    # ECONOMY §9 #1: Tensura magic tomes / grimoires stay out of shops
+
+# Band multipliers (§4.2); Hostile is refused (TtlRep.shopOpen). The world mood shifts the band the same way as shopOpen.
+[settings.band]
+unfriendly = 1.20
+neutral = 1.00
+friendly = 0.95
+honored = 0.90
+exalted = 0.85
+
+# Tier defaults (§4.3). guild = lowest guild rank; band = lowest faction band in the market's faction (a market without a
+# faction skips it); any = one of guild/band is enough; prosperity = the market's P; limit = per soul per week (0 = none).
+[tier.1]
+limit = 0
+[tier.2]
+guild = "D"
+band = "friendly"
+any = true
+limit = 0
+[tier.3]
+guild = "B"
+band = "friendly"
+prosperity = 100
+limit = 2
+[tier.4]
+guild = "A"
+band = "honored"
+renown = 150
+prosperity = 110
+limit = 1
+
+[[category]]
+id = "provisions"
+label = "Provisions"
+[[category]]
+id = "adventurer"
+label = "Adventurer gear"
+[[category]]
+id = "maps"
+label = "Maps and tools"
+[[category]]
+id = "potions"
+label = "Potions"
+[[category]]
+id = "magic"
+label = "Magic"
+[[category]]
+id = "smithing"
+label = "Smithing"
+[[category]]
+id = "crystals"
+label = "Magic crystals"
+[[category]]
+id = "schematics"
+label = "Schematics"
+
+# ---- provisions, adventurer gear, maps ------------------------------------------------------------------------------
+[[good]]
+id = "bread4"
+item = "minecraft:bread"
+count = 4
+category = "provisions"
+base = { bronze = 4 }
+tier = 1
+stock = 64
+[[good]]
+id = "meat4"
+item = "minecraft:cooked_beef"
+count = 4
+category = "provisions"
+base = { bronze = 6 }
+tier = 1
+stock = 64
+[[good]]
+id = "torches16"
+item = "minecraft:torch"
+count = 16
+category = "provisions"
+base = { bronze = 3 }
+tier = 1
+stock = 64
+[[good]]
+id = "rope"
+item = "minecraft:lead"
+count = 1
+category = "provisions"
+base = { bronze = 5 }
+tier = 1
+stock = 16
+[[good]]
+id = "map"
+item = "minecraft:map"
+count = 1
+category = "maps"
+base = { bronze = 8 }
+tier = 1
+stock = 16
+[[good]]
+id = "compass"
+item = "minecraft:compass"
+count = 1
+category = "maps"
+base = { bronze = 15 }
+tier = 1
+stock = 8
+[[good]]
+id = "arrows16"
+item = "minecraft:arrow"
+count = 16
+category = "adventurer"
+base = { bronze = 6 }
+tier = 1
+stock = 32
+[[good]]
+id = "shield"
+item = "minecraft:shield"
+count = 1
+category = "adventurer"
+base = { bronze = 20 }
+tier = 1
+stock = 8
+[[good]]
+id = "leather_tunic"
+item = "minecraft:leather_chestplate"
+count = 1
+category = "adventurer"
+base = { bronze = 12 }
+tier = 1
+stock = 8
+[[good]]
+id = "iron_helmet"
+item = "minecraft:iron_helmet"
+count = 1
+category = "adventurer"
+base = { bronze = 40 }
+tier = 1
+stock = 4
+[[good]]
+id = "iron_sword"
+item = "minecraft:iron_sword"
+count = 1
+category = "smithing"
+base = { bronze = 35 }
+tier = 1
+stock = 8
+
+# ---- potions --------------------------------------------------------------------------------------------------------
+[[good]]
+id = "low_potion"
+item = "tensura:low_potion"
+count = 1
+category = "potions"
+base = { bronze = 20 }
+tier = 1
+stock = 16
+[[good]]
+id = "high_potion"
+item = "tensura:high_potion"
+count = 1
+category = "potions"
+base = { bronze = 80 }
+tier = 2
+stock = 8
+[[good]]
+id = "full_potion"
+item = "tensura:full_potion"
+count = 1
+category = "potions"
+base = { bronze = 300 }
+tier = 3
+stock = 2
+[[good]]
+id = "low_arcane_potion"
+item = "tensura:low_arcane_potion"
+count = 1
+category = "potions"
+base = { bronze = 30 }
+tier = 1
+stock = 16
+[[good]]
+id = "greater_healing"
+item = "irons_spellbooks:greater_healing_potion"
+count = 1
+category = "potions"
+base = { bronze = 60 }
+tier = 2
+stock = 8
+
+# ---- magic (Iron's Spells 'n Spellbooks) ----------------------------------------------------------------------------
+[[good]]
+id = "common_ink"
+item = "irons_spellbooks:common_ink"
+count = 1
+category = "magic"
+base = { bronze = 10 }
+tier = 1
+stock = 32
+[[good]]
+id = "uncommon_ink"
+item = "irons_spellbooks:uncommon_ink"
+count = 1
+category = "magic"
+base = { bronze = 40 }
+tier = 2
+stock = 16
+[[good]]
+id = "rare_ink"
+item = "irons_spellbooks:rare_ink"
+count = 1
+category = "magic"
+base = { bronze = 150 }
+tier = 3
+stock = 4
+[[good]]
+id = "copper_spell_book"
+item = "irons_spellbooks:copper_spell_book"
+count = 1
+category = "magic"
+base = { bronze = 200 }
+tier = 2
+stock = 2
+[[good]]
+id = "iron_spell_book"
+item = "irons_spellbooks:iron_spell_book"
+count = 1
+category = "magic"
+base = { bronze = 600 }
+tier = 3
+stock = 1
+[[good]]
+id = "gold_spell_book"
+item = "irons_spellbooks:gold_spell_book"
+count = 1
+category = "magic"
+base = { bronze = 1500 }
+tier = 3
+stock = 1
+[[good]]
+id = "scroll_firebolt_1"
+item = "irons_spellbooks:scroll"
+spell = { id = "irons_spellbooks:firebolt", level = 1 }
+count = 1
+category = "magic"
+base = { bronze = 50 }
+tier = 1
+stock = 4
+[[good]]
+id = "scroll_heal_1"
+item = "irons_spellbooks:scroll"
+spell = { id = "irons_spellbooks:heal", level = 1 }
+count = 1
+category = "magic"
+base = { bronze = 50 }
+tier = 1
+stock = 4
+[[good]]
+id = "scroll_fireball_3"
+item = "irons_spellbooks:scroll"
+spell = { id = "irons_spellbooks:fireball", level = 3 }
+count = 1
+category = "magic"
+base = { bronze = 150 }
+tier = 2
+stock = 2
+[[good]]
+id = "scroll_shield_2"
+item = "irons_spellbooks:scroll"
+spell = { id = "irons_spellbooks:shield", level = 2 }
+count = 1
+category = "magic"
+base = { bronze = 150 }
+tier = 2
+stock = 2
+
+# ---- smithing, crystals, schematics (Tensura) -----------------------------------------------------------------------
+[[good]]
+id = "silver_sword"
+item = "tensura:silver_sword"
+count = 1
+category = "smithing"
+base = { bronze = 120 }
+tier = 2
+stock = 4
+[[good]]
+id = "kunai"
+item = "tensura:kunai"
+count = 4
+category = "smithing"
+base = { bronze = 30 }
+tier = 1
+stock = 8
+[[good]]
+id = "low_magisteel_sword"
+item = "tensura:low_magisteel_sword"
+count = 1
+category = "smithing"
+base = { bronze = 900 }
+tier = 3
+stock = 1
+[[good]]
+id = "magic_ore_shard"
+item = "tensura:magic_ore_shard"
+count = 1
+category = "crystals"
+base = { bronze = 15 }
+tier = 1
+stock = 16
+[[good]]
+id = "low_crystal"
+item = "tensura:low_quality_magic_crystal"
+count = 1
+category = "crystals"
+base = { bronze = 30 }
+tier = 2
+stock = 8
+[[good]]
+id = "medium_crystal"
+item = "tensura:medium_quality_magic_crystal"
+count = 1
+category = "crystals"
+base = { bronze = 150 }
+tier = 3
+stock = 2
+[[good]]
+id = "iron_gear_schematic"
+item = "tensura:iron_gear_schematic"
+count = 1
+category = "schematics"
+base = { bronze = 100 }
+tier = 2
+stock = 2
+[[good]]
+id = "low_magisteel_schematic"
+item = "tensura:low_magisteel_gear_schematic"
+count = 1
+category = "schematics"
+base = { bronze = 800 }
+tier = 3
+stock = 1
+
+# ---- the first three shops (EP1: Blumund, Dwargon, Englassia; the other markets are EP7) ---------------------------
+[[shop]]
+id = "blumund_general"
+market = "blumund"
+title = "Blumund General Store"
+goods = ["bread4", "meat4", "torches16", "rope", "map", "compass", "arrows16", "shield", "leather_tunic", "iron_helmet", "low_potion", "high_potion"]
+buys = true
+
+[[shop]]
+id = "dwargo_smith"
+market = "dwargo"
+title = "Dwargo Weaponsmith"
+goods = ["iron_sword", "silver_sword", "kunai", "low_magisteel_sword", "magic_ore_shard", "low_crystal", "medium_crystal", "iron_gear_schematic", "low_magisteel_schematic"]
+buys = true
+
+[[shop]]
+id = "englassia_books"
+market = "englassia"
+title = "Academy Bookseller"
+goods = ["common_ink", "uncommon_ink", "rare_ink", "copper_spell_book", "iron_spell_book", "gold_spell_book", "scroll_firebolt_1", "scroll_heal_1", "scroll_fireball_3", "scroll_shield_2", "low_potion", "low_arcane_potion", "greater_healing", "full_potion"]
+buys = true
+
+# ---- Laplace (EP1b, market/laplace.js; ECONOMY_POLITICS_DESIGN §3.3, §4.6) ----------------------------------------------
+# Rumours are service goods (kind = "rumour", nothing is given: the text is told in chat); `topic` is wild | places |
+# market | road (market/laplace.js rumourText). Rares are rolled per visit from the laplace shop's rare.pool.
+[[category]]
+id = "rumours"
+label = "Rumours"
+[[category]]
+id = "rare"
+label = "Rare goods"
+
+[[good]]
+id = "rumour_wild"
+item = "minecraft:paper"
+title = "Rumour: the wild"
+text = "Where something big roams this week"
+kind = "rumour"
+topic = "wild"
+category = "rumours"
+base = { bronze = 30 }
+tier = 1
+[[good]]
+id = "rumour_places"
+item = "minecraft:map"
+title = "Rumour: hidden places"
+text = "The nearest place you have not found"
+kind = "rumour"
+topic = "places"
+category = "rumours"
+base = { bronze = 20 }
+tier = 1
+[[good]]
+id = "rumour_market"
+item = "minecraft:gold_nugget"
+title = "Rumour: markets"
+text = "Who pays best at the next Market Day"
+kind = "rumour"
+topic = "market"
+category = "rumours"
+base = { bronze = 50 }
+tier = 1
+[[good]]
+id = "rumour_road"
+item = "minecraft:compass"
+title = "Rumour: the road ahead"
+text = "What the world is about to do"
+kind = "rumour"
+topic = "road"
+category = "rumours"
+base = { bronze = 40 }
+tier = 1
+
+# Rare goods (priced at rare.mult x base; tier gates apply; one of each per soul per visit).
+[[good]]
+id = "earth_shard"
+item = "tensura:earth_elemental_shard"
+category = "rare"
+base = { bronze = 200 }
+tier = 2
+[[good]]
+id = "fire_shard"
+item = "tensura:fire_elemental_shard"
+category = "rare"
+base = { bronze = 200 }
+tier = 2
+[[good]]
+id = "water_shard"
+item = "tensura:water_elemental_shard"
+category = "rare"
+base = { bronze = 200 }
+tier = 2
+[[good]]
+id = "wind_shard"
+item = "tensura:wind_elemental_shard"
+category = "rare"
+base = { bronze = 200 }
+tier = 2
+[[good]]
+id = "space_shard"
+item = "tensura:space_elemental_shard"
+category = "rare"
+base = { bronze = 300 }
+tier = 3
+[[good]]
+id = "high_crystal"
+item = "tensura:high_quality_magic_crystal"
+category = "crystals"
+base = { bronze = 600 }
+tier = 4
+[[good]]
+id = "epic_ink"
+item = "irons_spellbooks:epic_ink"
+category = "magic"
+base = { bronze = 500 }
+tier = 4
+[[good]]
+id = "upgrade_orb"
+item = "irons_spellbooks:upgrade_orb"
+category = "magic"
+base = { bronze = 400 }
+tier = 3
+
+[[shop]]
+id = "laplace"
+market = "laplace"
+title = "Laplace, a Humble Travelling Jester"
+goods = ["rumour_wild", "rumour_places", "rumour_market", "rumour_road", "intel_cheap", "intel_normal", "intel_covert"]
+buys = false
+rare = { pool = ["earth_shard", "fire_shard", "water_shard", "wind_shard", "space_shard", "medium_crystal", "high_crystal", "rare_ink", "epic_ink", "upgrade_orb"], slots = 3, mult = 1.5 }
+
+[laplace]
+enabled = true
+interval_hours = [36, 60]      # the next visit starts this long after the last one ended (jittered)
+visit_minutes = 180
+max_customers = 6
+avoid_last = 2                 # never one of the last N stops
+rumour_minutes = 10            # the sighting goes to #rumours this long after he arrives
+sighting_radius = 600          # Life 2 souls this close also hear the sighting (the Voice of the World)
+sighting = "Travellers speak of a masked jester near {region}."
+name = "Laplace"
+name_color = "#C77DFF"
+per_purchase_rep = { outcast = 1 }
+weekly_rep = { holy_church = -1 }
+errand_pay = { bronze = 40 }   # paid from his coffer (what souls spent with him), never more than it holds
+errand_to = ["blumund_road", "englassia_road", "dwarf_road", "old_well", "ballachia", "rim_camp"]   # sidequests.toml places
+
+[laplace.rumours]
+wild_roaming = "Hunters swear something enormous stalks {region}. I would not camp there, friend."
+wild_haunt = "Nothing big roams just now. But the old hunters say the beasts of {region} grow restless."
+wild_quiet = "The wilds are quiet. Too quiet, some would say."
+places = "Have you seen {title}? It lies {dir} of here, or so the travellers say."
+places_none = "You have walked every road I know of. Impressive!"
+market = "Word is that {market} pays {price} for {item} at the next Market Day."
+market_none = "Every market is fat and content. Nobody is paying over the odds."
+road = "Mark my words: {event}, {when}."
+road_none = "The road ahead is quiet. Enjoy it while it lasts."
+
+# Stops: an anchors.toml anchor + dx/dz (gen_data writes x/z), weight, `region` (what the sighting names), optional
+# min_milestone (not before that chronicle milestone), after_milestone + after_mult (weight x after it).
+[[laplace.stop]]
+id = "blumund_road_camp"
+anchor = "blumund_road"
+dx = 6
+dz = -4
+weight = 3
+region = "the Blumund road"
+[[laplace.stop]]
+id = "wayfarers_rim"
+anchor = "wayfarers_camp"
+dx = 10
+dz = 8
+weight = 2
+region = "Jura's rim"
+[[laplace.stop]]
+id = "old_well"
+anchor = "old_well"
+dx = 5
+dz = 5
+weight = 2
+region = "the old well on the Blumund road"
+[[laplace.stop]]
+id = "englassia_post"
+anchor = "englassia_road"
+dx = 4
+dz = 6
+weight = 2
+region = "the Englassia road"
+[[laplace.stop]]
+id = "ballachia_exchange"
+anchor = "ballachia"
+dx = 12
+dz = 0
+weight = 1
+region = "Ballachia"
+[[laplace.stop]]
+id = "dwarf_village"
+anchor = "dwarf_village"
+dx = 0
+dz = 40
+weight = 2
+region = "the dwarf road"
+[[laplace.stop]]
+id = "sainte_malukshure"
+anchor = "sainte_malukshure"
+dx = 8
+dz = 8
+weight = 1
+region = "the harbour of Sainte-Malukshure"
+
+# ---- intelligence reports (SO-I1, intel/intel.js; SOCIETY_RESEARCH I1) ------------------------------------------------
+# A report is a service good (kind = "intel"): the click opens a chooser of nations, then the report is told in chat.
+# One report per soul per day across both brokers ([intel] per_day). Fuze (Blumund, the light lane) sells cheap and normal;
+# Laplace (the dark lane) also sells covert. `safety` sets the chance the target is told ([intel.told]) and the chance a
+# secret treaty shows ([intel.secret]); a noticed cheap report names the buyer.
+[[category]]
+id = "intel"
+label = "Intelligence"
+
+[[good]]
+id = "intel_cheap"
+item = "minecraft:paper"
+title = "Intelligence report (cheap)"
+text = "Often noticed; the target may learn your name"
+kind = "intel"
+safety = "cheap"
+category = "intel"
+base = { bronze = 40 }
+tier = 1
+[[good]]
+id = "intel_normal"
+item = "minecraft:writable_book"
+title = "Intelligence report (normal)"
+text = "Sometimes noticed, never with your name"
+kind = "intel"
+safety = "normal"
+category = "intel"
+base = { bronze = 80 }
+tier = 1
+[[good]]
+id = "intel_covert"
+item = "minecraft:written_book"
+title = "Intelligence report (covert)"
+text = "Rarely noticed; may turn up a secret treaty"
+kind = "intel"
+safety = "covert"
+category = "intel"
+base = { bronze = 150 }
+tier = 1
+
+[[shop]]
+id = "fuze_intel"
+market = "blumund"
+title = "Fuze's Intelligence Desk"
+goods = ["intel_cheap", "intel_normal"]
+keepers = ["ttl.npc.fuze"]
+buys = false
+
+[intel]
+per_day = 1                    # reports per soul per day, both brokers together (tokens do not count)
+treasury_top = "overflowing"   # above the last band
+treasury_bands = [{ below = 100, name = "empty" }, { below = 1000, name = "modest" }, { below = 5000, name = "comfortable" }, { below = 20000, name = "rich" }]
+told = { cheap = 0.6, normal = 0.3, covert = 0.05 }      # chance the target nation is told
+secret = { cheap = 0.0, normal = 0.15, covert = 0.5 }    # chance each secret treaty shows (a token always shows them)

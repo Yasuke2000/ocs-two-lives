@@ -195,6 +195,7 @@ const TtlHall = {
     var t = this.conf().timing
     var now = this.brussels(Date.now())
     if (now.weekday !== t.recap_weekday || now.hour < t.recap_hour) return
+    if (typeof TtlGazette !== 'undefined') TtlDiscord.also('gazette', () => TtlGazette.check(server, now.date)) // SO-E2
     if (String(server.persistentData.getString('ttl.hall.posted')) === now.date) return
     this.postRecap(server, now.date)
   },

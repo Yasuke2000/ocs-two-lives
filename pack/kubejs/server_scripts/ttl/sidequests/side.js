@@ -610,6 +610,7 @@ const TtlSide = {
       if (!pos || !TtlSidePlaces.near(player, pos, r)) return
       player.stages.add(stage)
       player.tell(Text.aqua(`Discovered: ${p.title}.`))
+      if (typeof TtlIntel !== 'undefined') try { TtlIntel.onDiscover(server, player, p.id) } catch (e) { console.error(`[ttl] side: intel token failed: ${e}`) } // SO-M4
     })
   },
 

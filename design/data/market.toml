@@ -1,0 +1,104 @@
+# Markets (ECONOMY_POLITICS_DESIGN §5; market/shop.js and market/market.js read it as TtlData.market). A market is keyed to
+# an anchors.toml id and a faction (factions.toml; "" = none). Its prosperity P (0-200, starts at `base`; 100 = price x1.0)
+# moves on Market Day (EP2, market/market.js header). Specialities sell at x spec, imports at x import (§4.2); its wants are
+# goods of its imports.
+# Edit, then run `python tools/gen_data.py`.
+
+[settings]
+spec = 0.8
+import = 1.3
+
+[prosperity]
+revert_pct = 0.10              # P drifts back toward base by this share each Market Day
+trade_k = 3                    # + trade_k x ln(1 + bronze spent in its shops since the last Market Day / 100)
+safety_per = 10                # + safety_step per safety_per kills in its faction's region (guild bounties, enemy camps) ...
+safety_step = 0.5
+safety_cap = 5                 # ... at most this much a day
+merit_per = 100                # + 1 per merit_per Public Works merit placed in the region, at most merit_cap a day
+merit_cap = 4
+want_filled = 1                # + this per want handed in
+bands = { desperate = 50, struggling = 85, steady = 115, thriving = 150 }   # Golden above thriving
+
+[wants]
+per_day = 3                    # wants posted per market each Market Day (goods of its imports and of its active events)
+min_mult = 1.2                 # want price = base x a multiplier from min_mult (Steady and up) to max_mult (P 0) ...
+max_mult = 2.0                 # ... event goods (a famine's bread) always pay max_mult
+cap = 8                        # units per want per day
+max_tier = 2                   # only goods up to this tier are wanted
+
+[coffer]
+cap = { gold = 50 }            # above this the coffer burns the excess on Market Day (stays a sink)
+
+[city_bounty]
+below = 85                     # a market below this P posts one of its city bounties (economy.toml funded_by = <market>)
+
+[[market]]
+id = "blumund"
+anchor = "blumund"
+faction = "blumund"
+base = 100
+specialities = ["provisions", "adventurer", "maps"]
+imports = ["magic", "smithing"]
+
+[[market]]
+id = "dwargo"
+anchor = "dwargo"
+faction = "dwargon"
+base = 100
+specialities = ["smithing", "schematics", "crystals"]
+imports = ["provisions"]
+
+[[market]]
+id = "englassia"
+anchor = "englassia"
+faction = ""
+base = 100
+specialities = ["magic", "potions"]
+imports = ["smithing"]
+
+# Laplace's travelling stall (EP1b): a roving market has no anchor and no faction (every soul is "Neutral" with him) and
+# its prosperity never moves; its coffer is his purse (the errand pays from it).
+[[market]]
+id = "laplace"
+roving = true
+faction = ""
+base = 100
+specialities = []
+imports = []
+
+# Market events (§5.8): `mult` multiplies prices by good id or category (or `all`), `wants` adds goods the market wants,
+# p_per_day moves P each Market Day while active, `days` is the default length, `markets` limits where it starts by
+# default (empty = every market), `chance` = the famine roll on a Struggling market each Market Day, `news` = a #world-news
+# line when it starts ({market}).
+[[event]]
+id = "famine"
+label = "Famine: food +50%"
+mult = { bread4 = 1.5, meat4 = 1.5 }
+wants = ["bread4", "meat4"]
+p_per_day = -2
+days = 3
+chance = 0.10
+markets = ["blumund"]
+news = "Bread is dear in {market}: the granaries are empty."
+
+[[event]]
+id = "monster_wave"
+label = "Monster wave"
+mult = { adventurer = 1.2, potions = 1.2 }
+p_per_day = -3
+days = 1
+
+[[event]]
+id = "market_fair"
+label = "Market fair: everything -15%"
+mult = { all = 0.85 }
+p_per_day = 2
+days = 1
+news = "A market fair opens in {market}: every stall sells cheap today."
+
+[[event]]
+id = "harvest"
+label = "Harvest: food -20%"
+mult = { bread4 = 0.8, meat4 = 0.8 }
+p_per_day = 1
+days = 2

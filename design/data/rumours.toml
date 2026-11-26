@@ -1,0 +1,145 @@
+# The rumour mill (SO-I2, world/rumours.js → TtlData.rumours; SOCIETY_RESEARCH I2). Once a world_day the chronicle turns
+# real server state into 1-3 unnamed rumours: true by construction, vague by design. Posted to Discord #rumours
+# (discord.toml [channels] rumours; Discord is a news feed only, ER8) and shown in the World group of the return report.
+# Rules: a rumour NEVER names a player (the roller refuses any text that contains a known soul's name), never gives
+# coordinates, never speaks of Life 1. Edit, then run `python tools/gen_data.py`.
+#
+# [[rumour]] keys
+#   id      [a-z0-9_]+, unique
+#   when    the state that must hold (world/rumours.js computes it): nation_unrest (a nation owes upkeep) · nation_rich (a
+#           treasury of at least [settings] rich_bronze) · nation_new (a charter younger than 7 days) · war (a nation war
+#           is declared or active) · event (a world event is active) · tide_dark · tide_light · arrival (a soul was reborn
+#           this Hall of Souls week) · always
+#   weight  relative chance among the rumours whose `when` holds
+#   texts   one is picked; slots: {region} (a canon region name), {dir} (north, east, south or west of the forest),
+#           {event} (an active world event's label), {place} (one of [settings] places)
+
+[settings]
+per_day_min = 1
+per_day_max = 3
+ring = 40                     # rumours kept (server persistentData ttl.rumours)
+rich_bronze = 2000            # nation_rich: a treasury of at least 20 gold
+places = ["Blumund", "Dwargo", "Englassia", "the Blumund road", "the Wayfarer's camp", "the dwarf village"]
+
+[[rumour]]
+id = "unrest"
+when = "nation_unrest"
+weight = 4
+texts = [
+  "Merchants in {place} say a nation to the {dir} has not paid its soldiers in weeks.",
+  "Tax collectors are said to knock twice on the same doors somewhere near {region}.",
+]
+
+[[rumour]]
+id = "rich"
+when = "nation_rich"
+weight = 3
+texts = [
+  "Coin flows freely near {region}; a young nation there is said to pay its builders in silver.",
+  "Dwarven smiths whisper about an order paid in gold, from somewhere to the {dir}.",
+]
+
+[[rumour]]
+id = "new_banner"
+when = "nation_new"
+weight = 3
+texts = [
+  "A new banner flies near {region}. Nobody in {place} agrees on what it shows.",
+]
+
+[[rumour]]
+id = "war"
+when = "war"
+weight = 5
+texts = [
+  "Smoke on the roads near {region}: two banners are said to be at war.",
+  "Smiths in {place} cannot forge spearheads fast enough. Someone to the {dir} is buying.",
+]
+
+[[rumour]]
+id = "event"
+when = "event"
+weight = 3
+texts = [
+  "Travellers swear the sky behaved strangely: {event}, they call it.",
+]
+
+[[rumour]]
+id = "dark_tide"
+when = "tide_dark"
+weight = 2
+texts = [
+  "The priests of Lubelius preach that the world grows darker. More people listen than last month.",
+]
+
+[[rumour]]
+id = "light_tide"
+when = "tide_light"
+weight = 2
+texts = [
+  "Pilgrims say the roads are safer this season. Bandits complain of honest folk.",
+]
+
+[[rumour]]
+id = "arrivals"
+when = "arrival"
+weight = 2
+texts = [
+  "New faces walk the Wayfarer's road, and none of them can say where they came from.",
+]
+
+# Canon colour from before the Kijin naming (anime S1 ep. 10) that is always true in this era.
+[[rumour]]
+id = "masked_majin"
+when = "always"
+weight = 2
+texts = [
+  "A masked majin was seen in the forest, giving names to monsters that never had one.",
+  "Goblin villages in the Jura are said to be hiding from something with too many eyes.",
+]
+
+[[rumour]]
+id = "orc_famine"
+when = "always"
+weight = 2
+texts = [
+  "The orcs of the east are hungry. Their villages stand empty, and their tracks lead west.",
+]
+
+[[rumour]]
+id = "falmuth_merchants"
+when = "always"
+weight = 1
+texts = [
+  "Falmuth's merchants ask too many questions about the Forest of Jura and its roads.",
+]
+
+[[rumour]]
+id = "storm_dragon"
+when = "always"
+weight = 1
+texts = [
+  "Old hunters say the forest has felt different since the Storm Dragon vanished.",
+]
+
+# Market rumours (EP2, TtlMarket.rumourFacts): {market} = the market's name.
+[[rumour]]
+id = "market_dear"
+when = "market_dear"
+weight = 3
+texts = [
+  "Prices climb in {market}; the shopkeepers there look worried.",
+  "They say the stalls of {market} stand half empty this week.",
+]
+
+[[rumour]]
+id = "market_golden"
+when = "market_golden"
+weight = 2
+texts = ["The markets of {market} overflow; even the beggars eat well, they say."]
+
+[[rumour]]
+id = "famine"
+when = "famine"
+weight = 4
+texts = ["Bread is dear in {market} this week.", "The granaries of {market} are said to be empty."]

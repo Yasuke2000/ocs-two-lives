@@ -61,6 +61,38 @@ capped = false
 announce = { title = "A quiet omen", subtitle = "Test event", chat = "A quiet omen passes over the world (director test event).", end_chat = "The omen fades.", sound = "minecraft:block.bell.use", color = "gray", story = "" }
 action = { gamerule = { spectatorsGenerateChunks = false }, restore = { spectatorsGenerateChunks = true } }
 
+# The daily tick (GD-A1, world/day.js): world/day.js keeps its own UTC clock ([day] utc_hour in away.toml, catch-up capped),
+# so this entry has no `every`; `ttl events fire world_day` runs every world_day step now. Silent: start() sends the
+# announcement to nobody and nothing goes to Discord.
+[[event]]
+id = "world_day"
+label = "World day"
+duration_minutes = 0
+scope = "world"
+capped = false
+announce = { title = "A new day", chat = "A new day begins.", story = "" }
+
+# Laplace visits (EP1b, market/laplace.js): the visit clock is Laplace's own ([laplace] interval_hours in shops.toml, polled
+# by the director); this entry has no `every`. `ttl events fire laplace_visit` starts a visit now at a weighted stop. Silent:
+# start() announces to nobody; the sighting goes to #rumours rumour_minutes later.
+[[event]]
+id = "laplace_visit"
+label = "Laplace visits"
+duration_minutes = 0
+scope = "world"
+capped = false
+announce = { title = "A masked jester", chat = "A masked jester is on the road.", story = "" }
+
+# Market Day (EP2, market/market.js): a step of world_day (the `shops` step, order 50); this entry has no `every`.
+# `ttl events fire market_day` runs Market Day now. Silent.
+[[event]]
+id = "market_day"
+label = "Market Day"
+duration_minutes = 0
+scope = "world"
+capped = false
+announce = { title = "Market Day", chat = "The markets reckon their day.", story = "" }
+
 # ---------------------------------------------------------------------------------------------------------------------
 # World's Favor: weekly, one struggling but active Life 2 player picks 1 of `offer_count` blessings drawn from `choices`.
 # Eligible = online, Life 2, at least `min_hours` played this week (ttl.play.week, counted in Life 2 only), no Favor in

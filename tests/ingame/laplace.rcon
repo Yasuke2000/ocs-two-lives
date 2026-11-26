@@ -1,0 +1,74 @@
+# Laplace visits (EP1b: market/laplace.js, the shop engine market/shop.js; data design/data/shops.toml [laplace], the
+# [[shop]] laplace, market.toml market laplace; ECONOMY_POLITICS_DESIGN §3.3-3.4). The test cell is the Wave 0 probe
+# platform (x 0, y 150, z -3000: open sea, far from every build; `ttl probe setup` / `cleanup`). `ttl laplace here <bot>`
+# opens a test visit beside the bot (stop "test") instead of a road stop, so no entity is placed near a build.
+# Prices pin the shops.toml defaults: rumour_market 50 bronze, rumour_wild 30 (a roving market: no faction, no speciality,
+# P 100). Rep: Outcast +1 per purchase, Holy Church -1 once a week. Change both together.
+# Expect in the log: "[ttl] laplace: visit <n> begins at test", "[ttl] laplace: he stands at test",
+# "[ttl] shop: TtlBotProbe bought rumour_market at laplace for 50 bronze", "[ttl] laplace: rumour market for TtlBotProbe",
+# "[ttl] tensura_guild: an untagged Laplace refused" (the stale one).
+ttlbot spawn TtlBotProbe
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl laplace end
+ttl laplace reset TtlBotProbe
+ttl guild test TtlBotProbe life2
+ttl shop reset TtlBotProbe
+ttl shop restock
+ttl shop restock
+ttl sidequest reset TtlBotProbe
+ttl rep set TtlBotProbe outcast 0
+ttl rep set TtlBotProbe holy_church 0
+clear TtlBotProbe
+# The jar's own spawns stay off (EP0): no untagged Laplace, no Yuuki.
+ttl laplace expect natural 0
+execute in minecraft:overworld run summon tensura_guild:yuuki_kagurazaka 0 151 -2995
+@sleep 1
+ttl laplace expect yuuki 0
+# No visit: his shop is closed.
+ttl shop expect TtlBotProbe open laplace no
+ttl laplace here TtlBotProbe
+@sleep 2
+ttl laplace expect at test
+ttl laplace expect entity ok
+ttl laplace expect rares 3
+ttl shop expect TtlBotProbe open laplace yes
+ttl econ give TtlBotProbe 500
+ttl shop expect TtlBotProbe price laplace:rumour_market 50
+execute as TtlBotProbe run ttl shop buy laplace rumour_market
+ttl econ expect TtlBotProbe balance 450
+ttl rep expect TtlBotProbe outcast value 1
+ttl rep expect TtlBotProbe holy_church value -1
+ttl laplace expect customers 1
+# A second purchase the same week: Outcast again, the Church only once a week.
+execute as TtlBotProbe run ttl shop buy laplace rumour_wild
+ttl econ expect TtlBotProbe balance 420
+ttl rep expect TtlBotProbe outcast value 2
+ttl rep expect TtlBotProbe holy_church value -1
+ttl laplace expect customers 1
+# The shady errand: one sealed case per soul per visit.
+execute as TtlBotProbe run ttl laplace errand
+ttl laplace expect errand TtlBotProbe yes
+# A second case is refused (told to the player in red).
+execute as TtlBotProbe run ttl laplace errand
+ttl sidequest reset TtlBotProbe
+# Every rumour topic answers (the texts go to the log).
+ttl laplace rumour TtlBotProbe wild
+ttl laplace rumour TtlBotProbe places
+ttl laplace rumour TtlBotProbe market
+ttl laplace rumour TtlBotProbe road
+# The visit ends: smoke, the statue goes, the shop closes.
+ttl laplace end
+ttl laplace expect entity none
+ttl shop expect TtlBotProbe open laplace no
+# A Laplace of a visit that is over (its chunk was unloaded when the visit ended) is refused when it loads.
+execute in minecraft:overworld run summon tensura_guild:laplace 2 151 -2995 {Tags:["ttl.laplace","ttl.laplace.v0"],NoAI:1b}
+@sleep 1
+ttl laplace expect entity none
+ttl shop reset TtlBotProbe
+ttl rep set TtlBotProbe outcast 0
+ttl rep set TtlBotProbe holy_church 0
+clear TtlBotProbe
+ttl probe cleanup
+ttlbot remove TtlBotProbe

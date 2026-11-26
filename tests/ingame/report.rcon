@@ -1,0 +1,35 @@
+# The return report (GD-A2: world/report.js; GRAND_DESIGN §2.5). A bot that was "away" (test hook: last seen 2 h ago, so
+# new lines are stored unread) gets three lines in three groups, reads the report through the login path, claims its purse
+# once. `ttl report|away|econ expect ...` print "ttl: ..." when a value is wrong.
+# Expect in the log: "[ttl] report: shown to TtlBotReport (3 groups, 3 lines, purse 30)", "[ttl] away: TtlBotReport claimed 30 bronze".
+ttlbot spawn TtlBotReport
+@sleep 2
+ttl guild test TtlBotReport life2
+ttl away test TtlBotReport reset
+clear TtlBotReport
+ttl away test TtlBotReport offline 2
+ttl away note TtlBotReport upkeep week_test 0
+ttl away note TtlBotReport exped road_a 30
+ttl away note TtlBotReport market blumund 0
+ttl report expect TtlBotReport groups 3
+ttl report expect TtlBotReport unread 3
+# The login path shows the report (away >= 30 min, unread lines) and marks it read.
+ttl report login TtlBotReport
+ttl report expect TtlBotReport unread 0
+ttl report expect TtlBotReport groups 0
+# Claim pays once; the second claim says "nothing to claim" and pays nothing.
+execute as TtlBotReport run ttl report claim
+ttl econ expect TtlBotReport balance 30
+execute as TtlBotReport run ttl report claim
+ttl econ expect TtlBotReport balance 30
+ttl away expect TtlBotReport purse 0
+# The menu opens (a bot has no screen; the command must not fail).
+execute as TtlBotReport run ttl report menu
+# Away less than [report] min_away_minutes: the login path stays quiet, the line stays unread.
+ttl away test TtlBotReport offline 0
+ttl away note TtlBotReport exped road_b 0
+ttl report login TtlBotReport
+ttl report expect TtlBotReport unread 1
+ttl away test TtlBotReport reset
+clear TtlBotReport
+ttlbot remove TtlBotReport

@@ -1,0 +1,78 @@
+# Shops (EP1: market/shop.js, market/commands.js; design/data/shops.toml, market.toml; ECONOMY_POLITICS_DESIGN §4).
+# The bot stands by a stand-in keeper (test hook: an invisible marker tagged ttl.shop.<shop>). Prices pin the shops.toml
+# defaults: low_potion 20 bronze in Blumund (no speciality) at Neutral, x0.90 Honored, x1.20 Unfriendly; the Englassia
+# firebolt scroll 50 x0.8 (magic is its speciality) = 40; full_potion 300 x0.8 = 240. Change both together.
+# `ttl shop|econ expect` print "ttl: ..." when wrong; `execute if items` prints "Test failed" when the item is missing.
+# Expect in the log: "[ttl] shop: TtlBotShop bought low_potion at blumund_general for 20 bronze", "... refused ...".
+ttlbot spawn TtlBotShop
+ttlbot spawn TtlBotShopL
+@sleep 2
+ttl guild test TtlBotShop life2
+ttl guild reset TtlBotShop
+ttl shop reset TtlBotShop
+ttl shop restock
+ttl rep set TtlBotShop blumund 0
+clear TtlBotShop
+execute in minecraft:overworld run forceload add ${anchor:tempest.x+100} ${anchor:tempest.z+100}
+@sleep 2
+execute in minecraft:overworld positioned ${anchor:tempest.x+100} 0 ${anchor:tempest.z+100} positioned over motion_blocking_no_leaves run tp TtlBotShop ~ ~ ~
+execute in minecraft:overworld positioned ${anchor:tempest.x+100} 0 ${anchor:tempest.z+100} positioned over motion_blocking_no_leaves run tp TtlBotShopL ~ ~ ~
+effect give TtlBotShop minecraft:resistance 600 4 true
+ttl shop expect TtlBotShop items ok
+# No keeper near: closed. With a keeper: open for the Life 2 soul, refused for a Life 1 soul and for a Hostile one.
+ttl shop expect TtlBotShop open blumund_general no
+ttl shop test TtlBotShop keeper blumund_general
+ttl shop test TtlBotShop keeper englassia_books
+ttl shop expect TtlBotShop open blumund_general yes
+ttl shop expect TtlBotShopL open blumund_general no
+ttl rep set TtlBotShop blumund -60
+ttl shop expect TtlBotShop open blumund_general no
+# Prices by band (Neutral, Honored, Unfriendly); Englassia has no faction, so its band is always Neutral.
+ttl rep set TtlBotShop blumund 0
+ttl shop expect TtlBotShop price blumund_general:low_potion 20
+ttl rep set TtlBotShop blumund 55
+ttl shop expect TtlBotShop price blumund_general:low_potion 18
+ttl rep set TtlBotShop blumund -25
+ttl shop expect TtlBotShop price blumund_general:low_potion 24
+ttl rep set TtlBotShop blumund 0
+ttl shop expect TtlBotShop price englassia_books:scroll_firebolt_1 40
+# Gates: tier 2 needs guild rank D or Blumund Friendly; tier 3 needs rank B (Englassia: no faction, P 100).
+ttl shop expect TtlBotShop refused blumund_general:high_potion yes
+ttl rep set TtlBotShop blumund 25
+ttl shop expect TtlBotShop refused blumund_general:high_potion no
+ttl rep set TtlBotShop blumund 0
+ttl shop expect TtlBotShop refused englassia_books:full_potion yes
+ttl guild test TtlBotShop points_140
+ttl shop expect TtlBotShop refused englassia_books:full_potion no
+# Buy: a sink, the item, stock -1, the weekly count.
+ttl econ give TtlBotShop 1000
+execute as TtlBotShop run ttl shop buy blumund_general low_potion
+ttl econ expect TtlBotShop balance 980
+ttl shop expect TtlBotShop bought low_potion 1
+ttl shop expect TtlBotShop stock blumund_general:low_potion 15
+execute if items entity TtlBotShop container.* tensura:low_potion
+execute as TtlBotShop run ttl shop buy englassia_books scroll_firebolt_1
+ttl econ expect TtlBotShop balance 940
+execute if items entity TtlBotShop container.* irons_spellbooks:scroll[irons_spellbooks:spell_container]
+# Weekly limit (tier 3: 2 per soul per week): two buys (240, then 245: +2% demand), then refused even after a restock.
+execute as TtlBotShop run ttl shop buy englassia_books full_potion
+execute as TtlBotShop run ttl shop buy englassia_books full_potion
+ttl econ expect TtlBotShop balance 455
+ttl shop restock
+ttl shop expect TtlBotShop refused englassia_books:full_potion yes
+execute as TtlBotShop run ttl shop buy englassia_books full_potion
+ttl econ expect TtlBotShop balance 455
+ttl shop expect TtlBotShop bought full_potion 2
+# Out of reach (30 blocks from the keepers): refused, nothing taken.
+execute as TtlBotShop at @s run tp TtlBotShop ~30 ~ ~
+execute as TtlBotShop run ttl shop buy blumund_general bread4
+ttl econ expect TtlBotShop balance 455
+ttl shop expect TtlBotShop bought bread4 0
+ttl shop test TtlBotShop nokeeper
+ttl shop reset TtlBotShop
+ttl shop restock
+ttl guild reset TtlBotShop
+clear TtlBotShop
+execute in minecraft:overworld run forceload remove ${anchor:tempest.x+100} ${anchor:tempest.z+100}
+ttlbot remove TtlBotShop
+ttlbot remove TtlBotShopL

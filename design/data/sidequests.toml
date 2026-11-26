@@ -716,3 +716,21 @@ giver = ""
 to = "englassia_guild"
 radius = 32
 text = "The Free Guild's headquarters stands in Englassia, far to the west of Blumund."
+
+# Laplace's shady errand (EP1b, market/laplace.js): started from his menu ("A shady errand", `/ttl laplace errand`) with
+# `to` and the job key set per visit; paid on delivery from his coffer plus the grey route roads.toml laplace.errand.
+[[quest]]
+id = "laplace_errand"
+title = "A Sealed Case"
+kind = "deliver"
+giver = ""
+parcel = "A Sealed Case (do not open)"
+to = "old_well"
+minutes = 90
+repeat_hours = 1
+text = "The masked jester's case is heavier than it looks. Something inside ticks. Do not open it."
+
+# Investigation tokens (SO-M4, intel/intel.js): the first discovery of one of these places gives an Intelligence Token
+# (tradeable paper; `/ttl intel token <nation>` spends it on a normal report that always shows secret treaties).
+[intel]
+token_places = ["old_well", "blumund_road", "englassia_road", "dwarf_road", "rim_camp"]

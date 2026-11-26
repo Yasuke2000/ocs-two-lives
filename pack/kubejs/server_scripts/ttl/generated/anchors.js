@@ -5,8 +5,8 @@ const TtlAnchors = {
     "kind": "pin",
     "region": "MB",
     "title": "Great Ameld River mouth",
-    "x": 2150,
-    "z": 1250
+    "x": 2161,
+    "z": 1205
   },
   "ameld_source": {
     "kind": "pin",
@@ -20,8 +20,8 @@ const TtlAnchors = {
     "kind": "build",
     "region": "P",
     "title": "Amrita",
-    "x": 3800,
-    "z": -500
+    "x": 3476,
+    "z": -644
   },
   "arrival": {
     "kind": "arrival",
@@ -59,8 +59,8 @@ const TtlAnchors = {
     "kind": "build",
     "region": "P",
     "title": "Clayman's Castle",
-    "x": 3300,
-    "z": -600
+    "x": 3128,
+    "z": -596
   },
   "coleus": {
     "build": "coleus",
@@ -75,8 +75,8 @@ const TtlAnchors = {
     "kind": "build",
     "region": "D",
     "title": "Dragon's Nest",
-    "x": 350,
-    "z": -2000
+    "x": 596,
+    "z": -1908
   },
   "dwarf_village": {
     "kind": "landmark",
@@ -121,23 +121,23 @@ const TtlAnchors = {
     "kind": "build",
     "region": "X",
     "title": "Golden City of El Dorado",
-    "x": -4300,
-    "z": 3000
+    "x": -4940,
+    "z": 3164
   },
   "el_dorado_volcano": {
     "kind": "pin",
     "region": "X",
     "title": "El Dorado volcano",
-    "x": -3900,
-    "z": 3200
+    "x": -4450,
+    "z": 3390
   },
   "elmine": {
     "build": "elmine",
     "kind": "build",
     "region": "S",
     "title": "Elmine",
-    "x": -1680,
-    "z": 1740
+    "x": -1456,
+    "z": 1588
   },
   "englassia": {
     "build": "englassia",
@@ -159,8 +159,8 @@ const TtlAnchors = {
     "kind": "pin",
     "region": "U",
     "title": "Filtwood",
-    "x": -1200,
-    "z": 2750
+    "x": -1112,
+    "z": 2152
   },
   "forgotten_dragon_city": {
     "build": "forgotten_dragon_city",
@@ -175,8 +175,8 @@ const TtlAnchors = {
     "kind": "build",
     "region": "I",
     "title": "Frost Palace",
-    "x": -1530,
-    "z": -3680
+    "x": -2736,
+    "z": -3914
   },
   "ghastone": {
     "kind": "pin",
@@ -204,7 +204,7 @@ const TtlAnchors = {
   "heaven_tower": {
     "build": "heaven_tower",
     "kind": "build",
-    "region": "V",
+    "region": "VL",
     "title": "Heaven Tower",
     "x": -4200,
     "z": -200
@@ -237,8 +237,15 @@ const TtlAnchors = {
     "kind": "build",
     "region": "B",
     "title": "Laura",
-    "x": 1500,
-    "z": 1600
+    "x": 1340,
+    "z": 1180
+  },
+  "laura_farm_village": {
+    "kind": "pin",
+    "region": "B",
+    "title": "Farm village",
+    "x": 1505,
+    "z": 1548
   },
   "lizardmen_caverns": {
     "kind": "landmark",
@@ -261,16 +268,16 @@ const TtlAnchors = {
     "kind": "build",
     "region": "L",
     "title": "Holy City Lubelius",
-    "x": -3600,
-    "z": -1300
+    "x": -3736,
+    "z": -790
   },
   "marris": {
     "build": "marris",
     "kind": "build",
     "region": "F",
     "title": "Marris",
-    "x": -1800,
-    "z": -1650
+    "x": -2116,
+    "z": -1498
   },
   "morgdahl": {
     "build": "morgdahl",
@@ -356,15 +363,15 @@ const TtlAnchors = {
     "kind": "build",
     "region": "L",
     "title": "Sacred Mountain",
-    "x": -3900,
-    "z": -1600
+    "x": -4370,
+    "z": -902
   },
   "sainte_malukshure": {
     "kind": "pin",
-    "region": "H",
+    "region": "HO",
     "title": "Sainte Malukshure",
-    "x": -100,
-    "z": 2000
+    "x": -2427,
+    "z": 1651
   },
   "sealed_cave": {
     "build": "sealed_cave",
@@ -387,8 +394,8 @@ const TtlAnchors = {
     "kind": "build",
     "region": "F",
     "title": "Siltrosso",
-    "x": -2297,
-    "z": -1370
+    "x": -2434,
+    "z": -1508
   },
   "spirit_gate": {
     "build": "spirit_gate",
@@ -426,8 +433,8 @@ const TtlAnchors = {
     "kind": "build",
     "region": "U",
     "title": "Galut / Ulgr Nature Park",
-    "x": -950,
-    "z": 2850
+    "x": -784,
+    "z": 2260
   },
   "wayfarers_camp": {
     "kind": "spot",

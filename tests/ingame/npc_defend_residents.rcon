@@ -1,0 +1,53 @@
+# NPC weapons and self-defence (world/npc_gear.js, design/data/npc_gear.toml; gen_npcs.py writes the Easy NPC side).
+# Every `ttl npcgear expect` prints "ttl: ..." when it does not hold; `execute unless entity` prints "Test failed".
+# Needs Tempest placed (life/tempest.js, version 3) at the `tempest` anchor (tests/anchors.env), like domains_residents.rcon:
+# the unnamed goblin goblin_3 at (23, -29), Rigur at (22, -38), Haruna at (15, -32) from its centre; on an own world the
+# residents stand at the posts registered in the hand-built village (design/data/own/spots.toml, life/own_spots.js).
+# goblin_3's post is found with `ttl spots mark resident goblin_3` (a marker at the post, through the same lookup the
+# respawn loop uses, on either kind of world). The adventurer half is npc_defend.rcon.
+# Checked: the residents hold their role's items (guard katana, captain sword and shield, healer empty hands); a husk
+# beside a guard dies; a killed guard drops no katana.
+# Expect in the log: "[ttl] domains: resident goblin_3 came back at 23 ...".
+# Verify in game (not asserted): guards never start on a player; a soul that hits a killable resident is fought back by
+# Tensura's own AI; merchants and escort clients run from monsters (FLEE_MONSTER, PANIC).
+execute in minecraft:overworld run forceload add ${anchor:tempest.x-48} ${anchor:tempest.z-60} ${anchor:tempest.x+47} ${anchor:tempest.z+36}
+@sleep 3
+# A killable resident (goblin_3) killed earlier comes back only after respawn_minutes and two checks: no delay, two passes.
+ttl domain testdelay 0
+ttl domain respawn
+ttl domain respawn
+ttl npcgear refresh
+# Gear per role, and no loot picked up into a hand (a Tensura goblin took a bone or leather into it, staging 19/11).
+@until 20 ttl npcgear expect hand goblin_3 main tensura:iron_katana
+execute in minecraft:overworld at @e[tag=ttl.resident.rigur,limit=1] run summon minecraft:item ~ ~ ~ {Item:{id:"minecraft:leather",count:1},Tags:["ttl.test.loot"]}
+@sleep 2
+ttl npcgear expect hand rigur main tensura:iron_long_sword
+ttl npcgear expect hand rigur off minecraft:shield
+ttl npcgear expect hand gobta main tensura:iron_kodachi
+ttl npcgear expect hand rigurd main tensura:goblin_club
+ttl npcgear expect hand haruna main empty
+# A guard defends its post: a husk (no sunburn) on goblin_3's post is dead within 40 s. The guard loop runs only
+# while someone is online (a guard whose brain dropped the target is set on it again every guard_check_ticks): a bot.
+ttlbot spawn TtlBotGuard
+kill @e[type=minecraft:husk,tag=ttl.test.defend]
+# On goblin_3's post (open ground; "3 blocks from the goblin" could be inside a hut, out of a guard's reach).
+ttl spots mark resident goblin_3
+execute in minecraft:overworld at @e[type=minecraft:marker,tag=ttl.spot.resident.goblin_3,limit=1] run summon minecraft:husk ~ ~ ~ {Tags:["ttl.test.defend"],PersistenceRequired:1b}
+ttl npcgear guards
+@until 40 ttl npcgear expect gone ttl.test.defend
+# A killed guard drops none of its gear (Tensura drops every equipment slot; world/npc_gear.js filters the drops).
+execute in minecraft:overworld at @e[type=minecraft:marker,tag=ttl.spot.resident.goblin_3,limit=1] run kill @e[type=minecraft:item,distance=..32]
+ttl domain testdelay 5
+kill @e[type=tensura:goblin,tag=ttl.resident.goblin_3]
+@sleep 1
+execute in minecraft:overworld at @e[type=minecraft:marker,tag=ttl.spot.resident.goblin_3,limit=1] unless entity @e[type=minecraft:item,distance=..32,nbt={Item:{id:"tensura:iron_katana"}}]
+@sleep 15
+ttl domain respawn
+@until 20 ttl npcgear expect hand goblin_3 main tensura:iron_katana
+ttl domain testdelay reset
+# Clean up.
+ttlbot remove TtlBotGuard
+kill @e[type=minecraft:item,tag=ttl.test.loot]
+kill @e[type=minecraft:husk,tag=ttl.test.defend]
+ttl spots unmark
+execute in minecraft:overworld run forceload remove ${anchor:tempest.x-48} ${anchor:tempest.z-60} ${anchor:tempest.x+47} ${anchor:tempest.z+36}

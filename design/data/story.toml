@@ -774,3 +774,71 @@ text = "A summoned girl in Falmuth's court, perfectly polite, perfectly watchful
 [[npc.talk]]
 act = 5
 text = "She curtsies, which does not mean she is on your side. Falmuth's otherworlders are loyal to the crown that feeds them."
+
+# ---------------------------------------------------------------------------------------------------------------------
+# The return report (world/report.js, GRAND_DESIGN §2.5) and the away ledger's line texts (world/away.js, §2.4).
+# Slots: {name} (who: a subordinate, a nation), {place}, {n} (count, merged lines add up), {coins} (the sum in coins),
+# {what} (free text a caller passes). A kind without a line here prints "<kind>: <what>".
+# ---------------------------------------------------------------------------------------------------------------------
+[report]
+clip = "kakunin_shimashita"          # Great Sage world-voice clip played with the report (TtlCorridor.CLIPS)
+title = "Report. You were away {away}."
+empty = "Report. Nothing happened that needs you."
+claim_hint = "Claim {coins}"
+claimed = "Report. {coins} were added to your purse."
+nothing = "Report. There is nothing to claim."
+groups = { nation = "Nation", legion = "Legion", realm = "Realm", world = "World" }
+
+[[away.line]]
+kind = "upkeep"
+text = "{place} paid its upkeep ({coins})"
+
+[[away.line]]
+kind = "treaty"
+text = "{what}"
+
+[[away.line]]
+kind = "war"
+text = "War: {what}"
+
+[[away.line]]
+kind = "intel"
+text = "{who} bought intelligence on {place}"
+
+[[away.line]]
+kind = "name"
+text = "{what}"
+
+[[away.line]]
+kind = "exped"
+text = "{name} returned from {place}: +{coins}"
+
+[[away.line]]
+kind = "battle"
+text = "{name}: {what}"
+
+[[away.line]]
+kind = "office"
+text = "{place}: {what}"
+
+[[away.line]]
+kind = "sub"
+text = "{name}: {what}"
+
+[[away.line]]
+kind = "output"
+text = "{place}: {what}"
+
+[[away.line]]
+kind = "market"
+text = "{place}: {what}"
+
+[[away.line]]
+kind = "news"
+text = "{what}"
+
+# Shopkeepers' greetings (EP1: tools/gen_npcs.py writes them into the shop presets; market/shop.js runs the screen).
+[shop.greeting]
+blumund_general = "Fresh bread, good rope, honest prices. Well, prices."
+dwargo_smith = "Dwarven steel, stranger. Mind the edge, and mind your purse."
+englassia_books = "Inks, books and scrolls. The academy's seal is on every one. Please do not read the spells aloud in here."

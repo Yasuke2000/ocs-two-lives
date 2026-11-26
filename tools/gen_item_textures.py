@@ -252,6 +252,11 @@ PATH_ITEMS = {
         "...oppppyppppo..", "...opppyyypppo..", "...oppppyppppo..", "...oppppyppppo..",
         "...opWWWWWWppo..", "...oppppppppo...", "...opWWWWWrrro..", "..oPppppprRrPo..",
         "..ooooooorrroo..", "................", "................", "................"],
+    "command_baton": [
+        "................", "............oo..", "...........osSo.", "..........osssSo",
+        "..........oSssSo", "...........oSSo.", "..........oyYo..", ".........owWo...",
+        "........owWo....", ".......owWo.....", "......owWo......", ".....oyYo.......",
+        "....owWo........", "...owWo.........", "...oWo..........", "...oo..........."],
 }
 
 PATH_BLOCKS = {

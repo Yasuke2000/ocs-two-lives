@@ -440,6 +440,7 @@ const TtlGuild = {
           if (delta > 0) {
             if (b.region && region === null) region = self.regionOf(player) || ''
             if (!b.region || region === String(b.region)) t.got += delta
+            if (typeof TtlMarket !== 'undefined') try { TtlMarket.safety(server, self.regionOf(player) || '', delta) } catch (e) { console.error(`[ttl] guild: market safety failed: ${e}`) } // EP2
           }
         }
       } else if (b.kind === 'visit' && !t.got && self.near(server, player, b.target)) {
@@ -493,6 +494,7 @@ const TtlGuild = {
   complete(server, player, g, key, b) {
     var rw = b.reward
     var coins = TtlEcon.pay(server, player, rw.coins, `bounty:${b.id}`)
+    if (b.funded_by && typeof TtlMarket !== 'undefined') try { TtlMarket.cityPaid(server, b.id, coins) } catch (e) { console.error(`[ttl] guild: city coffer failed: ${e}`) } // EP2
     var rep = rw.rep || {}
     Object.keys(rep).forEach(f => {
       try {

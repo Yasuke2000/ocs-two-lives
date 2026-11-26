@@ -15,6 +15,13 @@
 #                                skipped ("skipped: ..." is printed, test-all counts it as skipped, not failing). The
 #                                world counts as imported when his spawn chest (probe `chest`) stands in the overworld;
 #                                TTL_IMPORTED=1 / 0 overrides the check
+#   @placers                     first line of a test that checks what the Lerfing-era placers made (Tempest's blueprint
+#                                village with its residents and arrival point, the landmarks, the canon overworld builds,
+#                                the works): on an own world (`/ttl world own` on, life/own_world.js) those placers stay off
+#                                by design and the places are hand-built, so the test is skipped there ("skipped: ...").
+#                                TTL_OWN_WORLD=1 / 0 overrides the check. NPCs, residents and quest places of the hand-built
+#                                towns are registered spots (design/data/own/spots.toml, `ttl spots mark`): a test of those
+#                                runs on both worlds; @placers is only for what cannot exist on an own world
 #
 # Tokens (from tests/anchors.env, written by tools/gen_data.py from design/data/anchors.toml and design/data/lerfing/probes.toml):
 #   ${anchor:tempest}            "1720 900" (x z)            ${anchor:tempest.x}   ${anchor:tempest.z-19}   (offsets: +N / -N)
@@ -35,7 +42,8 @@ load_anchors() {
   local k v
   while IFS='=' read -r k v; do
     case "$k" in '' | '#'*) continue ;; esac
-    TTL_ANCHORS["$k"]=${v%$''}   # a checkout with CRLF line ends must not leak a CR into a command
+    TTL_ANCHORS["$k"]=${v%$'
+'}   # a checkout with CRLF line ends must not leak a CR into a command
   done < "$TTL_ANCHORS_ENV"
 }
 
@@ -93,6 +101,14 @@ world_imported() {
   [ "$verdict" != no ]
 }
 
+# world_own: 0 when the server's world carries the own-world flag (ttl.world.own; /ttl world own prints "own world: on ...").
+world_own() {
+  case "${TTL_OWN_WORLD:-}" in 1) return 0 ;; 0) return 1 ;; esac
+  local out
+  out=$(plain <<< "$(rcon "ttl world own" < /dev/null)")
+  [[ $out == *"own world: on"* ]]
+}
+
 run_test() {
   # The while loop runs in a pipeline subshell: `rcon` must not read the test file, hence `< /dev/null` everywhere.
   local skip=
@@ -103,6 +119,13 @@ run_test() {
         echo "skipped: the overworld is not Lerfing's import (@import), see design/architecture/lerfing-import.md 6.3"
         skip=1
       fi
+      continue
+    fi
+    if [ "$cmd" = "@placers" ]; then
+      if world_own; then
+        echo "skipped: own world, the Lerfing-era placers are off and these places are hand-built (@placers, life/own_world.js)"
+        skip=1
+      else echo "(not an own world: the placers ran)"; fi
       continue
     fi
     if ! cmd=$(expand_tokens "$cmd"); then echo "$cmd"; continue; fi

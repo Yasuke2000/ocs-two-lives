@@ -382,7 +382,9 @@ snapshot_restore() {
 #   config/ttl, config/ftbquests                           -> /reload (scripts, data and quest files; like staging's
 #                                                             push-scripts: /kubejs reload server-scripts would keep
 #                                                             the commands the old scripts registered)
-#   kubejs/startup_scripts, other config                   -> restart (read at start-up only)
+#   kubejs/startup_scripts, other config,
+#   config/ttl/world/*, canon_regions.json, canon_map.txt  -> restart (read at start-up only; the design rasters are also
+#                                                             compared with the server's own copy, see sync_design)
 #   mods/*.pw.toml, [versions] in pack.toml, mod/ sources  -> full up: packwiz-installer + gradle + restart
 #   kubejs/assets, kubejs/client_scripts                   -> copied; nothing to apply on a server
 sync_changes() {  # prints "<M|A|D> <path relative to pack/>"
@@ -400,6 +402,8 @@ mods_changed() {
   [ "$(mods_hash)" != "$(cat "$STATE/mods.sha" 2>/dev/null)" ] && return 0
   [ "${TTL_LOCAL_MOD:-build}" = release ] && return 1
   [ -f "$SRV/mods/ttl-portals-local.jar" ] || return 0
+  # packwiz-installer puts the pack's release jar back on a full refresh: two ttl-portals jars, the wrong one loads
+  ls "$SRV"/mods/ttl-portals-[0-9]*.jar >/dev/null 2>&1 && return 0
   [ "$(mod_hash)" != "$(cat "$STATE/mod.sha" 2>/dev/null)" ]
 }
 
@@ -411,6 +415,8 @@ apply_changes() {
     N=$((N + 1))
     case "$rel" in
       kubejs/assets/*|kubejs/client_scripts/*) ;;
+      # The own world's design data is read once per server start (DesignWorld): a /reload would keep the old rasters.
+      config/ttl/world|config/ttl/world/*|config/ttl/canon_regions.json|config/ttl/canon_map.txt) NEED=restart ;;
       kubejs/server_scripts*|kubejs/data*|datapacks*|config/ttl*|config/ftbquests*) [ "$NEED" = restart ] || NEED=reload ;;
       *) NEED=restart ;;
     esac
@@ -426,6 +432,32 @@ apply_changes() {
       say "  $rel"
     fi
   done < <(sync_changes)
+  sync_design
+}
+
+# The design rasters (config/ttl/world/*) against the server's own copy, not only against the baseline: a baseline that
+# already holds the new files (a pack copied by an earlier install, files changed on the server by hand, a run from
+# another worktree) made the diff above empty, and the server started with the old rasters. Counts into N/NEED.
+sync_design() {
+  local f rel
+  [ -d "$PACK/config/ttl/world" ] || return 0
+  for f in "$PACK"/config/ttl/world/*; do
+    [ -f "$f" ] || continue
+    rel=config/ttl/world/${f##*/}
+    cmp -s "$f" "$SRV/$rel" && continue
+    mkdir -p "$SRV/config/ttl/world" "$D/pack/config/ttl/world"
+    cp "$f" "$SRV/$rel"
+    cp "$f" "$D/pack/$rel"
+    N=$((N + 1)); NEED=restart
+    say "  $rel (server copy differed)"
+  done
+}
+
+# The mod's line for the rasters this start loaded (dimensions, layers, sites), so a stale copy is seen at once.
+say_design() {
+  local line
+  line=$(grep -a 'design rasters loaded' "$SRV/logs/latest.log" 2>/dev/null | tail -1 | sed 's/.*own world: //' | cut -c1-140)
+  [ -z "$line" ] || say "own world: $line"
 }
 
 # /reload answers at once and reloads in the background; the log says "Reloaded with ..." when it is done.
@@ -467,7 +499,7 @@ sync_pack() {
              if grep -qE "$FAILED_RE" <<<"$(plain <<<"$out")"; then printf '%s\n' "$out" >&2; die "/reload was refused"; fi
              wait_reloaded "$mark" ;;
     restart) say "$N change(s) need a restart (startup scripts or mod config)"
-             stop_server; configure; start_server; wait_ready; return ;;
+             stop_server; configure; start_server; wait_ready; say_design; return ;;
   esac
   sleep 1
   errs=$(new_errors "$mark")
@@ -486,6 +518,7 @@ do_up() {
   install_neoforge
   if [ -n "${TTL_LOCAL_FULL:-}" ] || [ ! -d "$D/pack" ] || [ "$(mods_hash)" != "$(cat "$STATE/mods.sha" 2>/dev/null)" ]; then
     install_pack
+    N=0; NEED=none; sync_design
   else
     apply_changes
     say "pack: $N changed file(s) copied (mods unchanged, packwiz-installer skipped)"
@@ -494,6 +527,7 @@ do_up() {
   configure
   start_server
   wait_ready
+  say_design
   if [ -n "$first" ] && [ ! -d "$SNAPS/base" ]; then
     # Let the start-up placements (mortal spawn, landmarks ~45 s after start) finish, then keep this world.
     say "first boot: waiting for the start-up placements, then saving snapshot 'base'"
@@ -580,7 +614,9 @@ case "${1:-}" in
   sync)     t0=$(now); sync_pack; say "sync in $(( $(now) - t0 ))s" ;;
   test)
     running || die "the local server is not running (tools/local.sh up)"
-    wait_settled
+    # TTL_LOCAL_NOSETTLE=1: skip the wait for the start-up build queue (a hand-built world such as the R2 own world parks
+    # its queue on purpose, so `ttl build list` stays "pending" and the wait would run into its 1 h deadline).
+    [ -n "${TTL_LOCAL_NOSETTLE:-}" ] || wait_settled
     rcon_open
     if [ "${2:?usage: local.sh test <name>|all}" = all ]; then
       mkdir -p "$D/test-out"; rm -f "$D/test-out"/*.out

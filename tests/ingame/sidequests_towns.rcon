@@ -1,0 +1,73 @@
+# Side quests in the towns (sidequests/side.js, places.js, adventurers.js; data design/data/sidequests.toml): travel and
+# discovery (Englassia's guild), deliver (the smith's letter from Dwargon to Tempest, with a parcel), fetch (coal at
+# Dwargon's plaza) and the ambient adventurers of Tempest's green. Split off sidequests.rcon on 25/11. Every
+# `ttl sidequest expect` and `ttl adventurers expect` prints "ttl: ..." when it does not hold.
+# Needs the scripts' town builds (Tempest by life/tempest.js, Dwargon by life/dwargon.js, Englassia by life/builds.js): the
+# places are offsets in those blueprints. On an own world the towns are hand-built and the places are the spots registered
+# there (design/data/own/spots.toml, life/own_spots.js: Tempest's green, Dwargon's fountain plaza, the Englassia HQ hall).
+# Expect in the log: "[ttl] side: TtlBotSideA started smith_letter (deliver)", "... completed
+# smith_letter (done)", "[ttl] adventurers: tempest_green spawned <kind>", and no "[ttl] side command failed".
+# Also check in game (not asserted): the parcel's name and lore, speech bubbles over the adventurers, adventurers walking to
+# the inn at night.
+ttlbot spawn TtlBotSideA
+@sleep 2
+kubejs stages add TtlBotSideA ttl.life2
+ttl sidequest reset TtlBotSideA
+clear TtlBotSideA
+ttl sidequest expect TtlBotSideA place tempest_green resolved
+ttl sidequest expect TtlBotSideA place dwargon_plaza resolved
+# Travel and discovery: the road west, started like a quest reward would, done on arrival; arriving also discovers the place.
+ttl sidequest start TtlBotSideA road_to_englassia
+ttl sidequest expect TtlBotSideA active road_to_englassia yes
+ttl sidequest goto TtlBotSideA englassia_guild
+@sleep 3
+ttl sidequest poll TtlBotSideA
+ttl sidequest expect TtlBotSideA done road_to_englassia yes
+ttl sidequest expect TtlBotSideA stage road_to_englassia yes
+ttl sidequest expect TtlBotSideA seen englassia_guild yes
+ttl sidequest expect TtlBotSideA refused road_to_englassia yes
+# Deliver: the smith's letter from Dwargon to Tempest. The parcel is in the inventory at once and taken at the green.
+ttl sidequest goto TtlBotSideA dwargon_plaza
+@sleep 3
+ttl sidequest start TtlBotSideA smith_letter
+ttl sidequest expect TtlBotSideA parcel smith_letter 1
+ttl sidequest goto TtlBotSideA tempest_green
+@sleep 3
+ttl sidequest poll TtlBotSideA
+ttl sidequest expect TtlBotSideA done smith_letter yes
+ttl sidequest expect TtlBotSideA parcel smith_letter 0
+ttl sidequest expect TtlBotSideA stage smith_letter yes
+# A repeatable job waits for its FTB reward (the stage-remove reward) before it can be taken again.
+ttl sidequest expect TtlBotSideA refused smith_letter yes
+# Fetch: coal handed in automatically at Dwargon's plaza.
+ttl sidequest start TtlBotSideA forge_coal
+give TtlBotSideA minecraft:coal 32
+ttl sidequest goto TtlBotSideA dwargon_plaza
+@sleep 3
+ttl sidequest poll TtlBotSideA
+ttl sidequest expect TtlBotSideA done forge_coal yes
+# Ambient adventurers: Tempest's green fills one adventurer per check while a player stands there, never past its cap (3).
+# The ambient loop would add its own adventurer while the bot stands there: hold it for the counting.
+ttl adventurers hold 120
+ttl sidequest goto TtlBotSideA tempest_green
+# A test bot does not always keep the chunks around it loaded (populate answered "unloaded" on the ttl-ops runs).
+execute at TtlBotSideA run forceload add ~ ~
+@sleep 3
+# Cleared once the green is loaded: adventurers in an unloaded chunk are not seen by `clear`.
+ttl adventurers clear tempest_green
+ttl adventurers expect tempest_green count 0
+ttl adventurers populate tempest_green
+ttl adventurers expect tempest_green count 1
+ttl adventurers populate tempest_green
+ttl adventurers populate tempest_green
+ttl adventurers populate tempest_green
+ttl adventurers expect tempest_green count 3
+ttl adventurers sweep
+ttl adventurers expect tempest_green count 3
+ttl adventurers clear tempest_green
+ttl adventurers expect tempest_green count 0
+execute at TtlBotSideA run forceload remove ~ ~
+ttl adventurers hold 0
+ttl sidequest reset TtlBotSideA
+clear TtlBotSideA
+ttlbot remove TtlBotSideA

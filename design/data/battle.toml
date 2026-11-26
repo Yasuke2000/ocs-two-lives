@@ -1,0 +1,145 @@
+# The one stat model (GD-B3a, battle/formula.js -> TtlBattleFormula; world/build/GRAND_DESIGN.md §3.2 + §3.5). CP is
+# computed from a unit's own attributes and Tensura EP; the live fight and the auto-resolve read the same sheet (GR4).
+# battle/formula.js DEFAULTS mirror [cp] (tests/test_battle_formula.py checks it); the golden vectors are §3.3 and the
+# examples of §3.5-3.6 (tests/battle_formula.js). [fate] is GD-B2's downed rule (subs/guard.js); [resolve], [samples] and
+# [[force]] are GD-B3's engine (battle/battle.js); [might] is GD-T7a (battle/might.js); [hybrid] comes with GD-B4 (Wave 4).
+# Edit, then run `python tools/gen_data.py`.
+
+[cp]
+level_step = 0.04         # hp and attack x (1 + level_step x (lvl - 1))      modifier ttl:sub_level
+morale_base = 0.8         # attack x (morale_base + morale_step x loyalty)     modifier ttl:sub_morale (0.80-1.20)
+morale_step = 0.004
+armour_per = 0.04         # vanilla armour: damage x (1 - armour_per x min(armour, armour_cap))
+armour_cap = 20
+aura_exp = 0.25           # AURA = clamp((EP / 1000) ^ aura_exp, aura_min, aura_max): 85x the EP is 3x the strength
+aura_min = 0.8
+aura_max = 4.0
+scale = 10                # CP = round(scale x sqrt(EHP x DPS) x AURA)
+default_ep = 1000         # Easy NPC enemies have no EP
+rates = { infantry = 1.0, cavalry = 1.0, ranged = 0.8, beast = 1.1 }
+# Stances (GD-B2, subs/stance.js): the modifier ttl:sub_stance on the live entity, the same numbers in CP. Line is the
+# baseline (no modifier, GD-B2 decision 26/11: the worked sheets of §3.3 and the examples of §3.5 carry no Line bonus).
+stances = { line = { atk = 1.0, arm = 0 }, wedge = { atk = 1.15, arm = -2 }, guard = { atk = 0.9, arm = 4 }, skirmish = { atk = 0.85, arm = 0 } }
+ranks = [[40, "F"], [80, "E"], [150, "D"], [300, "C"], [600, "B"], [1200, "A"], [2400, "Special A"]]   # CP below -> letter
+rank_top = "S"            # boss only in this era
+coh_step = 0.05           # COH = 1 + coh_step x min(n - 1, coh_cap): numbers help, capped at +30%
+coh_cap = 6
+lead = 1.1                # a General in the force or a player leading
+supply_paid = 1.0
+supply_unpaid = 0.8
+supply_logout = 0.9       # after a combat logout (§3.6)
+p_exp = 2                 # p_A = S_A^p_exp / (S_A^p_exp + S_B^p_exp), clamped to [p_min, p_max]
+p_min = 0.05
+p_max = 0.95
+lw_k = 0.3                # winner's hp lost: clamp(lw_k x q^2, lw_min, lw_max) x (lw_base + lw_span x u2), q = S_loser / S_winner
+lw_min = 0.03
+lw_max = 0.6
+lw_base = 0.85
+lw_span = 0.3
+ll_base = 0.8             # loser's hp lost: clamp(ll_base - ll_k x q, ll_min, ll_max)
+ll_k = 0.3
+ll_min = 0.45
+ll_max = 0.8
+ex_base = 0.5             # a job that is not a fight: ex_base + ex_level x (lvl - job lvl) + ex_office + ex_loyalty x (loy - 50) / 50
+ex_level = 0.06
+ex_office = 0.1
+ex_loyalty = 0.05
+ex_min = 0.05
+ex_max = 0.95
+
+# ---- downed, not dead (GD-B2 subs/guard.js, §3.4; the auto resolver rolls the same table) -----------------------------
+# A blow that would kill a subordinate is cancelled; it is stowed with smoke and the context decides: `fallen` = the chance it
+# dies (0-1), else it is injured for `hours`. safe: sparring, arenas, the dojo · normal: wild mobs, camps, raids, patrols,
+# escorts, ordinary jobs · dangerous: war hours against the enemy nation, bosses (ttl.boss), an active calamity, jobs marked
+# dangerous (G1).
+[fate]
+safe = { fallen = 0.0, hours = 1 }
+normal = { fallen = 0.0, hours = 24 }
+dangerous = { fallen = 0.2, hours = 72 }
+calamity_events = ["calamity_rising"]   # director events that make a fight dangerous while active
+
+# ---- the auto resolver (GD-B3 battle/battle.js, §3.5) -----------------------------------------------------------------
+[resolve]
+supply_per_unit_hour = 2   # bronze per unit and hour of the force (a sink at commit; unpaid = [cp] supply_unpaid)
+hours = 1                  # a force's duration when its row names none
+routed_hours = 12          # a beaten camp sleeps this long
+xp_k = 10                  # xp per survivor: xp_k x clamp(S_enemy / S_own, xp_min, xp_max), 0 when the preview was above xp_cut
+xp_min = 0.2
+xp_max = 2.0
+xp_cut = 0.9
+xp_base = 50               # xp to the next level: xp_base x lvl ^ xp_exp (subs.toml [level] caps the level)
+xp_exp = 1.5
+skirmish_cap = 0.65        # Skirmish: a unit loses at most this share of its hp, then leaves the fight
+log_size = 200             # ttl.battle.log ring
+loyalty = { won = 2, injured = -5, mate_fell = -10 }
+# Attack bonus of an Easy NPC archetype's main hand (enemies.toml `main`): the sheet is health, damage + this, armour, EP
+# [cp] default_ep. Same values as the item's own attack modifier (an iron axe is 9 = 1 base + 8).
+weapons = { "minecraft:iron_axe" = 8, "minecraft:iron_sword" = 5, "minecraft:stone_axe" = 8, "minecraft:bow" = 0, "tensura:iron_short_sword" = 4 }
+
+# Fallback sheets of Tensura types until the sample cache (ttl.battle.samples, `/ttl battle sample <type>`: 5 summoned in the
+# probe cell, read, discarded) holds a live one: base attributes and the midpoint EP read from the jar (§1.1, §3.3).
+[samples]
+"tensura:goblin" = { hp = 12, atk = 1, arm = 0, ep = 750 }
+"tensura:orc" = { hp = 28, atk = 1.5, arm = 0, ep = 2000 }
+"tensura:lizardman" = { hp = 24, atk = 2, arm = 0, ep = 6500 }
+"tensura:direwolf" = { hp = 35, atk = 6, arm = 0, ep = 3950 }
+"tensura:knight_spider" = { hp = 90, atk = 22, arm = 8, ep = 10000 }
+"tensura:falmuth_knight" = { hp = 50, atk = 10, arm = 20, ep = 2650 }
+"tensura:orc_lord" = { hp = 200, atk = 30, arm = 0, ep = 85000 }
+
+# Forces: used to rate an auto fight (and to spawn a live one, GD-B4). Fields:
+#   id, title      the row and what players read
+#   units          [{ npc = "<enemies.toml archetype>" | type = "<entity type>", n = count }]
+#   camp           an enemies.toml camp: the units are its mix scaled to its current stock, losses take its stock
+#   stock          an abstract camp of this row (no enemies.toml camp): its own stock (ttl.battle.stock), full again after
+#                  routed_hours
+#   ground         the defender's ground factor (1.10 in its own camp)
+#   hours          the march (supplies = supply_per_unit_hour x units x hours)
+#   context        safe | normal | dangerous (the fate table for the subordinates who go down)
+#   boss = true    never auto-resolved (X14: bosses, story fights, arena matches)
+[[force]]
+id = "bandit_camp_5"
+title = "a bandit camp"
+units = [{ npc = "bandit", n = 5 }]
+stock = 5
+ground = 1.10
+hours = 2
+context = "normal"
+
+[[force]]
+id = "dwarven_road_south"
+title = "the bandit camp south of the Dwarven Road"
+camp = "dwarven_road_south"
+ground = 1.10
+hours = 2
+context = "normal"
+
+[[force]]
+id = "orc_band"
+title = "an orc band"
+units = [{ type = "tensura:orc", n = 6 }]
+hours = 1
+context = "normal"
+
+[[force]]
+id = "mandate_t2"
+title = "a wolf pack with goblin outriders"
+units = [{ type = "tensura:direwolf", n = 3 }, { type = "tensura:goblin", n = 4 }]
+hours = 2
+context = "normal"
+
+[[force]]
+id = "orc_lord"
+title = "the Orc Lord"
+units = [{ type = "tensura:orc_lord", n = 1 }]
+boss = true
+context = "dangerous"
+
+# ---- Threat ratings (GD-T7a battle/might.js, §4 T7) -------------------------------------------------------------------
+# Might of a nation = the sum of the `top` highest CP of its members' subordinates and legionnaires (members seen within the
+# away ledger's half_days, X13: TtlAway.factor > 0) x COH ([cp] coh_step, coh_cap). The class is public when it changes
+# (G11, the news line is GD-T7b); the number is intel. The scoreboard ttl.might mirrors it on online members.
+[might]
+top = 8
+classes = [[1500, "Minor"], [6000, "Hazard"]]   # Might below -> class
+class_top = "Calamity"

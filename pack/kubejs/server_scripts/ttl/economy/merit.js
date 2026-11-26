@@ -122,7 +122,9 @@ const TtlMerit = {
     var room = Math.min(Number(c.weekly_cap) - m.week, Number(c.chunk_weekly_cap) - (m.chunks[key] || 0))
     var gain = Math.min(Number(c.per_block), room)
     if (gain <= 0) return 0
+    if (typeof TtlOffice !== 'undefined') try { var bm = Number(TtlOffice.memberEffect(server, player, 'merit', 1)); if (bm > 1) { m.bc = Number(m.bc || 0) + gain * (bm - 1); var extra = Math.floor(m.bc); m.bc -= extra; gain = Math.min(gain + extra, room) } } catch (e) { console.error(`[ttl] merit: office merit failed: ${e}`) } // SO-S1: the Builder (x1.2, the fraction carried)
     m.total += gain
+    if (typeof TtlMarket !== 'undefined') try { TtlMarket.merit(server, this.worksFaction(w[key], x, z), gain) } catch (e) { console.error(`[ttl] merit: market failed: ${e}`) } // EP2
     m.week += gain
     m.chunks[key] = (m.chunks[key] || 0) + gain
     var owed = Math.floor(m.total / 100) - m.paid

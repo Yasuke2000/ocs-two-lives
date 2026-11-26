@@ -234,7 +234,7 @@ id = "falmuth_border_road"
 title = "deserters' camp on the Falmuth border"          # F, Falmuth's southern edge by the Falmuth road, north of Englassia
 group = "falmuth_border"
 x = -2099
-z = -1310
+z = -1160
 radius = 12
 count = 4
 regen_minutes = 10
@@ -243,10 +243,10 @@ faction = "falmuth"
 
 [[camp]]
 id = "falmuth_border_woods"
-title = "deserters' hollow on the Falmuth border"        # F, north-west of the road camp
+title = "deserters' hollow on the Falmuth border"        # F, west of the road camp
 group = "falmuth_border"
-x = -2229
-z = -1194
+x = -2280
+z = -1140
 radius = 10
 count = 3
 regen_minutes = 10

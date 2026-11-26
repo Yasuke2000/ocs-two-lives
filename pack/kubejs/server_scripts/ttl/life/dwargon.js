@@ -562,6 +562,7 @@ const TtlDwargonGazel = {
 
 ServerEvents.loaded(event => {
   var server = event.server
+  if (TtlOwnWorld.skip(server, 'Dwargon and Gazel')) return
   var check = () => {
     try {
       TtlDwargonGazel.ensure(server)

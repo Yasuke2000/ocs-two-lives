@@ -313,7 +313,10 @@ const TtlWorks = {
   }
 }
 
-ServerEvents.loaded(event => TtlWorks.schedule(event.server))
+ServerEvents.loaded(event => {
+  if (TtlOwnWorld.skip(event.server, 'forests, trade roads and world fixes')) return
+  TtlWorks.schedule(event.server)
+})
 
 ServerEvents.commandRegistry(event => {
   var { commands: Commands, arguments: Arguments } = event

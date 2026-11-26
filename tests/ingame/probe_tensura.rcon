@@ -1,0 +1,38 @@
+# Wave 0 API probe (GD-V0: world/build/GRAND_DESIGN.md §5.2 + ECONOMY_POLITICS_DESIGN.md §8.4 #1-#11; ops/probe.js).
+# "probe <name> ok" means the probe ran to a verdict (pass, partial, fail or not_run): a negative answer is a result that
+# picks a fallback, not a test failure. A probe that breaks prints "ttl: probe <name> broke: ..." and the line fails.
+# Results: <server>/local/ttl-probe/probe_tensura.json and magicule_survey.json; copy them to world/build/receipts/.
+# The platform is glass-walled smooth stone at x 0, y 150, z -3000 (open sea); setup refuses a non-empty volume and
+# cleanup removes every ttl.probe entity, the platform blocks and the forceload.
+ttlbot spawn TtlBotProbe
+@sleep 3
+@expect 10 probe setup ok :: ttl probe setup
+@sleep 1
+# GRAND_DESIGN §5.2
+@expect 10 probe naming ok :: ttl probe naming
+@expect 10 probe owner ok :: ttl probe owner
+@expect 10 probe stow ok :: ttl probe stow
+@expect 10 probe order ok :: ttl probe order
+@expect 10 probe sheet ok :: ttl probe sheet
+@expect 10 probe downed ok :: ttl probe downed
+@expect 20 probe ride ok :: ttl probe ride
+@expect 15 probe sleep ok :: ttl probe sleep
+@expect 10 probe chunk ok :: ttl probe chunk
+@expect 30 probe dwarf ok :: ttl probe dwarf
+@expect 10 probe ability ok :: ttl probe ability
+@expect 10 probe bettersubs ok :: ttl probe bettersubs
+# ECONOMY_POLITICS_DESIGN §8.4 (#10 is the stow row above)
+@expect 10 probe guild_jar ok :: ttl probe guild_jar
+@expect 10 probe dwarf_click ok :: ttl probe dwarf_click
+@expect 10 probe spawn_cancel ok :: ttl probe spawn_cancel
+@expect 10 probe statue ok :: ttl probe statue
+@expect 10 probe menu ok :: ttl probe menu
+@expect 10 probe scroll ok :: ttl probe scroll
+@expect 10 probe trade_event ok :: ttl probe trade_event
+@expect 10 probe place_event ok :: ttl probe place_event
+@expect 30 probe road_profile ok :: ttl probe road_profile
+@expect 10 probe box_scan ok :: ttl probe box_scan
+# T10 survey of every anchor (loads 25 chunks per anchor, 20 ms per tick)
+@expect 240 probe magicule ok :: ttl probe magicule
+@expect 10 probe cleanup ok :: ttl probe cleanup
+ttlbot remove TtlBotProbe

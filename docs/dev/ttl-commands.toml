@@ -125,18 +125,27 @@ subs = [
   ["expect", "test", "Assert a soul field, or how many stacks of an item the body holds."],
 ]
 
+[bedspawn]
+group = "life"
+who = "test"
+does = "Test hook for the respawn-point rule (life/bed_spawn.js): Life 1 only in the Mortal dimensions, Life 2 never in ttl: dimensions."
+subs = [
+  ["try", "test", "`<target> try`: try a respawn point at a dimension and x y z and assert it is `set` or `refused`."],
+]
+
 [stash]
 group = "life"
 who = "staff"
 does = "The Life 1 strip: banned items kept in the soul stash and soulbound stacks kept for rebirth. Without a subcommand: what the soul holds."
 subs = [
-  ["sweep", "staff", "Run the banned-item sweep now (Life 1 in the Mortal dimensions)."],
-  ["clear", "staff", "Empty the soul stash and the kept list (a /ttl reset leaves them)."],
-  ["equip", "test", "Put one item into the first free Curios slot."],
-  ["soulbound", "test", "Treat that item id as soulbound until the next script reload."],
-  ["spell", "test", "Assert whether a cast of an Iron's Spells school is refused where the player stands."],
+  ["<target>", "staff", "What the soul holds in the stash and the kept list."],
+  ["<target> sweep", "staff", "Run the banned-item sweep now (Life 1 in the Mortal dimensions)."],
+  ["<target> clear", "staff", "Empty the soul stash and the kept list (a /ttl reset leaves them)."],
+  ["<target> equip", "test", "Put one item into the first free Curios slot."],
+  ["<target> soulbound", "test", "Treat that item id as soulbound until the next script reload."],
+  ["<target> spell", "test", "Assert whether a cast of an Iron's Spells school is refused where the player stands."],
   ["check", "test", "Assert that every item id and tag in mortal_banned.toml exists (a typo would ban nothing)."],
-  ["expect", "test", "Assert a stash field."],
+  ["<target> expect", "test", "Assert a stash field."],
 ]
 
 [spells]
@@ -186,6 +195,7 @@ subs = [
   ["legendcap", "test", "Replace max_holders and slots_per_era for a test; `reset` puts them back."],
   ["seen", "test", "Pretend a soul was last seen `days` days ago."],
   ["legacy", "test", "Write a name-keyed legacy record for the migrate test."],
+  ["testclear", "test", "Drop every test bot's registry record (real players untouched)."],
   ["expect", "test", "Assert counts, holders, rarity, the last transfer or pending returns."],
 ]
 
@@ -355,6 +365,20 @@ subs = [
   ["testrestore", "test", "Put the saved world back."],
   ["testthreshold", "test", "Replace the milestone threshold until testrestore; `reset` undoes it."],
   ["expect", "test", "Assert continent, milestone, phase, tide, balance, unlocked event, mood, conflict, rule, first boss or a dotted path."],
+  ["own", "staff", "Whether this world is an own world (ttl.world.own: the Lerfing-era placers stay off); `on` / `off` from the next start."],
+]
+
+[spots]
+group = "world"
+who = "staff"
+does = "The own world's registered spots (design/data/own/spots.toml, life/own_spots.js): where NPCs, Tempest's residents and quest places stand in the hand-built towns. Only read on an own world."
+subs = [
+  ["list", "staff", "Every site and spot (or one site), and whether the spots are in force in this world."],
+  ["verify", "test", "Check every spot in a loaded chunk (or one site's): solid ground, feet and head free. Passes on a world that is not an own world."],
+  ["load", "test", "Force-load the chunk of every registered spot (own world only)."],
+  ["unload", "test", "Release those chunks again."],
+  ["mark", "test", "Summon a marker (tags `ttl.spot`, `ttl.spot.<kind>.<ref>`) where an npc, place, inn, resident or arrival resolves in this world, through the feature's own lookup."],
+  ["unmark", "test", "Remove every ttl.spot marker."],
 ]
 
 [domain]
@@ -486,9 +510,9 @@ who = "staff"
 does = "Canon builds (design/builds/*.toml, blueprints/*.py): the placer puts each one on its canon spot once per version."
 subs = [
   ["<name>", "staff", "Place the blueprint `name` with its corner at your feet (a build tool, not the canon placer)."],
-  ["list", "staff", "Every build and whether it is placed."],
+  ["list", "staff", "Every build and whether it is placed (an own world's overworld builds read `hand-built (own world)`)."],
   ["where", "staff", "Where a build was placed (corner, anchor, version)."],
-  ["place", "staff", "Place a build, or all; `force` places it again even when the version is current."],
+  ["place", "staff", "Place a build, or all; `force` places it again even when the version is current. On an own world `all` leaves the overworld builds out (hand-built there)."],
   ["expect", "test", "Assert that a build is placed, how much the terrain repair filled, or the block at a cell."],
 ]
 
@@ -500,6 +524,7 @@ subs = [
   ["list", "staff", "Every landmark and its state."],
   ["place", "staff", "Place a landmark, or all."],
   ["where", "staff", "Where a landmark was placed."],
+  ["remove", "staff", "Take out the copy this world has now, block for block (recorded spot); `place` puts it back. For testing and moving one by hand."],
 ]
 
 [works]
@@ -511,6 +536,7 @@ subs = [
   ["run", "staff", "Queue a forest or road (`<kind> <id>`); with force, again over what is there."],
   ["expect", "test", "Assert a forest planted (at least n giants), a road laid, or the road surface at an arc length."],
   ["where", "staff", "Position and tp command of a road at an arc length."],
+  ["probe", "staff", "What the works read at a column x z (loads its chunk): ground, the blocks under and on it, soil, wet, a trunk."],
 ]
 
 [chunks]
@@ -526,6 +552,25 @@ subs = [
 group = "builds"
 who = "staff"
 does = "Where Life 1 starts: Wayfarer's Rest in the Mortal Realm, and its version."
+
+[spawns]
+group = "builds"
+who = "staff"
+does = "The overworld spawn zones round the towns (life/mortal_spawns.js): no hostiles in a town, fewer in the band round it, an animal cap."
+subs = [
+  ["zone", "staff", "The band and zone at x z, and the natural spawns refused or kept since the start."],
+  ["expect", "test", "Assert the spawn band at x z."],
+]
+
+[drops]
+group = "builds"
+who = "staff"
+does = "Test hooks for the cleared-block drops (life/drops.js): what a scripted clearing leaves on the ground."
+subs = [
+  ["test", "test", "Build a test column at x y z and clear it the way the placers do."],
+  ["expect", "test", "Assert no item entities or falling blocks round x y z (`clean`)."],
+  ["sweep", "test", "Sweep young items and falling blocks in a 9 x 9 square round x z."],
+]
 
 [wayfarer]
 group = "builds"
@@ -600,6 +645,8 @@ group = "nations"
 who = "player"
 does = "Nations: an FTB party that its owner founds (create and fill the party with /ftbteams first). Logic in nations/nations.js, claims in nations/claims.js."
 subs = [
+  ["treaty", "player", "Treaties (nations/treaties.js, SO-P1/I3): offer, sign, break, list; ops expect and test."],
+  ["office", "player", "Nation offices (nations/offices.js, SO-S1): the list; the owner's appoint `<office> <id>` and dismiss; ops test and expect."],
   ["info", "player", "Your nation, or any nation by name: rank, value, members, land, treasury, allies, wars."],
   ["found", "player", "Found the nation of your party: the party owner, Life 2, in the overworld, with the boss stage and the charter fee."],
   ["dissolve", "player", "The owner ends the nation (the treasury is paid back; the party stays)."],
@@ -743,6 +790,7 @@ subs = [
   ["act", "test", "Take a menu route as another player (bots)."],
   ["test", "test", "Scene test verbs (heal, free, feed, kill, owner ...) and fake skills for a soul."],
   ["testonline", "test", "Fake the number of Life 2 souls online for the scale."],
+  ["testonly", "test", "`on`: only test scenes count (30 min at most), so the world's own scenes do not disturb a test; `off` ends it."],
   ["clear", "staff", "End and clear every scene now (no costs, no chronicle)."],
   ["reset", "test", "Forget a soul's choice history, dark cap and test skills."],
   ["expect", "test", "Assert a scene, player or world field."],
@@ -832,6 +880,18 @@ subs = [
   ["expect", "test", "Assert the last logged command path: `expect cmdlog last <path>`."],
 ]
 
+[probe]
+group = "ops"
+who = "test"
+does = "Wave 0 API probe (GD-V0, world/build/GRAND_DESIGN.md §5.2 and ECONOMY_POLITICS_DESIGN.md §8.4): asks Tensura, KubeJS and neighbouring mods one question per probe on a sea platform at x 0, z -3000 and writes the verdicts to local/ttl-probe/probe_tensura.json."
+subs = [
+  ["<name>", "test", "Start a probe (or print its result): `probe <name> ok verdict=pass|partial|fail|not_run`; `fresh` reruns it."],
+  ["setup", "test", "Build the glass-walled test platform (refused unless the volume is air) and make TtlBotProbe a creative Life 2 soul on it."],
+  ["cleanup", "test", "Discard every ttl.probe entity, remove the platform blocks and the forceload."],
+  ["list", "test", "Every probe and its last verdict."],
+  ["show", "test", "The stored result of one probe as JSON (evidence included)."],
+]
+
 [useon]
 group = "ops"
 who = "test"
@@ -896,3 +956,176 @@ help_entries = 67
 # on main since that check, not yet on the live server: left out of the /help comparison and named in the text
 newer_than_help = ["where"]
 newer_note = "`/ttl where` and `/locate place` came to main after that check and are not on that server yet"
+
+# ---------------------------------------------------------------------------------------------------------------
+# Wave 1 (GRAND_DESIGN §5.3): the clock, the away ledger and report, news and rumours, shops, the guild jar
+# ---------------------------------------------------------------------------------------------------------------
+
+[day]
+group = "ops"
+who = "staff"
+does = "The tick spine (world/day.js): world_day at [day] utc_hour, its steps, timers. Status by default."
+subs = [
+  ["status", "staff", "Clock, steps in order, the last run (day done steps=N broken=F), timers."],
+  ["run", "staff", "Run every world_day step now (does not use up the day's scheduled run)."],
+  ["tick", "staff", "One clock pass now: due runs (catch-up capped) and due timers."],
+  ["timer", "staff", "List, finish or cancel a timer; `test` starts a logging test timer (`<id>` `<seconds>`)."],
+  ["test", "test", "missed `<n>`: the stored last run moves n days back."],
+  ["expect", "test", "steps, broken (failed), why, catchup, timers, timer `<id>` yes|no."],
+]
+
+[away]
+group = "ops"
+who = "staff"
+does = "The away ledger (world/away.js): what happened while a soul was offline. Test hooks only."
+subs = [
+  ["note", "test", "One line of `<kind>` for a player, its `<bronze>` into the purse."],
+  ["test", "test", "reset (forget the soul's ledger) | offline `<hours>` (last seen that long ago)."],
+  ["expect", "test", "lines [kind], unread, purse, factor, count `<kind>`."],
+]
+
+[report]
+group = "life"
+who = "player"
+does = "The return report read by the Great Sage: what your nation, people and realm did while you were away, and the world's rumours."
+subs = [
+  ["menu", "player", "The report screen: one icon per line, claim, mark read."],
+  ["claim", "player", "Collect the coins that waited in your purse (once)."],
+  ["read", "player", "Mark every line read."],
+  ["login", "test", "Run the login path for a player now."],
+  ["expect", "test", "groups, unread, lines."],
+]
+
+[news]
+group = "ops"
+who = "staff"
+does = "News feeds (discord/news.js): #world-news and #rumours posts, notifications only."
+subs = [
+  ["test", "test", "Post a [news.kinds] template with test nations (logged, muted in tests)."],
+  ["log", "staff", "The last 10 posts and whether they reached Discord."],
+  ["expect", "test", "The newest post of a channel contains a text."],
+]
+
+[gazette]
+group = "ops"
+who = "staff"
+does = "The Sunday gazette on #world-news (treasuries, upkeep, wars, new charters, coin minted and burned)."
+subs = [
+  ["preview", "staff", "Print this week's gazette."],
+  ["now", "staff", "Post it now and start a new comparison."],
+]
+
+[rumour]
+group = "ops"
+who = "staff"
+does = "The rumour mill (world/rumours.js): vague, true, never naming a soul."
+subs = [
+  ["roll", "staff", "Roll 1 (or n) rumours now and post them."],
+  ["list", "staff", "The last 10 rumours."],
+  ["expect", "test", "noname | last `<n>`."],
+]
+
+[shop]
+group = "social"
+who = "player"
+does = "Shops (market/shop.js): store NPCs sell provisions, gear, potions, magic and Tensura items, priced by rank and reputation."
+subs = [
+  ["open", "player", "Open a shop's screen (stand by its keeper)."],
+  ["buy", "player", "Buy a good (what a click in the screen runs; everything is checked again)."],
+  ["wants", "player", "Sell to the city: the market's wants today, paid from its coffer (EP2)."],
+  ["sell", "player", "Hand in one unit of a want (what a click in the wants screen runs)."],
+  ["list", "staff", "Shops, goods count, market coffers."],
+  ["restock", "staff", "Refill today's stock and halve demand (world_day does this)."],
+  ["reset", "staff", "Reset a player's weekly counts."],
+  ["test", "test", "keeper `<shop>` | nokeeper: a stand-in keeper at the player."],
+  ["expect", "test", "open, price, refused, stock, bought, items."],
+]
+
+[laplace]
+group = "world"
+who = "player"
+runtime_ops = true
+does = "Laplace visits (market/laplace.js, EP1b): the masked jester-merchant's visits, his shady errand, and the checks of the TenSura Guild jar (compat/tensura_guild.js)."
+subs = [
+  ["errand", "player", "Take his sealed-case errand (the button of his menu; within reach of him)."],
+  ["visit", "staff", "Start a visit at a `<stop>` now."],
+  ["here", "test", "`<player>`: a test visit beside the player (stop \"test\")."],
+  ["end", "staff", "End the open visit."],
+  ["status", "staff", "The open visit or the next one."],
+  ["reset", "test", "`<player>`: clear the soul's weekly Church mark."],
+  ["rumour", "test", "`<player> <topic>`: the rumour text a soul would get (no purchase)."],
+  ["expect", "test", "at, entity ok|none, rares, customers, errand, natural | yuuki | jar `<n>`."],
+]
+
+[intel]
+group = "nations"
+who = "player"
+does = "Intelligence reports (intel/intel.js, SO-I1/M4): Fuze's desk, the nation chooser, Intelligence Tokens."
+subs = [
+  ["pick", "player", "The nation chooser of a report (what the shop menu runs)."],
+  ["token", "player", "Spend an Intelligence Token on a `[nation]` (no nation: a chooser)."],
+  ["test", "test", "`<player>` token | discover `<place>` | reset."],
+  ["expect", "test", "today, tokens, last, told, has `<word>`."],
+]
+
+[market]
+group = "world"
+who = "player"
+does = "Living markets (market/market.js, EP2): prosperity bands, events and wants of every market."
+subs = [
+  ["set", "staff", "`<market>` prosperity|coffer `<n>`."],
+  ["event", "staff", "Start `<id> [market] [days]` or `end <id> [market]` a market event."],
+  ["test", "test", "sold, safety, want, wants."],
+  ["log", "staff", "P, coffer, spent, wants and events per market."],
+  ["expect", "test", "prosperity (min/max), band, coffer, event, wants, city."],
+]
+
+[sub]
+group = "nations"
+who = "player"
+does = "The roster (subs/subs.js, GD-B1): named subordinates, their CP, stow and rouse."
+subs = [
+  ["list", "player", "The roster in chat."],
+  ["card", "player", "One subordinate's card (rouse, stow, release)."],
+  ["rouse", "player", "Call `<id|all>` to your side."],
+  ["stow", "player", "Send `<id|all>` to rest."],
+  ["release", "player", "Release `<id>` from the roster (the slot frees after a day)."],
+  ["enlist", "player", "Enlist the nearest monster you named (6 blocks)."],
+  ["order", "player", "An order to your awake subordinates near you (subs/orders.js, GD-B2): `follow`, `hold`, `guard` (here), `protect`, `standdown`, `neutral` [a|b|all]; attack is the baton's."],
+  ["squad", "player", "Put `<id|all>` in squad `a` or `b`."],
+  ["stance", "player", "A squad's stance (`line`, `wedge`, `guard`, `skirmish`) [a|b|all]: attribute modifiers, the same numbers in CP."],
+  ["table", "player", "The War Table (also the baton, sneaking): squads, the orders, the stances, rouse and stow."],
+  ["test", "test", "`<player>` fast, slots, enlist, cycle, wipe, fake (a stowed fixture record), fall, fate, loy/lvl/post/stance/squad, baton, raw, sweep."],
+  ["expect", "test", "count, used, slots, unsustained, awake, fallen, injured, cp, cpmin, entities, st, name, tryrouse, behaviour, order, attack, armor, hp, maxhp, until, post, squad, stance, loy, lvl, xp, hpnow, sheet, tryattack."],
+]
+
+[battle]
+group = "nations"
+who = "player"
+does = "The auto resolver (battle/battle.js, GD-B3): rate your roster against a force, read your battle log."
+subs = [
+  ["forces", "player", "The forces that can be rated, with a camp's stock."],
+  ["preview", "player", "Your odds against `<force>` [a|b|all] [nosupply]: win chance, downed range, supplies, fate context."],
+  ["log", "player", "Your last battles, or one `<id>` in full."],
+  ["sample", "staff", "Sample a Tensura `<type>` live into the sheet cache (5 summoned in the probe cell, read, discarded)."],
+  ["test", "test", "seed (the next draws), reset (samples and stocks), `<player>` fight `<force>`, replay `<id|last>`."],
+  ["expect", "test", "A preview, a logged battle's win/downed/fallen/killed/p/supply, a force's stock."],
+]
+
+[might]
+group = "nations"
+who = "player"
+does = "Threat ratings (battle/might.js, GD-T7a): your nation's Might and class; another nation's class only."
+subs = [
+  ["<nation>", "player", "The class of a nation (the exact Might is intelligence)."],
+  ["expect", "test", "A nation's or a soul's might, class or units counted."],
+]
+
+[naming]
+group = "ops"
+who = "test"
+does = "The Name Ledger (subs/naming.js, GD-T1): test hooks around Tensura's own naming."
+subs = [
+  ["test", "test", "`<player>` name `<type> <name>` (Tensura names the nearest unnamed entity) | forget `<name>`."],
+  ["expect", "test", "refused, ledger, renownweek, enlisted."],
+]

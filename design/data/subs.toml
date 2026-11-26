@@ -1,0 +1,98 @@
+# Subordinates (GD-B1 roster core, subs/subs.js -> TtlSub; GD-T1 Name Ledger, subs/naming.js; world/build/GRAND_DESIGN.md
+# §3.1-3.3, §3.9, §4 T1). A subordinate is a Tensura-named entity with a permanent owner who is a Life 2 soul. The ROSTER
+# RECORD is the truth (server ttl.subs, keyed by owner, readable while the owner is offline); the entity is a view of it
+# that exists only near a soul (stow/rouse as NBT, the legion's pattern). CP comes from battle.toml [cp]
+# (battle/formula.js). Edit, then run `python tools/gen_data.py`.
+
+beast_role = "beast"       # the role of a named type that is not a [[kind]] below (and not denied)
+
+[caps]
+base_slots = 3             # name slots: base + the nation rank's bonus + 1 per renown_per_slot renown (at most renown_slots_max)
+rank_slots = { hamlet = 1, village = 2, town = 3, city = 5, kingdom = 7 }
+renown_per_slot = 50
+renown_slots_max = 3
+release_hours = 24         # a released subordinate's slot frees after this long
+retinue = 4                # awake per soul (GR7)
+retinue_general = 6        # with a General (SO-S1, later)
+server_awake = 40          # living subordinates awake server-wide (the legion keeps its own 60)
+area_awake = 12            # awake within area_radius blocks of the rouse spot
+area_radius = 32
+
+[stow]
+offline_minutes = 5        # auto-stow when the owner has been offline this long
+idle_minutes = 5           # ... or no soul within idle_radius for this long
+idle_radius = 96
+combat_lock_seconds = 10   # no stow or rouse within this long of taking or dealing damage
+cooldown_seconds = 60      # between two stows/rouses of the same subordinate
+foreign_player_radius = 48 # no rouse this close to a non-allied player
+poll_ticks = 200           # the enlist / auto-stow poll
+enlist_radius = 32         # the poll enlists named, owned entities this close to their online owner
+
+[loyalty]
+start = { low = 40, medium = 60, high = 80, unknown = 50 }   # by Tensura naming type (Subdue / Evolve / Endow); unknown = found by the poll
+absent_floor = 30
+office_min = 25            # below this a subordinate refuses an office, and an office it holds does not count (SO-S1)
+
+[level]
+max = 10
+cap_without_rite = 5
+step = 0.04
+
+# ---- the live command layer (GD-B2: subs/orders.js, subs/stance.js, subs/guard.js; §3.4) --------------------------
+# Stances change the sheet: battle.toml [cp] stances (attack x, armour +) as the modifier ttl:sub_stance on the live entity,
+# next to ttl:sub_level (hp and attack x (1 + [level] step x (lvl - 1))) and ttl:sub_morale (attack x (morale_base +
+# morale_step x loyalty)); the auto resolver reads the same sheet (GR4).
+[stance]
+default = "line"           # a new subordinate's stance
+guard_radius = 6           # Guard: units are told to Protect and walked back when farther than this from the owner
+skirmish_leave = 0.35      # Skirmish (live): at this share of its health a unit leaves the fight (Follow + Passive)
+
+[orders]
+range = 48                 # orders (command, baton, War Table) reach the soul's awake subordinates within this many blocks
+wander_radius = 20         # "guard here": Tensura's tamedWanderRadius (entity_config.toml)
+sweep_ticks = 100          # the guard sweep: Aggressive inside a domain becomes Protect, Guard and Skirmish are kept
+post_cooldown_minutes = 10 # between two post changes of one subordinate (an office is a post, GR3)
+
+# Launch kinds (§3.1). Every other Tensura entity that carries a name and a permanent owner enlists as `beast_role`,
+# except the denied types (daemons, spirits, the megalodon: G13) and the legion's undead (tag ttl.legion).
+[[kind]]
+type = "tensura:goblin"
+role = "infantry"
+[[kind]]
+type = "tensura:orc"
+role = "infantry"
+[[kind]]
+type = "tensura:lizardman"
+role = "infantry"
+[[kind]]
+type = "tensura:direwolf"
+role = "beast"
+mount = true
+
+[deny]
+types = ["tensura:lesser_daemon", "tensura:greater_daemon", "tensura:arch_daemon", "tensura:ifrit",
+         "tensura:sylphide", "tensura:undine", "tensura:war_gnome", "tensura:akash", "tensura:megalodon"]
+
+# The legion adapter (TtlSub.forceOf): a legionnaire's sheet until GD-B3 samples real ones.
+[legion]
+skeleton = { hp = 20, atk = 3, arm = 0, ep = 1000 }
+zombie = { hp = 20, atk = 3, arm = 2, ep = 1000 }
+knight = { hp = 60, atk = 9, arm = 10, ep = 6000 }
+
+# ---- the Name Ledger (GD-T1, subs/naming.js) ----------------------------------------------------------------------
+[naming]
+renown = { low = 1, medium = 2, high = 3 }   # nation renown for the namer (at most renown_week a week)
+renown_week = 6
+news = true                # a #world-news line for every name given ("X names the goblin Y")
+
+[names]
+min = 3
+max = 16
+# Reserved (rule R1, G6): canon cast names may not be given. The story.toml cast ids are added at runtime; these are the
+# canon names of Tensura's own random-name list and the cast of this era.
+reserved = ["rimuru", "veldora", "benimaru", "shuna", "shion", "souei", "hakurou", "kurobe", "rigurd", "rigur", "gobta",
+            "ranga", "gabiru", "geld", "milim", "treyni", "kaijin", "gazel", "fuze", "shizu", "shizue", "diablo",
+            "clayman", "laplace", "gelmud", "kagali", "yuuki", "hinata", "luminous", "ramiris", "carrion", "frey",
+            "guy", "leon", "dagruel", "valentine", "charybdis", "souka", "gobzo", "gobichi", "kurobee", "dolph", "garm",
+            "dold", "mildo", "kaido", "vester", "youm", "mjurran", "grucius", "eren", "kabal", "gido", "beretta", "ifrit",
+            "zegion", "apito", "dino", "carrera", "testarossa", "ultima", "misery", "rain"]

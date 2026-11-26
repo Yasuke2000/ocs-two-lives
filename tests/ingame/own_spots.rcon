@@ -1,0 +1,20 @@
+# Own-world spots (design/data/own/spots.toml, life/own_spots.js; decisions.md 26/11/2026): every registered spot of the
+# hand-built towns still stands on solid ground with its feet and head free (a build changed under it would show here), and
+# the lookups the features use resolve to them. On a world that is not an own world the spots are not read: `verify` and
+# `load` say so and pass, and `mark` resolves through the placers' records as the features do there.
+# `ttl spots verify` prints "ttl: own spot <site>.<id> ...: <what is wrong>" per broken spot.
+ttl spots list
+ttl spots load
+execute in minecraft:overworld run forceload add ${anchor:tempest.x-48} ${anchor:tempest.z-60} ${anchor:tempest.x+47} ${anchor:tempest.z+36}
+@sleep 8
+ttl spots verify
+# The same lookups the features use: Tempest's arrival, a resident's post, a place and its inn, an NPC spot.
+ttl spots mark arrival tempest
+ttl spots mark resident goblin_3
+ttl spots mark place tempest_green
+ttl spots mark inn tempest_green
+ttl spots mark npc receptionist_tempest
+execute if entity @e[type=minecraft:marker,tag=ttl.spot.resident.goblin_3]
+ttl spots unmark
+ttl spots unload
+execute in minecraft:overworld run forceload remove ${anchor:tempest.x-48} ${anchor:tempest.z-60} ${anchor:tempest.x+47} ${anchor:tempest.z+36}

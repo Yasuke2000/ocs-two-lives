@@ -1,0 +1,118 @@
+# The live command layer (GD-B2: subs/orders.js, subs/stance.js, subs/guard.js; design/data/subs.toml [stance] [orders],
+# battle.toml [cp] stances). On the Wave 0 probe platform (x 0, y 150, z -3000), then in Tempest's domain (the `tempest`
+# anchor + 200/+200: inside the capital square, open land). A named goblin is enlisted by the poll (as subs.rcon); every
+# order goes through Tensura's SubordinateHelper (Wave 0 probe `order`): OwnerCommand 0 follow / 1 wander (guard here), the
+# sit flag for hold, Behaviour 0 neutral, 1 passive, 2 aggressive, 3 protect. The baton's clicks are run by the test hook
+# `ttl sub test <bot> baton entity <tag> | block <x> <y> <z>` (a bot cannot click); they call the same code as the item.
+# Stances and levels are attribute modifiers on the entity (ttl:sub_stance, ttl:sub_level, ttl:sub_morale): a goblin's
+# attack 1 becomes 1.15 in Wedge; the stored sheet stays the base sheet (stow strips them, rouse puts them back).
+# In a domain, Aggressive is held to Protect (X10): from the baton, and from Tensura's own cycling (`raw`) by the sweep.
+# Expect in the log: "[ttl] subs: TtlBotProbe ordered hold to 1 (squad all)", "... ordered attack to 1 (squad all), 1 held
+# to protect (domain)", "[ttl] subs: #<n> Testordo held to protect (domain)", "[ttl] subs: attack on ttl.test.npc refused".
+ttlbot spawn TtlBotProbe
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl sub test TtlBotProbe wipe
+ttl sub test TtlBotProbe fast on
+ttl sub test TtlBotProbe slots 3
+ttl naming test TtlBotProbe forget Testordo
+kill @e[tag=ttl.test.sub]
+execute in minecraft:overworld run summon tensura:goblin 3 150 -2995 {Tags:["ttl.test.sub","ttl.test.sub1"],PersistenceRequired:1b,NoAI:1b}
+@sleep 1
+tensura edit owner @e[tag=ttl.test.sub1,limit=1] permanent set TtlBotProbe
+tensura edit owner @e[tag=ttl.test.sub1,limit=1] name set Testordo
+@until 25 ttl sub expect TtlBotProbe count 1
+ttl sub expect TtlBotProbe stance first line
+ttl sub expect TtlBotProbe squad first a
+ttl sub expect TtlBotProbe attack first 1 0.01
+# The seven orders (attack is the baton's), each read back from the entity.
+execute as TtlBotProbe run ttl sub order hold
+ttl sub expect TtlBotProbe order first hold
+execute as TtlBotProbe run ttl sub order follow
+ttl sub expect TtlBotProbe order first follow
+execute as TtlBotProbe run ttl sub order guard
+ttl sub expect TtlBotProbe order first guard
+execute as TtlBotProbe run ttl sub order protect
+ttl sub expect TtlBotProbe behaviour first 3
+execute as TtlBotProbe run ttl sub order standdown
+ttl sub expect TtlBotProbe behaviour first 1
+execute as TtlBotProbe run ttl sub order neutral
+ttl sub expect TtlBotProbe behaviour first 0
+# The baton: on a creature = attack that (Aggressive); on a block = guard here. Protected NPCs and its own kind are refused.
+execute in minecraft:overworld run summon minecraft:husk -3 150 -2995 {Tags:["ttl.test.sub","ttl.test.target"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
+execute in minecraft:overworld run summon minecraft:husk -4 150 -2993 {Tags:["ttl.test.sub","ttl.test.npc","ttl.npc"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
+@sleep 1
+ttl sub expect TtlBotProbe tryattack ttl.test.target ok
+ttl sub expect TtlBotProbe tryattack ttl.test.npc refused
+ttl sub expect TtlBotProbe tryattack ttl.test.sub1 refused
+ttl sub test TtlBotProbe baton entity ttl.test.target
+ttl sub expect TtlBotProbe behaviour first 2
+ttl sub test TtlBotProbe baton block 0 149 -2995
+ttl sub expect TtlBotProbe order first guard
+# Squads: an order to squad A does not reach a goblin in squad B.
+execute as TtlBotProbe run ttl sub squad first b
+ttl sub expect TtlBotProbe squad first b
+execute as TtlBotProbe run ttl sub order hold a
+ttl sub expect TtlBotProbe order first guard
+execute as TtlBotProbe run ttl sub order hold b
+ttl sub expect TtlBotProbe order first hold
+execute as TtlBotProbe run ttl sub squad first a
+# Stances change the sheet: Wedge attack x1.15 (armour -2 stays 0), Guard x0.90 and armour +4 (and Protect), Line the base.
+execute as TtlBotProbe run ttl sub stance wedge
+ttl sub expect TtlBotProbe stance first wedge
+ttl sub expect TtlBotProbe attack first 1.15 0.01
+ttl sub expect TtlBotProbe armor first 0
+execute as TtlBotProbe run ttl sub stance guard
+ttl sub expect TtlBotProbe attack first 0.9 0.01
+ttl sub expect TtlBotProbe armor first 4
+ttl sub expect TtlBotProbe behaviour first 3
+execute as TtlBotProbe run ttl sub stance line
+ttl sub expect TtlBotProbe attack first 1 0.01
+ttl sub expect TtlBotProbe armor first 0
+# Level 3 and loyalty 80: attack 1 x 1.08 x 1.12 = 1.21, max health 12 x 1.08 = 12.96 (ttl:sub_level, ttl:sub_morale).
+ttl sub test TtlBotProbe lvl first 3
+ttl sub test TtlBotProbe loy first 80
+ttl sub expect TtlBotProbe attack first 1.21 0.01
+ttl sub expect TtlBotProbe maxhp first 12.96 0.01
+# Stowed, the record keeps the base sheet; roused, the modifiers are back.
+execute as TtlBotProbe run ttl sub stow all
+ttl sub expect TtlBotProbe st first stowed
+ttl sub expect TtlBotProbe sheet first atk 1
+ttl sub expect TtlBotProbe sheet first hp 12
+execute as TtlBotProbe run ttl sub rouse all
+ttl sub expect TtlBotProbe st first awake
+ttl sub expect TtlBotProbe attack first 1.21 0.01
+ttl sub test TtlBotProbe lvl first 1
+ttl sub test TtlBotProbe loy first 50
+ttl sub expect TtlBotProbe attack first 1 0.01
+# Tempest's domain: Aggressive is held to Protect, from the baton and (by the sweep) from Tensura's own cycling.
+kill @e[tag=ttl.test.target]
+kill @e[tag=ttl.test.npc]
+execute in minecraft:overworld run forceload add ${anchor:tempest.x+200} ${anchor:tempest.z+200}
+@sleep 3
+execute in minecraft:overworld positioned ${anchor:tempest.x+200} 0 ${anchor:tempest.z+200} positioned over motion_blocking_no_leaves run tp TtlBotProbe ~ ~ ~
+@sleep 3
+ttl domain check ${anchor:tempest.x+200} ${anchor:tempest.z+200}
+execute at TtlBotProbe run tp @e[tag=ttl.test.sub1,limit=1] ~2 ~ ~
+execute at TtlBotProbe run summon minecraft:husk ~-2 ~ ~ {Tags:["ttl.test.sub","ttl.test.target"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
+@sleep 1
+ttl sub test TtlBotProbe baton entity ttl.test.target
+ttl sub expect TtlBotProbe behaviour first 3
+ttl sub test TtlBotProbe raw first aggressive
+ttl sub expect TtlBotProbe behaviour first 2
+ttl sub test TtlBotProbe sweep
+ttl sub expect TtlBotProbe behaviour first 3
+# The War Table opens (to the log).
+execute as TtlBotProbe run ttl sub table
+# Clean up.
+kill @e[tag=ttl.test.target]
+ttl sub test TtlBotProbe wipe
+kill @e[tag=ttl.test.sub]
+ttl naming test TtlBotProbe forget Testordo
+ttl sub test TtlBotProbe slots clear
+ttl sub test TtlBotProbe fast off
+execute in minecraft:overworld run tp TtlBotProbe 0 151 -3000
+execute in minecraft:overworld run forceload remove ${anchor:tempest.x+200} ${anchor:tempest.z+200}
+ttl probe cleanup
+ttlbot remove TtlBotProbe

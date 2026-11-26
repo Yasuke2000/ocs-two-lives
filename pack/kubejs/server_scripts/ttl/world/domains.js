@@ -32,7 +32,8 @@
 // on the second check that finds them gone (a /kill still removes them); the others stay killable and come back
 // `respawn_minutes` after they were first found missing. A resident is only judged while its chunk is loaded (entities
 // included), so nothing is summoned into a chunk that may still hold it. Residents tempest.js spawned before this file
-// existed are adopted (tags + invulnerability) by name, the unnamed by nearest free spot.
+// existed are adopted (tags + invulnerability) by name, the unnamed by nearest free spot. On an own world (no placed Tempest)
+// the residents and their posts come from design/data/own/spots.toml (TtlOwnSpots.residents, life/own_spots.js).
 // Server persistentData: `ttl.domains.missing` JSON {id: {at, seen}}, `ttl.domains.testdelay` (seconds, test hook),
 // `ttl.domains.loop` (loop stamp, reload-safe).
 //
@@ -389,6 +390,16 @@ const TtlDomains = {
   // Every Tempest resident in force, in world coordinates; [] while Tempest (this version) is not placed.
   residents(server) {
     var out = []
+    // The own world: Tempest is the hand-built handover village; its residents stand at the posts registered in
+    // design/data/own/spots.toml (life/own_spots.js), with the same ids, names and tags as the placer's.
+    var own = typeof TtlOwnSpots !== 'undefined' ? TtlOwnSpots.residents(server) : null
+    if (own) {
+      var ofac = this.faction('tempest')
+      var otag = ofac && ofac.npc_tags && ofac.npc_tags.length ? String(ofac.npc_tags[0]) : 'ttl.npc.tempest'
+      var me = this
+      own.forEach(r => out.push({ id: r.id, name: r.name, anchor: me.isAnchor(r.name), npcTag: otag, dim: me.OVERWORLD, x: r.x, y: r.y, z: r.z }))
+      return out
+    }
     if (typeof TtlTempestExtras === 'undefined' || typeof TtlTempest === 'undefined' || typeof TTL_TEMPEST_VERSION === 'undefined') return out
     var d = server.persistentData
     if (d.getInt('ttl.tempest.version') !== TTL_TEMPEST_VERSION || !d.contains('ttl.tempest.base')) return out
@@ -669,7 +680,12 @@ LevelEvents.afterExplosion(event => {
 
 // ---- the resident loop ----------------------------------------------------------------------------------------------------
 
-ServerEvents.loaded(event => {
+// The loop starts on the first tick after a (re)load, with a stamp so the older loop stops (a /reload does not fire
+// ServerEvents.loaded; bosses/boss.js, 25/11). Loops started by scripts from before this change have no stamp and run
+// until the next restart.
+ServerEvents.tick(event => {
+  if (TtlDomains.started) return
+  TtlDomains.started = true
   var server = event.server
   TtlDomains.invalidate()
   var stamp = String(Date.now())

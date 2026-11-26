@@ -650,6 +650,8 @@ const TtlLandmarks = {
     var at = String(data.getString(this.key(l, 'at')) || '')
     var state = v === l.version ? `placed at ${at}` : v ? `placed v${v} at ${at}, v${l.version} pending` :
       data.getInt(this.key(l, 'fails')) ? `FAILED ${data.getInt(this.key(l, 'fails'))}x` : 'pending'
+    // Own world: the placer is off (ttl.world.own), the landmark sites are hand-built; "pending" would hold test-all's settle wait.
+    if (v !== l.version && typeof TtlOwnWorld !== 'undefined' && TtlOwnWorld.on(server)) return `${l.name}: ${l.structure} near ${l.x} ${l.z}, hand-built (own world)`
     if (this.current === l.name) state += ' (placing)'
     else if (this.queue.some(q => q.name === l.name)) state += ' (queued)'
     var left = this.removals(server, l).length
@@ -658,7 +660,10 @@ const TtlLandmarks = {
   }
 }
 
-ServerEvents.loaded(event => TtlLandmarks.schedule(event.server))
+ServerEvents.loaded(event => {
+  if (TtlOwnWorld.skip(event.server, 'the landmarks')) return
+  TtlLandmarks.schedule(event.server)
+})
 
 ServerEvents.commandRegistry(event => {
   var { commands: Commands, arguments: Arguments } = event

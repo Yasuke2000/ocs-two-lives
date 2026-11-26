@@ -1497,7 +1497,20 @@ ServerEvents.loaded(event => {
   } catch (e) {
     console.error(`[ttl] boss: migrating the old cooldown stamps failed: ${e}`)
   }
+})
+
+// The poll loop starts on the first tick after a (re)load, with a stamp so the older loop stops: a /reload does not fire
+// ServerEvents.loaded, and a loop left running from the old scripts finished bosses with the old objects (its
+// TtlDiscordStory never saw a bot log in: `ttl discord expect <bot> boss 1` read 0 in every test-all after a reload).
+ServerEvents.tick(event => {
+  if (TtlBoss.started) return
+  TtlBoss.started = true
+  var server = event.server
+  var stamp = String(Date.now())
+  server.persistentData.putString('ttl.boss.loop', stamp)
+  var alive = () => String(server.persistentData.getString('ttl.boss.loop')) === stamp
   var loop = () => server.scheduleInTicks(TtlBoss.POLL, () => {
+    if (!alive()) return
     try {
       TtlBoss.tick(server)
     } catch (e) {

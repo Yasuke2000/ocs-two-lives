@@ -128,3 +128,110 @@ growth_skip = 0.5
 # Alliances are mutual: both owners run /ttl nation ally <the other nation>. A war must be declared this many hours
 # before it counts (TtlNations.atWar); until then it is "pending". Allies cannot go to war with each other.
 war_notice_hours = 24
+
+# The typed treaty ledger (SO-P1 + SO-I3, nations/treaties.js). Both owners sign; offers lapse after offer_hours. Breaking a
+# treaty (by hand, by declaring war through it, or the old /ttl nation unally) costs the breaker's owner break_renown
+# renown, marks the nation an oathbreaker for oathbreaker_days (one band worse at every canon market) and gives the victim
+# a casus belli for casus_days. A secret treaty is never posted and never in /ttl nation info.
+# [treaty.types.<type>]: days (default length; 0 = until broken), max_days, needs_days (a length is required), what (the
+# news text: {days}, {coins}, {a}, {b}), enabled = false + refused (why it cannot be offered yet).
+[treaty]
+offer_hours = 72
+break_renown = 10
+oathbreaker_days = 14
+casus_days = 30
+
+[treaty.types.alliance]
+days = 0
+what = "an alliance"
+
+[treaty.types.nap]
+days = 30
+max_days = 90
+needs_days = true
+what = "a pact of non-aggression ({days} days)"
+
+[treaty.types.trade]
+enabled = false
+refused = "A trade pact needs two nation markets joined by a road (they open with nation markets, EP6)."
+what = "a trade pact"
+
+[treaty.types.tribute]
+days = 28
+max_days = 84
+needs_days = true
+what = "a tribute of {coins} a week from {a} to {b} ({days} days)"
+
+[treaty.types.vassal]
+days = 0
+what = "{a} becomes the vassal of {b}"
+
+[treaty.types.ceasefire]
+days = 7
+max_days = 30
+needs_days = true
+what = "a ceasefire ({days} days)"
+
+# Nation offices (SO-S1, nations/offices.js; SOCIETY_RESEARCH S1, ECONOMY_POLITICS_DESIGN §5.10, GRAND_DESIGN §5.1): the
+# owner appoints a named subordinate of any member from the roster (GD-B1) with `/ttl nation office appoint <office> <id>`.
+# One holder per office per nation; the office is the holder's post (GR3: it cannot be on a job, guard or be mustered
+# elsewhere). It counts while the holder is not fallen and its loyalty is at least subs.toml [loyalty] office_min; a holder
+# that falls (or leaves the roster, or whose owner leaves the nation) empties the office with an urgent `office` line for
+# every member and a #world-news line. Effects are rebates and small bonuses only, never a new faucet (§5.10).
+# Fields: id, title, canon (who held it in canon: flavour for the appointment line), and the effect knobs it carries:
+#   retinue      awake subordinates for the holder's owner (subs.toml [caps] retinue_general)
+#   lead         the battle LEAD factor applies to a force the holder fights in (battle.toml [cp] lead)
+#   muster       the holder's owner's subordinates count x this in a muster (SO-W1, Wave 3b)
+#   upkeep       the weekly upkeep bill x this (nations.js)
+#   regency      the away factor of production while nobody is online (CL3; 0.8 without a Steward)
+#   nation_coffer  the share of a nation-market sale its coffer keeps (EP6, market/market.js hook)
+#   band         canon markets serve members this many reputation bands better (market/shop.js)
+#   intel        intel reports bought by members cost x this (SO-I1)
+#   merit        Public Works merit of members x this (economy/merit.js)
+#   charter      Road Charter cost x this and lay speed x charter_speed (EP3, Wave 3b: TtlOffice.effect hook)
+#   commissions  extra artificer commissions per day for members (artifice, later)
+#   blessing     the weekly blessing roll's chance; a blessed nation's members regenerate inside their own claims for
+#                blessing_days
+[[office]]
+id = "general"
+title = "General"
+canon = "Benimaru"
+retinue = 6
+lead = true
+muster = 1.5
+
+[[office]]
+id = "steward"
+title = "Steward"
+canon = "Rigurd"
+upkeep = 0.9
+regency = 1.0
+nation_coffer = 0.5
+
+[[office]]
+id = "envoy"
+title = "Envoy"
+canon = "Souei"
+band = 1
+intel = 0.75
+
+[[office]]
+id = "builder"
+title = "Builder"
+canon = "Geld"
+merit = 1.2
+charter = 0.9
+charter_speed = 1.25
+
+[[office]]
+id = "smith"
+title = "Smith"
+canon = "Kurobe"
+commissions = 1
+
+[[office]]
+id = "priestess"
+title = "Priestess"
+canon = "Shuna"
+blessing = 0.5
+blessing_days = 7

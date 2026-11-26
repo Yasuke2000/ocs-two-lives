@@ -9,6 +9,8 @@ story = "1572396134649954310"          # sdlink EVENT channel (CUSTOM messages l
 leaderboard = "1572401380361240578"    # one message, edited in place (discord/hall.js)
 feedback = "1572396138865230004"       # #ideas-and-feedback (?bugreport)
 staff = "1572376593744269503"          # #server-log (staff-only; ops notices and staff ?commands; renamed from #logging-and-server-notifactions, same id)
+world_news = ""                        # #world-news (SO-E2: treaties, wars, recognition, council, the Sunday gazette); empty = not created yet
+rumours = ""                           # #rumours (SO-I2: the rumour mill, Laplace sightings); empty = not created yet
 
 # Roles the bot manages (discord/roles.js). The bot's own role must sit ABOVE all of these in
 # Server Settings → Roles, or Discord refuses the change (logged once as "[ttl] discord roles: ...").
@@ -35,3 +37,25 @@ awaken_ticks = 100                     # Great Sage awakenings poll (True Hero /
 nation_roles = 20                      # oldest charters first; a dissolved nation frees its slot
 recap_lines = 8                        # entries per section in the weekly recap
 top_lines = 5                          # entries per section in the leaderboard and /ttl top
+
+# News feeds (discord/news.js TtlNews, discord/gazette.js, world/rumours.js). Discord is a news feed only (ER8): no Discord
+# command changes game state. Every post is logged "[ttl] news <channel>: <text>" whether or not it reached Discord.
+[news]
+# While a channel id above is empty, its posts go to this channel instead ("" = in game and the log only).
+fallback = { world_news = "story", rumours = "" }
+log_size = 50                          # posts kept in server persistentData ttl.news.log
+# Templates for TtlNews.kind(server, kind, vars) on #world-news; {a} {b} are nations, {what} free text. Never a player name
+# in rumours; news may name nations.
+[news.kinds]
+treaty = "A treaty was signed: **{a}** and **{b}** agree to {what}."
+treaty_broken = "The treaty between **{a}** and **{b}** is broken."
+war = "**{a}** has declared war on **{b}**."
+peace = "**{a}** and **{b}** have made peace."
+recognition = "The world recognises **{a}** as a {what}."
+council = "The council has decided: {what}."
+naming = "In **{a}**, a subordinate received a name: {what}."
+
+# The Sunday gazette on #world-news (discord/gazette.js), posted with the Hall of Souls recap ([timing] recap_weekday/hour).
+[gazette]
+title = "The Jura Gazette"
+max_nations = 8                        # nations listed, richest treasury first

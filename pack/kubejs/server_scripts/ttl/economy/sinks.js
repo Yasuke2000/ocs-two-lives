@@ -290,6 +290,7 @@ const TtlEcon = {
     this.save(server, data)
     var by = Object.keys(data.by).sort().map(k => `${k}=${data.by[k]}`).join(' ') || 'nothing yet'
     var out = [`week ${data.week}: ${this.line(data)}`, `by reason: ${by}`]
+    if (typeof TtlMarket !== 'undefined') try { out.push(TtlMarket.econLine(server)) } catch (e) { console.error(`[ttl] econ: markets line failed: ${e}`) } // EP2
     data.hist.slice().reverse().forEach(h => out.push(`week ${h.week}: faucet ${h.faucet}, sink ${h.sink}`))
     return out
   }

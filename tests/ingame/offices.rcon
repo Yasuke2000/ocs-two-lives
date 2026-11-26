@@ -1,0 +1,107 @@
+# Nation offices (SO-S1: nations/offices.js, +lines nations.js (upkeep, info), market/shop.js (the Envoy's band),
+# economy/merit.js, market/market.js (EP6 hook), subs/subs.js (the General's retinue), battle/battle.js (LEAD);
+# design/data/nations.toml [[office]], subs.toml [loyalty] office_min). A real nation on the Wave 0 probe platform:
+# TtlBotOffA (owner) and TtlBotOffB, one claimed chunk under A (upkeep 1 silver a chunk and week). Rosters are stowed fixture
+# records (`ttl sub test fake`): A's Rigurdo (loyalty 60), Envoyo (60) and Lowloy (20); B's Shadowfang (a direwolf, CP 388).
+# Roster #1 of A as Steward: upkeep x0.9 (10 -> 9 bronze); the office is its post (GR3). Loyalty under 25: refused, and a
+# holder that drops under it gives no effect. B's direwolf as General: B may keep 6 awake, and a battle it fights in is led
+# (LEAD 1.10: bandit_camp_5 at 12% -> 14%). The Envoy: every member one band better at canon markets. The Steward falls:
+# the office is empty, an urgent `office` line for the members and a #world-news line.
+# Expect in the log: "[ttl] offices: Rigurdo has been appointed Steward of TtlBotOffice.", "[ttl] offices: appointment
+# refused: Lowloy refuses: its loyalty (20) is below 25.", "[ttl] offices: TtlBotOffice has lost its Steward: Rigurdo has
+# fallen.", "[ttl] news world_news: TtlBotOffice has lost its Steward".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotOffA
+ttlbot spawn TtlBotOffB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotOffA drop
+ttl nation test TtlBotOffB leaveparty
+ttl nation test TtlBotOffA leaveparty
+ttl nation test TtlBotOffA life2
+ttl nation test TtlBotOffB life2
+ttl away test TtlBotOffA reset
+ttl away test TtlBotOffB reset
+ttl battle test reset
+ttl sub test TtlBotOffA fast on
+clear TtlBotOffA
+execute in minecraft:overworld run tp TtlBotOffA 2 150 -2995
+execute in minecraft:overworld run tp TtlBotOffB 3 150 -2995
+ttl as TtlBotOffA ftbteams party create TtlBotOffParty
+ttl as TtlBotOffA ftbteams party invite TtlBotOffB
+ttl as TtlBotOffB ftbteams party join TtlBotOffA
+ttl nation test TtlBotOffA boss1
+ttl econ give TtlBotOffA 5000
+ttl nation expect TtlBotOffA try_found_TtlBotOffice ok
+execute as TtlBotOffA at TtlBotOffA run ftbchunks claim
+ttl nation expect TtlBotOffA claims 1
+ttl econ give TtlBotOffA 300
+execute as TtlBotOffA run ttl nation deposit gold 1
+ttl nation expect TtlBotOffA treasury 100
+ttl sub test TtlBotOffA wipe
+ttl sub test TtlBotOffB wipe
+ttl sub test TtlBotOffA fake Rigurdo tensura:goblin 20 3 2 1200 1 60 infantry
+ttl sub test TtlBotOffA fake Envoyo tensura:goblin 14 1 0 800 1 60 infantry
+ttl sub test TtlBotOffA fake Lowloy tensura:goblin 12 1 0 700 1 20 infantry
+ttl sub test TtlBotOffB fake Shadowfang tensura:direwolf 45 8 0 9875 2 80 beast
+ttl nation office expect TtlBotOffA steward none
+ttl nation office expect TtlBotOffA effect upkeep none
+# The Steward: roster #1, its post; upkeep x0.9.
+ttl nation office test TtlBotOffA appoint steward TtlBotOffA first
+ttl nation office expect TtlBotOffA steward Rigurdo
+ttl nation office expect TtlBotOffA counts steward yes
+ttl sub expect TtlBotOffA post first office:steward
+ttl nation office expect TtlBotOffA effect upkeep 0.9
+ttl nation test TtlBotOffA upkeep
+ttl nation expect TtlBotOffA treasury 91
+execute as TtlBotOffA run ttl nation info
+execute as TtlBotOffA run ttl nation office
+# Loyalty under office_min: refused; a holder under it has no effect.
+ttl nation office expect TtlBotOffA tryappoint envoy TtlBotOffA last refused
+ttl sub test TtlBotOffA loy first 20
+ttl nation office expect TtlBotOffA counts steward no
+ttl nation office expect TtlBotOffA effect upkeep none
+ttl sub test TtlBotOffA loy first 60
+ttl nation office expect TtlBotOffA counts steward yes
+# The General: a member's subordinate; its owner keeps 6 awake, and the battle it fights in is led.
+ttl battle expect TtlBotOffB preview bandit_camp_5 12
+ttl nation office test TtlBotOffA appoint general TtlBotOffB first
+ttl nation office expect TtlBotOffA general Shadowfang
+ttl nation office expect TtlBotOffB retinue 6
+ttl nation office expect TtlBotOffA retinue 4
+ttl battle expect TtlBotOffB preview bandit_camp_5 14
+ttl nation office test TtlBotOffA dismiss general
+ttl nation office expect TtlBotOffA general none
+ttl sub expect TtlBotOffB post first retinue
+ttl battle expect TtlBotOffB preview bandit_camp_5 12
+# The Envoy: every member one band better at canon markets.
+ttl nation office test TtlBotOffA appoint envoy TtlBotOffA @2
+ttl nation office expect TtlBotOffB member band 1
+# The Steward falls: the office is empty, an urgent line for every member, a news line.
+ttl away test TtlBotOffA reset
+ttl away test TtlBotOffB reset
+ttl sub test TtlBotOffA fall first
+ttl nation office expect TtlBotOffA steward none
+ttl nation office expect TtlBotOffA effect upkeep none
+ttl sub expect TtlBotOffA post first none
+ttl away expect TtlBotOffA lines office 1
+ttl away expect TtlBotOffB lines office 1
+ttl news expect world_news lost its Steward
+ttl nation office expect TtlBotOffA envoy Envoyo
+# Clean up.
+execute as TtlBotOffA at TtlBotOffA run ftbchunks unclaim
+ttl sub test TtlBotOffA wipe
+ttl sub test TtlBotOffB wipe
+ttl sub test TtlBotOffA fast off
+ttl battle test reset
+ttl away test TtlBotOffA reset
+ttl away test TtlBotOffB reset
+ttl nation test TtlBotOffA drop
+ttl nation test TtlBotOffB leaveparty
+ttl nation test TtlBotOffA leaveparty
+clear TtlBotOffA
+ttl probe cleanup
+ttlbot remove TtlBotOffA
+ttlbot remove TtlBotOffB
+ttlbot remove TtlBotProbe

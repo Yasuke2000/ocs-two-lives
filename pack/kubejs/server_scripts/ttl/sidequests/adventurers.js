@@ -195,10 +195,18 @@ const TtlAdventurers = {
   }
 }
 
-ServerEvents.loaded(event => {
+// The loop starts on the first tick after a (re)load, with a stamp so the older loop stops (a /reload does not fire
+// ServerEvents.loaded; bosses/boss.js, 25/11). Loops started by scripts from before this change have no stamp and run
+// until the next restart.
+ServerEvents.tick(event => {
+  if (TtlAdventurers.started) return
+  TtlAdventurers.started = true
   var server = event.server
+  var stamp = String(Date.now())
+  server.persistentData.putString('ttl.adventurers.loop', stamp)
   var every = Math.max(100, Number(TtlAdventurers.conf().check_ticks))
   var loop = () => server.scheduleInTicks(every, () => {
+    if (String(server.persistentData.getString('ttl.adventurers.loop')) !== stamp) return
     try {
       // `ttl adventurers hold <s>` (test hook): no ambient spawns until then, so a test counts only its own populate calls.
       var held = Number(server.persistentData.getLong('ttl.adventurers.hold')) > Date.now()

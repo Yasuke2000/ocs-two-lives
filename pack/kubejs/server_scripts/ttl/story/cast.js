@@ -231,8 +231,10 @@ const TtlCast = {
   },
 
   // What tools/gen_npcs.py writes into the kind's preset: `skin` when it names a texture, else ttl:textures/entity/npc/<id>.png
-  // (every Easy NPC kind of npcs.toml has its own PNG, PR #53).
+  // when that PNG exists (the cast kinds have one, PR #53), else no SkinData (the shopkeepers wear a built-in variant).
+  // tools/gen_data.py works it out as the kind's `texture` ('' = none).
   skinWanted(kind) {
+    if (kind.texture !== undefined) return String(kind.texture)
     var skin = String(kind.skin || '')
     return skin.indexOf(':') > 0 ? skin : `ttl:textures/entity/npc/${kind.id}.png`
   },
@@ -265,7 +267,8 @@ ItemEvents.entityInteracted(event => {
   try {
     var target = event.target
     var player = event.entity
-    if (target && player && TtlCast.talkOf(target)) {
+    if (target && player && typeof TtlShop !== 'undefined' && TtlShop.onClick(player, target, String(event.hand))) handled = true // EP1: ttl.shop.<id>
+    else if (target && player && TtlCast.talkOf(target)) {
       var sneak = false
       try {
         sneak = !!player.isCrouching()

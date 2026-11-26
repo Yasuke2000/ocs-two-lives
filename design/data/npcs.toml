@@ -505,6 +505,36 @@ statue = "tensura:kirara_mizutani"
 talk = "kirara"
 description = "Kirara Mizutani, a summoned otherworlder in Falmuth's service."
 
+# Shopkeepers (EP1, market/shop.js; ECONOMY_POLITICS_DESIGN §4.1). `shop = "<shops.toml shop id>"`: the preset greets with
+# story.toml [shop.greeting] and has "Browse wares" (`/ttl shop open <shop>`). Generic looks, no canon character (rule R1).
+# A shop's reach check counts the spot tag (ttl.npc.<kind>) of every kind with that shop.
+[[kind]]
+id = "shop_blumund_general"
+name = "Blumund Grocer"
+name_color = "#E67E22"
+skin = "FARMER_01"
+shop = "blumund_general"
+description = "The general store on Blumund's market square: provisions, adventurer gear, maps, low potions."
+dialog = { title = "Blumund General Store", browse = "Browse wares", leave = "Goodbye" }
+
+[[kind]]
+id = "shop_dwargo_smith"
+name = "Dwargo Weaponsmith"
+name_color = "#95A5A6"
+skin = "KNIGHT_02"
+shop = "dwargo_smith"
+description = "A weaponsmith's stall in Dwargo: blades, crystals and gear schematics."
+dialog = { title = "Dwargo Weaponsmith", browse = "Browse wares", leave = "Goodbye" }
+
+[[kind]]
+id = "shop_englassia_books"
+name = "Academy Bookseller"
+name_color = "#8E44AD"
+skin = "PROFESSOR_01"
+shop = "englassia_books"
+description = "The bookseller of Englassia's academy: inks, spell books, scrolls and potions."
+dialog = { title = "Academy Bookseller", browse = "Browse wares", leave = "Goodbye" }
+
 # ---------------------------------------------------------------------------------------------------------------------
 # Cast spots. Blueprint coordinates, y = the walking layer (the block layer the NPC stands in). Tempest offsets are blueprint
 # coordinates minus the arrival point (45, 5, 57). Every build / Tempest spot was checked against its structure file (--spots).
@@ -981,3 +1011,50 @@ id = "gobta"
 tag = "ttl_tempest_resident"
 name = "Gobta"
 talk = "gobta"
+
+# Shopkeepers (EP1). Blumund: behind the counter of the first market stall east of the fountain (blueprints/blumund.py
+# market(): stall corner (69, 57), facing south, counter z 59). Englassia: in the academy's main hall (x 45-83, z 9-27,
+# walk y 5) by the west wall shelves. Dwargo: TtlDwargon places Dwargon without a design/builds file, so its keeper needs an
+# absolute spot checked in a world where Dwargon stands; on the own world (24/11) the Dwargon anchors are still open snowy
+# slopes (bridge read at kaijin_smithy y 195-201), so the dwargo_smith kind has no spot yet (WAVE_PROGRESS.md, EP1).
+[[spot]]
+id = "shop_blumund_general"
+kind = "shop_blumund_general"
+tag = "ttl.npc.shop_blumund_general"
+enabled = true
+dim = "minecraft:overworld"
+anchor = "build"
+build = "blumund"
+x = 71
+y = 5
+z = 58
+yaw = 0
+
+# The Dwargo weaponsmith (EP1 follow-up, Wave 2): inside the hand-built Dwargon cavern city (receipts dwargon.json /
+# dwargo.json), on the stone-brick strip in front of Kaijin's former smithy (anvil 766 151 -1471), facing east onto the main
+# street (polished andesite, x 777-783). World coordinates: Dwargon is not a design/builds blueprint. Floor 773 150 -1470 is
+# stone bricks, 151-152 air (read through the build bridge 25/11/2026); no block of the build is changed.
+[[spot]]
+id = "shop_dwargo_smith"
+kind = "shop_dwargo_smith"
+tag = "ttl.npc.shop_dwargo_smith"
+enabled = true
+dim = "minecraft:overworld"
+anchor = "world"
+x = 773
+y = 151
+z = -1470
+yaw = -90
+
+[[spot]]
+id = "shop_englassia_books"
+kind = "shop_englassia_books"
+tag = "ttl.npc.shop_englassia_books"
+enabled = true
+dim = "minecraft:overworld"
+anchor = "build"
+build = "englassia"
+x = 47
+y = 5
+z = 18
+yaw = -90

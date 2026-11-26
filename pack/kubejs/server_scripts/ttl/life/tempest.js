@@ -363,6 +363,7 @@ const TtlTempest = {
 
 ServerEvents.loaded(event => {
   var server = event.server
+  if (TtlOwnWorld.skip(server, 'Tempest')) return
   if (server.persistentData.getInt('ttl.tempest.version') === TTL_TEMPEST_VERSION) return
   TtlTempest.schedule(server)
 })

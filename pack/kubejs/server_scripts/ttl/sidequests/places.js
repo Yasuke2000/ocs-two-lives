@@ -2,7 +2,8 @@
 // Side content, shared helpers (design/data/sidequests.toml -> TtlData.sidequests): where a [[place]] is in the world, the
 // canon-continent test (rule R11) and spawning / finding / removing the Easy NPCs of the side content.
 //
-//   TtlSidePlaces.resolve(server, id|place, offset, flat)  {dim, x, y, z} or null while its anchor is not placed;
+//   TtlSidePlaces.resolve(server, id|place, offset, flat)  {dim, x, y, z} or null while its anchor is not placed (on an
+//                                     own world: the place's registered spot, design/data/own/spots.toml, when it has one);
 //                                     offset = [x, y, z] in the place's own anchor (an inn), flat = skip the surface lookup
 //   TtlSidePlaces.onContinent(x, z)   TtlWorld.onContinent when the world package is loaded, else the canon grid's owner
 //                                     cell (the same test, world-state.md §2.0); true when no grid can be read
@@ -99,6 +100,13 @@ const TtlSidePlaces = {
   resolve(server, ref, offset, flat) {
     var p = typeof ref === 'string' ? this.get(ref) : ref
     if (!p) return null
+    // The own world: a place registered in design/data/own/spots.toml (life/own_spots.js) is a fixed spot there, its inn
+    // (offset = the place's own `inn`) too; a place without one falls back to the lookup below (world/landmark anchors).
+    if (typeof TtlOwnSpots !== 'undefined' && TtlOwnSpots.on(server)) {
+      var isInn = !!(offset && p.inn && (offset === p.inn || JSON.stringify(offset.map(Number)) === JSON.stringify(p.inn.map(Number))))
+      var own = isInn ? (TtlOwnSpots.inn(server, p.id) || TtlOwnSpots.place(server, p.id)) : (offset ? null : TtlOwnSpots.place(server, p.id))
+      if (own) return { dim: own.dim, x: own.x, y: own.y, z: own.z, surface: false }
+    }
     var dim = this.OVERWORLD
     var o = offset || [Number(p.x || 0), Number(p.y || 0), Number(p.z || 0)]
     var pd = server.persistentData

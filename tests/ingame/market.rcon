@@ -1,0 +1,76 @@
+# Living markets (EP2: market/market.js, +lines in shop.js, guild.js, merit.js, enemies.js, sinks.js, gazette.js,
+# rumours.js; data design/data/market.toml). On the Wave 0 probe platform (x 0, y 150, z -3000, open sea) with stand-in
+# keepers. Numbers pin market.toml / shops.toml: low_potion 20 at P 100; at P 40 x (1 + 0.4 x 60 / 100) = 1.24 -> 25;
+# full_potion is tier 3 (prosperity >= 100); 2,000 bronze spent -> + 3 x ln(21) = +9.1 on Market Day; bread4 4 x 0.8 (Blumund speciality) = 3, x 1.5
+# (famine) = 4.8 -> 5. Every market goes back to P 100 at the end.
+# Expect in the log: "[ttl] market: Market Day (fire): blumund 100->109.1", "[ttl] market: TtlBotProbe sold iron_sword to
+# blumund for 50 bronze (coffer 50)", "[ttl] market: event famine at blumund".
+ttlbot spawn TtlBotProbe
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl guild test TtlBotProbe life2
+ttl guild reset TtlBotProbe
+ttl shop reset TtlBotProbe
+ttl rep set TtlBotProbe blumund 0
+clear TtlBotProbe
+ttl market event end famine
+ttl market set blumund prosperity 100
+ttl market set dwargo prosperity 100
+ttl market set englassia prosperity 100
+ttl shop restock
+ttl shop test TtlBotProbe keeper blumund_general
+ttl shop test TtlBotProbe keeper englassia_books
+# Prosperity drives the price and the tier gates.
+ttl shop expect TtlBotProbe price blumund_general:low_potion 20
+ttl market set blumund prosperity 40
+ttl market expect blumund band Desperate
+ttl shop expect TtlBotProbe price blumund_general:low_potion 25
+ttl guild test TtlBotProbe points_140
+ttl shop expect TtlBotProbe refused englassia_books:full_potion no
+ttl market set englassia prosperity 40
+ttl shop expect TtlBotProbe refused englassia_books:full_potion yes
+ttl market set englassia prosperity 100
+ttl market set blumund prosperity 100
+# Trade raises P on Market Day.
+ttl market test sold blumund 2000
+ttl events fire market_day
+ttl market expect blumund prosperity_min 105
+ttl market expect blumund prosperity_max 112
+ttl market expect englassia prosperity 100
+ttl market expect blumund wants 3
+# Sell to the city: paid from the coffer, refused when it is empty.
+ttl market set blumund prosperity 100
+ttl market set blumund coffer 100
+ttl market test want blumund iron_sword 50
+ttl econ give TtlBotProbe 100
+give TtlBotProbe minecraft:iron_sword 2
+execute as TtlBotProbe run ttl shop sell blumund_general test
+ttl econ expect TtlBotProbe balance 150
+ttl market expect blumund coffer 50
+ttl market set blumund coffer 0
+execute as TtlBotProbe run ttl shop sell blumund_general test
+ttl econ expect TtlBotProbe balance 150
+execute if items entity TtlBotProbe container.* minecraft:iron_sword
+# Market events change prices.
+ttl shop expect TtlBotProbe price blumund_general:bread4 3
+ttl market event famine blumund
+ttl market expect blumund event famine yes
+ttl shop expect TtlBotProbe price blumund_general:bread4 5
+ttl market event end famine
+ttl shop expect TtlBotProbe price blumund_general:bread4 3
+# The econ report has a markets line, the gazette a market section (to the log).
+ttl econ
+ttl gazette preview
+ttl market log
+# Back to the start.
+ttl market set blumund prosperity 100
+ttl market set dwargo prosperity 100
+ttl market set englassia prosperity 100
+ttl shop test TtlBotProbe nokeeper
+ttl shop reset TtlBotProbe
+ttl shop restock
+ttl guild reset TtlBotProbe
+clear TtlBotProbe
+ttl probe cleanup
+ttlbot remove TtlBotProbe

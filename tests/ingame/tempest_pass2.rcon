@@ -3,5 +3,8 @@
 # `expect passes 2` fails when Tempest was placed by a script without the second pass (the TTL_TEMPEST_VERSION bump places it
 # again). `expect crops 100`: the village field holds 120 crops (32 wheat, 32 carrots, 32 potatoes, 24 beetroots);
 # before the second pass tools/verify_build.py found them all popped (wheat -> air ...).
+# Own world: Tempest is the hand-built handover village at (0, 70, 0), the placer is off (life/own_world.js), so there is
+# no slab pass to check (@placers).
+@placers
 ttl tempest expect passes 2
 ttl tempest expect crops 100

@@ -323,3 +323,156 @@ ServerEvents.commandRegistry(event => {
       .then(Commands.literal('expect').requires(ops)
         .then(Commands.argument('what', Arguments.GREEDY_STRING.create(event)).executes(logged(expect))))))
 })
+
+// The tick spine and the away ledger (GD-A1: world/day.js, world/away.js; GRAND_DESIGN §2). Ops only.
+//   /ttl day [status]                        clock, steps, last run ("day done steps=N failed=F"), timers
+//   /ttl day run                             run every world_day step now (does not use up today's scheduled run)
+//   /ttl day tick                            one clock pass now (due runs with the catch-up cap, due timers)
+//   /ttl day timer list | finish <id> | cancel <id> | test <id> <seconds>   timers; `test` starts a logging test timer
+//   /ttl day test missed <n>                 test hook: the stored last run moves n days back (the clock never moves)
+//   /ttl day expect <what> <value>           steps <n> · failed <n> · why <why> · catchup <n> · timers <n> · timer <id> <yes|no>
+//   /ttl away note <player> <kind> <key> <bronze>   test hook: one line of <kind> and <bronze> into the purse
+//   /ttl away test <player> reset | offline <hours>  test hooks: forget the soul's ledger / it was last seen <hours> ago
+//   /ttl away expect <player> <field> [arg] <value>  lines [kind] · unread · purse · factor · count <kind>
+ServerEvents.commandRegistry(event => {
+  var { commands: Commands, arguments: Arguments } = event
+  var logged = fn => ctx => {
+    try {
+      return fn(ctx)
+    } catch (e) {
+      console.error(`[ttl] day/away command failed: ${e}`)
+      ctx.source.sendSystemMessage(Text.red(`ttl: ${e}`))
+      return 0
+    }
+  }
+  var say = (ctx, line) => ctx.source.sendSystemMessage(Text.of(line))
+  var str = (ctx, name) => String(Arguments.STRING.getResult(ctx, name))
+  var num = (ctx, name) => Number(Arguments.INTEGER.getResult(ctx, name))
+  var who = ctx => Arguments.PLAYER.getResult(ctx, 'target')
+  var server = ctx => ctx.source.getServer()
+  var ops = src => src.hasPermission(2)
+  var playerArg = () => Commands.argument('target', Arguments.PLAYER.create(event))
+  var strArg = name => Commands.argument(name, Arguments.STRING.create(event))
+  var intArg = name => Commands.argument(name, Arguments.INTEGER.create(event))
+  var greedy = name => Commands.argument(name, Arguments.GREEDY_STRING.create(event))
+
+  var status = ctx => {
+    TtlDay.lines(server(ctx)).forEach(l => say(ctx, l))
+    return 1
+  }
+
+  var dayExpect = ctx => {
+    var s = server(ctx)
+    var parts = String(Arguments.GREEDY_STRING.getResult(ctx, 'what')).trim().split(/\s+/)
+    var st = TtlDay.state(s)
+    var last = st.runs[st.runs.length - 1] || {}
+    var timers = TtlDay.timers(s)
+    var got
+    var want = parts[parts.length - 1]
+    if (parts[0] === 'steps') got = String(last.steps === undefined ? -1 : last.steps)
+    else if (parts[0] === 'failed') got = String(last.failed === undefined ? -1 : last.failed)
+    else if (parts[0] === 'why') got = String(last.why || 'none')
+    else if (parts[0] === 'catchup') got = String(st.catchup ? st.catchup.n : 0)
+    else if (parts[0] === 'timers') got = String(Object.keys(timers).length)
+    else if (parts[0] === 'timer' && parts.length === 3) got = timers[parts[1]] ? 'yes' : 'no'
+    else throw 'day expect: steps|failed|why|catchup|timers <value> or timer <id> <yes|no>'
+    if (got !== want) throw `day: expected ${parts.slice(0, -1).join(' ')} = ${want}, got ${got}`
+    say(ctx, `day: ${parts.join(' ')} as expected`)
+    return 1
+  }
+
+  var awayExpect = ctx => {
+    var p = who(ctx)
+    var parts = String(Arguments.GREEDY_STRING.getResult(ctx, 'what')).trim().split(/\s+/)
+    var want = parts[parts.length - 1]
+    var got = TtlAway.fact(server(ctx), TtlLife.uuid(p), parts[0], parts.length > 2 ? parts[1] : '')
+    if (parts[0] === 'factor') want = String(Number(want))
+    if (got !== want) throw `away ${p.username}: expected ${parts.slice(0, -1).join(' ')} = ${want}, got ${got}`
+    say(ctx, `away ${p.username}: ${parts.join(' ')} as expected`)
+    return 1
+  }
+
+  var dayRun = ctx => {
+    var r = TtlDay.run(server(ctx), TtlDay.index(Date.now()), 'ops')
+    say(ctx, `day done steps=${r.steps} broken=${r.failed}`)
+    return 1
+  }
+  var dayTick = ctx => {
+    TtlDay.tick(server(ctx))
+    say(ctx, 'day: clock pass done')
+    return 1
+  }
+  var timerList = ctx => {
+    var t = TtlDay.timers(server(ctx))
+    Object.keys(t).forEach(id => say(ctx, `${id}: ${t[id].k}, due ${new Date(t[id].s + t[id].d).toISOString().slice(0, 16)} UTC`))
+    if (!Object.keys(t).length) say(ctx, 'no timers')
+    return 1
+  }
+  var timerFinish = ctx => {
+    if (!TtlDay.finish(server(ctx), str(ctx, 'id'), 'ops')) throw `no timer ${str(ctx, 'id')}`
+    say(ctx, `day: timer ${str(ctx, 'id')} finished`)
+    return 1
+  }
+  var timerCancel = ctx => {
+    if (!TtlDay.cancel(server(ctx), str(ctx, 'id'))) throw `no timer ${str(ctx, 'id')}`
+    say(ctx, `day: timer ${str(ctx, 'id')} cancelled`)
+    return 1
+  }
+  var timerTest = ctx => {
+    TtlDay.timer(server(ctx), str(ctx, 'id'), Date.now(), num(ctx, 'seconds') * 1000, 'test', { by: 'ops' })
+    say(ctx, `day: test timer ${str(ctx, 'id')} due in ${num(ctx, 'seconds')} s`)
+    return 1
+  }
+  var testMissed = ctx => {
+    var s = server(ctx)
+    var st = TtlDay.state(s)
+    st.last = TtlDay.index(Date.now()) - num(ctx, 'n')
+    delete st.catchup
+    TtlDay.write(s, TtlDay.KEY, st)
+    console.info(`[ttl] day: test hook, last run moved to day ${st.last}`)
+    say(ctx, `day: last run is now day ${st.last}`)
+    return 1
+  }
+  var awayNote = ctx => {
+    var s = server(ctx)
+    var p = who(ctx)
+    var id = TtlLife.uuid(p)
+    var kind = str(ctx, 'kind')
+    var key = str(ctx, 'key')
+    var bronze = num(ctx, 'bronze')
+    TtlAway.note(s, id, kind, { name: 'A test courier', place: key, what: `test line ${key}` }, { coins: bronze, key: key })
+    if (bronze > 0) TtlAway.purse(s, id, bronze, `away:${kind}`)
+    say(ctx, `away: noted ${kind} for ${p.username}`)
+    return 1
+  }
+  var awayReset = ctx => {
+    TtlAway.testReset(server(ctx), TtlLife.uuid(who(ctx)))
+    say(ctx, `away: ${who(ctx).username} forgotten`)
+    return 1
+  }
+  var awayOffline = ctx => {
+    TtlAway.testOffline(server(ctx), TtlLife.uuid(who(ctx)), num(ctx, 'hours'))
+    say(ctx, `away: ${who(ctx).username} last seen ${num(ctx, 'hours')} h ago`)
+    return 1
+  }
+
+  event.register(Commands.literal('ttl')
+    .then(Commands.literal('day').requires(ops)
+      .executes(logged(status))
+      .then(Commands.literal('status').executes(logged(status)))
+      .then(Commands.literal('run').executes(logged(dayRun)))
+      .then(Commands.literal('tick').executes(logged(dayTick)))
+      .then(Commands.literal('timer')
+        .then(Commands.literal('list').executes(logged(timerList)))
+        .then(Commands.literal('finish').then(strArg('id').executes(logged(timerFinish))))
+        .then(Commands.literal('cancel').then(strArg('id').executes(logged(timerCancel))))
+        .then(Commands.literal('test').then(strArg('id').then(intArg('seconds').executes(logged(timerTest))))))
+      .then(Commands.literal('test').then(Commands.literal('missed').then(intArg('n').executes(logged(testMissed)))))
+      .then(Commands.literal('expect').then(greedy('what').executes(logged(dayExpect)))))
+    .then(Commands.literal('away').requires(ops)
+      .then(Commands.literal('note').then(playerArg().then(strArg('kind').then(strArg('key').then(intArg('bronze').executes(logged(awayNote)))))))
+      .then(Commands.literal('test').then(playerArg()
+        .then(Commands.literal('reset').executes(logged(awayReset)))
+        .then(Commands.literal('offline').then(intArg('hours').executes(logged(awayOffline))))))
+      .then(Commands.literal('expect').then(playerArg().then(greedy('what').executes(logged(awayExpect)))))))
+})

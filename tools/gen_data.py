@@ -1331,9 +1331,9 @@ def check_arrival(arrival: dict) -> None:
     for key, top in (("search", 48), ("version", 1_000_000)):
         if not isinstance(spot.get(key), int) or isinstance(spot.get(key), bool) or not 0 <= spot[key] <= top or (key == "version" and spot[key] < 1):
             raise SystemExit(f"arrival.toml: life2.{key} must be a whole number" + (" from 0 to 48" if key == "search" else " from 1"))
-    x0, z0, x1, z1 = json.loads(CANON.read_text(encoding="utf-8"))["lerfing"]["inner"]
+    x0, z0, x1, z1 = map_box(json.loads(CANON.read_text(encoding="utf-8")))
     if not (x0 <= spot["x"] < x1 and z0 <= spot["z"] < z1):
-        raise SystemExit(f"arrival.toml: life2 x/z ({spot['x']}, {spot['z']}) lies outside Lerfing's map {x0}..{x1} x {z0}..{z1}")
+        raise SystemExit(f"arrival.toml: life2 x/z ({spot['x']}, {spot['z']}) lies outside the map {x0}..{x1} x {z0}..{z1}")
     at = anchor_table().get("arrival")
     if at and (spot["x"], spot["z"]) != (at["x"], at["z"]):
         raise SystemExit(f"arrival.toml: life2 must stand on the anchors.toml arrival ({at['x']}, {at['z']}): "
@@ -1418,13 +1418,26 @@ def anchor_rows(table: dict) -> dict:
     return {k: dict(v, id=k) for k, v in table.items() if k != "keepout" and isinstance(v, dict)}
 
 
+def map_box(canon: dict) -> tuple[int, int, int, int]:
+    """(x0, z0, x1, z1) every anchor and the Life 2 arrival must lie in. Lerfing's map: canon_regions.json
+    `lerfing.inner`. The own world (R2, tools/world/build.py) has no Lerfing import and drops that key: its design box
+    from pack/config/ttl/world/index.json is the map then, as tools/gen_map.py renders it."""
+    if "lerfing" in canon:
+        return tuple(canon["lerfing"]["inner"])
+    own = ROOT / "pack" / "config" / "ttl" / "world" / "index.json"
+    if not own.is_file():
+        raise SystemExit("canon_regions.json has no lerfing.inner and pack/config/ttl/world/index.json is missing: no map box")
+    box = json.loads(own.read_text(encoding="utf-8"))["box"]
+    return box["x0"], box["z0"], box["x1"], box["z1"]
+
+
 def check_anchors(anchors: dict) -> None:
     # design/data/anchors.toml: every canon place in Lerfing's coordinates (design/architecture/lerfing-import.md §3.5),
     # the table builds, landmarks, NPC spots, bosses, quests and tests translate from. tests/test_lerfing_anchors.py
     # adds the land-mask and nearest-owner checks.
     canon = json.loads(CANON.read_text(encoding="utf-8"))
     letters = set(canon["regions"])
-    ix0, iz0, ix1, iz1 = canon["lerfing"]["inner"]
+    ix0, iz0, ix1, iz1 = map_box(canon)
     landmark_at = {lm["name"]: tuple(lm["at"]) for lm in canon["landmarks"]}
     lm_names = {lm["name"] for lm in tomllib.loads((SOURCES / "landmarks.toml").read_text(encoding="utf-8")).get("landmark", [])}
     builds = {p.stem for p in BUILDS.glob("*.toml") if not p.name.startswith("_")}
@@ -1452,7 +1465,7 @@ def check_anchors(anchors: dict) -> None:
             # y: the site's walking level, written by tools/world/build.py from the own-world rasters
             raise SystemExit(f"{where}: y must be an integer -64..319")
         if not (ix0 <= a["x"] < ix1 and iz0 <= a["z"] < iz1):
-            raise SystemExit(f"{where}: ({a['x']}, {a['z']}) lies outside Lerfing's inner tiles {ix0}..{ix1} x {iz0}..{iz1}")
+            raise SystemExit(f"{where}: ({a['x']}, {a['z']}) lies outside the map {ix0}..{ix1} x {iz0}..{iz1}")
         if not str(a.get("name", "")).strip():
             raise SystemExit(f"{where}: name is missing")
         if "title" in a and not str(a["title"]).strip():
@@ -2539,6 +2552,587 @@ def check_domains(fac: dict, data: dict, builds: list[dict]) -> None:
                 raise SystemExit(f"{where}: throne roads must be a non-empty subset of world.toml [rule] modes ({', '.join(sorted(modes))})")
 
 
+AWAY_GROUPS = {"nation", "legion", "realm", "world"}
+
+
+def check_away(away: dict, story: dict | None) -> None:
+    # world/day.js, away.js, report.js read these by name (GRAND_DESIGN §2); a typo would silently use the default.
+    where = "away.toml"
+    day = away.get("day", {})
+    if not is_int(day.get("utc_hour")) or not 0 <= day["utc_hour"] <= 23:
+        raise SystemExit(f"{where}: [day] utc_hour must be 0-23")
+    for key, lo, hi in (("poll_seconds", 5, 3600), ("max_catchup_days", 0, 14), ("catchup_gap_seconds", 1, 600), ("history", 1, 100)):
+        if not is_int(day.get(key)) or not lo <= day[key] <= hi:
+            raise SystemExit(f"{where}: [day] {key} must be an integer {lo}-{hi}")
+    dec = away.get("decay", {})
+    if not (is_num(dec.get("full_days")) and is_num(dec.get("half_days")) and 0 < dec["full_days"] <= dec["half_days"]):
+        raise SystemExit(f"{where}: [decay] needs 0 < full_days <= half_days")
+    led = away.get("ledger", {})
+    for key in ("max_lines", "max_days"):
+        if not is_int(led.get(key)) or led[key] < 1:
+            raise SystemExit(f"{where}: [ledger] {key} must be a positive integer")
+    if not isinstance(led.get("purse_cap"), dict):
+        raise SystemExit(f"{where}: [ledger] purse_cap must be a coin table")
+    rep = away.get("report", {})
+    for key in ("min_away_minutes", "delay_seconds", "per_group", "world_lines"):
+        if not is_int(rep.get(key)) or rep[key] < 0:
+            raise SystemExit(f"{where}: [report] {key} must be an integer >= 0")
+    groups = away.get("groups", {})
+    if not groups or any(g not in AWAY_GROUPS for g in groups.values()):
+        raise SystemExit(f"{where}: [groups] maps kinds to {sorted(AWAY_GROUPS)}")
+    for k in rep.get("urgent", []):
+        if k not in groups:
+            raise SystemExit(f"{where}: urgent kind {k!r} is not in [groups]")
+    if story is not None:
+        for line in story.get("away", {}).get("line", []):
+            if line.get("kind") not in groups or not str(line.get("text", "")).strip():
+                raise SystemExit(f"story.toml: [[away.line]] {line.get('kind')!r} needs a kind from away.toml [groups] and a text")
+        sr = story.get("report", {})
+        for key in ("title", "empty", "claim_hint", "claimed", "nothing"):
+            if not str(sr.get(key, "")).strip():
+                raise SystemExit(f"story.toml: [report] {key} needs text")
+        if set(sr.get("groups", {})) != AWAY_GROUPS:
+            raise SystemExit(f"story.toml: [report] groups must label {sorted(AWAY_GROUPS)}")
+
+
+RUMOUR_WHEN = {"nation_unrest", "nation_rich", "nation_new", "war", "event", "tide_dark", "tide_light", "arrival", "always", "market_dear", "market_golden", "famine"}
+RUMOUR_SLOTS = {"region", "dir", "event", "place", "market"}
+
+
+def check_rumours(rum: dict) -> None:
+    # world/rumours.js: an unknown `when` never holds and an unknown slot prints empty; both are silent in game.
+    where = "rumours.toml"
+    st = rum.get("settings", {})
+    if not (is_int(st.get("per_day_min")) and is_int(st.get("per_day_max")) and 0 <= st["per_day_min"] <= st["per_day_max"] <= 5):
+        raise SystemExit(f"{where}: [settings] needs 0 <= per_day_min <= per_day_max <= 5")
+    if not is_int(st.get("ring")) or st["ring"] < 5 or not st.get("places"):
+        raise SystemExit(f"{where}: [settings] ring >= 5 and places are required")
+    seen = set()
+    for r in rum.get("rumour", []):
+        rid = r.get("id", "")
+        if not re.fullmatch(r"[a-z0-9_]+", str(rid)) or rid in seen:
+            raise SystemExit(f"{where}: rumour id {rid!r} must be unique [a-z0-9_]")
+        seen.add(rid)
+        if r.get("when") not in RUMOUR_WHEN:
+            raise SystemExit(f"{where}: {rid}: when must be one of {sorted(RUMOUR_WHEN)}")
+        if not is_num(r.get("weight", 1)) or r.get("weight", 1) <= 0 or not r.get("texts"):
+            raise SystemExit(f"{where}: {rid}: needs texts and a positive weight")
+        for t in r["texts"]:
+            bad = set(re.findall(r"\{(\w+)\}", t)) - RUMOUR_SLOTS
+            if bad:
+                raise SystemExit(f"{where}: {rid}: unknown slot(s) {sorted(bad)}")
+    if not any(r.get("when") == "always" for r in rum.get("rumour", [])):
+        raise SystemExit(f"{where}: at least one rumour must be `always` (a quiet day still talks)")
+
+
+SHOP_GATE = {"guild", "band", "renown", "prosperity", "any", "limit"}
+SHOP_SERVICES = {"rumour", "intel"}
+SHOP_BANDS = ("hostile", "unfriendly", "neutral", "friendly", "honored", "exalted")
+
+
+def check_shops(shops: dict, data: dict) -> None:
+    # market/shop.js (EP1): an unknown good, category, market, rank or band would only show up when a soul opens the shop.
+    where = "shops.toml"
+    st = shops.get("settings", {})
+    if not is_int(st.get("reach")) or not 1 <= st["reach"] <= 32:
+        raise SystemExit(f"{where}: [settings] reach must be 1-32")
+    if not (is_num(st.get("coffer_pct")) and 0 <= st["coffer_pct"] <= 1):
+        raise SystemExit(f"{where}: [settings] coffer_pct must be 0-1")
+    clamp = st.get("clamp", [])
+    if len(clamp) != 2 or not all(is_num(c) for c in clamp) or not 0 < clamp[0] <= 1 <= clamp[1]:
+        raise SystemExit(f"{where}: [settings] clamp = [low <= 1, high >= 1]")
+    if set(st.get("band", {})) != set(SHOP_BANDS[1:]):
+        raise SystemExit(f"{where}: [settings.band] needs {', '.join(SHOP_BANDS[1:])} (hostile is refused)")
+    ranks = [r["id"] for r in data.get("economy", {}).get("guild", {}).get("rank", [])] or ["F", "E", "D", "C", "B", "A", "S"]
+    coins = list(data.get("economy", {}).get("coins", {}).get("chain", ["bronze", "silver", "gold", "stellar"]))
+
+    def gate_ok(label: str, g: dict) -> None:
+        if not set(g) <= SHOP_GATE:
+            raise SystemExit(f"{where}: {label}: gate keys are {sorted(SHOP_GATE)}")
+        if "guild" in g and g["guild"] not in ranks:
+            raise SystemExit(f"{where}: {label}: guild rank {g['guild']!r} is not one of {ranks}")
+        if "band" in g and g["band"] not in SHOP_BANDS:
+            raise SystemExit(f"{where}: {label}: band {g['band']!r} is not one of {SHOP_BANDS}")
+        for k in ("renown", "prosperity", "limit"):
+            if k in g and (not is_int(g[k]) or g[k] < 0):
+                raise SystemExit(f"{where}: {label}: {k} must be an integer >= 0")
+
+    tiers = shops.get("tier", {})
+    if set(tiers) != {"1", "2", "3", "4"}:
+        raise SystemExit(f"{where}: [tier.1] .. [tier.4] are required")
+    for t, g in tiers.items():
+        gate_ok(f"tier.{t}", g)
+    cats = {c["id"] for c in shops.get("category", [])}
+    goods = {}
+    for g in shops.get("good", []):
+        gid = g.get("id", "")
+        label = f"good {gid or '?'}"
+        if not re.fullmatch(r"[a-z0-9_]+", str(gid)) or gid in goods:
+            raise SystemExit(f"{where}: {label}: id must be unique [a-z0-9_]")
+        goods[gid] = g
+        if not re.fullmatch(r"[a-z0-9_]+:[a-z0-9_/]+", str(g.get("item", ""))):
+            raise SystemExit(f"{where}: {label}: item must be a namespaced id")
+        if not st.get("allow_tensura_tomes") and g["item"].startswith("tensura:") and re.search(r"tome|grimoire", g["item"]):
+            raise SystemExit(f"{where}: {label}: Tensura magic tomes stay out of shops (allow_tensura_tomes = false, ECONOMY §9 #1)")
+        if g.get("category") not in cats:
+            raise SystemExit(f"{where}: {label}: category {g.get('category')!r} is not a [[category]]")
+        if g.get("tier") not in (1, 2, 3, 4):
+            raise SystemExit(f"{where}: {label}: tier is 1-4")
+        if not is_int(g.get("count", 1)) or not 1 <= g.get("count", 1) <= 64 or not is_int(g.get("stock", 0)) or g.get("stock", 0) < 0:
+            raise SystemExit(f"{where}: {label}: count 1-64 and stock >= 0")
+        coin_table(f"{where}: {label}: base", g.get("base"), coins)
+        if "spell" in g:
+            sp = g["spell"]
+            if g["item"] != "irons_spellbooks:scroll" or not re.fullmatch(r"irons_spellbooks:[a-z_]+", str(sp.get("id", ""))) or not is_int(sp.get("level")) or not 1 <= sp["level"] <= 10:
+                raise SystemExit(f"{where}: {label}: spell = {{ id = \"irons_spellbooks:<spell>\", level = 1-10 }} only on irons_spellbooks:scroll")
+        if "gate" in g:
+            gate_ok(label, g["gate"])
+        if "kind" in g:
+            # A service good (EP1b/SO-I1): nothing is given; the kind's handler is registered by its script.
+            if g["kind"] not in SHOP_SERVICES:
+                raise SystemExit(f"{where}: {label}: kind must be one of {sorted(SHOP_SERVICES)}")
+            if g["kind"] == "rumour" and g.get("topic") not in ("wild", "places", "market", "road"):
+                raise SystemExit(f"{where}: {label}: a rumour needs topic = wild | places | market | road")
+            if g["kind"] == "intel" and g.get("safety") not in ("cheap", "normal", "covert"):
+                raise SystemExit(f"{where}: {label}: an intel report needs safety = cheap | normal | covert")
+    markets = {m["id"]: m for m in data.get("market", {}).get("market", [])}
+    fac_ids = {f["id"] for f in data.get("factions", {}).get("faction", [])}
+    anchors = anchor_table()
+    for m in markets.values():
+        if m.get("roving"):
+            if "anchor" in m or m.get("faction"):
+                raise SystemExit(f"market.toml: market {m['id']}: a roving market has no anchor and no faction")
+        elif m.get("anchor") not in anchors:
+            raise SystemExit(f"market.toml: market {m['id']}: anchor {m.get('anchor')!r} is not in anchors.toml")
+        if m.get("faction") and fac_ids and m["faction"] not in fac_ids:
+            raise SystemExit(f"market.toml: market {m['id']}: faction {m['faction']!r} is not in factions.toml")
+        for c in m.get("specialities", []) + m.get("imports", []):
+            if c not in cats:
+                raise SystemExit(f"market.toml: market {m['id']}: category {c!r} is not a shops.toml [[category]]")
+        if not is_int(m.get("base")) or not 0 <= m["base"] <= 200:
+            raise SystemExit(f"market.toml: market {m['id']}: base (prosperity) must be 0-200")
+    seen = set()
+    for sh in shops.get("shop", []):
+        sid = sh.get("id", "")
+        if not re.fullmatch(r"[a-z0-9_]+", str(sid)) or sid in seen:
+            raise SystemExit(f"{where}: shop id {sid!r} must be unique [a-z0-9_]")
+        seen.add(sid)
+        if sh.get("market") not in markets:
+            raise SystemExit(f"{where}: shop {sid}: market {sh.get('market')!r} is not in market.toml")
+        if not str(sh.get("title", "")).strip() or not sh.get("goods"):
+            raise SystemExit(f"{where}: shop {sid}: title and goods are required")
+        for gid in sh["goods"]:
+            if gid not in goods:
+                raise SystemExit(f"{where}: shop {sid}: good {gid!r} is not a [[good]]")
+        rare = sh.get("rare")
+        if rare is not None:
+            if not rare.get("pool") or any(gid not in goods for gid in rare["pool"]):
+                raise SystemExit(f"{where}: shop {sid}: rare.pool must list [[good]] ids")
+            if not is_int(rare.get("slots")) or not 0 <= rare["slots"] <= len(rare["pool"]) or not (is_num(rare.get("mult")) and rare["mult"] >= 1):
+                raise SystemExit(f"{where}: shop {sid}: rare.slots 0..pool size, rare.mult >= 1")
+        for t in sh.get("keepers", []):
+            if not re.fullmatch(r"ttl\.npc\.[a-z0-9_.]+", str(t)):
+                raise SystemExit(f"{where}: shop {sid}: keepers are ttl.npc.<kind> spot tags")
+        if len(sh["goods"]) + (rare or {}).get("slots", 0) > 36:
+            raise SystemExit(f"{where}: shop {sid}: at most 36 goods incl. rare slots (rows 2-5 of the screen; paging is EP7)")
+    lp = shops.get("laplace")
+    if lp is not None:
+        if "laplace" not in seen:
+            raise SystemExit(f"{where}: [laplace] needs a [[shop]] id = \"laplace\"")
+        iv = lp.get("interval_hours", [])
+        if len(iv) != 2 or not all(is_num(v) and v > 0 for v in iv) or iv[0] > iv[1]:
+            raise SystemExit(f"{where}: [laplace] interval_hours = [low, high] hours")
+        for k in ("visit_minutes", "max_customers", "rumour_minutes"):
+            if not is_int(lp.get(k)) or lp[k] < 1:
+                raise SystemExit(f"{where}: [laplace] {k} must be a positive integer")
+        for k in ("per_purchase_rep", "weekly_rep"):
+            for f, v in lp.get(k, {}).items():
+                if (fac_ids and f not in fac_ids) or not is_int(v):
+                    raise SystemExit(f"{where}: [laplace] {k}: {f} must be a factions.toml id with an integer")
+        coin_table(f"{where}: [laplace] errand_pay", lp.get("errand_pay"), coins)
+        places = {p["id"] for p in data.get("sidequests", {}).get("place", [])}
+        for p in lp.get("errand_to", []):
+            if places and p not in places:
+                raise SystemExit(f"{where}: [laplace] errand_to {p!r} is not a sidequests.toml [[place]]")
+        stop_ids = set()
+        for s in lp.get("stop", []):
+            w = f"{where}: [[laplace.stop]] {s.get('id', '?')}"
+            if not re.fullmatch(r"[a-z0-9_]+", str(s.get("id", ""))) or s["id"] in stop_ids or s["id"] == "test":
+                raise SystemExit(f"{w}: id must be unique [a-z0-9_] (not 'test')")
+            stop_ids.add(s["id"])
+            anchor_refs.resolve_anchor(w, s)
+            if not (is_num(s.get("weight")) and s["weight"] > 0) or not str(s.get("region", "")).strip():
+                raise SystemExit(f"{w}: weight > 0 and a region name are required")
+        if len(stop_ids) <= lp.get("avoid_last", 2):
+            raise SystemExit(f"{where}: [laplace] needs more stops than avoid_last")
+    intel = shops.get("intel")
+    if intel is not None:
+        # intel/intel.js (SO-I1): chances per safety level, treasury bands rising, token places that exist.
+        if not is_int(intel.get("per_day")) or intel["per_day"] < 1:
+            raise SystemExit(f"{where}: [intel] per_day must be >= 1")
+        for k in ("told", "secret"):
+            t = intel.get(k, {})
+            if set(t) != {"cheap", "normal", "covert"} or not all(is_num(v) and 0 <= v <= 1 for v in t.values()):
+                raise SystemExit(f"{where}: [intel] {k} = {{cheap, normal, covert}} chances 0-1")
+        lows = [b.get("below") for b in intel.get("treasury_bands", [])]
+        if not lows or not all(is_int(v) for v in lows) or lows != sorted(set(lows)):
+            raise SystemExit(f"{where}: [intel] treasury_bands must rise (below = bronze)")
+    # market/market.js (EP2): the P knobs, wants, events (a typo would silently never move a price).
+    mk = data.get("market", {})
+    pr = mk.get("prosperity", {})
+    for k in ("revert_pct", "trade_k", "safety_per", "safety_step", "safety_cap", "merit_per", "merit_cap", "want_filled"):
+        if not (is_num(pr.get(k)) and pr[k] >= 0):
+            raise SystemExit(f"market.toml: [prosperity] {k} must be a number >= 0")
+    bands = pr.get("bands", {})
+    order = [bands.get(b) for b in ("desperate", "struggling", "steady", "thriving")]
+    if not all(is_int(v) for v in order) or order != sorted(order):
+        raise SystemExit("market.toml: [prosperity] bands desperate < struggling < steady < thriving")
+    wn = mk.get("wants", {})
+    if not (is_int(wn.get("per_day")) and is_int(wn.get("cap")) and is_num(wn.get("min_mult")) and is_num(wn.get("max_mult")) and 1 <= wn["min_mult"] <= wn["max_mult"]):
+        raise SystemExit("market.toml: [wants] per_day, cap (ints), 1 <= min_mult <= max_mult")
+    coin_table("market.toml: [coffer] cap", mk.get("coffer", {}).get("cap"), coins)
+    ev_ids = set()
+    for ev in mk.get("event", []):
+        w = f"market.toml: event {ev.get('id', '?')}"
+        if not re.fullmatch(r"[a-z0-9_]+", str(ev.get("id", ""))) or ev["id"] in ev_ids or not str(ev.get("label", "")).strip():
+            raise SystemExit(f"{w}: a unique [a-z0-9_] id and a label")
+        ev_ids.add(ev["id"])
+        for k, v in ev.get("mult", {}).items():
+            if (k != "all" and k not in cats and k not in goods) or not (is_num(v) and v > 0):
+                raise SystemExit(f"{w}: mult.{k} must name a good, a category or all, with a factor > 0")
+        for g in ev.get("wants", []) + []:
+            if g not in goods:
+                raise SystemExit(f"{w}: wants {g!r} is not a [[good]]")
+        for m in ev.get("markets", []):
+            if m not in markets or markets[m].get("roving"):
+                raise SystemExit(f"{w}: markets {m!r} is not a fixed market")
+    for b in data.get("economy", {}).get("bounty", []):
+        if "funded_by" in b and (b["funded_by"] not in markets or markets[b["funded_by"]].get("roving") or b.get("weight") != 0 or "region" not in b):
+            raise SystemExit(f"economy.toml: bounty {b['id']}: funded_by names a fixed market; a city bounty has weight 0 and a region")
+    places = {p["id"] for p in data.get("sidequests", {}).get("place", [])}
+    for p in data.get("sidequests", {}).get("intel", {}).get("token_places", []):
+
+        if p not in places:
+            raise SystemExit(f"sidequests.toml: [intel] token_places {p!r} is not a [[place]]")
+
+
+    for k in data.get("npcs", {}).get("kind", []):
+        if "shop" in k and k["shop"] not in seen:
+            raise SystemExit(f"npcs.toml: kind {k['id']}: shop {k['shop']!r} is not a shops.toml [[shop]]")
+
+
+FATE_CONTEXTS = ("safe", "normal", "dangerous")
+
+
+def check_battle(battle: dict, data: dict | None = None) -> None:
+    # battle/formula.js (GD-B3a): tests/test_battle_formula.py pins [cp] to the formula's DEFAULTS; here only shape and range.
+    cp = battle.get("cp", {})
+    for k, v in cp.items():
+        if k in ("rates", "stances", "ranks", "rank_top"):
+            continue
+        if not is_num(v) or v < 0:
+            raise SystemExit(f"battle.toml: [cp] {k} must be a number >= 0")
+    if not cp.get("rates") or not all(is_num(v) and v > 0 for v in cp["rates"].values()):
+        raise SystemExit("battle.toml: [cp] rates = { role = factor > 0 }")
+    lows = [r[0] for r in cp.get("ranks", [])]
+    if not lows or lows != sorted(lows):
+        raise SystemExit("battle.toml: [cp] ranks must rise ([[cp, letter], ...])")
+    stances = cp.get("stances", {})
+    if not stances or not all(is_num(v.get("atk")) and v["atk"] > 0 and is_num(v.get("arm")) for v in stances.values()):
+        raise SystemExit("battle.toml: [cp] stances = { name = { atk > 0, arm } }")
+    if data is None:
+        return
+    # [fate] (GD-B2 subs/guard.js): the three contexts of the downed rule.
+    fate = battle.get("fate", {})
+    for ctx in FATE_CONTEXTS:
+        f = fate.get(ctx)
+        if not isinstance(f, dict) or not is_num(f.get("fallen")) or not 0 <= f["fallen"] <= 1 or not is_num(f.get("hours")) or f["hours"] <= 0:
+            raise SystemExit(f"battle.toml: [fate] {ctx} = {{ fallen = 0-1, hours > 0 }}")
+    events = {e.get("id") for e in data.get("events", {}).get("event", [])}
+    for e in fate.get("calamity_events", []):
+        if events and e not in events:
+            raise SystemExit(f"battle.toml: [fate] calamity_events {e!r} is not an events.toml event")
+    # [resolve] (GD-B3 battle/battle.js).
+    res = battle.get("resolve", {})
+    for k in ("supply_per_unit_hour", "hours", "routed_hours", "xp_k", "xp_min", "xp_max", "xp_cut", "xp_base", "xp_exp", "skirmish_cap", "log_size"):
+        if not is_num(res.get(k)) or res[k] < 0:
+            raise SystemExit(f"battle.toml: [resolve] {k} must be a number >= 0")
+    if not 0 < res["skirmish_cap"] <= 1 or not 0 < res["xp_cut"] <= 1 or res["xp_min"] > res["xp_max"] or not is_int(res["log_size"]) or res["log_size"] < 10:
+        raise SystemExit("battle.toml: [resolve] 0 < skirmish_cap <= 1, 0 < xp_cut <= 1, xp_min <= xp_max, log_size an integer >= 10")
+    if set(res.get("loyalty", {})) != {"won", "injured", "mate_fell"}:
+        raise SystemExit("battle.toml: [resolve] loyalty = { won, injured, mate_fell }")
+    ent = re.compile(r"[a-z0-9_]+:[a-z0-9_/]+")
+    for item, bonus in res.get("weapons", {}).items():
+        if not ent.fullmatch(item) or not is_num(bonus) or bonus < 0:
+            raise SystemExit(f"battle.toml: [resolve] weapons {item!r} = attack bonus >= 0")
+    samples = battle.get("samples", {})
+    for t, sh in samples.items():
+        if not ent.fullmatch(t) or not all(is_num(sh.get(k)) and sh[k] >= 0 for k in ("hp", "atk", "arm", "ep")) or sh["hp"] <= 0:
+            raise SystemExit(f"battle.toml: [samples] {t!r} = {{ hp > 0, atk, arm, ep }}")
+    # [[force]]: types are namespaced and have a sheet (a sample or the live sampler), npc archetypes and camps exist.
+    en = data.get("enemies", {})
+    archs = {a["id"]: a for a in en.get("archetype", [])}
+    camps = {c["id"]: c for c in en.get("camp", [])}
+    weapons = res.get("weapons", {})
+    seen = set()
+    for f in battle.get("force", []):
+        fid = f.get("id")
+        w = f"battle.toml: [[force]] {fid!r}"
+        if not isinstance(fid, str) or not re.fullmatch(r"[a-z0-9_]+", fid) or fid in seen:
+            raise SystemExit(f"{w}: a unique [a-z0-9_]+ id")
+        seen.add(fid)
+        if not str(f.get("title", "")).strip():
+            raise SystemExit(f"{w}: title is required")
+        if f.get("context", "normal") not in FATE_CONTEXTS:
+            raise SystemExit(f"{w}: context must be one of {FATE_CONTEXTS}")
+        for k in ("ground", "hours"):
+            if k in f and (not is_num(f[k]) or f[k] <= 0):
+                raise SystemExit(f"{w}: {k} must be a number > 0")
+        if "camp" in f:
+            if f["camp"] not in camps:
+                raise SystemExit(f"{w}: camp {f['camp']!r} is not an enemies.toml camp")
+            if "units" in f or "stock" in f:
+                raise SystemExit(f"{w}: a camp force takes its units and stock from the camp")
+            for a in camps[f["camp"]].get("mix", {}):
+                main = archs.get(a, {}).get("main")
+                if main and main not in weapons:
+                    raise SystemExit(f"{w}: archetype {a!r} holds {main!r}, which has no [resolve] weapons bonus")
+            continue
+        units = f.get("units", [])
+        if not units:
+            raise SystemExit(f"{w}: units = [{{ npc|type, n }}] or camp")
+        for u in units:
+            if not is_int(u.get("n")) or u["n"] < 1 or (("npc" in u) == ("type" in u)):
+                raise SystemExit(f"{w}: each unit has one of npc / type and an n >= 1")
+            if "npc" in u:
+                a = archs.get(u["npc"])
+                if not a:
+                    raise SystemExit(f"{w}: npc {u['npc']!r} is not an enemies.toml archetype")
+                if a.get("main") and a["main"] not in weapons:
+                    raise SystemExit(f"{w}: archetype {u['npc']!r} holds {a['main']!r}, which has no [resolve] weapons bonus")
+            elif not ent.fullmatch(str(u["type"])) or u["type"] not in samples:
+                raise SystemExit(f"{w}: type {u['type']!r} needs a [samples] fallback sheet")
+        if "stock" in f and (not is_int(f["stock"]) or f["stock"] < 1):
+            raise SystemExit(f"{w}: stock must be an integer >= 1")
+    # [might] (GD-T7a battle/might.js).
+    m = battle.get("might", {})
+    lows = [c[0] for c in m.get("classes", [])]
+    if not is_int(m.get("top")) or m["top"] < 1 or not lows or lows != sorted(lows) or not str(m.get("class_top", "")).strip():
+        raise SystemExit("battle.toml: [might] top >= 1, classes rising ([[might, name], ...]) and class_top")
+
+
+def check_subs(subs: dict, data: dict) -> None:
+    # subs/subs.js + subs/naming.js (GD-B1, GD-T1): kinds, roles (battle.toml rates), caps, names.
+    where = "subs.toml"
+    rates = set(data.get("battle", {}).get("cp", {}).get("rates", {}))
+    ent = re.compile(r"[a-z0-9_]+:[a-z0-9_/]+")
+    for k in subs.get("kind", []):
+        if not ent.fullmatch(str(k.get("type", ""))) or (rates and k.get("role") not in rates):
+            raise SystemExit(f"{where}: [[kind]] {k.get('type')!r}: a namespaced type and a role of battle.toml [cp] rates")
+    if rates and subs.get("beast_role") not in rates:
+        raise SystemExit(f"{where}: beast_role must be a battle.toml [cp] rates role")
+    for t in subs.get("deny", {}).get("types", []):
+        if not ent.fullmatch(str(t)):
+            raise SystemExit(f"{where}: [deny] {t!r} is not a namespaced id")
+    caps = subs.get("caps", {})
+    for key in ("base_slots", "renown_per_slot", "renown_slots_max", "release_hours", "retinue", "server_awake", "area_awake", "area_radius"):
+        if not is_int(caps.get(key)) or caps[key] < 1:
+            raise SystemExit(f"{where}: [caps] {key} must be an integer >= 1")
+    ranks = {r["id"] for r in data.get("nations", {}).get("rank", [])}
+    for r in caps.get("rank_slots", {}):
+        if ranks and r not in ranks:
+            raise SystemExit(f"{where}: [caps] rank_slots {r!r} is not a nations.toml rank")
+    st = subs.get("stow", {})
+    for key in ("offline_minutes", "idle_minutes", "idle_radius", "combat_lock_seconds", "cooldown_seconds", "foreign_player_radius", "poll_ticks", "enlist_radius"):
+        if not is_int(st.get(key)) or st[key] < 1:
+            raise SystemExit(f"{where}: [stow] {key} must be an integer >= 1")
+    start = subs.get("loyalty", {}).get("start", {})
+    if set(start) != {"low", "medium", "high", "unknown"} or not all(is_int(v) and 0 <= v <= 100 for v in start.values()):
+        raise SystemExit(f"{where}: [loyalty] start = {{low, medium, high, unknown}} 0-100")
+    nm = subs.get("naming", {})
+    if set(nm.get("renown", {})) != {"low", "medium", "high"} or not is_int(nm.get("renown_week")):
+        raise SystemExit(f"{where}: [naming] renown = {{low, medium, high}} and renown_week")
+    names = subs.get("names", {})
+    if not (is_int(names.get("min")) and is_int(names.get("max")) and 1 <= names["min"] <= names["max"] <= 32):
+        raise SystemExit(f"{where}: [names] 1 <= min <= max <= 32")
+    for n in names.get("reserved", []):
+        if n != str(n).lower():
+            raise SystemExit(f"{where}: [names] reserved names are lower case ({n!r})")
+    # GD-B2: [stance] and [orders].
+    stances = set(data.get("battle", {}).get("cp", {}).get("stances", {}))
+    st = subs.get("stance", {})
+    if stances and st.get("default") not in stances:
+        raise SystemExit(f"{where}: [stance] default must be a battle.toml [cp] stances name")
+    if not is_num(st.get("guard_radius")) or st["guard_radius"] <= 0 or not is_num(st.get("skirmish_leave")) or not 0 < st["skirmish_leave"] < 1:
+        raise SystemExit(f"{where}: [stance] guard_radius > 0 and 0 < skirmish_leave < 1")
+    od = subs.get("orders", {})
+    for key in ("range", "wander_radius", "sweep_ticks", "post_cooldown_minutes"):
+        if not is_int(od.get(key)) or od[key] < (0 if key == "post_cooldown_minutes" else 1):
+            raise SystemExit(f"{where}: [orders] {key} must be an integer >= 1 (post_cooldown_minutes >= 0)")
+    if not is_int(subs.get("loyalty", {}).get("office_min")) or not 0 <= subs["loyalty"]["office_min"] <= 100:
+        raise SystemExit(f"{where}: [loyalty] office_min must be 0-100")
+
+
+TREATY_TYPES = {"alliance", "nap", "trade", "tribute", "vassal", "ceasefire"}
+
+
+def check_treaty(nat: dict) -> None:
+    # nations/treaties.js (SO-P1): every type has a row, numbers in range (a missing row would make a type's text "?").
+    t = nat.get("treaty")
+    if t is None:
+        return
+    for k in ("offer_hours", "break_renown", "oathbreaker_days", "casus_days"):
+        if not is_int(t.get(k)) or t[k] < 0:
+            raise SystemExit(f"nations.toml: [treaty] {k} must be an integer >= 0")
+    types = t.get("types", {})
+    if set(types) != TREATY_TYPES:
+        raise SystemExit(f"nations.toml: [treaty.types] needs exactly {sorted(TREATY_TYPES)}")
+    for name, d in types.items():
+        w = f"nations.toml: [treaty.types.{name}]"
+        if not str(d.get("what", "")).strip():
+            raise SystemExit(f"{w}: what (the news text) is required")
+        if d.get("enabled") is False:
+            if not str(d.get("refused", "")).strip():
+                raise SystemExit(f"{w}: a disabled type needs refused (why)")
+            continue
+        if not is_int(d.get("days")) or d["days"] < 0 or ("max_days" in d and (not is_int(d["max_days"]) or d["max_days"] < d["days"])):
+            raise SystemExit(f"{w}: days >= 0 and max_days >= days")
+        if d.get("needs_days") and d["days"] < 1:
+            raise SystemExit(f"{w}: needs_days with a default of at least 1 day")
+
+
+OFFICE_KNOBS = {"retinue": "int", "lead": "bool", "muster": "num", "upkeep": "share", "regency": "share", "nation_coffer": "share",
+                "band": "int", "intel": "share", "merit": "num", "charter": "share", "charter_speed": "num", "commissions": "int",
+                "blessing": "share", "blessing_days": "int"}
+
+
+def check_offices(nat: dict) -> None:
+    # nations/offices.js (SO-S1): one row per office, known effect knobs only (a typo would silently do nothing).
+    seen = set()
+    for o in nat.get("office", []):
+        oid = o.get("id")
+        w = f"nations.toml: [[office]] {oid!r}"
+        if not isinstance(oid, str) or not re.fullmatch(r"[a-z0-9_]+", oid) or oid in seen:
+            raise SystemExit(f"{w}: a unique [a-z0-9_]+ id")
+        seen.add(oid)
+        if not str(o.get("title", "")).strip():
+            raise SystemExit(f"{w}: title is required")
+        for k, v in o.items():
+            if k in ("id", "title", "canon"):
+                continue
+            kind = OFFICE_KNOBS.get(k)
+            if kind is None:
+                raise SystemExit(f"{w}: unknown effect {k!r} (one of {sorted(OFFICE_KNOBS)})")
+            ok = {"int": is_int(v) and v >= 0, "bool": isinstance(v, bool), "num": is_num(v) and v > 0,
+                  "share": is_num(v) and 0 < v <= 1}[kind]
+            if not ok:
+                raise SystemExit(f"{w}: {k} must be {kind} ({'0 < x <= 1' if kind == 'share' else kind})")
+
+
+OWN_SPOTS = SOURCES / "own" / "spots.toml"
+TEMPEST_EXTRAS = SCRIPTS / "generated" / "tempest_extras.js"
+OWN_ROLES = {"arrival", "npc", "place", "inn", "resident", "innkeeper"}
+# Minecraft yaw: south 0, west 90, north 180, east -90.
+FACING_YAW = {"south": 0, "south_west": 45, "west": 90, "north_west": 135, "north": 180, "north_east": -135, "east": -90,
+              "south_east": -45}
+
+
+def tempest_resident_ids() -> list[str]:
+    """The resident ids world/domains.js derives from generated/tempest_extras.js: the lowercase name, goblin_<i> for the unnamed."""
+    if not TEMPEST_EXTRAS.is_file():
+        return []
+    text = TEMPEST_EXTRAS.read_text(encoding="utf-8")
+    body = json.loads(text[text.index("{", text.index("TtlTempestExtras")):].strip())
+    return [str(r[3]).lower() if r[3] else f"goblin_{i}" for i, r in enumerate(body.get("residents", []))]
+
+
+def check_own_spots(own: dict, data: dict) -> dict:
+    """design/data/own/spots.toml -> TtlData.own_spots {sites: [...]}: every spot checked, feet y and yaw written."""
+    where = "own/spots.toml"
+    anchors = anchor_table()
+    npc_spots = {str(s["id"]): s for s in data.get("npcs", {}).get("spot", [])}
+    places = {str(p["id"]): p for p in data.get("sidequests", {}).get("place", [])}
+    residents = set(tempest_resident_ids())
+    taken = {}
+    sites = []
+    for site in own.get("site", []):
+        sid = site.get("id")
+        w = f"{where}: site {sid!r}"
+        if not isinstance(sid, str) or not re.fullmatch(r"[a-z0-9_]+", sid):
+            raise SystemExit(f"{w}: id must be [a-z0-9_]+")
+        if any(s["id"] == sid for s in sites):
+            raise SystemExit(f"{w}: duplicate site id")
+        if site.get("anchor") not in anchors:
+            raise SystemExit(f"{w}: anchor {site.get('anchor')!r} is not in anchors.toml")
+        if not is_int(site.get("radius")) or site["radius"] <= 0:
+            raise SystemExit(f"{w}: radius must be a positive integer")
+        road = site.get("road")
+        if not (isinstance(road, list) and len(road) == 3 and all(is_int(v) for v in road)):
+            raise SystemExit(f"{w}: road must be [x, ground_y, z] (integers)")
+        an = anchors[site["anchor"]]
+        out = []
+        for s in site.get("spot", []):
+            spid = s.get("id")
+            ws = f"{w} spot {spid!r}"
+            if not isinstance(spid, str) or not re.fullmatch(r"[a-z0-9_]+", spid) or any(o["id"] == spid for o in out):
+                raise SystemExit(f"{ws}: id must be [a-z0-9_]+ and unique within the site")
+            role = s.get("role")
+            if role not in OWN_ROLES:
+                raise SystemExit(f"{ws}: role {role!r} is not one of {sorted(OWN_ROLES)}")
+            ref = s.get("ref")
+            if role in ("arrival", "innkeeper"):
+                if ref is not None:
+                    raise SystemExit(f"{ws}: role {role} takes no ref")
+            elif not isinstance(ref, str) or not ref:
+                raise SystemExit(f"{ws}: role {role} needs ref")
+            if role == "npc":
+                if ref not in npc_spots:
+                    raise SystemExit(f"{ws}: ref {ref!r} is not an npcs.toml [[spot]] id")
+                if str(npc_spots[ref].get("dim", "minecraft:overworld")) != "minecraft:overworld":
+                    raise SystemExit(f"{ws}: npcs.toml spot {ref!r} is not in the overworld (own spots are overworld only)")
+            if role in ("place", "inn"):
+                if ref not in places:
+                    raise SystemExit(f"{ws}: ref {ref!r} is not a sidequests.toml [[place]] id")
+                if role == "inn" and "inn" not in places[ref]:
+                    raise SystemExit(f"{ws}: place {ref!r} has no `inn`, so nothing reads an inn spot for it")
+            if role == "resident":
+                if ref not in residents:
+                    raise SystemExit(f"{ws}: ref {ref!r} is not a Tempest resident id ({', '.join(sorted(residents))})")
+                if not isinstance(s.get("name"), str):
+                    raise SystemExit(f"{ws}: a resident needs name (\"\" for the unnamed)")
+            key = (role, sid) if role == "arrival" else (role, ref)
+            if role != "innkeeper":
+                if key in taken:
+                    raise SystemExit(f"{ws}: {role} {ref or sid!r} already has a spot ({taken[key]})")
+                taken[key] = f"{sid}.{spid}"
+            row = {"id": spid, "role": role}
+            if ref is not None:
+                row["ref"] = ref
+            if role == "resident":
+                row["name"] = s["name"]
+            coords = [k for k in ("x", "ground_y", "z", "facing") if k in s]
+            if "pending" in s:
+                if not isinstance(s["pending"], str) or not s["pending"].strip():
+                    raise SystemExit(f"{ws}: pending must be a reason (text)")
+                if coords:
+                    raise SystemExit(f"{ws}: a pending spot has no {', '.join(coords)}")
+                row["pending"] = s["pending"]
+            else:
+                if not all(is_int(s.get(k)) for k in ("x", "ground_y", "z")):
+                    raise SystemExit(f"{ws}: x, ground_y and z must be integers (or give a pending reason)")
+                if s.get("facing") not in FACING_YAW:
+                    raise SystemExit(f"{ws}: facing must be one of {', '.join(FACING_YAW)}")
+                if math.hypot(s["x"] - an["x"], s["z"] - an["z"]) > site["radius"]:
+                    raise SystemExit(f"{ws}: more than radius {site['radius']} from the {site['anchor']} anchor")
+                if not -64 < s["ground_y"] < 319:
+                    raise SystemExit(f"{ws}: ground_y {s['ground_y']} is outside the world")
+                row.update({"x": s["x"], "ground_y": s["ground_y"], "y": s["ground_y"] + 1, "z": s["z"],
+                            "facing": s["facing"], "yaw": FACING_YAW[s["facing"]]})
+            out.append(row)
+        sites.append({"id": sid, "anchor": site["anchor"], "radius": site["radius"], "road": road, "spot": out})
+    return {"sites": sites}
+
+
 def render() -> dict[Path, str]:
     data = {}
     for path in sorted(SOURCES.glob("*.toml")):
@@ -2550,6 +3144,16 @@ def render() -> dict[Path, str]:
         if "charter" in data["economy"].get("sinks", {}):
             raise SystemExit("economy.toml: remove [sinks].charter, nations.toml rules.charter_cost is the only source")
         data["economy"]["sinks"]["charter"] = data["nations"]["rules"]["charter_cost"]
+    # The skin tools/gen_npcs.py writes into an Easy NPC kind's preset (SkinData): `skin` when it names a texture, else our
+    # own PNG when pack/kubejs/assets/ttl/textures/entity/npc/<id>.png exists, else "" (a built-in variant only, e.g. the
+    # shopkeepers). story/cast.js `verify` checks the NPC wears it; KubeJS cannot look for the file itself (java.io.File).
+    for k in data.get("npcs", {}).get("kind", []):
+        if k.get("statue"):
+            continue
+        skin = str(k.get("skin", ""))
+        rl = skin if ":" in skin else f"ttl:textures/entity/npc/{k['id']}.png"
+        ns, rel = rl.split(":", 1)
+        k["texture"] = rl if (ROOT / "pack" / "kubejs" / "assets" / ns / rel).is_file() else ""
     # anchors.toml is not a script table (generated/anchors.js holds it as TtlAnchors): check it, then write the anchors'
     # x/z into every table that names one (tools/anchor_refs.py), before the per-file checks read x/z.
     if "anchors" in data:
@@ -2573,6 +3177,12 @@ def render() -> dict[Path, str]:
         check_events(data["events"])
     if "arrival" in data:
         check_arrival(data["arrival"])
+    if "away" in data:
+        check_away(data["away"], data.get("story"))
+    if "rumours" in data:
+        check_rumours(data["rumours"])
+    if "shops" in data:
+        check_shops(data["shops"], data)
     if "spawns" in data:
         check_spawns(data["spawns"])
     if "landmarks" in data:
@@ -2591,6 +3201,14 @@ def render() -> dict[Path, str]:
         check_story(data["story"], data.get("factions"), data.get("bosses"), data.get("skills"))
     if "nations" in data:
         check_nations(data["nations"], data)
+        check_treaty(data["nations"])
+        check_offices(data["nations"])
+    if "battle" in data:
+        check_battle(data["battle"], data)
+    if "subs" in data:
+        check_subs(data["subs"], data)
+
+
     if "arenas" in data:
         check_arenas(data["arenas"], data.get("bosses"))
     if "world" in data:
@@ -2607,7 +3225,10 @@ def render() -> dict[Path, str]:
     if "enemies" in data:
         from enemies_check import check_enemies  # noqa: E402 (tools/ is on sys.path above)
         check_enemies(data["enemies"], data)
-    body = json.dumps(data, indent=2, ensure_ascii=False, sort_keys=True)
+    # The own world's spots (design/data/own/spots.toml, life/own_spots.js): read only on an own world.
+    if OWN_SPOTS.is_file():
+        data["own_spots"] = check_own_spots(tomllib.loads(OWN_SPOTS.read_text(encoding="utf-8")), data)
+    body =json.dumps(data, indent=2, ensure_ascii=False, sort_keys=True)
     grids = json.dumps(footprints, separators=(",", ":"), sort_keys=True)
     return {
         TARGET: (

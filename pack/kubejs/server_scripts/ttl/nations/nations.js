@@ -651,7 +651,9 @@ const TtlNations = {
       return
     }
     var chunks = TtlNationClaims.count(team)
-    rec.owed = Number(rec.owed || 0) + per * chunks
+    var mult = 1
+    if (typeof TtlOffice !== 'undefined') try { mult = Number(TtlOffice.effect(server, key, 'upkeep', 1)) } catch (e) { console.error(`[ttl] nations: office upkeep failed: ${e}`) } // SO-S1: the Steward
+    rec.owed = Number(rec.owed || 0) + Math.round(per * chunks * mult)
     var pay = Math.min(Number(rec.treasury || 0), rec.owed)
     rec.treasury = Number(rec.treasury || 0) - pay
     rec.owed -= pay
@@ -661,12 +663,14 @@ const TtlNations = {
     this.save(server, all)
     if (pay > 0) TtlEcon.note(server, 'sink', pay, 'upkeep:nation')
     console.info(`[ttl] nations: upkeep of ${rec.name} for week ${week}: ${chunks} chunks, paid ${pay}, owes ${rec.owed}`)
+    if (typeof TtlAway !== 'undefined') try { TtlAway.noteNation(server, key, 'upkeep', { place: rec.name }, { coins: pay, key: week }) } catch (e) { console.error(`[ttl] nations: away note failed: ${e}`) } // GD-A1
     if (rec.owed > 0) this.tell(server, key, `The treasury could not cover the upkeep: ${TtlEcon.text(rec.owed)} is owed.`)
   },
 
   // ---- diplomacy ----------------------------------------------------------------------------------------------
 
   allied(server, a, b) {
+    if (typeof TtlTreaty !== 'undefined') return TtlTreaty.has(server, a, b, 'alliance') // SO-P1: the treaty ledger
     var all = this.all(server)
     return !!(all[a] && all[b] && (all[a].ally_to || []).indexOf(b) >= 0 && (all[b].ally_to || []).indexOf(a) >= 0)
   },
@@ -684,6 +688,7 @@ const TtlNations = {
   },
 
   ally(server, player, targetName) {
+    if (typeof TtlTreaty !== 'undefined') return TtlTreaty.allyCompat(server, player, targetName) // SO-P1: an alliance treaty
     var me = this.requireOwner(server, player)
     var other = this.find(server, targetName)
     if (other.key === me.key) throw 'that is your own nation'
@@ -706,6 +711,7 @@ const TtlNations = {
   unally(server, player, targetName) {
     var me = this.requireOwner(server, player)
     var other = this.find(server, targetName)
+    if (typeof TtlTreaty !== 'undefined') return !!TtlTreaty.breakTreaty(server, player, me.key, other.key, 'alliance', 'unally') // SO-P1
     var all = this.all(server)
     all[me.key].ally_to = (all[me.key].ally_to || []).filter(k => k !== other.key)
     this.save(server, all)
@@ -719,6 +725,7 @@ const TtlNations = {
     if (other.key === me.key) throw 'that is your own nation'
     if (this.allied(server, me.key, other.key)) throw `${other.rec.name} is your ally: end the alliance first (/ttl nation ally remove ${other.rec.name})`
     if (this.warState(server, me.key, other.key) !== 'none') throw `there already is a war with ${other.rec.name}`
+    if (typeof TtlTreaty !== 'undefined') TtlTreaty.onWar(server, me.key, other.key, player) // SO-P1: a war breaks a nap, ceasefire, pact
     var hours = Number(this.conf().diplomacy.war_notice_hours)
     var now = Date.now()
     var entry = { declared: now, active_at: now + hours * 3600000 }
@@ -807,6 +814,8 @@ const TtlNations = {
     var allies = Object.keys(all).filter(k => self.allied(server, key, k)).map(k => all[k].name)
     var offers = (rec.ally_to || []).filter(k => all[k] && allies.indexOf(all[k].name) < 0).map(k => all[k].name)
     out.push(`  allies: ${allies.join(', ') || 'none'}${offers.length ? ` · offered to ${offers.join(', ')}` : ''}`)
+    if (typeof TtlTreaty !== 'undefined') try { out.pop(); TtlTreaty.infoLines(server, key).forEach(l => out.push(l)) } catch (e) { console.error(`[ttl] nations: treaty lines failed: ${e}`) } // SO-P1/I3: public only
+    if (typeof TtlOffice !== 'undefined') try { TtlOffice.lines(server, key).forEach(l => out.push(l)) } catch (e) { console.error(`[ttl] nations: office lines failed: ${e}`) } // SO-S1
     var wars = (rec.wars || []).filter(w => all[w.with]).map(w => `${all[w.with].name} (${Number(w.active_at) <= Date.now() ? 'active' : 'begins ' + new Date(Number(w.active_at)).toISOString()})`)
     out.push(`  wars: ${wars.join(', ') || 'none'}`)
     return out

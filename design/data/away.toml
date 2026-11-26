@@ -1,0 +1,47 @@
+# Downtime: the server clock `world_day`, timers, the away ledger and the return report (world/day.js, world/away.js,
+# world/report.js → TtlData.away). Design: world/build/GRAND_DESIGN.md §2 (GD-A1, GD-A2). Every number is a knob.
+# Edit, then run `python tools/gen_data.py`. Line texts live in story.toml [[away.line]], the Sage's report in story.toml [report].
+
+[day]
+utc_hour = 6                 # world_day runs once a day at this UTC hour (server epoch only, GR2)
+poll_seconds = 60            # the clock and the timers are checked this often, whoever is online
+max_catchup_days = 2         # after downtime at most this many missed world_day runs are replayed at boot
+catchup_gap_seconds = 5      # between two replayed runs
+history = 14                 # world_day runs kept in ttl.day (status, tests)
+
+[decay]
+full_days = 3                # away factor 1.0 while the soul or a nation member was seen within this many days
+half_days = 7                # 0.5 until here, then 0 ("dormant": nothing produces, nothing decays, upkeep still billed)
+
+[ledger]
+max_lines = 60               # per soul; the oldest read lines go first
+max_days = 14                # lines older than this are dropped by the `away` step of world_day
+purse_cap = { gold = 20 }    # personal coin results wait here; overflow goes to the nation treasury (to nothing for a solo soul)
+
+[report]
+min_away_minutes = 30        # the report is shown at login only after at least this long away (and with unread lines)
+delay_seconds = 5            # after a Life 2 login
+per_group = 2                # chat block: at most this many items per group (urgent first)
+world_lines = 2              # the World group: the latest rumours since the soul was last seen
+urgent = ["war"]             # kinds that are always urgent (red, a sound, an action-bar line at login): §2.5
+
+# Kinds a line can have, and the report group each one lands in (§2.4). A kind not listed here is refused by TtlAway.note.
+[groups]
+upkeep = "nation"
+treaty = "nation"
+war = "nation"
+office = "nation"
+pact = "nation"
+raid = "nation"
+intel = "nation"
+exped = "legion"
+battle = "legion"
+sub = "legion"
+name = "legion"
+output = "realm"
+site = "realm"
+market = "realm"
+tribe = "realm"
+threat = "realm"
+news = "world"
+
