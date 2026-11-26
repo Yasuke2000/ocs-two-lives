@@ -1,0 +1,63 @@
+{
+ "id": "siltrosso",
+ "title": "Siltrosso - independent coastal kingdom seat (Rosso family), small",
+ "status": "BUILT",
+ "anchor_xyz": [
+  -2434,
+  65,
+  -1508
+ ],
+ "boxes_placed": [
+  {
+   "what": "market square + well + stalls at the falmuth_road end, Rosso palazzo with loggia and corner tower, counting house, chapel, 10 houses, harbour street, pier with lanterns, harbour watchtower",
+   "from": [
+    -2550,
+    42,
+    -1565
+   ],
+   "to": [
+    -2395,
+    120,
+    -1462
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-005224-505"
+ ],
+ "programs": [
+  "world/build/programs/siltrosso/gen_siltrosso.py",
+  "world/build/programs/siltrosso/siltrosso.json"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/intro/3rd",
+   "what": "Official later-season intro: Kingdom of Siltrosso / Rosso family; El Dorado identity"
+  },
+  {
+   "url": "https://www.ten-sura.com/map",
+   "what": "Official world guide: western nations geography (later states separated)"
+  },
+  {
+   "url": "C:/ttl/r2-handover/06-lore-en-bronnen/sites.tsv",
+   "what": "Handover site row: action/scope for this anchor"
+  }
+ ],
+ "literal": "Official later season names the Kingdom of Siltrosso and the Rosso family; no city view. sites.tsv: independent polity, not a Falmuth claim.",
+ "interpretation": "Warm Mediterranean-merchant look (sandstone/terracotta stucco, brick roofs) is ours, chosen to set it apart from Falmuth. Counting house is an inert building. Scale: small capital-town.",
+ "checks": {
+  "walkable_in_out": "falmuth_road -> square -> harbour street -> pier: 175 steps, 0 blocked",
+  "no_floating": "foundations to lowest terrain per house; pier on log piles into the seabed",
+  "roads_water_kept": "falmuth_road ends in the square (kept); coast kept; v1 had one house on the road edge -> undone and rebuilt without it",
+  "lerfing_or_paulzero": "none"
+ },
+ "ref_images": [],
+ "after_render": "world/build/refs/siltrosso/after_heightmap.png",
+ "removed": [
+  {
+   "job": "j20261124-004126-371",
+   "status": "REMOVED",
+   "why": "v1 house at (-2420,-1500) clipped the falmuth_road; undone (j20261124-005205-500), v2 skips plots on roads"
+  }
+ ]
+}

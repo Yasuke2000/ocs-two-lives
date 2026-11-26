@@ -1,0 +1,135 @@
+{
+ "id": "marris",
+ "title": "Marris - royal capital of the Kingdom of Falmuth (before the invasion, King Edmaris era)",
+ "status": "BUILT",
+ "anchor_xyz": [
+  -2116,
+  67,
+  -1498
+ ],
+ "boxes_placed": [
+  {
+   "what": "walled capital, castle ward, palace + keep, ~40 townhouses, market plaza, kitchen gardens",
+   "from": [
+    -2184,
+    60,
+    -1554
+   ],
+   "to": [
+    -2049,
+    109,
+    -1443
+   ]
+  },
+  {
+   "what": "patch: column removed from the palace entrance aisle",
+   "from": [
+    -2117,
+    67,
+    -1520
+   ],
+   "to": [
+    -2117,
+    80,
+    -1520
+   ]
+  },
+  {
+   "what": "cobbled road west gate -> falmuth_road (3 wide)",
+   "from": [
+    -2302,
+    57,
+    -1503
+   ],
+   "to": [
+    -2178,
+    75,
+    -1393
+   ]
+  },
+  {
+   "what": "cobbled road south gate -> falmuth_road (3 wide)",
+   "from": [
+    -2210,
+    55,
+    -1449
+   ],
+   "to": [
+    -2111,
+    75,
+    -1304
+   ]
+  },
+  {
+   "what": "removed one natural oak tree whose crown clipped a townhouse (logs/leaves only)",
+   "from": [
+    -2113,
+    67,
+    -1482
+   ],
+   "to": [
+    -2105,
+    76,
+    -1474
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-001925-2",
+  "j20261124-002034-4",
+  "j20261124-002203-15",
+  "j20261124-002208-18",
+  "j20261124-010719-619"
+ ],
+ "programs": [
+  "world/build/programs/marris/gen_marris.py",
+  "world/build/programs/marris/marris.json",
+  "world/build/programs/marris/patch_column.json",
+  "world/build/programs/marris/road_west.json",
+  "world/build/programs/marris/road_south.json"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no30",
+   "what": "Official episode #28 'The Scheming Kingdom of Falmuth' page: King Edmaris of Falmuth plots the invasion with the Western Holy Church (so the kingdom and its king exist and rule before the invasion)."
+  },
+  {
+   "url": "https://www.ten-sura.com/4GfGdAp7/wp-content/themes/tensura_portal/anime/tensura-portal-anime-tensura/assets/images/story/no30/img3.jpg",
+   "what": "Still: Falmuth castle interior - cream/beige walls, gilded door and wall frames."
+  },
+  {
+   "url": "https://www.ten-sura.com/4GfGdAp7/wp-content/themes/tensura_portal/anime/tensura-portal-anime-tensura/assets/images/story/no30/img4.jpg",
+   "what": "Still: Falmuth castle room - green upholstered chairs, red curtains, tall gold-framed windows."
+  },
+  {
+   "url": "https://www.ten-sura.com/map",
+   "what": "Official world guide: Falmuth is a western kingdom bordering the Jura forest, on the trade route to Blumund (handover sites.tsv: MAP, E18, E30, E49)."
+  },
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no30",
+   "what": "Reviewer proof pass: ep28 page stills (img1-5) are character shots, no castle exterior. Fandom snippet (not opened): capital Marris, royal castle surrounded by aristocratic mansions and gardens - consistent with our inner castle ward; flag colours unverified"
+  }
+ ],
+ "literal": "Official stills only show the palace INTERIOR: cream walls, gilded frames, red drapes, green upholstered seating, tall windows. Official text: a monarchy under King Edmaris, allied with the Western Holy Church, wealthy trade kingdom. No official exterior/floor plan or city layout was found; the name 'Marris' for the capital is not proven by the guide (sites.tsv).",
+ "interpretation": "Scale and exterior are ours: a walled European castle town on the flat R2 plate (town wall 124x100 with 8 towers and 3 gatehouses W/E/S; inner castle ward 57x39 with round corner towers; white calcite palace hall 37x15 with cone-roofed turrets and a 13x13 keep with walk-up stair to a lookout). Throne room inside follows the stills: cream smooth-sandstone inner walls, gold cornice and column capitals, red drapes and carpet, green-cushioned benches, chandeliers. Blue/white banners are our colour choice. Timber-framed townhouses (1-2 floors, ladders, beds, crafting, barrels) along cobbled main streets, market stalls and a fountain plaza. Kept to the opening timeframe: no Farmenas banners, no Youm, no invasion army, no damage.",
+ "checks": {
+  "walkable_in_out": "walk.py: west gate -> plaza -> palace porch -> throne room: OK after removing one aisle column; south gate -> road: 0 blocked; east gate: 0 blocked; west road gate->falmuth_road 147 steps 0 blocked (y65..70); south road 170 steps 0 blocked (y63..70)",
+  "no_floating": "foundations filled from y60 under walls/houses; lint 'floating' items are farmland/paths resting on real terrain; hanging lanterns on chains",
+  "roads_water_kept": "site has no worldgen road or river inside; falmuth_road untouched, only joined; lava pool at (-2118,~66,-1413) lies outside the walls and was left as is",
+  "lerfing_or_paulzero": "none used (Build Gen modules inspected: generator fragments, not suitable)"
+ },
+ "ref_images": [
+  "world/build/refs/marris/e28_img3.jpg",
+  "world/build/refs/marris/e28_img4.jpg",
+  "world/build/refs/marris/preview_iso.png"
+ ],
+ "after_render": "world/build/refs/marris/after_heightmap.png",
+ "removed": [
+  {
+   "job": "j20261124-010719-619",
+   "status": "REMOVED",
+   "why": "removed one natural oak tree whose crown clipped a townhouse (logs/leaves only)"
+  }
+ ],
+ "review_proof": "24/11/2026 reviewer: web routes tried; tensura.fandom.com 402, archive/proxies blocked; see sources"
+}

@@ -1,0 +1,125 @@
+{
+ "id": "tide_mark_cellar",
+ "title": "Tide-Mark Cellar",
+ "status": "BUILT",
+ "note": "COMPROMISE: plain tidal flat/low shore, real bay ~25 blocks SW; building set as cellar into 63-66 ground; road 45m; trail 35 blocks",
+ "anchor_xyz": [
+  -103,
+  63,
+  1477
+ ],
+ "rotation": "W",
+ "habitat_contract": "coast_highbank",
+ "entrance_xyz": [
+  -103,
+  63,
+  1488
+ ],
+ "jobs": [
+  "j20261124-002536-41",
+  "j20261124-002538-43",
+  "j20261124-002538-44",
+  "j20261124-003702-301"
+ ],
+ "trail_len": 35,
+ "junction_signs": [
+  [
+   -132,
+   67,
+   1495
+  ],
+  [
+   -132,
+   68,
+   1493
+  ]
+ ],
+ "lectern_book_xyz": [
+  -102,
+  64,
+  1487
+ ],
+ "rumor": "“Goods below the black line stay dry.”",
+ "rumor_speaker": "Salt carrier confusing high and low marks",
+ "clue": "Shell residue sits above the dark line in the unused lower bay; current stores are above both lines.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     -103,
+     1488
+    ],
+    "top": 65,
+    "ground_out": 66,
+    "diff": 1
+   },
+   "exit": {
+    "pos": [
+     -81,
+     1488
+    ],
+    "top": 65,
+    "ground_out": 64,
+    "diff": -1
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     -103,
+     1488
+    ],
+    "top": 65,
+    "ground_out": 66,
+    "diff": 1
+   },
+   "exit": {
+    "pos": [
+     -81,
+     1488
+    ],
+    "top": 65,
+    "ground_out": 64,
+    "diff": -1
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-003702-301"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "hay_bale",
+   "job": "j20261124-003702-301"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-003702-301"
+  }
+ ],
+ "programs": "world/build/programs/adventures/tide_mark_cellar_*.json",
+ "after_render": "build\\forge\\region\\heightmap_-133_1447_-43_1537.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:plains",
+  "ocean_dist_blocks_raster": 64,
+  "water_dist_blocks_raster": 96,
+  "road_dist_m": 45,
+  "compromises": [
+   "ocean ~64+ blocks away (coast fit weak)",
+   "low tidal flat, real bay ~25 blocks SW; cellar sunk into ground"
+  ]
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

@@ -1,0 +1,89 @@
+{
+ "id": "jia",
+ "title": "Frey's harpy country (Frey era) - Fulbrosia highland settlement on the jia site",
+ "status": "BUILT",
+ "anchor_xyz": [
+  202,
+  235,
+  2450
+ ],
+ "boxes_placed": [
+  {
+   "what": "handover Fulbrosia 'High Wind Shelter' (6 slabs at their signed origins): windward entrance canopy, crossing/market, shared warming hall, two gallery dwellings on slate piers 7 above the market, rear lookout",
+   "from": [
+    175,
+    235,
+    2414
+   ],
+   "to": [
+    230,
+    254,
+    2491
+   ]
+  },
+  {
+   "what": "3-wide polished andesite path from fulbrosia_stair road end (200,2393) to the north arrival (202,2413)",
+   "from": [
+    198,
+    228,
+    2391
+   ],
+   "to": [
+    204,
+    240,
+    2415
+   ]
+  },
+  {
+   "what": "58-cell surface lava pool at (237..245, 234, 2463..2472) beside the east dwelling turned into a pond",
+   "from": [
+    232,
+    220,
+    2458
+   ],
+   "to": [
+    250,
+    236,
+    2478
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-003141-185",
+  "j20261124-003147-188",
+  "j20261124-003158-190",
+  "j20261124-005010-484"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/map",
+   "what": "Official world guide (via sites.tsv): Frey's country, mainly winged harpies, lies in cold high mountains"
+  },
+  {
+   "url": "https://gcnovels.jp/reading/slime3.htm",
+   "what": "LN vol.3 sample: Frey, demon lord of the winged Harpy race, 'Sky Queen'; responsible for her people and territory; her territory borders the Great Jura Forest; a strict hierarchy with winged folk on top"
+  },
+  {
+   "url": "C:/ttl/r2-handover/05-canonlocaties/Fulbrosia",
+   "what": "Handover design (pre-handover Frey-era upland settlement; not a confirmed capital)"
+  }
+ ],
+ "literal": "Harpy country of the Sky Queen Frey, in cold high mountains, bordering the Jura forest.",
+ "interpretation": "The jia site is a flat snowy plateau at Y234/235 in high mountains; the handover Fulbrosia design fits it exactly (floor Y235 on Y234 ground). Name 'Fulbrosia', layout, palette (copper eaves, snowy terracotta) and dwellings are original; not claimed as a canonical capital. Frey era only: no Milim takeover, no handover, no NPCs. Scale is our interpretation.",
+ "checks": {
+  "walkable_in_out": "fulbrosia_stair road end -> path -> north arrival canopy; dwellings reached by their own stairs (handover model); same way out",
+  "no_floating": "dwelling piers stand on the plateau; 40 lint hits are lanterns/props inside the model resting on model floors",
+  "roads_water_kept": "road end untouched; lava -> water pond"
+ },
+ "ref_images": [],
+ "after_render": "world/build/refs/jia/after_heightmap.png",
+ "programs": [
+  "world/build/programs/jia/fulbrosia.json",
+  "world/build/programs/jia/path_north.json",
+  "world/build/programs/jia/lava_to_pond.json",
+  "world/build/programs/jia/fulbrosia_stair_gapfix.json"
+ ],
+ "notes": [
+  "Road audit: fulbrosia_stair was missing at (184,2356..2379) where the jia plateau carve buried it behind a 13-block step; rebuilt as a 3-wide cobble stair cut (1-block steps, Y216->234) to the plateau."
+ ]
+}

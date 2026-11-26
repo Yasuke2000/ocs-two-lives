@@ -1,0 +1,122 @@
+{
+ "id": "seam_market_court",
+ "title": "Seam Market Court",
+ "status": "BUILT",
+ "note": "host biome minecraft:plains road 21m; trail 6 blocks",
+ "anchor_xyz": [
+  3129,
+  69,
+  -925
+ ],
+ "rotation": "W",
+ "habitat_contract": "open_dry",
+ "entrance_xyz": [
+  3129,
+  69,
+  -913
+ ],
+ "jobs": [
+  "j20261124-003245-200",
+  "j20261124-003247-201",
+  "j20261124-003248-202",
+  "j20261124-003643-295"
+ ],
+ "trail_len": 6,
+ "junction_signs": [
+  [
+   3124,
+   70,
+   -913
+  ],
+  [
+   3124,
+   70,
+   -915
+  ]
+ ],
+ "lectern_book_xyz": [
+  3132,
+  70,
+  -915
+ ],
+ "rumor": "“They measure cloth by how many colored bolts you can carry.”",
+ "rumor_speaker": "Patcher displaying a skewed sign",
+ "clue": "Seam tally and marked ruler show lengths, not color or count.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     3129,
+     -913
+    ],
+    "top": 69,
+    "ground_out": 69,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     3153,
+     -913
+    ],
+    "top": 69,
+    "ground_out": 69,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     3129,
+     -913
+    ],
+    "top": 69,
+    "ground_out": 69,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     3153,
+     -913
+    ],
+    "top": 69,
+    "ground_out": 69,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-003643-295"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "hay_bale",
+   "job": "j20261124-003643-295"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-003643-295"
+  }
+ ],
+ "programs": "world/build/programs/adventures/seam_market_court_*.json",
+ "after_render": "build\\forge\\region\\heightmap_3099_-955_3189_-865.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:plains",
+  "ocean_dist_blocks_raster": 124,
+  "water_dist_blocks_raster": 124,
+  "road_dist_m": 20,
+  "compromises": []
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

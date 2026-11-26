@@ -1,0 +1,129 @@
+{
+ "id": "reedpipe_house",
+ "title": "Reedpipe House",
+ "status": "BUILT",
+ "note": "host biome minecraft:plains road 60m; trail 46 blocks",
+ "anchor_xyz": [
+  -3235,
+  76,
+  -3
+ ],
+ "rotation": "E",
+ "habitat_contract": "wetland_highbank",
+ "entrance_xyz": [
+  -3213,
+  76,
+  7
+ ],
+ "jobs": [
+  "j20261124-003230-194",
+  "j20261124-003232-195",
+  "j20261124-003234-196",
+  "j20261124-003635-290"
+ ],
+ "trail_len": 46,
+ "junction_signs": [
+  [
+   -3168,
+   76,
+   9
+  ],
+  [
+   -3168,
+   75,
+   7
+  ],
+  [
+   -3168,
+   76,
+   10
+  ]
+ ],
+ "lectern_book_xyz": [
+  -3216,
+  77,
+  8
+ ],
+ "rumor": "“It's a ghost warning that the wet deck is unsafe.”",
+ "rumor_speaker": "Reed-cutter reporting a whistle near abandoned steps",
+ "clue": "A bamboo slot and cattail height show wind pressure; the lower deck carries a genuine high-water mark.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     -3213,
+     7
+    ],
+    "top": 76,
+    "ground_out": 76,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -3235,
+     9
+    ],
+    "top": 76,
+    "ground_out": 77,
+    "diff": 1
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     -3213,
+     7
+    ],
+    "top": 76,
+    "ground_out": 76,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -3235,
+     9
+    ],
+    "top": 76,
+    "ground_out": 77,
+    "diff": 1
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-003635-290"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "hay_bale",
+   "job": "j20261124-003635-290"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-003635-290"
+  }
+ ],
+ "programs": "world/build/programs/adventures/reedpipe_house_*.json",
+ "after_render": "build\\forge\\region\\heightmap_-3265_-33_-3175_57.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:plains",
+  "ocean_dist_blocks_raster": 124,
+  "water_dist_blocks_raster": 64,
+  "road_dist_m": 60,
+  "compromises": [
+   "water ~64 blocks away"
+  ]
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

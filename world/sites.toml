@@ -432,6 +432,13 @@ height = 28
 ground = "fixed"
 y = 71
 
+[laura_farm_village]
+site = "village"
+r = 56
+min_r = 56
+biome = "minecraft:plains"
+y = 64
+
 [forgotten_dragon_city]
 site = "clearing"
 r = 100

@@ -364,7 +364,8 @@ The live S/U frontier now approaches the park from the north, but its exact y272
     <circle data-id="ulgr_nature_park" data-site="plateau" data-margin="48" cx="-950" cy="2850" r="63.0" data-name="Ulgr Nature Park - Spirit Dwelling entrance" id="site-ulgr_nature_park" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
     <circle data-id="elmine" data-site="clearing" data-margin="64" cx="-1680" cy="1740" r="100.0" id="site-elmine" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
     <circle data-id="jia" data-site="plateau" data-margin="48" cx="200" cy="2450" r="68.0" id="site-jia" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
-    <circle data-id="laura" data-site="clearing" data-margin="64" cx="1500" cy="1600" r="100.0" id="site-laura" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="laura" data-site="clearing" data-margin="64" cx="1340" cy="1180" r="100.0" id="site-laura" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="laura_farm_village" data-site="village" data-margin="48" cx="1505" cy="1548" r="56.0" id="site-laura_farm_village" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
     <circle data-id="forgotten_dragon_city" data-site="clearing" data-margin="64" cx="2650" cy="800" r="100.0" id="site-forgotten_dragon_city" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
     <circle data-id="clayman_castle" data-site="clearing" data-margin="48" cx="3300" cy="-600" r="90.0" id="site-clayman_castle" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
     <circle data-id="amrita" data-site="carve" data-margin="48" cx="3800" cy="-500" r="63.0" id="site-amrita" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />

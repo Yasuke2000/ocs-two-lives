@@ -1,0 +1,66 @@
+{
+ "id": "raja",
+ "title": "Raja - early mining town (pre-crisis variant)",
+ "status": "BUILT",
+ "anchor_xyz": [
+  -2850,
+  74,
+  360
+ ],
+ "boxes_placed": [
+  {
+   "what": "settlement program (terrain-aware, houses skip road corridors)",
+   "from": [
+    -2902,
+    57,
+    308
+   ],
+   "to": [
+    -2798,
+    120,
+    412
+   ]
+  },
+  {
+   "what": "trail to the western belt road",
+   "job": "j20261124-004901-467"
+  }
+ ],
+ "job_ids": [
+  "j20261124-004806-444",
+  "j20261124-004901-467"
+ ],
+ "programs": [
+  "world/build/programs/belt/gen_belt.py",
+  "world/build/programs/raja/raja.json",
+  "world/build/programs/raja/road_link.json"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/news/anime/tensura/news/post/7828",
+   "what": "Official Scarlet Bond notice: Raja, Queen Towa, miners (movie continuity)"
+  },
+  {
+   "url": "C:/ttl/r2-handover/06-lore-en-bronnen/sites.tsv",
+   "what": "Handover site row: action/scope for this anchor"
+  }
+ ],
+ "literal": "Official movie notice: Raja, Queen Towa and miners (later, movie continuity).",
+ "interpretation": "Ordinary working mining town only: timber headframe over a ladder shaft to a small ore gallery with rail, smithy (blast furnace/anvil), ore pile, well, 7 houses. No cured lake, no exhausted mine, no tribute, no Towa.",
+ "checks": {
+  "walkable_in_out": "belt road -> gravel link -> headframe: 32 steps, 0 blocked",
+  "no_floating": "every house founded to the lowest terrain column of its plot",
+  "roads_water_kept": "western belt road kept; houses placed only off its corridor",
+  "lerfing_or_paulzero": "none"
+ },
+ "ref_images": [],
+ "after_render": "world/build/refs/raja/after_heightmap.png",
+ "removed": [
+  {
+   "job": "j20261124-004819-452",
+   "status": "REMOVED",
+   "why": "first mine link ran over a house roof; undone (j20261124-004843-463) and re-laid between houses"
+  }
+ ],
+ "note": "world/build/programs/raja/raja.json was regenerated once after placement (to list plots) and now differs slightly from the placed job j20261124-004806-444; the placed state is the job (undo snapshot exists)."
+}

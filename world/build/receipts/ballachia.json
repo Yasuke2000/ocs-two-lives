@@ -1,0 +1,71 @@
+{
+ "id": "ballachia",
+ "title": "Ballachia - neutral traveller court (small)",
+ "status": "BUILT",
+ "anchor_xyz": [
+  -2455,
+  72,
+  -460
+ ],
+ "boxes_placed": [
+  {
+   "what": "plant preclear, packed-earth court, handover roadside_lodging + covered_weighing_pavilion + market_and_wagon (unchanged), well, hitching rail, waymark",
+   "from": [
+    -2484,
+    66,
+    -476
+   ],
+   "to": [
+    -2429,
+    95,
+    -433
+   ]
+  },
+  {
+   "what": "trail north to the Blumund-Englassia-Lubelius road",
+   "from": [
+    -2466,
+    65,
+    -667
+   ],
+   "to": [
+    -2445,
+    85,
+    -470
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-004220-379",
+  "j20261124-004222-380"
+ ],
+ "programs": [
+  "world/build/programs/ballachia/gen_ballachia.py",
+  "world/build/programs/ballachia/ballachia.json",
+  "world/build/programs/ballachia/road_north.json"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no69",
+   "what": "Ep. 65: later rescue context; does not show Ballachia"
+  },
+  {
+   "url": "https://www.ten-sura.com/map",
+   "what": "Official world guide: western nations geography (later states separated)"
+  },
+  {
+   "url": "C:/ttl/r2-handover/06-lore-en-bronnen/sites.tsv",
+   "what": "Handover site row: action/scope for this anchor"
+  }
+ ],
+ "literal": "Official material gives no Ballachia city view; later events (chains, cages, rescue) are excluded.",
+ "interpretation": "The handover's three original structures arranged as a roadside traveller court; no cast, no cages. Small by design.",
+ "checks": {
+  "walkable_in_out": "Blumund road -> trail -> court -> lodging door: 218 steps, 0 blocked",
+  "no_floating": "structures' own floors on y71 plate; well basin dug in",
+  "roads_water_kept": "no road or water in the plate; natural lava at (-2400,~71,-510) left outside",
+  "lerfing_or_paulzero": "none"
+ },
+ "ref_images": [],
+ "after_render": "world/build/refs/ballachia/after_heightmap.png"
+}

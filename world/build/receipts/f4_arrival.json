@@ -1,0 +1,68 @@
+{
+ "id": "f4_arrival",
+ "anchor_id": "arrival",
+ "title": "Waystone at the Life 2 arrival",
+ "status": "BUILT-interpretation",
+ "canon": "Life 2 arrival (project game system, no canon place)",
+ "era": "just after the Kijin naming (anime ep. 10)",
+ "anchor_xyz": [
+  -7,
+  71,
+  -996
+ ],
+ "bluemap": "http://127.0.0.1:8101/#tensura:-7:71:-996:60:0:0:0:0:perspective",
+ "boxes_placed": [
+  {
+   "what": "Waystone at the Life 2 arrival",
+   "from": [
+    -9,
+    70,
+    -998
+   ],
+   "to": [
+    -6,
+    75,
+    -994
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261125-005458-72"
+ ],
+ "undo": "undo j20261125-005458-72 (newest first); before-state also in world/build/programs/f4_anchors/before_arrival.pkl",
+ "sources": [
+  {
+   "url": "C:/ttl/r2-handover/06-lore-en-bronnen/sites.tsv",
+   "what": "arrival: nonbuild_spawn, keep_project_only; \"Post-naming starting context only\"; off at opening: any claim that this is Rimuru's canonical spawn"
+  },
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no10",
+   "what": "Anime #10, the opening anchor (Ogre survivors named); era of the build"
+  },
+  {
+   "url": "C:/ttl/r2-handover/06-lore-en-bronnen/nog-toe-te-passen/opening-claims.json",
+   "what": "public label \"Life 2 arrival\", caption \"The modpack's starting point in the Jura Forest\"; hold: claiming_canonical_rimuru_spawn"
+  }
+ ],
+ "literal": "none: the arrival is an authored game system, not a canon place.",
+ "interpretation": "Our interpretation: a modest waystone (3x3 mossy-brick plinth, stair ring, 4-high pillar with a chiseled cap, lantern on the stone-wall post) on the west verge of the Tempest-Dwargon cart track, 7 W / 4 S of the spawn point; sign \"Jura Forest / NE: Dwargon / S: the goblin village / village\" (era: the village is not yet called Tempest). The spawn column (0,-1000), the boulder pit and the track are untouched.",
+ "inventory": "No fitting mod structure: Tensura jar (goblin_village arches/campfires: a village prop, not a waystone; ruin warp pads: imply teleport), Towns and Towers (village/outpost parts only), Iron's Spellbooks (camps/henges, wrong era/theme), repo kit (_tools kit/kit2: houses, wells, stalls), handover 05-canonlocaties (no Jura arrival folder). Own build.",
+ "checks": {
+  "transfer_1to1": "live read of the box after the job(s) vs every planned cell with tools/verify_build.py's compare: 100.00 % of 27 cells (27 solid build cells 100.00 %), 0 unexpected fluids",
+  "floating": "26-connected ground flood fill over the box: 0 floating build cells; natural blocks newly floating after felling: 0 (orphan leaves removed by the cleanup job where listed)",
+  "walk": "walk points (solid floor + 2 free above, at ground level): [[-5, -996, 70], [-6, -994, 70]]",
+  "forest": "canopy columns in the 8..20 ring round the anchor: 0.0 % before, 0.0 % after",
+  "lanterns": "on a post or a chain only",
+  "notes": []
+ },
+ "transfer_1to1": "100.00 % of 27",
+ "ref_images": [
+  "world/build/forge/f4_arrival_preview_1.png"
+ ],
+ "after_render": null,
+ "programs": [
+  "world/build/programs/f4_anchors/sites.py",
+  "world/build/programs/f4_anchors/arrival_program.json"
+ ],
+ "source_sync": "world/build/programs/source_sync/f4.py (exclude site bit; trails where built); tools/world/check_sync.py F4 checks"
+}

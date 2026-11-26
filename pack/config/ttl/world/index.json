@@ -1,21 +1,20 @@
 {
  "what": "Own-world generator rasters (tools/world/svg2rasters.py, design/architecture/own-world.md).",
  "version": 1,
- "source_sha256": "b48666e9a6785a5900bb694525c38487fea2c9ade1171df62d843589c671c661",
- "paint": null,
+ "source_sha256": "31cc04812f2ba6d67502aa5c3e4d5aef97bfb1243e3f53b552121551f16deaf2",
  "seed": 2026,
  "box": {
-  "x0": -6656,
-  "z0": -5632,
-  "x1": 6144,
+  "x0": -7680,
+  "z0": -6144,
+  "x1": 5120,
   "z1": 5120,
   "width_px": 3200,
-  "height_px": 2688,
+  "height_px": 2816,
   "content": [
-   -5253,
-   -4376,
-   4730,
-   3670
+   -6256,
+   -4800,
+   3720,
+   3896
   ],
   "sea_margin": 1200,
   "region": 512
@@ -148,13 +147,19 @@
     "minecraft:snowy_slopes",
     "minecraft:sparse_jungle",
     "minecraft:stony_peaks",
+    "minecraft:stony_shore",
     "minecraft:swamp",
     "minecraft:windswept_gravelly_hills",
     "minecraft:windswept_hills",
     "minecraft:wooded_badlands",
     "tensura:ancient_forest",
     "tensura:barren_land",
-    "tensura:desert_of_death"
+    "tensura:desert_of_death",
+    "minecraft:taiga",
+    "minecraft:badlands",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:windswept_savanna"
    ],
    "auto": {
     "#ocean": "vanilla's ocean biome by depth and temperature"
@@ -207,7 +212,7 @@
    "z": -1000,
    "r": 60,
    "plated": true,
-   "y": 76,
+   "y": 71,
    "index": 2,
    "fade": 30,
    "biome": "minecraft:plains",
@@ -220,7 +225,7 @@
    "z": -985,
    "r": 8,
    "plated": false,
-   "y": 76
+   "y": 71
   },
   {
    "id": "sealed_cave",
@@ -243,7 +248,7 @@
    "z": -220,
    "r": 56,
    "plated": true,
-   "y": 73,
+   "y": 72,
    "index": 4,
    "fade": 28,
    "biome": "minecraft:plains",
@@ -367,7 +372,7 @@
    "z": -1000,
    "r": 124,
    "plated": true,
-   "y": 73,
+   "y": 72,
    "index": 10,
    "fade": 62,
    "biome": "minecraft:meadow",
@@ -380,7 +385,7 @@
    "z": -980,
    "r": 58,
    "plated": true,
-   "y": 73,
+   "y": 72,
    "index": 11,
    "fade": 29,
    "biome": "minecraft:meadow",
@@ -389,8 +394,8 @@
   {
    "id": "dragons_nest",
    "kind": "clearing",
-   "x": 350,
-   "z": -2000,
+   "x": 596,
+   "z": -1908,
    "r": 85,
    "plated": true,
    "y": 272,
@@ -406,16 +411,16 @@
    "z": -1240,
    "r": 8,
    "plated": false,
-   "y": 91
+   "y": 82
   },
   {
    "id": "ameld_mouth",
    "kind": "coast",
-   "x": 2150,
-   "z": 1250,
+   "x": 2161,
+   "z": 1205,
    "r": 8,
    "plated": false,
-   "y": 63
+   "y": 61
   },
   {
    "id": "lake_siss",
@@ -460,7 +465,7 @@
    "z": 550,
    "r": 60,
    "plated": true,
-   "y": 72,
+   "y": 69,
    "index": 15,
    "fade": 30,
    "biome": "minecraft:plains",
@@ -473,7 +478,7 @@
    "z": -620,
    "r": 97,
    "plated": true,
-   "y": 72,
+   "y": 65,
    "index": 16,
    "fade": 48,
    "biome": null,
@@ -508,8 +513,8 @@
   {
    "id": "marris",
    "kind": "clearing",
-   "x": -1800,
-   "z": -1650,
+   "x": -2116,
+   "z": -1498,
    "r": 101,
    "plated": true,
    "y": 67,
@@ -521,8 +526,8 @@
   {
    "id": "siltrosso",
    "kind": "coast",
-   "x": -2297,
-   "z": -1370,
+   "x": -2434,
+   "z": -1508,
    "r": 66,
    "plated": true,
    "y": 65,
@@ -534,11 +539,11 @@
   {
    "id": "lubelius",
    "kind": "plateau",
-   "x": -3600,
-   "z": -1300,
-   "r": 97,
+   "x": -3857,
+   "z": -744,
+   "r": 160,
    "plated": true,
-   "y": 71,
+   "y": 67,
    "index": 21,
    "fade": 48,
    "biome": null,
@@ -547,13 +552,13 @@
   {
    "id": "sacred_mountain",
    "kind": "plateau",
-   "x": -3900,
-   "z": -1600,
-   "r": 95,
+   "x": -4374,
+   "z": -882,
+   "r": 20,
    "plated": true,
-   "y": 175,
+   "y": 264,
    "index": 22,
-   "fade": 48,
+   "fade": 8,
    "biome": null,
    "margin": 48.0
   },
@@ -564,7 +569,7 @@
    "z": -860,
    "r": 73,
    "plated": true,
-   "y": 75,
+   "y": 69,
    "index": 23,
    "fade": 36,
    "biome": "minecraft:desert",
@@ -643,11 +648,11 @@
   {
    "id": "filtwood",
    "kind": "clearing",
-   "x": -1200,
-   "z": 2750,
+   "x": -1112,
+   "z": 2152,
    "r": 8,
    "plated": false,
-   "y": 65
+   "y": 66
   },
   {
    "id": "ghastone",
@@ -670,20 +675,20 @@
   {
    "id": "sainte_malukshure",
    "kind": "clearing",
-   "x": -100,
-   "z": 2000,
+   "x": -2427,
+   "z": 1651,
    "r": 8,
    "plated": false,
-   "y": 69
+   "y": 64
   },
   {
    "id": "ulgr_nature_park",
    "kind": "plateau",
-   "x": -950,
-   "z": 2850,
+   "x": -784,
+   "z": 2260,
    "r": 63,
    "plated": true,
-   "y": 112,
+   "y": 111,
    "index": 28,
    "fade": 32,
    "biome": null,
@@ -692,11 +697,11 @@
   {
    "id": "elmine",
    "kind": "clearing",
-   "x": -1680,
-   "z": 1740,
+   "x": -1456,
+   "z": 1588,
    "r": 100,
    "plated": true,
-   "y": 104,
+   "y": 76,
    "index": 29,
    "fade": 50,
    "biome": null,
@@ -717,15 +722,15 @@
   },
   {
    "id": "laura",
-   "kind": "clearing",
-   "x": 1500,
-   "z": 1600,
-   "r": 100,
+   "kind": "plateau",
+   "x": 1340,
+   "z": 1180,
+   "r": 60,
    "plated": true,
-   "y": 71,
+   "y": 68,
    "index": 31,
-   "fade": 50,
-   "biome": null,
+   "fade": 32,
+   "biome": "minecraft:savanna_plateau",
    "margin": 64.0
   },
   {
@@ -735,7 +740,7 @@
    "z": 800,
    "r": 100,
    "plated": true,
-   "y": 75,
+   "y": 69,
    "index": 32,
    "fade": 50,
    "biome": null,
@@ -744,11 +749,11 @@
   {
    "id": "clayman_castle",
    "kind": "clearing",
-   "x": 3300,
-   "z": -600,
+   "x": 3128,
+   "z": -596,
    "r": 90,
    "plated": true,
-   "y": 73,
+   "y": 70,
    "index": 33,
    "fade": 45,
    "biome": null,
@@ -757,11 +762,11 @@
   {
    "id": "amrita",
    "kind": "carve",
-   "x": 3800,
-   "z": -500,
+   "x": 3476,
+   "z": -644,
    "r": 63,
    "plated": true,
-   "y": 89,
+   "y": 83,
    "index": 34,
    "fade": 32,
    "biome": null,
@@ -775,7 +780,7 @@
    "z": -1800,
    "r": 90,
    "plated": true,
-   "y": 75,
+   "y": 70,
    "index": 35,
    "fade": 45,
    "biome": null,
@@ -788,7 +793,7 @@
    "z": -1350,
    "r": 80,
    "plated": true,
-   "y": 247,
+   "y": 244,
    "index": 36,
    "fade": 40,
    "biome": null,
@@ -797,11 +802,11 @@
   {
    "id": "el_dorado",
    "kind": "clearing",
-   "x": -4300,
-   "z": 3000,
+   "x": -4940,
+   "z": 3164,
    "r": 100,
    "plated": true,
-   "y": 73,
+   "y": 71,
    "index": 37,
    "fade": 50,
    "biome": null,
@@ -810,20 +815,20 @@
   {
    "id": "el_dorado_volcano",
    "kind": "clearing",
-   "x": -3900,
-   "z": 3200,
+   "x": -4450,
+   "z": 3390,
    "r": 8,
    "plated": false,
-   "y": 197
+   "y": 206
   },
   {
    "id": "frost_palace",
    "kind": "clearing",
-   "x": -1530,
-   "z": -3680,
+   "x": -2736,
+   "z": -3914,
    "r": 89,
    "plated": true,
-   "y": 71,
+   "y": 102,
    "index": 38,
    "fade": 44,
    "biome": "minecraft:snowy_plains",
@@ -836,7 +841,7 @@
    "z": -520,
    "r": 8,
    "plated": false,
-   "y": 71
+   "y": 64
   },
   {
    "id": "englassia_road",
@@ -854,7 +859,7 @@
    "z": -340,
    "r": 8,
    "plated": false,
-   "y": 76
+   "y": 73
   },
   {
    "id": "rookie_camp",
@@ -863,7 +868,20 @@
    "z": -560,
    "r": 8,
    "plated": false,
-   "y": 73
+   "y": 71
+  },
+  {
+   "id": "laura_farm_village",
+   "kind": "village",
+   "x": 1500,
+   "z": 1600,
+   "r": 100,
+   "plated": true,
+   "y": 65,
+   "index": 39,
+   "fade": 50,
+   "biome": null,
+   "margin": 64.0
   }
  ],
  "lakes": [
@@ -941,48 +959,48 @@
     {
      "level": 91,
      "from": [
-      200,
-      -1240
+      195,
+      -1221
      ],
      "to": [
-      190,
-      -1198
+      185,
+      -1180
      ],
      "length": 48
     },
     {
      "level": 89,
      "from": [
-      189,
-      -1194
+      184,
+      -1176
      ],
      "to": [
-      178,
-      -1153
+      173,
+      -1134
      ],
      "length": 48
     },
     {
      "level": 87,
      "from": [
-      177,
-      -1149
+      172,
+      -1130
      ],
      "to": [
-      165,
-      -1097
+      162,
+      -1079
      ],
      "length": 60
     },
     {
      "level": 85,
      "from": [
-      164,
-      -1094
+      162,
+      -1075
      ],
      "to": [
       160,
-      -1056
+      -1038
      ],
      "length": 44
     },
@@ -990,121 +1008,109 @@
      "level": 83,
      "from": [
       160,
-      -1053
+      -1034
      ],
      "to": [
-      160,
-      -1015
+      162,
+      -996
      ],
      "length": 44
     },
     {
      "level": 81,
      "from": [
-      161,
-      -1011
+      162,
+      -992
      ],
      "to": [
-      165,
-      -968
+      168,
+      -948
      ],
      "length": 48
     },
     {
      "level": 79,
      "from": [
-      165,
-      -964
+      168,
+      -945
      ],
      "to": [
-      174,
-      -915
+      178,
+      -897
      ],
      "length": 56
     },
     {
      "level": 77,
      "from": [
-      175,
-      -911
+      179,
+      -894
      ],
      "to": [
-      186,
-      -869
+      191,
+      -851
      ],
      "length": 52
     },
     {
      "level": 75,
      "from": [
-      187,
-      -865
+      192,
+      -847
      ],
      "to": [
-      204,
-      -812
+      211,
+      -795
      ],
      "length": 64
     },
     {
      "level": 73,
      "from": [
-      206,
-      -809
+      212,
+      -791
      ],
      "to": [
-      221,
-      -773
+      230,
+      -756
      ],
      "length": 44
     },
     {
      "level": 71,
      "from": [
-      223,
-      -770
+      232,
+      -753
      ],
      "to": [
-      367,
-      -672
+      256,
+      -726
      ],
-     "length": 196
-    },
-    {
-     "level": 70,
-     "from": [
-      371,
-      -671
-     ],
-     "to": [
-      409,
-      -655
-     ],
-     "length": 48
+     "length": 44
     },
     {
      "level": 69,
      "from": [
-      413,
-      -653
+      259,
+      -724
      ],
      "to": [
-      446,
-      -636
+      289,
+      -704
      ],
      "length": 44
     },
     {
      "level": 68,
      "from": [
-      449,
-      -634
+      293,
+      -703
      ],
      "to": [
       1060,
       -251
      ],
-     "length": 772
+     "length": 952
     },
     {
      "level": 66,
@@ -1127,38 +1133,50 @@
     {
      "level": 66,
      "from": [
-      1553,
+      1569,
       -42
      ],
      "to": [
-      2066,
-      954
+      2021,
+      679
      ],
-     "length": 1272
+     "length": 956
     },
     {
      "level": 65,
      "from": [
-      2069,
-      957
+      2021,
+      683
      ],
      "to": [
-      2100,
-      1000
+      2008,
+      733
      ],
      "length": 60
     },
     {
-     "level": 63,
+     "level": 64,
      "from": [
-      2102,
-      1003
+      2007,
+      737
      ],
      "to": [
-      2151,
-      1247
+      1994,
+      786
      ],
-     "length": 276
+     "length": 56
+    },
+    {
+     "level": 63,
+     "from": [
+      1993,
+      790
+     ],
+     "to": [
+      2155,
+      1187
+     ],
+     "length": 472
     }
    ]
   },
@@ -1167,136 +1185,28 @@
    "width": 7.0,
    "reaches": [
     {
-     "level": 88,
+     "level": 63,
      "from": [
-      -660,
-      -860
+      -708,
+      -700
      ],
      "to": [
-      -641,
-      -811
+      -703,
+      -711
      ],
-     "length": 60
-    },
-    {
-     "level": 86,
-     "from": [
-      -639,
-      -807
-     ],
-     "to": [
-      -622,
-      -762
-     ],
-     "length": 56
-    },
-    {
-     "level": 84,
-     "from": [
-      -621,
-      -758
-     ],
-     "to": [
-      -594,
-      -706
-     ],
-     "length": 64
-    },
-    {
-     "level": 82,
-     "from": [
-      -592,
-      -703
-     ],
-     "to": [
-      -551,
-      -670
-     ],
-     "length": 60
-    },
-    {
-     "level": 80,
-     "from": [
-      -548,
-      -668
-     ],
-     "to": [
-      -500,
-      -642
-     ],
-     "length": 64
-    },
-    {
-     "level": 78,
-     "from": [
-      -497,
-      -641
-     ],
-     "to": [
-      -471,
-      -614
-     ],
-     "length": 44
-    },
-    {
-     "level": 76,
-     "from": [
-      -469,
-      -610
-     ],
-     "to": [
-      -454,
-      -581
-     ],
-     "length": 40
-    },
-    {
-     "level": 74,
-     "from": [
-      -453,
-      -577
-     ],
-     "to": [
-      -436,
-      -532
-     ],
-     "length": 56
-    },
-    {
-     "level": 72,
-     "from": [
-      -435,
-      -529
-     ],
-     "to": [
-      -426,
-      -493
-     ],
-     "length": 44
-    },
-    {
-     "level": 70,
-     "from": [
-      -425,
-      -490
-     ],
-     "to": [
-      -418,
-      -437
-     ],
-     "length": 60
+     "length": 16
     },
     {
      "level": 68,
      "from": [
-      -418,
-      -433
+      -598,
+      -713
      ],
      "to": [
       -349,
       -42
      ],
-     "length": 448
+     "length": 828
     }
    ]
   },
@@ -1307,74 +1217,62 @@
     {
      "level": 68,
      "from": [
-      -325,
-      240
+      -341,
+      256
      ],
      "to": [
-      10,
-      1449
+      -144,
+      1162
      ],
-     "length": 1488
+     "length": 1120
     },
     {
      "level": 67,
      "from": [
-      10,
-      1453
+      -144,
+      1166
      ],
      "to": [
-      -1,
-      1501
-     ],
-     "length": 56
-    },
-    {
-     "level": 66,
-     "from": [
-      -2,
-      1504
-     ],
-     "to": [
-      -25,
-      1550
+      -138,
+      1214
      ],
      "length": 56
     },
     {
      "level": 65,
      "from": [
-      -27,
-      1554
+      -136,
+      1218
      ],
      "to": [
-      -50,
-      1599
+      -30,
+      1361
      ],
-     "length": 56
+     "length": 192
     },
     {
      "level": 64,
      "from": [
-      -52,
-      1602
+      -28,
+      1364
      ],
      "to": [
-      -114,
-      1792
+      -1,
+      1405
      ],
-     "length": 216
+     "length": 56
     },
     {
      "level": 63,
      "from": [
-      -115,
-      1795
+      0,
+      1409
      ],
      "to": [
-      -356,
-      2727
+      -91,
+      1705
      ],
-     "length": 1072
+     "length": 336
     }
    ]
   },
@@ -1383,160 +1281,148 @@
    "width": 14.0,
    "reaches": [
     {
-     "level": 84,
-     "from": [
-      -3440,
-      -1140
-     ],
-     "to": [
-      -3429,
-      -1094
-     ],
-     "length": 52
-    },
-    {
-     "level": 82,
-     "from": [
-      -3428,
-      -1090
-     ],
-     "to": [
-      -3415,
-      -1040
-     ],
-     "length": 56
-    },
-    {
      "level": 80,
      "from": [
-      -3414,
-      -1036
+      -3348,
+      -1048
      ],
      "to": [
-      -3404,
-      -996
+      -3343,
+      -1026
      ],
-     "length": 48
+     "length": 28
     },
     {
      "level": 78,
      "from": [
-      -3403,
-      -992
+      -3343,
+      -1022
      ],
      "to": [
-      -3394,
-      -944
+      -3335,
+      -989
      ],
-     "length": 56
+     "length": 40
     },
     {
      "level": 76,
      "from": [
-      -3393,
-      -940
+      -3334,
+      -985
      ],
      "to": [
-      -3390,
-      -895
+      -3326,
+      -951
      ],
-     "length": 52
+     "length": 40
     },
     {
      "level": 74,
      "from": [
-      -3390,
-      -891
+      -3325,
+      -947
      ],
      "to": [
-      -3399,
-      -844
+      -3318,
+      -913
      ],
-     "length": 56
+     "length": 40
     },
     {
      "level": 72,
      "from": [
-      -3400,
-      -840
+      -3317,
+      -909
      ],
      "to": [
-      -3417,
-      -801
+      -3311,
+      -876
      ],
-     "length": 48
+     "length": 40
     },
     {
      "level": 70,
      "from": [
-      -3419,
-      -798
+      -3310,
+      -872
      ],
      "to": [
-      -3441,
-      -754
+      -3306,
+      -839
      ],
-     "length": 56
+     "length": 40
+    },
+    {
+     "level": 70,
+     "from": [
+      -3337,
+      -716
+     ],
+     "to": [
+      -3364,
+      -668
+     ],
+     "length": 60
     },
     {
      "level": 68,
      "from": [
-      -3443,
-      -751
+      -3366,
+      -665
      ],
      "to": [
-      -3464,
-      -706
+      -3325,
+      364
      ],
-     "length": 56
+     "length": 1164
     },
     {
      "level": 67,
      "from": [
-      -3465,
-      -703
+      -3325,
+      368
      ],
      "to": [
-      -3313,
-      1157
+      -3205,
+      1045
      ],
-     "length": 2172
+     "length": 824
     },
     {
      "level": 66,
      "from": [
-      -3316,
-      1160
+      -3206,
+      1049
      ],
      "to": [
-      -3352,
-      1235
+      -3343,
+      1231
      ],
-     "length": 92
+     "length": 244
     },
     {
      "level": 65,
      "from": [
-      -3352,
-      1239
+      -3344,
+      1235
      ],
      "to": [
-      -3356,
-      1289
+      -3350,
+      1272
      ],
-     "length": 56
+     "length": 44
     },
     {
      "level": 63,
      "from": [
-      -3356,
-      1292
+      -3350,
+      1275
      ],
      "to": [
-      -3341,
-      1500
+      -3340,
+      1457
      ],
-     "length": 220
+     "length": 196
     }
    ]
   },
@@ -1599,182 +1485,194 @@
    "width": 6.0,
    "reaches": [
     {
-     "level": 91,
+     "level": 92,
      "from": [
-      -800,
-      3035
+      -567,
+      2324
      ],
      "to": [
-      -821,
-      3044
+      -569,
+      2313
      ],
-     "length": 28
+     "length": 16
+    },
+    {
+     "level": 91,
+     "from": [
+      -587,
+      2192
+     ],
+     "to": [
+      -593,
+      2165
+     ],
+     "length": 32
     },
     {
      "level": 89,
      "from": [
-      -824,
-      3046
+      -594,
+      2161
      ],
      "to": [
-      -859,
-      3050
+      -603,
+      2127
      ],
      "length": 40
     },
     {
      "level": 87,
      "from": [
-      -862,
-      3050
+      -604,
+      2123
      ],
      "to": [
-      -897,
-      3047
+      -613,
+      2089
      ],
      "length": 40
     },
     {
      "level": 85,
      "from": [
-      -901,
-      3046
+      -614,
+      2086
      ],
      "to": [
-      -934,
-      3034
+      -628,
+      2053
      ],
      "length": 40
     },
     {
      "level": 83,
      "from": [
-      -938,
-      3033
+      -630,
+      2050
      ],
      "to": [
-      -969,
-      3019
+      -646,
+      2017
      ],
      "length": 40
     },
     {
      "level": 81,
      "from": [
-      -973,
-      3018
+      -648,
+      2014
      ],
      "to": [
-      -1002,
-      3001
+      -663,
+      1982
      ],
      "length": 40
     },
     {
      "level": 79,
      "from": [
-      -1005,
-      2999
+      -665,
+      1978
      ],
      "to": [
-      -1033,
-      2979
+      -676,
+      1945
      ],
      "length": 40
     },
     {
      "level": 77,
      "from": [
-      -1036,
-      2977
+      -677,
+      1941
      ],
      "to": [
-      -1066,
-      2959
+      -685,
+      1906
      ],
      "length": 40
     },
     {
      "level": 75,
      "from": [
-      -1069,
-      2957
+      -686,
+      1902
      ],
      "to": [
-      -1100,
-      2940
+      -693,
+      1868
      ],
      "length": 40
     },
     {
      "level": 73,
      "from": [
-      -1104,
-      2939
+      -694,
+      1864
      ],
      "to": [
-      -1137,
-      2927
+      -690,
+      1830
      ],
      "length": 40
     },
     {
      "level": 71,
      "from": [
-      -1140,
-      2925
+      -689,
+      1826
      ],
      "to": [
-      -1173,
-      2911
+      -680,
+      1792
      ],
      "length": 40
     },
     {
      "level": 69,
      "from": [
-      -1176,
-      2909
+      -679,
+      1788
      ],
      "to": [
-      -1208,
-      2894
+      -668,
+      1756
      ],
      "length": 40
     },
     {
      "level": 67,
      "from": [
-      -1211,
-      2892
+      -665,
+      1755
      ],
      "to": [
-      -1244,
-      2879
+      -632,
+      1739
      ],
      "length": 40
     },
     {
      "level": 65,
      "from": [
-      -1248,
-      2878
+      -629,
+      1737
      ],
      "to": [
-      -1279,
-      2863
+      -595,
+      1730
      ],
      "length": 40
     },
     {
      "level": 63,
      "from": [
-      -1282,
-      2860
+      -591,
+      1730
      ],
      "to": [
-      -1309,
-      2838
+      -555,
+      1727
      ],
      "length": 40
     }
@@ -1785,458 +1683,326 @@
    "width": 8.0,
    "reaches": [
     {
-     "level": 137,
-     "from": [
-      1490,
-      1062
-     ],
-     "to": [
-      1490,
-      1062
-     ],
-     "length": 4
-    },
-    {
-     "level": 135,
-     "from": [
-      1489,
-      1066
-     ],
-     "to": [
-      1475,
-      1098
-     ],
-     "length": 40
-    },
-    {
-     "level": 133,
-     "from": [
-      1474,
-      1102
-     ],
-     "to": [
-      1460,
-      1135
-     ],
-     "length": 40
-    },
-    {
-     "level": 131,
-     "from": [
-      1459,
-      1138
-     ],
-     "to": [
-      1446,
-      1171
-     ],
-     "length": 40
-    },
-    {
-     "level": 129,
-     "from": [
-      1445,
-      1175
-     ],
-     "to": [
-      1434,
-      1209
-     ],
-     "length": 40
-    },
-    {
-     "level": 127,
-     "from": [
-      1432,
-      1212
-     ],
-     "to": [
-      1421,
-      1246
-     ],
-     "length": 40
-    },
-    {
-     "level": 125,
-     "from": [
-      1420,
-      1250
-     ],
-     "to": [
-      1408,
-      1283
-     ],
-     "length": 40
-    },
-    {
-     "level": 123,
-     "from": [
-      1406,
-      1287
-     ],
-     "to": [
-      1388,
-      1317
-     ],
-     "length": 40
-    },
-    {
-     "level": 121,
-     "from": [
-      1386,
-      1320
-     ],
-     "to": [
-      1368,
-      1350
-     ],
-     "length": 40
-    },
-    {
-     "level": 119,
-     "from": [
-      1366,
-      1353
-     ],
-     "to": [
-      1350,
-      1384
-     ],
-     "length": 40
-    },
-    {
-     "level": 117,
-     "from": [
-      1350,
-      1388
-     ],
-     "to": [
-      1350,
-      1423
-     ],
-     "length": 40
-    },
-    {
      "level": 115,
      "from": [
-      1350,
-      1427
+      1474,
+      1078
      ],
      "to": [
-      1350,
-      1463
+      1473,
+      1082
      ],
-     "length": 40
+     "length": 8
     },
     {
      "level": 113,
      "from": [
-      1350,
-      1467
+      1472,
+      1085
      ],
      "to": [
-      1350,
-      1502
+      1462,
+      1119
      ],
      "length": 40
     },
     {
      "level": 111,
      "from": [
-      1350,
-      1506
+      1461,
+      1123
      ],
      "to": [
-      1354,
-      1541
+      1451,
+      1156
      ],
      "length": 40
     },
     {
      "level": 109,
      "from": [
-      1356,
-      1545
+      1450,
+      1160
      ],
      "to": [
-      1368,
-      1578
+      1439,
+      1194
      ],
      "length": 40
     },
     {
      "level": 107,
      "from": [
-      1370,
-      1582
+      1438,
+      1198
      ],
      "to": [
-      1382,
-      1616
+      1426,
+      1231
      ],
      "length": 40
     },
     {
      "level": 105,
      "from": [
-      1383,
-      1619
+      1425,
+      1235
      ],
      "to": [
-      1396,
-      1653
+      1414,
+      1269
      ],
      "length": 40
     },
     {
      "level": 103,
      "from": [
-      1397,
-      1657
+      1412,
+      1272
      ],
      "to": [
-      1410,
-      1690
+      1396,
+      1303
      ],
      "length": 40
     },
     {
      "level": 101,
      "from": [
-      1413,
-      1692
+      1394,
+      1307
      ],
      "to": [
-      1442,
-      1713
+      1376,
+      1337
      ],
      "length": 40
     },
     {
      "level": 99,
      "from": [
-      1445,
-      1715
+      1374,
+      1340
      ],
      "to": [
-      1474,
-      1735
+      1356,
+      1370
      ],
      "length": 40
     },
     {
      "level": 97,
      "from": [
-      1477,
-      1738
+      1354,
+      1373
      ],
      "to": [
-      1506,
-      1758
+      1350,
+      1408
      ],
      "length": 40
     },
     {
      "level": 95,
      "from": [
-      1509,
-      1760
+      1350,
+      1412
      ],
      "to": [
-      1538,
-      1781
+      1350,
+      1447
      ],
      "length": 40
     },
     {
      "level": 93,
      "from": [
-      1542,
-      1783
+      1350,
+      1451
      ],
      "to": [
-      1570,
-      1803
+      1350,
+      1487
      ],
      "length": 40
     },
     {
      "level": 91,
      "from": [
-      1574,
-      1805
+      1350,
+      1491
      ],
      "to": [
-      1601,
-      1829
+      1350,
+      1526
      ],
      "length": 40
     },
     {
      "level": 89,
      "from": [
-      1604,
-      1831
+      1350,
+      1530
      ],
      "to": [
-      1630,
-      1855
+      1363,
+      1563
      ],
      "length": 40
     },
     {
      "level": 87,
      "from": [
-      1633,
-      1858
+      1364,
+      1567
      ],
      "to": [
-      1659,
-      1881
+      1377,
+      1601
      ],
      "length": 40
     },
     {
      "level": 85,
      "from": [
-      1662,
-      1884
+      1378,
+      1604
      ],
      "to": [
-      1689,
-      1908
+      1390,
+      1638
      ],
      "length": 40
     },
     {
      "level": 83,
      "from": [
-      1692,
-      1911
+      1392,
+      1642
      ],
      "to": [
-      1718,
-      1934
+      1404,
+      1675
      ],
      "length": 40
     },
     {
      "level": 81,
      "from": [
-      1721,
-      1937
+      1406,
+      1679
      ],
      "to": [
-      1748,
-      1961
+      1429,
+      1704
      ],
      "length": 40
     },
     {
      "level": 79,
      "from": [
-      1751,
-      1964
+      1432,
+      1706
      ],
      "to": [
-      1777,
-      1987
+      1461,
+      1726
      ],
      "length": 40
     },
     {
      "level": 77,
      "from": [
-      1780,
-      1990
+      1465,
+      1728
      ],
      "to": [
-      1813,
-      2003
+      1493,
+      1749
      ],
      "length": 40
     },
     {
      "level": 75,
      "from": [
-      1817,
-      2005
+      1497,
+      1751
      ],
      "to": [
-      1850,
-      2018
+      1525,
+      1772
      ],
      "length": 40
     },
     {
      "level": 73,
      "from": [
-      1854,
-      2019
+      1529,
+      1774
      ],
      "to": [
-      1887,
-      2033
+      1558,
+      1794
      ],
      "length": 40
     },
     {
      "level": 71,
      "from": [
-      1891,
-      2034
+      1561,
+      1796
      ],
      "to": [
-      1925,
-      2047
+      1587,
+      1819
      ],
      "length": 40
     },
     {
      "level": 69,
      "from": [
-      1928,
-      2049
+      1589,
+      1823
      ],
      "to": [
-      1962,
-      2062
+      1611,
+      1851
      ],
      "length": 40
     },
     {
      "level": 67,
      "from": [
-      1965,
-      2063
+      1613,
+      1854
      ],
      "to": [
-      1999,
-      2077
+      1634,
+      1883
      ],
      "length": 40
     },
     {
      "level": 65,
      "from": [
-      2002,
-      2078
+      1637,
+      1886
      ],
      "to": [
-      2036,
-      2091
+      1658,
+      1914
      ],
      "length": 40
     },
     {
      "level": 63,
      "from": [
-      2039,
-      2093
+      1660,
+      1917
      ],
      "to": [
-      2073,
-      2106
+      1682,
+      1946
      ],
      "length": 40
     }
@@ -2249,74 +2015,62 @@
     {
      "level": 68,
      "from": [
-      -2162,
-      540
+      -2178,
+      556
      ],
      "to": [
-      -2479,
-      1214
+      -2447,
+      1124
      ],
-     "length": 828
+     "length": 724
     },
     {
      "level": 67,
      "from": [
-      -2480,
-      1218
+      -2448,
+      1127
      ],
      "to": [
-      -2512,
-      1293
+      -2467,
+      1175
      ],
-     "length": 92
-    },
-    {
-     "level": 66,
-     "from": [
-      -2513,
-      1296
-     ],
-     "to": [
-      -2530,
-      1326
-     ],
-     "length": 40
+     "length": 60
     },
     {
      "level": 65,
      "from": [
-      -2531,
-      1330
+      -2468,
+      1179
      ],
      "to": [
-      -2550,
-      1363
+      -2478,
+      1211
      ],
-     "length": 44
+     "length": 40
     },
     {
      "level": 64,
      "from": [
-      -2552,
-      1366
+      -2479,
+      1214
      ],
      "to": [
-      -2581,
-      1414
+      -2491,
+      1250
      ],
-     "length": 64
+     "length": 44
     },
     {
      "level": 63,
      "from": [
-      -2583,
-      1418
+      -2493,
+      1253
      ],
      "to": [
-      -2750,
-      1658
+      -2608,
+      1453
      ],
-     "length": 308
+     "length": 248
     }
    ]
   }
@@ -2333,7 +2087,10 @@
      1116,
      12
     ]
-   ]
+   ],
+   "surface_kind": "trail",
+   "surface_half": 1,
+   "surface_note": "tempest_roads_early (24/11/2026): surface narrowed to 3 wide (road.png trail class); kind/half stay main/2 so the lantern posts keep their places; still 5 wide at junctions, bridges, the Tempest box and the last ~60 blocks at Dwargon (z <= -1276)"
   },
   {
    "id": "tempest_blumund",
@@ -2346,7 +2103,10 @@
      528,
      4
     ]
-   ]
+   ],
+   "surface_kind": "trail",
+   "surface_half": 1,
+   "surface_note": "tempest_roads_early (24/11/2026): surface narrowed to 3 wide (road.png trail class); kind/half stay main/2 so the lantern posts keep their places; still 5 wide at junctions, bridges, the Tempest box and the last ~60 blocks at Dwargon (z <= -1276)"
   },
   {
    "id": "blumund_englassia_lubelius",
@@ -2356,12 +2116,8 @@
    "margin": 16.0,
    "bridges": [
     [
-     1652,
-     44
-    ],
-    [
-     2272,
-     40
+     1844,
+     16
     ]
    ]
   },
@@ -2379,7 +2135,8 @@
    "half": 1,
    "corridor": 4,
    "margin": 16.0,
-   "bridges": []
+   "bridges": [],
+   "surface_note": "sacred_mountain_v2 (25/11/2026): ends at the pilgrims' stair foot (-4213,-857); the stair to the summit temple is a build (world/build/receipts/sacred_mountain_v2.json)"
   },
   {
    "id": "treyni_marsh_trail",
@@ -2442,8 +2199,8 @@
    "margin": 16.0,
    "bridges": [
     [
-     432,
-     12
+     92,
+     16
     ]
    ]
   },
@@ -2455,7 +2212,11 @@
    "margin": 16.0,
    "bridges": [
     [
-     2576,
+     1652,
+     16
+    ],
+    [
+     1700,
      12
     ]
    ]
@@ -2468,8 +2229,14 @@
    "margin": 16.0,
    "bridges": [
     [
-     912,
-     12
+     416,
+     20
+    ]
+   ],
+   "tunnels": [
+    [
+     1069,
+     354
     ]
    ]
   },
@@ -2547,19 +2314,170 @@
    "margin": 16.0,
    "bridges": [
     [
-     352,
-     36
-    ],
-    [
-     576,
-     40
-    ],
-    [
-     836,
-     12
+     516,
+     16
     ]
    ]
+  },
+  {
+   "id": "tempest_east_north_footpath",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 6.0,
+   "bridges": []
+  },
+  {
+   "id": "tempest_nw_footpath",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 6.0,
+   "bridges": []
+  },
+  {
+   "id": "sainte_malukshure_trail",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "sainte_malukshure_harbour"
+  },
+  {
+   "id": "siss_landing_trail",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [
+    [
+     628,
+     24
+    ]
+   ],
+   "receipt": "trails_siss_ameld"
+  },
+  {
+   "id": "ameld_mouth_trail",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "trails_siss_ameld"
+  },
+  {
+   "id": "treyni_eurazania_link",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "fix_eurazania (planned, F1 source sync)",
+   "surface_note": "F1 (24/11/2026): planned link treyni_marsh_trail -> eurazania_road start (BUILD_AUDIT E8/E-C); build it live with world/build/programs/fix_eurazania/PLAN.md"
+  },
+  {
+   "id": "tempest_south_footpath",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "f4_outcast_road",
+   "surface_note": "F4 (25/11/2026): built live, world/build/receipts/f4_outcast_road.json"
+  },
+  {
+   "id": "spirit_gate_spur",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "f4_spirit_gate",
+   "surface_note": "F4 (25/11/2026): built live, world/build/receipts/f4_spirit_gate.json"
+  },
+  {
+   "id": "lubelius_west_gate_road",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "lubelius_v2",
+   "surface_note": "lubelius_v2 (25/11/2026): West Gate -> sacred_mountain_trail, 3 wide trail surface, built live (world/build/receipts/lubelius_capital_v2.json)"
+  },
+  {
+   "id": "lubelius_south_gate_road",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "lubelius_v2",
+   "surface_note": "lubelius_v2 (25/11/2026): South Gate -> blumund_englassia_lubelius, 3 wide trail surface, built live (world/build/receipts/lubelius_capital_v2.json)"
+  },
+  {
+   "id": "laura_gate_road",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "laura_v3",
+   "surface_note": "laura_v3 (25/11/2026): Laura's straight sandy approach, 9 wide live (sand / dirt path / gravel / coarse dirt), (1340,1336) -> eurazania_road junction (1340,1268) -> the palace stair foot (1340,1223); road.png keeps the trail class (world/build/receipts/laura_v3.json)"
+  },
+  {
+   "id": "elmine_tree_path",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "elmine_world_tree",
+   "surface_note": "elmine_tree (25/11/2026): 3-wide quartz/calcite path, built live (world/build/receipts/elmine_world_tree.json)"
+  },
+  {
+   "id": "elmine_east_path",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "elmine_world_tree",
+   "surface_note": "elmine_tree (25/11/2026): 3-wide quartz/calcite path, built live (world/build/receipts/elmine_world_tree.json)"
+  },
+  {
+   "id": "elmine_west_path",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "elmine_world_tree",
+   "surface_note": "elmine_tree (25/11/2026): 3-wide quartz/calcite path, built live (world/build/receipts/elmine_world_tree.json)"
   }
  ],
- "warnings": []
+ "warnings": [],
+ "source_sync": {
+  "date": "24/11/2026",
+  "what": "hand edits on top of the svg2rasters output, to match the live world (world/build/programs/source_sync/apply.py)",
+  "receipts": [
+   "southern_tunnel",
+   "tempest_roads_early",
+   "sainte_malukshure_harbour",
+   "trails_siss_ameld",
+   "lake_siss_cleanup",
+   "lore_west"
+  ],
+  "f1": "PLANNED fixes of world/build/BUILD_AUDIT.md, not yet live (Eurazania rebiome, treyni_eurazania_link, Lubelius forest, Laura v2 site + laura_farm_village, canon_regions E13; Heaven Tower stays): source_sync/f1.py; live plans programs/fix_eurazania/PLAN.md and programs/laura_v2/PLAN.md",
+  "f4": "the six map anchors that had no build (BUILD_AUDIT section 3), built live 25/11/2026: trails tempest_south_footpath + spirit_gate_spur, exclude site bit over the build boxes, Laura landmark (1335,1115): source_sync/f4.py; receipts world/build/receipts/f4_*.json",
+  "damargania_east": "Dagruel's wasteland moved ~250-350 blocks east (live 25/11/2026): biome.png from its set_biome rectangles + live_damargania.npz, canon_map V/L: source_sync/damargania_east.py; receipt world/build/receipts/damargania_east.json",
+  "lubelius_v2": "the walled Holy Capital of Lubelius (live 25/11/2026): gate roads, exclude site bit over the city and fields, site lubelius r 160: source_sync/lubelius_v2.py; receipt world/build/receipts/lubelius_capital_v2.json",
+  "laura_v3": "Laura as the anime shows it (live 25/11/2026): straight laura_gate_road to the palace stair, site laura (1340,1180) r 60 y 68, exclude site bit over the basin and the needle face, landmark (1340,1180): source_sync/laura_v3.py; receipt world/build/receipts/laura_v3.json",
+  "elmine_tree": "Elmine's Divine Tree (live 25/11/2026): elmine_tree_path (hub -> lake bridge -> north stair), elmine_east_path, elmine_west_path, exclude site bit over the build boxes; site plate and landmark unchanged: source_sync/elmine_tree.py; receipt world/build/receipts/elmine_world_tree.json",
+  "sacred_mountain_v2": "the Sacred Mountain as the anime's jagged rock peak with the white summit temple (live 25/11/2026): height.png + rugged.png over the mountain box from the live terrain, site sacred_mountain on the summit plateau (-4374,-882) r 20 y 264, sacred_mountain_trail ends at the stair foot, exclude site bit over temple / stair / lodge: source_sync/sacred_mountain_v2.py; receipt world/build/receipts/sacred_mountain_v2.json",
+  "laura_quarter": "Laura's city quarter on the gate road below the palace (live 26/11/2026): market plaza, warriors' hall, training arena, 11 houses; exclude site bit over the build boxes, height.png + rugged.png over its terraces (x 1302..1341, z 1299..1466); sites and roads unchanged: source_sync/laura_quarter.py; receipt world/build/receipts/laura_quarter.json",
+  "note": "world/map.svg does not have these yet: a svg2rasters/build.py --apply run would undo them"
+ }
 }

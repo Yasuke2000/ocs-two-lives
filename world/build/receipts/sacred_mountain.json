@@ -1,0 +1,35 @@
+{
+  "id": "sacred_mountain",
+  "title": "Sacred Mountain of Lubelius - pilgrims' stair, mid-mountain lodge & sealed court, summit Inner Sanctum",
+  "status": "SUPERSEDED",
+  "superseded_by": {"receipt": "sacred_mountain_v2", "date": "25/11/2026", "why": "owner request: the mesa reshaped into the anime's jagged rock peak; every block of these builds was removed (air above the new surface, rock below) and the parts re-placed on the new peak: the lodge on the stair, the Inner Sanctum and the sealed court in the summit temple, a new 3-wide stone stair from the same trail end"},
+  "anchor_xyz": [-4370, 175, -902],
+  "boxes_placed": [
+    {"what": "pilgrims' stair tower: 5 switchback flights of 12 stone steps (grade 1) from the trail (top 114) to the y174 plateau, closing the 26-in-4 cliff seam", "from": [-4232, 96, -874], "to": [-4213, 191, -851]},
+    {"what": "entry steps at the tower door", "from": [-4214, 113, -856], "to": [-4213, 114, -854]},
+    {"what": "plant-only preclear of the lodge/court footprint", "from": [-4385, 175, -913], "to": [-4359, 177, -900]},
+    {"what": "handover pilgrim_lodge.nbt (unchanged)", "from": [-4384, 174, -912], "to": [-4376, 183, -902]},
+    {"what": "handover sealed_ceremonial_court.nbt (unchanged, exterior only, inert)", "from": [-4368, 174, -912], "to": [-4360, 189, -903]},
+    {"what": "paved pilgrim path across the plateau (3 wide): tower top -> lodge/court forecourt -> summit stair", "from": [-4436, 167, -903], "to": [-4226, 180, -804]},
+    {"what": "stone kerb ring around a natural lava pool next to the path", "from": [-4429, 175, -838], "to": [-4420, 175, -829]},
+    {"what": "summit: 24-step stone stair (3 wide, kerbs, lantern posts), podium on the knoll top, handover Inner Sanctum model rotated 90 so its door faces east", "from": [-4480, 168, -818], "to": [-4429, 219, -802]}
+  ],
+  "job_ids": ["j20261124-003228-193", "j20261124-003404-223", "j20261124-003514-255", "j20261124-003514-256", "j20261124-003514-257", "j20261124-003608-270", "j20261124-003617-274", "j20261124-003553-263"],
+  "removed": [{"job": "j20261124-003354-220", "why": "first entry-step patch had x reversed; overwritten in the same box by j20261124-003404-223"}],
+  "programs": ["world/build/programs/sacred_mountain/gen_stairtower.py", "world/build/programs/sacred_mountain/stair_tower.json", "world/build/programs/sacred_mountain/patch_tower_entry.json", "world/build/programs/sacred_mountain/preclear.json", "world/build/programs/sacred_mountain/road_plateau.json", "world/build/programs/sacred_mountain/lava_rail.json", "world/build/programs/sacred_mountain/gen_summit.py", "world/build/programs/sacred_mountain/summit.json"],
+  "sources": [
+    {"url": "https://gcnovels.jp/reading/slime6.htm", "what": "Official LN vol. 6 sample: 'at the summit of the sacred peak is the Inner Sanctum, a place of communion with God'; 'the mountain path fitted with stone stairs' to 'the shrine at the summit', 'smaller than the cathedral but incomparably splendid', silent and overwhelming."},
+    {"url": "C:/ttl/r2-handover/06-lore-en-bronnen/sites.tsv", "what": "sacred_mountain row: WN87 guarded Inner Sanctum, mountain path and mid-slope meeting house; paired lodge + closed court are original exterior counterparts; inert."},
+    {"url": "C:/ttl/r2-handover/05-canonlocaties/Lubelius-en-canonstudie/canon-additions-r2/README.md", "what": "Handover shrine model + blocker: seam jumps 26.5 blocks in 4 near x-4288/z-854 (live seam found at x-4228..-4216), no route <= 0.5 grade; needs stair survey."}
+  ],
+  "literal": "Text only: sacred peak, stone-stair mountain path, small but splendid summit shrine of communion. No exterior image or dimensions.",
+  "interpretation": "Lower seam solved with an enclosed switchback stair tower (Minecraft-walkable, grade 1) instead of reshaping the cliff. The broad y174 mesa (biome partly tensura:desert_of_death, not altered) carries a 3-wide paved pilgrim path; the handover lodge + sealed court stand side by side facing a forecourt (mid-mountain meeting house, exterior only, no interior entry staged). The Inner Sanctum is the handover model on a stone/quartz podium on the higher knoll (deck y199, floor y200) at the end of a 24-step stair; it is clearly higher and separate from the cathedral precinct ~700 blocks east. Rotation and podium are ours.",
+  "checks": {
+    "walkable_in_out": "walk.py: trail -> tower door -> 5 flights -> top bridge -> plateau: 136 steps, 0 blocked (start offset only); tower top -> path -> lodge/court forecourt -> summit stair -> shrine interior: 293 steps, 0 blocked (feet 174..200). Same route back down.",
+    "no_floating": "tower and podium are solid masonry down to rock; stair steps rest on fill/kerbs",
+    "roads_water_kept": "worldgen sacred_mountain_trail kept (walked end-to-end); lava pool kept, only ringed with a kerb",
+    "lerfing_or_paulzero": "none"
+  },
+  "ref_images": ["world/build/refs/sacred_mountain/preview_stair_tower.png", "world/build/refs/sacred_mountain/preview_summit_iso.png", "world/build/refs/sacred_mountain/preview_sealed_court.png"],
+  "after_render": "world/build/refs/sacred_mountain/after_heightmap.png"
+}

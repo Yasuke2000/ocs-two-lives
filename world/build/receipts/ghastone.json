@@ -1,0 +1,58 @@
+{
+ "id": "ghastone",
+ "title": "Ghastone - caravanserai at the belt/caravan road junction",
+ "status": "BUILT",
+ "anchor_xyz": [
+  -3200,
+  73,
+  -300
+ ],
+ "boxes_placed": [
+  {
+   "what": "modest settlement program",
+   "from": [
+    -3248,
+    62,
+    -348
+   ],
+   "to": [
+    -3152,
+    120,
+    -252
+   ]
+  },
+  {
+   "what": "trail to the nearest road",
+   "job": "j20261124-004828-459"
+  }
+ ],
+ "job_ids": [
+  "j20261124-004811-450",
+  "j20261124-004828-459"
+ ],
+ "programs": [
+  "world/build/programs/belt/gen_belt.py",
+  "world/build/programs/ghastone/ghastone.json",
+  "world/build/programs/ghastone/road_link.json"
+ ],
+ "sources": [
+  {
+   "url": "(none)",
+   "what": "No primary source for this pin: our interpretation (no primary source)"
+  },
+  {
+   "url": "https://www.ten-sura.com/map",
+   "what": "Official world guide: western nations geography (later states separated)"
+  }
+ ],
+ "literal": "Map pin only. Our interpretation (no primary source).",
+ "interpretation": "Mud-brick caravanserai (rooms round a yard, well, two gates), two market awnings, watchtower. Our interpretation (no primary source).",
+ "checks": {
+  "walkable_in_out": "caravanserai south gate -> caravan road: 7 blocks; caravan road walked 940 steps, 0 blocked after ramp fix",
+  "no_floating": "foundations to lowest terrain column",
+  "roads_water_kept": "kept; houses avoid road corridors",
+  "lerfing_or_paulzero": "none"
+ },
+ "ref_images": [],
+ "after_render": "world/build/refs/ghastone/after_heightmap.png"
+}

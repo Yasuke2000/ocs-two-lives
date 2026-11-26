@@ -1,0 +1,127 @@
+{
+ "id": "missing_bread_cellar",
+ "title": "Missing Bread Cellar",
+ "status": "BUILT",
+ "note": "host biome minecraft:plains road 26m; trail 13 blocks",
+ "anchor_xyz": [
+  -4459,
+  68,
+  3037
+ ],
+ "rotation": "S",
+ "habitat_contract": "open_dry",
+ "entrance_xyz": [
+  -4448,
+  68,
+  3059
+ ],
+ "jobs": [
+  "j20261124-003117-168",
+  "j20261124-003120-170",
+  "j20261124-003122-171",
+  "j20261124-003623-281"
+ ],
+ "trail_len": 13,
+ "junction_signs": [
+  [
+   -4446,
+   76,
+   3071
+  ],
+  [
+   -4448,
+   76,
+   3071
+  ],
+  [
+   -4445,
+   76,
+   3071
+  ]
+ ],
+ "lectern_book_xyz": [
+  -4447,
+  69,
+  3058
+ ],
+ "rumor": "“Someone lives in the cellar and steals our loaves.”",
+ "rumor_speaker": "Baker hearing barrels rolling at night",
+ "clue": "Sloping ramp scuffs and failed stop block point to rolling stock, not an culprit.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     -4448,
+     3059
+    ],
+    "top": 71,
+    "ground_out": 71,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -4448,
+     3037
+    ],
+    "top": 71,
+    "ground_out": 71,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     -4448,
+     3059
+    ],
+    "top": 71,
+    "ground_out": 71,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -4448,
+     3037
+    ],
+    "top": 71,
+    "ground_out": 71,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-003623-281"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "hay_bale",
+   "job": "j20261124-003623-281"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-003623-281"
+  }
+ ],
+ "programs": "world/build/programs/adventures/missing_bread_cellar_*.json",
+ "after_render": "build\\forge\\region\\heightmap_-4489_3007_-4399_3097.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:plains",
+  "ocean_dist_blocks_raster": 124,
+  "water_dist_blocks_raster": 124,
+  "road_dist_m": 27,
+  "compromises": []
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

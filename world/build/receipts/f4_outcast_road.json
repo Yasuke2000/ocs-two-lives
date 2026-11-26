@@ -1,0 +1,71 @@
+{
+ "id": "f4_outcast_road",
+ "anchor_id": "outcast_road",
+ "title": "Roadside rest shelter on the Outcast pin",
+ "status": "EXTRA",
+ "canon": "The Outcast on Tempest's south road (project pin, scenery only)",
+ "era": "just after the Kijin naming (anime ep. 10)",
+ "anchor_xyz": [
+  4,
+  70,
+  52
+ ],
+ "bluemap": "http://127.0.0.1:8101/#tensura:4:70:52:60:0:0:0:0:perspective",
+ "boxes_placed": [
+  {
+   "what": "Roadside rest shelter on the Outcast pin",
+   "from": [
+    -4,
+    69,
+    36
+   ],
+   "to": [
+    6,
+    80,
+    107
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261125-005500-73",
+  "j20261125-005646-127"
+ ],
+ "undo": "undo j20261125-005646-127 then j20261125-005500-73 (newest first); before-state also in world/build/programs/f4_anchors/before_outcast_road.pkl",
+ "sources": [
+  {
+   "url": "C:/ttl/r2-handover/06-lore-en-bronnen/sites.tsv",
+   "what": "outcast_road: nonbuild_parent_hook, scenery_only; \"Early village roads are a plausible travel context\"; \"Authored contact corner, not faction HQ\"; sources E09, E10"
+  },
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no9",
+   "what": "Anime #9: tools, houses and Rigurd's leadership (the village builds roads and houses)"
+  }
+ ],
+ "literal": "none: no canon place; the handover allows scenery only.",
+ "interpretation": "Our interpretation: a small open spruce rest shelter (3x5 floor, corner posts, back wall, gable roof, bench, barrel, lantern on a chain under the ridge, sign \"Rest shelter / S: forest trails / N: the village\") on the Outcast pin, beside a new 3-wide footpath (tempest_south_footpath) that joins the village's south edge (z 36, outside the rimuru_r2_settlement protect box) to the heads of treyni_marsh_trail and southern_royal_road (z 107-112). No faction, no NPC. Three trees in the path corridor felled; the forest ring stays (canopy in the 8..20 ring 17.2 % before and after; the forest belt starts at z ~66).",
+ "inventory": "Tensura goblin_village tents/campfires (an inhabited camp, too much for a scenery pin), Towns and Towers outpost tents (savanna/badlands themes), repo kit stall (market stall, wrong function). Own build in the spruce style of the village.",
+ "checks": {
+  "transfer_1to1": "live read of the box after the job(s) vs every planned cell with tools/verify_build.py's compare: 100.00 % of 530 cells (329 solid build cells 100.00 %), 0 unexpected fluids",
+  "floating": "26-connected ground flood fill over the box: 0 floating build cells; natural blocks newly floating after felling: 0 (orphan leaves removed by the cleanup job where listed)",
+  "walk": "walk points (solid floor + 2 free above, at ground level): [[0, 36, 69], [0, 70, 69], [0, 107, 69], [2, 52, 69], [3, 52, 69], [3, 51, 69], [3, 53, 69]]",
+  "forest": "canopy columns in the 8..20 ring round the anchor: 17.2 % before, 17.2 % after",
+  "lanterns": "on a post or a chain only",
+  "notes": [
+   "felled 9 log/stem/cap cells near (-2,78) r0 footpath corridor",
+   "felled 8 log/stem/cap cells near (-2,88) r0 footpath corridor",
+   "felled 1 log/stem/cap cells near (-2,96) r0 footpath corridor",
+   "felled 1 log/stem/cap cells near (0,99) r0 footpath corridor",
+   "cleanup: 89 orphaned leaf cells of felled trees removed (second job)"
+  ]
+ },
+ "transfer_1to1": "100.00 % of 530",
+ "ref_images": [
+  "world/build/forge/f4_outcast_road_preview_1.png"
+ ],
+ "after_render": null,
+ "programs": [
+  "world/build/programs/f4_anchors/sites.py",
+  "world/build/programs/f4_anchors/outcast_road_program.json"
+ ],
+ "source_sync": "world/build/programs/source_sync/f4.py (exclude site bit; trails where built); tools/world/check_sync.py F4 checks"
+}

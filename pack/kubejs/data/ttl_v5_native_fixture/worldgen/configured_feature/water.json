@@ -1,0 +1,8 @@
+{
+  "config": {
+    "bank": 8,
+    "carve": 4,
+    "seal": 4
+  },
+  "type": "ttl:design_water"
+}

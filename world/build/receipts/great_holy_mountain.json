@@ -1,0 +1,61 @@
+{
+ "id": "great_holy_mountain",
+ "title": "Great Holy Mountain - summit wayside shrine (qualified)",
+ "status": "BUILT",
+ "anchor_xyz": [
+  3368,
+  243,
+  -1366
+ ],
+ "boxes_placed": [
+  {
+   "what": "13x13 stone shrine: stepped platform, 4 stone-wall columns with chiseled caps, open slab cornice, stele, sacred fire (lit campfire), two lanterns",
+   "from": [
+    3362,
+    242,
+    -1372
+   ],
+   "to": [
+    3374,
+    256,
+    -1360
+   ]
+  },
+  {
+   "what": "2-wide gravel path to imperial_volcano_road on the summit",
+   "from": [
+    3349,
+    237,
+    -1361
+   ],
+   "to": [
+    3370,
+    249,
+    -1350
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-003852-345",
+  "j20261124-003859-348"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/map",
+   "what": "Official maps place the Empire; licensed LN14 publisher synopsis (per audit) sets pre-war chronology but gives no mountain exterior"
+  }
+ ],
+ "literal": "A sacred mountain in the Empire; no published exterior.",
+ "interpretation": "Per keep_topographic_interpretation the mountain itself is the landmark; we only added a modest summit shrine with a sacred flame (Velgrynd is the Scorch Dragon). Style ours, not claimed canon. No Velgrynd encounter.",
+ "checks": {
+  "walkable_in_out": "road -> path -> 1-step platform with stairs",
+  "no_floating": "on the flat Y243 summit",
+  "roads_water_kept": "imperial_volcano_road untouched"
+ },
+ "ref_images": [],
+ "after_render": "world/build/refs/great_holy_mountain/after_heightmap.png",
+ "programs": [
+  "world/build/programs/great_holy_mountain/shrine.json",
+  "world/build/programs/great_holy_mountain/path.json"
+ ]
+}

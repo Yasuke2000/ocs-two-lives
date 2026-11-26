@@ -352,11 +352,12 @@ note = "Owner correction: Fulbrosia is south of Jura, following the supplied ani
 [[relation]]
 a = "jia"
 dir = "W"
+bearing = [215, 315]
 b = "laura"
 min = 900
 max = 2600
 source = "design/lore/world-map-corrections.md"
-note = "Fulbrosia is west/southwest of Eurazania; distances reflect playable compression."
+note = "Fulbrosia is west/southwest of Eurazania; distances reflect playable compression. Bearing widened to 215..315 (W to SW) on 25/11/2026 by Yasuke after Laura moved onto the massif (laura_v2)."
 
 [[relation]]
 a = "el_dorado"
@@ -614,9 +615,9 @@ note = "Sarion lies far south."
 
 [[site_rule]]
 id = "laura"
-y_min = 1500
+y_min = 1150
 source = "design/lore/world.md"
-note = "Eurazania lies far south."
+note = "Eurazania lies far south. Lowered from 1500 to 1150 on 25/11/2026 by Yasuke: the capital moved onto the massif (laura_v3, palace at z 1180)."
 
 [[gap]]
 a = "frost_palace"

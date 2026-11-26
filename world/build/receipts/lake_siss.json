@@ -1,0 +1,40 @@
+{
+ "id": "lake_siss",
+ "title": "Lake Siss north-shore landing (our interpretation)",
+ "status": "BUILT",
+ "anchor": [
+  1105,
+  66,
+  -222
+ ],
+ "boxes": [
+  {
+   "from": [
+    1103,
+    60,
+    -224
+   ],
+   "to": [
+    1107,
+    76,
+    -211
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-010706-618"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no10",
+   "what": "timeframe: just after the Kijin naming"
+  }
+ ],
+ "literal": "Lake Siss and its lizardmen (E10-11). Anchor (1100,-100) is open water.",
+ "interpretation": "Jetty with stilts and a lookout post, drying frames, sign on the nearest (north) shore.",
+ "checks": {
+  "walkable": "no road reaches the north shore - not linked"
+ },
+ "ref_images": [],
+ "after_render": "refs/lake_siss_after_top.png"
+}

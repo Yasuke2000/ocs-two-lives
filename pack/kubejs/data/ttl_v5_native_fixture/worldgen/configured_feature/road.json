@@ -1,0 +1,44 @@
+{
+  "config": {
+    "bridge": {
+      "deck": "minecraft:spruce_planks",
+      "pillar": "minecraft:spruce_log",
+      "railing": "minecraft:spruce_fence"
+    },
+    "clear": 4,
+    "cut": 8,
+    "fill": 12,
+    "lantern": "minecraft:lantern",
+    "lantern_every": 40,
+    "palettes": {
+      "D": {
+        "slab": "minecraft:andesite_slab",
+        "surface": {
+          "minecraft:andesite": 20,
+          "minecraft:cobblestone": 40,
+          "minecraft:stone": 30,
+          "minecraft:tuff": 10
+        }
+      },
+      "default": {
+        "slab": "minecraft:cobblestone_slab",
+        "surface": {
+          "minecraft:coarse_dirt": 15,
+          "minecraft:cobblestone": 10,
+          "minecraft:dirt_path": 60,
+          "minecraft:gravel": 15
+        }
+      },
+      "trail": {
+        "slab": "minecraft:cobblestone_slab",
+        "surface": {
+          "minecraft:coarse_dirt": 20,
+          "minecraft:dirt_path": 75,
+          "minecraft:gravel": 5
+        }
+      }
+    },
+    "post": "minecraft:spruce_fence"
+  },
+  "type": "ttl:design_road"
+}

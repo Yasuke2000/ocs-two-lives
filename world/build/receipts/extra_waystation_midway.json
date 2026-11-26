@@ -1,0 +1,36 @@
+{
+ "id": "extra_waystation_midway",
+ "title": "dwarven waystation",
+ "status": "EXTRA",
+ "anchor": null,
+ "boxes": [
+  {
+   "from": [
+    358,
+    18,
+    -1137
+   ],
+   "to": [
+    373,
+    87,
+    -1120
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-011815-662"
+ ],
+ "sources": [
+  {
+   "url": "owner request 24/11",
+   "what": "sparse Tensura-flavoured fill"
+  }
+ ],
+ "literal": "-",
+ "interpretation": "Our interpretation (dwarven waystation).",
+ "checks": {
+  "walkable": "linked to the nearest trail/road"
+ },
+ "ref_images": [],
+ "after_render": "C:/ttl/r2-src/world/build/refs/extra_waystation_midway_after_top.png"
+}

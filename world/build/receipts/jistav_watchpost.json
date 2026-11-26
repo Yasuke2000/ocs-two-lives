@@ -1,0 +1,50 @@
+{
+ "id": "jistav_watchpost",
+ "title": "Jistav watch-post at the jistav_border_road end",
+ "status": "EXTRA",
+ "anchor_xyz": [
+  3424,
+  93,
+  -657
+ ],
+ "boxes_placed": [
+  {
+   "what": "7x7 deepslate watchtower with purple lancets, inner stair, crenellated top and spire; marionette gibbet (posts, crossbar, chain, block puppet with carved-pumpkin head); 2-wide deepslate path from the road end (3416,-647) to its west door",
+   "from": [
+    3414,
+    86,
+    -667
+   ],
+   "to": [
+    3433,
+    117,
+    -647
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-004354-409",
+  "j20261124-004354-410",
+  "j20261124-005335-511"
+ ],
+ "sources": [
+  {
+   "url": "owner instruction (coordinator message, 24/11/2026)",
+   "what": "add fitting extras in the region"
+  }
+ ],
+ "literal": "none (not a canon location)",
+ "interpretation": "EXTRA: our interpretation (no primary source); placed sparse, away from canon sites, per owner instruction 24/11/2026. Turns the road's dead end on the R2 'amrita' reserve plateau into a destination; the plateau is NOT presented as Amrita.",
+ "checks": {
+  "walkable_in_out": "road end -> path -> door",
+  "no_floating": "founded at max ground; 114 cut dark-oak canopy blocks removed after",
+  "roads_water_kept": "road end untouched"
+ },
+ "ref_images": [],
+ "after_render": null,
+ "programs": [
+  "world/build/programs/extras/jistav_watchpost.json",
+  "world/build/programs/extras/jistav_watch_path.json",
+  "world/build/programs/extras/cleanup_jistavwatch.json"
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "id": "heaven_tower",
+ "title": "Heaven Tower - qualified landmark",
+ "status": "BUILT",
+ "anchor_xyz": [
+  -4200,
+  73,
+  -200
+ ],
+ "boxes_placed": [
+  {
+   "what": "stepped sandstone platform, 4 obelisks, tapering tower to ~y140 with bands and pyramidal cap, sealed great door frame (closed), east stairs",
+   "from": [
+    -4222,
+    66,
+    -222
+   ],
+   "to": [
+    -4170,
+    150,
+    -178
+   ]
+  },
+  {
+   "what": "sandstone link to the end of the western desert caravan road",
+   "from": [
+    -4185,
+    66,
+    -210
+   ],
+   "to": [
+    -4135,
+    80,
+    -195
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-004448-428",
+  "j20261124-004450-430"
+ ],
+ "programs": [
+  "world/build/programs/heaven_tower/gen_heaven_tower.py",
+  "world/build/programs/heaven_tower/heaven_tower.json",
+  "world/build/programs/heaven_tower/road_east.json"
+ ],
+ "sources": [
+  {
+   "url": "https://gcnovels.jp/book/1164",
+   "what": "GC Novels vol. 18 publisher page (late context, no exterior)"
+  },
+  {
+   "url": "https://gcnovels.jp/book/1245",
+   "what": "GC Novels vol. 19 publisher page (late context, no exterior)"
+  },
+  {
+   "url": "C:/ttl/r2-handover/06-lore-en-bronnen/sites.tsv",
+   "what": "Handover site row: action/scope for this anchor"
+  }
+ ],
+ "literal": "Publisher pages give late context only; no exterior.",
+ "interpretation": "Sandstone profile, steps and a closed opening frame are our design; door sealed (no open gate, no transfer, no damage, no NPCs).",
+ "checks": {
+  "walkable_in_out": "caravan road -> stairs -> door landing: 53 steps, 0 blocked; same way down",
+  "no_floating": "solid platform on desert",
+  "roads_water_kept": "caravan road kept and joined",
+  "lerfing_or_paulzero": "none"
+ },
+ "ref_images": [],
+ "after_render": "world/build/refs/heaven_tower/after_heightmap.png"
+}

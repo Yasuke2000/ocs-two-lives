@@ -1,11 +1,11 @@
 {
-  "type": "minecraft:overworld",
   "generator": {
-    "type": "minecraft:noise",
-    "settings": "minecraft:overworld",
     "biome_source": {
-      "type": "ttl:canon_biomes",
-      "preset": "minecraft:overworld"
-    }
-  }
+      "preset": "minecraft:overworld",
+      "type": "ttl:canon_biomes"
+    },
+    "settings": "minecraft:overworld",
+    "type": "minecraft:noise"
+  },
+  "type": "minecraft:overworld"
 }

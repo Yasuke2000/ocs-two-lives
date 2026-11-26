@@ -1,0 +1,22 @@
+{
+ "id": "ulgr_nature_park",
+ "title": "Ulgr Nature Park - sealed entrance to Ramiris's Dwelling of Spirits",
+ "status": "BUILT",
+ "anchor_xyz": [-743, 111, 2250],
+ "boxes_placed": [
+  {"what": "handover Ulgr-East room-scale hall (17x12x20, moss canopy, stone-brick walls, blind sealed west face, south arch), glass root sills swapped for mossy stone bricks", "from": [-751, 111, 2240], "to": [-735, 123, 2259]},
+  {"what": "2-wide dirt footpath from ulgracia_south_road end (-786,2203) to the south arch, 5 mossy wall lantern posts; 98 surface lava cells at (-819..-808, 106..110, 2271..2276) turned into a spring pond", "from": [-830, 105, 2200], "to": [-730, 114, 2290]}
+ ],
+ "job_ids": ["j20261124-002507-34", "j20261124-002530-38"],
+ "sources": [
+  {"url": "https://www.ten-sura.com/anime/tensura/story/no22", "what": "Anime #22 'Labyrinth Conquest': Rimuru leads the children into the Dwelling of Spirits (精霊の棲家); stills show dark grey large-block stone masonry walls, stone pillars and flagstone floors inside, Ramiris and her golem"},
+  {"url": "https://www.ten-sura.com/map", "what": "Official World Guide (via sites.tsv audit): the northern Ulgracia park contains the entrance to the Dwelling of Spirits"},
+  {"url": "C:/ttl/r2-handover/05-canonlocaties/Ulgr-Oost", "what": "Handover east-access hall design, provisional origin (-751,111,2240)"}
+ ],
+ "literal": "An entrance to the Dwelling of Spirits lies in Ulgr Nature Park; inside it is grey cut-stone masonry.",
+ "interpretation": "Remeasured on this save: the site is a flat grass/birch park at ground Y110, so the handover origin (-751,111,2240) fits as designed (bottom course on Y110 turf). The overgrown moss-roofed hall and its sealed west face are the handover's original design; we used grey stone/mossy stone to match the ep.22 interior masonry. No portal, no teleport, no Ramiris/children event (sealed, pre-#22). Scale is our interpretation.",
+ "checks": {"walkable_in_out": "road end (-786,2203) -> path south/east -> open south arch; same way out", "no_floating": "bottom course sits on Y110 turf; handover left native depression at (-750,2251) unroofed by design", "roads_water_kept": "road end untouched; lava pool replaced by water (player safety)"},
+ "ref_images": ["world/build/refs/ulgr_nature_park/ep22_img1.jpg", "world/build/refs/ulgr_nature_park/ep22_img2.jpg", "world/build/refs/ulgr_nature_park/ep22_img4.jpg", "world/build/refs/ulgr_nature_park/contact.jpg"],
+ "after_render": "world/build/refs/ulgr_nature_park/after_heightmap.png",
+ "programs": ["world/build/programs/ulgr_nature_park/entrance.json", "world/build/programs/ulgr_nature_park/park.json"]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "dragons_nest",
+ "title": "High roost (no dragon, no spawn)",
+ "status": "BUILT",
+ "anchor": [
+  596,
+  272,
+  -1908
+ ],
+ "boxes": [
+  {
+   "from": [
+    552,
+    270,
+    -1950
+   ],
+   "to": [
+    635,
+    283,
+    -1881
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-010824-625",
+  "j20261124-010841-626"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/map",
+   "what": "world guide context"
+  }
+ ],
+ "literal": "No primary source describes this roost.",
+ "interpretation": "Empty roost on the flat worldgen peak plate: branch-and-stone nest rim (r11), scorched floor (blackstone/basalt), old bone arch, ~20 rock crags breaking the flat plate. No dragon, no spawner.",
+ "checks": {
+  "walkable": "rim gap + gravel path to the canaat_high_pass trail end",
+  "note": "canaat pass snow-covered near the peak (walkable)"
+ },
+ "ref_images": [],
+ "after_render": "refs/dragons_nest_after_top.png"
+}

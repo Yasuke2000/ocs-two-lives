@@ -283,8 +283,8 @@ notes = "Part of the dwarf village (owner 19/11/2026: \"the arena is not even in
 
 [dragons_nest]
 name = "Dragon's Nest (highest peak of the Great Canaat Mountains)"
-x = 350
-z = -2000
+x = 596
+z = -1908
 y = 272
 region = "D"
 kind = "build"
@@ -310,9 +310,9 @@ notes = "Apron foot; the brook that feeds the Jura lakes (our reading)."
 
 [ameld_mouth]
 name = "Great Ameld River mouth"
-x = 2150
-z = 1250
-y = 63
+x = 2161
+z = 1205
+y = 62
 region = "MB"
 kind = "pin"
 surface = "water"
@@ -425,8 +425,8 @@ notes = "Centre of the western plain, y 65/66/66."
 
 [marris]
 name = "Marris (Falmuth capital)"
-x = -1800
-z = -1650
+x = -2116
+z = -1498
 y = 67
 region = "F"
 kind = "build"
@@ -439,8 +439,8 @@ notes = "The north arm, north-west of Jura, by the sea."
 
 [siltrosso]
 name = "Siltrosso"
-x = -2297
-z = -1370
+x = -2434
+z = -1508
 y = 65
 region = "F"
 kind = "build"
@@ -453,9 +453,9 @@ notes = "The arm's western tip, in Falmuth's neighbourhood."
 
 [lubelius]
 name = "Holy City Lubelius (Lune)"
-x = -3600
-z = -1300
-y = 71
+x = -3736
+z = -790
+y = 68
 region = "L"
 kind = "build"
 surface = "land"
@@ -467,9 +467,9 @@ notes = "East foot of the north-west ridge."
 
 [sacred_mountain]
 name = "Sacred Mountain (Inner Sanctum, Luminous)"
-x = -3900
-z = -1600
-y = 175
+x = -4370
+z = -902
+y = 264
 region = "L"
 kind = "build"
 surface = "land"
@@ -477,7 +477,7 @@ canon = "Sacred Mountain (Inner Sanctum, Luminous)"
 build = "sacred_mountain"
 old_x = -4423
 old_z = -1286
-notes = "On the ridge (y 111/124/148, peak 187 at (-2976, -992)), the only real mountain in the west."
+notes = "sacred_mountain_v2 (25/11/2026): the anchor lies on the north rim of the summit plateau (first air y 264 = this y) of the jagged peak, with the white temple complex and the Inner Sanctum (world/build/receipts/sacred_mountain_v2.json); before that the y 175 mesa. Lerfing note: on the ridge (y 111/124/148, peak 187 at (-2976, -992)), the only real mountain in the west."
 
 [coleus]
 name = "Coleus"
@@ -498,10 +498,10 @@ name = "Heaven Tower (Dagruel, Damargania)"
 x = -4200
 z = -200
 y = 73
-region = "V"
+region = "VL"
 kind = "build"
 surface = "land"
-canon = "Heaven Tower (Dagruel, Damargania)"
+canon = "Heaven Tower (Dagruel's seat)"
 build = "heaven_tower"
 old_x = -7507
 old_z = 245
@@ -575,9 +575,9 @@ old_z = 180
 
 [filtwood]
 name = "Filtwood"
-x = -1200
-z = 2750
-y = 65
+x = -1112
+z = 2152
+y = 68
 region = "U"
 kind = "pin"
 surface = "land"
@@ -611,10 +611,10 @@ old_z = 975
 
 [sainte_malukshure]
 name = "Sainte Malukshure"
-x = -100
-z = 2000
-y = 69
-region = "H"
+x = -2427
+z = 1651
+y = 64
+region = "HO"
 kind = "pin"
 surface = "land"
 canon = "Sainte Malukshure"
@@ -623,9 +623,9 @@ old_z = 1291
 
 [ulgr_nature_park]
 name = "Galut / Ulgr Nature Park (Ulgracia)"
-x = -950
-z = 2850
-y = 112
+x = -784
+z = 2260
+y = 111
 region = "U"
 kind = "build"
 surface = "land"
@@ -639,9 +639,9 @@ notes = "Ulgracia's woodland south of Blumund, y 80/83/86."
 
 [elmine]
 name = "Elmine (Sarion capital in the Divine Tree)"
-x = -1680
-z = 1740
-y = 104
+x = -1456
+z = 1588
+y = 76
 region = "S"
 kind = "build"
 surface = "land"
@@ -666,18 +666,30 @@ old_z = 1819
 notes = "A mesa of the south-west crystal hills (owner Q3), terrain kept; y 73/82/88."
 
 [laura]
-name = "Laura (Eurazania capital, rebuilt)"
-x = 1500
-z = 1600
-y = 71
+name = "Laura (Eurazania capital)"
+x = 1340
+z = 1180
+y = 108
 region = "B"
 kind = "build"
 surface = "land"
-canon = "Laura (Eurazania capital, rebuilt)"
+canon = "Laura (Eurazania capital)"
 build = "laura"
-old_x = 1689
-old_z = 1302
-notes = "Heart of the jungle peninsula, y 74/81/84."
+old_x = 1500
+old_z = 1600
+notes = "laura_v3 (25/11/2026): Carrion's palace at the foot of the sacred massif's needle cliffs (ground y 68, top deck y 108 = this y), the waterfall cleft behind it, the straight road and village in front (world/build/receipts/laura_v3.json); laura_v2 had it on the flank (1335,140,1115); the first site (1500,65,1600) is laura_farm_village."
+
+[laura_farm_village]
+name = "Farm village (the first Laura town)"
+x = 1505
+z = 1548
+y = 64
+region = "B"
+kind = "pin"
+surface = "land"
+old_x = 1500
+old_z = 1600
+notes = "EXTRA (our interpretation): the old Laura town kept as an unnamed farm village, its village green where the first palace stood (world/build/receipts/laura_farm_village.json)."
 
 [forgotten_dragon_city]
 name = "City of the Forgotten Dragon (Milim)"
@@ -695,9 +707,9 @@ notes = "The lake-and-river plain of the badlands, relief 2."
 
 [clayman_castle]
 name = "Clayman's Castle (Walpurgis gate inside)"
-x = 3300
-z = -600
-y = 73
+x = 3128
+z = -596
+y = 70
 region = "P"
 kind = "build"
 surface = "land"
@@ -709,9 +721,9 @@ notes = "Jistav, south of the Empire's red crater, flat; WP-L1 repaint spot dark
 
 [amrita]
 name = "Amrita (Jistav capital)"
-x = 3800
-z = -500
-y = 89
+x = 3476
+z = -644
+y = 93
 region = "P"
 kind = "build"
 surface = "land"
@@ -751,9 +763,9 @@ notes = "NW flank of the red crater (y 110); the crater lake and lava stay."
 
 [el_dorado]
 name = "Golden City of El Dorado (Leon)"
-x = -4300
-z = 3000
-y = 73
+x = -4940
+z = 3164
+y = 71
 region = "X"
 kind = "build"
 surface = "land"
@@ -765,9 +777,9 @@ notes = "The green plain NW of the island's volcano, y 80/85/91."
 
 [el_dorado_volcano]
 name = "El Dorado volcano"
-x = -3900
-z = 3200
-y = 197
+x = -4450
+z = 3390
+y = 206
 region = "X"
 kind = "pin"
 surface = "land"
@@ -778,9 +790,9 @@ notes = "Peak 221 at (-2858, 4672)."
 
 [frost_palace]
 name = "Frost Palace (Guy Crimson)"
-x = -1530
-z = -3680
-y = 71
+x = -2736
+z = -3914
+y = 102
 region = "I"
 kind = "build"
 surface = "land"

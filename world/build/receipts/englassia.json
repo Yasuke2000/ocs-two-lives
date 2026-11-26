@@ -1,0 +1,30 @@
+{
+  "id": "englassia",
+  "title": "Englassia royal capital: Free Guild HQ, Freedom Academy and city district",
+  "status": "BUILT",
+  "anchor_xyz": [-2900, 76, -550],
+  "boxes_placed": [
+    {"what": "plant-only preclear of the Guild footprint (grass/flowers, verified no other blocks)", "from": [-2878, 76, -577], "to": [-2841, 78, -544]},
+    {"what": "handover englassia_guild_opening_core.nbt at its signed origin, no rotation (unchanged)", "from": [-2878, 75, -577], "to": [-2841, 100, -544]},
+    {"what": "own district: plaza+fountain+notice board, Freedom Academy quadrangle with clock tower, ~20 townhouses, main street to the Blumund trail, north gate, two west watch towers beside the royal approach road", "from": [-2990, 69, -680], "to": [-2800, 120, -520]}
+  ],
+  "job_ids": ["j20261124-002603-52", "j20261124-002604-53", "j20261124-002608-55"],
+  "programs": ["world/build/programs/englassia/gen_englassia.py", "world/build/programs/englassia/englassia_district.json", "world/build/programs/englassia/guild_preclear.json"],
+  "sources": [
+    {"url": "https://www.ten-sura.com/anime/tensura/story/no20", "what": "Official ep. 20: Rimuru heads for the royal capital of the Kingdom of Englassia (Ingrasia) to meet Yuuki, master of the Free Guild; Shizu had taught summoned children."},
+    {"url": "https://www.ten-sura.com/anime/tensura/story/no21", "what": "Official ep. 21: the Freedom Academy (Jiyuu Gakuen) where the summoned children study (later event; used only to establish the school exists)."},
+    {"url": "https://www.ten-sura.com/4GfGdAp7/wp-content/themes/tensura_portal/anime/tensura-portal-anime-tensura/assets/images/story/no20/img1.jpg", "what": "Still: large weathered grey dressed-stone masonry behind Rimuru in the capital (wall texture cue)."},
+    {"url": "https://www.ten-sura.com/map", "what": "Official world guide: Free Guild HQ in the Kingdom of Englassia, western cultural centre (via handover README)."},
+    {"url": "C:/ttl/r2-handover/05-canonlocaties/Englassia/englassia-core-1123-private/README.md", "what": "Handover design + preflight for the Guild core (origin -2878,75,-577; road contact near -2902,76,-550)."}
+  ],
+  "literal": "Official: a royal capital in Englassia, the Free Guild HQ under Yuuki, Shizu's teaching of summoned children, the Freedom Academy. Stills found show characters close-up and grey dressed-stone masonry; no official city plan or facade.",
+  "interpretation": "Guild = handover design (timber-framed hall, grey tile roofs, west portico) placed as authored. Around it our own capital district at Minecraft scale: stone plaza with fountain and an inert notice board at the Guild forecourt, a stone-paved main street north to the Blumund-Englassia-Lubelius trail with a gate, a cross street, ~20 timber-framed townhouses, and a brick Freedom Academy quadrangle (classrooms with desks, library shelves, courtyard tree, clock tower) as a separate building from the Guild. No royal palace, city wall or the HISTORICAL city (clashes with roads). Capital name 'Lura' not used. No later events (Rimuru as teacher, children, Council) staged.",
+  "checks": {
+    "walkable_in_out": "royal approach road -> plaza -> Guild portico/hall: 102 steps 0 blocked; main street plaza -> Blumund trail (z -664): 95 steps 0 blocked; cross street -> academy clock-tower gate -> courtyard -> west wing: reached (only my test line ending in a wall was blocked)",
+    "no_floating": "foundations from y69 under all walls; only lint items: academy interior stair steps attached to the wall",
+    "roads_water_kept": "worldgen royal approach road and Blumund trail kept and joined; plaza paves the 20-block road stub inside the forecourt; Guild footprint had no road/cavity",
+    "lerfing_or_paulzero": "none"
+  },
+  "ref_images": ["world/build/refs/englassia/e20_img1.jpg", "world/build/refs/englassia/preview_guild_core_iso.png", "world/build/refs/englassia/preview_district_iso.png"],
+  "after_render": "world/build/refs/englassia/after_heightmap.png"
+}

@@ -1,0 +1,97 @@
+{
+ "id": "clayman_castle",
+ "title": "Clayman's castle (Jistav) - standing, no raid",
+ "status": "BUILT",
+ "anchor_xyz": [
+  3128,
+  70,
+  -596
+ ],
+ "boxes_placed": [
+  {
+   "what": "castle: 61x61 two-thick deepslate curtain wall with crenels, 4 round corner towers + 2 gate-tower pairs (N/S) with conical deepslate-tile spires, central keep 31x25 (gothic purple-glass lancets, gable roof, central spire tower to ~Y126), throne hall with purple carpet aisle, purple/gold throne, chains hanging from the vault (marionette motif), soul-lantern posts, inner wall stair",
+   "from": [
+    3090,
+    65,
+    -640
+   ],
+   "to": [
+    3166,
+    134,
+    -551
+   ]
+  },
+  {
+   "what": "north road: imperial_volcano_road start (3128,-678) -> north gate, 3 wide polished deepslate",
+   "from": [
+    3126,
+    63,
+    -680
+   ],
+   "to": [
+    3130,
+    75,
+    -626
+   ]
+  },
+  {
+   "what": "south road: south gate -> (3128,-478) -> east to jistav_border_road at (3336,-486), 3 wide, terrain-following",
+   "from": [
+    3126,
+    55,
+    -565
+   ],
+   "to": [
+    3338,
+    75,
+    -476
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-002834-99",
+  "j20261124-002942-115",
+  "j20261124-002944-116",
+  "j20261124-005141-492"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no48",
+   "what": "Anime #45 'Adalman of the Index Finger': Shuna, Hakurou and Souei approach Clayman's castle through a thick fog (later event; used for look only). Stills: Adalman, Clayman in a gothic pillared hall"
+  },
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no28",
+   "what": "Anime #26 still img5: Clayman on a purple tufted throne with gold scrollwork (throne colours)"
+  },
+  {
+   "url": "https://www.ten-sura.com/map",
+   "what": "Official world guide (via sites.tsv): Jistav is Clayman's territory"
+  },
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no48",
+   "what": "Reviewer proof pass: ep45 text - thick fog near Clayman's castle blocks sight and magic sensing; consistent with our fog-bound forest setting. No exterior shape found; fandom snippets mention the castle basement holds a sealed door to the underground city (fits our amrita layer)"
+  }
+ ],
+ "literal": "Clayman rules Jistav from a castle; the land around it is fog-bound; his hall is gothic with pillars, his throne purple with gold.",
+ "interpretation": "Exterior form is ours (the official stills we could fetch show no castle exterior): a dark gothic deepslate castle with spires in a clearing of the native dark forest, purple glass and a purple/gold throne to match the stills; chains as a marionette (puppeteer) motif. Standing and intact; no raid debris, no Adalman/Five Fingers NPCs, no Walpurgis dispatch. Scale is our interpretation.",
+ "checks": {
+  "walkable_in_out": "N gate <-> imperial_volcano_road; S gate <-> new road to jistav_border_road; keep door south (3 wide); courtyard paths",
+  "no_floating": "walls/towers founded at Y66 into flat Y69 ground; site cleared of trees inside the bbox",
+  "roads_water_kept": "lake east of castle untouched; worldgen roads untouched and joined"
+ },
+ "ref_images": [
+  "world/build/refs/clayman_castle/contact.jpg",
+  "world/build/refs/clayman_castle/ep28_img5_clayman_throne.jpg"
+ ],
+ "after_render": "world/build/refs/clayman_castle/after_heightmap.png",
+ "programs": [
+  "world/build/programs/clayman_castle/castle.json",
+  "world/build/programs/clayman_castle/road_north.json",
+  "world/build/programs/clayman_castle/road_south.json",
+  "world/build/programs/extras/cleanup_clayman.json"
+ ],
+ "notes": [
+  "182 floating dark-oak trunk/canopy blocks left by the south road clear removed."
+ ],
+ "review_proof": "24/11/2026 reviewer: web routes tried; tensura.fandom.com 402, archive/proxies blocked; see sources"
+}

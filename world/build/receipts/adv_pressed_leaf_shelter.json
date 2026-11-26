@@ -1,0 +1,117 @@
+{
+ "id": "pressed_leaf_shelter",
+ "title": "Pressed Leaf Shelter",
+ "status": "BUILT",
+ "note": "host biome minecraft:old_growth_birch_forest road 24m; trail 19 blocks",
+ "anchor_xyz": [
+  -669,
+  63,
+  1493
+ ],
+ "rotation": "N",
+ "habitat_contract": "wooded_stable",
+ "entrance_xyz": [
+  -658,
+  63,
+  1493
+ ],
+ "jobs": [
+  "j20261124-003407-224",
+  "j20261124-003409-225",
+  "j20261124-003411-226",
+  "j20261124-003627-284"
+ ],
+ "trail_len": 19,
+ "junction_signs": [
+  [
+   -667,
+   64,
+   1484
+  ],
+  [
+   -669,
+   64,
+   1484
+  ],
+  [
+   -666,
+   64,
+   1484
+  ]
+ ],
+ "lectern_book_xyz": [
+  -657,
+  64,
+  1495
+ ],
+ "rumor": "“The shelf marked with purple thread has the plant we need.”",
+ "rumor_speaker": "Apothecary sorting two similar-looking plants",
+ "clue": "Leaf edge and vein chart distinguish pressed examples despite a reused ribbon.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     -658,
+     1493
+    ],
+    "top": 63,
+    "ground_out": 63,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -658,
+     1513
+    ],
+    "top": 63,
+    "ground_out": 63,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     -658,
+     1493
+    ],
+    "top": 63,
+    "ground_out": 63,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -658,
+     1513
+    ],
+    "top": 63,
+    "ground_out": 63,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-003627-284"
+  }
+ ],
+ "programs": "world/build/programs/adventures/pressed_leaf_shelter_*.json",
+ "after_render": "build\\forge\\region\\heightmap_-699_1463_-609_1553.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:old_growth_birch_forest",
+  "ocean_dist_blocks_raster": 92,
+  "water_dist_blocks_raster": 124,
+  "road_dist_m": 24,
+  "compromises": []
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

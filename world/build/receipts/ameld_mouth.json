@@ -1,0 +1,40 @@
+{
+ "id": "ameld_mouth",
+ "title": "Ameld mouth fishers' jetty (our interpretation)",
+ "status": "BUILT",
+ "anchor": [
+  2161,
+  62,
+  1205
+ ],
+ "boxes": [
+  {
+   "from": [
+    2155,
+    62,
+    1200
+   ],
+   "to": [
+    2166,
+    65,
+    1204
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-010640-616"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no10",
+   "what": "timeframe: just after the Kijin naming"
+  }
+ ],
+ "literal": "Map anchor only.",
+ "interpretation": "Small spruce jetty with posts and lantern, barrel, cairn, sign on the nearest shore.",
+ "checks": {
+  "walkable": "no road within 400 blocks - not linked"
+ },
+ "ref_images": [],
+ "after_render": "refs/ameld_mouth_after_top.png"
+}

@@ -1,0 +1,85 @@
+{
+ "id": "lizardmen_village",
+ "title": "Independent lizardmen stilt village (Siss wetlands)",
+ "status": "BUILT",
+ "anchor": [
+  1100,
+  66,
+  265
+ ],
+ "boxes": [
+  {
+   "from": [
+    1052,
+    62,
+    246
+   ],
+   "to": [
+    1123,
+    81,
+    288
+   ]
+  },
+  {
+   "from": [
+    1067,
+    56,
+    289
+   ],
+   "to": [
+    1123,
+    94,
+    331
+   ]
+  },
+  {
+   "from": [
+    1124,
+    65,
+    255
+   ],
+   "to": [
+    1153,
+    81,
+    288
+   ]
+  },
+  {
+   "from": [
+    1124,
+    65,
+    289
+   ],
+   "to": [
+    1125,
+    71,
+    290
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-010137-592",
+  "j20261124-010140-593",
+  "j20261124-010143-594",
+  "j20261124-010146-595",
+  "j20261124-012123-673 (deck fill)"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no10",
+   "what": "ep10-11: lizardmen of the Siss marsh, chief and Gabiru (no exact village shown)"
+  },
+  {
+   "url": "C:/ttl/tensura-structures/data/tensura/structure/lizardman_village/",
+   "what": "Tensura mod structures (C:/ttl/tensura-structures, referenced by path; jigsaws replaced)"
+  }
+ ],
+ "literal": "Lizardmen live in the wetlands around Lake Siss; independent at E10.",
+ "interpretation": "Our stilt village over the 1-deep marsh pond: oak slab boardwalks at y66 on stripped-log stilts with lantern posts, central meeting platform with fire bowl, 8 mod mud/thatch stilt houses + 2 storage houses, tall shore watchtower and 2 marsh towers, fish-drying racks. No NPCs, no alliance.",
+ "checks": {
+  "walkable": "trail end (1100,315) -> shore path -> boardwalk; deck over land filled with packed mud",
+  "water": "marsh kept, only stilts placed in water"
+ },
+ "ref_images": [],
+ "after_render": "forge/read_region-010150-1.png"
+}

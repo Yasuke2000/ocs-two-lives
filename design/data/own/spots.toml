@@ -1,0 +1,767 @@
+# Own-world spots (owner approval 25/11/2026): where the NPCs, residents and quest places stand in the HAND-BUILT towns of the
+# own world. On an own world (`/ttl world own` on, life/own_world.js) the Lerfing-era placers are off, so the records the
+# scripts used to read (`ttl.tempest.arrival`, `ttl.build.<name>.corner`, Tempest's residents, ...) never exist there; this
+# file stands in for them. On every other world (Lerfing, staging) it is not read at all and the placers decide as before.
+#
+# Consumers:
+#   python tools/gen_data.py           -> TtlData.own_spots (checked: ids, roles, refs into npcs.toml / sidequests.toml /
+#                                         the Tempest residents, coordinates, facing, pending reasons)
+#   python tools/world/check_own_spots.py   checks every spot against the LIVE world through the build bridge: solid ground,
+#                                         two passable blocks above, not on a roof, within `radius` of the site's anchor,
+#                                         reachable on foot from the site's `road`
+#   life/own_spots.js (TtlOwnSpots)    resolves them on an own world for economy/guild_npcs.js (npcs.toml spots),
+#                                         sidequests/places.js (places and inns), world/domains.js (Tempest's residents),
+#                                         life/locate.js, life/state.js and life/arrival.js (Tempest's arrival point)
+#   /ttl spots list|verify|mark|unmark (life/own_spots.js)   staff and the in-game tests
+#
+# Format. One [[site]] per hand-built town or site:
+#   id      the site; the anchors.toml id of the place (a build's name where a build of that name exists: a stand-in spot
+#           with `unless_build = "<id>"` in npcs.toml is off while this site has a registered spot)
+#   anchor  anchors.toml id the site belongs to; radius = how far (blocks, horizontal) a spot may stand from it
+#   road    [x, ground_y, z] of a road or path cell of the site: the live check walks from here to every spot
+#   source  where the positions come from (receipt, program, live survey)
+# and per site [[site.spot]]:
+#   id        unique within the site
+#   role      arrival   the site's arrival point (Tempest: where /ttl arrival falls back to and `ttl.tempest.arrival` stood)
+#             npc       an npcs.toml [[spot]] (ref = its id): the NPC stands here instead of at its placer-relative offset
+#             place     a sidequests.toml [[place]] (ref = its id): the day spot (ambient adventurers, quest targets)
+#             inn       the night home of that place's adventurers (ref = the place id; the place needs an `inn`)
+#             resident  a Tempest resident (ref = its id: the lowercase name, goblin_<n> for the unnamed; name = the name
+#                       it carries, "" for the unnamed); its post for the respawn loop and the guards
+#             innkeeper reserved for an inn keeper NPC; no feature reads it yet
+#   ref       see role (not for arrival / innkeeper)
+#   x, ground_y, z   the block the NPC stands ON; it stands in the middle of the block above (feet y = ground_y + 1)
+#   facing    north | east | south | west | north_east | south_east | south_west | north_west (gen_data writes the yaw)
+#   pending   a reason instead of coordinates: the role is reserved, nothing is spawned (x/ground_y/z/facing left out)
+#   note      what the spot is, for the next person
+#
+# Rules for a new spot: a wrong guess is worse than a missing spot. Never on a roof of a protected build, never a guess from
+# a blueprint offset (the hand-built towns are not the scripts' blueprints). Survey the live world, add the spot, run
+# python tools/gen_data.py and python tools/world/check_own_spots.py --site <id>, then /ttl spots verify in game.
+# Spots left out on purpose (receipts that say "no NPC" for this era, Lubelius' statues, ...): world/build/WAVE_PROGRESS.md,
+# section "Own-world spots (26/11)".
+
+# --- Tempest: the handover village (C:/ttl/r2-import rimuru_r2_settlement, protected, box x -45..45 z -57..33) ----------
+# Live survey 26/11: an open meeting pavilion (oak floor x -4..12, z -19..-9, six spruce posts, two slab benches), an open
+# smithy south-west of it (brick hearth, anvil, crafting table, x -24..-10 z -15..-5), the green / plaza south of the
+# pavilion, seven cabins (each with its door) and two open sheds; all ground at y 69.
+[[site]]
+id = "tempest"
+anchor = "tempest"
+radius = 64
+road = [2, 69, 46]
+source = "live survey 26/11 (bridge read_region), handover village rimuru_r2_settlement"
+
+[[site.spot]]
+id = "arrival"
+role = "arrival"
+x = 0
+ground_y = 69
+z = 0
+facing = "north"
+note = "the plaza at the village anchor, facing the pavilion"
+
+[[site.spot]]
+id = "green"
+role = "place"
+ref = "tempest_green"
+x = 6
+ground_y = 69
+z = 3
+facing = "north"
+note = "the green / plaza south of the pavilion"
+
+[[site.spot]]
+id = "green_inn"
+role = "inn"
+ref = "tempest_green"
+x = 4
+ground_y = 69
+z = -14
+facing = "south"
+note = "under the meeting pavilion's roof (the council longhouse of the old blueprint)"
+
+[[site.spot]]
+id = "receptionist"
+role = "npc"
+ref = "receptionist_tempest"
+x = 4
+ground_y = 69
+z = -11
+facing = "south"
+note = "front of the meeting pavilion, facing the green"
+
+[[site.spot]]
+id = "fuze_standin"
+role = "npc"
+ref = "fuze_tempest"
+x = 10
+ground_y = 69
+z = -14
+facing = "west"
+note = "stand-in while Blumund has no spot (unless_build = blumund): off once the blumund site below is registered"
+
+[[site.spot]]
+id = "kabal_standin"
+role = "npc"
+ref = "kabal_tempest"
+x = -2
+ground_y = 69
+z = -15
+facing = "east"
+note = "stand-in (unless_build = blumund), west side of the pavilion"
+
+[[site.spot]]
+id = "elen_standin"
+role = "npc"
+ref = "elen_tempest"
+x = -2
+ground_y = 69
+z = -13
+facing = "east"
+note = "stand-in (unless_build = blumund)"
+
+[[site.spot]]
+id = "gido_standin"
+role = "npc"
+ref = "gido_tempest"
+x = -2
+ground_y = 69
+z = -11
+facing = "east"
+note = "stand-in (unless_build = blumund)"
+
+[[site.spot]]
+id = "benimaru"
+role = "npc"
+ref = "benimaru_tempest"
+x = 2
+ground_y = 69
+z = -18
+facing = "south"
+note = "north end of the pavilion, behind the west bench"
+
+[[site.spot]]
+id = "shion"
+role = "npc"
+ref = "shion_tempest"
+x = 6
+ground_y = 69
+z = -18
+facing = "south"
+note = "north end of the pavilion, beside Benimaru"
+
+[[site.spot]]
+id = "hakurou"
+role = "npc"
+ref = "hakurou_tempest"
+x = 1
+ground_y = 69
+z = -5
+facing = "south"
+note = "on the plaza just south of the pavilion"
+
+[[site.spot]]
+id = "shuna"
+role = "npc"
+ref = "shuna_tempest"
+x = 24
+ground_y = 69
+z = -8
+facing = "west"
+note = "inside the cabin east of the pavilion (door at 18, -8 on its west wall), facing the door"
+
+[[site.spot]]
+id = "souei"
+role = "npc"
+ref = "souei_tempest"
+x = 8
+ground_y = 69
+z = -54
+facing = "south"
+note = "at the north edge of the village beside the road in from Dwargon (no watchtower here, the old spot was on one)"
+
+[[site.spot]]
+id = "kaijin"
+role = "npc"
+ref = "kaijin_tempest"
+x = -14
+ground_y = 69
+z = -11
+facing = "north"
+note = "in the open smithy, before the anvil (-14, -13)"
+
+[[site.spot]]
+id = "garm"
+role = "npc"
+ref = "garm_tempest"
+x = -18
+ground_y = 69
+z = -9
+facing = "north"
+note = "in the smithy, before the brick hearth"
+
+[[site.spot]]
+id = "dold"
+role = "npc"
+ref = "dold_tempest"
+x = -11
+ground_y = 69
+z = -9
+facing = "north"
+note = "in the smithy, east side"
+
+[[site.spot]]
+id = "mildo"
+role = "npc"
+ref = "mildo_tempest"
+x = -32
+ground_y = 69
+z = 21
+facing = "east"
+note = "in the open work shed south-west of the green (crafting table at -35, 18)"
+
+[[site.spot]]
+id = "rigurd"
+role = "resident"
+ref = "rigurd"
+name = "Rigurd"
+x = -7
+ground_y = 69
+z = -31
+facing = "south"
+note = "before the door (-7, -35) of the cabin north of the pavilion, the chief's"
+
+[[site.spot]]
+id = "rigur"
+role = "resident"
+ref = "rigur"
+name = "Rigur"
+x = -31
+ground_y = 69
+z = -32
+facing = "south"
+note = "before the door (-31, -35) of the north-west cabin"
+
+[[site.spot]]
+id = "gobta"
+role = "resident"
+ref = "gobta"
+name = "Gobta"
+x = -21
+ground_y = 69
+z = -23
+facing = "east"
+note = "before the door (-25, -23) of the west cabin"
+
+[[site.spot]]
+id = "haruna"
+role = "resident"
+ref = "haruna"
+name = "Haruna"
+x = 24
+ground_y = 69
+z = -36
+facing = "south"
+note = "before the door (24, -39) of the north-east cabin"
+
+[[site.spot]]
+id = "goblin_3"
+role = "resident"
+ref = "goblin_3"
+name = ""
+x = 12
+ground_y = 69
+z = 2
+facing = "south"
+note = "guard post on the plaza's east side (open ground; the in-game tests spawn their bandit and husk here)"
+
+[[site.spot]]
+id = "goblin_5"
+role = "resident"
+ref = "goblin_5"
+name = ""
+x = 0
+ground_y = 69
+z = 8
+facing = "south"
+note = "guard post on the green, 13 blocks from goblin_3 (within guard_radius of each other)"
+
+[[site.spot]]
+id = "goblin_6"
+role = "resident"
+ref = "goblin_6"
+name = ""
+x = 2
+ground_y = 69
+z = 28
+facing = "south"
+note = "guard post where the south footpath leaves the village"
+
+[[site.spot]]
+id = "goblin_7"
+role = "resident"
+ref = "goblin_7"
+name = ""
+x = 3
+ground_y = 69
+z = -55
+facing = "north"
+note = "guard post on the road north to Dwargon (the old blueprint's watchtower guard)"
+
+# --- Blumund (receipt blumund.json, program world/build/programs/blumund/gen.py) -----------------------------------------
+# The Free Guild branch: x -1507..-1493, z -648..-638, double door south (-1501/-1500, -638), ground floor feet y 65, counter
+# of barrels and planks along z -645, two tables at (-1504/-1496, -641), stair up the west side to the upper floor (feet y 70).
+[[site]]
+id = "blumund"
+anchor = "blumund"
+radius = 96
+road = [-1452, 64, -572]
+source = "program blumund/gen.py + live survey 26/11"
+
+[[site.spot]]
+id = "guild"
+role = "place"
+ref = "blumund_guild"
+x = -1500
+ground_y = 64
+z = -641
+facing = "north"
+note = "the guild hall, between the tables and the counter"
+
+[[site.spot]]
+id = "guild_inn"
+role = "inn"
+ref = "blumund_guild"
+x = -1502
+ground_y = 69
+z = -641
+facing = "south"
+note = "the guild's upper floor (the old blueprint's tavern nook was in the hall too)"
+
+[[site.spot]]
+id = "receptionist_1"
+role = "npc"
+ref = "receptionist_blumund_1"
+x = -1503
+ground_y = 64
+z = -646
+facing = "south"
+note = "behind the counter (reached through the gap at its east end)"
+
+[[site.spot]]
+id = "receptionist_2"
+role = "npc"
+ref = "receptionist_blumund_2"
+x = -1499
+ground_y = 64
+z = -646
+facing = "south"
+note = "behind the counter"
+
+[[site.spot]]
+id = "fuze"
+role = "npc"
+ref = "fuze_blumund"
+x = -1500
+ground_y = 69
+z = -646
+facing = "south"
+note = "upper floor, above the counter (the guild master's floor)"
+
+[[site.spot]]
+id = "kabal"
+role = "npc"
+ref = "kabal_blumund"
+x = -1503
+ground_y = 64
+z = -641
+facing = "west"
+note = "at the west table"
+
+[[site.spot]]
+id = "elen"
+role = "npc"
+ref = "elen_blumund"
+x = -1505
+ground_y = 64
+z = -641
+facing = "east"
+note = "at the west table"
+
+[[site.spot]]
+id = "gido"
+role = "npc"
+ref = "gido_blumund"
+x = -1504
+ground_y = 64
+z = -640
+facing = "north"
+note = "at the west table"
+
+[[site.spot]]
+id = "shop_general"
+role = "npc"
+ref = "shop_blumund_general"
+x = -1494
+ground_y = 64
+z = -622
+facing = "west"
+note = "east side of the market square (well at -1496, -616)"
+
+# --- Englassia (receipt englassia.json, program englassia/gen_englassia.py) ----------------------------------------------
+# The handover Free Guild HQ (x -2876..-2841, z -577..-544): great hall x -2871..-2843, z -567..-553, floor feet y 76, open
+# west entrance, a polished blackstone counter along x -2864, a carpet aisle on z -560 to the east end. The Freedom Academy's
+# west wing (library) at x -2871..-2865, z -633..-597.
+[[site]]
+id = "englassia"
+anchor = "englassia"
+radius = 96
+road = [-2894, 75, -570]
+source = "program englassia/gen_englassia.py + live survey 26/11"
+
+[[site.spot]]
+id = "guild"
+role = "place"
+ref = "englassia_guild"
+x = -2867
+ground_y = 75
+z = -560
+facing = "east"
+note = "the HQ hall between the west entrance and the counter"
+
+[[site.spot]]
+id = "yuuki"
+role = "npc"
+ref = "yuuki_englassia"
+x = -2846
+ground_y = 75
+z = -560
+facing = "west"
+note = "east end of the hall's carpet aisle"
+
+[[site.spot]]
+id = "books"
+role = "npc"
+ref = "shop_englassia_books"
+x = -2868
+ground_y = 75
+z = -627
+facing = "east"
+note = "Freedom Academy library (west wing), in an aisle between the shelf rows"
+
+# --- Dwargon (receipt dwargon.json, program dwargon/dwargon_gen.py): the cavern city, floor feet y 151 ------------------
+[[site]]
+id = "dwargon"
+anchor = "dwargon"
+radius = 96
+road = [780, 150, -1400]
+source = "program dwargon/dwargon_gen.py + live survey 26/11"
+
+[[site.spot]]
+id = "plaza"
+role = "place"
+ref = "dwargon_plaza"
+x = 780
+ground_y = 150
+z = -1446
+facing = "north"
+note = "the fountain plaza (fountain at 780, -1449), south of the basin"
+
+# --- Marris (receipt marris.json, program marris/gen_marris.py): throne room x -2133..-2099, z -1529..-1517, floor y 66 -
+[[site]]
+id = "marris"
+anchor = "marris"
+radius = 96
+road = [-2116, 66, -1444]
+source = "program marris/gen_marris.py + live survey 26/11"
+
+[[site.spot]]
+id = "plaza"
+role = "place"
+ref = "marris_plaza"
+x = -2111
+ground_y = 66
+z = -1498
+facing = "west"
+note = "market plaza, east of the fountain (-2116, -1498)"
+
+[[site.spot]]
+id = "edmaris"
+role = "npc"
+ref = "edmaris_marris"
+x = -2102
+ground_y = 67
+z = -1523
+facing = "west"
+note = "on the dais before the throne (-2101, 69, -1523)"
+
+[[site.spot]]
+id = "razen"
+role = "npc"
+ref = "razen_marris"
+x = -2102
+ground_y = 67
+z = -1525
+facing = "west"
+note = "on the dais, north of the king"
+
+[[site.spot]]
+id = "folgen"
+role = "npc"
+ref = "folgen_marris"
+x = -2102
+ground_y = 67
+z = -1521
+facing = "west"
+note = "statue on the dais, south of the king"
+
+[[site.spot]]
+id = "kyoya"
+role = "npc"
+ref = "kyoya_marris"
+x = -2107
+ground_y = 66
+z = -1525
+facing = "south"
+note = "statue before the dais, north of the carpet"
+
+[[site.spot]]
+id = "shogo"
+role = "npc"
+ref = "shogo_marris"
+x = -2107
+ground_y = 66
+z = -1521
+facing = "north"
+note = "statue before the dais, south of the carpet"
+
+[[site.spot]]
+id = "kirara"
+role = "npc"
+ref = "kirara_marris"
+x = -2109
+ground_y = 66
+z = -1525
+facing = "south"
+note = "statue before the dais, north of the carpet"
+
+# --- Laura (receipts laura_v3.json, laura_quarter.json, laura_inn.json): the palace's great hall (x 1325..1355, z 1155..1177,
+# floor feet y 110) with the throne on a dais at (1340, 111, 1159); the city quarter on the gate road (x 1302..1341,
+# z 1299..1466, 120..290 blocks south of the anchor: radius 300) with the inn "The Golden Fang" (Row B house 1, x 1322..1333,
+# z 1373..1386, taproom floor feet y 76, door west onto the porch at (1325, 76, 1382), counter along z 1382 x 1327..1330).
+[[site]]
+id = "laura"
+anchor = "laura"
+radius = 300
+road = [1340, 68, 1226]
+source = "receipt laura_v3.json (palace.hall), laura_inn.json + live survey 26/11"
+
+[[site.spot]]
+id = "carrion"
+role = "npc"
+ref = "carrion_laura"
+x = 1338
+ground_y = 110
+z = 1160
+facing = "south"
+note = "statue on the throne dais, west of the throne (Carrion's great hall stays in the palace, laura_quarter.json)"
+
+[[site.spot]]
+id = "innkeeper"
+role = "innkeeper"
+x = 1329
+ground_y = 75
+z = 1383
+facing = "north"
+note = "behind the bar counter of The Golden Fang (receipt laura_inn.json), kegs at his back; the counter is z 1382"
+
+# --- Quest places on the roads and in the small sites (live survey 26/11). A place here is a fixed point on the own world:
+# the surface lookup at the anchor's centre (and the adventurers' spread over `radius`) landed on roofs at some of these
+# sites (the Englassia road post's shelter, the old well's roof), so they get a spot of their own.
+[[site]]
+id = "ballachia"
+anchor = "ballachia"
+radius = 32
+road = [-2455, 71, -460]
+source = "receipt ballachia.json + live survey 26/11"
+
+[[site.spot]]
+id = "court"
+role = "place"
+ref = "ballachia"
+x = -2455
+ground_y = 71
+z = -463
+facing = "south"
+note = "the traveller court's yard (no cast here, receipt: ambient adventurers only)"
+
+[[site]]
+id = "treyni_shrine"
+anchor = "treyni_shrine"
+radius = 32
+road = [500, 70, 590]
+source = "receipt treyni_shrine.json + live survey 26/11"
+
+[[site.spot]]
+id = "shrine"
+role = "place"
+ref = "treyni_shrine"
+x = 500
+ground_y = 70
+z = 598
+facing = "south"
+note = "inside the ring of standing stones, before the young oak (a quest target, no NPC)"
+
+[[site]]
+id = "forgotten_dragon_city"
+anchor = "forgotten_dragon_city"
+radius = 48
+road = [2642, 71, 792]
+source = "receipt forgotten_dragon_city.json + live survey 26/11"
+
+[[site.spot]]
+id = "temple"
+role = "place"
+ref = "dragon_city"
+x = 2650
+ground_y = 72
+z = 800
+facing = "south"
+note = "inside the temple colonnade (a quest target, no NPC)"
+
+[[site]]
+id = "wayfarers_camp"
+anchor = "wayfarers_camp"
+radius = 24
+road = [15, 70, -985]
+source = "live survey 26/11"
+
+[[site.spot]]
+id = "camp"
+role = "place"
+ref = "rim_camp"
+x = 15
+ground_y = 70
+z = -985
+facing = "south"
+note = "open grass north of the fire ring"
+
+[[site]]
+id = "rookie_camp"
+anchor = "rookie_camp"
+radius = 24
+road = [-120, 70, -560]
+source = "live survey 26/11"
+
+[[site.spot]]
+id = "camp"
+role = "place"
+ref = "rookie_camp"
+x = -120
+ground_y = 70
+z = -560
+facing = "south"
+note = "open grass beside the abandoned tents"
+
+[[site]]
+id = "dwarf_village"
+anchor = "dwarf_village"
+radius = 32
+road = [1000, 71, -1000]
+source = "live survey 26/11"
+
+[[site.spot]]
+id = "street"
+role = "place"
+ref = "dwarf_road"
+x = 1000
+ground_y = 71
+z = -1000
+facing = "south"
+note = "the village's cobbled street (the spread over radius 12 could land on a house roof)"
+
+[[site]]
+id = "blumund_road"
+anchor = "blumund_road"
+radius = 24
+road = [-1340, 63, -520]
+source = "live survey 26/11"
+
+[[site.spot]]
+id = "camp"
+role = "place"
+ref = "blumund_road"
+x = -1340
+ground_y = 63
+z = -520
+facing = "south"
+note = "on the road beside the camp"
+
+[[site]]
+id = "englassia_road"
+anchor = "englassia_road"
+radius = 24
+road = [-2650, 76, -530]
+source = "live survey 26/11"
+
+[[site.spot]]
+id = "post"
+role = "place"
+ref = "englassia_road"
+x = -2650
+ground_y = 76
+z = -516
+facing = "north"
+note = "south of the road post's shelter (its centre column is the shelter's roof)"
+
+[[site]]
+id = "old_well"
+anchor = "old_well"
+radius = 24
+road = [-1000, 71, -346]
+source = "live survey 26/11"
+
+[[site.spot]]
+id = "well"
+role = "place"
+ref = "old_well"
+x = -1000
+ground_y = 71
+z = -344
+facing = "north"
+note = "south of the covered well (its centre column is the well's roof)"
+
+[[site]]
+id = "goblin_village"
+anchor = "goblin_village"
+radius = 32
+road = [-530, 71, -222]
+source = "live survey 26/11"
+
+[[site.spot]]
+id = "fire"
+role = "place"
+ref = "goblin_village"
+x = -530
+ground_y = 71
+z = -222
+facing = "south"
+note = "by the old village's fire ring (campfire at -530, -219)"
+
+[[site]]
+id = "outcast_road"
+anchor = "outcast_road"
+radius = 24
+road = [0, 69, 46]
+source = "receipt f4_outcast_road.json + live survey 26/11"
+
+[[site.spot]]
+id = "contact"
+role = "npc"
+ref = "outcast_road"
+x = 3
+ground_y = 69
+z = 52
+facing = "west"
+note = "inside the rest shelter (its `surface` spot put the Outcast on the shelter's roof on the own world)"

@@ -1,0 +1,127 @@
+{
+ "id": "rooffall_quarry",
+ "title": "Overhang Quarry",
+ "status": "BUILT",
+ "note": "host biome minecraft:windswept_hills road 397m; trail 130 blocks",
+ "anchor_xyz": [
+  351,
+  64,
+  2741
+ ],
+ "rotation": "E",
+ "habitat_contract": "dry_rock",
+ "entrance_xyz": [
+  375,
+  64,
+  2753
+ ],
+ "jobs": [
+  "j20261124-004334-403",
+  "j20261124-004346-405",
+  "j20261124-004348-407",
+  "j20261124-005204-499"
+ ],
+ "trail_len": 130,
+ "junction_signs": [
+  [
+   424,
+   70,
+   2821
+  ],
+  [
+   422,
+   70,
+   2821
+  ],
+  [
+   425,
+   70,
+   2821
+  ]
+ ],
+ "lectern_book_xyz": [
+  373,
+  65,
+  2754
+ ],
+ "rumor": "“Go under the big lip for the good blocks. That's where the crane used to sit.”",
+ "rumor_speaker": "Cart hauler describing a closed old stone bench",
+ "clue": "Crane socket is on the upper terrace; worn cart grooves stop before the overhang.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     375,
+     2753
+    ],
+    "top": 64,
+    "ground_out": 63,
+    "diff": -1
+   },
+   "exit": {
+    "pos": [
+     351,
+     2753
+    ],
+    "top": 64,
+    "ground_out": 64,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     375,
+     2753
+    ],
+    "top": 64,
+    "ground_out": 63,
+    "diff": -1
+   },
+   "exit": {
+    "pos": [
+     351,
+     2753
+    ],
+    "top": 64,
+    "ground_out": 64,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-005204-499"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "hay_bale",
+   "job": "j20261124-005204-499"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-005204-499"
+  }
+ ],
+ "programs": "world/build/programs/adventures/rooffall_quarry_*.json",
+ "after_render": "build\\forge\\region\\heightmap_321_2711_411_2801.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:windswept_hills",
+  "ocean_dist_blocks_raster": 124,
+  "water_dist_blocks_raster": 124,
+  "road_dist_m": 395,
+  "compromises": []
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

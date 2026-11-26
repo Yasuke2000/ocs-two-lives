@@ -1,0 +1,58 @@
+{
+ "id": "rostia",
+ "title": "Rostia - Duchy of Rostia, a duke's seat (not a capital)",
+ "status": "BUILT",
+ "anchor_xyz": [
+  -2780,
+  72,
+  200
+ ],
+ "boxes_placed": [
+  {
+   "what": "modest settlement program",
+   "from": [
+    -2836,
+    42,
+    144
+   ],
+   "to": [
+    -2724,
+    120,
+    256
+   ]
+  },
+  {
+   "what": "trail to the nearest road",
+   "job": "j20261124-004823-455"
+  }
+ ],
+ "job_ids": [
+  "j20261124-004808-446",
+  "j20261124-004823-455"
+ ],
+ "programs": [
+  "world/build/programs/belt/gen_belt.py",
+  "world/build/programs/rostia/rostia.json",
+  "world/build/programs/rostia/road_link.json"
+ ],
+ "sources": [
+  {
+   "url": "(none)",
+   "what": "No primary source for this pin: our interpretation (no primary source)"
+  },
+  {
+   "url": "https://www.ten-sura.com/map",
+   "what": "Official world guide: western nations geography (later states separated)"
+  }
+ ],
+ "literal": "Map pin only. Our interpretation (no primary source).",
+ "interpretation": "Stone manor hall with side tower and walled garden, chapel of the Western Church, five houses; trail to the belt road. Our interpretation (no primary source).",
+ "checks": {
+  "walkable_in_out": "manor -> trail -> belt road (151 blocks, y68..74)",
+  "no_floating": "foundations to lowest terrain column",
+  "roads_water_kept": "kept; houses avoid road corridors",
+  "lerfing_or_paulzero": "none"
+ },
+ "ref_images": [],
+ "after_render": "world/build/refs/rostia/after_heightmap.png"
+}

@@ -1,0 +1,80 @@
+{
+ "id": "sainte_malukshure_harbour",
+ "title": "Sainte-Malukshure harbour town (west coast) + trail from the Sarion hub",
+ "status": "BUILT",
+ "anchor_xyz": [
+  -2427,
+  64,
+  1651
+ ],
+ "boxes_placed": [
+  {
+   "what": "harbour: wharf, timber pier, 2 boats, 7 buildings (office, fisher house, 2 warehouses, 3 houses), streets, mole + lighthouse, entrance steps",
+   "from": [
+    -2468,
+    58,
+    1636
+   ],
+   "to": [
+    -2388,
+    90,
+    1675
+   ]
+  },
+  {
+   "what": "trail hub (-1440,1486) -> harbour (-2406,1637), 3 wide, ~1160 blocks, dirt_path/coarse_dirt/gravel, cobblestone_slab half steps, no water crossings so no bridge needed",
+   "from": [
+    -2409,
+    61,
+    1478
+   ],
+   "to": [
+    -1434,
+    110,
+    1661
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-094212-946",
+  "j20261124-094214-947",
+  "j20261124-094215-955",
+  "j20261124-094216-973",
+  "j20261124-094217-989",
+  "j20261124-094219-1002",
+  "j20261124-094642-1219",
+  "j20261124-094320-1157",
+  "j20261124-094321-1158",
+  "j20261124-094323-1159",
+  "j20261124-094324-1160",
+  "j20261124-094325-1161",
+  "j20261124-094327-1162",
+  "j20261124-094328-1163",
+  "j20261124-094329-1164",
+  "j20261124-094330-1165",
+  "j20261124-094436-1166"
+ ],
+ "job_files": [
+  "world/build/programs/sainte_harbour/jobs_town.json",
+  "jobs_trail.json",
+  "jobs_conn.json"
+ ],
+ "sources": [
+  {
+   "url": "world/build/CHATGPT_REVIEW.md (origin/chatgpt/approved-islands-and-coast: world/map.svg)",
+   "what": "coastal pin (-2320,1645), malukshure_coastal_approach trail polyline from (-1680,1640); H->O region; Sarion adjacency, capital on a cape (side story ncode n7972ib, later than ep. 10)"
+  }
+ ],
+ "literal": "Only: a Malukshure port-capital beside Sarion on a cape, west of Sarion (author side story, qualified by ChatGPT).",
+ "interpretation": "Everything else is ours: shore spot (-2427,1651) on our raster (pin itself is 110 blocks inland), quay/pier/boats/lighthouse, white calcite + birch + teal prismarine roofs (Sarion-adjacent), route (own A* around lakes, 1160 blocks vs ChatGPT 749 from (-1680,1640); it does not follow their polyline), no cast, no later events. Existing inland trading post at (112,64,1980) left as unnamed waystation.",
+ "checks": {
+  "walkable": "BFS from trail end reaches pier end, wharf, all doors, interiors, mole, lighthouse base, boats; trail centre line: 1157 samples, 1 diagonal 1.5 step with a 1.0 neighbour cell beside it, rest <=1 (slab half steps used)",
+  "elmine": "trail starts at road (-1440,1486) and skirts Elmine boxes+3 (z<=1481 north of them), so the first stretch does not touch the hub box",
+  "not_changed": "ruin at x -2437..-2414 z 1598..1632 untouched; water kept (piers/boats replace water only locally)"
+ },
+ "ref_images": [],
+ "after_render": "world/build/forge/read_region-094523-1.png, read_region-094524-1.png, programs/sainte_harbour/trail_after.png",
+ "programs": [
+  "world/build/programs/sainte_harbour/"
+ ]
+}

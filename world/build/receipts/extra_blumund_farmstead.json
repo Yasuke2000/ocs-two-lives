@@ -1,0 +1,36 @@
+{
+ "id": "extra_blumund_farmstead",
+ "title": "Blumund farmstead",
+ "status": "EXTRA",
+ "anchor": null,
+ "boxes": [
+  {
+   "from": [
+    -1563,
+    64,
+    -703
+   ],
+   "to": [
+    -1539,
+    72,
+    -693
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-011845-668"
+ ],
+ "sources": [
+  {
+   "url": "owner request 24/11",
+   "what": "sparse Tensura-flavoured fill"
+  }
+ ],
+ "literal": "-",
+ "interpretation": "Our interpretation (Blumund farmstead).",
+ "checks": {
+  "walkable": "linked to the nearest trail/road"
+ },
+ "ref_images": [],
+ "after_render": "C:/ttl/r2-src/world/build/refs/extra_blumund_farmstead_after_top.png"
+}

@@ -1,0 +1,142 @@
+{
+ "id": "laura_farm_village",
+ "title": "laura_farm_village (EXTRA): the old Laura town as an unnamed farm village, with a village green where the palace stood",
+ "status": "EXTRA",
+ "anchor_xyz": [
+  1500,
+  65,
+  1600
+ ],
+ "date": "25/11/2026",
+ "boxes_placed": [
+  {
+   "what": "old palace box: only the palace part removed (every cell of job j20261124-001741-1 put back from its own undo snapshot, except the 99 cells the later town job set); the lava pool (1517,1577) is water",
+   "from": [
+    1462,
+    55,
+    1508
+   ],
+   "to": [
+    1558,
+    109,
+    1617
+   ]
+  },
+  {
+   "what": "kept: 15 stone houses, plaza + well, streets, 5 fields, 2 orchards, gravel ring path (job j20261124-002047-5)",
+   "from": [
+    1420,
+    60,
+    1495
+   ],
+   "to": [
+    1604,
+    79,
+    1704
+   ]
+  },
+  {
+   "what": "kept: field-mason cottage (j20261124-002118-7)",
+   "from": [
+    1439,
+    64,
+    1629
+   ],
+   "to": [
+    1449,
+    74,
+    1641
+   ]
+  },
+  {
+   "what": "kept: orchard-keeper cottage (j20261124-002120-9)",
+   "from": [
+    1569,
+    65,
+    1613
+   ],
+   "to": [
+    1577,
+    73,
+    1623
+   ]
+  },
+  {
+   "what": "centrepiece: village green with the town kit's well (lantern on a chain) and a gravel ring, 4 lantern posts, 2 Tensura dwarf-village plots, the dwarf farm hut with hay bales as a barn, a 3-wide lane from the eurazania_road end",
+   "from": [
+    1477,
+    60,
+    1504
+   ],
+   "to": [
+    1526,
+    72,
+    1556
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261125-000435-61",
+  "j20261125-000435-64",
+  "j20261125-000436-67",
+  "j20261125-000435-62",
+  "j20261125-000436-65",
+  "j20261125-000436-68",
+  "j20261125-000435-63",
+  "j20261125-000436-66",
+  "j20261125-000437-69",
+  "j20261125-001354-70",
+  "j20261125-001417-71"
+ ],
+ "kept_job_ids": [
+  "j20261124-002047-5",
+  "j20261124-002118-7",
+  "j20261124-002120-9",
+  "j20261124-005226-506",
+  "j20261124-005336-512"
+ ],
+ "superseded_job_ids": [
+  "j20261124-001741-1 (palace)",
+  "j20261124-020325-739 (roof fix)",
+  "j20261124-021712-869 (wing posts)",
+  "j20261124-020620-759 (floating hall-ceiling cleanup)"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no28",
+   "what": "Eurazania as a farming realm"
+  },
+  {
+   "url": "world/build/programs/laura_v2/PLAN.md",
+   "what": "step 7 (owner-approved)"
+  }
+ ],
+ "literal": "None: not a canon location (rich farmland of Eurazania).",
+ "interpretation": "EXTRA, our interpretation: the first Laura town stays as an unnamed farm village (no name signs).",
+ "checks": {
+  "transfer_1to1": "live capture vs every edited cell (verify_build compare): 100.00 % of 97,443; well, plots and barn 100.0 %",
+  "palace_removed": "491,504 palace-job cells restored, 99 town cells kept, 3,416 worldgen tree parts of the snapshot not put back, the town's rear stair to the palace terrace (561 cells) taken out",
+  "lava": "72 lava cells of the pool came back as water; 0 lava in x1500..1535, y50..70, z1560..1595 (live)",
+  "no_floating": "ground flood fill of the live capture: 0 floating cells near the edits; a pre-existing floating stone sheet (4,961 cells, y 150, x1440..1560, z1480..1520, no bridge job owned it) removed (jobs j20261125-001354-70, j20261125-001417-71)",
+  "hamlet_west": "its lane still ends at the ring path (untouched)"
+ },
+ "undo": "bridge undo of job_ids newest first (puts the palace-less state back to the palace; the palace itself would need programs/laura/palace.json at (1462,60,1508) and the lava sealed again)",
+ "programs": [
+  "world/build/programs/laura_v2/farm.py",
+  "world/build/programs/laura_v2/apply.py"
+ ],
+ "bluemap": {
+  "look_at": {
+   "village green": [
+    1505,
+    64,
+    1548
+   ],
+   "pond (was lava)": [
+    1517,
+    64,
+    1577
+   ]
+  }
+ }
+}

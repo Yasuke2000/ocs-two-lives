@@ -1,0 +1,117 @@
+{
+ "id": "quartz_adit",
+ "title": "The Blind Quartz Adit",
+ "status": "BUILT",
+ "note": "host biome minecraft:wooded_badlands road 657m; trail 540 blocks",
+ "anchor_xyz": [
+  3659,
+  64,
+  241
+ ],
+ "rotation": "E",
+ "habitat_contract": "dry_rock",
+ "entrance_xyz": [
+  3679,
+  64,
+  252
+ ],
+ "jobs": [
+  "j20261124-003149-189",
+  "j20261124-003226-191",
+  "j20261124-003228-192",
+  "j20261124-003632-288"
+ ],
+ "trail_len": 540,
+ "junction_signs": [
+  [
+   3337,
+   65,
+   69
+  ]
+ ],
+ "lectern_book_xyz": [
+  3678,
+  65,
+  251
+ ],
+ "rumor": "“The glitter goes all the way through. Follow its fork at the white tooth.”",
+ "rumor_speaker": "Retired mark-maker who distrusts old chalk",
+ "clue": "A survey scratch and painted datum mark identify a plain seam; the glitter fork dead-ends safely.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     3679,
+     252
+    ],
+    "top": 66,
+    "ground_out": 66,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     3659,
+     252
+    ],
+    "top": 66,
+    "ground_out": 66,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     3679,
+     252
+    ],
+    "top": 66,
+    "ground_out": 66,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     3659,
+     252
+    ],
+    "top": 66,
+    "ground_out": 66,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-003632-288"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "hay_bale",
+   "job": "j20261124-003632-288"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-003632-288"
+  }
+ ],
+ "programs": "world/build/programs/adventures/quartz_adit_*.json",
+ "after_render": "build\\forge\\region\\heightmap_3629_211_3719_301.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:wooded_badlands",
+  "ocean_dist_blocks_raster": 24,
+  "water_dist_blocks_raster": 124,
+  "road_dist_m": 657,
+  "compromises": []
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

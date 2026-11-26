@@ -1,0 +1,127 @@
+{
+ "id": "split_oak_nursery",
+ "title": "Split-Oak Nursery",
+ "status": "BUILT",
+ "note": "host biome minecraft:forest road 30m; trail 16 blocks",
+ "anchor_xyz": [
+  -727,
+  66,
+  -445
+ ],
+ "rotation": "N",
+ "habitat_contract": "wooded_stable",
+ "entrance_xyz": [
+  -716,
+  66,
+  -445
+ ],
+ "jobs": [
+  "j20261124-003445-248",
+  "j20261124-003447-249",
+  "j20261124-003448-250",
+  "j20261124-003656-297"
+ ],
+ "trail_len": 16,
+ "junction_signs": [
+  [
+   -716,
+   69,
+   -460
+  ],
+  [
+   -718,
+   69,
+   -460
+  ],
+  [
+   -715,
+   69,
+   -460
+  ]
+ ],
+ "lectern_book_xyz": [
+  -710,
+  67,
+  -441
+ ],
+ "rumor": "“Knock on the split oak for hidden seed; they buried it under the roots.”",
+ "rumor_speaker": "Woodcutter who remembers a sapling cache",
+ "clue": "Watering marks lead to a side rack; roots are living and should not be dug.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     -716,
+     -445
+    ],
+    "top": 66,
+    "ground_out": 65,
+    "diff": -1
+   },
+   "exit": {
+    "pos": [
+     -716,
+     -423
+    ],
+    "top": 66,
+    "ground_out": 66,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     -716,
+     -445
+    ],
+    "top": 66,
+    "ground_out": 65,
+    "diff": -1
+   },
+   "exit": {
+    "pos": [
+     -716,
+     -423
+    ],
+    "top": 66,
+    "ground_out": 66,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-003656-297"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "hay_bale",
+   "job": "j20261124-003656-297"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-003656-297"
+  }
+ ],
+ "programs": "world/build/programs/adventures/split_oak_nursery_*.json",
+ "after_render": "build\\forge\\region\\heightmap_-757_-475_-667_-385.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:forest",
+  "ocean_dist_blocks_raster": 124,
+  "water_dist_blocks_raster": 124,
+  "road_dist_m": 29,
+  "compromises": []
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

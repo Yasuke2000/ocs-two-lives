@@ -1,0 +1,617 @@
+{
+ "id": "elmine_world_tree",
+ "title": "Elmine - the Divine Tree capital of the Sorcerous Dynasty of Sarion (anime look, owner reference image)",
+ "status": "BUILT-interpretation",
+ "date": "25/11/2026",
+ "anchor_xyz": [
+  -1478,
+  113,
+  1618
+ ],
+ "anchor_note": "trunk centre on the top terrace (T4 walk y 113); design/data/anchors.toml elmine stays at the plate anchor (-1456,76,1588), 37 blocks north-east, in front of the lake (no anchor move, no generated data change)",
+ "requested_by": "Yasuke (owner), reference screenshot: colossal world tree, pale twisting root trunk, rounded bright-green canopy, roots over stacked flat rock terraces with greenery and small structures, lake in front, plains",
+ "dimensions": {
+  "trunk_centre": [
+   -1478,
+   1618
+  ],
+  "ground_y": 75,
+  "terrace_tops_y": [
+   85,
+   95,
+   104,
+   112
+  ],
+  "terrace_base_radius": [
+   77,
+   57,
+   39,
+   25
+  ],
+  "trunk_width_y113_flare": 42,
+  "trunk_width_y118": 35,
+  "trunk_width_y124": 32,
+  "trunk_width_y171": 22,
+  "trunk_top_leader_y": 206,
+  "canopy_y": [
+   172,
+   242
+  ],
+  "canopy_span_x_z": [
+   138,
+   134
+  ],
+  "total_height_above_ground": 167
+ },
+ "counts": {
+  "cells_changed": 642657,
+  "leaves": 156860,
+  "trunk_root_bough_wood": 107566,
+  "terrace_stone": 325508,
+  "water": 4835,
+  "lights": 467,
+  "lights_from_light_check": 354,
+  "houses_and_pavilions": 16,
+  "roots": 13,
+  "vines": 339,
+  "blocks": {
+   "stone": 325508,
+   "stripped_birch_wood": 90532,
+   "oak_leaves": 76363,
+   "jungle_leaves": 29958,
+   "azalea_leaves": 25938,
+   "birch_leaves": 24601,
+   "grass_block": 10627,
+   "mushroom_stem": 9156,
+   "moss_block": 5822,
+   "air": 5169,
+   "water": 4835,
+   "calcite": 4658,
+   "birch_wood": 4414,
+   "stone_bricks": 3881,
+   "bone_block": 3464,
+   "smooth_quartz": 2498,
+   "short_grass": 2152,
+   "dirt": 1163,
+   "moss_carpet": 1079,
+   "diorite": 742,
+   "prismarine_brick_slab": 682,
+   "rooted_dirt": 666,
+   "polished_diorite": 561,
+   "stripped_birch_log": 548,
+   "sand": 537,
+   "prismarine_brick_stairs": 524,
+   "mossy_cobblestone": 498,
+   "andesite": 476,
+   "tuff": 470,
+   "coarse_dirt": 402
+  }
+ },
+ "boxes_placed": [
+  {
+   "what": "Divine Tree of Elmine: 4 stacked rock terraces (tops y 85/95/104/112, organic outlines, flared moss/calcite cliffs) with ring paths, stairs, 16 buildings and lantern posts; fluted twisting trunk (11 root ribs, white/pale wood mix) from T4 to y ~206, 9 boughs + 18 forks + 4 leaders, persistent-leaf canopy (column-built, no sealed voids) to y 242; 13 roots draping over the cliffs and arching over the paths; shrine chamber in the trunk foot",
+   "from": [
+    -1568,
+    69,
+    1485
+   ],
+   "to": [
+    -1353,
+    242,
+    1705
+   ],
+   "cells": 636990
+  },
+  {
+   "what": "lake in front of the tree (real water, surface y 75, depth 2-5, sand/gravel/clay bed, banks checked) with the quartz bridge of elmine_tree_path, diorite railings, lanterns and quartz piers",
+   "from": [
+    -1499,
+    71,
+    1501
+   ],
+   "to": [
+    -1421,
+    77,
+    1545
+   ],
+   "cells": 4877
+  },
+  {
+   "what": "3-wide quartz/calcite path: road hub (-1456,1489) -> bridge -> north grand stair foot (-1478,1527)",
+   "from": [
+    -1482,
+    69,
+    1487
+   ],
+   "to": [
+    -1455,
+    78,
+    1526
+   ],
+   "cells": 640
+  },
+  {
+   "what": "3-wide path: east stair foot (-1400,1596) -> ulgracia_south_road (-1358,1586)",
+   "from": [
+    -1388,
+    75,
+    1585
+   ],
+   "to": [
+    -1354,
+    87,
+    1599
+   ],
+   "cells": 150
+  }
+ ],
+ "job_ids": [
+  "j20261125-014236-845",
+  "j20261125-014237-846",
+  "j20261125-014237-847",
+  "j20261125-014237-848",
+  "j20261125-014237-849",
+  "j20261125-014238-850",
+  "j20261125-014238-851",
+  "j20261125-014238-852",
+  "j20261125-014238-853",
+  "j20261125-014239-854",
+  "j20261125-014239-855",
+  "j20261125-014239-856",
+  "j20261125-014239-857",
+  "j20261125-014240-858",
+  "j20261125-014240-859",
+  "j20261125-014241-860",
+  "j20261125-014242-861",
+  "j20261125-014242-862",
+  "j20261125-014242-863",
+  "j20261125-014244-864",
+  "j20261125-014247-865",
+  "j20261125-014249-866",
+  "j20261125-014249-867",
+  "j20261125-014249-868",
+  "j20261125-014250-869",
+  "j20261125-014250-870",
+  "j20261125-014252-871",
+  "j20261125-014735-905",
+  "j20261125-014851-956"
+ ],
+ "job_label": "elmine_world_tree tree <tile>; follow-ups: edge_restore (617 forest leaves at the snapshot edge put back: the model had cut them as strays only because their trees stand outside the box), stray_fix (25 leaves of cut trees near the hub)",
+ "reused_structures": {
+  "towns_and_towers_1.13.11": {
+   "what": "birch_forest_romanian + flower_forest_japanese village houses (extracted to programs/elmine_world_tree/templates, gitignored; jigsaws -> final_state; entities dropped); elven material swap (our interpretation): dark oak/spruce/mangrove -> birch, deepslate/cobble -> stone bricks, deepslate tile/brick and Romanian birch roofs -> prismarine bricks (Sarion teal caps)",
+   "placed": [
+    {
+     "template": "tt_birch_forest_romanian_houses_birch_forest_large_house_1",
+     "terrace": 1,
+     "origin": [
+      -1473,
+      85,
+      1543
+     ]
+    },
+    {
+     "template": "tt_flower_forest_japanese_houses_flower_forest_temple_1",
+     "terrace": 1,
+     "origin": [
+      -1492,
+      84,
+      1678
+     ]
+    },
+    {
+     "template": "tt_birch_forest_romanian_houses_birch_forest_small_house_1",
+     "terrace": 1,
+     "origin": [
+      -1407,
+      83,
+      1627
+     ]
+    },
+    {
+     "template": "tt_flower_forest_japanese_houses_flower_forest_small_house_5",
+     "terrace": 1,
+     "origin": [
+      -1542,
+      84,
+      1610
+     ]
+    },
+    {
+     "template": "tt_birch_forest_romanian_houses_birch_forest_medium_house_1",
+     "terrace": 1,
+     "origin": [
+      -1510,
+      82,
+      1544
+     ]
+    },
+    {
+     "template": "tt_flower_forest_japanese_houses_flower_forest_small_house_2",
+     "terrace": 1,
+     "origin": [
+      -1442,
+      85,
+      1665
+     ]
+    },
+    {
+     "template": "tt_birch_forest_romanian_houses_birch_forest_small_house_3",
+     "terrace": 1,
+     "origin": [
+      -1533,
+      85,
+      1659
+     ]
+    },
+    {
+     "template": "tt_flower_forest_japanese_houses_flower_forest_library_1",
+     "terrace": 1,
+     "origin": [
+      -1474,
+      84,
+      1680
+     ]
+    },
+    {
+     "template": "tt_flower_forest_japanese_houses_flower_forest_small_house_6",
+     "terrace": 1,
+     "origin": [
+      -1431,
+      85,
+      1569
+     ]
+    },
+    {
+     "template": "tt_flower_forest_japanese_houses_flower_forest_medium_house_1",
+     "terrace": 1,
+     "origin": [
+      -1549,
+      85,
+      1627
+     ]
+    },
+    {
+     "template": "tt_flower_forest_japanese_houses_flower_forest_small_house_2",
+     "terrace": 2,
+     "origin": [
+      -1440,
+      95,
+      1634
+     ]
+    },
+    {
+     "template": "tt_birch_forest_romanian_houses_birch_forest_small_house_3",
+     "terrace": 2,
+     "origin": [
+      -1528,
+      95,
+      1598
+     ]
+    },
+    {
+     "template": "tt_flower_forest_japanese_houses_flower_forest_small_house_6",
+     "terrace": 2,
+     "origin": [
+      -1502,
+      95,
+      1570
+     ]
+    }
+   ]
+  },
+  "own_kit_elmine_pavilions": {
+   "what": "the white quartz pavilions with prismarine caps of the old Elmine precinct (programs/elmine/precinct.json), re-placed on terraces T2/T3",
+   "placed": [
+    {
+     "template": "elmine_pavilion_1",
+     "terrace": 2,
+     "origin": [
+      -1460,
+      95,
+      1576
+     ]
+    },
+    {
+     "template": "elmine_pavilion_2",
+     "terrace": 2,
+     "origin": [
+      -1505,
+      95,
+      1659
+     ]
+    },
+    {
+     "template": "elmine_pavilion_3",
+     "terrace": 3,
+     "origin": [
+      -1493,
+      104,
+      1646
+     ]
+    }
+   ]
+  },
+  "checked_not_used": "Tensura 2.0.1.5 structures (C:/ttl/tensura-structures: goblin/dwarf/lizardman/orc villages, ruins, nests, ancient_forest/labyrinth trees: no elven or world-tree piece; the ancient-forest trees are 1/10 of the scale needed); other Towns and Towers sets (Iberian/Mediterranean stone, Swedish/Tudor/Rustic timber, mushroom fantasy) do not read as elven"
+ },
+ "roots": [
+  {
+   "angle": 0.259,
+   "end_terrace": 2,
+   "length": 31.5,
+   "r0": 5.59
+  },
+  {
+   "angle": 0.781,
+   "end_terrace": 1,
+   "length": 49.7,
+   "r0": 4.88
+  },
+  {
+   "angle": 1.311,
+   "end_terrace": 3,
+   "length": 23.1,
+   "r0": 5.89
+  },
+  {
+   "angle": 1.831,
+   "end_terrace": 1,
+   "length": 54.5,
+   "r0": 5.02
+  },
+  {
+   "angle": 2.218,
+   "end_terrace": 2,
+   "length": 32.7,
+   "r0": 5.54
+  },
+  {
+   "angle": 2.766,
+   "end_terrace": 0,
+   "length": 82.4,
+   "r0": 5.35
+  },
+  {
+   "angle": -3.204,
+   "end_terrace": 1,
+   "length": 44.8,
+   "r0": 6.0
+  },
+  {
+   "angle": -2.532,
+   "end_terrace": 2,
+   "length": 34.4,
+   "r0": 5.25
+  },
+  {
+   "angle": -2.202,
+   "end_terrace": 1,
+   "length": 55.2,
+   "r0": 4.63
+  },
+  {
+   "angle": -1.831,
+   "end_terrace": 3,
+   "length": 17.5,
+   "r0": 5.99
+  },
+  {
+   "angle": -1.175,
+   "end_terrace": 0,
+   "length": 77.1,
+   "r0": 5.11
+  },
+  {
+   "angle": -0.633,
+   "end_terrace": 1,
+   "length": 51.4,
+   "r0": 4.7
+  },
+  {
+   "angle": -0.091,
+   "end_terrace": 2,
+   "length": 35.4,
+   "r0": 5.17
+  }
+ ],
+ "stairs": [
+  {
+   "k": 0,
+   "lat": -1478,
+   "axis": "z",
+   "sign": 1,
+   "half": 2,
+   "edge": 1538,
+   "foot": 1527,
+   "face": "south"
+  },
+  {
+   "k": 1,
+   "lat": -1478,
+   "axis": "z",
+   "sign": 1,
+   "half": 2,
+   "edge": 1557,
+   "foot": 1546,
+   "face": "south"
+  },
+  {
+   "k": 2,
+   "lat": -1478,
+   "axis": "z",
+   "sign": 1,
+   "half": 2,
+   "edge": 1579,
+   "foot": 1569,
+   "face": "south"
+  },
+  {
+   "k": 3,
+   "lat": -1478,
+   "axis": "z",
+   "sign": 1,
+   "half": 2,
+   "edge": 1595,
+   "foot": 1586,
+   "face": "south"
+  },
+  {
+   "k": 1,
+   "lat": -1478,
+   "axis": "z",
+   "sign": -1,
+   "half": 1,
+   "edge": 1673,
+   "foot": 1684,
+   "face": "north"
+  },
+  {
+   "k": 2,
+   "lat": -1478,
+   "axis": "z",
+   "sign": -1,
+   "half": 1,
+   "edge": 1657,
+   "foot": 1667,
+   "face": "north"
+  },
+  {
+   "k": 0,
+   "lat": 1596,
+   "axis": "x",
+   "sign": -1,
+   "half": 1,
+   "edge": -1411,
+   "foot": -1400,
+   "face": "west"
+  },
+  {
+   "k": 0,
+   "lat": 1606,
+   "axis": "x",
+   "sign": 1,
+   "half": 1,
+   "edge": -1547,
+   "foot": -1558,
+   "face": "east"
+  }
+ ],
+ "paths": {
+  "elmine_tree_path": [
+   [
+    -1456.0,
+    1489.0
+   ],
+   [
+    -1462.5,
+    1506.5
+   ],
+   [
+    -1471.5,
+    1523.5
+   ],
+   [
+    -1477.5,
+    1527.5
+   ]
+  ],
+  "elmine_east_path": [
+   [
+    -1399.5,
+    1596.5
+   ],
+   [
+    -1385.5,
+    1596.5
+   ],
+   [
+    -1358.4,
+    1585.6
+   ]
+  ],
+  "elmine_west_path": [
+   [
+    -1557.5,
+    1606.5
+   ],
+   [
+    -1569.5,
+    1599.9
+   ]
+  ]
+ },
+ "shrine_chamber": {
+  "centre": [
+   -1478,
+   113,
+   1618
+  ],
+  "radius": 6.5,
+  "height": 9
+ },
+ "sources": [
+  {
+   "url": "https://tensura.fandom.com/wiki/Sorcerous_Dynasty_of_Sarion",
+   "what": "Fan wiki (summarising the LN/WN; the page itself answers HTTP 402 to fetches, read via search snippets): the capital Elmine Sarion is built into the gigantic Divine Tree; Sarion = 13 kingdoms under Emperor Elmesia, founded after the old elven kingdom fell ~2000 years ago"
+  },
+  {
+   "url": "https://myanimelist.net/character/245731",
+   "what": "Elmesia El-Ru Sarion, Emperor of the Sorcerous Dynasty of Sarion (first anime appearance season 3, later than episode 10)"
+  },
+  {
+   "url": "https://www.ten-sura.com/map",
+   "what": "Official world guide (via sites.tsv): Sarion exists, magic kingdom"
+  },
+  {
+   "url": "owner reference screenshot (anime still, 25/11/2026)",
+   "what": "the look: pale twisting root trunk, round green canopy, roots over stacked flat rock terraces, small structures, lake in front"
+  }
+ ],
+ "literal": "Canon (fan wiki summary of the novels): the elven capital Elmine Sarion is built into the gigantic Divine Tree. The owner reference image fixes the look (white root trunk, green dome canopy, rock terraces, lake).",
+ "interpretation": "Our interpretation: scale (161 blocks above the plate, canopy 138 x 134), the four terraces, the building set and its teal roofs, the shrine chamber, the lake and bridge, the paths. The era is just after the Kijin naming (anime ep. 10): an existing, peaceful capital; no Elmesia, no alliance, no later-story events, no NPCs. The capital is shown by its Divine Tree and terrace town only, not a full city of thousands.",
+ "transfer_1to1": "100.00 % of 642657 cells (verify.py on a live capture, 634944 exact + 7713 adjusted by the game); 16 buildings min 100.00 %",
+ "checks": {
+  "floating": "wide live capture x -1612..-1300, y 36..250, z 1452..1748, 26-connected ground flood fill, before/after (float_diff.py): 0 floating cells caused by this build -> 0 floating; 1013 pre-existing floating forest leaves in the wide box (old road clears of the import, box edges) are not ours, 48 of them removed with the clear",
+  "leaves": "persistent=true everywhere; canopy columns run from a lumpy top down to an underside capped at 12 below it (no sealed voids); every leaf 26-connected to the boughs (the flood fill above includes them)",
+  "doors": "16 doors, 0 blocked on both sides",
+  "walk": "BFS from the road hub (-1456,1489) over standable cells (step +1 / drop 3): shrine chamber, all 16 building doors/pavilions, the east and west path ends reached (check_model.py on the live capture)",
+  "water": "4,837 lake cells; no lake cell has air beside it or below it (the two hits of the scan are a pre-existing cave aquifer at (-1492,67,1623) / (-1404,63,1526), untouched); bridge railings stand on the deck",
+  "light": "block-light model: every spawnable floor under the canopy has block light >= 1 (lantern posts, standing lanterns, hanging lanterns on chains, 354 lights added by the check incl. shroomlights set into bough/root tops and path cells); shrine lit by 5 lanterns; dark spawnable cells left: 0",
+  "protected_and_neighbours": "nothing written in the Blade Bear Cave protect box (-1634..-1615, z 1710..1745) or within 100 blocks of it; Root Culvert (-1305,1811) and Trembling Bridge House (-1085,1577) untouched (outside the edit box x -1568..-1333, z 1485..1705); road and trail surfaces (southern_royal_road/fulbrosia_stair hub, ulgracia_south_road, sainte_malukshure_trail) kept: no repaving within 4 blocks of their centre lines"
+ },
+ "undo": "bridge undo of the 27 job ids, newest first (each job snapshots what it changed); full pre-build capture programs/elmine_world_tree/before_blocks.npz (local, gitignored)",
+ "before_capture": "world/build/programs/elmine_world_tree/before_blocks.npz (x -1580..-1330, y 42..250, z 1480..1720)",
+ "replaces": "receipts/elmine.json (the r24 tree precinct: ring wall, quartz paths, small tree, 4 pavilions; all inside the terraces now; its pavilions re-placed as kit)",
+ "programs": [
+  "world/build/programs/elmine_world_tree/gen.py",
+  "world/build/programs/elmine_world_tree/kit.py",
+  "world/build/programs/elmine_world_tree/apply.py",
+  "world/build/programs/elmine_world_tree/verify.py",
+  "world/build/programs/elmine_world_tree/scan_live.py",
+  "world/build/programs/elmine_world_tree/check_model.py",
+  "world/build/programs/source_sync/elmine_tree.py"
+ ],
+ "bluemap": {
+  "server": "http://localhost:8101",
+  "look_at": {
+   "trunk door + shrine": [
+    -1478,
+    113,
+    1594
+   ],
+   "lake bridge": [
+    -1466,
+    77,
+    1515
+   ],
+   "canopy top": [
+    -1478,
+    242,
+    1618
+   ]
+  },
+  "screenshot_view": "free camera over the north shore of the lake, about (-1440, 100, 1452), looking south-south-west at the trunk (-1478, 150, 1618): lake in the foreground, terraces and roots, trunk, dome canopy",
+  "url": "http://localhost:8101/#tensura:-1470:120:1560:260:3.0:1.25:0:0:perspective",
+  "render": "bluemap force-update tensura -1478 1618 200 (25/11/2026)"
+ }
+}

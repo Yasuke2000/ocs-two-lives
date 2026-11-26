@@ -1,0 +1,49 @@
+{
+ "id": "extra_west_road_inn",
+ "title": "Road inn with stable on the Englassia-Lubelius road",
+ "status": "EXTRA",
+ "anchor_xyz": [
+  -3422,
+  68,
+  -656
+ ],
+ "boxes_placed": [
+  {
+   "what": "timber-framed inn (bar counter, tables, upstairs beds, barrels), stable with hay; trail to the road",
+   "origin": [
+    -3454,
+    32,
+    -679
+   ]
+  },
+  {
+   "what": "link to nearest road",
+   "job": "j20261124-010453-605"
+  }
+ ],
+ "job_ids": [
+  "j20261124-010446-600",
+  "j20261124-010453-605"
+ ],
+ "programs": [
+  "world/build/programs/extras/gen_extras.py",
+  "world/build/programs/extras/inn_lubelius_road.json",
+  "world/build/programs/extras/road_inn_link.json"
+ ],
+ "sources": [
+  {
+   "url": "(none)",
+   "what": "Owner request for setting-fitting extras; our interpretation (no primary source)"
+  }
+ ],
+ "literal": "none (extra)",
+ "interpretation": "Grounded, sparse addition placed off road corridors and >= 60 blocks from adventure sites; plot chosen by free-plot search (dry, <= 3 slope, no trees).",
+ "checks": {
+  "walkable_in_out": "road -> inn door: 37 steps, 0 blocked",
+  "no_floating": "foundations to lowest terrain column",
+  "roads_water_kept": "road untouched except the link",
+  "lerfing_or_paulzero": "none"
+ },
+ "ref_images": [],
+ "after_render": "world/build/refs/extras/inn_lubelius_road_after.png"
+}

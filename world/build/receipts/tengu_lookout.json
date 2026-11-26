@@ -1,0 +1,46 @@
+{
+ "id": "tengu_lookout",
+ "title": "Tengu lookout pavilion and pink trees at Khusha",
+ "status": "EXTRA",
+ "anchor_xyz": [
+  -1025,
+  204,
+  937
+ ],
+ "boxes_placed": [
+  {
+   "what": "7x7 timber pavilion with hip roof on a stone base at the summit west of the Khusha hall; 8 cherry trees around the terraces (pink trees seen in the ep.64 still)",
+   "from": [
+    -1036,
+    148,
+    926
+   ],
+   "to": [
+    -986,
+    219,
+    971
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-004710-439"
+ ],
+ "sources": [
+  {
+   "url": "owner instruction (coordinator message, 24/11/2026)",
+   "what": "add fitting extras in the region"
+  }
+ ],
+ "literal": "none (not a canon location)",
+ "interpretation": "EXTRA: our interpretation (no primary source); placed sparse, away from canon sites, per owner instruction 24/11/2026. ",
+ "checks": {
+  "walkable_in_out": "open sides (fenced on 3 sides)",
+  "no_floating": "base filled from ground",
+  "roads_water_kept": "n/a"
+ },
+ "ref_images": [],
+ "after_render": null,
+ "programs": [
+  "world/build/programs/extras/tengu_lookout.json"
+ ]
+}

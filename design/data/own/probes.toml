@@ -1,0 +1,20 @@
+# Facts about the own world's map (pack/config/ttl/world/canon_map.txt, written by tools/world/svg2rasters.py from
+# world/map.svg) that the in-game tests check on every non-imported world. Same format as design/data/lerfing/probes.toml;
+# tools/anchors_env.py writes them into tests/anchors.env as probe.<id>.<field> (ids must not clash with Lerfing's).
+
+# --- the continent line off a coast (R11: the nation owns 128 blocks of coastal water) --------------------------------------
+# Sarion's south coast, x -1440..-1392: the last land cell is z 2336..2351, open sea for 300+ blocks south of it.
+
+[own_coast_in]
+kind = "coast"
+x = -1408
+z = 2416
+inside = "yes"
+what = "64 blocks off Sarion's south coast on the own world: territorial waters, still on the continent"
+
+[own_coast_out]
+kind = "coast"
+x = -1408
+z = 2552
+inside = "no"
+what = "200 blocks off the same coast: open sea, outside the continent"

@@ -1,0 +1,71 @@
+{
+ "id": "elmine",
+ "title": "Elmine - Sarion sacred-tree precinct (qualified)",
+ "status": "SUPERSEDED",
+ "anchor_xyz": [
+  -1470,
+  76,
+  1600
+ ],
+ "boxes_placed": [
+  {
+   "what": "round precinct r24: calcite ring wall with 4 openings, quartz cross paths, moss lawn, north quartz gate arch; giant sacred tree (birch-bark trunk r2-3, 8 boughs, flowering azalea/azalea/birch canopy to ~Y115); 4 white quartz pavilions with prismarine caps, lecterns and an enchanting table (Sarion = magic kingdom)",
+   "from": [
+    -1510,
+    74,
+    1560
+   ],
+   "to": [
+    -1430,
+    133,
+    1640
+   ]
+  },
+  {
+   "what": "3-wide smooth-quartz path from the north gate to the road hub (-1456,1488) where southern_royal_road, ulgracia_south_road and fulbrosia_stair meet",
+   "from": [
+    -1472,
+    69,
+    1488
+   ],
+   "to": [
+    -1454,
+    81,
+    1576
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-003736-315",
+  "j20261124-003739-319",
+  "j20261124-005249-509"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/map",
+   "what": "Official guide (via sites.tsv): verifies Sarion and later-franchise Elmesia context"
+  }
+ ],
+ "literal": "Sarion (Emperor Elmesia's magic kingdom) exists; exact Elmine / sacred-tree naming and layout are not secured by the guide.",
+ "interpretation": "Qualified build per action qualify_sarion_tree_precinct: a tree precinct only, not a capital; tree, white stone and pavilions are ours; no later alliance/resort/encounter, no Paulzero assets. Scale ours.",
+ "checks": {
+  "walkable_in_out": "road hub -> quartz path -> north gate; 4 ring openings",
+  "no_floating": "flat Y75 ground; canopy attached to boughs (persistent leaves)",
+  "roads_water_kept": "ulgracia_south_road crossing the site's NE part untouched"
+ },
+ "ref_images": [],
+ "after_render": "world/build/refs/elmine/after_heightmap.png",
+ "programs": [
+  "world/build/programs/elmine/precinct.json",
+  "world/build/programs/elmine/path.json",
+  "world/build/programs/extras/cleanup_elmine.json"
+ ],
+ "notes": [
+  "59 floating tree parts near the path removed."
+ ],
+ "superseded_by": {
+  "date": "25/11/2026",
+  "receipt": "receipts/elmine_world_tree.json",
+  "what": "the precinct (ring wall, quartz cross paths, small tree, pavilions) lies under / was cleared for the Divine Tree terraces; its four pavilions are re-placed as kit on T2/T3; the old quartz path is replaced by elmine_tree_path"
+ }
+}

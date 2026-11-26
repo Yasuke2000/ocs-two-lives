@@ -1,0 +1,127 @@
+{
+ "id": "hail_granary",
+ "title": "Hail Granary",
+ "status": "BUILT",
+ "note": "host biome minecraft:snowy_plains road 106m; trail 110 blocks",
+ "anchor_xyz": [
+  -2461,
+  79,
+  -3755
+ ],
+ "rotation": "N",
+ "habitat_contract": "cold_dry",
+ "entrance_xyz": [
+  -2450,
+  79,
+  -3755
+ ],
+ "jobs": [
+  "j20261124-003104-157",
+  "j20261124-003107-159",
+  "j20261124-003109-161",
+  "j20261124-003619-278"
+ ],
+ "trail_len": 110,
+ "junction_signs": [
+  [
+   -2432,
+   93,
+   -3844
+  ],
+  [
+   -2432,
+   94,
+   -3846
+  ],
+  [
+   -2432,
+   93,
+   -3843
+  ]
+ ],
+ "lectern_book_xyz": [
+  -2449,
+  80,
+  -3753
+ ],
+ "rumor": "“The big roof is open and every stored grain went bad.”",
+ "rumor_speaker": "Farmer blaming the bent intake hatch",
+ "clue": "One sloped vent shows harmless drift; lower dry sacks and roof damage mark the unaffected bay.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     -2450,
+     -3755
+    ],
+    "top": 79,
+    "ground_out": 79,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -2450,
+     -3735
+    ],
+    "top": 79,
+    "ground_out": 79,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     -2450,
+     -3755
+    ],
+    "top": 79,
+    "ground_out": 79,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -2450,
+     -3735
+    ],
+    "top": 79,
+    "ground_out": 79,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-003619-278"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "hay_bale",
+   "job": "j20261124-003619-278"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-003619-278"
+  }
+ ],
+ "programs": "world/build/programs/adventures/hail_granary_*.json",
+ "after_render": "build\\forge\\region\\heightmap_-2491_-3785_-2401_-3695.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:snowy_plains",
+  "ocean_dist_blocks_raster": 124,
+  "water_dist_blocks_raster": 124,
+  "road_dist_m": 107,
+  "compromises": []
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

@@ -1,0 +1,36 @@
+{
+ "id": "extra_waystation_dwargon_foothills",
+ "title": "dwarven waystation",
+ "status": "EXTRA",
+ "anchor": null,
+ "boxes": [
+  {
+   "from": [
+    603,
+    99,
+    -1270
+   ],
+   "to": [
+    616,
+    109,
+    -1258
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-011819-663"
+ ],
+ "sources": [
+  {
+   "url": "owner request 24/11",
+   "what": "sparse Tensura-flavoured fill"
+  }
+ ],
+ "literal": "-",
+ "interpretation": "Our interpretation (dwarven waystation).",
+ "checks": {
+  "walkable": "linked to the nearest trail/road"
+ },
+ "ref_images": [],
+ "after_render": "C:/ttl/r2-src/world/build/refs/extra_waystation_dwargon_foothills_after_top.png"
+}

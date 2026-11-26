@@ -1,0 +1,68 @@
+{
+ "id": "dwargo",
+ "title": "Dwargo (city centre of Dwargon)",
+ "status": "BUILT",
+ "anchor": [
+  780,
+  151,
+  -1449
+ ],
+ "boxes": [
+  {
+   "from": [
+    771,
+    150,
+    -1458
+   ],
+   "to": [
+    789,
+    152,
+    -1440
+   ]
+  }
+ ],
+ "literal": "The realm's city is established (parent dwargon).",
+ "interpretation": "Fountain plaza (mod dwarf_village_fountain) at the crossing of main and cross street inside the cavern; part of the dwargon build, not a second capital. Map anchor (780,-1490) lies on the mountain surface above the palace; the interior is at y151.",
+ "checks": {
+  "walkable": "on main street"
+ },
+ "job_ids": [
+  "j20261124-004821-453",
+  "j20261124-004827-458",
+  "j20261124-004831-460",
+  "j20261124-004839-462",
+  "j20261124-004853-464",
+  "j20261124-004859-466",
+  "j20261124-004902-468",
+  "j20261124-004906-469"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no4",
+   "what": "ep4 stills; img3 = Dwargon gate area: sheer rock cliff, square stone gate tower with slate-blue pyramid roof, red banner with yellow emblem, travellers queuing (refs/dwargon/ep04_img3.jpg); img4 Kaijin's smithy interior (brick walls, tongs rack)"
+  },
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no5",
+   "what": "ep5 stills: barred prison cell with tall barred windows (ep05_img3), King Gazel (ep05_img4), throne/court room with lavender square floor tiles (ep05_img5)"
+  },
+  {
+   "url": "C:/ttl/r2-handover/05-canonlocaties/Dwargon-en-Sealed-Cave/dwargon-exterior-recreated.nbt",
+   "what": "handover 13x17x36 gate arch+steps; too small for the owner's 'giant gate' brief - not placed, our larger gate follows its palette (stone bricks, tuff, dark oak, lanterns)"
+  },
+  {
+   "url": "C:/ttl/tensura-structures/data/tensura/structure/dwarf_village/",
+   "what": "Tensura mod dwarf_village pieces used as city houses/shops/smithies/royal towers/fountain/arena (referenced by path, jigsaws replaced, black-glass filler -> stone)"
+  }
+ ],
+ "ref_images": [
+  "refs/dwargon/ep04_img3.jpg",
+  "refs/dwargon/ep04_img4.jpg",
+  "refs/dwargon/ep05_img3.jpg",
+  "refs/dwargon/ep05_img5.jpg"
+ ],
+ "after_render": [
+  "refs/dwargon/after_city_floor_y150-162.png",
+  "forge/read_region-004918-1.png (gate iso, read back from world)"
+ ],
+ "programs": "programs/dwargon/dwargon_gen.py + tile_*.json + plan.json"
+}

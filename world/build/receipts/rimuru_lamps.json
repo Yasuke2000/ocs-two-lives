@@ -1,0 +1,266 @@
+{
+ "id": "rimuru_lamps",
+ "title": "Rimuru Village: 9 floating hanging lamps hung on chains (owner decision 5, 24/11/2026)",
+ "status": "DONE",
+ "lamps": [
+  {
+   "lantern": [
+    -33,
+    73,
+    -23
+   ],
+   "log": [
+    -33,
+    74,
+    -23
+   ],
+   "chain_cells": {
+    "from": [
+     -33,
+     75,
+     -23
+    ],
+    "to": [
+     -33,
+     79,
+     -23
+    ]
+   },
+   "chains": 5,
+   "job": "j20261124-193425-3451"
+  },
+  {
+   "lantern": [
+    -29,
+    73,
+    -40
+   ],
+   "log": [
+    -29,
+    74,
+    -40
+   ],
+   "chain_cells": {
+    "from": [
+     -29,
+     75,
+     -40
+    ],
+    "to": [
+     -29,
+     79,
+     -40
+    ]
+   },
+   "chains": 5,
+   "job": "j20261124-193426-3452"
+  },
+  {
+   "lantern": [
+    -12,
+    72,
+    -13
+   ],
+   "log": [
+    -12,
+    73,
+    -13
+   ],
+   "chain_cells": {
+    "from": [
+     -12,
+     74,
+     -13
+    ],
+    "to": [
+     -12,
+     76,
+     -13
+    ]
+   },
+   "chains": 3,
+   "job": "j20261124-193426-3453"
+  },
+  {
+   "lantern": [
+    -6,
+    73,
+    -40
+   ],
+   "log": [
+    -6,
+    74,
+    -40
+   ],
+   "chain_cells": {
+    "from": [
+     -6,
+     75,
+     -40
+    ],
+    "to": [
+     -6,
+     79,
+     -40
+    ]
+   },
+   "chains": 5,
+   "job": "j20261124-193427-3454"
+  },
+  {
+   "lantern": [
+    0,
+    72,
+    -17
+   ],
+   "log": [
+    0,
+    73,
+    -17
+   ],
+   "chain_cells": {
+    "from": [
+     0,
+     74,
+     -17
+    ],
+    "to": [
+     0,
+     77,
+     -17
+    ]
+   },
+   "chains": 4,
+   "job": "j20261124-193427-3455"
+  },
+  {
+   "lantern": [
+    10,
+    72,
+    -17
+   ],
+   "log": [
+    10,
+    73,
+    -17
+   ],
+   "chain_cells": {
+    "from": [
+     10,
+     74,
+     -17
+    ],
+    "to": [
+     10,
+     77,
+     -17
+    ]
+   },
+   "chains": 4,
+   "job": "j20261124-193428-3456"
+  },
+  {
+   "lantern": [
+    24,
+    73,
+    -44
+   ],
+   "log": [
+    24,
+    74,
+    -44
+   ],
+   "chain_cells": {
+    "from": [
+     24,
+     75,
+     -44
+    ],
+    "to": [
+     24,
+     79,
+     -44
+    ]
+   },
+   "chains": 5,
+   "job": "j20261124-193428-3457"
+  },
+  {
+   "lantern": [
+    27,
+    73,
+    -8
+   ],
+   "log": [
+    27,
+    74,
+    -8
+   ],
+   "chain_cells": {
+    "from": [
+     27,
+     75,
+     -8
+    ],
+    "to": [
+     27,
+     79,
+     -8
+    ]
+   },
+   "chains": 5,
+   "job": "j20261124-193429-3458"
+  },
+  {
+   "lantern": [
+    30,
+    73,
+    -27
+   ],
+   "log": [
+    30,
+    74,
+    -27
+   ],
+   "chain_cells": {
+    "from": [
+     30,
+     75,
+     -27
+    ],
+    "to": [
+     30,
+     79,
+     -27
+    ]
+   },
+   "chains": 5,
+   "job": "j20261124-193429-3459"
+  }
+ ],
+ "chains_total": 41,
+ "not_changed": "(-17,72,-6): a 10th hanging lamp whose log touches a stripped spruce beam, so it is supported. No lamp or log moved.",
+ "protection": {
+  "before_sha256": "61c16334afee7cf8b423146f23e338e6cde29bf7cc30d9835641da1d092ac99b",
+  "exception": "rimuru_r2_settlement temporarily split into 46 boxes that cover the original box minus exactly the 41 chain cells (programs/rimuru_lamps/protect_exception.py, bridge.exception.json; volume check: parts = box - 41 cells); /ttlbridge reload",
+  "narrowness_proof": "with the exception active, a dry run one cell larger than each chain column (including the lamp log) was refused for all 9 lamps",
+  "restored": "bridge.json copied back from the backup (cmp byte-identical, same sha256), /ttlbridge reload, live bridge_status protect list identical to the one recorded before (9 boxes), chain-cell dry run refused again by 'rimuru_r2_settlement'",
+  "backup": "programs/rimuru_lamps/bridge.json.bak",
+  "status_snapshots": [
+   "programs/rimuru_lamps/status_before.json",
+   "programs/rimuru_lamps/status_after.json"
+  ]
+ },
+ "checks": "read back x-47..47 y60..110 z-59..35: exactly 41 cells changed, all air -> chain[axis=y], identical to the planned chain cells",
+ "job_ids": [
+  "j20261124-193425-3451",
+  "j20261124-193426-3452",
+  "j20261124-193426-3453",
+  "j20261124-193427-3454",
+  "j20261124-193427-3455",
+  "j20261124-193428-3456",
+  "j20261124-193428-3457",
+  "j20261124-193429-3458",
+  "j20261124-193429-3459"
+ ]
+}

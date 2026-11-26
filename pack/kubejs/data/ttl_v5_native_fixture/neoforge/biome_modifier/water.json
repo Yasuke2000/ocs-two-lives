@@ -1,0 +1,6 @@
+{
+  "biomes": "#ttl_v5_native_fixture:target",
+  "features": "ttl_v5_native_fixture:water",
+  "step": "lakes",
+  "type": "neoforge:add_features"
+}

@@ -1,0 +1,127 @@
+{
+ "id": "trembling_bridge_house",
+ "title": "Trembling Bridge House",
+ "status": "BUILT",
+ "note": "host biome minecraft:old_growth_birch_forest road 109m; trail 99 blocks",
+ "anchor_xyz": [
+  -1085,
+  68,
+  1577
+ ],
+ "rotation": "N",
+ "habitat_contract": "forest_highbank",
+ "entrance_xyz": [
+  -1073,
+  68,
+  1577
+ ],
+ "jobs": [
+  "j20261124-003451-251",
+  "j20261124-003455-252",
+  "j20261124-003456-253",
+  "j20261124-003705-303"
+ ],
+ "trail_len": 99,
+ "junction_signs": [
+  [
+   -1070,
+   72,
+   1484
+  ],
+  [
+   -1072,
+   72,
+   1484
+  ],
+  [
+   -1069,
+   72,
+   1484
+  ]
+ ],
+ "lectern_book_xyz": [
+  -1072,
+  69,
+  1579
+ ],
+ "rumor": "“Half the bridge shakes. Don't cross any suspended route.”",
+ "rumor_speaker": "Bridge-minder who won't use the river walk",
+ "clue": "Movement is the short inspection-house plank; pinned dry substitute walk never spans water.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     -1073,
+     1577
+    ],
+    "top": 68,
+    "ground_out": 69,
+    "diff": 1
+   },
+   "exit": {
+    "pos": [
+     -1073,
+     1599
+    ],
+    "top": 68,
+    "ground_out": 68,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     -1073,
+     1577
+    ],
+    "top": 68,
+    "ground_out": 69,
+    "diff": 1
+   },
+   "exit": {
+    "pos": [
+     -1073,
+     1599
+    ],
+    "top": 68,
+    "ground_out": 68,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-003705-303"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "hay_bale",
+   "job": "j20261124-003705-303"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-003705-303"
+  }
+ ],
+ "programs": "world/build/programs/adventures/trembling_bridge_house_*.json",
+ "after_render": "build\\forge\\region\\heightmap_-1115_1547_-1025_1637.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:old_growth_birch_forest",
+  "ocean_dist_blocks_raster": 124,
+  "water_dist_blocks_raster": 52,
+  "road_dist_m": 108,
+  "compromises": []
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

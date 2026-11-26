@@ -8,7 +8,11 @@ Sources: pack/config/ttl/canon_regions.json (22 regions, lerfing.inner), pack/co
 belongs to which region; the `# origin <col> <row>` line says where world 0, 0 is) and design/data/anchors.toml (every
 canon place in Lerfing's coordinates, design/architecture/lerfing-import.md). The render mask is Lerfing's imported
 inner tiles plus PAD blocks of the generated sea ring. Marker sets written into the Tensura map:
-  regions    one label per canon region, on the region cell nearest its centroid (seen when zoomed out)
+  regions    one label per canon region (seen when zoomed out): at the region's `label_at` [x, z] in canon_regions.json
+             when set (the own world keeps the labels of its live BlueMap, e.g. the Holy Void on its wasteland), else on
+             the region cell nearest its centroid; in the order of `map_label_order` when set, else the file's order
+  tensura-locations  the own world's built locations (canon sites, extras, adventures) from design/data/map_locations.json
+             (first compiled by world/build/review/locations.py) when that file exists; otherwise
   landmarks  every anchor except those with map = false (internal NPC, boss and camp spots)
 Live markers (nations, wars, events) are not written here: they need BlueMap's MarkerAPI from a script.
 Nothing else in pack/config/bluemap is generated (core, webapp, webserver, storages are edited by hand).
@@ -26,6 +30,7 @@ CANON = ROOT / "pack" / "config" / "ttl" / "canon_regions.json"
 _OWN_WORLD_MAP = ROOT / "pack" / "config" / "ttl" / "world" / "canon_map.txt"
 GRID = _OWN_WORLD_MAP if _OWN_WORLD_MAP.is_file() else ROOT / "pack" / "config" / "ttl" / "canon_map.txt"
 ANCHORS = ROOT / "design" / "data" / "anchors.toml"
+LOCATIONS = ROOT / "design" / "data" / "map_locations.json"
 OUT = ROOT / "pack" / "config" / "bluemap" / "maps"
 
 WORLD = "world-ttl"          # level-name of the server (docs/server.md)
@@ -72,13 +77,21 @@ def region_labels(canon: dict, oc: int, orow: int, rows: list[str]) -> tuple[lis
             if ch != "~":
                 cells.setdefault(ch, []).append((x + 8, z + 8))
     out = []
-    for key, region in canon["regions"].items():
+    keys = list(canon["regions"])
+    order = canon.get("map_label_order")
+    if order:
+        keys = [k for k in order if k in canon["regions"]] + [k for k in keys if k not in order]
+    for key in keys:
+        region = canon["regions"][key]
         pts = cells.get(key)
-        if not pts:
+        if region.get("label_at"):
+            x, z = region["label_at"]
+        elif not pts:
             continue
-        cx = sum(p[0] for p in pts) / len(pts)
-        cz = sum(p[1] for p in pts) / len(pts)
-        x, z = min(pts, key=lambda p: (p[0] - cx) ** 2 + (p[1] - cz) ** 2)
+        else:
+            cx = sum(p[0] for p in pts) / len(pts)
+            cz = sum(p[1] for p in pts) / len(pts)
+            x, z = min(pts, key=lambda p: (p[0] - cx) ** 2 + (p[1] - cz) ** 2)
         out.append({"key": key, "name": region["name"], "colour": region.get("colour", [255, 255, 255]),
                     "x": x, "z": z})
     return out, (x0, z0, x1, z1)
@@ -127,8 +140,15 @@ def tensura_conf(canon: dict) -> str:
               f"        position: {{ x: {r['x']}, y: {MARKER_Y}, z: {r['z']} }}", f"        label: {q(r['name'])}",
               f"        html: {q(label)}", "        anchor: { x: 0, y: 0 }",
               f"        min-distance: {REGION_MIN_DISTANCE}", "      }"]
-    o += ["    }", "  }", "  landmarks: {", '    label: "Canon landmarks"', "    toggleable: true",
-          "    default-hidden: false", "    sorting: 1", "    markers: {"]
+    o += ["    }", "  }"]
+    o += location_markers() if LOCATIONS.is_file() else landmark_markers()
+    o += ["}", ""]
+    return "\n".join(o)
+
+
+def landmark_markers() -> list[str]:
+    o = ["  landmarks: {", '    label: "Canon landmarks"', "    toggleable: true",
+         "    default-hidden: false", "    sorting: 1", "    markers: {"]
     seen: set[str] = set()
     for lm in landmarks():
         mid = slug(lm["name"])
@@ -139,8 +159,29 @@ def tensura_conf(canon: dict) -> str:
         o += [f"      {mid}: {{", '        type: "poi"',
               f"        position: {{ x: {lm['x']}, y: {MARKER_Y}, z: {lm['z']} }}", f"        label: {q(lm['name'])}",
               f"        detail: {q(detail)}", f"        max-distance: {LANDMARK_MAX_DISTANCE}", "      }"]
-    o += ["    }", "  }", "}", ""]
-    return "\n".join(o)
+    return o + ["    }", "  }"]
+
+
+def location_markers() -> list[str]:
+    """The own world's location set (design/data/map_locations.json); label and detail are written as given (HTML)."""
+    doc = json.loads(LOCATIONS.read_text(encoding="utf-8"))
+    st = doc["set"]
+
+    def b(v: bool) -> str:
+        return "true" if v else "false"
+
+    o = [st["comment_open"]] if st.get("comment_open") else []
+    o += [f"  {st['id']}: {{", f"    label: {q(st['label'])}", f"    toggleable: {b(st.get('toggleable', True))}",
+          f"    default-hidden: {b(st.get('default_hidden', False))}", f"    sorting: {st.get('sorting', 2)}",
+          "    markers: {"]
+    for m in doc["markers"]:
+        x, y, z = m["position"]
+        o += [f"      {m['id']}: {{", f"        type: {q(m.get('type', 'poi'))}",
+              f"        position: {{ x: {x}, y: {y}, z: {z} }}", f"        label: {q(m['label'])}",
+              f"        detail: {q(m['detail'])}", f"        max-distance: {m.get('max_distance', LANDMARK_MAX_DISTANCE)}",
+              "      }"]
+    o += ["    }", "  }"]
+    return o + ([st["comment_close"]] if st.get("comment_close") else [])
 
 
 def mortal_conf() -> str:

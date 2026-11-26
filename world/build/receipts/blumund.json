@@ -1,0 +1,124 @@
+{
+ "id": "blumund",
+ "title": "Blumund (early preview: square, guild branch, inn, cottages)",
+ "status": "BUILT",
+ "anchor": [
+  -1500,
+  65,
+  -620
+ ],
+ "boxes": [
+  {
+   "from": [
+    -1576,
+    62,
+    -661
+   ],
+   "to": [
+    -1501,
+    80,
+    -601
+   ]
+  },
+  {
+   "from": [
+    -1581,
+    64,
+    -600
+   ],
+   "to": [
+    -1502,
+    74,
+    -548
+   ]
+  },
+  {
+   "from": [
+    -1500,
+    49,
+    -665
+   ],
+   "to": [
+    -1405,
+    80,
+    -601
+   ]
+  },
+  {
+   "from": [
+    -1497,
+    41,
+    -600
+   ],
+   "to": [
+    -1405,
+    84,
+    -552
+   ]
+  },
+  {
+   "from": [
+    -1404,
+    65,
+    -603
+   ],
+   "to": [
+    -1404,
+    66,
+    -601
+   ]
+  },
+  {
+   "from": [
+    -1404,
+    64,
+    -600
+   ],
+   "to": [
+    -1404,
+    66,
+    -568
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-011110-627",
+  "j20261124-011113-628",
+  "j20261124-011116-629",
+  "j20261124-011120-630",
+  "j20261124-011123-631",
+  "j20261124-011126-632"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/map",
+   "what": "Blumund is a small kingdom bordering Jura"
+  },
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no7",
+   "what": "ep7-8: Blumund adventurers / guild"
+  },
+  {
+   "url": "C:/ttl/r2-handover/05-canonlocaties/Blumund/",
+   "what": "handover roadside inn reconstruction, placed at (-1446,y,-606) on the Tempest road, entrance east"
+  },
+  {
+   "url": "C:/ttl/buildgen-free",
+   "what": "Lerfing Build Gen (owner's licence) modules referenced by path from C:/ttl/buildgen-free, fire blocks stripped"
+  },
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no7",
+   "what": "Reviewer proof pass: ep7 is the Shizu/Ifrit fight, not a Blumund visit; no official S1 exterior of Blumund found. Fandom snippets (not opened, 402): 'small rural nation, mainly villages'; capital Londo 'streets lined with simple stone buildings'. Our half-timber town reads as a village-scale preview: no change"
+  }
+ ],
+ "literal": "A small human kingdom next to Jura with a Free Guild branch.",
+ "interpretation": "Our interpretation of a modest town: cobbled market square with well and notice board at the road junction, half-timber Free Guild branch with red-tile roof (own design), 16 Lerfing cottages, 2 wheat plots, handover inn; streets join the Tempest road end (-1450,-570), the western belt end (-1580,-560) and the Englassia/Lubelius trail start (-1575,-660). Not the whole capital, no diplomacy cues.",
+ "checks": {
+  "walkable": "all streets connect; inn path to the road",
+  "leaves_fix": "western belt road (-1833,72,-400): overhanging leaves cleared (job j20261124-011149-633)",
+  "hazard": "natural surface lava ~(-1585,y,-615) west of town, untouched"
+ },
+ "ref_images": [],
+ "after_render": "refs/blumund_after_top.png",
+ "review_proof": "24/11/2026 reviewer: web routes tried; tensura.fandom.com 402, archive/proxies blocked; see sources"
+}

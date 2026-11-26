@@ -1,0 +1,46 @@
+{
+ "id": "dragon_wayside_shrine",
+ "title": "Dragon Faithful wayside shrine on milim_river_road",
+ "status": "EXTRA",
+ "anchor_xyz": [
+  2211,
+  69,
+  809
+ ],
+ "boxes_placed": [
+  {
+   "what": "9x9 stone-brick plinth, smooth-stone slab floor, chiseled pedestal with dragon head facing the road, 4 red nether-brick lantern posts, steps to the road",
+   "from": [
+    2206,
+    63,
+    804
+   ],
+   "to": [
+    2216,
+    78,
+    814
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-004709-436"
+ ],
+ "sources": [
+  {
+   "url": "owner instruction (coordinator message, 24/11/2026)",
+   "what": "add fitting extras in the region"
+  }
+ ],
+ "literal": "none (not a canon location)",
+ "interpretation": "EXTRA: our interpretation (no primary source); placed sparse, away from canon sites, per owner instruction 24/11/2026. Marks the road toward the Forgotten City of the Dragon.",
+ "checks": {
+  "walkable_in_out": "steps from road side",
+  "no_floating": "plinth filled from ground",
+  "roads_water_kept": "road untouched"
+ },
+ "ref_images": [],
+ "after_render": null,
+ "programs": [
+  "world/build/programs/extras/dragon_wayside_shrine.json"
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "id": "night_ferry_signal",
+ "title": "Night Ferry Signal",
+ "status": "BUILT",
+ "note": "host biome minecraft:forest road 213m; trail 228 blocks",
+ "anchor_xyz": [
+  -665,
+  63,
+  -681
+ ],
+ "rotation": "S",
+ "habitat_contract": "coast_highbank",
+ "entrance_xyz": [
+  -654,
+  63,
+  -659
+ ],
+ "jobs": [
+  "j20261124-004112-366",
+  "j20261124-004115-368",
+  "j20261124-004116-369",
+  "j20261124-005155-496"
+ ],
+ "trail_len": 228,
+ "junction_signs": [
+  [
+   -681,
+   69,
+   -465
+  ],
+  [
+   -683,
+   69,
+   -465
+  ]
+ ],
+ "lectern_book_xyz": [
+  -655,
+  64,
+  -661
+ ],
+ "rumor": "“Light two posts and the night ferry will arrive.”",
+ "rumor_speaker": "Shore watch relief posting translated call marks",
+ "clue": "Signal board repeats an older watch pairing, but fixed lanterns now display old routes; no active ferry.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     -654,
+     -659
+    ],
+    "top": 63,
+    "ground_out": 63,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -654,
+     -681
+    ],
+    "top": 63,
+    "ground_out": 63,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     -654,
+     -659
+    ],
+    "top": 63,
+    "ground_out": 63,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -654,
+     -681
+    ],
+    "top": 63,
+    "ground_out": 63,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-005155-496"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "hay_bale",
+   "job": "j20261124-005155-496"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-005155-496"
+  }
+ ],
+ "programs": "world/build/programs/adventures/night_ferry_signal_*.json",
+ "after_render": "build\\forge\\region\\heightmap_-695_-711_-605_-621.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:forest",
+  "ocean_dist_blocks_raster": 36,
+  "water_dist_blocks_raster": 80,
+  "road_dist_m": 213,
+  "compromises": []
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

@@ -1,0 +1,127 @@
+{
+ "id": "silt_gate_chamber",
+ "title": "Silt Gate Chamber",
+ "status": "BUILT",
+ "note": "host biome minecraft:plains road 65m; trail 104 blocks",
+ "anchor_xyz": [
+  -3185,
+  76,
+  -707
+ ],
+ "rotation": "S",
+ "habitat_contract": "wetland_highbank",
+ "entrance_xyz": [
+  -3173,
+  76,
+  -685
+ ],
+ "jobs": [
+  "j20261124-003614-272",
+  "j20261124-003617-275",
+  "j20261124-003618-277",
+  "j20261124-005201-498"
+ ],
+ "trail_len": 104,
+ "junction_signs": [
+  [
+   -3166,
+   73,
+   -633
+  ],
+  [
+   -3168,
+   73,
+   -633
+  ],
+  [
+   -3165,
+   74,
+   -633
+  ]
+ ],
+ "lectern_book_xyz": [
+  -3174,
+  77,
+  -687
+ ],
+ "rumor": "“Someone bricked up the upstream gate. There's a switch to drain it all.”",
+ "rumor_speaker": "Canal worker who only works above floodline",
+ "clue": "A clean overflow line shows normal silting; the switching bench is a diagram, not a real dam control.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     -3173,
+     -685
+    ],
+    "top": 76,
+    "ground_out": 77,
+    "diff": 1
+   },
+   "exit": {
+    "pos": [
+     -3173,
+     -707
+    ],
+    "top": 76,
+    "ground_out": 76,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     -3173,
+     -685
+    ],
+    "top": 76,
+    "ground_out": 77,
+    "diff": 1
+   },
+   "exit": {
+    "pos": [
+     -3173,
+     -707
+    ],
+    "top": 76,
+    "ground_out": 76,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-005201-498"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "hay_bale",
+   "job": "j20261124-005201-498"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-005201-498"
+  }
+ ],
+ "programs": "world/build/programs/adventures/silt_gate_chamber_*.json",
+ "after_render": "build\\forge\\region\\heightmap_-3215_-737_-3125_-647.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:plains",
+  "ocean_dist_blocks_raster": 124,
+  "water_dist_blocks_raster": 32,
+  "road_dist_m": 66,
+  "compromises": []
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

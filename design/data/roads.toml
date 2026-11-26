@@ -144,3 +144,13 @@ chaos = 3
 balance = "dark_deed"
 renown = -1
 story = "A soul in {region} has cut down people who meant it no harm."
+
+# ---- Laplace's errand (EP1b, market/laplace.js): carrying a sealed case for the masked jester, no questions asked -------
+[[choice]]
+id = "laplace.errand"
+label = "Carry Laplace's sealed case"
+fair = "grey"
+[choice.grey]
+chaos = 1
+balance = "none"
+rep = { outcast = 1 }

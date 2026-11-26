@@ -1,0 +1,58 @@
+{
+ "id": "forgotten_dragon_city",
+ "title": "Forgotten City of the Dragon - Dragon Faithful settlement (not a kingdom)",
+ "status": "BUILT",
+ "anchor_xyz": [
+  2650,
+  69,
+  800
+ ],
+ "boxes_placed": [
+  {
+   "what": "stepped stone temple platform (31x31 + 23x23 tiers, stairs on 4 sides), open quartz-colonnade temple 13x17 with red nether-brick roof, inner sanctum with gold altar and dragon-head effigy, red carpet, 4 braziers; 10 plain mud-brick/stone/cobble houses; dragonewt training ring; gravel avenues to milim_river_road end (2550,800), jistav_border_road start (2710,720) and the ring",
+   "from": [
+    2550,
+    64,
+    700
+   ],
+   "to": [
+    2724,
+    108,
+    874
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-003635-291",
+  "j20261124-005412-514"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/map",
+   "what": "Official guide (as summarised in handover sites.tsv; page too large to fetch tonight): Milim's Dragon Faithful / dragon-descendant settlement; the guide denies it a state-like function"
+  },
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no47",
+   "what": "Anime #44: Midray of the dragon-worshipping people (dragonewt) watches Gabil's duel; stills show dragonewts in a dusky rocky landscape (no architecture)"
+  }
+ ],
+ "literal": "A dragon-worshipping (Milim) people of dragonewts; a community, not a state.",
+ "interpretation": "Temple precinct, materials (white quartz colonnade, dragon-red roof), houses and training ring are ours; no walls or palace (not a kingdom), no Milim visit, no NPCs. Scale ours.",
+ "checks": {
+  "walkable_in_out": "W avenue = milim_river_road end; NE path = jistav_border_road start; temple reached by 1-block steps on 4 sides",
+  "no_floating": "flat Y68 ground, houses on 1-block foundations",
+  "roads_water_kept": "both worldgen road ends joined, lake to the SE untouched"
+ },
+ "ref_images": [
+  "world/build/refs/forgotten_dragon_city/ep44_img1.jpg",
+  "world/build/refs/forgotten_dragon_city/ep44_img2.jpg"
+ ],
+ "after_render": "world/build/refs/forgotten_dragon_city/after_heightmap.png",
+ "programs": [
+  "world/build/programs/forgotten_dragon_city/city.json",
+  "world/build/programs/extras/cleanup_fdc.json"
+ ],
+ "notes": [
+  "1 floating leaf removed."
+ ]
+}

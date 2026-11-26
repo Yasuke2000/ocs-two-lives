@@ -1,6 +1,6 @@
 name = "laura"
 title = "Laura — capital of the Beast Kingdom of Eurazania"
-landmark = "Laura (Eurazania capital, rebuilt)"
+landmark = "Laura (Eurazania capital)"
 anchor = [56, 5, 108]
 ground = "fixed"
 y = 71

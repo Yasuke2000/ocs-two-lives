@@ -1,0 +1,935 @@
+{
+	"what": "Wave 0 API probe (GD-V0): one entry per probe of GRAND_DESIGN §5.2 and ECONOMY_POLITICS_DESIGN §8.4 #1-#11",
+	"server": "local test server, Tensura 2.0.1.5, KubeJS 2101.7.2 / Rhino 2101.2.7",
+	"written": "2026-11-24T23:00:03.101Z",
+	"verdicts": "pass = yes; partial = yes with a stated limit; fail = no, the fallback applies; not_run = the mod is not in the pack, the fallback applies until it is",
+	"probes": {
+		"chunk": {
+			"verdict": "pass",
+			"at": 1.795555887889E12,
+			"when": "2026-11-24T21:31:27.889Z",
+			"source": "GD §5.2",
+			"question": "getChunkFrom(...).getMaxMagicule() at 5 anchors",
+			"fallback_applies": false,
+			"fallback": null,
+			"note": "",
+			"evidence": {
+				"anchors": {
+					"tempest": {
+						"cx": 0.0,
+						"cz": 0.0,
+						"max": 500.0,
+						"base": 500.0,
+						"regen": 10.0,
+						"biome": "minecraft:plains"
+					},
+					"dwargon": {
+						"cx": 48.0,
+						"cz": -87.0,
+						"max": 500.0,
+						"base": 500.0,
+						"regen": 10.0,
+						"biome": "minecraft:plains"
+					},
+					"blumund": {
+						"cx": -94.0,
+						"cz": -39.0,
+						"max": 500.0,
+						"base": 500.0,
+						"regen": 10.0,
+						"biome": "minecraft:plains"
+					},
+					"sealed_cave": {
+						"cx": -8.0,
+						"cz": -25.0,
+						"max": 2000.0,
+						"base": 500.0,
+						"regen": 20.0,
+						"biome": "minecraft:dark_forest"
+					},
+					"lake_siss": {
+						"cx": 68.0,
+						"cz": -7.0,
+						"max": 500.0,
+						"base": 500.0,
+						"regen": 10.0,
+						"biome": "minecraft:swamp"
+					}
+				},
+				"distinct_values": 2.0
+			},
+			"test_entities_removed": 0.0
+		},
+		"trade_event": {
+			"verdict": "pass",
+			"at": 1.795555912092E12,
+			"when": "2026-11-24T21:31:52.092Z",
+			"source": "ECONOMY §8.4 #7",
+			"question": "NativeEvents.onEvent on Lightman's TradeEvent inner classes",
+			"fallback_applies": false,
+			"fallback": null,
+			"note": "",
+			"evidence": {
+				"registration": {
+					"pre": "ok",
+					"post": "ok",
+					"cost": "ok"
+				},
+				"post": "posted a PreTradeEvent(null, null)",
+				"script_listener_calls": 1.0,
+				"note_calls": "exactly 1 call after earlier /reloads = KubeJS drops the old NativeEvents listener on reload (no stacking); more = they stack"
+			},
+			"test_entities_removed": 0.0
+		},
+		"bettersubs": {
+			"verdict": "not_run",
+			"at": 1.795555905878E12,
+			"when": "2026-11-24T21:31:45.878Z",
+			"source": "GD §5.2",
+			"question": "If Better Subordinates (M2) is added: its skill grants touch entities only, never the player registry",
+			"fallback_applies": true,
+			"fallback": "M2 stays out",
+			"note": "Better Subordinates is not installed, so its skill grants were not checked",
+			"evidence": {
+				"mod_ids_checked": [
+					"bettersubordinates",
+					"better_subordinates",
+					"tensura_better_subordinates"
+				],
+				"loaded": [],
+				"jar": "not in pack/mods and not on the local server (not added: §5.2 makes the probe conditional on adding it)"
+			},
+			"test_entities_removed": 0.0
+		},
+		"guild_jar": {
+			"verdict": "pass",
+			"at": 1.795561203101E12,
+			"when": "2026-11-24T23:00:03.101Z",
+			"source": "ECONOMY §8.4 #1",
+			"question": "The TenSura Guild jar boots with our pack",
+			"fallback_applies": false,
+			"fallback": null,
+			"note": "",
+			"evidence": {
+				"tensura_guild_loaded": true,
+				"note": "the jar is not in pack/mods; adding it is package EP0 (Wave 1, laplace_jar.rcon)"
+			},
+			"test_entities_removed": 0.0
+		},
+		"place_event": {
+			"verdict": "not_run",
+			"at": 1.795555912201E12,
+			"when": "2026-11-24T21:31:52.201Z",
+			"source": "ECONOMY §8.4 #8",
+			"question": "Effortless Building placements fire BlockEvent.EntityPlaceEvent",
+			"fallback_applies": true,
+			"fallback": "No building helper ships until the check passes (§9 #4: Effortless, or Building Wands with the same check)",
+			"note": "no building helper installed: the place-event check was not run",
+			"evidence": {
+				"mod_ids_checked": [
+					"effortlessbuilding",
+					"effortless",
+					"buildingwands",
+					"building_wands"
+				],
+				"loaded": [],
+				"note": "neither Effortless Building nor Building Wands is in pack/mods"
+			},
+			"test_entities_removed": 0.0
+		},
+		"owner": {
+			"verdict": "pass",
+			"at": 1.795555876126E12,
+			"when": "2026-11-24T21:31:16.126Z",
+			"source": "GD §5.2",
+			"question": "getPermanentOwner, getName, getEP on a named goblin, orc, lizardman, direwolf; a temporary owner is not counted",
+			"fallback_applies": false,
+			"fallback": null,
+			"note": "",
+			"evidence": {
+				"bot_uuid": "bf01009f-9932-3b10-bdc5-7f52d9c0033b",
+				"kinds": {
+					"goblin": {
+						"permanent_set": "ok",
+						"name": "ProbeGoblin",
+						"owner": "bf01009f-9932-3b10-bdc5-7f52d9c0033b",
+						"owner_is_bot": true,
+						"ep": 660.0,
+						"magicule": 232.0,
+						"aura": 428.0,
+						"ok": true
+					},
+					"orc": {
+						"permanent_set": "ok",
+						"name": "ProbeOrc",
+						"owner": "bf01009f-9932-3b10-bdc5-7f52d9c0033b",
+						"owner_is_bot": true,
+						"ep": 1610.0,
+						"magicule": 605.0,
+						"aura": 1005.0,
+						"ok": true
+					},
+					"lizardman": {
+						"permanent_set": "ok",
+						"name": "ProbeLizardman",
+						"owner": "bf01009f-9932-3b10-bdc5-7f52d9c0033b",
+						"owner_is_bot": true,
+						"ep": 7109.0,
+						"magicule": 2386.0,
+						"aura": 4723.0,
+						"ok": true
+					},
+					"direwolf": {
+						"permanent_set": "ok",
+						"name": "ProbeDirewolf",
+						"owner": "bf01009f-9932-3b10-bdc5-7f52d9c0033b",
+						"owner_is_bot": true,
+						"ep": 4148.0,
+						"magicule": 4098.0,
+						"aura": 50.0,
+						"ok": true
+					},
+					"temporary": {
+						"temporary_set": "ok",
+						"permanent": "",
+						"temporary": "bf01009f-9932-3b10-bdc5-7f52d9c0033b",
+						"subordinate_helper_owner": "bf01009f-9932-3b10-bdc5-7f52d9c0033b",
+						"ok": true
+					}
+				}
+			},
+			"test_entities_removed": 5.0
+		},
+		"order": {
+			"verdict": "pass",
+			"at": 1.795555878679E12,
+			"when": "2026-11-24T21:31:18.679Z",
+			"source": "GD §5.2",
+			"question": "SubordinateHelper.set* from KubeJS; the three OwnerCommand ints",
+			"fallback_applies": false,
+			"fallback": null,
+			"note": "the helpers work from KubeJS; the three orders are not three OwnerCommand ints: OwnerCommand is 0 follow / 1 wander, stay is the sit flag (ISubordinate.isOrderedToSit, SubordinateHelper.isOrderedToStay)",
+			"evidence": {
+				"values": {
+					"start": {
+						"OwnerCommand": 0.0,
+						"Behaviour": 0.0,
+						"Sitting": false,
+						"orderedToStay": false
+					},
+					"setStay": {
+						"OwnerCommand": 0.0,
+						"Behaviour": 0.0,
+						"Sitting": true,
+						"orderedToStay": true
+					},
+					"setFollow": {
+						"OwnerCommand": 0.0,
+						"Behaviour": 0.0,
+						"Sitting": false,
+						"orderedToStay": false
+					},
+					"setWander": {
+						"OwnerCommand": 1.0,
+						"Behaviour": 0.0,
+						"Sitting": false,
+						"orderedToStay": false
+					},
+					"setNeutral": {
+						"OwnerCommand": 1.0,
+						"Behaviour": 0.0,
+						"Sitting": false,
+						"orderedToStay": false
+					},
+					"setPassive": {
+						"OwnerCommand": 1.0,
+						"Behaviour": 1.0,
+						"Sitting": false,
+						"orderedToStay": false
+					},
+					"setAggressive": {
+						"OwnerCommand": 1.0,
+						"Behaviour": 2.0,
+						"Sitting": false,
+						"orderedToStay": false
+					},
+					"setProtect": {
+						"OwnerCommand": 1.0,
+						"Behaviour": 3.0,
+						"Sitting": false,
+						"orderedToStay": false
+					}
+				},
+				"order_state": {
+					"stay": "0/true",
+					"follow": "0/false",
+					"wander": "1/false",
+					"format": "OwnerCommand/isOrderedToSit"
+				},
+				"behaviour_ints": {
+					"neutral": 0.0,
+					"passive": 1.0,
+					"aggressive": 2.0,
+					"protect": 3.0
+				},
+				"three_owner_command_ints": false
+			},
+			"test_entities_removed": 1.0
+		},
+		"sheet": {
+			"verdict": "pass",
+			"at": 1.795555880072E12,
+			"when": "2026-11-24T21:31:20.072Z",
+			"source": "GD §5.2",
+			"question": "getAttributeValue includes main-hand weapon damage for Tensura humanoids and Easy NPCs",
+			"fallback_applies": false,
+			"fallback": null,
+			"note": "",
+			"evidence": {
+				"attack_damage": {
+					"goblin": {
+						"type": "tensura:goblin",
+						"before": 1.0,
+						"after": 6.0,
+						"delta": 5.0,
+						"held": "minecraft:iron_sword",
+						"sword_counted": true
+					},
+					"orc": {
+						"type": "tensura:orc",
+						"before": 1.5,
+						"after": 6.5,
+						"delta": 5.0,
+						"held": "minecraft:iron_sword",
+						"sword_counted": true
+					},
+					"npc": {
+						"type": "easy_npc:humanoid",
+						"before": 1.0,
+						"after": 6.0,
+						"delta": 5.0,
+						"held": "minecraft:iron_sword",
+						"sword_counted": true
+					}
+				},
+				"expected_delta": 5.0
+			},
+			"test_entities_removed": 3.0
+		},
+		"naming": {
+			"verdict": "pass",
+			"at": 1.795555875796E12,
+			"when": "2026-11-24T21:31:15.796Z",
+			"source": "GD §5.2",
+			"question": "Does a KubeJS listener on NAMING_EVENT fire, and does interruptFalse veto?",
+			"fallback_applies": false,
+			"fallback": null,
+			"note": "",
+			"evidence": {
+				"registration": [
+					"register(fn): registered"
+				],
+				"attempts": [
+					{
+						"strategy": "register(fn)",
+						"call": "returned",
+						"name_after": "ProbeAlpha0",
+						"listener_fired": true
+					}
+				],
+				"veto": {
+					"call": "returned",
+					"listener_fired": true,
+					"name_after": "",
+					"permanent_owner_after": ""
+				},
+				"calls": [
+					{
+						"name": "ProbeAlpha0",
+						"type": "LOW",
+						"ep_gain": 432.0,
+						"cost": 432.0,
+						"owner": "TtlBotProbe",
+						"veto": false
+					},
+					{
+						"name": "ProbeBeta",
+						"type": "LOW",
+						"ep_gain": 354.5,
+						"cost": 354.5,
+						"owner": "TtlBotProbe",
+						"veto": true
+					}
+				],
+				"working_strategy": "register(fn)",
+				"listener_left": "stays registered for this script load (a reload cannot reach it), inert while no probe listens"
+			},
+			"test_entities_removed": 2.0
+		},
+		"stow": {
+			"verdict": "pass",
+			"at": 1.795555878031E12,
+			"when": "2026-11-24T21:31:18.031Z",
+			"source": "GD §5.2 + ECONOMY §8.4 #10",
+			"question": "Stow and rouse keep name, owner, EP, EvoState, gear and inventory for the four kinds",
+			"fallback_applies": false,
+			"fallback": null,
+			"note": "Gear set with `item replace` on a Tensura humanoid is a \"fake\" slot and does not survive the NBT round trip; gear in its own container (Items, what the inventory screen fills) does.",
+			"evidence": {
+				"gear_method": {
+					"goblin": "humanoid container (Items) + updateContainerEquipment",
+					"orc": "humanoid container (Items) + updateContainerEquipment",
+					"lizardman": "humanoid container (Items) + updateContainerEquipment",
+					"direwolf": "item replace",
+					"fake": "item replace"
+				},
+				"kinds": {
+					"goblin": {
+						"name": [
+							"StowGoblin",
+							"StowGoblin"
+						],
+						"owner_is_bot": [
+							true,
+							true
+						],
+						"ep": [
+							784.0,
+							784.0
+						],
+						"evo": [
+							"0",
+							"0"
+						],
+						"mainhand": [
+							"minecraft:iron_sword",
+							"minecraft:iron_sword"
+						],
+						"chest": [
+							"minecraft:iron_chestplate",
+							"minecraft:iron_chestplate"
+						],
+						"max_health": [
+							12.0,
+							12.0
+						],
+						"items_before": "[{Slot:0b,components:{\"tensura:max_existence_point\":0.0d},count:1,id:\"minecraft:iron_sword\"},{Slot:4b,components:{\"tensura:max_existence_point\":0.0d},count:1,id:\"minecraft:iron_chestplate\"}]",
+						"nbt_keys_lost": [],
+						"identity_kept": true,
+						"gear_kept": true,
+						"ok": true
+					},
+					"orc": {
+						"name": [
+							"StowOrc",
+							"StowOrc"
+						],
+						"owner_is_bot": [
+							true,
+							true
+						],
+						"ep": [
+							1604.0,
+							1604.0
+						],
+						"evo": [
+							"0",
+							"0"
+						],
+						"mainhand": [
+							"minecraft:iron_sword",
+							"minecraft:iron_sword"
+						],
+						"chest": [
+							"minecraft:iron_chestplate",
+							"minecraft:iron_chestplate"
+						],
+						"max_health": [
+							28.0,
+							28.0
+						],
+						"items_before": "[{Slot:0b,components:{\"tensura:max_existence_point\":0.0d},count:1,id:\"minecraft:iron_sword\"},{Slot:4b,components:{\"tensura:max_existence_point\":0.0d},count:1,id:\"minecraft:iron_chestplate\"}]",
+						"nbt_keys_lost": [],
+						"identity_kept": true,
+						"gear_kept": true,
+						"ok": true
+					},
+					"lizardman": {
+						"name": [
+							"StowLizardman",
+							"StowLizardman"
+						],
+						"owner_is_bot": [
+							true,
+							true
+						],
+						"ep": [
+							6625.0,
+							6625.0
+						],
+						"evo": [
+							"0",
+							"0"
+						],
+						"mainhand": [
+							"minecraft:iron_sword",
+							"minecraft:iron_sword"
+						],
+						"chest": [
+							"minecraft:iron_chestplate",
+							"minecraft:iron_chestplate"
+						],
+						"max_health": [
+							24.0,
+							24.0
+						],
+						"items_before": "[{Slot:0b,components:{\"tensura:max_existence_point\":0.0d},count:1,id:\"minecraft:iron_sword\"},{Slot:4b,components:{\"tensura:max_existence_point\":0.0d},count:1,id:\"minecraft:iron_chestplate\"}]",
+						"nbt_keys_lost": [],
+						"identity_kept": true,
+						"gear_kept": true,
+						"ok": true
+					},
+					"direwolf": {
+						"name": [
+							"StowDirewolf",
+							"StowDirewolf"
+						],
+						"owner_is_bot": [
+							true,
+							true
+						],
+						"ep": [
+							3692.0,
+							3692.0
+						],
+						"evo": [
+							"0",
+							"0"
+						],
+						"mainhand": [
+							"minecraft:iron_sword",
+							"minecraft:iron_sword"
+						],
+						"chest": [
+							"minecraft:iron_chestplate",
+							"minecraft:iron_chestplate"
+						],
+						"max_health": [
+							35.0,
+							35.0
+						],
+						"items_before": "(no Items key)",
+						"nbt_keys_lost": [],
+						"identity_kept": true,
+						"gear_kept": true,
+						"ok": true
+					},
+					"fake": {
+						"name": [
+							"StowFake",
+							"StowFake"
+						],
+						"owner_is_bot": [
+							true,
+							true
+						],
+						"ep": [
+							888.0,
+							888.0
+						],
+						"evo": [
+							"0",
+							"0"
+						],
+						"mainhand": [
+							"minecraft:iron_sword",
+							"minecraft:air"
+						],
+						"chest": [
+							"minecraft:iron_chestplate",
+							"minecraft:air"
+						],
+						"max_health": [
+							12.0,
+							12.0
+						],
+						"items_before": "[]",
+						"nbt_keys_lost": [],
+						"identity_kept": true,
+						"gear_kept": false,
+						"ok": false
+					}
+				},
+				"kept": [
+					"goblin",
+					"orc",
+					"lizardman",
+					"direwolf"
+				],
+				"fake_gear_control": {
+					"gear_kept": false,
+					"mainhand_after": "minecraft:air"
+				},
+				"method": "necro/legion.js sleepNbt (UUID, Pos, Brain, ... removed), discard, summon <type> with that NBT"
+			},
+			"test_entities_removed": 5.0
+		},
+		"downed": {
+			"verdict": "pass",
+			"at": 1.795555881472E12,
+			"when": "2026-11-24T21:31:21.472Z",
+			"source": "GD §5.2",
+			"question": "beforeHurt can cancel a killing blow; raw or final damage",
+			"fallback_applies": false,
+			"fallback": null,
+			"note": "",
+			"evidence": {
+				"max_health": 12.0,
+				"armour": 8.0,
+				"blow_4": {
+					"health_before": 12.0,
+					"health_after": 8.96,
+					"event_damage": 3.0399999618530273
+				},
+				"damage_seen": "final (after armour)",
+				"blow_1000": {
+					"event_damage": 932.2559814453125,
+					"cancelled_by_probe": true,
+					"alive_after": true,
+					"health_after": 8.96
+				}
+			},
+			"test_entities_removed": 1.0
+		},
+		"ride": {
+			"verdict": "pass",
+			"at": 1.795555885722E12,
+			"when": "2026-11-24T21:31:25.722Z",
+			"source": "GD §5.2",
+			"question": "A goblin as passenger of a direwolf keeps fighting",
+			"fallback_applies": false,
+			"fallback": null,
+			"note": "",
+			"evidence": {
+				"mount": "mounted",
+				"vehicle_is_wolf": true,
+				"hits_by_goblin_mounted": 2.0,
+				"hits_by_goblin_unmounted": 0.0,
+				"hits_by_wolf": 0.0,
+				"still_mounted": true,
+				"husk_health": 498.12,
+				"waited_ticks": 70.0
+			},
+			"test_entities_removed": 3.0
+		},
+		"sleep": {
+			"verdict": "pass",
+			"at": 1.795555886972E12,
+			"when": "2026-11-24T21:31:26.972Z",
+			"source": "GD §5.2",
+			"question": "ENTER_SLEEP_MODE_EVENT and getSleepModeTime",
+			"fallback_applies": false,
+			"fallback": null,
+			"note": "",
+			"evidence": {
+				"registration": [
+					"register(fn): registered"
+				],
+				"naming_strategy_seen": "register(fn)",
+				"magicule_before": 162.0,
+				"sleep_time_before": 0.0,
+				"sleep_time_after": 179.0,
+				"magicule_after": 6.486,
+				"nbt_sleeping": "1b",
+				"listener_calls": 1.0
+			},
+			"test_entities_removed": 1.0
+		},
+		"ability": {
+			"verdict": "pass",
+			"at": 1.79555590517E12,
+			"when": "2026-11-24T21:31:45.170Z",
+			"source": "GD §5.2",
+			"question": "getAbilityFrom(e) lists thought communication",
+			"fallback_applies": false,
+			"fallback": null,
+			"note": "listed by ManasCore SkillAPI (getAbilityFrom holds presets/slots, not the skill list)",
+			"evidence": {
+				"skillapi_learned": [
+					"tensura:corrosion_resistance",
+					"tensura:magic_resistance",
+					"tensura:physical_attack_resistance",
+					"tensura:coercion",
+					"tensura:cold_resistance",
+					"tensura:spatial_attack_resistance",
+					"tensura:gravity_attack_resistance",
+					"tensura:heat_resistance",
+					"tensura:flame_attack_resistance",
+					"tensura:wind_attack_resistance",
+					"tensura:darkness_attack_resistance",
+					"tensura:light_attack_resistance",
+					"tensura:poison_resistance",
+					"tensura:spiritual_attack_resistance",
+					"tensura:pierce_resistance",
+					"tensura:electricity_resistance",
+					"tensura:holy_attack_resistance",
+					"tensura:paralysis_resistance",
+					"tensura:water_attack_resistance",
+					"tensura:abnormal_condition_resistance",
+					"tensura:earth_attack_resistance",
+					"tensura:thought_communication",
+					"tensura:pain_resistance"
+				],
+				"ability_slots": [
+					"io.github.manasmods.tensura.storage.ability.AbilitySlot@6f16ec41",
+					"io.github.manasmods.tensura.storage.ability.AbilitySlot@383aaaca",
+					"io.github.manasmods.tensura.storage.ability.AbilitySlot@3fcfaf26"
+				],
+				"data_says": "data/tensura/entity_existence/direwolf.json abilities: coercion, thought_communication",
+				"found_in": "SkillAPI.getSkillsFrom(e).getLearnedSkills()"
+			},
+			"test_entities_removed": 1.0
+		},
+		"spawn_cancel": {
+			"verdict": "pass",
+			"at": 1.795555907371E12,
+			"when": "2026-11-24T21:31:47.371Z",
+			"source": "ECONOMY §8.4 #3",
+			"question": "EntityEvents.spawned cancel (for Yuuki)",
+			"fallback_applies": false,
+			"fallback": null,
+			"note": "",
+			"evidence": {
+				"summon_result": 1.0,
+				"summon_error": "",
+				"cancelled_in_handler": 1.0,
+				"entity_exists_after": false,
+				"stand_in": "tensura:goblin with a marker tag; tensura_guild:yuuki_kagurazaka needs the jar"
+			},
+			"test_entities_removed": 0.0
+		},
+		"statue": {
+			"verdict": "pass",
+			"at": 1.795561184819E12,
+			"when": "2026-11-24T22:59:44.819Z",
+			"source": "ECONOMY §8.4 #4",
+			"question": "A statue with a dummy owner cannot be named or tamed by Tensura's own menus",
+			"fallback_applies": false,
+			"fallback": null,
+			"note": "tensura_guild:laplace with the dummy owner refuses Tensura naming (EP0 rerun)",
+			"evidence": {
+				"naming_call": "returned",
+				"name_after": "",
+				"owner_after": "00000000-0000-4000-8000-00000000c0de",
+				"stand_in": "none: tensura_guild:laplace itself",
+				"tame_menu": "not exercised: Tensura taming of an owned entity goes through the same owner check (canName/isSubordinate)",
+				"entity": "tensura_guild:laplace",
+				"no_ai": false,
+				"invulnerable": true
+			},
+			"test_entities_removed": 1.0
+		},
+		"menu": {
+			"verdict": "pass",
+			"at": 1.795555909771E12,
+			"when": "2026-11-24T21:31:49.771Z",
+			"source": "ECONOMY §8.4 #5",
+			"question": "The /ttlmenu lore length and 54 slots are enough",
+			"fallback_applies": false,
+			"fallback": null,
+			"note": "",
+			"evidence": {
+				"command_result": 1.0,
+				"command_error": "",
+				"json_chars": 60941.0,
+				"menu": "com.yasuke.ttl.ui.ChoiceMenu@6bcbdc17",
+				"container_slots_filled": 54.0,
+				"lore_lines_slot_53": 12.0,
+				"limits_known": "ItemLore holds up to 256 lines; the ttlmenu argument is a greedy string (no length cap from a script); a player-typed command is capped at 256 chars, RCON at its packet size",
+				"not_checked": "a real client rendering 54 x 12-line tooltips (bots have no screen)",
+				"closed_with": "doCloseContainer"
+			},
+			"test_entities_removed": 0.0
+		},
+		"scroll": {
+			"verdict": "pass",
+			"at": 1.795555910971E12,
+			"when": "2026-11-24T21:31:50.971Z",
+			"source": "ECONOMY §8.4 #6",
+			"question": "The Iron's scroll component shape",
+			"fallback_applies": false,
+			"fallback": null,
+			"note": "",
+			"evidence": {
+				"saved_item": "{components:{\"irons_spellbooks:spell_container\":{data:[{id:\"irons_spellbooks:fireball\",index:0,level:3,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}},count:1,id:\"irons_spellbooks:scroll\"}",
+				"component_key": "irons_spellbooks:spell_container",
+				"component_snbt": "{data:[{id:\"irons_spellbooks:fireball\",index:0,level:3,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}",
+				"give_command": "give <player> irons_spellbooks:scroll[irons_spellbooks:spell_container={data:[{id:\"irons_spellbooks:fireball\",index:0,level:3,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}] 1",
+				"give_result": 1.0,
+				"read_back": {
+					"spell": "irons_spellbooks:fireball",
+					"level": 3.0,
+					"max_spells": 1.0
+				}
+			},
+			"test_entities_removed": 0.0
+		},
+		"dwarf": {
+			"verdict": "partial",
+			"at": 1.795555903621E12,
+			"when": "2026-11-24T21:31:43.621Z",
+			"source": "GD §5.2",
+			"question": "A summoned tensura:dwarf with a set profession keeps Home/JobSite and its trades",
+			"fallback_applies": true,
+			"fallback": "Statue with a menu (T8)",
+			"note": "lost: home",
+			"evidence": {
+				"after_summon": {
+					"profession": "minecraft:weaponsmith",
+					"home": "(none)",
+					"job_site": "{dimension:\"minecraft:overworld\",pos:[I;-5,150,-2994]}",
+					"level": 1.0,
+					"offers": [
+						"1 minecraft:iron_sword",
+						"1 tensura:silver_short_sword"
+					]
+				},
+				"held_before": "ttl:soul_gem",
+				"menu_before": "net.minecraft.world.inventory.InventoryMenu@57ea513e",
+				"right_click": {
+					"result": "CONSUME",
+					"menu": "net.minecraft.world.inventory.InventoryMenu@57ea513e",
+					"closed_with": "doCloseContainer"
+				},
+				"after_rouse": {
+					"profession": "minecraft:weaponsmith",
+					"home": "(none)",
+					"job_site": "{dimension:\"minecraft:overworld\",pos:[I;-5,150,-2994]}",
+					"level": 1.0,
+					"offers": [
+						"1 minecraft:iron_sword",
+						"1 tensura:silver_short_sword"
+					]
+				},
+				"after_15s": {
+					"profession": "minecraft:weaponsmith",
+					"home": "(none)",
+					"job_site": "{dimension:\"minecraft:overworld\",pos:[I;-5,150,-2994]}",
+					"level": 1.0,
+					"offers": [
+						"1 minecraft:iron_sword",
+						"1 tensura:silver_short_sword"
+					]
+				},
+				"kept_through_rouse_and_15s": [
+					"profession",
+					"job_site",
+					"trades"
+				]
+			},
+			"test_entities_removed": 1.0
+		},
+		"dwarf_click": {
+			"verdict": "pass",
+			"at": 1.79556117267E12,
+			"when": "2026-11-24T22:59:32.670Z",
+			"source": "ECONOMY §8.4 #2",
+			"question": "With all dwarf tasks disabled, Tensura dwarves keep their own right-click",
+			"fallback_applies": false,
+			"fallback": null,
+			"note": "with the TenSura Guild jar and the dwarf_tasks overrides (L5) the right-click still opens the trade menu (while the dwarf is working)",
+			"evidence": {
+				"closed_before": "doCloseContainer",
+				"held_before": "ttl:soul_gem",
+				"wants_to_trade": false,
+				"menu_before": "net.minecraft.world.inventory.InventoryMenu@8ee8cb9",
+				"result": "CONSUME",
+				"menu": "net.minecraft.world.inventory.InventoryMenu@8ee8cb9",
+				"offers": 2.0,
+				"closed_with": "doCloseContainer",
+				"sleeping": false,
+				"working": false,
+				"day_time": 1253.0,
+				"retry_wants_to_trade": true,
+				"retry_result": "SUCCESS",
+				"retry_menu": "net.minecraft.world.inventory.MerchantMenu@48c3545a",
+				"retry_closed_with": "doCloseContainer",
+				"tensura_guild_loaded": true
+			},
+			"test_entities_removed": 1.0
+		},
+		"road_profile": {
+			"verdict": "partial",
+			"at": 1.795555913654E12,
+			"when": "2026-11-24T21:31:53.654Z",
+			"source": "ECONOMY §8.4 #9",
+			"question": "The online road profile is fast enough under BUDGET_MS 25 per tick on 1,200 blocks",
+			"fallback_applies": true,
+			"fallback": "Split the quote over ticks (works-style), chunks loaded first",
+			"note": "loaded chunks fit one tick; cold chunk loads overshoot a slice: load the chunks first (split over ticks)",
+			"evidence": {
+				"naive_getHeight_unloaded_columns": 1152.0,
+				"naive_note": "getHeight on an unloaded chunk returns the minimum build height (-64) without loading it: the quote must load chunks first",
+				"line": "x 0..1199, z -1000 (from the arrival anchor east)",
+				"cold": {
+					"ticks": 27.0,
+					"max_slice_ms": 41.0,
+					"total_ms": 811.0,
+					"wall_ms": 1352.0
+				},
+				"smoothing_ms": 2.0,
+				"warm_single_pass_ms": 5.0,
+				"height_range": [
+					51.0,
+					86.0
+				]
+			},
+			"test_entities_removed": 0.0
+		},
+		"box_scan": {
+			"verdict": "pass",
+			"at": 1.795555916019E12,
+			"when": "2026-11-24T21:31:56.019Z",
+			"source": "ECONOMY §8.4 #11",
+			"question": "A box scan for \"register your own building\" (32x32x24) fits the per-tick budget when split over ticks",
+			"fallback_applies": false,
+			"fallback": null,
+			"note": "",
+			"evidence": {
+				"box": "0 59 -1000 + 32x24x32 (24576 blocks) at the arrival anchor",
+				"budget_ms_per_tick": 5.0,
+				"ticks": 27.0,
+				"max_slice_ms": 5.0,
+				"total_ms": 130.0,
+				"blocks_per_ms": 189.046,
+				"air": 12299.0
+			},
+			"test_entities_removed": 0.0
+		},
+		"magicule": {
+			"verdict": "partial",
+			"at": 1.795555941973E12,
+			"when": "2026-11-24T21:32:21.973Z",
+			"source": "GD §4 T10",
+			"question": "Survey of every anchor: bands Thin/Normal/Rich/Saturated from the quartiles",
+			"fallback_applies": true,
+			"fallback": "T10 uses biome ids instead",
+			"note": "too few distinct densities for four bands",
+			"evidence": {
+				"anchors_read": 58.0,
+				"quartiles_of_mean": {
+					"q1": 500.0,
+					"q2": 500.0,
+					"q3": 500.0
+				},
+				"range": [
+					500.0,
+					2000.0
+				],
+				"file": "local/ttl-probe/magicule_survey.json",
+				"ticks": 500.0
+			},
+			"test_entities_removed": 0.0
+		}
+	}
+}

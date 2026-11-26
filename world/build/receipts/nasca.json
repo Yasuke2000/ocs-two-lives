@@ -1,0 +1,61 @@
+{
+ "id": "nasca",
+ "title": "Nasca (Eastern Empire) - pre-war imperial frontier outpost (modest)",
+ "status": "BUILT",
+ "anchor_xyz": [
+  3200,
+  70,
+  -1795
+ ],
+ "boxes_placed": [
+  {
+   "what": "walled stone-brick compound 51x51 (crenels, andesite corner bastions), south gatehouse with iron-bar portcullis and black banners, command hall, two barracks, NE spiral watchtower, lamp posts",
+   "from": [
+    3175,
+    65,
+    -1820
+   ],
+   "to": [
+    3227,
+    96,
+    -1768
+   ]
+  },
+  {
+   "what": "3-wide stone-brick road from the gate to imperial_volcano_road end (3200,-1713)",
+   "from": [
+    3198,
+    63,
+    -1769
+   ],
+   "to": [
+    3202,
+    76,
+    -1711
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-003834-338",
+  "j20261124-003851-344"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/map",
+   "what": "Official guide (via sites.tsv): the Eastern Empire's extent and formal name; LN16 (per audit) separates the war era"
+  }
+ ],
+ "literal": "The Eastern Empire (Nasca) lies east; capital name/size/district not validated.",
+ "interpretation": "Per prewar_context_only: a modest frontier outpost, not a capital; all architecture ours. No Emperor/war/conquest. Scale ours.",
+ "checks": {
+  "walkable_in_out": "road end -> road -> gate -> inner road; barracks/hall doors",
+  "no_floating": "walls founded below flat Y69 ground",
+  "roads_water_kept": "imperial_volcano_road end joined"
+ },
+ "ref_images": [],
+ "after_render": "world/build/refs/nasca/after_heightmap.png",
+ "programs": [
+  "world/build/programs/nasca/outpost.json",
+  "world/build/programs/nasca/road.json"
+ ]
+}

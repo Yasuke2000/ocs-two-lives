@@ -1,0 +1,29 @@
+{
+  "id": "lubelius",
+  "title": "Holy Empire Lubelius - outer precinct of the Western Holy Church (HQ grounds, great cathedral, Holy Temple)",
+  "status": "BUILT",
+  "anchor_xyz": [-3736, 68, -790],
+  "boxes_placed": [
+    {"what": "precinct v2: east gate pylons, HQ square with obelisk, two Church HQ wings, great cathedral (nave, aisles, transept, crossing spire, apse, twin facade towers facing east, rose window), Holy Temple with dome and colonnade, west gate, cloister paths, lily gardens", "from": [-3804, 61, -858], "to": [-3668, 132, -722]},
+    {"what": "road: east gate -> end of blumund_englassia_lubelius trail (-3686,-720)", "from": [-3691, 61, -795], "to": [-3663, 75, -717]},
+    {"what": "road: west gate -> head of sacred_mountain_trail (-3796,-850)", "from": [-3817, 61, -854], "to": [-3792, 75, -785]}
+  ],
+  "job_ids": ["j20261124-003739-317", "j20261124-003803-327", "j20261124-003804-328"],
+  "removed": [{"job": "j20261124-003116-167", "status": "REMOVED", "why": "v1 had transept walls closing the nave and the apse touching the Holy Temple steps; undone with j20261124-003722-310 and replaced by v2"}, {"jobs": ["j20261124-003627-285", "j20261124-003629-286"], "why": "first road links partly reverted by that undo; re-laid as -327/-328"}],
+  "programs": ["world/build/programs/lubelius/gen_lubelius.py", "world/build/programs/lubelius/lubelius_precinct.json", "world/build/programs/lubelius/road_east.json", "world/build/programs/lubelius/road_west.json"],
+  "sources": [
+    {"url": "https://gcnovels.jp/reading/slime6.htm", "what": "Official LN vol. 6 sample: Western Holy Church HQ in Lubelius; 'past the HQ grounds, straight ahead is the Holy Temple' (Pontifical office inside); a cathedral full of spirit power; leaving it, a mountain path with stone stairs leads to the summit 'Inner Sanctum' shrine, smaller than the cathedral but far more splendid."},
+    {"url": "https://www.ten-sura.com/map", "what": "Official guide: Lubelius = holy land and headquarters of the Western Church (sites.tsv MAP, E53)."},
+    {"url": "C:/ttl/r2-handover/05-canonlocaties/Lubelius-en-canonstudie/canon-additions-r2/README.md", "what": "Handover: separate outer cathedral precinct from the higher Inner Sanctum; walkable stone route needed."}
+  ],
+  "literal": "LN: HQ grounds -> Holy Temple straight ahead (with Pontifical office); a cathedral; then stone-stair mountain path up to a smaller, more splendid summit shrine. No colours, sizes or plans given.",
+  "interpretation": "One processional east-west axis (world z -790): east gate (white pylons, gold lintel) -> HQ square between two three-storey Church HQ wings -> great white cathedral (calcite/quartz, slate roofs, blue lancets, rose window, columns with gold capitals, pews, blue/white aisle carpet, gilded altar) -> domed Holy Temple (Pontifical office: shelves, blue carpet) -> west gate -> paved link to the worldgen Sacred Mountain trail. White/gold/blue palette and all dimensions are our Minecraft-scale interpretation. 'Lune' city name not used. No Hinata, Seven, Luminous, Laplace or later meeting staged.",
+  "checks": {
+    "walkable_in_out": "walk.py: Blumund trail end -> east gate -> square -> cathedral portal -> nave -> transept -> south door -> path round the apse -> Holy Temple -> west gate -> trail head: 318 steps, 0 blocked; then the whole worldgen sacred trail to the stair tower: 418 steps, 0 blocked",
+    "no_floating": "foundations from y61; lint items are flowers on terrain and hanging chandeliers",
+    "roads_water_kept": "both worldgen roads kept and joined; natural lava pool at ~(-3668,~67,-733) and a sinkhole at ~(-3771,-760) left untouched outside the build",
+    "lerfing_or_paulzero": "none"
+  },
+  "ref_images": ["world/build/refs/lubelius/preview_iso_v1.png", "world/build/refs/lubelius/preview_top_v2.png"],
+  "after_render": "world/build/refs/lubelius/after_heightmap.png"
+}

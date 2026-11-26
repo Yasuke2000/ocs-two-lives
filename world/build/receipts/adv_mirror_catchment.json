@@ -1,0 +1,132 @@
+{
+ "id": "mirror_catchment",
+ "title": "Mirror Catchment",
+ "status": "BUILT",
+ "note": "host biome minecraft:plains road 50m; trail 34 blocks",
+ "anchor_xyz": [
+  -3563,
+  70,
+  -357
+ ],
+ "rotation": "S",
+ "habitat_contract": "open_dry",
+ "entrance_xyz": [
+  -3551,
+  70,
+  -335
+ ],
+ "jobs": [
+  "j20261124-003110-162",
+  "j20261124-003113-164",
+  "j20261124-003114-165",
+  "j20261124-003621-279"
+ ],
+ "trail_len": 34,
+ "junction_signs": [
+  [
+   -3550,
+   72,
+   -301
+  ],
+  [
+   -3552,
+   72,
+   -301
+  ],
+  [
+   -3549,
+   72,
+   -301
+  ],
+  [
+   -3553,
+   72,
+   -301
+  ]
+ ],
+ "lectern_book_xyz": [
+  -3552,
+  71,
+  -337
+ ],
+ "rumor": "“Go where the hills are upside down. The crack will be beneath them.”",
+ "rumor_speaker": "Rain-gauge attendant who claims reflection shows which sky ditch is leaking",
+ "clue": "Pebble target shifts in a lens and aligns toward a cracked model, not near the living catchment.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     -3551,
+     -335
+    ],
+    "top": 70,
+    "ground_out": 70,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -3551,
+     -357
+    ],
+    "top": 70,
+    "ground_out": 70,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     -3551,
+     -335
+    ],
+    "top": 70,
+    "ground_out": 70,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -3551,
+     -357
+    ],
+    "top": 70,
+    "ground_out": 70,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-003621-279"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "hay_bale",
+   "job": "j20261124-003621-279"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-003621-279"
+  }
+ ],
+ "programs": "world/build/programs/adventures/mirror_catchment_*.json",
+ "after_render": "build\\forge\\region\\heightmap_-3593_-387_-3503_-297.png",
+ "habitat_fit": {
+  "biome_raster": "tensura:desert_of_death",
+  "ocean_dist_blocks_raster": 124,
+  "water_dist_blocks_raster": 124,
+  "road_dist_m": 50,
+  "compromises": []
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

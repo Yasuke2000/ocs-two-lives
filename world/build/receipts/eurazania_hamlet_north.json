@@ -1,0 +1,50 @@
+{
+ "id": "eurazania_hamlet_north",
+ "title": "Beastfolk hamlet on the eurazania_road north of Laura",
+ "status": "EXTRA",
+ "anchor_xyz": [
+  1478,
+  64,
+  1412
+ ],
+ "boxes_placed": [
+  {
+   "what": "4 mossy-cobble/hay-thatch houses around a well, orchard trees; short dirt path to eurazania_road",
+   "from": [
+    1456,
+    54,
+    1390
+   ],
+   "to": [
+    1500,
+    100,
+    1434
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-004526-433",
+  "j20261124-004534-434",
+  "j20261124-005336-512"
+ ],
+ "sources": [
+  {
+   "url": "owner instruction (coordinator message, 24/11/2026)",
+   "what": "add fitting extras in the region"
+  }
+ ],
+ "literal": "none (not a canon location)",
+ "interpretation": "EXTRA: our interpretation (no primary source); placed sparse, away from canon sites, per owner instruction 24/11/2026. First placement (job j20261124-004442-426, centre 1460,1420) put a house on the eurazania_road; it was UNDONE (job j20261124-004501-432) and rebuilt 18 blocks NE with road avoidance.",
+ "checks": {
+  "walkable_in_out": "path to road",
+  "no_floating": "foundations to ground",
+  "roads_water_kept": "road clear after undo/rebuild"
+ },
+ "ref_images": [],
+ "after_render": null,
+ "programs": [
+  "world/build/programs/extras/eurazania_hamlet_north.json",
+  "world/build/programs/extras/hamlet_north_path.json",
+  "world/build/programs/extras/cleanup_hamlets.json"
+ ]
+}

@@ -1,38 +1,31 @@
 {
-  "type": "minecraft:flat_cache",
-  "argument": {
-    "type": "minecraft:cache_2d",
+  "outside": {
     "argument": {
-      "type": "ttl:design_offset",
-      "outside": {
-        "type": "minecraft:add",
+      "argument": {
         "argument1": {
-          "type": "minecraft:mul",
           "argument1": {
             "type": "minecraft:blend_offset"
           },
           "argument2": {
-            "type": "minecraft:add",
             "argument1": 1.0,
             "argument2": {
-              "type": "minecraft:mul",
               "argument1": -1.0,
               "argument2": {
-                "type": "minecraft:cache_once",
                 "argument": {
                   "type": "minecraft:blend_alpha"
-                }
-              }
-            }
-          }
+                },
+                "type": "minecraft:cache_once"
+              },
+              "type": "minecraft:mul"
+            },
+            "type": "minecraft:add"
+          },
+          "type": "minecraft:mul"
         },
         "argument2": {
-          "type": "minecraft:mul",
           "argument1": {
-            "type": "minecraft:add",
             "argument1": -0.5037500262260437,
             "argument2": {
-              "type": "minecraft:spline",
               "spline": {
                 "coordinate": "minecraft:overworld/continents",
                 "points": [
@@ -1510,18 +1503,24 @@
                     }
                   }
                 ]
-              }
-            }
+              },
+              "type": "minecraft:spline"
+            },
+            "type": "minecraft:add"
           },
           "argument2": {
-            "type": "minecraft:cache_once",
             "argument": {
               "type": "minecraft:blend_alpha"
-            }
-          }
-        }
+            },
+            "type": "minecraft:cache_once"
+          },
+          "type": "minecraft:mul"
+        },
+        "type": "minecraft:add"
       },
-      "bias": 0.0
-    }
-  }
+      "type": "minecraft:cache_2d"
+    },
+    "type": "minecraft:flat_cache"
+  },
+  "type": "ttl:design_offset"
 }

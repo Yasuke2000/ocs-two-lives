@@ -1,0 +1,105 @@
+{
+ "id": "lantern_coast_station",
+ "title": "Lantern Coast Station",
+ "status": "BUILT",
+ "note": "host biome minecraft:old_growth_birch_forest road 24m; trail 20 blocks",
+ "anchor_xyz": [
+  -441,
+  63,
+  1285
+ ],
+ "rotation": "S",
+ "habitat_contract": "coast_highbank",
+ "entrance_xyz": [
+  -430,
+  63,
+  1307
+ ],
+ "jobs": [
+  "j20261124-003558-264",
+  "j20261124-003600-265",
+  "j20261124-003601-267"
+ ],
+ "trail_len": 20,
+ "junction_signs": [
+  [
+   -419,
+   64,
+   1317
+  ],
+  [
+   -419,
+   64,
+   1315
+  ]
+ ],
+ "lectern_book_xyz": [
+  -431,
+  64,
+  1305
+ ],
+ "rumor": "“Take the light that blinks behind the bay.”",
+ "rumor_speaker": "Shore walker who tracks the wrong light",
+ "clue": "Reflective stone makes that blink; two fixed inland posts align above the tide.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     -430,
+     1307
+    ],
+    "top": 63,
+    "ground_out": 63,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -430,
+     1285
+    ],
+    "top": 63,
+    "ground_out": 63,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     -430,
+     1307
+    ],
+    "top": 63,
+    "ground_out": 63,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -430,
+     1285
+    ],
+    "top": 63,
+    "ground_out": 63,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [],
+ "programs": "world/build/programs/adventures/lantern_coast_station_*.json",
+ "after_render": "build\\forge\\region\\heightmap_-471_1255_-381_1345.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:old_growth_birch_forest",
+  "ocean_dist_blocks_raster": 60,
+  "water_dist_blocks_raster": 124,
+  "road_dist_m": 25,
+  "compromises": []
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

@@ -1,0 +1,1447 @@
+{
+ "_doc": [
+  "Static BlueMap markers of the own world's built locations (canon sites, extras, adventures), written into",
+  "pack/config/bluemap/maps/tensura.conf by tools/gen_map.py as the 'tensura-locations' marker set (it replaces the",
+  "anchors.toml landmarks there). First compiled by world/build/review/locations.py (24/11/2026), then hand-edited",
+  "(lore_west pass 3 region retags); edit this file, then run python tools/gen_map.py."
+ ],
+ "set": {
+  "id": "tensura-locations",
+  "label": "Tensura locations",
+  "toggleable": true,
+  "default_hidden": false,
+  "sorting": 2,
+  "comment_open": "# --- reviewer 24/11/2026: Tensura locations (review/locations.py) ---",
+  "comment_close": "# --- end Tensura locations ---"
+ },
+ "markers": [
+  {
+   "id": "canon-tempest",
+   "type": "poi",
+   "position": [
+    0,
+    70,
+    0
+   ],
+   "label": "Rimuru Village (Tempest, early) [BUILT]",
+   "detail": "<b>Rimuru Village (Tempest, early)</b><br>BUILT &middot; canon &middot; Jura<br>(0, 70, 0)<br><i>Handover base-world village (protected; reviewed, not edited)</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-wayfarers-camp",
+   "type": "poi",
+   "position": [
+    15,
+    72,
+    -985
+   ],
+   "label": "Wayfarers' camp on Jura's rim [BUILT-interpretation]",
+   "detail": "<b>Wayfarers&#x27; camp on Jura&#x27;s rim</b><br>BUILT-interpretation &middot; canon &middot; Jura<br>(15, 72, -985)<br><i>Two canvas tents, lit campfire ring, log benches, barrel, sign, path to the Tempest-Dwargon road.</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-sealed-cave",
+   "type": "poi",
+   "position": [
+    -118,
+    74,
+    -398
+   ],
+   "label": "Sealed Cave [BUILT]",
+   "detail": "<b>Sealed Cave</b><br>BUILT &middot; canon &middot; Jura<br>(-118, 74, -398)<br><i>Handover 3-piece carve stitched (88x88) and fitted into the hill by a rotation/offset search (&gt;=7 rock cover, mouth on flat ground at the...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-goblin-village",
+   "type": "poi",
+   "position": [
+    -530,
+    72,
+    -220
+   ],
+   "label": "Old goblin village [BUILT]",
+   "detail": "<b>Old goblin village</b><br>BUILT &middot; canon &middot; Jura<br>(-530, 72, -220)<br><i>Clearing (r26) in the dark forest with stumps; mod goblin_village oak pieces: chief&#x27;s hut (Rigurd&#x27;s old hut), 9 thatch tents, medical...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-treyni-shrine",
+   "type": "poi",
+   "position": [
+    500,
+    72,
+    600
+   ],
+   "label": "Treyni's shrine [BUILT-interpretation]",
+   "detail": "<b>Treyni&#x27;s shrine</b><br>BUILT-interpretation &middot; canon &middot; Jura<br>(500, 72, 600)<br><i>Original, small and inert: 8 mossy standing stones around a young flowering-azalea oak, moss/flower bed, stone lantern, sign. Not a Treyni...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-ogre-village-ruin",
+   "type": "poi",
+   "position": [
+    500,
+    105,
+    300
+   ],
+   "label": "Hidden ogre village [BUILT]",
+   "detail": "<b>Hidden ogre village</b><br>BUILT &middot; canon &middot; Jura<br>(500, 105, 300)<br><i>Our interpretation of a burned mountain-forest village: canopy burned away in a ~34-block clearing, charred snags (stripped dark oak,...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-dwargon",
+   "type": "poi",
+   "position": [
+    780,
+    151,
+    -1390
+   ],
+   "label": "Dwargon [BUILT]",
+   "detail": "<b>Dwargon</b><br>BUILT &middot; canon &middot; Dwargon<br>(780, 151, -1390)<br><i>Scale and layout are our interpretation: 53-wide gate facade in the south cliff (z=-1377) with 21x24 arch, two 12x13 towers to y203 with...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-dwargo",
+   "type": "poi",
+   "position": [
+    780,
+    151,
+    -1449
+   ],
+   "label": "Dwargo [BUILT]",
+   "detail": "<b>Dwargo</b><br>BUILT &middot; canon &middot; Dwargon<br>(780, 151, -1449)<br><i>Fountain plaza (mod dwarf_village_fountain) at the crossing of main and cross street inside the cavern; part of the dwargon build, not a...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-dwargon-throne",
+   "type": "poi",
+   "position": [
+    780,
+    151,
+    -1498
+   ],
+   "label": "Gazel's throne room [BUILT]",
+   "detail": "<b>Gazel&#x27;s throne room</b><br>BUILT &middot; canon &middot; Dwargon<br>(780, 151, -1498)<br><i>23x21 hall with purpur tile floor in a darker grid, polished deepslate pillars with red banners, red carpet, stepped dais, gold/quartz...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-kaijin-smithy",
+   "type": "poi",
+   "position": [
+    765,
+    151,
+    -1467
+   ],
+   "label": "Kaijin's smithy [BUILT]",
+   "detail": "<b>Kaijin&#x27;s smithy</b><br>BUILT &middot; canon &middot; Dwargon<br>(765, 151, -1467)<br><i>Mod dwarf_smithy_1 placed near the map anchor (768,-1474) with a street sign &#x27;Kaijin&#x27;s former workshop (moved to the Jura forest)&#x27;. No...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-dwarf-village",
+   "type": "poi",
+   "position": [
+    1000,
+    72,
+    -1030
+   ],
+   "label": "Dwarf village on the road to Dwargon [BUILT-interpretation]",
+   "detail": "<b>Dwarf village on the road to Dwargon</b><br>BUILT-interpretation &middot; canon &middot; Dwargon<br>(1000, 72, -1030)<br><i>Small hamlet from mod dwarf_village pieces (2 large + 3 small houses, smithy, shepherd, guard house, library, butcher, 2 market stalls,...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-dwarven-arena",
+   "type": "poi",
+   "position": [
+    782,
+    123,
+    -1445
+   ],
+   "label": "Dwarven Arena [BUILT-interpretation]",
+   "detail": "<b>Dwarven Arena</b><br>BUILT-interpretation &middot; canon &middot; Dwargon<br>(782, 123, -1445)<br><i>Mod dwarf_arena.nbt placed whole under the city floor (y120-146); its black-glass filler replaced by stone; west entrance opened and...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-dragons-nest",
+   "type": "poi",
+   "position": [
+    596,
+    272,
+    -1908
+   ],
+   "label": "Dragon's Nest [BUILT-interpretation]",
+   "detail": "<b>Dragon&#x27;s Nest</b><br>BUILT-interpretation &middot; canon &middot; Dwargon<br>(596, 272, -1908)<br><i>Empty roost on the flat worldgen peak plate: branch-and-stone nest rim (r11), scorched floor (blackstone/basalt), old bone arch, ~20 rock...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-ameld-source",
+   "type": "poi",
+   "position": [
+    200,
+    82,
+    -1240
+   ],
+   "label": "Great Ameld River source [BUILT-interpretation]",
+   "detail": "<b>Great Ameld River source</b><br>BUILT-interpretation &middot; canon &middot; Dwargon<br>(200, 82, -1240)<br><i>Rock-fringed spring pool with gravel bed, cairn and sign.</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-ameld-mouth",
+   "type": "poi",
+   "position": [
+    2161,
+    62,
+    1205
+   ],
+   "label": "Great Ameld River mouth [BUILT-interpretation]",
+   "detail": "<b>Great Ameld River mouth</b><br>BUILT-interpretation &middot; canon &middot; Milim&#x27;s Domain<br>(2161, 62, 1205)<br><i>Small spruce jetty with posts and lantern, barrel, cairn, sign on the nearest shore.</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-lake-siss",
+   "type": "poi",
+   "position": [
+    1105,
+    66,
+    -222
+   ],
+   "label": "Lake Siss [BUILT-interpretation]",
+   "detail": "<b>Lake Siss</b><br>BUILT-interpretation &middot; canon &middot; Lake Siss marsh<br>(1105, 66, -222)<br><i>Jetty with stilts and a lookout post, drying frames, sign on the nearest (north) shore.</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-lizardmen-village",
+   "type": "poi",
+   "position": [
+    1100,
+    66,
+    265
+   ],
+   "label": "Lizardmen's stilt village [BUILT]",
+   "detail": "<b>Lizardmen&#x27;s stilt village</b><br>BUILT &middot; canon &middot; Lake Siss marsh<br>(1100, 66, 265)<br><i>Our stilt village over the 1-deep marsh pond: oak slab boardwalks at y66 on stripped-log stilts with lantern posts, central meeting...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-lizardmen-caverns",
+   "type": "poi",
+   "position": [
+    1300,
+    71,
+    507
+   ],
+   "label": "Lizardmen's caverns [BUILT]",
+   "detail": "<b>Lizardmen&#x27;s caverns</b><br>BUILT &middot; canon &middot; Lake Siss marsh<br>(1300, 71, 507)<br><i>Natural sinkhole (1298,70,463) leads into our dripstone/calcite/packed-mud gallery (y71) with 6 mod rooms opening onto it: throne room...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-orc-camp",
+   "type": "poi",
+   "position": [
+    1750,
+    69,
+    550
+   ],
+   "label": "Orc War battlefield [BUILT-interpretation]",
+   "detail": "<b>Orc War battlefield</b><br>BUILT-interpretation &middot; canon &middot; Lake Siss marsh<br>(1750, 69, 550)<br><i>Recently abandoned small bivouac by the trail: 3 mod orc tents, log pile, two cold fire rings, trampled ground, 4 crude warning stakes. No...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-blumund",
+   "type": "poi",
+   "position": [
+    -1500,
+    65,
+    -620
+   ],
+   "label": "Blumund [BUILT-interpretation]",
+   "detail": "<b>Blumund</b><br>BUILT-interpretation &middot; canon &middot; Blumund<br>(-1500, 65, -620)<br><i>Our interpretation of a modest town: cobbled market square with well and notice board at the road junction, half-timber Free Guild branch...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-ballachia",
+   "type": "poi",
+   "position": [
+    -2455,
+    72,
+    -460
+   ],
+   "label": "Ballachia [BUILT-interpretation]",
+   "detail": "<b>Ballachia</b><br>BUILT-interpretation &middot; canon &middot; Englassia<br>(-2455, 72, -460)<br><i>The handover&#x27;s three original structures arranged as a roadside traveller court; no cast, no cages. Small by design.</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-englassia",
+   "type": "poi",
+   "position": [
+    -2900,
+    76,
+    -550
+   ],
+   "label": "Englassia [BUILT]",
+   "detail": "<b>Englassia</b><br>BUILT &middot; canon &middot; Englassia<br>(-2900, 76, -550)<br><i>Guild = handover design (timber-framed hall, grey tile roofs, west portico) placed as authored. Around it our own capital district at...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-marris",
+   "type": "poi",
+   "position": [
+    -2116,
+    67,
+    -1498
+   ],
+   "label": "Marris [BUILT]",
+   "detail": "<b>Marris</b><br>BUILT &middot; canon &middot; Falmuth<br>(-2116, 67, -1498)<br><i>Scale and exterior are ours: a walled European castle town on the flat R2 plate (town wall 124x100 with 8 towers and 3 gatehouses W/E/S;...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-siltrosso",
+   "type": "poi",
+   "position": [
+    -2434,
+    65,
+    -1508
+   ],
+   "label": "Siltrosso [BUILT-interpretation]",
+   "detail": "<b>Siltrosso</b><br>BUILT-interpretation &middot; canon &middot; Falmuth<br>(-2434, 65, -1508)<br><i>Warm Mediterranean-merchant look (sandstone/terracotta stucco, brick roofs) is ours, chosen to set it apart from Falmuth. Counting house...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-lubelius",
+   "type": "poi",
+   "position": [
+    -3736,
+    68,
+    -790
+   ],
+   "label": "Holy City Lubelius [BUILT-interpretation]",
+   "detail": "<b>Holy City Lubelius</b><br>BUILT-interpretation &middot; canon &middot; Lubelius<br>(-3736, 68, -790)<br><i>One processional east-west axis (world z -790): east gate (white pylons, gold lintel) -&gt; HQ square between two three-storey Church HQ...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-sacred-mountain",
+   "type": "poi",
+   "position": [
+    -4372,
+    264,
+    -882
+   ],
+   "label": "Sacred Mountain [BUILT-interpretation]",
+   "detail": "<b>Sacred Mountain</b><br>BUILT-interpretation &middot; canon &middot; Lubelius<br>(-4372, 264, -882)<br><i>A solitary jagged rock peak (anime look) with a white temple complex on the summit: gate pylons, domed main temple, the sealed court with the Inner Sanctum; the pilgrims' stone stair climbs the east ridge and five switchbacks from the trail end (sacred_mountain_v2, 25/11/2026).</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-coleus",
+   "type": "poi",
+   "position": [
+    -3520,
+    69,
+    -860
+   ],
+   "label": "Coleus [BUILT-interpretation]",
+   "detail": "<b>Coleus</b><br>BUILT-interpretation &middot; canon &middot; Coleus<br>(-3520, 69, -860)<br><i>Only a walled desert border/caravan post: no palace, no OVA events, no Violet. Desert cues (sandstone, mud brick, palms) follow the OVA...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-heaven-tower",
+   "type": "poi",
+   "position": [
+    -4200,
+    73,
+    -200
+   ],
+   "label": "Heaven Tower [BUILT-interpretation]",
+   "detail": "<b>Heaven Tower</b><br>BUILT-interpretation &middot; canon &middot; Lubelius<br>(-4200, 73, -200)<br><i>Sandstone profile, steps and a closed opening frame are our design; door sealed (no open gate, no transfer, no damage, no NPCs).</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-morgdahl",
+   "type": "poi",
+   "position": [
+    -3200,
+    72,
+    330
+   ],
+   "label": "Morgdahl [BUILT-interpretation]",
+   "detail": "<b>Morgdahl</b><br>BUILT-interpretation &middot; canon &middot; Morgdahl<br>(-3200, 72, 330)<br><i>Windmill with sails, granary hall, two farm plots, two houses; no ruler or national claims.</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-raja",
+   "type": "poi",
+   "position": [
+    -2850,
+    74,
+    360
+   ],
+   "label": "Raja [BUILT-interpretation]",
+   "detail": "<b>Raja</b><br>BUILT-interpretation &middot; canon &middot; Raja<br>(-2850, 74, 360)<br><i>Ordinary working mining town only: timber headframe over a ladder shaft to a small ore gallery with rail, smithy (blast furnace/anvil),...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-nostraille",
+   "type": "poi",
+   "position": [
+    -2550,
+    76,
+    330
+   ],
+   "label": "Nostraille [BUILT-interpretation]",
+   "detail": "<b>Nostraille</b><br>BUILT-interpretation &middot; canon &middot; Nostraille<br>(-2550, 76, 330)<br><i>Wool market hall (looms, wool bales), sheep pen, three houses; a project proposal, not canon industry.</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-yuzalgh",
+   "type": "poi",
+   "position": [
+    -2350,
+    76,
+    300
+   ],
+   "label": "Yuzalgh [EXTRA]",
+   "detail": "<b>Yuzalgh</b><br>EXTRA &middot; canon &middot; Yuzalgh<br>(-2350, 76, 300)<br><i>Generic settlement near a held reserve pin; the canon name is NOT claimed (sites.tsv: hold_unreviewed_primary). Three houses, well and a...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-yggdonia",
+   "type": "poi",
+   "position": [
+    -2150,
+    76,
+    -80
+   ],
+   "label": "Yggdonia [EXTRA]",
+   "detail": "<b>Yggdonia</b><br>EXTRA &middot; canon &middot; Yggdonia<br>(-2150, 76, -80)<br><i>Generic settlement near a held reserve pin; the canon name is NOT claimed (sites.tsv: hold_unreviewed_primary). Watchtower, well, houses;...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-filtwood",
+   "type": "poi",
+   "position": [
+    -1112,
+    68,
+    2152
+   ],
+   "label": "Filtwood [EXTRA]",
+   "detail": "<b>Filtwood</b><br>EXTRA &middot; canon &middot; Ulgracia<br>(-1112, 68, 2152)<br><i>Generic settlement near a held reserve pin; the canon name is NOT claimed (sites.tsv: hold_unreviewed_primary). Our interpretation (no...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-ghastone",
+   "type": "poi",
+   "position": [
+    -3200,
+    73,
+    -300
+   ],
+   "label": "Ghastone [EXTRA]",
+   "detail": "<b>Ghastone</b><br>EXTRA &middot; canon &middot; Englassia<br>(-3200, 73, -300)<br><i>Generic settlement near a held reserve pin; the canon name is NOT claimed (sites.tsv: hold_unreviewed_primary). Mud-brick caravanserai...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-rostia",
+   "type": "poi",
+   "position": [
+    -2780,
+    72,
+    200
+   ],
+   "label": "Rostia [EXTRA]",
+   "detail": "<b>Rostia</b><br>EXTRA &middot; canon &middot; Raja<br>(-2780, 72, 200)<br><i>Generic settlement near a held reserve pin; the canon name is NOT claimed (sites.tsv: pin_no_capital). Stone manor hall with side tower...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-sainte-malukshure",
+   "type": "poi",
+   "position": [
+    -2427,
+    64,
+    1651
+   ],
+   "label": "Sainte-Malukshure (harbour) [BUILT-interpretation]",
+   "detail": "<b>Sainte-Malukshure</b><br>BUILT-interpretation &middot; harbour town &middot; Fulbrosia<br>(-2427, 64, 1651)<br><i>Modest early-era port on the west coast: quay, pier, boats, harbour office, warehouses, houses, lighthouse; trail from the Sarion hub. Layout and styling are ours; later side-story events not built.</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-waystation-sainte-old",
+   "type": "poi",
+   "position": [
+    112,
+    64,
+    1980
+   ],
+   "label": "Waystation (unnamed) [EXTRA]",
+   "detail": "<b>Waystation</b><br>EXTRA &middot; our interpretation<br>(112, 64, 1980)<br><i>Former inland trading post; the name Sainte-Malukshure moved to the harbour at (-2427, 64, 1651).</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-ulgr-nature-park",
+   "type": "poi",
+   "position": [
+    -743,
+    111,
+    2250
+   ],
+   "label": "Galut / Ulgr Nature Park [BUILT-interpretation]",
+   "detail": "<b>Galut / Ulgr Nature Park</b><br>BUILT-interpretation &middot; canon &middot; Ulgracia<br>(-743, 111, 2250)<br><i>Remeasured on this save: the site is a flat grass/birch park at ground Y110, so the handover origin (-751,111,2240) fits as designed...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-elmine",
+   "type": "poi",
+   "position": [
+    -1478,
+    113,
+    1618
+   ],
+   "label": "Elmine [BUILT-interpretation]",
+   "detail": "<b>Elmine</b><br>BUILT-interpretation &middot; canon &middot; Sarion<br>(-1478, 113, 1618)<br><i>Capital of the Sorcerous Dynasty of Sarion, built into the Divine Tree (owner reference image): white twisting root trunk, dome canopy to y 242 (~138 across), roots over four rock terraces with elven houses and pavilions, shrine in the trunk foot, lake and bridge in front. Scale and layout are ours; no later-story events.</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-southern-tunnel-ne",
+   "type": "poi",
+   "position": [
+    -822,
+    73,
+    870
+   ],
+   "label": "Southern Royal Road tunnel, Tempest portal [EXTRA]",
+   "detail": "<b>Southern Royal Road tunnel</b><br>EXTRA &middot; owner request 24/11/2026<br>(-822, 73, 870) to (-1074, 74, 1122), 340 blocks<br><i>The Tempest-Sarion road runs under the ridge so the Tengu of Khusha never find it; the old trail over the pass has grown over.</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-southern-tunnel-sw",
+   "type": "poi",
+   "position": [
+    -1074,
+    74,
+    1122
+   ],
+   "label": "Southern Royal Road tunnel, Sarion portal [EXTRA]",
+   "detail": "<b>Southern Royal Road tunnel</b><br>EXTRA &middot; owner request 24/11/2026<br>Sarion end; see the Tempest portal at (-822, 73, 870).",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-jia",
+   "type": "poi",
+   "position": [
+    202,
+    235,
+    2450
+   ],
+   "label": "Jia [BUILT-interpretation]",
+   "detail": "<b>Jia</b><br>BUILT-interpretation &middot; canon &middot; Fulbrosia<br>(202, 235, 2450)<br><i>The jia site is a flat snowy plateau at Y234/235 in high mountains; the handover Fulbrosia design fits it exactly (floor Y235 on Y234...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-laura",
+   "type": "poi",
+   "position": [
+    1340,
+    108,
+    1180
+   ],
+   "label": "Laura [BUILT-interpretation]",
+   "detail": "<b>Laura</b><br>BUILT-interpretation &middot; canon &middot; Eurazania<br>(1340, 108, 1180)<br><i>Carrion&#x27;s terraced palace at the foot of the sacred massif&#x27;s needle cliffs, the waterfall cleft behind it, a straight sandy road through the village; architecture after the anime, our interpretation (laura_v3, 25/11/2026).</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-laura-quarter",
+   "type": "poi",
+   "position": [
+    1321,
+    71,
+    1309
+   ],
+   "label": "Laura city quarter [BUILT-interpretation]",
+   "detail": "<b>Laura city quarter</b><br>BUILT-interpretation &middot; canon &middot; Eurazania<br>(1321, 71, 1309)<br><i>The town at the palace&#x27;s foot on the gate road: market plaza with a fountain and six stalls, the warriors&#x27; hall, the training arena and 11 houses in the palace&#x27;s sandstone and terracotta; our interpretation (laura_quarter, 26/11/2026).</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-laura-inn",
+   "type": "poi",
+   "position": [
+    1325,
+    77,
+    1380
+   ],
+   "label": "The Golden Fang, Laura's inn [BUILT-interpretation]",
+   "detail": "<b>The Golden Fang</b><br>BUILT-interpretation &middot; canon &middot; Eurazania<br>(1325, 77, 1380)<br><i>Laura&#x27;s inn in the city quarter: the first Row B house on the upper terrace, converted 26/11/2026 (taproom with a hearth, bar counter and kegs, two guest rooms upstairs; door on the porch off the Middle Walk); our interpretation (laura_inn).</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-laura-farm-village",
+   "type": "poi",
+   "position": [
+    1505,
+    64,
+    1548
+   ],
+   "label": "Farm village (the first Laura town) [EXTRA]",
+   "detail": "<b>Farm village</b><br>EXTRA &middot; our interpretation<br>(1505, 64, 1548)<br><i>The first Laura town, kept as an unnamed farm village when the palace moved to the massif (laura_v2, 25/11/2026).</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-forgotten-dragon-city",
+   "type": "poi",
+   "position": [
+    2650,
+    69,
+    800
+   ],
+   "label": "City of the Forgotten Dragon [BUILT-interpretation]",
+   "detail": "<b>City of the Forgotten Dragon</b><br>BUILT-interpretation &middot; canon &middot; Milim&#x27;s Domain<br>(2650, 69, 800)<br><i>Temple precinct, materials (white quartz colonnade, dragon-red roof), houses and training ring are ours; no walls or palace (not a...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-clayman-castle",
+   "type": "poi",
+   "position": [
+    3128,
+    70,
+    -596
+   ],
+   "label": "Clayman's Castle [BUILT]",
+   "detail": "<b>Clayman&#x27;s Castle</b><br>BUILT &middot; canon &middot; Jistav<br>(3128, 70, -596)<br><i>Exterior form is ours (the official stills we could fetch show no castle exterior): a dark gothic deepslate castle with spires in a...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-amrita",
+   "type": "poi",
+   "position": [
+    3128,
+    41,
+    -598
+   ],
+   "label": "Amrita [BUILT-interpretation]",
+   "detail": "<b>Amrita</b><br>BUILT-interpretation &middot; canon &middot; Jistav<br>(3128, 41, -598)<br><i>Hidden presence only, per action hold_standalone_label_and_access: a sealed ruin layer under the castle; layout, depth and materials are...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-nasca",
+   "type": "poi",
+   "position": [
+    3200,
+    70,
+    -1795
+   ],
+   "label": "Nasca [BUILT-interpretation]",
+   "detail": "<b>Nasca</b><br>BUILT-interpretation &middot; canon &middot; Eastern Empire<br>(3200, 70, -1795)<br><i>Per prewar_context_only: a modest frontier outpost, not a capital; all architecture ours. No Emperor/war/conquest. Scale ours.</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-great-holy-mountain",
+   "type": "poi",
+   "position": [
+    3368,
+    243,
+    -1366
+   ],
+   "label": "Great Holy Mountain [BUILT-interpretation]",
+   "detail": "<b>Great Holy Mountain</b><br>BUILT-interpretation &middot; canon &middot; Eastern Empire<br>(3368, 243, -1366)<br><i>Per keep_topographic_interpretation the mountain itself is the landmark; we only added a modest summit shrine with a sacred flame...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-el-dorado",
+   "type": "poi",
+   "position": [
+    -4940,
+    71,
+    3164
+   ],
+   "label": "Golden City of El Dorado [BUILT-interpretation]",
+   "detail": "<b>Golden City of El Dorado</b><br>BUILT-interpretation &middot; canon &middot; El Dorado<br>(-4940, 71, 3164)<br><i>Kept modest: white/gold seat court, not a golden city; no ritual, no Shizu, no visitors.</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-frost-palace",
+   "type": "poi",
+   "position": [
+    -2736,
+    102,
+    -3955
+   ],
+   "label": "Frost Palace [BUILT-interpretation]",
+   "detail": "<b>Frost Palace</b><br>BUILT-interpretation &middot; canon &middot; Ice Continent<br>(-2736, 102, -3955)<br><i>Exterior landmark only (frozen_inland_no_visit): no door, no interior, no Walpurgis or entourage. Architecture is ours.</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-blumund-road",
+   "type": "poi",
+   "position": [
+    -1340,
+    65,
+    -520
+   ],
+   "label": "Blumund road camp at Jura's edge [BUILT-interpretation]",
+   "detail": "<b>Blumund road camp at Jura&#x27;s edge</b><br>BUILT-interpretation &middot; canon &middot; Blumund<br>(-1340, 65, -520)<br><i>Red canvas tent, trade counters, barrel, hay, lit fire ring, sign, off the road edge.</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-englassia-road",
+   "type": "poi",
+   "position": [
+    -2650,
+    73,
+    -520
+   ],
+   "label": "Englassia road post [BUILT-interpretation]",
+   "detail": "<b>Englassia road post</b><br>BUILT-interpretation &middot; canon &middot; Englassia<br>(-2650, 73, -520)<br><i>Small open shelter on the new Englassia-Ballachia link; no sovereignty claim.</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-old-well",
+   "type": "poi",
+   "position": [
+    -1000,
+    74,
+    -340
+   ],
+   "label": "The old well on the Blumund road [BUILT-interpretation]",
+   "detail": "<b>The old well on the Blumund road</b><br>BUILT-interpretation &middot; canon &middot; Jura<br>(-1000, 74, -340)<br><i>Covered cobblestone well with water, roof on posts, chain, cauldron trough, log bench, sign.</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "canon-rookie-camp",
+   "type": "poi",
+   "position": [
+    -120,
+    72,
+    -560
+   ],
+   "label": "The abandoned rookie camp [BUILT-interpretation]",
+   "detail": "<b>The abandoned rookie camp</b><br>BUILT-interpretation &middot; canon &middot; Jura<br>(-120, 72, -560)<br><i>Abandoned beginners&#x27; camp: one tent, one collapsed canvas, cold fire, chest with bread/torches/paper, cobweb, sign. No bodies, no attack...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-fledgling-vampire-cave",
+   "type": "poi",
+   "position": [
+    499,
+    80,
+    97
+   ],
+   "label": "Fledgling Vampire Cave [BUILT]",
+   "detail": "<b>Fledgling Vampire Cave</b><br>BUILT &middot; adventure &middot; Jura<br>(499, 80, 97)<br><i>Base-world placement (protected; reviewed, not edited)</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-blade-bear-cave",
+   "type": "poi",
+   "position": [
+    -1623,
+    85,
+    1730
+   ],
+   "label": "Blade Bear Cave [BUILT]",
+   "detail": "<b>Blade Bear Cave</b><br>BUILT &middot; adventure &middot; Sarion<br>(-1623, 85, 1730)<br><i>Base-world placement (protected; reviewed, not edited)</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-bell-slate-crevice",
+   "type": "poi",
+   "position": [
+    3259,
+    62,
+    -29
+   ],
+   "label": "Bell-Slate Crevice [BUILT]",
+   "detail": "<b>Bell-Slate Crevice</b><br>BUILT &middot; adventure &middot; Jistav<br>(3259, 62, -29)<br><i>host biome minecraft:wooded_badlands road 176m; trail 227 blocks | flat host minecraft:plains (no real rock/ridge/slope; building provides...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-quartz-adit",
+   "type": "poi",
+   "position": [
+    3659,
+    64,
+    241
+   ],
+   "label": "The Blind Quartz Adit [BUILT]",
+   "detail": "<b>The Blind Quartz Adit</b><br>BUILT &middot; adventure &middot; Jistav<br>(3659, 64, 241)<br><i>host biome minecraft:wooded_badlands road 657m; trail 540 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-rooffall-quarry",
+   "type": "poi",
+   "position": [
+    351,
+    64,
+    2741
+   ],
+   "label": "Overhang Quarry [BUILT]",
+   "detail": "<b>Overhang Quarry</b><br>BUILT &middot; adventure &middot; Fulbrosia<br>(351, 64, 2741)<br><i>host biome minecraft:windswept_hills road 397m; trail 130 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-knotwheel-platforms",
+   "type": "poi",
+   "position": [
+    -2026,
+    78,
+    -190
+   ],
+   "label": "Knotwheel Platforms [BUILT]",
+   "detail": "<b>Knotwheel Platforms</b><br>BUILT &middot; adventure &middot; Yggdonia<br>(-2026, 78, -190)<br><i>Base-world placement (protected; reviewed, not edited)</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-six-waymark-walk",
+   "type": "poi",
+   "position": [
+    -757,
+    70,
+    823
+   ],
+   "label": "Six Waymarks [BUILT]",
+   "detail": "<b>Six Waymarks</b><br>BUILT &middot; adventure &middot; Jura<br>(-757, 70, 823)<br><i>host biome minecraft:forest road 29m; trail 23 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-split-oak-nursery",
+   "type": "poi",
+   "position": [
+    -727,
+    66,
+    -445
+   ],
+   "label": "Split-Oak Nursery [BUILT]",
+   "detail": "<b>Split-Oak Nursery</b><br>BUILT &middot; adventure &middot; Jura<br>(-727, 66, -445)<br><i>host biome minecraft:forest road 30m; trail 16 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-pressed-leaf-shelter",
+   "type": "poi",
+   "position": [
+    -669,
+    63,
+    1493
+   ],
+   "label": "Pressed Leaf Shelter [BUILT]",
+   "detail": "<b>Pressed Leaf Shelter</b><br>BUILT &middot; adventure &middot; Ulgracia<br>(-669, 63, 1493)<br><i>host biome minecraft:old_growth_birch_forest road 24m; trail 19 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-root-culvert",
+   "type": "poi",
+   "position": [
+    -1305,
+    74,
+    1811
+   ],
+   "label": "Root Culvert [BUILT]",
+   "detail": "<b>Root Culvert</b><br>BUILT &middot; adventure &middot; Sarion<br>(-1305, 74, 1811)<br><i>host biome minecraft:old_growth_birch_forest road 31m; trail 26 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-reedpipe-house",
+   "type": "poi",
+   "position": [
+    -3235,
+    76,
+    -3
+   ],
+   "label": "Reedpipe House [BUILT]",
+   "detail": "<b>Reedpipe House</b><br>BUILT &middot; adventure &middot; Englassia<br>(-3235, 76, -3)<br><i>host biome minecraft:plains road 60m; trail 46 blocks | water ~64 blocks away</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-silt-gate-chamber",
+   "type": "poi",
+   "position": [
+    -3185,
+    76,
+    -707
+   ],
+   "label": "Silt Gate Chamber [BUILT]",
+   "detail": "<b>Silt Gate Chamber</b><br>BUILT &middot; adventure &middot; Englassia<br>(-3185, 76, -707)<br><i>host biome minecraft:plains road 65m; trail 104 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-stilt-message-path",
+   "type": "poi",
+   "position": [
+    3157,
+    70,
+    -886
+   ],
+   "label": "Stilt Message Path [BUILT]",
+   "detail": "<b>Stilt Message Path</b><br>BUILT &middot; adventure &middot; Jistav<br>(3157, 70, -886)<br><i>Base-world placement (protected; reviewed, not edited)</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-mud-lantern-posts",
+   "type": "poi",
+   "position": [
+    -3502,
+    70,
+    -251
+   ],
+   "label": "Mud Lantern Posts [BUILT]",
+   "detail": "<b>Mud Lantern Posts</b><br>BUILT &middot; adventure &middot; Englassia<br>(-3502, 70, -251)<br><i>Base-world placement (protected; reviewed, not edited)</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-oxbow-ferry-barn",
+   "type": "poi",
+   "position": [
+    -4023,
+    72,
+    3249
+   ],
+   "label": "Oxbow Ferry Barn [BUILT]",
+   "detail": "<b>Oxbow Ferry Barn</b><br>BUILT &middot; adventure &middot; El Dorado<br>(-4023, 72, 3249)<br><i>host biome minecraft:plains road 23m; trail 11 blocks | water ~44 blocks away</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-shutters-watch",
+   "type": "poi",
+   "position": [
+    483,
+    64,
+    2395
+   ],
+   "label": "Shutters Watch [BUILT]",
+   "detail": "<b>Shutters Watch</b><br>BUILT &middot; adventure &middot; Fulbrosia<br>(483, 64, 2395)<br><i>host biome minecraft:windswept_hills road 295m; trail 189 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-broken-cable-platform",
+   "type": "poi",
+   "position": [
+    -2061,
+    65,
+    -1134
+   ],
+   "label": "Broken Cable Platform [BUILT]",
+   "detail": "<b>Broken Cable Platform</b><br>BUILT &middot; adventure &middot; Falmuth<br>(-2061, 65, -1134)<br><i>RELOCATED by the reviewer (24/11/2026): old plain-ground site (539,64,2571) with its 691-block trail, junction signs and extras REMOVED...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-hail-granary",
+   "type": "poi",
+   "position": [
+    -2461,
+    79,
+    -3755
+   ],
+   "label": "Hail Granary [BUILT]",
+   "detail": "<b>Hail Granary</b><br>BUILT &middot; adventure &middot; Ice Continent<br>(-2461, 79, -3755)<br><i>host biome minecraft:snowy_plains road 106m; trail 110 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-cairn-of-crosswinds",
+   "type": "poi",
+   "position": [
+    343,
+    69,
+    2151
+   ],
+   "label": "Cairn of Crosswinds [BUILT]",
+   "detail": "<b>Cairn of Crosswinds</b><br>BUILT &middot; adventure &middot; Fulbrosia<br>(343, 69, 2151)<br><i>host biome minecraft:windswept_hills road 171m; trail 112 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-under-ice-cache",
+   "type": "poi",
+   "position": [
+    -2003,
+    63,
+    -3309
+   ],
+   "label": "Under-Ice Cache [BUILT]",
+   "detail": "<b>Under-Ice Cache</b><br>BUILT &middot; adventure &middot; Ice Continent<br>(-2003, 63, -3309)<br><i>host biome minecraft:snowy_plains road 461m; trail 248 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-seam-market-court",
+   "type": "poi",
+   "position": [
+    3129,
+    69,
+    -925
+   ],
+   "label": "Seam Market Court [BUILT]",
+   "detail": "<b>Seam Market Court</b><br>BUILT &middot; adventure &middot; Jistav<br>(3129, 69, -925)<br><i>host biome minecraft:plains road 21m; trail 6 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-white-chalk-toll",
+   "type": "poi",
+   "position": [
+    747,
+    78,
+    741
+   ],
+   "label": "White Chalk Toll [BUILT]",
+   "detail": "<b>White Chalk Toll</b><br>BUILT &middot; adventure &middot; Jura<br>(747, 78, 741)<br><i>host biome minecraft:plains road 17m; trail 5 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-three-weights-yard",
+   "type": "poi",
+   "position": [
+    2987,
+    70,
+    -33
+   ],
+   "label": "Three Weights Yard [BUILT]",
+   "detail": "<b>Three Weights Yard</b><br>BUILT &middot; adventure &middot; Jistav<br>(2987, 70, -33)<br><i>host biome minecraft:plains road 22m; trail 13 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-empty-posting-house",
+   "type": "poi",
+   "position": [
+    -2011,
+    70,
+    -695
+   ],
+   "label": "Empty Posting House [BUILT]",
+   "detail": "<b>Empty Posting House</b><br>BUILT &middot; adventure &middot; Englassia<br>(-2011, 70, -695)<br><i>host biome minecraft:plains road 21m; trail 7 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-missing-bread-cellar",
+   "type": "poi",
+   "position": [
+    -4459,
+    68,
+    3037
+   ],
+   "label": "Missing Bread Cellar [BUILT]",
+   "detail": "<b>Missing Bread Cellar</b><br>BUILT &middot; adventure &middot; El Dorado<br>(-4459, 68, 3037)<br><i>host biome minecraft:plains road 26m; trail 13 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-lantern-coast-station",
+   "type": "poi",
+   "position": [
+    -441,
+    63,
+    1285
+   ],
+   "label": "Lantern Coast Station [BUILT]",
+   "detail": "<b>Lantern Coast Station</b><br>BUILT &middot; adventure &middot; Fulbrosia<br>(-441, 63, 1285)<br><i>host biome minecraft:old_growth_birch_forest road 24m; trail 20 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-breaker-steps",
+   "type": "poi",
+   "position": [
+    -193,
+    64,
+    1331
+   ],
+   "label": "Breaker Steps [BUILT]",
+   "detail": "<b>Breaker Steps</b><br>BUILT &middot; adventure &middot; Fulbrosia<br>(-193, 64, 1331)<br><i>host biome minecraft:plains road 42m; trail 46 blocks | ocean ~80+ blocks away (coast fit weak)</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-tide-mark-cellar",
+   "type": "poi",
+   "position": [
+    -103,
+    63,
+    1477
+   ],
+   "label": "Tide-Mark Cellar [BUILT]",
+   "detail": "<b>Tide-Mark Cellar</b><br>BUILT &middot; adventure &middot; Fulbrosia<br>(-103, 63, 1477)<br><i>COMPROMISE: plain tidal flat/low shore, real bay ~25 blocks SW; building set as cellar into 63-66 ground; road 45m; trail 35 blocks |...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-sailmakers-loft",
+   "type": "poi",
+   "position": [
+    -873,
+    66,
+    -677
+   ],
+   "label": "Sailmaker’s Loft [BUILT]",
+   "detail": "<b>Sailmaker’s Loft</b><br>BUILT &middot; adventure &middot; Jura<br>(-873, 66, -677)<br><i>host biome minecraft:forest road 203m; trail 207 blocks | ocean ~76+ blocks away (coast fit weak)</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-brine-furnace",
+   "type": "poi",
+   "position": [
+    -1949,
+    66,
+    -1021
+   ],
+   "label": "Brine Furnace [BUILT]",
+   "detail": "<b>Brine Furnace</b><br>BUILT &middot; adventure &middot; Falmuth<br>(-1949, 66, -1021)<br><i>host biome minecraft:plains road 23m; trail 15 blocks | ocean ~80+ blocks away (coast fit weak)</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-shaded-cistern",
+   "type": "poi",
+   "position": [
+    964,
+    70,
+    974
+   ],
+   "label": "Shaded Cistern [BUILT]",
+   "detail": "<b>Shaded Cistern</b><br>BUILT &middot; adventure &middot; Lake Siss marsh<br>(964, 70, 974)<br><i>Base-world placement (protected; reviewed, not edited)</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-sandglass-foundry",
+   "type": "poi",
+   "position": [
+    -3549,
+    70,
+    -561
+   ],
+   "label": "Sandglass Foundry [BUILT]",
+   "detail": "<b>Sandglass Foundry</b><br>BUILT &middot; adventure &middot; Lubelius<br>(-3549, 70, -561)<br><i>host biome minecraft:desert road 51m; trail 39 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-terraced-pitch-orchard",
+   "type": "poi",
+   "position": [
+    -3791,
+    77,
+    -252
+   ],
+   "label": "Pitch Orchard Terraces [BUILT]",
+   "detail": "<b>Pitch Orchard Terraces</b><br>BUILT &middot; adventure &middot; Lubelius<br>(-3791, 77, -252)<br><i>Base-world placement (protected; reviewed, not edited)</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-caravan-parley-yard",
+   "type": "poi",
+   "position": [
+    -3347,
+    68,
+    -609
+   ],
+   "label": "Caravan Parley Yard [BUILT]",
+   "detail": "<b>Caravan Parley Yard</b><br>BUILT &middot; adventure &middot; Coleus<br>(-3347, 68, -609)<br><i>host biome minecraft:desert road 20m; trail 3 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-echo-ash-kiln",
+   "type": "poi",
+   "position": [
+    1075,
+    71,
+    1179
+   ],
+   "label": "Echo Ash Kiln [BUILT]",
+   "detail": "<b>Echo Ash Kiln</b><br>BUILT &middot; adventure &middot; Eurazania<br>(1075, 71, 1179)<br><i>host biome tensura:barren_land road 125m; trail 158 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-warm-stone-bath",
+   "type": "poi",
+   "position": [
+    637,
+    70,
+    893
+   ],
+   "label": "Warm Stone Bath [BUILT]",
+   "detail": "<b>Warm Stone Bath</b><br>BUILT &middot; adventure &middot; Jura<br>(637, 70, 893)<br><i>host biome tensura:barren_land road 167m; trail 206 blocks | flat host minecraft:plains (no real rock/ridge/slope; building provides the...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-mirror-catchment",
+   "type": "poi",
+   "position": [
+    -3563,
+    70,
+    -357
+   ],
+   "label": "Mirror Catchment [BUILT]",
+   "detail": "<b>Mirror Catchment</b><br>BUILT &middot; adventure &middot; Englassia<br>(-3563, 70, -357)<br><i>host biome minecraft:plains road 50m; trail 34 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-fallen-bell-shelter",
+   "type": "poi",
+   "position": [
+    1538,
+    70,
+    685
+   ],
+   "label": "Fallen Bell Shelter [BUILT]",
+   "detail": "<b>Fallen Bell Shelter</b><br>BUILT &middot; adventure &middot; Lake Siss marsh<br>(1538, 70, 685)<br><i>Base-world placement (protected; reviewed, not edited)</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-trembling-bridge-house",
+   "type": "poi",
+   "position": [
+    -1085,
+    68,
+    1577
+   ],
+   "label": "Trembling Bridge House [BUILT]",
+   "detail": "<b>Trembling Bridge House</b><br>BUILT &middot; adventure &middot; Sarion<br>(-1085, 68, 1577)<br><i>host biome minecraft:old_growth_birch_forest road 109m; trail 99 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "adventure-night-ferry-signal",
+   "type": "poi",
+   "position": [
+    -665,
+    63,
+    -681
+   ],
+   "label": "Night Ferry Signal [BUILT]",
+   "detail": "<b>Night Ferry Signal</b><br>BUILT &middot; adventure &middot; Jura<br>(-665, 63, -681)<br><i>host biome minecraft:forest road 213m; trail 228 blocks |</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-dragon-wayside-shrine",
+   "type": "poi",
+   "position": [
+    2211,
+    69,
+    809
+   ],
+   "label": "Dragon Faithful wayside shrine on milim_river_road [EXTRA]",
+   "detail": "<b>Dragon Faithful wayside shrine on milim_river_road</b><br>EXTRA &middot; extra &middot; Milim&#x27;s Domain<br>(2211, 69, 809)<br><i>EXTRA: our interpretation (no primary source); placed sparse, away from canon sites, per owner instruction 24/11/2026. Marks the road...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-eastern-border-fort",
+   "type": "poi",
+   "position": [
+    3105,
+    70,
+    -1025
+   ],
+   "label": "Small border fort at the foot of the imperial pass [EXTRA]",
+   "detail": "<b>Small border fort at the foot of the imperial pass</b><br>EXTRA &middot; extra &middot; Eastern Empire<br>(3105, 70, -1025)<br><i>EXTRA: our interpretation (no primary source); placed sparse, away from canon sites, per owner instruction 24/11/2026. Pre-war, unmanned,...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-eurazania-hamlet-north",
+   "type": "poi",
+   "position": [
+    1478,
+    64,
+    1412
+   ],
+   "label": "Beastfolk hamlet on the eurazania_road north of Laura [EXTRA]",
+   "detail": "<b>Beastfolk hamlet on the eurazania_road north of Laura</b><br>EXTRA &middot; extra &middot; Eurazania<br>(1478, 64, 1412)<br><i>EXTRA: our interpretation (no primary source); placed sparse, away from canon sites, per owner instruction 24/11/2026. First placement...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-eurazania-hamlet-west",
+   "type": "poi",
+   "position": [
+    1290,
+    66,
+    1610
+   ],
+   "label": "Beastfolk hamlet west of the Eurazania river [EXTRA]",
+   "detail": "<b>Beastfolk hamlet west of the Eurazania river</b><br>EXTRA &middot; extra &middot; Eurazania<br>(1290, 66, 1610)<br><i>EXTRA: our interpretation (no primary source); placed sparse, away from canon sites, per owner instruction 24/11/2026. Program file was...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-extra-blumund-border-post",
+   "type": "poi",
+   "position": [
+    -1226,
+    68,
+    -479
+   ],
+   "label": "Blumund border post [EXTRA]",
+   "detail": "<b>Blumund border post</b><br>EXTRA &middot; extra &middot; Blumund<br>(-1226, 68, -479)<br><i>Our interpretation (Blumund border post).</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-extra-blumund-farmstead",
+   "type": "poi",
+   "position": [
+    -1551,
+    67,
+    -698
+   ],
+   "label": "Blumund farmstead [EXTRA]",
+   "detail": "<b>Blumund farmstead</b><br>EXTRA &middot; extra &middot; Blumund<br>(-1551, 67, -698)<br><i>Our interpretation (Blumund farmstead).</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-extra-forest-shrine",
+   "type": "poi",
+   "position": [
+    540,
+    72,
+    475
+   ],
+   "label": "forest shrine [EXTRA]",
+   "detail": "<b>forest shrine</b><br>EXTRA &middot; extra &middot; Jura<br>(540, 72, 475)<br><i>Our interpretation (forest shrine).</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-extra-goblin-hamlet",
+   "type": "poi",
+   "position": [
+    -320,
+    75,
+    -140
+   ],
+   "label": "goblin hamlet [EXTRA]",
+   "detail": "<b>goblin hamlet</b><br>EXTRA &middot; extra &middot; Jura<br>(-320, 75, -140)<br><i>Our interpretation (goblin hamlet).</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-extra-hunters-camp",
+   "type": "poi",
+   "position": [
+    346,
+    77,
+    150
+   ],
+   "label": "hunters' camp [EXTRA]",
+   "detail": "<b>hunters&#x27; camp</b><br>EXTRA &middot; extra &middot; Jura<br>(346, 77, 150)<br><i>Our interpretation (hunters&#x27; camp).</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-extra-waystation-dwargon-foothills",
+   "type": "poi",
+   "position": [
+    609,
+    102,
+    -1264
+   ],
+   "label": "dwarven waystation [EXTRA]",
+   "detail": "<b>dwarven waystation</b><br>EXTRA &middot; extra &middot; Dwargon<br>(609, 102, -1264)<br><i>Our interpretation (dwarven waystation).</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-extra-waystation-jura-north",
+   "type": "poi",
+   "position": [
+    24,
+    70,
+    -629
+   ],
+   "label": "dwarven waystation [EXTRA]",
+   "detail": "<b>dwarven waystation</b><br>EXTRA &middot; extra &middot; Jura<br>(24, 70, -629)<br><i>Our interpretation (dwarven waystation).</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-extra-waystation-midway",
+   "type": "poi",
+   "position": [
+    365,
+    21,
+    -1129
+   ],
+   "label": "dwarven waystation [EXTRA]",
+   "detail": "<b>dwarven waystation</b><br>EXTRA &middot; extra &middot; Dwargon<br>(365, 21, -1129)<br><i>Our interpretation (dwarven waystation).</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-extra-west-belt-hamlet",
+   "type": "poi",
+   "position": [
+    -3128,
+    74,
+    146
+   ],
+   "label": "Farm hamlet on the western belt road [EXTRA]",
+   "detail": "<b>Farm hamlet on the western belt road</b><br>EXTRA &middot; extra &middot; Morgdahl<br>(-3128, 74, 146)<br><i>Grounded, sparse addition placed off road corridors and &gt;= 60 blocks from adventure sites; plot chosen by free-plot search (dry, &lt;= 3...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-extra-west-falmuth-watchtower",
+   "type": "poi",
+   "position": [
+    -2060,
+    65,
+    -1150
+   ],
+   "label": "Watchtower on the falmuth_road [EXTRA]",
+   "detail": "<b>Watchtower on the falmuth_road</b><br>EXTRA &middot; extra &middot; Falmuth<br>(-2060, 65, -1150)<br><i>Grounded, sparse addition placed off road corridors and &gt;= 60 blocks from adventure sites; plot chosen by free-plot search (dry, &lt;= 3...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-extra-west-road-inn",
+   "type": "poi",
+   "position": [
+    -3422,
+    68,
+    -656
+   ],
+   "label": "Road inn with stable on the Englassia-Lubelius road [EXTRA]",
+   "detail": "<b>Road inn with stable on the Englassia-Lubelius road</b><br>EXTRA &middot; extra &middot; Coleus<br>(-3422, 68, -656)<br><i>Grounded, sparse addition placed off road corridors and &gt;= 60 blocks from adventure sites; plot chosen by free-plot search (dry, &lt;= 3...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-extra-west-ruined-wizard-tower",
+   "type": "poi",
+   "position": [
+    -2587,
+    72,
+    -611
+   ],
+   "label": "Ruined wizard tower (Tensura mod structure) south of the Blumund road [EXTRA]",
+   "detail": "<b>Ruined wizard tower (Tensura mod structure) south of the Blumund road</b><br>EXTRA &middot; extra &middot; Englassia<br>(-2587, 72, -611)<br><i>Grounded, sparse addition placed off road corridors and &gt;= 60 blocks from adventure sites; plot chosen by free-plot search (dry, &lt;= 3...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-extra-west-wayside-chapel",
+   "type": "poi",
+   "position": [
+    -3098,
+    76,
+    -642
+   ],
+   "label": "Western Church wayside chapel on the Englassia-Lubelius road [EXTRA]",
+   "detail": "<b>Western Church wayside chapel on the Englassia-Lubelius road</b><br>EXTRA &middot; extra &middot; Englassia<br>(-3098, 76, -642)<br><i>Grounded, sparse addition placed off road corridors and &gt;= 60 blocks from adventure sites; plot chosen by free-plot search (dry, &lt;= 3...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-harpy-perch",
+   "type": "poi",
+   "position": [
+    251,
+    235,
+    2421
+   ],
+   "label": "Harpy perch on the Jia plateau [EXTRA]",
+   "detail": "<b>Harpy perch on the Jia plateau</b><br>EXTRA &middot; extra &middot; Fulbrosia<br>(251, 235, 2421)<br><i>EXTRA: our interpretation (no primary source); placed sparse, away from canon sites, per owner instruction 24/11/2026. Lookout for a...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-jistav-watchpost",
+   "type": "poi",
+   "position": [
+    3424,
+    93,
+    -657
+   ],
+   "label": "Jistav watch-post at the jistav_border_road end [EXTRA]",
+   "detail": "<b>Jistav watch-post at the jistav_border_road end</b><br>EXTRA &middot; extra &middot; Jistav<br>(3424, 93, -657)<br><i>EXTRA: our interpretation (no primary source); placed sparse, away from canon sites, per owner instruction 24/11/2026. Turns the road&#x27;s...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-khusha",
+   "type": "poi",
+   "position": [
+    -1000,
+    197,
+    948
+   ],
+   "label": "Khusha - Long-nose (tengu) mountain terraces [EXTRA]",
+   "detail": "<b>Khusha - Long-nose (tengu) mountain terraces</b><br>EXTRA &middot; extra &middot; Sarion<br>(-1000, 197, 948)<br><i>Handover positions were planned on the raster (Y184-190) but the real ground under them is Y185-203, so we searched +/-70 blocks for the...</i>",
+   "max_distance": 8000
+  },
+  {
+   "id": "extra-tengu-lookout",
+   "type": "poi",
+   "position": [
+    -1025,
+    204,
+    937
+   ],
+   "label": "Tengu lookout pavilion and pink trees at Khusha [EXTRA]",
+   "detail": "<b>Tengu lookout pavilion and pink trees at Khusha</b><br>EXTRA &middot; extra &middot; Sarion<br>(-1025, 204, 937)<br><i>EXTRA: our interpretation (no primary source); placed sparse, away from canon sites, per owner instruction 24/11/2026.</i>",
+   "max_distance": 8000
+  }
+ ]
+}

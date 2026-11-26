@@ -1,0 +1,64 @@
+{
+ "id": "f4_el_dorado_volcano",
+ "anchor_id": "el_dorado_volcano",
+ "title": "Cairn at the end of the Volcanic Way",
+ "status": "BUILT-interpretation",
+ "canon": "El Dorado volcano (natural feature)",
+ "era": "just after the Kijin naming (anime ep. 10)",
+ "anchor_xyz": [
+  -4454,
+  204,
+  3389
+ ],
+ "bluemap": "http://127.0.0.1:8101/#tensura:-4454:204:3389:60:0:0:0:0:perspective",
+ "boxes_placed": [
+  {
+   "what": "Cairn at the end of the Volcanic Way",
+   "from": [
+    -4458,
+    202,
+    3386
+   ],
+   "to": [
+    -4450,
+    210,
+    3394
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261125-005510-77"
+ ],
+ "undo": "undo j20261125-005510-77 (newest first); before-state also in world/build/programs/f4_anchors/before_el_dorado_volcano.pkl",
+ "sources": [
+  {
+   "url": "C:/ttl/r2-handover/06-lore-en-bronnen/sites.tsv",
+   "what": "el_dorado_volcano: nonbuild_natural, natural_feature_qualify; \"El Dorado identity official but volcano exact placement/active status not corroborated by opened primary\"; off: an eruption or boss as established fact"
+  },
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/intro/3rd",
+   "what": "official latest introductions (handover S4): El Dorado identity"
+  }
+ ],
+ "literal": "The mountain is a pack landform; its volcanic activity is not sourced.",
+ "interpretation": "Our interpretation: a stacked basalt/blackstone/tuff cairn (3x3, plus-shaped second course, polished-basalt column, blackstone-wall post with a lantern) on the terrace 2 blocks below the end of el_dorado_volcanic_way, a two-step polished-blackstone stair from the trail end down to it, a two-seat bench facing south over the lowlands, tuff/basalt ground patches (r 4.6). Sign \"Volcanic Way / - trail end - / El Dorado: / back down W\". No lava, no smoke, no crater (the summit 259 is 57 blocks NW; no crater exists in the terrain).",
+ "inventory": "Tensura hell pillars/gates (Hell dimension theme), ruin warp pads (teleport), Towns and Towers (no volcanic pieces). Own build.",
+ "checks": {
+  "transfer_1to1": "live read of the box after the job(s) vs every planned cell with tools/verify_build.py's compare: 100.00 % of 71 cells (71 solid build cells 100.00 %), 0 unexpected fluids",
+  "floating": "26-connected ground flood fill over the box: 0 floating build cells; natural blocks newly floating after felling: 0 (orphan leaves removed by the cleanup job where listed)",
+  "walk": "walk points (solid floor + 2 free above, at ground level): [[-4450, 3390, 205], [-4450, 3392, 205], [-4450, 3394, 203], [-4452, 3392, 203]]",
+  "forest": "canopy columns in the 8..20 ring round the anchor: 0.0 % before, 0.0 % after",
+  "lanterns": "on a post or a chain only",
+  "notes": []
+ },
+ "transfer_1to1": "100.00 % of 71",
+ "ref_images": [
+  "world/build/forge/f4_el_dorado_volcano_preview_1.png"
+ ],
+ "after_render": null,
+ "programs": [
+  "world/build/programs/f4_anchors/sites.py",
+  "world/build/programs/f4_anchors/el_dorado_volcano_program.json"
+ ],
+ "source_sync": "world/build/programs/source_sync/f4.py (exclude site bit; trails where built); tools/world/check_sync.py F4 checks"
+}

@@ -1,0 +1,82 @@
+{
+ "id": "coleus",
+ "title": "Coleus - small desert border settlement (qualified)",
+ "status": "BUILT",
+ "anchor_xyz": [
+  -3520,
+  69,
+  -860
+ ],
+ "boxes_placed": [
+  {
+   "what": "mud-brick enclosure with S/N sandstone gates, yard with well and awnings, 6 flat-roofed houses, domed customs house, palms",
+   "from": [
+    -3548,
+    62,
+    -888
+   ],
+   "to": [
+    -3492,
+    109,
+    -786
+   ]
+  },
+  {
+   "what": "sandstone road south gate -> end of the royal approach (-3520,-787)",
+   "from": [
+    -3525,
+    62,
+    -846
+   ],
+   "to": [
+    -3515,
+    76,
+    -785
+   ]
+  },
+  {
+   "what": "trail west -> Lubelius east link",
+   "from": [
+    -3672,
+    61,
+    -804
+   ],
+   "to": [
+    -3517,
+    75,
+    -766
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-004346-404",
+  "j20261124-004347-406",
+  "j20261124-004349-408"
+ ],
+ "programs": [
+  "world/build/programs/coleus/gen_coleus.py",
+  "world/build/programs/coleus/coleus.json",
+  "world/build/programs/coleus/road_south.json",
+  "world/build/programs/coleus/road_west.json"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/news/anime/tensura/news/post/8574",
+   "what": "Official OVA notice: desert kingdom Coleus between Englassia and Lubelius (later than E10)"
+  },
+  {
+   "url": "C:/ttl/r2-handover/06-lore-en-bronnen/sites.tsv",
+   "what": "Handover site row: action/scope for this anchor"
+  }
+ ],
+ "literal": "Official OVA notice places a separate desert kingdom Coleus between Englassia and Lubelius; it is later than E10. sites.tsv: hold_boundary_and_plots.",
+ "interpretation": "Only a walled desert border/caravan post: no palace, no OVA events, no Violet. Desert cues (sandstone, mud brick, palms) follow the OVA concept but the plan is ours.",
+ "checks": {
+  "walkable_in_out": "royal approach end -> south gate -> yard -> north gate: 97 steps, only the well in my test line",
+  "no_floating": "walls on sandstone footings",
+  "roads_water_kept": "royal approach kept and joined",
+  "lerfing_or_paulzero": "none"
+ },
+ "ref_images": [],
+ "after_render": "world/build/refs/coleus/after_heightmap.png"
+}

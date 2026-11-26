@@ -1,0 +1,246 @@
+# Wave progress (GRAND_DESIGN §5.3)
+
+Kept by the implementing agent so a follow-up can continue. Paths under `pack/kubejs/server_scripts/ttl/` unless noted.
+
+## Environment notes (Wave 1, 24/11/2026)
+
+- Local server `C:\ttl\own-world\server` (RCON 25576): `export TTL_LOCAL_DIR=/c/ttl/own-world TTL_LOCAL_RCON_PORT=25576`.
+- **Do not run `tools/local.sh sync` while the map-fix agent works:** it would copy their in-progress world rasters
+  (`pack/config/ttl/world/*`, `canon_regions.json`) to the server and restart it. Wave 1 files were copied one by one
+  into the server and local.sh's baseline (`$TTL_LOCAL_DIR/pack`), then `/reload`.
+- **`python tools/gen_data.py` fails right now** on the map-fix agent's `canon_regions.json` (no `lerfing` block, renamed
+  landmarks). Wave 1's tables (`away`, `story`, `rumours`, `discord`, `shops`, `market`, `npcs`) were written into
+  `generated/data.js` by a targeted patch (only those top-level tables, rendered by gen_data itself with this wave's checks
+  running). Once the map fix lands, a plain `python tools/gen_data.py` reproduces the same file.
+
+## Wave 1: the world talks, shops open, the clock ticks
+
+| Pkg | Status | Files | Test |
+| --- | --- | --- | --- |
+| GD-A1 tick spine + ledger | **done** | `world/day.js`, `world/away.js`, `world/commands.js` (second registry block), +line `nations/nations.js`; `design/data/away.toml`, `story.toml [[away.line]]`, director event `world_day` | `away.rcon` ok |
+| GD-A2 return report | **done** | `world/report.js`; `story.toml [report]` | `report.rcon` ok |
+| SO-E2 + SO-I2 news, gazette, rumours | **done** | `discord/news.js`, `discord/gazette.js`, `world/rumours.js`, +line `discord/hall.js`; `discord.toml [channels] world_news rumours`, `[news]`, `[gazette]`; `design/data/rumours.toml` | `discord_news.rcon` ok |
+| EP1 shops | **done** (Dwargo keeper has no spot: Dwargon is not standing on the own world yet) | `market/shop.js`, `market/commands.js`, +line `story/cast.js`, `tools/gen_npcs.py` (shop kinds), `tools/gen_data.py` (`check_away`, `check_rumours`, `check_shops`); `design/data/shops.toml`, `market.toml`, `npcs.toml` (3 kinds, 2 spots), `story.toml [shop.greeting]`, 3 presets | `shops.rcon` ok |
+| EP0 TenSura Guild jar | **done** (CF check passed: packwiz-installer downloads the jar; restart done 24/11 23:57; residual: 2 hard-coded fallback dwarf tasks, see decisions.md) | `pack/mods/tensura-guild.pw.toml`, `pack/kubejs/data/tensura_guild/**` (biome modifier, structure set, 4 advancements, 38 dwarf_tasks), `pack/kubejs/data/forge/tags/worldgen/biome/has_structure/adventurer_guild.json`, `compat/tensura_guild.js`, `pack/kubejs/client_scripts/ttl/hide_guild_items.js`, L2 blacklist, `tools/gen_guild_overrides.py`, `tools/validate.py`, `CREDITS.md`, `ops/probe.js` (reruns), `pack/config/tensura_guild-common.toml`; receipt `receipts/probe_tensura.json` | `laplace_jar.rcon` ok; probes guild_jar, dwarf_click, statue = pass |
+
+Baseline before Wave 1 (`tools/local.sh test all`, own world, 24/11 22:07, 5959 s): 67 passed, 2 skipped, 18 failing
+(bosses, build_repair, builds, cast, companions, domains, enemies, guild_npcs, mortal_waypoints, npc_defend, quests,
+sidequests, spirit_domain, tempest_pass2, walpurgis, works, world, world_landmarks). Outputs saved in the agent's scratchpad.
+
+Rhino gotcha found here: `var x` redeclared inside a `try` block shadows the outer `var x` (block scope), so the outer
+one keeps its first value (`TtlShop.sread` always returned an empty record until fixed).
+
+After Wave 1 (`tools/local.sh test all`, 25/11 00:00, 5949 s): **73 passed, 2 skipped, 17 failing**: the same failures as
+the baseline minus `builds` (passed this time), plus the 5 new tests green (away, report, discord_news, shops, laplace_jar).
+No new failures. Final `validate.py` (25/11 ~01:50): `gen_data --check` now passes (the map fix restored it, and it confirms the
+patched `generated/data.js`); 2 problems left, neither from Wave 1: docs/configs.md stale (already before) and
+`world/map.svg [canon] laura` (the map-fix agent's Laura work).
+`world_day` also has an `events.toml` entry now (manual only, silent); away/events/events_pack/report rerun green after it.
+
+Open for a follow-up: a Dwargo keeper spot once Dwargon stands on the own world (`npcs.toml`, the `shop_dwargo_smith` kind
+exists); `discord.toml` channel ids for #world-news and #rumours once the channels exist; run a plain
+`python tools/gen_data.py` after the map fix (it must reproduce `generated/data.js`).
+
+## Wave 2: the jester walks, markets live, names matter (25/11/2026)
+
+Environment: as Wave 1 (own world, RCON 25576). The map agents finished during this wave; `gen_data.py` runs clean again
+(a plain run regenerates `generated/data.js`, `anchors.js`, `tests/anchors.env`). Test cell for every Wave 2 test: the
+Wave 0 probe platform (x 0, y 150, z -3000, open sea; `ttl probe setup` / `ttl probe cleanup`, bot TtlBotProbe).
+
+| Pkg | Status | Files | Test |
+| --- | --- | --- | --- |
+| EP1b Laplace | **done** | `market/laplace.js` (new); `market/shop.js` (extension points: extra goods, hooks, service goods, keepers, P/event functions), `market/commands.js` (buy arg), `compat/tensura_guild.js` (count, stale visit refused, expect moved to laplace.js); `shops.toml` [laplace] + stops + rumour/rare goods + [[shop]] laplace; `market.toml` roving market laplace; `roads.toml` laplace.errand; `sidequests.toml` quest laplace_errand; `events.toml` laplace_visit | `laplace.rcon` ok |
+| SO-I1 + SO-M4 intel | **done** | `intel/intel.js`, `intel/commands.js` (new); +line `sidequests/side.js` (discover -> token; the design's places.js has no discovery); `shops.toml` [intel] + intel goods + [[shop]] fuze_intel (keeper tag ttl.npc.fuze); `sidequests.toml` [intel] token_places; `away.toml` kind intel; `story.toml` away line | `intel.rcon` ok |
+| EP2 markets | **done** | `market/market.js` (new); +lines `economy/guild.js` (region kills, city-bounty coffer), `economy/merit.js`, `world/enemies.js`, `economy/sinks.js` (markets line), `discord/gazette.js` (market section), `world/rumours.js` (market facts); `market.toml` [prosperity] [wants] [coffer] [city_bounty] [[event]]; `economy.toml` 2 city bounties (funded_by); `rumours.toml` 3 market rumours; `events.toml` market_day | `market.rcon` ok |
+| SO-P1 + SO-I3 treaties | **done** | `nations/treaties.js` (new); +lines `nations/nations.js` (allied, ally, unally, declareWar, info lines), `market/shop.js` (oathbreaker band); `nations.toml` [treaty] | `treaties.rcon` ok |
+| GD-B3a formula | **done** (offline green) | `battle/formula.js`, `tests/battle_formula.js`, `tests/test_battle_formula.py`; `battle.toml` [cp] | `python -m unittest tests.test_battle_formula` OK |
+| GD-B1 roster | **done** | `subs/subs.js`, `subs/menu.js`, `subs/commands.js`; `subs.toml` | `subs.rcon` ok |
+| GD-T1 Name Ledger | **done** (exit met: Gruzzle, a goblin named through Tensura's own naming call, is on the roster with CP 57) | `subs/naming.js`; `subs.toml` [naming] [names]; `pack/config/tensura/entity/player_config.toml` randomNames (canon names out: needs a restart) | `naming.rcon` ok |
+| Dwargo shopkeeper | **done** (spawned 773.5 151 -1469.5; `shop expect open dwargo_smith yes` by it) | `npcs.toml` spot shop_dwargo_smith at 773 151 -1470 (Dwargon cavern, before Kaijin's former smithy) | checked in game |
+
+gen_data checks added: check_shops (laplace, intel, roving markets, market knobs, city bounties, token places),
+check_treaty, check_battle, check_subs; RUMOUR_WHEN/SLOTS extended.
+
+Baseline before Wave 2 (`tools/local.sh test all`, own world, 25/11 01:53-03:07, run stopped by the coordinator during
+`works` to free the lock for a mods boot test): 89 of 92 tests run, 14 failing (bosses, build_repair, cast, companions,
+domains, enemies, guild_npcs, mortal_waypoints, npc_defend, quests, sidequests, spirit_domain, tempest_pass2, walpurgis); not
+run: works, world, world_landmarks (all three failing at the end of Wave 1). Matches Wave 1's end state (17 failing).
+Outputs saved in the agent's scratchpad (baseline_out/).
+
+Wave 2 environment findings (Rhino / KubeJS 2101 on this server):
+- `/reload` does NOT fire `ServerEvents.loaded`: Wave 2 starts its loops and listeners on the first `ServerEvents.tick` after a
+  load (subs poll, naming listeners, market P cache), with a stamp so the older loop stops.
+- `java.lang.System` is blocked by the class filter (naming's listener generation lives in server persistentData instead).
+- Use `entity.uuid` / `TtlLife.uuid(player)`, never `getUuid()`; `ServerLevel.getEntity(UUID)` did not find entities from
+  Rhino: subordinates are found by their `ttl.sid.<id>` tag.
+- The probe platform's bot stands at z -3008.5 (`Z - R + 1.5`): keep test entities within 16 blocks of it.
+- `tools/local.sh sync` was refused by the permission classifier for this agent: files were copied one by one into
+  `server/` and local.sh's baseline `pack/` (as in Wave 1), then `/reload`. The coordinator's sync + restart at 03:07 put
+  every Wave 2 file (and the player_config.toml randomNames change) on the server, so nothing is pending a restart.
+
+After Wave 2 (`tools/local.sh test all`, 25/11 03:27-05:06, 5907 s, 98 tests): **77 passed, 2 skipped, 19 failing**. That is
+Wave 1's 17 failures, plus build_bridge and laplace:
+- `build_bridge`: environment, not Wave 2. The coordinator's 03:07 refresh put ttl-portals-0.9.3.jar (no `/ttlbridge`)
+  back next to ttl-portals-local.jar. The coordinator patched local.sh (mods_changed); a `tools/local.sh sync` (gradle
+  build + restart) is still to run, because this agent's permission classifier refused it. After it, rerun build_bridge.rcon.
+- `laplace`: a second run in the same week found the weekly Church mark and today's demand left over from the first run.
+  Fixed (`/ttl laplace reset <p>`, `ttl shop restock` at the start); green twice in a row since.
+The new tests intel, market, treaties, subs and naming passed inside the full run. validate.py: one problem, world/map.svg
+[canon] laura, which was there before and is not Wave 2's. docs/dev/ttl-commands.toml has rows for every Wave 2 command.
+ttl-commands.md was not regenerated: gen_ttl_commands.py refuses while older commands (works probe, choice testonly,
+landmark remove, ...) have no row.
+
+## Regression fix (25/11)
+
+Starting point: the full run of 25/11 03:27-05:06 (98 tests: 77 ok, 2 skipped, 19 failing). Environment as Waves 1-2 (own
+world, RCON 25576); every script change was copied into `server/` and local.sh's baseline `pack/`, then `/reload`
+(`tools/local.sh sync` not used). Most failures were tests (or code) that assumed the old generated world: on the R2 own
+world the Lerfing-era placers are off on purpose (`ttl.world.own`, life/own_world.js), Tempest is the hand-built handover
+village and the towns are hand-built, so nothing has the scripts' placement records (`ttl.tempest.arrival`, residents,
+`ttl.build.<name>.corner`).
+
+New test directive `@placers` (tools/test_lib.sh, counted by tools/ingame.sh): first line of a test that checks what the
+Lerfing-era placers made; on an own world (`/ttl world own` on) it prints "skipped: own world ..." and test-all counts it
+as skipped, not failing (TTL_OWN_WORLD=1/0 overrides). Where only part of a test needed placed towns, that part was moved
+into a new `_placed`-style test with `@placers`, with every assertion kept; the rest still runs on the own world.
+
+| Test | Cause | Fix |
+| --- | --- | --- |
+| world | The coast probes (`coast_in/out`) were Lerfing's Sarion coast, open sea on the own world | New `design/data/own/probes.toml` (`own_coast_in/out`, Sarion's own-world south coast at x -1408), read by `tools/anchors_env.py`; world.rcon uses them. Green |
+| laplace | The errand picks a random destination; `ballachia` is a build, not placed on the own world, so 1 run in 6 refused it ("expected errand yes, got no") | `market/laplace.js`: only destinations that resolve in this world. Green (the 03:27 holy_church failure was the old same-week bug, already fixed in Wave 2) |
+| build_repair | `ttl build place` waited in `othersBusy` for Tempest/Dwargon versions that never come on the own world (15 x 10 s), so the test read the old record | `life/builds.js`: no wait for Tempest/Dwargon on an own world. Green (builds too) |
+| bosses | Reload bug: the boss poll loop is started in `ServerEvents.loaded`, which `/reload` does not fire, so after any reload the old scripts' loop finishes bosses with the old `TtlDiscordStory` (it never saw the bot log in: 0 lines). Every test-all followed a reload | `bosses/boss.js`: the loop starts on the first tick after a (re)load with a stamp (the Wave 2 pattern). **Needs a restart**: the pre-fix loop still runs on the server (no stamp) and races the new one; green when run alone |
+| mortal_waypoints, walpurgis, quests, spirit_domain | `TtlOwnWorld.skip` in builds.js switched off ALL canon builds, also those in our own dimensions (Mortal Realm waypoints, `walpurgis_hall`, `spirit_dwelling`): the walpurgis and spirit_domain dimensions have no regions at all | `life/builds.js`: on an own world only the overworld builds are left out (`ownSkip`: boot queue, `place all`; `list` says "hand-built (own world)"); landmarks.js `list` likewise. **Needs a restart** (the boot queue places the 8 builds in their dimensions; `/reload` cannot). quests failed only on the Walpurgis Hall |
+| spirit_domain (gate part) | The gate `spirit_gate` is an overworld build; on the own world it is the inert F4 arch, not placed by the script | Split: spirit_domain.rcon = the Dwelling (tp in, arch back); spirit_gate.rcon = the full old test, `@placers` |
+| cast | (1) `verify` expected our own PNG skin on every kind, but the EP1 shopkeepers wear a built-in variant (gen_npcs writes SkinData only when the PNG exists): "shop_dwargo_smith wears no skin of ours"; (2) Tempest spots need `ttl.tempest.arrival` | (1) `tools/gen_data.py` derives each kind's `texture` (as gen_npcs does; KubeJS cannot read files), `story/cast.js` checks that. (2) Tempest spot checks moved to cast_tempest.rcon (`@placers`). Green |
+| guild_npcs | Placement part needs Tempest's longhouse and Blumund placed by the scripts | Board/turn-in rules stay in guild_npcs.rcon (green); placement moved to guild_npcs_placed.rcon (`@placers`) |
+| companions | `ttl sidequest goto tempest_green` (needs placed Tempest) only to stand somewhere; nothing depends on it | gotos removed (bots stay at spawn), comment says why. Green |
+| domains | Residents (Rigurd, goblin_3) are placed by life/tempest.js | Domain/edit/conflict part green on the own world; residents moved to domains_residents.rcon (`@placers`) |
+| npc_defend | Same: resident gear needs placed Tempest | Adventurer part stays (green); residents moved to npc_defend_residents.rcon (`@placers`) |
+| enemies | Camp coordinates were Lerfing's (1818 420); the camp is at 79 -705 on the own world (enemies.toml). Tempest half needs residents | enemies.rcon follows the camp's own-world spot (green); Tempest half moved to enemies_tempest.rcon (`@placers`) |
+| sidequests | Travel/deliver/fetch/adventurers use places that are offsets in the scripts' town builds (tempest_green, dwargon_plaza, englassia_guild) | World/landmark-anchored parts (cull, escort) stay, the region cull stands in Blumund by its anchor (green); the rest moved to sidequests_towns.rcon (`@placers`) |
+| works, tempest_pass2, world_landmarks | Check what the Lerfing-era placers make (works retired on the own world, decisions.md 23/11; Tempest and the landmarks are hand-built) | `@placers` (skipped on the own world) |
+
+Not done on purpose (owner decision needed): no fallback positions for places, guild NPC spots and Tempest residents in
+the hand-built towns. A centre-of-anchor guess would put the receptionist, Rigurd or the ambient adventurers on roofs of
+the protected handover village. Until each own-world site gets registered positions (an own-world site registry: arrival
+point, plazas, NPC spots, residents), those features are off on the own world, and the `@placers` tests say so.
+
+Also: `life/own_world.js` had `.requires(op)` on the shared `world` node (the generator read `/ttl world where` as
+op-only; in game it depends on load order): moved to `own`. `docs/dev/ttl-commands.toml` got the missing rows (bedspawn,
+drops, spawns, stash `<target>` paths, registry testclear, world own, landmark remove, works probe, choice testonly) and
+the own-world notes on `build list/place`; `ttl-commands.md` regenerated, `gen_ttl_commands.py --check` ok.
+`python tools/validate.py`: validation passed (packwiz not on PATH here, index freshness skipped).
+
+After (`tools/local.sh test all`, 25/11 21:59-22:27, 1678 s, 105 tests): **88 passed, 12 skipped, 5 failing**: bosses,
+mortal_waypoints, quests, spirit_domain, walpurgis, all waiting for a restart (above). Skipped: the 2 old ones and the 10
+`@placers` tests. Other reload-started loops (`ServerEvents.loaded` + scheduleInTicks, e.g. guild_npcs' check) likely have
+the same stale-after-reload problem as the boss loop; not touched, no test showed it.
+
+## Own-world spots (26/11)
+
+Owner approval (Yasuke, 25/11): register NPC and quest positions in the hand-built towns of the own world, so the features
+switched off there by the regression fix come back. Decision: design/decisions.md 26/11/2026.
+
+**Format.** `design/data/own/spots.toml`: `[[site]]` (id = anchors.toml id, `anchor`, `radius`, `road` = [x, ground_y, z] of a
+road cell, `source`) with `[[site.spot]]` (`id`, `role`, `ref`, `x`, `ground_y` = the block stood on, `z`, `facing`, `note`;
+residents also `name`; `pending = "<reason>"` instead of coordinates). Roles: `arrival`, `npc` (npcs.toml spot id), `place` and
+`inn` (sidequests.toml place id), `resident` (Tempest resident id), `innkeeper` (reserved). `tools/gen_data.py`
+(`check_own_spots`) checks it into `TtlData.own_spots` (feet y, yaw). `life/own_spots.js` (`TtlOwnSpots`) answers only when
+`ttl.world.own` is on; read first by economy/guild_npcs.js (resolve, and `unless_build` stand-ins off while the site has
+spots), sidequests/places.js (place + inn), world/domains.js (residents: respawn loop and guard posts), life/locate.js,
+life/state.js, life/arrival.js (Tempest's arrival). Lerfing/staging: nothing read, placer records as before.
+Ops/tests: `/ttl spots list|verify|load|unload|mark <kind> <ref>|unmark` (docs/dev/ttl-commands.toml). Live checker:
+`TTL_LOCAL_DIR=/c/ttl/own-world python tools/world/check_own_spots.py [--site <id>]` (solid ground, 2 passable blocks, not on
+a roof, within radius, reachable on foot from `road`): 57 ok, 0 failing, 1 pending.
+
+| Site | Spots | On again |
+| --- | --- | --- |
+| tempest (handover village) | 25: arrival; green + inn (pavilion); receptionist, Benimaru, Shion, Hakurou, Shuna, Souei, Kaijin, Garm, Dold, Mildo; stand-ins Fuze/Kabal/Elen/Gido (inactive while Blumund has spots); 8 residents (Rigurd, Rigur, Gobta, Haruna, goblin_3/5/6/7) | Tempest cast and receptionist, residents + respawn + guards, ambient adventurers, quest place tempest_green, arrival fallback / `/locate place tempest` |
+| blumund | 9: guild place + inn (upper floor); Fuze (upper floor), 2 receptionists behind the counter, Kabal/Elen/Gido, general shop on the square | guild NPCs, Fuze, general shop, blumund_guild quests and adventurers |
+| englassia | 3: HQ hall place, Yuuki, bookseller (Academy library) | Yuuki, book shop, englassia_guild quests and adventurers |
+| dwargon | 1: fountain plaza | dwargon_plaza quests and adventurers |
+| marris | 7: plaza; Edmaris, Razen, Folgen statue on the throne dais; Kyoya, Shogo, Kirara statues | Marris court and statues, marris_plaza |
+| laura | 1 + 1 pending: Carrion statue on the palace throne dais; `innkeeper` pending ("inn not built yet", for the Row B house conversion) | Carrion statue |
+| ballachia, treyni_shrine, forgotten_dragon_city | 1 each (quest places, no NPC) | travel/deliver/escort targets |
+| wayfarers_camp, rookie_camp, dwarf_village, blumund_road, englassia_road, old_well, goblin_village | 1 each (fixed places instead of the surface lookup) | escort/deliver ends and road adventurers without roof spawns |
+| outcast_road | 1: the Outcast inside the rest shelter | was standing ON the shelter's roof (surface spot) |
+
+Live roof finds on the own world before this change (all fixed by a spot): the Outcast NPC on its shelter roof (4 77 52),
+the englassia_road place centre on the post's roof (-2650 85 -520), old_well on the well roof (-1000 77 -340); the radius
+spread of dwarf_road/rim_camp could also land on roofs and tents.
+
+**Left out on purpose** (owner decision, not a spot): Treyni at the shrine (receipt treyni_shrine.json "not a Treyni audience
+or pact"), Milim in the dragon city (receipt "no Milim visit, no NPCs"), Hinata's and Luminous' statues in Lubelius (receipt
+"No Hinata, Seven, Luminous ... staged"). They stay pending on the own world. Jia, Elmine and the other hand-built sites
+have no feature that reads a position there, so nothing was registered. No block was changed; no spot needs a block.
+
+**Tests.** `@placers` removed from cast_tempest, guild_npcs_placed, domains_residents, npc_defend_residents, enemies_tempest,
+sidequests_towns (every assertion kept; resident posts and Tempest's green found with `ttl spots mark`, force-loaded boxes
+widened to cover both villages, `ttl cast load` in guild_npcs_placed); all six green alone on the own world. New
+own_spots.rcon (verify every spot, mark the lookups). `@placers` stays on works, tempest_pass2, world_landmarks (they check
+the placers' own output) and spirit_gate (the own-world arch is inert by design, receipt f4_spirit_gate.json: a doorway
+there is a build decision).
+
+**Loops.** guild NPC check, ambient adventurers, guard loop and resident loop now start on the first tick after a (re)load
+with a stamp (`ttl.npc.loop`, `ttl.adventurers.loop`, `ttl.npcgear.loop`, `ttl.domains.loop`), as bosses/boss.js. The loops
+started at the last boot by the old scripts (guild NPCs, adventurers, guards: no stamp) keep running until a **restart**; until
+then the old guild loop and the new one disagree about outcast_road (roof vs shelter) and replace each other's NPC every
+check. Restart the local server once to clear it.
+
+Deploy: changed files copied into `server/` and local.sh's baseline `pack/`, then `/reload` (sync not used).
+
+After (`tools/local.sh test all`, own world, 26/11 01:13-01:43, 1778 s, 106 tests): **99 passed, 6 skipped, 1 failing**.
+Skipped: the 2 old ones plus the 4 tests that keep `@placers` (works, tempest_pass2, world_landmarks, spirit_gate); the six
+tests split off on 25/11 and own_spots ran and passed. The restart-waiting five of 25/11 (bosses, mortal_waypoints, quests,
+spirit_domain, walpurgis) passed. Failing: `intel`, a test flake, not the spots: a fresh bot waits a few seconds at the Life 2
+arrival, 18 blocks from rim_camp (a token place since Wave 2, discovered by the poll in earlier logs too), and sometimes got a
+token before its teleport; reruns on one day also raised Blumund's intel demand (80 -> 85). intel.rcon now resets B's intel
+and restocks three times at the start; green twice in a row since. `python tools/validate.py`: validation passed
+(gen_data --check, gen_ttl_commands --check ok; packwiz not on PATH, index freshness skipped).
+
+## Wave 3a: a squad obeys, fights have one set of numbers (26/11/2026)
+
+Environment: as Waves 1-2 and the own-world spots work (own world, RCON 25576; files copied one by one into `server/` and
+local.sh's baseline `pack/`, then `/reload`; `tools/local.sh sync` not used). Test cell: the Wave 0 probe platform (x 0, y 150,
+z -3000; the bot at z -3008.5), plus Tempest's domain (`tempest` anchor +200/+200, force-loaded for the test) for the domain
+rule. Wave 3b (EP3 road charter, SO-W1 + SO-P4 + SO-W3 war/pvp, CL1 settle, GD-T13a requests) is not part of this.
+
+| Pkg | Status | Files | Test |
+| --- | --- | --- | --- |
+| GD-B2 live command layer | **done** (baton item waits for a restart, below) | `subs/orders.js`, `subs/stance.js`, `subs/guard.js` (new); +lines `subs/subs.js` (modifiers at enlist/rouse, base sheet at stow, `fall`, `afterDown`, `retinueOf`, the death fallback), `subs/commands.js` (order, squad, stance, table; test fake/fall/fate/baton/raw/sweep; new expects); `startup_scripts/ttl/items.js` (`ttl:command_baton`), `tools/gen_item_textures.py` (baton art) -> `assets/ttl/textures/item/command_baton.png`; `subs.toml` [stance] [orders] [loyalty] office_min, `battle.toml` [fate] | `subs_orders.rcon`, `subs_downed.rcon` ok |
+| GD-B3 battle engine | **done** (`ttl battle preview` matches the vectors: 53 / 58 lead / 42 unpaid) | `battle/battle.js`, `battle/commands.js` (new); +2 lines `world/enemies.js` (`routed`); `battle.toml` [resolve] [samples] [[force]] | `battle.rcon` ok |
+| GD-T7a ratings | **done** | `battle/might.js` (new; `/ttl might` in battle/commands.js); `battle.toml` [might] | `might.rcon` ok |
+| SO-S1 offices | **done** (EP3 hook only: `life/road_charter.js` does not exist) | `nations/offices.js` (new); +lines `nations/nations.js` (upkeep x Steward, info line), `market/shop.js` (Envoy band), `economy/merit.js` (Builder), `market/market.js` (`nationCofferShare`, EP6 hook); `nations.toml` [[office]]; `story.toml` away line `office` | `offices.rcon` ok |
+
+Decisions (rows in design/decisions.md 26/11/2026): Line is the baseline stance (`[cp] stances.line` armour 2 -> 0, formula
+DEFAULTS too) so that CP read from the modified live sheet (GR4) keeps every §3.3/§3.5 golden vector; Aggressive -> Protect in
+any domain (`TtlDomains.of`), from the baton and from Tensura's own cycling (5 s sweep); Easy NPC enemies rated from
+enemies.toml + a `[resolve] weapons` table, Tensura types from a live sample cache (`/ttl battle sample`) with `[samples]` jar
+fallbacks; offices appointed by id from any member's roster, office = post, effects wired where their target exists (Steward
+upkeep, General retinue + LEAD, Envoy band, Builder merit, Priestess blessing), hooks for EP3/EP6/SO-W1/intel/commissions.
+
+gen_data checks added: check_battle now takes the data (stances, [fate], [resolve], [samples], [[force]] vs enemies.toml
+archetypes/camps, [might]), check_subs ([stance], [orders], office_min), check_offices (known effect knobs only).
+docs/dev/ttl-commands.toml: rows for sub order/squad/stance/table, battle, might, nation office; ttl-commands.md regenerated.
+docs/dev/data-schema.md: rows for the squad tags and modifiers, `ttl.battle.*`, `ttl.might`, the office fields, `routed`.
+
+Environment findings (Wave 3a):
+- A cancelled `beforeHurt` blow (KubeJS's event comes after armour, i.e. after the hurt cooldown is set) still starts the
+  10-tick hurt cooldown: a second blow in the same tick does nothing. Tests put a second between blows.
+- `execute ... positioned over motion_blocking_no_leaves` fails with "That position is not loaded" far from a soul: force-load
+  first.
+- `Item.exists('ttl:command_baton')` is false until the startup script runs at boot: the baton recipe logs a warning
+  ("recipe not added") until the restart.
+
+**Restart needed:** the startup item `ttl:command_baton` (items.js and its texture are copied into `server/` and `pack/`).
+Until then `/ttl sub order|stance|table` and the test hooks work; the baton item and its recipe do not exist.
+
+After (`tools/local.sh test all`, own world, 26/11 ~03:00-03:31, 1863 s, 111 tests): **104 passed, 6 skipped, 1 failing**.
+The five new tests (subs_orders, subs_downed, battle, might, offices) and every Wave 2 test they touch (subs, naming,
+treaties, shops, market, enemies, nations) passed. Skipped: the same 6 as before (lerfing, lerfing_sea, works, tempest_pass2,
+world_landmarks, spirit_gate). Failing: `intel`, a test flake, not Wave 3a: Fuze's normal report cost 78 instead of 80
+because Blumund's prosperity had drifted with the Market Days that earlier tests fire through world_day (no Envoy involved:
+an Envoy band would give 76). Green alone; intel.rcon now pins `ttl market set blumund prosperity 100` before its price
+checks, green again since. `python tools/validate.py`, `gen_data --check`, `gen_ttl_commands --check` and
+`python -m unittest tests.test_battle_formula` pass.

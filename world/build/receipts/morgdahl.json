@@ -1,0 +1,58 @@
+{
+ "id": "morgdahl",
+ "title": "Morgdahl - original mill only",
+ "status": "BUILT",
+ "anchor_xyz": [
+  -3200,
+  72,
+  330
+ ],
+ "boxes_placed": [
+  {
+   "what": "settlement program (terrain-aware, houses skip road corridors)",
+   "from": [
+    -3246,
+    60,
+    284
+   ],
+   "to": [
+    -3154,
+    120,
+    376
+   ]
+  },
+  {
+   "what": "trail to the western belt road",
+   "job": "j20261124-004817-451"
+  }
+ ],
+ "job_ids": [
+  "j20261124-004805-443",
+  "j20261124-004817-451"
+ ],
+ "programs": [
+  "world/build/programs/belt/gen_belt.py",
+  "world/build/programs/morgdahl/morgdahl.json",
+  "world/build/programs/morgdahl/road_link.json"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no81",
+   "what": "Ep. 76: Council of the West geography/context only"
+  },
+  {
+   "url": "C:/ttl/r2-handover/06-lore-en-bronnen/sites.tsv",
+   "what": "Handover site row: action/scope for this anchor"
+  }
+ ],
+ "literal": "Council-of-the-West context only; no primary production evidence.",
+ "interpretation": "Windmill with sails, granary hall, two farm plots, two houses; no ruler or national claims.",
+ "checks": {
+  "walkable_in_out": "belt road -> granary door: link 12 steps; belt road walked end-to-end after the lava fix: 0 blocked",
+  "no_floating": "every house founded to the lowest terrain column of its plot",
+  "roads_water_kept": "western belt road kept; houses placed only off its corridor",
+  "lerfing_or_paulzero": "none"
+ },
+ "ref_images": [],
+ "after_render": "world/build/refs/morgdahl/after_heightmap.png"
+}

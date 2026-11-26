@@ -1,22 +1,15 @@
 {
-  "type": "minecraft:flat_cache",
-  "argument": {
-    "type": "minecraft:cache_2d",
+  "outside": {
     "argument": {
-      "type": "ttl:design_factor",
-      "outside": {
-        "type": "minecraft:add",
+      "argument": {
         "argument1": 10.0,
         "argument2": {
-          "type": "minecraft:mul",
           "argument1": {
             "type": "minecraft:blend_alpha"
           },
           "argument2": {
-            "type": "minecraft:add",
             "argument1": -10.0,
             "argument2": {
-              "type": "minecraft:spline",
               "spline": {
                 "coordinate": "minecraft:overworld/continents",
                 "points": [
@@ -883,15 +876,18 @@
                     }
                   }
                 ]
-              }
-            }
-          }
-        }
+              },
+              "type": "minecraft:spline"
+            },
+            "type": "minecraft:add"
+          },
+          "type": "minecraft:mul"
+        },
+        "type": "minecraft:add"
       },
-      "flat": 8.0,
-      "rolling": 5.0,
-      "hills": 3.0,
-      "alpine": 1.5
-    }
-  }
+      "type": "minecraft:cache_2d"
+    },
+    "type": "minecraft:flat_cache"
+  },
+  "type": "ttl:design_factor"
 }
