@@ -252,7 +252,9 @@ const TtlNations = {
     if (typeof TtlSettle !== 'undefined') try { settle = Number(TtlSettle.valueOf(server, this.keyOf(team))) || 0; total += settle } catch (e) { console.error(`[ttl] nations: settlement value failed: ${e}`) } // CL1: infra x value_per_infra
     var market = 0
     if (typeof TtlNationMarket !== 'undefined') try { market = Number(TtlNationMarket.valueOf(server, this.keyOf(team))) || 0; total += market } catch (e) { console.error(`[ttl] nations: market value failed: ${e}`) } // EP6: the nation market's P
-    return { members: members, chunks: chunks, builds: builds, treasury: treasury, settle: settle, market: market, total: Math.max(0, Math.round(total)) }
+    var ward = 0
+    if (typeof TtlMandate !== 'undefined') try { ward = Number(TtlMandate.valueOf(server, this.keyOf(team))) || 0; total += ward } catch (e) { console.error(`[ttl] nations: ward value failed: ${e}`) } // GD-T6: a held ward of the Forest Mandate
+    return { members: members, chunks: chunks, builds: builds, treasury: treasury, settle: settle, market: market, ward: ward, total: Math.max(0, Math.round(total)) }
   },
 
   // Recomputes the value and rank of one nation, writes the record and the member mirrors, announces a rank-up.

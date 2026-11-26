@@ -360,6 +360,7 @@ const TtlSub = {
       stance: String(this.part('stance').default || 'line'), squad: 'a', honours: [], dim: String(e.level.dimension), x: Math.floor(e.x), y: Math.floor(e.y), z: Math.floor(e.z),
       nbt: '', moved: 0, unsustained: unsustained, stats: { wins: 0, losses: 0, jobs: 0, downs: 0 }
     }
+    if (typeof TtlFeast !== 'undefined') try { entry.loy = this.clampLoy(entry.loy + TtlFeast.namingBonus(server, uuid, e)) } catch (err) { console.error(`[ttl] subs: feast bonus failed: ${err}`) } // GD-T11: a petitioner named at a feast
     var rec = this.record(server, uuid)
     rec.list.push(entry)
     this.save(server, uuid, rec)

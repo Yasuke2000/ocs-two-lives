@@ -1,0 +1,124 @@
+# Craftsmen of Dwargon (GD-T8: settle/specialists.js; +line tribes/tribes.js (a master takes a bed); the output multiplier
+# through settle/workers.js; design/data/settle.toml [specialists] [[specialist]]). A real nation on the Wave 0 probe platform
+# (as workers.rcon): TtlBotSpcA (owner) and TtlBotSpcB, chunk 0,-188 claimed, a settlement (infra 200, a village: 2 masters)
+# with a Granary (2..7 150 -3008, 16 bread) and a Smithy (#2: an anvil, a furnace and two chests at 2..5 150 -3006; 24 iron
+# ingots and 16 sticks) worked by a hired hand; a House (#3, two beds at 2..3 150 -3003..-3002) comes later.
+#   Day 1 without a master: the smith makes 2 iron pickaxes. Hire: refused away from the Dwargo market (market), refused
+#   while Neutral with Dwargon (standing), refused without a free bed (housing); with the house: hired, treasury -15 gold
+#   (2300 -> 800), on its way (count 1, here 0). The timer finishes: a tensura:dwarf (a weaponsmith) stands in the smithy
+#   box. Day 2: the smith makes 3 (x1.5). A second master for the same smithy: refused (taken). Wages with an empty treasury:
+#   one unpaid week (unpaid 1, still here), two: it goes home (count 0, no entity).
+# Every block and entity is removed at the end.
+# Expect in the log: "[ttl] specialists: TtlBotSpcA hired a master_smith for the smithy #2 of TtlBotSpcTown (1500 bronze)",
+# "[ttl] specialists: the master_smith #<n> stands at ...", "[ttl] workers: TtlBotSpcTown smithy #2 (a hired smith):
+# 3 iron pickaxe", "[ttl] specialists: the master_smith #<n> of TtlBotSpcTown went home (2 weeks without a wage)".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotSpcA
+ttlbot spawn TtlBotSpcB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl settle test TtlBotSpcA wipe
+ttl nation test TtlBotSpcA drop
+ttl nation test TtlBotSpcB leaveparty
+ttl nation test TtlBotSpcA leaveparty
+ttl nation test TtlBotSpcA life2
+ttl nation test TtlBotSpcB life2
+ttl away test TtlBotSpcA reset
+ttl away test TtlBotSpcB reset
+ttl settle specialist test TtlBotSpcA atmarket off
+clear TtlBotSpcA
+execute in minecraft:overworld run tp TtlBotSpcA 6 150 -2994
+execute in minecraft:overworld run tp TtlBotSpcB 5 150 -2994
+execute as TtlBotSpcA at TtlBotSpcA run ftbchunks unclaim
+ttl as TtlBotSpcA ftbteams party create TtlBotSpcParty
+ttl as TtlBotSpcA ftbteams party invite TtlBotSpcB
+ttl as TtlBotSpcB ftbteams party join TtlBotSpcA
+ttl nation test TtlBotSpcA boss1
+ttl econ give TtlBotSpcA 8000
+ttl nation expect TtlBotSpcA try_found_TtlBotSpcNation ok
+execute as TtlBotSpcA at TtlBotSpcA run ftbchunks claim
+ttl nation expect TtlBotSpcA claims 1
+execute as TtlBotSpcA run ttl nation deposit gold 30
+ttl settle test TtlBotSpcA desk
+ttl settle expect TtlBotSpcA tryfound TtlBotSpcTown ok
+ttl settle test TtlBotSpcA infra 200
+ttl settle expect TtlBotSpcA tier village
+# The Granary (#1) and the Smithy (#2).
+execute in minecraft:overworld run fill 2 150 -3008 7 150 -3008 minecraft:barrel
+execute in minecraft:overworld run setblock 2 150 -3006 minecraft:anvil
+execute in minecraft:overworld run setblock 3 150 -3006 minecraft:furnace
+execute in minecraft:overworld run setblock 4 150 -3006 minecraft:chest
+execute in minecraft:overworld run setblock 5 150 -3006 minecraft:chest
+ttl settle expect TtlBotSpcA tryregister granary 2 150 -3008 7 150 -3008 scanning
+@until 10 ttl settle expect TtlBotSpcA building granary 1
+ttl settle expect TtlBotSpcA tryregister smithy 2 150 -3006 5 151 -3006 scanning
+@until 10 ttl settle expect TtlBotSpcA building smithy 1
+execute in minecraft:overworld run item replace block 2 150 -3008 container.0 with minecraft:bread 16
+execute in minecraft:overworld run item replace block 4 150 -3006 container.0 with minecraft:iron_ingot 24
+execute in minecraft:overworld run item replace block 4 150 -3006 container.1 with minecraft:stick 16
+ttl settle worker expect TtlBotSpcA try hire 2 ok
+ttl nation expect TtlBotSpcA treasury 2300
+ttl nation objectives test TtlBotSpcA roll road haul envoy
+# Day 1 without a master: 2 pickaxes.
+ttl events fire world_day
+ttl settle worker expect TtlBotSpcA last 2 2
+ttl settle worker expect TtlBotSpcA chest 2 minecraft:iron_pickaxe 2
+# Hiring a master: at the Dwargo market, Friendly with Dwargon, a free bed.
+ttl rep set TtlBotSpcA dwargon 0
+ttl settle specialist expect TtlBotSpcA tryhire master_smith 2 market
+ttl settle specialist test TtlBotSpcA atmarket on
+ttl settle specialist expect TtlBotSpcA tryhire master_smith 2 standing
+ttl rep set TtlBotSpcA dwargon 30
+ttl settle specialist expect TtlBotSpcA tryhire master_smith 2 housing
+execute in minecraft:overworld run setblock 2 150 -3003 minecraft:red_bed[facing=east,part=foot]
+execute in minecraft:overworld run setblock 3 150 -3003 minecraft:red_bed[facing=east,part=head]
+execute in minecraft:overworld run setblock 2 150 -3002 minecraft:red_bed[facing=east,part=foot]
+execute in minecraft:overworld run setblock 3 150 -3002 minecraft:red_bed[facing=east,part=head]
+ttl settle expect TtlBotSpcA tryregister house 2 150 -3003 3 150 -3002 scanning
+@until 10 ttl settle expect TtlBotSpcA building house 1
+ttl settle specialist expect TtlBotSpcA tryhire master_smith 2 ok
+ttl nation expect TtlBotSpcA treasury 800
+ttl settle specialist expect TtlBotSpcA count 1
+ttl settle specialist expect TtlBotSpcA here 0
+ttl settle specialist expect TtlBotSpcA entity 0
+ttl settle specialist expect TtlBotSpcA tryhire master_smith 2 taken
+# The timer: the dwarf stands in the smithy.
+ttl settle specialist test TtlBotSpcA arrive
+ttl settle specialist expect TtlBotSpcA here 1
+ttl settle specialist expect TtlBotSpcA entity 1
+execute as TtlBotSpcA run ttl settle specialist
+# Day 2: x1.5 -> 3 pickaxes.
+ttl events fire world_day
+ttl settle worker expect TtlBotSpcA last 2 3
+ttl settle worker expect TtlBotSpcA chest 2 minecraft:iron_pickaxe 5
+# Two unpaid weeks: it goes home.
+execute as TtlBotSpcA run ttl nation withdraw bronze 800
+ttl nation expect TtlBotSpcA treasury 0
+ttl settle specialist test TtlBotSpcA wages
+ttl settle specialist expect TtlBotSpcA unpaid 1
+ttl settle specialist expect TtlBotSpcA here 1
+ttl settle specialist test TtlBotSpcA wages
+ttl settle specialist expect TtlBotSpcA count 0
+ttl settle specialist expect TtlBotSpcA entity 0
+ttl away expect TtlBotSpcA count output 2
+# Clean up.
+ttl settle specialist test TtlBotSpcA atmarket off
+ttl rep set TtlBotSpcA dwargon 0
+kill @e[tag=ttl.specialist,x=-11,y=148,z=-3011,dx=22,dy=8,dz=22]
+execute in minecraft:overworld run fill 2 150 -3008 7 151 -3002 minecraft:air
+kill @e[type=minecraft:item,x=-11,y=148,z=-3011,dx=22,dy=8,dz=22]
+ttl settle test TtlBotSpcA wipe
+execute in minecraft:overworld run tp TtlBotSpcA 6 150 -2994
+execute as TtlBotSpcA at TtlBotSpcA run ftbchunks unclaim
+ttl nation test TtlBotSpcA drop
+ttl nation test TtlBotSpcB leaveparty
+ttl nation test TtlBotSpcA leaveparty
+execute as TtlBotSpcA at TtlBotSpcA run ftbchunks unclaim
+ttl away test TtlBotSpcA reset
+ttl away test TtlBotSpcB reset
+clear TtlBotSpcA
+ttl probe cleanup
+ttlbot remove TtlBotSpcA
+ttlbot remove TtlBotSpcB
+ttlbot remove TtlBotProbe

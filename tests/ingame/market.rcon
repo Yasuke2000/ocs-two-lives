@@ -7,6 +7,9 @@
 # blumund for 50 bronze (coffer 50)", "[ttl] market: event famine at blumund".
 ttlbot spawn TtlBotProbe
 @sleep 3
+# The Forest Mandate (GD-T6) starts monster_wave (potions x1.2) at a market whose Jura region is Overrun; earlier tests'
+# world_days may have pushed one there: reset the threats so the prices below are the plain ones.
+ttl mandate test TtlBotProbe reset
 ttl probe setup
 @sleep 1
 ttl guild test TtlBotProbe life2
@@ -30,6 +33,8 @@ ttl guild test TtlBotProbe points_140
 ttl shop expect TtlBotProbe refused englassia_books:full_potion no
 ttl market set englassia prosperity 40
 ttl shop expect TtlBotProbe refused englassia_books:full_potion yes
+# flush trade/safety/merit counters other tests left behind (e.g. shops.rcon sales at Englassia), then pin P
+ttl events fire market_day
 ttl market set englassia prosperity 100
 ttl market set blumund prosperity 100
 # Trade raises P on Market Day.

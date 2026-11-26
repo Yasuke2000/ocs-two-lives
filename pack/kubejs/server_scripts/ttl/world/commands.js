@@ -476,3 +476,149 @@ ServerEvents.commandRegistry(event => {
         .then(Commands.literal('offline').then(intArg('hours').executes(logged(awayOffline))))))
       .then(Commands.literal('expect').then(playerArg().then(greedy('what').executes(logged(awayExpect)))))))
 })
+
+// The Forest Mandate (GD-T6: world/mandate.js; data design/data/mandate.toml).
+//   /ttl mandate                                the Jura's regions: threat, band, warden (and your ward's patrols this week)
+//   /ttl mandate menu                           the dryad warden's screen (also a right-click on her at Treyni's shrine)
+//   /ttl mandate ask <region>                   the owner, at the shrine: a wardenship for the nation
+//   /ttl mandate release <region>               the owner gives a ward up
+// Ops: /ttl mandate set <region> <threat>       set a region's threat (its band's effects run at once)
+//      /ttl mandate test <player> shrine on|off | grant <region> | week | daily | won <region> | kills <region> <n> |
+//                          isolate on|off (only the day, patrols and guild kills move threats) | reset
+//      /ttl mandate expect threat <region> <n> | band <region> <name> | warden <region> <nation|none> | patrols <region> <n>
+//                          | wave <region> yes|no | calm <region> <n> | value <player> <n> | wards <player> <n>
+//                          | tryask <player> <region> ok|<reason>
+ServerEvents.commandRegistry(event => {
+  var { commands: Commands, arguments: Arguments } = event
+  var server = ctx => ctx.source.getServer()
+  var say = (ctx, line) => ctx.source.sendSystemMessage(Text.of(line))
+  var ops = src => src.hasPermission(2)
+  var words = ctx => String(Arguments.GREEDY_STRING.getResult(ctx, 'args')).trim().split(/\s+/)
+  var logged = fn => ctx => {
+    try {
+      return fn(ctx)
+    } catch (e) {
+      console.info(`[ttl] mandate: command refused: ${e}`)
+      ctx.source.sendSystemMessage(Text.red(`ttl: ${e}`))
+      return 0
+    }
+  }
+  var own = fn => ctx => {
+    var p = ctx.source.getPlayerOrException()
+    try {
+      return fn(ctx, p)
+    } catch (e) {
+      p.tell(Text.red(String(e).replace(/^[a-z]+: /, '')))
+      console.info(`[ttl] mandate: ${p.username} refused: ${e}`)
+      return 0
+    }
+  }
+  var who = (s, name) => {
+    var p = s.getPlayerList().getPlayerByName(String(name))
+    if (!p) throw `no player ${name} online`
+    return p
+  }
+  var reg = id => {
+    if (!TtlMandate.region(id)) throw `no region ${id}`
+    return String(id)
+  }
+
+  var set = ctx => {
+    var s = server(ctx)
+    var a = words(ctx)
+    var id = reg(a[0])
+    var v = TtlMandate.read(s)
+    v.regions[id].threat = TtlMandate.clamp(Number(a[1]))
+    v.regions[id].calm = 0
+    TtlMandate.save(s, v)
+    var fx = TtlMandate.effects(s, id)
+    console.info(`[ttl] mandate: ${id} threat set to ${v.regions[id].threat}${fx ? ` (${fx})` : ''}`)
+    say(ctx, `mandate: ${id} threat ${v.regions[id].threat} (${TtlMandate.bandName(v.regions[id].threat)})`)
+    return 1
+  }
+
+  var test = ctx => {
+    var s = server(ctx)
+    var a = words(ctx)
+    var p = who(s, a[0])
+    var v = TtlMandate.read(s)
+    if (a[1] === 'shrine') {
+      if (a[2] === 'off') delete v.shrine[String(TtlLife.uuid(p))]
+      else v.shrine[String(TtlLife.uuid(p))] = 1
+      TtlMandate.save(s, v)
+    } else if (a[1] === 'grant') TtlMandate.grant(s, TtlNations.require(s, p).key, reg(a[2]), 'test')
+    else if (a[1] === 'week') TtlMandate.weekly(s, true)
+    else if (a[1] === 'daily') TtlMandate.daily(s)
+    else if (a[1] === 'won') TtlMandate.patrolWon(s, reg(a[2]), (TtlNations.of(s, p) || {}).key || '')
+    else if (a[1] === 'kills') {
+      v.regions[reg(a[2])].kills = Number(v.regions[a[2]].kills || 0) + Number(a[3])
+      TtlMandate.save(s, v)
+    } else if (a[1] === 'isolate') {
+      if (a[2] === 'off') delete v.isolate
+      else v.isolate = 1
+      TtlMandate.save(s, v)
+    } else if (a[1] === 'reset') {
+      s.persistentData.remove(TtlMandate.KEY)
+      if (typeof TtlMarket !== 'undefined') TtlMandate.regions().forEach(r => { if (r.market) TtlMarket.endEvent(s, String((TtlMandate.part('effects')).overrun_event || 'monster_wave'), String(r.market)) })
+    } else throw 'mandate test <player> shrine on|off | grant <region> | week | daily | won <region> | kills <region> <n> | isolate on|off | reset'
+    say(ctx, `mandate: test ${a.slice(1).join(' ')} done`)
+    return 1
+  }
+
+  var expect = ctx => {
+    var s = server(ctx)
+    var a = words(ctx)
+    var want = a[a.length - 1]
+    var v = TtlMandate.read(s)
+    var got
+    var f = a[0]
+    if (f === 'threat') got = String(v.regions[reg(a[1])].threat)
+    else if (f === 'band') got = TtlMandate.bandName(v.regions[reg(a[1])].threat)
+    else if (f === 'warden') {
+      var k = v.regions[reg(a[1])].warden
+      got = k ? TtlMandate.nationName(s, k) || k : 'none'
+    } else if (f === 'patrols') got = String(v.regions[reg(a[1])].patrols)
+    else if (f === 'calm') got = String(v.regions[reg(a[1])].calm)
+    else if (f === 'wave') {
+      var r = TtlMandate.region(reg(a[1]))
+      var ev = String(TtlMandate.part('effects').overrun_event || 'monster_wave')
+      got = TtlMarket.activeEvents(TtlMarket.read(s), String(r.market)).some(e => e.id === ev) ? 'yes' : 'no'
+    } else if (f === 'value' || f === 'wards') {
+      var n = TtlNations.of(s, who(s, a[1]))
+      got = String(!n ? 0 : f === 'value' ? TtlMandate.valueOf(s, n.key) : TtlMandate.wardsOf(s, n.key).length)
+    } else if (f === 'tryask') {
+      try {
+        TtlMandate.ask(s, who(s, a[1]), a[2])
+        got = 'ok'
+      } catch (e) {
+        console.info(`[ttl] mandate: ask refused: ${e}`)
+        got = String(e).split(':')[0]
+      }
+    } else throw 'mandate expect threat|band|warden|patrols|wave|calm <region> <v> | value|wards <player> <n> | tryask <player> <region> ok|<reason>'
+    if (got !== want) throw `mandate ${a.join(' ')}: expected ${want}, got ${got}`
+    say(ctx, `mandate ${a.join(' ')} as expected`)
+    return 1
+  }
+
+  event.register(Commands.literal('ttl').then(Commands.literal('mandate')
+    .executes(own((ctx, p) => {
+      TtlMandate.lines(server(ctx), p).forEach(l => p.tell(Text.of(l)))
+      return 1
+    }))
+    .then(Commands.literal('menu').executes(own((ctx, p) => TtlMandate.menu(server(ctx), p))))
+    .then(Commands.literal('ask').then(Commands.argument('region', Arguments.STRING.create(event)).executes(own((ctx, p) => {
+      var id = String(Arguments.STRING.getResult(ctx, 'region'))
+      TtlMandate.ask(server(ctx), p, id)
+      p.tell(Text.green(`The dryads give you ${TtlMandate.title(id)} to keep.`))
+      return 1
+    }))))
+    .then(Commands.literal('release').then(Commands.argument('region', Arguments.STRING.create(event)).executes(own((ctx, p) => {
+      var id = String(Arguments.STRING.getResult(ctx, 'region'))
+      TtlMandate.release(server(ctx), p, id)
+      p.tell(Text.gray(`You give up the ward of ${TtlMandate.title(id)}.`))
+      return 1
+    }))))
+    .then(Commands.literal('set').requires(ops).then(Commands.argument('args', Arguments.GREEDY_STRING.create(event)).executes(logged(set))))
+    .then(Commands.literal('test').requires(ops).then(Commands.argument('args', Arguments.GREEDY_STRING.create(event)).executes(logged(test))))
+    .then(Commands.literal('expect').requires(ops).then(Commands.argument('args', Arguments.GREEDY_STRING.create(event)).executes(logged(expect))))))
+})

@@ -357,7 +357,8 @@ const TtlTribes = {
   },
 
   freeHousing(server, key, all) {
-    return this.housing(server, key) - this.residentsOf(server, key, all)
+    var spec = typeof TtlSpecialists !== 'undefined' ? TtlSpecialists.count(server, key) : 0 // GD-T8: a master takes a bed too
+    return this.housing(server, key) - this.residentsOf(server, key, all) - spec
   },
 
   protect(server, player, id) {

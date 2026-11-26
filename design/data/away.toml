@@ -25,6 +25,16 @@ per_group = 2                # chat block: at most this many items per group (ur
 world_lines = 2              # the World group: the latest rumours since the soul was last seen
 urgent = ["war"]             # kinds that are always urgent (red, a sound, an action-bar line at login): §2.5
 
+# Thought Link (GD-T5, subs/link.js): a nation has the Link while one of `office` is filled and counts (SO-S1). Lines of an
+# `alerts` kind reach an online member live only with the Link or inside the nation's own claims; otherwise they wait
+# unread for the report. A soul without a nation gets every line live. `recall_share` = the share of an expedition's time
+# left it takes to come back when recalled (no result, no pay); recall needs the Link, else a Build Desk of the nation.
+[link]
+office = ["envoy"]
+alerts = ["battle", "war", "treaty", "exped", "pact", "raid", "threat"]
+recall_share = 0.25
+raid_warning_seconds = 120     # CL4 (Wave 6) reads TtlLink.raidWarning: this much more warning before a raid with the Link
+
 # Kinds a line can have, and the report group each one lands in (§2.4). A kind not listed here is refused by TtlAway.note.
 [groups]
 upkeep = "nation"
@@ -45,5 +55,6 @@ market = "realm"
 tribe = "realm"
 threat = "realm"
 request = "realm"
+feast = "nation"
 news = "world"
 

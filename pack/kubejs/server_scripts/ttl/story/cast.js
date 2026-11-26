@@ -269,6 +269,7 @@ ItemEvents.entityInteracted(event => {
     var player = event.entity
     if (target && player && typeof TtlShop !== 'undefined' && TtlShop.onClick(player, target, String(event.hand))) handled = true // EP1: ttl.shop.<id>
     else if (target && player && typeof TtlTribes !== 'undefined' && TtlTribes.onClick(player, target, String(event.hand))) handled = true // GD-T2: a tribe's chief
+    else if (target && player && typeof TtlMandate !== 'undefined' && TtlMandate.onClick(player, target, String(event.hand))) handled = true // GD-T6: the dryad warden
     else if (target && player && TtlCast.talkOf(target)) {
       var sneak = false
       try {

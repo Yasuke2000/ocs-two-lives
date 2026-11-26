@@ -1,0 +1,84 @@
+{
+  PresetMetadata:{
+    access:"PUBLIC",
+    author:"OCS Two Lives",
+    category:"Story",
+    created:1790000000000L,
+    description:"A dryad of the Jura who gives wardenships of the forest (the Forest Mandate).",
+    entityTypeId:"easy_npc:humanoid_slim",
+    modified:1790000000000L,
+    name:"Dryad Warden",
+    variantType:"ZURI",
+    version:"1.0.0"
+  },
+  data:{
+    ActionData:{
+      ActionEventSet:{
+        ON_INTERACTION:[
+          {
+            Type:"OPEN_DEFAULT_DIALOG"
+          }
+        ]
+      }
+    },
+    CustomName:'{"color":"#3CB371","text":"Dryad Warden"}',
+    CustomNameVisible:1b,
+    DialogData:{
+      DialogDataSet:[
+        {
+          Buttons:[
+            {
+              Actions:[
+                {
+                  Cmd:"/ttl story talk dryad_warden",
+                  ExecAsUser:1b,
+                  PermLevel:0,
+                  Type:"COMMAND"
+                },
+                {
+                  Type:"CLOSE_DIALOG"
+                }
+              ],
+              Label:"button_talk",
+              Name:"Talk"
+            },
+            {
+              Actions:[
+                {
+                  Type:"CLOSE_DIALOG"
+                }
+              ],
+              Label:"button_leave",
+              Name:"Goodbye"
+            }
+          ],
+          Label:"default",
+          Name:"Dryad Warden",
+          Priority:5,
+          Texts:[
+            {
+              Text:"A dryad with bark-brown skin and moss at her shoulders watches the edge of the stone ring. She is not Treyni, and says so before you ask."
+            }
+          ]
+        }
+      ],
+      Type:"STANDARD"
+    },
+    EasyNPCVersion:3,
+    Invulnerable:1b,
+    ObjectiveData:{
+      ObjectiveDataSet:[
+        {
+          Type:"LOOK_AT_PLAYER"
+        },
+        {
+          Type:"LOOK_AT_RESET"
+        }
+      ]
+    },
+    PersistenceRequired:1b,
+    PresetUUID:[I;1906960642,-1351133487,-1472906621,-1938210091],
+    VariantType:"ZURI",
+    id:"easy_npc:humanoid_slim"
+  }
+}

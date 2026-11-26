@@ -1,0 +1,127 @@
+# The Forest Mandate (GD-T6: world/mandate.js, the commands in world/commands.js, the expedition kind `mandate`; +lines
+# subs/expedition.js (a kind picks the force), economy/guild.js (guild kills), nations/nations.js (the ward's value),
+# story/cast.js (the dryad warden's click); design/data/mandate.toml, battle.toml mandate_t0..t3, expedition.toml patrols,
+# npcs.toml dryad_warden, own/spots.toml treyni_shrine/warden). A real nation on the Wave 0 probe platform: TtlBotMdtA (owner)
+# and TtlBotMdtB. The threats are isolated (`isolate`: only the day, patrols and guild kills move them; no camps, tide,
+# calamity, famine or tribes of the live world).
+#   jura_south set to 30: world_day -> 31 (+1). A hamlet asks: refused (rank); a village away from the shrine: refused
+#   (shrine); at the shrine (test hook): granted, value +5; a second ward refused (max). A patrol (patrol_jura_south, the
+#   fixture Souei; the draws forced to a win) is fought against mandate_t1 (Restless), counts for the warden (patrols 1);
+#   world_day -> 31 + 1 - 6 = 26. The week with 1 of 2 won patrols: lapsed (warden none, value 0). Asked again, 0 patrols in
+#   a week: lapsed. Asked again, 2 won patrols (hook): kept, the stipend of 30 silver from Blumund's coffer into the
+#   treasury. Guild kills: 20 in jura_south -> -2 at the next day. jura_east set to 80: Overrun, monster_wave at Dwargo;
+#   set to 60 (Dangerous): the wave ends.
+# Every entity is removed at the end; the mandate state is reset (threats back to the start, the wave ended).
+# Expect in the log: "[ttl] mandate: jura_south threat 30 -> 31 (Restless; day +1)", "[ttl] mandate: TtlBotMdtNation granted
+# the ward of jura_south", "[ttl] mandate: a patrol won in jura_south (warden TtlBotMdtNation: 1 this week)",
+# "[ttl] mandate: the ward of jura_south lapsed", "[ttl] mandate: jura_east is Overrun: monster_wave at dwargo".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotMdtA
+ttlbot spawn TtlBotMdtB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotMdtA drop
+ttl nation test TtlBotMdtB leaveparty
+ttl nation test TtlBotMdtA leaveparty
+ttl nation test TtlBotMdtA life2
+ttl nation test TtlBotMdtB life2
+ttl sub test TtlBotMdtA wipe
+ttl sub test TtlBotMdtA fast on
+ttl exped test TtlBotMdtA reset
+ttl away test TtlBotMdtA reset
+ttl away test TtlBotMdtB reset
+ttl mandate test TtlBotMdtA reset
+ttl mandate test TtlBotMdtA isolate on
+clear TtlBotMdtA
+execute in minecraft:overworld run tp TtlBotMdtA 6 150 -2994
+execute in minecraft:overworld run tp TtlBotMdtB 5 150 -2994
+ttl as TtlBotMdtA ftbteams party create TtlBotMdtParty
+ttl as TtlBotMdtA ftbteams party invite TtlBotMdtB
+ttl as TtlBotMdtB ftbteams party join TtlBotMdtA
+ttl nation test TtlBotMdtA boss1
+ttl econ give TtlBotMdtA 8000
+ttl nation expect TtlBotMdtA try_found_TtlBotMdtNation ok
+ttl nation objectives test TtlBotMdtA roll road haul envoy
+execute as TtlBotMdtA run ttl nation deposit gold 30
+ttl market set blumund coffer 5000
+ttl market set dwargo coffer 5000
+# The threat moves once a day.
+ttl mandate set jura_south 30
+ttl mandate expect band jura_south Restless
+ttl events fire world_day
+ttl mandate expect threat jura_south 31
+execute as TtlBotMdtA run ttl mandate
+# A wardenship: rank village, at the shrine.
+ttl mandate expect tryask TtlBotMdtA jura_south rank
+ttl econ give TtlBotMdtA 18000
+execute as TtlBotMdtA run ttl nation deposit gold 180
+ttl nation expect TtlBotMdtA rank village
+ttl mandate expect tryask TtlBotMdtA jura_south shrine
+ttl mandate test TtlBotMdtA shrine on
+ttl mandate expect tryask TtlBotMdtA jura_south ok
+ttl mandate expect warden jura_south TtlBotMdtNation
+ttl mandate expect value TtlBotMdtA 5
+ttl mandate expect tryask TtlBotMdtA jura_south held
+ttl mandate expect tryask TtlBotMdtA jura_east max
+execute as TtlBotMdtA run ttl mandate menu
+# A warden's patrol: the expedition kind fights the region's band (Restless: mandate_t1); a win counts.
+ttl sub test TtlBotMdtA fake Souei tensura:goblin 60 12 10 6000 5 80 infantry
+ttl econ give TtlBotMdtA 1000
+ttl exped expect TtlBotMdtA trysend patrol_jura_south @1 ok
+ttl battle test seed 0.01 0.9
+ttl exped test TtlBotMdtA finish last
+ttl mandate expect patrols jura_south 1
+ttl exped expect TtlBotMdtA ledger exped:patrol_jura_south 1
+ttl events fire world_day
+ttl mandate expect threat jura_south 26
+# The week: 1 of 2 won patrols -> lapsed, and nothing else.
+ttl mandate test TtlBotMdtA week
+ttl mandate expect warden jura_south none
+ttl mandate expect value TtlBotMdtA 0
+ttl away expect TtlBotMdtA count threat 1
+# Asked again, no patrol at all in a week: lapsed.
+ttl mandate expect tryask TtlBotMdtA jura_south ok
+ttl mandate test TtlBotMdtA week
+ttl mandate expect warden jura_south none
+# Asked again, the duty met: kept, the stipend from Blumund's coffer.
+ttl mandate expect tryask TtlBotMdtA jura_south ok
+ttl mandate test TtlBotMdtA won jura_south
+ttl mandate test TtlBotMdtA won jura_south
+ttl mandate expect patrols jura_south 2
+ttl nation expect TtlBotMdtA treasury 21000
+ttl market set blumund coffer 5000
+ttl mandate test TtlBotMdtA week
+ttl mandate expect warden jura_south TtlBotMdtNation
+ttl mandate expect patrols jura_south 0
+ttl nation expect TtlBotMdtA treasury 21300
+ttl market expect blumund coffer 4700
+# Guild kills quiet a region (-1 per 10), the two won patrols -12 the next day: 26 + 1 - 12 - 2 = 13 (Calm).
+ttl mandate test TtlBotMdtA kills jura_south 20
+ttl events fire world_day
+ttl mandate expect threat jura_south 13
+ttl mandate expect band jura_south Calm
+ttl mandate expect calm jura_south 1
+# Overrun: the market event of the region's market.
+ttl mandate set jura_east 80
+ttl mandate expect band jura_east Overrun
+ttl mandate expect wave jura_east yes
+ttl mandate set jura_east 60
+ttl mandate expect wave jura_east no
+# Clean up.
+ttl mandate test TtlBotMdtA shrine off
+ttl mandate test TtlBotMdtA reset
+ttl mandate expect wave jura_east no
+ttl exped test TtlBotMdtA reset
+ttl sub test TtlBotMdtA fast off
+ttl sub test TtlBotMdtA wipe
+ttl nation test TtlBotMdtA drop
+ttl nation test TtlBotMdtB leaveparty
+ttl nation test TtlBotMdtA leaveparty
+ttl away test TtlBotMdtA reset
+ttl away test TtlBotMdtB reset
+clear TtlBotMdtA
+ttl probe cleanup
+ttlbot remove TtlBotMdtA
+ttlbot remove TtlBotMdtB
+ttlbot remove TtlBotProbe

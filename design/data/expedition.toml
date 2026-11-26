@@ -22,7 +22,8 @@ dangerous_min_loyalty = 25   # below this a subordinate refuses a job marked dan
 xp = 8                       # a finished job, for every subordinate still standing (§3.4)
 
 # Jobs. Fields:
-#   id, title, kind         kind: scout | hunt | trade_run | envoy | escort | gather | patrol | request (standing orders only)
+#   id, title, kind         kind: scout | hunt | trade_run | envoy | escort | gather | patrol | mandate (GD-T6, `region`) |
+#                           request (standing orders only)
 #   hours                   the job's length (x subs.toml [pair] exped_time when a Goblin Rider pair goes)
 #   force                   a battle.toml [[force]]: a fight job (hunt, patrol, escort); the force's context is the fate table's
 #   lvl                     a check job's level (the subordinate's level against it, 6 points per level)
@@ -145,6 +146,49 @@ hours = 4
 lvl = 1
 market = "englassia"
 pay = { bronze = 20 }
+
+# The Forest Mandate (GD-T6, world/mandate.js): a patrol of a Jura region. Kind "mandate": `region` = a mandate.toml
+# [[region]]; the force fought is the region's band at dispatch (battle.toml mandate_t0..t3; `force` is the board's
+# default), the region's market coffer pays; a win lowers the region's threat and counts for its warden's duty.
+[[job]]
+id = "patrol_jura_north"
+title = "Patrol the northern Jura"
+kind = "mandate"
+hours = 2
+force = "mandate_t1"
+region = "jura_north"
+market = "dwargo"
+pay = { bronze = 30 }
+
+[[job]]
+id = "patrol_jura_west"
+title = "Patrol the western Jura"
+kind = "mandate"
+hours = 2
+force = "mandate_t1"
+region = "jura_west"
+market = "blumund"
+pay = { bronze = 30 }
+
+[[job]]
+id = "patrol_jura_south"
+title = "Patrol the southern Jura"
+kind = "mandate"
+hours = 2
+force = "mandate_t1"
+region = "jura_south"
+market = "blumund"
+pay = { bronze = 30 }
+
+[[job]]
+id = "patrol_jura_east"
+title = "Patrol the eastern Jura"
+kind = "mandate"
+hours = 2
+force = "mandate_t1"
+region = "jura_east"
+market = "dwargo"
+pay = { bronze = 30 }
 
 # Standing orders (GD-T13b, subs/standing.js): the job a delegated request becomes. Its hours, pay and market come from the
 # request (requests.toml [delegate]); a guild cull fights battle.toml [[force]] req_cull_<rank>, the rest is this check.

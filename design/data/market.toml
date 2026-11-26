@@ -305,3 +305,79 @@ label = "Harvest: food -20%"
 mult = { bread4 = 0.8, meat4 = 0.8 }
 p_per_day = 1
 days = 2
+
+# ---- Export contracts (GD-T9: market/contracts.js; INSPIRATION X10) ----------------------------------------------------------
+# At a canon market (by a keeper of one of its shops; "Export contracts" in the shop screen) a nation's owner signs "N units a
+# week for `weeks` weeks": `/ttl contract sign <market> <good> <units>` (units within units_min..units_max; the nation needs a
+# Warehouse). The unit price is the good's `price` x price_mult, fixed at signing. The `contracts` step of world_day (order 40)
+# counts each contract's days; every days_per_week days it ships the units from the nation's Warehouse (settle/workers.js;
+# also while every member is away): delivered -> the market's coffer pays units x price x (1 + bonus_max x reliability / 100)
+# (x famine_mult for provisions while a famine runs there) into the treasury, never more than the coffer holds; reliability
+# + reliability_week and + rep_week reputation with the market's faction for every member. Short -> reliability +
+# reliability_miss (negative); misses_void misses void the contract and void_fee is taken from the treasury (a sink, what it
+# holds). Reliability is per nation (0-100, from reliability_start). Contracts open at once per nation: per_rank, + steward_extra
+# while the Steward counts. A contract shipped `weeks` weeks counts for the SO-M3 objective `contract`.
+[contract]
+weeks = 4
+days_per_week = 7
+price_mult = 1.1
+units_min = 4
+units_max = 64
+reliability_start = 50
+reliability_week = 5
+reliability_miss = -15
+bonus_max = 0.15
+rep_week = 1
+misses_void = 2
+void_fee = { gold = 5 }
+famine_mult = 2
+steward_extra = 1
+per_rank = { hamlet = 1, village = 2, town = 3, city = 4, kingdom = 4 }
+
+# Goods a contract may name: `item` (what the Warehouse ships), `price` (a unit, before price_mult), `markets` (the canon
+# markets that sign it, by their imports), `category` (provisions double in a famine), `signature` (the settle.toml
+# [signature.kinds] that makes it).
+[[contract.good]]
+id = "grain"
+title = "Grain"
+item = "minecraft:wheat"
+price = { bronze = 2 }
+markets = ["dwargo"]
+category = "provisions"
+signature = "provisions"
+
+[[contract.good]]
+id = "bread"
+title = "Bread"
+item = "minecraft:bread"
+price = { bronze = 6 }
+markets = ["dwargo"]
+category = "provisions"
+signature = "provisions"
+
+[[contract.good]]
+id = "pickaxes"
+title = "Iron pickaxes"
+item = "minecraft:iron_pickaxe"
+price = { silver = 3 }
+markets = ["blumund", "englassia"]
+category = "smithing"
+signature = "arms"
+
+[[contract.good]]
+id = "potions"
+title = "Low potions"
+item = "tensura:low_potion"
+price = { silver = 2 }
+markets = ["blumund"]
+category = "magic"
+signature = "potions"
+
+[[contract.good]]
+id = "stone_bricks"
+title = "Stone bricks"
+item = "minecraft:stone_bricks"
+price = { bronze = 1 }
+markets = ["dwargo"]
+category = "building"
+signature = "stone"

@@ -1194,6 +1194,7 @@ const TtlData = {
       "battle": "legion",
       "council": "nation",
       "exped": "legion",
+      "feast": "nation",
       "intel": "nation",
       "market": "realm",
       "name": "legion",
@@ -1217,6 +1218,22 @@ const TtlData = {
       "purse_cap": {
         "gold": 20
       }
+    },
+    "link": {
+      "alerts": [
+        "battle",
+        "war",
+        "treaty",
+        "exped",
+        "pact",
+        "raid",
+        "threat"
+      ],
+      "office": [
+        "envoy"
+      ],
+      "raid_warning_seconds": 120,
+      "recall_share": 0.25
     },
     "report": {
       "delay_seconds": 5,
@@ -1375,6 +1392,34 @@ const TtlData = {
       {
         "context": "normal",
         "hours": 2,
+        "id": "mandate_t0",
+        "title": "a few stray goblins",
+        "units": [
+          {
+            "n": 3,
+            "type": "tensura:goblin"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 2,
+        "id": "mandate_t1",
+        "title": "goblin raiders with a wolf",
+        "units": [
+          {
+            "n": 4,
+            "type": "tensura:goblin"
+          },
+          {
+            "n": 1,
+            "type": "tensura:direwolf"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 2,
         "id": "mandate_t2",
         "title": "a wolf pack with goblin outriders",
         "units": [
@@ -1385,6 +1430,22 @@ const TtlData = {
           {
             "n": 4,
             "type": "tensura:goblin"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 2,
+        "id": "mandate_t3",
+        "title": "an orc war band loose in the forest",
+        "units": [
+          {
+            "n": 6,
+            "type": "tensura:orc"
+          },
+          {
+            "n": 2,
+            "type": "tensura:direwolf"
           }
         ]
       },
@@ -5706,6 +5767,54 @@ const TtlData = {
         "title": "Gather herbs for the Academy's apothecaries"
       },
       {
+        "force": "mandate_t1",
+        "hours": 2,
+        "id": "patrol_jura_north",
+        "kind": "mandate",
+        "market": "dwargo",
+        "pay": {
+          "bronze": 30
+        },
+        "region": "jura_north",
+        "title": "Patrol the northern Jura"
+      },
+      {
+        "force": "mandate_t1",
+        "hours": 2,
+        "id": "patrol_jura_west",
+        "kind": "mandate",
+        "market": "blumund",
+        "pay": {
+          "bronze": 30
+        },
+        "region": "jura_west",
+        "title": "Patrol the western Jura"
+      },
+      {
+        "force": "mandate_t1",
+        "hours": 2,
+        "id": "patrol_jura_south",
+        "kind": "mandate",
+        "market": "blumund",
+        "pay": {
+          "bronze": 30
+        },
+        "region": "jura_south",
+        "title": "Patrol the southern Jura"
+      },
+      {
+        "force": "mandate_t1",
+        "hours": 2,
+        "id": "patrol_jura_east",
+        "kind": "mandate",
+        "market": "dwargo",
+        "pay": {
+          "bronze": 30
+        },
+        "region": "jura_east",
+        "title": "Patrol the eastern Jura"
+      },
+      {
         "board": false,
         "hours": 4,
         "id": "request",
@@ -7196,6 +7305,92 @@ const TtlData = {
       }
     ]
   },
+  "mandate": {
+    "effects": {
+      "calm_safety": 1,
+      "overrun_event": "monster_wave",
+      "tribe_attitude": -1
+    },
+    "patrol": {
+      "force_prefix": "mandate_t"
+    },
+    "region": [
+      {
+        "anchor": "sealed_cave",
+        "faction": "dwargon",
+        "id": "jura_north",
+        "market": "dwargo",
+        "radius": 600,
+        "title": "the northern Jura"
+      },
+      {
+        "anchor": "goblin_village",
+        "faction": "blumund",
+        "id": "jura_west",
+        "market": "blumund",
+        "radius": 600,
+        "title": "the western Jura"
+      },
+      {
+        "anchor": "treyni_grove",
+        "faction": "blumund",
+        "id": "jura_south",
+        "market": "blumund",
+        "radius": 600,
+        "title": "the southern Jura"
+      },
+      {
+        "anchor": "ogre_village_ruin",
+        "faction": "dwargon",
+        "id": "jura_east",
+        "market": "dwargo",
+        "radius": 600,
+        "title": "the eastern Jura"
+      }
+    ],
+    "threat": {
+      "band_names": [
+        "Calm",
+        "Restless",
+        "Dangerous",
+        "Overrun"
+      ],
+      "bands": [
+        25,
+        50,
+        75
+      ],
+      "calamity": 10,
+      "camp_cleared": -3,
+      "camp_full": 1,
+      "dark_tide": 1,
+      "famine": 3,
+      "guild_kills": 10,
+      "patrol_won": -6,
+      "per_day": 1,
+      "start": 20,
+      "sworn_tribe": -1
+    },
+    "ward": {
+      "ask_radius": 16,
+      "calm_days": 7,
+      "max": {
+        "city": 2,
+        "kingdom": 2,
+        "town": 1,
+        "village": 1
+      },
+      "min_rank": "village",
+      "patrols_week": 2,
+      "rep": 2,
+      "rep_faction": "tempest",
+      "stipend": {
+        "silver": 30
+      },
+      "title": "Warden of {region}",
+      "value": 5
+    }
+  },
   "market": {
     "caravan": {
       "arrive_p": 4,
@@ -7262,6 +7457,99 @@ const TtlData = {
       "cap": {
         "gold": 50
       }
+    },
+    "contract": {
+      "bonus_max": 0.15,
+      "days_per_week": 7,
+      "famine_mult": 2,
+      "good": [
+        {
+          "category": "provisions",
+          "id": "grain",
+          "item": "minecraft:wheat",
+          "markets": [
+            "dwargo"
+          ],
+          "price": {
+            "bronze": 2
+          },
+          "signature": "provisions",
+          "title": "Grain"
+        },
+        {
+          "category": "provisions",
+          "id": "bread",
+          "item": "minecraft:bread",
+          "markets": [
+            "dwargo"
+          ],
+          "price": {
+            "bronze": 6
+          },
+          "signature": "provisions",
+          "title": "Bread"
+        },
+        {
+          "category": "smithing",
+          "id": "pickaxes",
+          "item": "minecraft:iron_pickaxe",
+          "markets": [
+            "blumund",
+            "englassia"
+          ],
+          "price": {
+            "silver": 3
+          },
+          "signature": "arms",
+          "title": "Iron pickaxes"
+        },
+        {
+          "category": "magic",
+          "id": "potions",
+          "item": "tensura:low_potion",
+          "markets": [
+            "blumund"
+          ],
+          "price": {
+            "silver": 2
+          },
+          "signature": "potions",
+          "title": "Low potions"
+        },
+        {
+          "category": "building",
+          "id": "stone_bricks",
+          "item": "minecraft:stone_bricks",
+          "markets": [
+            "dwargo"
+          ],
+          "price": {
+            "bronze": 1
+          },
+          "signature": "stone",
+          "title": "Stone bricks"
+        }
+      ],
+      "misses_void": 2,
+      "per_rank": {
+        "city": 4,
+        "hamlet": 1,
+        "kingdom": 4,
+        "town": 3,
+        "village": 2
+      },
+      "price_mult": 1.1,
+      "reliability_miss": -15,
+      "reliability_start": 50,
+      "reliability_week": 5,
+      "rep_week": 1,
+      "steward_extra": 1,
+      "units_max": 64,
+      "units_min": 4,
+      "void_fee": {
+        "gold": 5
+      },
+      "weeks": 4
     },
     "event": [
       {
@@ -7779,8 +8067,8 @@ const TtlData = {
         "weight": 1
       },
       {
-        "enabled": false,
         "id": "feast",
+        "needs": "settlement",
         "reward": {
           "bronze": 80
         },
@@ -7794,8 +8082,8 @@ const TtlData = {
         "weight": 1
       },
       {
-        "enabled": false,
         "id": "contract",
+        "needs": "settlement",
         "reward": {
           "bronze": 120
         },
@@ -7824,8 +8112,8 @@ const TtlData = {
         "weight": 2
       },
       {
-        "enabled": false,
         "id": "ward",
+        "needs": "ward",
         "reward": {
           "bronze": 80
         },
@@ -8809,6 +9097,19 @@ const TtlData = {
         "texture": "ttl:textures/entity/npc/treyni.png"
       },
       {
+        "description": "A dryad of the Jura who gives wardenships of the forest (the Forest Mandate).",
+        "dialog": {
+          "text": "A dryad with bark-brown skin and moss at her shoulders watches the edge of the stone ring. She is not Treyni, and says so before you ask."
+        },
+        "id": "dryad_warden",
+        "model": "humanoid_slim",
+        "name": "Dryad Warden",
+        "name_color": "#3CB371",
+        "skin": "ZURI",
+        "talk": "dryad_warden",
+        "texture": ""
+      },
+      {
         "description": "Milim Nava, the Dragonoid Demon Lord (story NPC; never a fight).",
         "dialog": {
           "text": "A small girl sits on a bone throne with her legs swinging. Everyone in the room is careful not to look bored."
@@ -9336,6 +9637,19 @@ const TtlData = {
         "y": 5,
         "yaw": 90,
         "z": 16
+      },
+      {
+        "anchor": "build",
+        "build": "treyni_shrine",
+        "dim": "minecraft:overworld",
+        "enabled": true,
+        "id": "dryad_warden",
+        "kind": "dryad_warden",
+        "tag": "ttl.npc.dryad_warden",
+        "x": 16,
+        "y": 5,
+        "yaw": 180,
+        "z": 22
       },
       {
         "anchor": "build",
@@ -10258,6 +10572,17 @@ const TtlData = {
             "y": 71,
             "yaw": 0,
             "z": 598
+          },
+          {
+            "facing": "west",
+            "ground_y": 70,
+            "id": "warden",
+            "ref": "dryad_warden",
+            "role": "npc",
+            "x": 503,
+            "y": 71,
+            "yaw": 90,
+            "z": 597
           }
         ]
       },
@@ -11503,6 +11828,40 @@ const TtlData = {
         "title": "Shrine"
       }
     ],
+    "feast": {
+      "cooldown_hours": 24,
+      "cost": {
+        "gold": 2
+      },
+      "festival": {
+        "entrants_max": 8,
+        "fair_p": 5,
+        "fee": {
+          "gold": 10
+        },
+        "min_rank": "village",
+        "minutes": 60,
+        "prize": {
+          "gold": 5
+        },
+        "renown": 1,
+        "renown_cap": 5
+      },
+      "guest_radius": 32,
+      "guest_rep": 1,
+      "guest_volume": {
+        "silver": 5
+      },
+      "happiness": 10,
+      "happiness_days": 3,
+      "honour_loyalty": 5,
+      "loyalty": 8,
+      "meals_per_head": 2,
+      "minutes": 20,
+      "petitioner_loyalty": 10,
+      "pot_chance": 0.05,
+      "pot_seconds": 5
+    },
     "happiness": {
       "amenity": 5,
       "amenity_cap": 20,
@@ -11819,6 +12178,57 @@ const TtlData = {
       "radius": 64,
       "value_per_infra": 0.1
     },
+    "signature": {
+      "change_cost": {
+        "gold": 10
+      },
+      "change_days": 7,
+      "kinds": {
+        "arms": {
+          "buildings": [
+            "smithy",
+            "smelter"
+          ],
+          "title": "Arms and tools"
+        },
+        "potions": {
+          "buildings": [
+            "apothecary"
+          ],
+          "title": "Potions"
+        },
+        "provisions": {
+          "buildings": [
+            "farm",
+            "fishery",
+            "kitchen"
+          ],
+          "title": "Provisions"
+        },
+        "silk": {
+          "buildings": [
+            "ranch"
+          ],
+          "title": "Silk and wool"
+        },
+        "stone": {
+          "buildings": [
+            "mason_yard",
+            "mine_entrance"
+          ],
+          "title": "Stone"
+        },
+        "timber": {
+          "buildings": [
+            "woodcutter_lodge",
+            "sawmill"
+          ],
+          "title": "Timber"
+        }
+      },
+      "min_tier": "village",
+      "mult": 1.25
+    },
     "site": {
       "builder_factor": 2,
       "clear": [
@@ -11845,6 +12255,61 @@ const TtlData = {
       },
       "preview_seconds": 30,
       "stage_minutes": 5
+    },
+    "specialist": [
+      {
+        "building": "smithy",
+        "id": "master_smith",
+        "job": "smith",
+        "mult": 1.5,
+        "profession": "minecraft:weaponsmith",
+        "title": "Master smith"
+      },
+      {
+        "building": "mason_yard",
+        "id": "master_mason",
+        "job": "mason",
+        "mult": 1.5,
+        "profession": "minecraft:mason",
+        "title": "Master mason"
+      },
+      {
+        "building": "apothecary",
+        "id": "alchemist",
+        "job": "apothecary",
+        "mult": 1.5,
+        "profession": "minecraft:cleric",
+        "title": "Alchemist"
+      },
+      {
+        "building": "sawmill",
+        "id": "master_sawyer",
+        "job": "sawyer",
+        "mult": 1.5,
+        "profession": "minecraft:fletcher",
+        "title": "Master carpenter"
+      }
+    ],
+    "specialists": {
+      "arrive_hours": 24,
+      "faction": "dwargon",
+      "hire_cost": {
+        "gold": 15
+      },
+      "hire_radius": 48,
+      "market": "dwargo",
+      "min_band": "friendly",
+      "per_tier": {
+        "city": 4,
+        "hamlet": 1,
+        "kingdom": 4,
+        "town": 3,
+        "village": 2
+      },
+      "unpaid_weeks": 2,
+      "wage": {
+        "gold": 2
+      }
     },
     "template": [
       {
@@ -14228,6 +14693,18 @@ const TtlData = {
         {
           "kind": "tribe",
           "text": "{name}: {what}"
+        },
+        {
+          "kind": "feast",
+          "text": "{place}: {what}"
+        },
+        {
+          "kind": "threat",
+          "text": "The Forest Mandate, {place}: {what}"
+        },
+        {
+          "kind": "pact",
+          "text": "{place}: {what}"
         }
       ]
     },
@@ -14482,6 +14959,21 @@ const TtlData = {
             "act": 2,
             "path": "dark",
             "text": "I warned you. The trees will say no more to you."
+          }
+        ]
+      },
+      {
+        "color": "dark_green",
+        "id": "dryad_warden",
+        "name": "Dryad warden",
+        "talk": [
+          {
+            "act": 1,
+            "text": "Treyni keeps the heart of the forest. We keep its edges, and we cannot keep them all. Take a ward, if you are strong enough."
+          },
+          {
+            "act": 2,
+            "text": "The forest grows restless where nobody walks it. A warden's patrols quiet it; an empty ward runs wild."
           }
         ]
       },
@@ -15085,6 +15577,28 @@ const TtlData = {
         "tensura:megalodon"
       ]
     },
+    "honour": [
+      {
+        "id": "swift",
+        "title": "the Swift"
+      },
+      {
+        "id": "bold",
+        "title": "the Bold"
+      },
+      {
+        "id": "steadfast",
+        "title": "the Steadfast"
+      },
+      {
+        "id": "wise",
+        "title": "the Wise"
+      },
+      {
+        "id": "shield",
+        "title": "Shield of {nation}"
+      }
+    ],
     "kind": [
       {
         "role": "infantry",

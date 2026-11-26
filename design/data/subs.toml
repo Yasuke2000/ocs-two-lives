@@ -130,3 +130,26 @@ reserved = ["rimuru", "veldora", "benimaru", "shuna", "shion", "souei", "hakurou
             "guy", "leon", "dagruel", "valentine", "charybdis", "souka", "gobzo", "gobichi", "kurobee", "dolph", "garm",
             "dold", "mildo", "kaido", "vester", "youm", "mjurran", "grucius", "eren", "kabal", "gido", "beretta", "ifrit",
             "zegion", "apito", "dino", "carrera", "testarossa", "ultima", "misery", "rain"]
+
+# Honours (GD-T1 + GD-T11, events/feast.js): during a feast of its nation the owner grants one title per subordinate
+# (`/ttl feast honour <id> <honour>`): a name title (shown on its card) and + [feast] honour_loyalty loyalty, no stats.
+# {nation} = the nation's name.
+[[honour]]
+id = "swift"
+title = "the Swift"
+
+[[honour]]
+id = "bold"
+title = "the Bold"
+
+[[honour]]
+id = "steadfast"
+title = "the Steadfast"
+
+[[honour]]
+id = "wise"
+title = "the Wise"
+
+[[honour]]
+id = "shield"
+title = "Shield of {nation}"

@@ -30,6 +30,60 @@ ttl away test TtlBotReport offline 0
 ttl away note TtlBotReport exped road_b 0
 ttl report login TtlBotReport
 ttl report expect TtlBotReport unread 1
+# GD-T5 Thought Link (subs/link.js; +lines world/away.js, subs/menu.js, subs/expedition.js; away.toml [link]): the bot founds
+# a nation with TtlBotLink and claims nothing, so it stands outside its claims. Without an Envoy an alert (`battle`) is stored
+# unread; with the Envoy (a fixture) the next one arrives live (stored read). An expedition on the road (gather_herbs, 4 h)
+# cannot be recalled without the Link away from a Build Desk (desk); with it, it is due back in a quarter of the time left
+# (1 h), once (recalled), and comes back with no result and no pay.
+# Expect in the log: "[ttl] link: TtlBotReport recalled #<n> gather_herbs (Gobta): back in 60 min",
+# "[ttl] exped: #<n> gather_herbs of TtlBotReport finished: failed, 0 bronze: was recalled: no reward".
+ttlbot spawn TtlBotLink
+@sleep 2
+ttl away test TtlBotReport reset
+ttl nation test TtlBotReport drop
+ttl nation test TtlBotLink leaveparty
+ttl nation test TtlBotReport leaveparty
+ttl nation test TtlBotReport life2
+ttl nation test TtlBotLink life2
+ttl sub test TtlBotReport wipe
+ttl sub test TtlBotReport fast on
+ttl exped test TtlBotReport reset
+ttl as TtlBotReport ftbteams party create TtlBotLinkParty
+ttl as TtlBotReport ftbteams party invite TtlBotLink
+ttl as TtlBotLink ftbteams party join TtlBotReport
+ttl nation test TtlBotReport boss1
+ttl econ give TtlBotReport 8000
+ttl nation expect TtlBotReport try_found_TtlBotLinkNation ok
+ttl link expect TtlBotReport has no
+ttl away note TtlBotReport battle horn_a 0
+ttl away expect TtlBotReport unread battle 1
+ttl sub test TtlBotReport fake Gobta tensura:goblin 14 1 0 800 2 60 infantry
+ttl sub test TtlBotReport fake Souei tensura:goblin 20 3 2 1200 3 70 infantry
+ttl exped expect TtlBotReport trysend gather_herbs @1 ok
+ttl link expect TtlBotReport tryrecall last desk
+ttl nation office test TtlBotReport appoint envoy TtlBotReport @2
+ttl link expect TtlBotReport has yes
+ttl away note TtlBotReport battle horn_b 0
+ttl away expect TtlBotReport unread battle 1
+ttl away expect TtlBotReport count battle 2
+execute as TtlBotReport run ttl link
+ttl link expect TtlBotReport tryrecall last ok
+ttl link expect TtlBotReport due last 60 2
+ttl link expect TtlBotReport tryrecall last recalled
+ttl exped test TtlBotReport finish last
+ttl exped expect TtlBotReport open 0
+ttl away expect TtlBotReport purse 0
+ttl exped expect TtlBotReport ledger exped:gather_herbs 1
+ttl sub expect TtlBotReport st @1 stowed
+# Clean up.
+ttl exped test TtlBotReport reset
+ttl sub test TtlBotReport fast off
+ttl sub test TtlBotReport wipe
+ttl nation test TtlBotReport drop
+ttl nation test TtlBotLink leaveparty
+ttl nation test TtlBotReport leaveparty
+ttl away test TtlBotLink reset
 ttl away test TtlBotReport reset
 clear TtlBotReport
+ttlbot remove TtlBotLink
 ttlbot remove TtlBotReport

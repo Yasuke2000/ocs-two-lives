@@ -17,6 +17,9 @@ ttlbot spawn TtlBotWarB
 ttlbot spawn TtlBotWarC
 ttlbot spawn TtlBotWarD
 @sleep 3
+# The Forest Mandate (GD-T6) starts monster_wave (potions x1.2) at a market whose Jura region is Overrun; earlier tests'
+# world_days may have pushed one there: reset the threats so the prices below are the plain ones.
+ttl mandate test TtlBotProbe reset
 ttl probe setup
 @sleep 1
 # A Walpurgis Truce left by a broken council run would refuse every declaration ("truce"): no council effects here.

@@ -88,6 +88,7 @@ const TtlObjectives = {
       if (needs === 'settlement') return typeof TtlSettle !== 'undefined' && TtlSettle.of(server, key).length > 0
       if (needs === 'workers') return typeof TtlWorkers !== 'undefined' && typeof TtlSettle !== 'undefined' && TtlSettle.of(server, key).some(s => TtlWorkers.workersOf(s).length > 0)
       if (needs === 'partner') return Object.keys(TtlNations.all(server)).length > 1
+      if (needs === 'ward') return typeof TtlMandate !== 'undefined' && TtlMandate.wardsOf(server, key).length > 0 // GD-T6
     } catch (e) {
       console.warn(`[ttl] objectives: needs ${needs} unreadable: ${e}`)
       return false

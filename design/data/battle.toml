@@ -151,10 +151,33 @@ units = [{ type = "tensura:orc", n = 6 }]
 hours = 1
 context = "normal"
 
+# The Forest Mandate's patrols (GD-T6, world/mandate.js): the force a patrol meets is the region's band at dispatch,
+# mandate_t0 (Calm) .. mandate_t3 (Overrun). mandate_t2 is also the wolf hunt of expedition.toml.
+[[force]]
+id = "mandate_t0"
+title = "a few stray goblins"
+units = [{ type = "tensura:goblin", n = 3 }]
+hours = 2
+context = "normal"
+
+[[force]]
+id = "mandate_t1"
+title = "goblin raiders with a wolf"
+units = [{ type = "tensura:goblin", n = 4 }, { type = "tensura:direwolf", n = 1 }]
+hours = 2
+context = "normal"
+
 [[force]]
 id = "mandate_t2"
 title = "a wolf pack with goblin outriders"
 units = [{ type = "tensura:direwolf", n = 3 }, { type = "tensura:goblin", n = 4 }]
+hours = 2
+context = "normal"
+
+[[force]]
+id = "mandate_t3"
+title = "an orc war band loose in the forest"
+units = [{ type = "tensura:orc", n = 6 }, { type = "tensura:direwolf", n = 2 }]
 hours = 2
 context = "normal"
 

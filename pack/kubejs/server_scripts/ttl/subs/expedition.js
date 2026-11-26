@@ -23,7 +23,8 @@
 // pay = trade_rate x the haul contract's profit between its markets (market/caravan.js), P +1 at both; escort = a caravan on
 // the road, x (1 + the pair's escort_bonus); request = GD-T13b standing orders (subs/standing.js), not on the board.
 // Hooks (Wave 4b and later): TtlExped.kind(id, {fight, available(server, job), finish(server, job, res)}) adds a job kind
-// (tribes, dojo, mandate patrols); TtlExped.listen(fn(server, job, res)) hears every finished job.
+// (tribes, dojo, mandate patrols; available() may set extra.force, the force then fought: GD-T6); TtlExped.listen(fn(server,
+// job, res)) hears every finished job. A job with rec.recalled (GD-T5 subs/link.js) comes back without a result or pay.
 // API: board(server, player) · preview(server, player, jobId, ids) -> {ok, p, text} · dispatch(server, player, jobId, ids)
 //      · dispatchFor(server, uuid, entries, job, opts) (standing orders) · finish(server, n) · open(server, key) · capOf(server,
 //      key) · keyOf(server, uuid)
@@ -204,7 +205,7 @@ const TtlExped = {
   plan(server, uuid, job, entries, extra) {
     var ctx = this.ctxOf(job)
     if (this.isFight(job) && job.kind !== 'request' && !job.dangerous) {
-      var ff = TtlBattle.force(job.force)
+      var ff = TtlBattle.force((extra && extra.force) || job.force)
       if (ff && ff.context) ctx = String(ff.context)
     }
     var hours = this.hoursOf(job, entries, extra)
@@ -212,7 +213,7 @@ const TtlExped = {
     var res = TtlBattle.res()
     var cost = job.kind === 'request' ? 0 : Math.round(this.num(res.supply_per_unit_hour, 2) * units * this.num(job.hours, 4))
     if (this.isFight(job)) {
-      var bp = TtlBattle.planFor(server, uuid, String(job.force), { ids: entries.map(x => Number(x.id)), supply: 'paid', away: true })
+      var bp = TtlBattle.planFor(server, uuid, String((extra && extra.force) || job.force), { ids: entries.map(x => Number(x.id)), supply: 'paid', away: true }) // GD-T6: a kind may pick the force at dispatch
       if (!bp.ok) return { ok: false, text: bp.text }
       bp.ctx = ctx
       return { ok: true, fight: true, p: bp.p, plan: bp, ctx: ctx, hours: hours, cost: cost, text: this.previewText(bp.p, hours, cost, ctx, TtlBattle.downRange(bp)) }
@@ -357,7 +358,7 @@ const TtlExped = {
   },
 
   addXp(x, xp) {
-    var cap = TtlSub.num(TtlSub.part('level').cap_without_rite, 5)
+    var cap = x.rite ? TtlSub.num(TtlSub.part('level').max, 10) : TtlSub.num(TtlSub.part('level').cap_without_rite, 5) // GD-T11: the rite lifts the cap
     x.xp = Number(x.xp || 0) + Number(xp)
     while (x.lvl < cap && x.xp >= TtlBattle.xpNext(x.lvl)) {
       x.xp -= TtlBattle.xpNext(x.lvl)
@@ -412,7 +413,8 @@ const TtlExped = {
     TtlSub.save(server, uuid, srec)
     var res = { ok: false, win: false, paid: 0, what: '', battle: 0, downs: 0, fallen: 0 }
     try {
-      if (rec.fight && rec.plan) this.resolveFight(server, rec, job, res)
+      if (rec.recalled) res.what = 'was recalled: no reward' // GD-T5 (subs/link.js): back early, nothing resolved
+      else if (rec.fight && rec.plan) this.resolveFight(server, rec, job, res)
       else this.resolveCheck(server, rec, job, res)
     } catch (e) {
       console.error(`[ttl] exped: resolving #${n} failed: ${e}`)

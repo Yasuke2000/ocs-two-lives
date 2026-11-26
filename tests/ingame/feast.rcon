@@ -1,0 +1,125 @@
+# Feasts, Promotion rites and Honours (GD-T11: events/feast.js; +lines settle/settle.js (the happiness part), subs/subs.js
+# (a petitioner named at a feast), subs/expedition.js + battle/battle.js (the rite lifts the level cap), subs/menu.js;
+# design/data/settle.toml [feast], subs.toml [[honour]]). A real nation on the Wave 0 probe platform (as workers.rcon):
+# TtlBotFstA (owner) and TtlBotFstB, chunk 0,-188 claimed, a settlement (infra 200, a village) with a Granary (6 barrels at
+# 2..7 150 -3008, 16 bread). Fixture subordinates of A: Gobta (level 5, loyalty 60, marked ready by a dojo bout) and Rigur
+# (level 1, loyalty 50). Shion's pot is off, then forced once.
+#   No feast: the rite is refused (nofeast). Away from a desk: no venue. At the desk: 2 meals x (2 subordinates + 1 guest:
+#   TtlBotProbe, a Life 2 soul of no nation on the platform) = 6 bread (16 -> 10), the treasury -2 gold (2500 -> 2300), loyalty +8 once (Gobta 68, Rigur 58), the happiness part +10; a second
+#   feast while one is open is refused (open). Before the rite Gobta stays level 5 with any xp; the rite lifts the cap: the
+#   same xp now makes level 6; Rigur is not ready (notready). Honour: Rigur "the Swift", +5 loyalty (63); a second honour is
+#   refused (honoured). The feast ends; a second feast the same week (cooldown off) costs again (6 bread, 2 gold) but gives
+#   no loyalty.
+# Every block and entity is removed at the end.
+# Expect in the log: "[ttl] feast: TtlBotFstNation holds a feast at TtlBotFstTown (Town Hall): 6 meals (2 subordinates,
+# 0 residents, 1 guests), 200 bronze, 2 subordinates +8 loyalty", "[ttl] feast: the Promotion rite of #<n> Gobta",
+# "[ttl] feast: #<n> Rigur is honoured \"the Swift\"", "[ttl] feast: Shion's pot at the feast of <key>".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotFstA
+ttlbot spawn TtlBotFstB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl settle test TtlBotFstA wipe
+ttl nation test TtlBotFstA drop
+ttl nation test TtlBotFstB leaveparty
+ttl nation test TtlBotFstA leaveparty
+ttl nation test TtlBotFstA life2
+ttl nation test TtlBotFstB life2
+ttl sub test TtlBotFstA wipe
+ttl sub test TtlBotFstA fast on
+ttl away test TtlBotFstA reset
+ttl away test TtlBotFstB reset
+ttl feast test TtlBotFstA pot off
+clear TtlBotFstA
+execute in minecraft:overworld run tp TtlBotFstA 6 150 -2994
+execute in minecraft:overworld run tp TtlBotFstB 5 150 -2994
+execute as TtlBotFstA at TtlBotFstA run ftbchunks unclaim
+ttl as TtlBotFstA ftbteams party create TtlBotFstParty
+ttl as TtlBotFstA ftbteams party invite TtlBotFstB
+ttl as TtlBotFstB ftbteams party join TtlBotFstA
+ttl nation test TtlBotFstA boss1
+ttl econ give TtlBotFstA 8000
+ttl nation expect TtlBotFstA try_found_TtlBotFstNation ok
+execute as TtlBotFstA at TtlBotFstA run ftbchunks claim
+ttl nation expect TtlBotFstA claims 1
+execute as TtlBotFstA run ttl nation deposit gold 30
+ttl settle test TtlBotFstA desk
+ttl settle expect TtlBotFstA tryfound TtlBotFstTown ok
+ttl settle test TtlBotFstA infra 200
+ttl nation expect TtlBotFstA treasury 2500
+execute in minecraft:overworld run fill 2 150 -3008 7 150 -3008 minecraft:barrel
+ttl settle expect TtlBotFstA tryregister granary 2 150 -3008 7 150 -3008 scanning
+@until 10 ttl settle expect TtlBotFstA building granary 1
+execute in minecraft:overworld run item replace block 2 150 -3008 container.0 with minecraft:bread 16
+ttl sub test TtlBotFstA fake Gobta tensura:goblin 20 3 2 1200 5 60 infantry
+ttl sub test TtlBotFstA fake Rigur tensura:goblin 14 1 0 800 1 50 infantry
+ttl feast test TtlBotFstA ready @1
+# No feast yet: no rite. Away from the desk: no venue.
+ttl feast expect TtlBotFstA tryrite @1 nofeast
+ttl settle test TtlBotFstA nodesk
+ttl feast expect TtlBotFstA tryhold feast venue
+ttl settle test TtlBotFstA desk
+# The feast: 4 meals, 2 gold, loyalty +8.
+ttl feast expect TtlBotFstA tryhold feast ok
+ttl feast expect TtlBotFstA open yes
+ttl feast expect TtlBotFstA mode feast
+ttl feast expect TtlBotFstA guests 1
+ttl settle worker expect TtlBotFstA granary minecraft:bread 10
+ttl nation expect TtlBotFstA treasury 2300
+ttl sub expect TtlBotFstA loy @1 68
+ttl sub expect TtlBotFstA loy @2 58
+ttl feast expect TtlBotFstA happiness 10
+ttl feast expect TtlBotFstA tryhold feast open
+# The cap: level 5 holds before the rite; after it the same xp makes level 6.
+ttl feast test TtlBotFstA xp @1 600
+ttl sub expect TtlBotFstA lvl @1 5
+ttl feast expect TtlBotFstA tryrite @2 notready
+ttl feast expect TtlBotFstA tryrite @1 ok
+ttl feast expect TtlBotFstA rite @1 yes
+ttl feast expect TtlBotFstA tryrite @1 done
+ttl feast test TtlBotFstA xp @1 0
+ttl sub expect TtlBotFstA lvl @1 6
+# Honours: one per subordinate, +5 loyalty.
+ttl feast expect TtlBotFstA tryhonour @2 nonesuch honour
+ttl feast expect TtlBotFstA tryhonour @2 swift ok
+ttl feast expect TtlBotFstA honour @2 swift
+ttl sub expect TtlBotFstA loy @2 63
+ttl feast expect TtlBotFstA tryhonour @2 bold honoured
+execute as TtlBotFstA run ttl feast
+# It ends; a second feast the same week (the cooldown off for the test) costs again, gives no loyalty; Shion's pot.
+ttl feast test TtlBotFstA end
+ttl feast expect TtlBotFstA open no
+ttl feast expect TtlBotFstA tryhold feast soon
+ttl feast test TtlBotFstA nocd on
+ttl feast test TtlBotFstA pot force
+ttl feast expect TtlBotFstA tryhold feast ok
+ttl settle worker expect TtlBotFstA granary minecraft:bread 4
+ttl nation expect TtlBotFstA treasury 2100
+ttl sub expect TtlBotFstA loy @1 68
+ttl sub expect TtlBotFstA loy @2 63
+ttl feast test TtlBotFstA end
+ttl away expect TtlBotFstA count feast 2
+# Clean up.
+ttl feast test TtlBotFstA nocd off
+ttl feast test TtlBotFstA pot clear
+effect clear TtlBotFstA
+effect clear TtlBotFstB
+ttl sub test TtlBotFstA fast off
+ttl sub test TtlBotFstA wipe
+execute in minecraft:overworld run fill 2 150 -3008 7 150 -3008 minecraft:air
+kill @e[type=minecraft:item,x=-11,y=148,z=-3011,dx=22,dy=8,dz=22]
+ttl settle test TtlBotFstA wipe
+execute in minecraft:overworld run tp TtlBotFstA 6 150 -2994
+execute as TtlBotFstA at TtlBotFstA run ftbchunks unclaim
+ttl nation test TtlBotFstA drop
+ttl nation test TtlBotFstB leaveparty
+ttl nation test TtlBotFstA leaveparty
+execute as TtlBotFstA at TtlBotFstA run ftbchunks unclaim
+ttl away test TtlBotFstA reset
+ttl away test TtlBotFstB reset
+clear TtlBotFstA
+ttl probe cleanup
+ttlbot remove TtlBotFstA
+ttlbot remove TtlBotFstB
+ttlbot remove TtlBotProbe

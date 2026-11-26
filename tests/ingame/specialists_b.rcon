@@ -1,0 +1,34 @@
+# Craftsmen of Dwargon, restart pair part B (after specialists_a.rcon and a restart): the hired master and its arrival timer
+# survived (count 1, here 0, timer yes); finishing the timer brings it: a tensura:dwarf stands in the smithy (here 1, entity
+# 1). Then it cleans up everything part A left. Also passes with a /reload instead of the restart.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotSpcR
+@sleep 3
+ttl nation test TtlBotSpcR life2
+execute in minecraft:overworld run tp TtlBotSpcR 6 150 -2994
+@sleep 1
+ttl settle specialist expect TtlBotSpcR count 1
+ttl settle specialist expect TtlBotSpcR here 0
+ttl settle specialist expect TtlBotSpcR timer yes
+ttl settle specialist test TtlBotSpcR arrive
+ttl settle specialist expect TtlBotSpcR here 1
+ttl settle specialist expect TtlBotSpcR entity 1
+ttl settle specialist expect TtlBotSpcR timer no
+# Clean up.
+kill @e[tag=ttl.specialist,x=-11,y=148,z=-3011,dx=22,dy=8,dz=22]
+ttl rep set TtlBotSpcR dwargon 0
+execute in minecraft:overworld run fill 2 150 -3006 5 151 -3002 minecraft:air
+kill @e[type=minecraft:item,x=-11,y=148,z=-3011,dx=22,dy=8,dz=22]
+ttl settle test TtlBotSpcR wipe
+execute in minecraft:overworld run tp TtlBotSpcR 6 150 -2994
+execute as TtlBotSpcR at TtlBotSpcR run ftbchunks unclaim
+ttl nation test TtlBotSpcR drop
+ttl nation test TtlBotProbe leaveparty
+ttl nation test TtlBotSpcR leaveparty
+execute as TtlBotSpcR at TtlBotSpcR run ftbchunks unclaim
+ttl away test TtlBotSpcR reset
+ttl away test TtlBotProbe reset
+clear TtlBotSpcR
+ttl probe cleanup
+ttlbot remove TtlBotSpcR
+ttlbot remove TtlBotProbe

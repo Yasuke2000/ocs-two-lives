@@ -351,6 +351,20 @@ description = "Treyni, the dryad who keeps the Great Jura Forest (story NPC)."
 [kind.dialog]
 text = "Treyni stands in the moss, quite still, with leaves in her hair that are not part of any tree you can see."
 
+# The dryad warden at Treyni's shrine (GD-T6, world/mandate.js): right-click opens the Forest Mandate (story/cast.js +line
+# TtlMandate.onClick on the spot tag ttl.npc.dryad_warden); its preset's Talk button is the story line. Not Treyni (owner
+# decision 26/11/2026: Treyni stays out of the shrine).
+[[kind]]
+id = "dryad_warden"
+name = "Dryad Warden"
+name_color = "#3CB371"
+model = "humanoid_slim"
+skin = "ZURI"
+talk = "dryad_warden"
+description = "A dryad of the Jura who gives wardenships of the forest (the Forest Mandate)."
+[kind.dialog]
+text = "A dryad with bark-brown skin and moss at her shoulders watches the edge of the stone ring. She is not Treyni, and says so before you ask."
+
 [[kind]]
 id = "milim"
 name = "Milim Nava"
@@ -763,6 +777,21 @@ x = 20
 y = 5
 z = 16
 yaw = 90
+
+# The dryad warden (GD-T6): on Lerfing/staging beside the shrine's dais (blueprint coordinates, south of the centre); on the own
+# world the registered spot treyni_shrine/warden (design/data/own/spots.toml) places her.
+[[spot]]
+id = "dryad_warden"
+kind = "dryad_warden"
+tag = "ttl.npc.dryad_warden"
+enabled = true
+dim = "minecraft:overworld"
+anchor = "build"
+build = "treyni_shrine"
+x = 16
+y = 5
+z = 22
+yaw = 180
 
 # City of the Forgotten Dragon (blueprints/forgotten_dragon_city.py): Milim's bone throne on the dais at the back of the
 # distribution hall (z 22-25, throne at z 22-23); she stands on the dais in front of it.

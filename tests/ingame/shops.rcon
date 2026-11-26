@@ -7,6 +7,9 @@
 ttlbot spawn TtlBotShop
 ttlbot spawn TtlBotShopL
 @sleep 2
+# The Forest Mandate (GD-T6) starts monster_wave (potions x1.2) at a market whose Jura region is Overrun; earlier tests'
+# world_days may have pushed one there: reset the threats so the prices below are the plain ones.
+ttl mandate test TtlBotShop reset
 ttl guild test TtlBotShop life2
 ttl guild reset TtlBotShop
 ttl shop reset TtlBotShop

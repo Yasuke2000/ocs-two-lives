@@ -573,6 +573,14 @@ subs = [
   ["worker clear", "player", "The owner (or the subordinate's own soul) frees the worker of `<building>` at a desk."],
   ["worker test", "test", "Run the workers step, bill the weekly wages now, set a worker's days worked."],
   ["worker expect", "test", "Assert a building's worker, last output, chest/warehouse/granary items, buffer, tool wear, lack, fed/unfed, level, granary days, needs, or try assign/hire."],
+  ["specialist", "player", "Craftsmen of Dwargon (settle/specialists.js, GD-T8): your nation's masters and the kinds to hire."],
+  ["specialist hire", "player", "The owner, at the Dwargo market, hires a master `<specialist> <building>` (Friendly with Dwargon, a free bed; 15 gold, 2 gold a week): a dwarf arrives in 24 h and the building's job works x1.5."],
+  ["specialist test", "test", "atmarket on|off (at the Dwargo market), arrive (finish the arrival timers), wages (bill the weekly wage now), keep (the keeper pass)."],
+  ["specialist expect", "test", "Assert masters (count, here), dwarf entities, unpaid weeks, the arrival timer, or tryhire reasons."],
+  ["signature", "player", "Signature industries (settle/signature.js, GD-T9): your settlements' signature and the kinds."],
+  ["signature set", "player", "The owner, at a Build Desk of a village or larger, declares `<kind>`: its buildings work x1.25 (a change costs 10 gold and 7 days without the bonus)."],
+  ["signature test", "test", "since `<days>`: the first settlement's bonus counts in that many days."],
+  ["signature expect", "test", "Assert the signature kind, a building's multiplier, or tryset reasons."],
   ["test", "test", "A virtual desk at a player, no desk, the daily step, wipe, set infra."],
   ["expect", "test", "Assert settlements, tier, infra, slots, buildings, happiness, value, the last scan, or try found/infra/register."],
 ]
@@ -1039,7 +1047,7 @@ does = "The away ledger (world/away.js): what happened while a soul was offline.
 subs = [
   ["note", "test", "One line of `<kind>` for a player, its `<bronze>` into the purse."],
   ["test", "test", "reset (forget the soul's ledger) | offline `<hours>` (last seen that long ago)."],
-  ["expect", "test", "lines [kind], unread, purse, factor, count `<kind>`."],
+  ["expect", "test", "lines [kind], unread [kind], purse, factor, count `<kind>`."],
 ]
 
 [report]
@@ -1243,6 +1251,54 @@ subs = [
   ["open", "staff", "Open the month's session now (`nodraw`: no drawn world law)."],
   ["test", "test", "reset (wipe the ledger and its timers), close `<n|last>` (close a motion now), oath `<nation>` (mark an oathbreaker), seats nations|all (nation seats only, for tests)."],
   ["expect", "test", "The session, seats, a seat, open motions, a motion's state/votes/type, a nation's effect (tariff/upkeep), a law, a law knob, trypropose/tryvote reasons."],
+]
+
+[feast]
+group = "nations"
+who = "player"
+does = "Feasts, Promotion rites and Honours (events/feast.js, GD-T11) and the festival (SO-E3): the owner lays a feast at a Town Hall or Inn (meals from the Granary, 2 gold): loyalty, happiness, guests; during it the rite and honours; a festival adds a tournament with a prize."
+subs = [
+  ["hold", "player", "The owner, at a Build Desk (Town Hall) or in an Inn of a settlement: a 20-minute feast (2 meals a head from the Granary, 2 gold)."],
+  ["festival", "player", "The owner: a 60-minute festival (a feast plus a tournament; the 10 gold fee holds a 5 gold prize); every nation is invited."],
+  ["rite", "player", "The Promotion rite of `<id>` during your nation's feast: a subordinate the dojo marked ready may grow to level 10."],
+  ["honour", "player", "One honour `<id> <honour>` (subs.toml [[honour]]) for a subordinate during your nation's feast: a title and +5 loyalty."],
+  ["enter", "player", "Your champion `<id> [host]` for a running festival's tournament (one per soul)."],
+  ["test", "test", "end (the feast now), guest `<host player>`, pot on|off|force|clear (Shion's pot), nocd on|off (no cooldown), ready `<id>` (a promotion flag), xp `<id> <n>` (the shared xp path)."],
+  ["expect", "test", "Assert an open feast, its mode, guests, entrants, the happiness part, try hold/rite/honour/enter reasons, a rite, an honour, the last winner."],
+]
+
+[link]
+group = "nations"
+who = "player"
+does = "Thought Link (subs/link.js, GD-T5): with an Envoy in office your nation's alerts reach members anywhere and expeditions are recalled from the roster; without it alerts wait for the report outside your claims."
+subs = [
+  ["recall", "player", "Call expedition `<job|last>` back: home in a quarter of the time left, with no result or pay (the Link, else at a Build Desk)."],
+  ["expect", "test", "Assert the Link, tryrecall reasons, a job's minutes until due."],
+]
+
+[mandate]
+group = "world"
+who = "player"
+does = "The Forest Mandate (world/mandate.js, GD-T6): the Jura's regions and their threat; a nation of village rank asks the dryad warden at Treyni's shrine for a ward and keeps it with two won patrols a week (expedition jobs patrol_jura_*)."
+subs = [
+  ["menu", "player", "The dryad warden's screen (also a right-click on her): regions, threat, wardens."],
+  ["ask", "player", "The owner, at the shrine, asks for the ward of `<region>`."],
+  ["release", "player", "The owner gives up the ward of `<region>`."],
+  ["set", "staff", "Set `<region> <threat>`; the band's effects run at once."],
+  ["test", "test", "shrine on|off, grant `<region>`, week (the duty check now), daily, won `<region>`, kills `<region> <n>`, isolate on|off (only the day, patrols and guild kills move threats), reset."],
+  ["expect", "test", "Assert a region's threat, band, warden, patrols, calm streak or market event, a nation's ward value or count, or tryask reasons."],
+]
+
+[contract]
+group = "nations"
+who = "player"
+does = "Export contracts (market/contracts.js, GD-T9): weekly deliveries from your Warehouse to a canon market, paid from its coffer; reliability raises the price, two missed weeks void it."
+subs = [
+  ["offers", "player", "What canon `<market>` signs: goods, unit prices, weeks."],
+  ["sign", "player", "The owner, by one of the market's shopkeepers: `<market> <good> <units a week>` for 4 weeks."],
+  ["cancel", "player", "The owner gives contract `<n|last>` up (void: the fee)."],
+  ["test", "test", "atmarket on|off, week (the next world_day ships), ship (ship now), reset (the nation's contracts and reliability)."],
+  ["expect", "test", "Assert open contracts, reliability, the newest contract's shipped/misses/state/paid, or trysign reasons."],
 ]
 
 [tribe]

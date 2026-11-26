@@ -1,0 +1,57 @@
+# Craftsmen of Dwargon, restart pair part A (GD-T8; GRAND_DESIGN §5.4 step 4): TtlBotSpcR's nation (with TtlBotProbe) founds a
+# settlement on the probe platform (infra 200) with a Smithy (#1: an anvil, a furnace and two chests at 2..5 150 -3006) and a
+# House (#2: two beds at 2..3 150 -3003..-3002), and hires a master smith (Friendly with Dwargon, at the market by the test
+# hook): treasury -15 gold, the master is on its way (count 1, here 0, its arrival timer set). Then the bots are removed and
+# everything stays: restart the server (tools/local.sh restart) and run specialists_b.rcon, which finishes the timer (the
+# master arrives and stands in the smithy) and cleans up. Also passes with a /reload instead of the restart.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotSpcR
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl settle test TtlBotSpcR wipe
+ttl nation test TtlBotSpcR drop
+ttl nation test TtlBotProbe leaveparty
+ttl nation test TtlBotSpcR leaveparty
+ttl nation test TtlBotSpcR life2
+ttl nation test TtlBotProbe life2
+ttl away test TtlBotSpcR reset
+ttl away test TtlBotProbe reset
+clear TtlBotSpcR
+execute in minecraft:overworld run tp TtlBotSpcR 6 150 -2994
+execute as TtlBotSpcR at TtlBotSpcR run ftbchunks unclaim
+ttl as TtlBotSpcR ftbteams party create TtlBotSpcRParty
+ttl as TtlBotSpcR ftbteams party invite TtlBotProbe
+ttl as TtlBotProbe ftbteams party join TtlBotSpcR
+ttl nation test TtlBotSpcR boss1
+ttl econ give TtlBotSpcR 8000
+ttl nation expect TtlBotSpcR try_found_TtlBotSpcRNation ok
+execute as TtlBotSpcR at TtlBotSpcR run ftbchunks claim
+ttl settle test TtlBotSpcR desk
+execute as TtlBotSpcR run ttl nation deposit gold 30
+ttl settle expect TtlBotSpcR tryfound TtlBotSpcRTown ok
+execute in minecraft:overworld run setblock 2 150 -3006 minecraft:anvil
+execute in minecraft:overworld run setblock 3 150 -3006 minecraft:furnace
+execute in minecraft:overworld run setblock 4 150 -3006 minecraft:chest
+execute in minecraft:overworld run setblock 5 150 -3006 minecraft:chest
+execute in minecraft:overworld run setblock 2 150 -3003 minecraft:red_bed[facing=east,part=foot]
+execute in minecraft:overworld run setblock 3 150 -3003 minecraft:red_bed[facing=east,part=head]
+execute in minecraft:overworld run setblock 2 150 -3002 minecraft:red_bed[facing=east,part=foot]
+execute in minecraft:overworld run setblock 3 150 -3002 minecraft:red_bed[facing=east,part=head]
+ttl settle test TtlBotSpcR infra 200
+ttl settle expect TtlBotSpcR tryregister smithy 2 150 -3006 5 151 -3006 scanning
+@until 10 ttl settle expect TtlBotSpcR building smithy 1
+ttl settle expect TtlBotSpcR tryregister house 2 150 -3003 3 150 -3002 scanning
+@until 10 ttl settle expect TtlBotSpcR building house 1
+ttl rep set TtlBotSpcR dwargon 30
+ttl settle specialist test TtlBotSpcR atmarket on
+ttl nation expect TtlBotSpcR treasury 2500
+ttl settle specialist expect TtlBotSpcR tryhire master_smith 1 ok
+ttl nation expect TtlBotSpcR treasury 1000
+ttl settle specialist expect TtlBotSpcR count 1
+ttl settle specialist expect TtlBotSpcR here 0
+ttl settle specialist expect TtlBotSpcR timer yes
+ttl settle specialist test TtlBotSpcR atmarket off
+clear TtlBotSpcR
+ttlbot remove TtlBotSpcR
+ttlbot remove TtlBotProbe

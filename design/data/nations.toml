@@ -347,8 +347,10 @@ gift = { silver = 5 }
 # reached completes it at once: `reward` into the treasury (a faucet booked `objective:<id>`, at most reward_cap a week per
 # nation) and `renown` bonus renown for every member seen in the last seen_days days (offline ones get it at their next
 # login), a `treaty` ledger line and the members are told. A row is drawn by `weight` from the rows whose `needs` the nation
-# meets (`market`: a nation market, `settlement`: a settlement, `workers`: a worker, `partner`: another recognised nation);
-# `enabled = false` rows wait for their package (feast GD-T11, contract GD-T9, duties GD-T13c, ward GD-T6).
+# meets (`market`: a nation market, `settlement`: a settlement, `workers`: a worker, `partner`: another recognised nation,
+# `ward`: a ward of the Forest Mandate);
+# `enabled = false` rows wait for their package (duties GD-T13c); feast (GD-T11), contract (GD-T9) and ward (GD-T6)
+# are on since Wave 5b (`ward`: a nation that keeps a ward of the Forest Mandate).
 # `target` = [low, high] drawn at the roll; `per_member` adds this much to both ends per member beyond the first.
 # Types and who counts them: deposit (bronze paid into the treasury, nations.js) · requests (paid guild or city requests,
 # quests/requests.js) · wants (city wants filled, market/market.js) · haul (haul contracts delivered, market/caravan.js) ·
@@ -447,7 +449,7 @@ text = "Hold a feast or a festival"
 target = [1, 1]
 reward = { bronze = 80 }
 weight = 1
-enabled = false
+needs = "settlement"
 
 [[objective]]
 id = "contract"
@@ -457,7 +459,7 @@ text = "Ship an export contract four weeks running"
 target = [1, 1]
 reward = { bronze = 120 }
 weight = 1
-enabled = false
+needs = "settlement"
 
 [[objective]]
 id = "duties"
@@ -477,4 +479,4 @@ text = "Keep your ward of the forest Calm"
 target = [1, 1]
 reward = { bronze = 80 }
 weight = 1
-enabled = false
+needs = "ward"

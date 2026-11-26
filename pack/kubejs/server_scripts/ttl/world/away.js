@@ -8,7 +8,9 @@
 //   TtlAway.note(server, uuid, kind, args, opts)          one line for one soul. args = {name, place, what, ...} (text slots),
 //                                                         opts = {coins, urgent, key}. Same kind + same non-empty key merge
 //                                                         into one unread line with a count and a sum (A9). An online soul
-//                                                         gets it as chat at once and it is stored as read
+//                                                         gets it as chat at once and it is stored as read (an [link] alert
+//                                                         kind only with the nation's Thought Link or inside its claims:
+//                                                         subs/link.js, GD-T5; else it waits unread)
 //   TtlAway.noteNation(server, nationKey, kind, args, opts)   the same for every member of a nation
 //   TtlAway.purse(server, uuid, bronze, why)              personal coins wait here (cap [ledger] purse_cap; overflow to the
 //                                                         nation treasury, to nothing for a solo soul); paid at claim
@@ -138,7 +140,9 @@ const TtlAway = {
     var p = this.online(server, uuid)
     var now = Date.now()
     var urgent = this.isUrgent(kind, opts)
-    var unread = p && !r.test ? 0 : 1
+    var live = !!p && !r.test
+    if (live && typeof TtlLink !== 'undefined') try { live = TtlLink.live(server, p, kind) } catch (e) { console.warn(`[ttl] away: link check failed: ${e}`) } // GD-T5: an alert outside the claims waits without the Link
+    var unread = live ? 0 : 1
     var line = null
     if (key) r.lines.forEach(l => { if (l.k === kind && l.key === key && (l.u ? 1 : 0) === unread) line = l })
     if (line) {
@@ -154,7 +158,7 @@ const TtlAway = {
     }
     this.prune(r)
     this.save(server, all)
-    if (p && !r.test) this.tell(server, p, line)
+    if (live) this.tell(server, p, line)
     return line
   },
 
@@ -320,11 +324,11 @@ const TtlAway = {
     var all = this.load(server)
     var r = this.rec(all, uuid)
     if (field === 'lines') return String(r.lines.filter(l => !arg || l.k === arg).length)
-    if (field === 'unread') return String(r.lines.filter(l => l.u).length)
+    if (field === 'unread') return String(r.lines.filter(l => l.u && (!arg || l.k === arg)).length)
     if (field === 'purse') return String(Number(r.purse || 0))
     if (field === 'factor') return String(this.factor(server, uuid))
     if (field === 'count') return String(r.lines.filter(l => l.k === arg).reduce((s, l) => s + (l.x || 1), 0))
-    throw `unknown field ${field} (lines [kind] | unread | purse | factor | count <kind>)`
+    throw `unknown field ${field} (lines [kind] | unread [kind] | purse | factor | count <kind>)`
   }
 }
 

@@ -368,6 +368,20 @@ path = "dark"
 act = 2
 text = "I warned you. The trees will say no more to you."
 
+# The dryad warden at Treyni's shrine (GD-T6, world/mandate.js; npcs.toml kind dryad_warden). Treyni herself is not there.
+[[npc]]
+id = "dryad_warden"
+name = "Dryad warden"
+color = "dark_green"
+
+[[npc.talk]]
+act = 1
+text = "Treyni keeps the heart of the forest. We keep its edges, and we cannot keep them all. Take a ward, if you are strong enough."
+
+[[npc.talk]]
+act = 2
+text = "The forest grows restless where nobody walks it. A warden's patrols quiet it; an empty ward runs wild."
+
 [[npc]]
 id = "gazel"
 name = "Gazel Dwargo"
@@ -890,6 +904,18 @@ text = "{place}: {what}"
 [[away.line]]
 kind = "tribe"
 text = "{name}: {what}"
+
+[[away.line]]
+kind = "feast"
+text = "{place}: {what}"
+
+[[away.line]]
+kind = "threat"
+text = "The Forest Mandate, {place}: {what}"
+
+[[away.line]]
+kind = "pact"
+text = "{place}: {what}"
 
 # Shopkeepers' greetings (EP1: tools/gen_npcs.py writes them into the shop presets; market/shop.js runs the screen).
 [shop.greeting]

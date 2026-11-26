@@ -441,6 +441,7 @@ const TtlGuild = {
             if (b.region && region === null) region = self.regionOf(player) || ''
             if (!b.region || region === String(b.region)) t.got += delta
             if (typeof TtlMarket !== 'undefined') try { TtlMarket.safety(server, self.regionOf(player) || '', delta) } catch (e) { console.error(`[ttl] guild: market safety failed: ${e}`) } // EP2
+            if (typeof TtlMandate !== 'undefined') try { TtlMandate.kills(server, player.getX(), player.getZ(), delta) } catch (e) { console.error(`[ttl] guild: mandate kills failed: ${e}`) } // GD-T6: guild kills quiet a Jura region
           }
         }
       } else if (b.kind === 'visit' && !t.got && self.near(server, player, b.target)) {

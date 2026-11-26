@@ -444,7 +444,7 @@ const TtlBattle = {
       x.hpNow = u.after >= u.before - 1e-6 && (x.hpNow === null || x.hpNow === undefined) ? null : u.after
       if (out.win) x.loy = TtlSub.clampLoy(Number(x.loy) + self.num(lc.won, 2))
       x.xp = Number(x.xp || 0) + Number(u.xp || 0)
-      while (x.lvl < cap && x.xp >= self.xpNext(x.lvl)) {
+      while (x.lvl < (x.rite ? TtlSub.num(TtlSub.part('level').max, 10) : cap) && x.xp >= self.xpNext(x.lvl)) { // GD-T11: the rite lifts the cap
         x.xp -= self.xpNext(x.lvl)
         x.lvl++
         console.info(`[ttl] battle: #${x.id} ${x.tname} reached level ${x.lvl}`)

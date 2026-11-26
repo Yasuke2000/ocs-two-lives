@@ -15,7 +15,7 @@
 //               [scan] max_size, a free slot, the type's tier. It is scanned a slice per tick ([scan] budget_ms) and checked
 //               against the type's needs; the result is a building or a refusal ("needs a furnace").
 //   Happiness   0-100, the `settle` step of world_day (order 20): base + amenities + a guard post + roads that reach the Town
-//               Hall (EP3 graph) + war (nations at war) + food (CL3 settle/workers.js: the last day's meals).
+//               Hall (EP3 graph) + war (nations at war) + food (CL3 settle/workers.js: the last day's meals) + feast (GD-T11 events/feast.js).
 //   Value       nations.js +line: + infra x value_per_infra over the nation's settlements.
 // API: TtlSettle.of(server, key) -> [settlement] · find(server, key, ref) · deskAt(server, player) · found(server, player, name)
 //      · buyInfra(server, player, steps) · register(server, player, type, box, done) · happiness(server, key, s) · daily(server)
@@ -458,7 +458,7 @@ const TtlSettle = {
 
   happiness(server, key, s) {
     var h = this.conf().happiness || {}
-    var parts = { base: this.num(h.base, 50), amenity: 0, guard: 0, road: 0, war: 0, food: 0 }
+    var parts = { base: this.num(h.base, 50), amenity: 0, guard: 0, road: 0, war: 0, food: 0, feast: 0 }
     var self = this
     var amen = 0
     var guard = false
@@ -486,7 +486,8 @@ const TtlSettle = {
       console.warn(`[ttl] settle: war state unreadable: ${e}`)
     }
     if (typeof TtlWorkers !== 'undefined') parts.food = TtlWorkers.foodHappiness(s) // CL3: the last day's meals (unfed, meal quality)
-    var total = parts.base + parts.amenity + parts.guard + parts.road + parts.war + parts.food
+    if (typeof TtlFeast !== 'undefined') parts.feast = TtlFeast.happiness(s) // GD-T11: + happiness for happiness_days after a feast
+    var total = parts.base + parts.amenity + parts.guard + parts.road + parts.war + parts.food + parts.feast
     return { value: Math.max(0, Math.min(100, Math.round(total))), parts: parts }
   },
 

@@ -525,3 +525,74 @@ still runs each pair around a real restart); skipped are the same 6. Failing: `i
 buyer owns a nation: Fuze's normal report 80 -> 84, balance 920 -> 916); intel.rcon updated, green alone since.
 `python tools/validate.py` passes (packwiz not on PATH, index freshness skipped), `gen_data --check` and
 `gen_ttl_commands --check` pass.
+
+## Wave 5b: feasts, the Link, the forest, craftsmen, contracts (26/11/2026)
+
+Environment: as Wave 5a (own world, RCON 25576; files copied one by one into `server/` and local.sh's baseline `pack/`, then
+`/reload`; `tools/local.sh sync` not used). Test cell: the Wave 0 probe platform for every new test (report.rcon's Link part
+runs where the bots spawn, with no claims). Wave 5c (GD-T12a Notice ledger, GD-T13c nation duties) is not part of this.
+
+**No restart needed and no new startup registration**: every Wave 5b file is a server script, data, a generated Easy NPC preset
+(`pack/config/easy_npc/preset/ttl_cast_dryad_warden.npc.snbt`, read when the NPC is imported) or a test. **Restart pairs for the
+coordinator:** `contracts_a` -> restart -> `contracts_b` and `specialists_a` -> restart -> `specialists_b` (both pass with a
+`/reload` in between). **No world build awaits approval:** the dryad warden stands on a registered spot of the existing shrine.
+
+| Pkg | Status | Files | Test |
+| --- | --- | --- | --- |
+| SO-E3 + GD-T11 feasts | **done** (the festival's x0.85 stall prices not built: TradeCostEvent unprobed) | `events/feast.js` (new: TtlFeast hold/festival, rite, honour, enter, the tournament, guests loop, timer kind `feast`, `/ttl feast ...`); +lines `settle/settle.js` (happiness part `feast`), `subs/subs.js` (petitioner +10 at a feast), `subs/expedition.js` + `battle/battle.js` (xp cap = [level] max after the rite), `subs/menu.js` (honour and rite on the card); `settle.toml [feast] [feast.festival]`, `subs.toml [[honour]]`, `away.toml [groups] feast`, `story.toml [[away.line]] feast`; gen_data `check_feast` | `feast.rcon`, `festival.rcon` ok |
+| GD-T5 Thought Link | **done** (Discord pings G7 not built) | `subs/link.js` (new: TtlLink, `/ttl link`, `/ttl link recall`); +lines `world/away.js` (alerts outside the claims wait without the Link; `unread [kind]`), `subs/menu.js` (Recall), `subs/expedition.js` (a recalled job: no result, no pay); `away.toml [link]`; gen_data `check_link` | `report.rcon` (extended) ok |
+| GD-T6 Forest Mandate | **done** (raid chance x2, standing patrol post, BlueMap tint: not built) | `world/mandate.js` (new: TtlMandate, step `mandate` order 30, expedition kind `mandate`, objective state `ward`), `world/commands.js` (`/ttl mandate ...`); +lines `subs/expedition.js` (a kind sets `extra.force`), `economy/guild.js` (guild kills), `nations/nations.js` (value part `ward`), `nations/objectives.js` (need `ward`), `story/cast.js` (the warden's click); `design/data/mandate.toml` (new), `battle.toml` forces `mandate_t0`/`t1`/`t3`, `expedition.toml` 4 patrol jobs, `npcs.toml` kind + spot `dryad_warden`, `own/spots.toml` `treyni_shrine/warden`, `story.toml` npc `dryad_warden`, preset `ttl_cast_dryad_warden`; gen_data `check_mandate`, EXPED kind `mandate` | `mandate.rcon` ok; `check_own_spots.py --site treyni_shrine`: 2 ok |
+| GD-T8 Craftsmen | **done** | `settle/specialists.js` (new: TtlSpecialists hire, arrival timer kind `specialist`, the dwarf, keeper, wages, step `specialists` order 19, "Hire a master" on Dwargo's shops, `/ttl settle specialist ...`); +line `tribes/tribes.js` (masters take beds); `settle.toml [specialists] [[specialist]]`; gen_data `check_specialists` | `specialists.rcon` ok; `specialists_a` -> reload -> `specialists_b` ok |
+| GD-T9 Signature + contracts | **done** (no Trader worker: the Warehouse ships) | `settle/signature.js`, `market/contracts.js` (new: TtlSignature, TtlContracts, step `contracts` order 40, "Export contracts" on canon shops, `/ttl settle signature ...`, `/ttl contract ...`); `settle.toml [signature]`, `market.toml [contract] [[contract.good]]`, `story.toml [[away.line]] pact`; gen_data `check_signature`, `check_contract` | `contracts.rcon` ok (the Wave 5 exit); `contracts_a` -> reload -> `contracts_b` ok |
+
+Objectives (SO-M3): rows `feast`, `contract` (needs settlement) and `ward` (new need `ward`: a nation that keeps a ward) are on;
+`duties` waits for 5c.
+
+**Wave 5 exit** (`contracts.rcon`): a settlement with a Granary, a farm worked by a hired hand and a Warehouse signs 8 grain a
+week at Dwargo; both souls are "away" 100 h (away factor 0.5, regency 0.8, the provisions signature x1.25: 4 wheat a day); seven
+world_days: the worker ate 7 bread, the farm filled the Warehouse, the 7th day shipped 8 wheat, Dwargo's coffer paid 18 bronze into
+the treasury, reliability 50 -> 55; the `pact` line waited unread in the owner's ledger and the login report showed it.
+
+Decisions (rows in design/decisions.md 26/11/2026, one per package; the player-facing ones):
+- Feasts: the owner holds them (treasury), at a Build Desk or inside an Inn; any non-member Life 2 soul near the hall is a guest
+  (solo souls too); one feast per settlement a day; the festival's tournament is resolved by the formula when it ends (no arena
+  match, no injuries); its prize part of the fee goes to the winner's purse, back to the host when nobody entered.
+- Thought Link: **a nation member without an Envoy in office no longer gets battle/war/treaty/exped/pact/raid/threat lines as
+  live chat outside the nation's claims**: they wait for the report. Solo souls unchanged. Recall needs the Link or a Build Desk;
+  post changes from commands stay possible anywhere (only the roster card's Recall follows the desk rule).
+- Forest Mandate: 4 Jura regions by anchor (not canon letters: the whole Jura is one letter J); the warden is a separate dryad,
+  Treyni stays out; Overrun starts `monster_wave` at the region's market and ends it when the region drops below Overrun.
+  **Test side effect:** jura_west holds two enemy camps at full stock (+3 a day), so the world_days earlier tests fire can make it
+  Overrun (monster_wave at Blumund: potions x1.2). The price tests (`shops`, `market`, `war`, `treaties`, `politics_market`) now
+  start with `ttl mandate test <bot> reset`; `mandate`, `contracts`, `contracts_b` reset at their end.
+- Craftsmen: the master is a NoAI, invulnerable `tensura:dwarf` with a vanilla profession (probe: `Profession`/`MerchantLevel`
+  persist); hiring needs a keeper of a Dwargo shop nearby (test hook `atmarket`), Friendly with Dwargon and a free bed.
+- Contracts: per-nation reliability; the Warehouse ships all or nothing; signing needs a Warehouse and a keeper of one of the
+  market's shops (test hook `atmarket`); a cancel counts as a void.
+
+Hooks left for Wave 5c and later: `TtlContracts.reliability(server, key)`, `of`, `listen(fn(server, c, ev))` (ship, miss, void,
+done) for the Notice; `TtlFeast.active(server, key)`, `ttl.feasts` hist (feasts and guests), `TtlFeast.guest` (GD-T12b envoy as a
+guest); `TtlMandate.wardsOf`, `read` (the mandate: wardens, threat) and `raidMult`; `TtlSpecialists.feeFns` (GD-T12b pact halves
+the fee); `TtlLink.has`, `raidWarning` (CL4); `TtlSignature.specialities` (EP6).
+
+Environment findings (Wave 5b):
+- `ttlbot` test bots on the probe platform are Life 2 souls of no nation: TtlBotProbe counts as a feast guest.
+- A bot spends its coins on the nation charter and deposits: give it coins again before a test charges supplies.
+- The bash tool still refuses some heredocs with apostrophes: patches were written as Python files with the Write tool.
+
+gen_data checks added: `check_feast`, `check_link`, `check_mandate`, `check_specialists`, `check_signature`, `check_contract`;
+EXPED_KINDS/EXPED_FIGHT `mandate`; objectives need `ward`. docs/dev/ttl-commands.toml: `feast`, `link`, `mandate`, `contract`,
+`settle specialist|signature ...`, `away expect unread [kind]`; ttl-commands.md regenerated (112 commands). docs/dev/data-schema.md:
+`ttl.feasts`, `ttl.mandate`, `ttl.contracts`, the settle fields (`specialists`, `sig`, `feast`), `ttl.spec.test`, tags
+`ttl.specialist`, `ttl.spec.<nation>.<n>`, `ttl.npc.dryad_warden`, the away alert rule.
+
+After (`tools/local.sh test all`, own world, 26/11 ~18:05-18:47, 2462 s, 154 tests): **146 passed, 6 skipped, 2 failing**. Was
+138 passed, 6 skipped, 1 failing of 145 (Wave 5a; the intel price fixed since). The 9 new tests (feast, festival, mandate,
+specialists, specialists_a, specialists_b, contracts, contracts_a, contracts_b) and the extended report pass inside the full run
+(the restart pairs back-to-back: the coordinator still runs each pair around a real restart); skipped are the same 6. Failing:
+`necro_legion` (the Bone Altar was not found: "noaltar") and `subs_orders` (Tensura's raw Aggressive read back as 3, the
+domain sweep's timing); neither touches a Wave 5b file and both pass alone right after (rerun green). Before the full run the
+neighbours away, expeditions, standing, objectives, workers, dojo, cast, own_spots, tribes, market, shops, nations, riders,
+guild_npcs, intel, politics_market, treaties and war were rerun green alone. `python tools/validate.py`: packwiz found
+pack/index.toml stale and refreshed it (commit it), and docs/configs.md was stale from the new Easy NPC preset
+(`python tools/config_index.py` regenerated it); `gen_data --check`, `gen_ttl_commands --check` and `gen_npcs --check` pass.

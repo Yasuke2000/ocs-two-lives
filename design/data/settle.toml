@@ -194,6 +194,116 @@ tier = "town"
 amenity = true
 needs = [{ what = "candles", match = ["*candle"], min = 4 }, { what = "a lectern", match = ["minecraft:lectern"], min = 1 }]
 
+# ---- Feasts, Promotion rites and Honours; the festival (SO-E3 + GD-T11: events/feast.js) ---------------------------------
+# `/ttl feast hold` (the owner, at a Build Desk of a settlement or inside one of its Inns): meals_per_head meal units x
+# (subordinates + residents + guests) from the settlement's Granary ([upkeep] foods) and `cost` from the treasury (a sink).
+# For `minutes`: every subordinate of the members + loyalty (once per economy week each), the settlement + happiness for
+# happiness_days, guests (Life 2 souls of other nations within guest_radius of the Town Hall) + guest_rep with the host's
+# home faction and guest_volume of trade volume at the host's nation market; the Promotion rite and Honours (subs.toml
+# [[honour]], + honour_loyalty) are open; a petitioner named then starts + petitioner_loyalty loyal. Shion's pot: pot_chance
+# (0 = off) of feasts end in a gag and pot_seconds of Nausea. One feast per settlement every cooldown_hours.
+[feast]
+cost = { gold = 2 }
+meals_per_head = 2
+minutes = 20
+cooldown_hours = 24
+loyalty = 8
+happiness = 10
+happiness_days = 3
+guest_radius = 32
+guest_rep = 1
+guest_volume = { silver = 5 }
+petitioner_loyalty = 10
+honour_loyalty = 5
+pot_chance = 0.05
+pot_seconds = 5
+
+# The festival (`/ttl feast festival`, SO-E3): a feast plus a tournament for `minutes`; the host also pays `fee` (a sink),
+# of which `prize` goes to the tournament's winner (fee >= prize). Every nation is invited; the host's nation market P +
+# fair_p; each visiting member of another nation gives the host's owner + renown (at most renown_cap a festival). The
+# tournament takes at most entrants_max champions (one subordinate per soul) and is decided bout by bout with the battle
+# formula when the festival ends.
+[feast.festival]
+fee = { gold = 10 }
+prize = { gold = 5 }
+minutes = 60
+min_rank = "village"
+fair_p = 5
+renown = 1
+renown_cap = 5
+entrants_max = 8
+
+# ---- Craftsmen of Dwargon (GD-T8: settle/specialists.js) -------------------------------------------------------------------
+# "Hire a master" (`/ttl settle specialist hire <specialist> <building>`, the owner, at the Dwargo market within hire_radius of
+# its anchor or at the Dwargo smith's stall): the owner Friendly+ (min_band) with `faction`, a registered building of the
+# specialist's type in a settlement of the nation with a free bed (housing: buildings' `housing` - tribe residents - masters),
+# at most per_tier masters per settlement; hire_cost from the treasury (a sink). After arrive_hours (a TtlDay timer) a real
+# Tensura dwarf of the specialist's vanilla `profession` stands in the building (NoAI, persistent, its own trade screen; tags
+# ttl.specialist, ttl.spec.<nation>.<id>). It multiplies the matching job's output by `mult` (settle/workers.js mult hook).
+# The wage is billed on the first world_day of each economy week (a sink); unpaid_weeks unpaid weeks in a row, the owner
+# Hostile with the faction, or an embargo: it goes home. Battlewill and magic trainers are never specialists (G10, ER1).
+[specialists]
+faction = "dwargon"
+min_band = "friendly"
+market = "dwargo"
+hire_radius = 48
+hire_cost = { gold = 15 }
+wage = { gold = 2 }
+arrive_hours = 24
+unpaid_weeks = 2
+per_tier = { hamlet = 1, village = 2, town = 3, city = 4, kingdom = 4 }
+
+[[specialist]]
+id = "master_smith"
+title = "Master smith"
+building = "smithy"
+job = "smith"
+profession = "minecraft:weaponsmith"
+mult = 1.5
+
+[[specialist]]
+id = "master_mason"
+title = "Master mason"
+building = "mason_yard"
+job = "mason"
+profession = "minecraft:mason"
+mult = 1.5
+
+[[specialist]]
+id = "alchemist"
+title = "Alchemist"
+building = "apothecary"
+job = "apothecary"
+profession = "minecraft:cleric"
+mult = 1.5
+
+[[specialist]]
+id = "master_sawyer"
+title = "Master carpenter"
+building = "sawmill"
+job = "sawyer"
+profession = "minecraft:fletcher"
+mult = 1.5
+
+# ---- Signature industries (GD-T9: settle/signature.js) ----------------------------------------------------------------------
+# `/ttl settle signature <kind>` (the owner, at a Build Desk of a settlement of tier min_tier or more): the settlement's
+# buildings of that kind work x `mult` (settle/workers.js mult hook) and its goods are the nation market's speciality. The
+# first declaration is free and counts at once; changing it costs change_cost from the treasury (a sink) and change_days
+# without the bonus.
+[signature]
+min_tier = "village"
+mult = 1.25
+change_cost = { gold = 10 }
+change_days = 7
+
+[signature.kinds]
+potions = { title = "Potions", buildings = ["apothecary"] }
+silk = { title = "Silk and wool", buildings = ["ranch"] }
+arms = { title = "Arms and tools", buildings = ["smithy", "smelter"] }
+timber = { title = "Timber", buildings = ["woodcutter_lodge", "sawmill"] }
+stone = { title = "Stone", buildings = ["mason_yard", "mine_entrance"] }
+provisions = { title = "Provisions", buildings = ["farm", "fishery", "kitchen"] }
+
 # ---- Construction sites (CL2: settle/site.js; templates from blueprints/civic/*.py via tools/civic_bom.py -> TtlCivic) ----
 # Way (a) of §6.4.1: at a Build Desk of the settlement the owner starts a SITE from a template: `/ttl settle site start
 # <template> <x> <y> <z>` (the box's north-west-bottom corner; the door faces south). It needs a free improvement slot (a site
