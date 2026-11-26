@@ -1,0 +1,113 @@
+# Expeditions (SO-S2: subs/expedition.js; design/data/expedition.toml, battle.toml [resolve] [[force]], away.toml). ONE SET OF
+# NUMBERS: TtlBotExped's roster holds the §3.5 example 1 squad as stowed fixture records (three "Gobtas": hp 20, attack 7,
+# armour 11, EP 1,750, level 3, loyalty 60 = CP 200; "Ranga", a direwolf: CP 388). The job patrol_bandits fights the force
+# bandit_camp_5: its preview is the battle engine's 53%, the same number `ttl battle preview` gives. Dispatch charges the
+# supplies (2 bronze x 4 units x 2 h = 16, a sink), the four go `away`; `ttl day timer finish` resolves the plan made at
+# dispatch with the example's draws (0.31/0.5): a win, the first Gobta downed (injured 24 h), the others back at `rest`,
+# 30 bronze from the Blumund coffer in the purse, an `exped` ledger line, xp 9 (the fight) + 8 (the job). The same job by
+# the same subordinates within 24 h pays 50% (X4): 15. A check job (gather_herbs: Ranga, level 2 against 1, loyalty 82 =
+# 59%) passes with the draw 0.1: 20 from the Englassia coffer. A dangerous job at loyalty 20 is refused; a failed check injures.
+# Expect in the log: "[ttl] exped: TtlBotExped sent Gobtaone, Gobtatwo, Gobtathree, Ranga on patrol_bandits (#<n>, p 0.53,
+# 2 h, supplies 16)", "[ttl] battle: #<n> TtlBotExped vs bandit_camp_5 (expedition patrol_bandits): S 1136 vs 1069, p 0.5304,
+# draws 0.31/0.5 (test) -> win", "(repeat x0.5)", "[ttl] exped: dispatch refused: Lowloy refuses a dangerous job".
+ttlbot spawn TtlBotExped
+@sleep 3
+ttl nation test TtlBotExped leaveparty
+ttl nation test TtlBotExped life2
+ttl exped test TtlBotExped reset
+ttl sub test TtlBotExped wipe
+ttl battle test reset
+ttl away test TtlBotExped reset
+ttl sub test TtlBotExped fast on
+clear TtlBotExped
+ttl market set blumund prosperity 100
+ttl market set blumund coffer 5000
+ttl market set englassia coffer 5000
+ttl sub test TtlBotExped fake Gobtaone tensura:goblin 20 7 11 1750 3 60 infantry
+ttl sub test TtlBotExped fake Gobtatwo tensura:goblin 20 7 11 1750 3 60 infantry
+ttl sub test TtlBotExped fake Gobtathree tensura:goblin 20 7 11 1750 3 60 infantry
+ttl sub test TtlBotExped fake Ranga tensura:direwolf 45 8 0 9875 2 80 beast
+# One set of numbers: the job's preview is the battle engine's.
+ttl battle expect TtlBotExped preview bandit_camp_5 53
+ttl exped expect TtlBotExped preview patrol_bandits first,@2,@3,@4 53
+execute as TtlBotExped run ttl exped board
+execute as TtlBotExped run ttl exped preview patrol_bandits first,@2,@3,@4
+# Dispatch: supplies charged, the four away on the post expedition:<job>, a timer.
+ttl econ give TtlBotExped 100
+execute as TtlBotExped run ttl exped send patrol_bandits first,@2,@3,@4
+ttl econ expect TtlBotExped balance 84
+ttl exped expect TtlBotExped open 1
+ttl exped expect TtlBotExped last p 53
+ttl exped expect TtlBotExped last hours 2
+ttl exped expect TtlBotExped timer patrol_bandits yes
+ttl sub expect TtlBotExped st first away
+ttl sub expect TtlBotExped post first expedition:patrol_bandits
+ttl sub expect TtlBotExped tryrouse first away
+ttl battle expect TtlBotExped preview bandit_camp_5 empty
+# The timer finishes: the plan made at dispatch, the example's draws.
+ttl battle test seed 0.31 0.5
+ttl day timer finish exped.TtlBotExped.patrol_bandits
+ttl exped expect TtlBotExped open 0
+ttl battle expect last win yes
+ttl battle expect last p 53
+ttl battle expect last downed 1
+ttl sub expect TtlBotExped st first injured
+ttl sub expect TtlBotExped until first 24 0.1
+ttl sub expect TtlBotExped st last stowed
+ttl sub expect TtlBotExped post last rest
+ttl sub expect TtlBotExped xp last 17
+ttl away expect TtlBotExped purse 30
+ttl market expect blumund coffer 4970
+ttl exped expect TtlBotExped ledger exped:patrol_bandits 1
+ttl exped expect TtlBotExped hist patrol_bandits last yes
+# X4: the same job by the same subordinates within 24 h pays 50%.
+ttl battle test reset
+ttl battle test seed 0.1 0.5
+execute as TtlBotExped run ttl exped send patrol_bandits @2,@3,@4
+ttl econ expect TtlBotExped balance 72
+ttl day timer finish exped.TtlBotExped.patrol_bandits
+ttl battle expect last win yes
+ttl away expect TtlBotExped purse 45
+ttl market expect blumund coffer 4955
+ttl exped expect TtlBotExped ledger exped:patrol_bandits 2
+# A check job (Ranga, who stood through both fights: level 2 against level 1, loyalty 82 = 0.5 + 0.06 + 0.032 = 59%); passed
+# with the draw 0.1.
+ttl sub expect TtlBotExped st @2 injured
+ttl exped expect TtlBotExped trysend gather_herbs @2 refused
+ttl exped expect TtlBotExped preview gather_herbs @4 59
+execute as TtlBotExped run ttl exped send gather_herbs @4
+ttl econ expect TtlBotExped balance 64
+ttl exped expect TtlBotExped last p 59
+ttl battle test seed 0.1
+ttl day timer finish exped.TtlBotExped.gather_herbs
+ttl away expect TtlBotExped purse 65
+ttl market expect englassia coffer 4980
+ttl sub expect TtlBotExped post @4 rest
+# A failed check: injured 24 h (the fate table, normal), nothing paid.
+ttl battle test seed 0.99 0.99
+execute as TtlBotExped run ttl exped send gather_herbs @4
+ttl day timer finish exped.TtlBotExped.gather_herbs
+ttl sub expect TtlBotExped st @4 injured
+ttl away expect TtlBotExped purse 65
+# A dangerous job at loyalty 20 is refused; nothing goes out; a subordinate away cannot be sent twice.
+ttl sub test TtlBotExped fake Lowloy tensura:goblin 12 1 0 700 1 20 infantry
+ttl exped expect TtlBotExped trysend hunt_spiders last refused
+ttl exped expect TtlBotExped open 0
+ttl econ give TtlBotExped 100
+ttl exped expect TtlBotExped trysend gather_herbs last ok
+ttl exped expect TtlBotExped trysend gather_herbs last refused
+ttl exped expect TtlBotExped open 1
+# The purse is claimed once (a faucet).
+execute as TtlBotExped run ttl report claim
+ttl away expect TtlBotExped purse 0
+ttl econ expect TtlBotExped balance 213
+# Clean up.
+ttl exped test TtlBotExped reset
+ttl sub test TtlBotExped wipe
+ttl sub test TtlBotExped fast off
+ttl battle test reset
+ttl away test TtlBotExped reset
+ttl market set blumund coffer 0
+ttl market set englassia coffer 0
+clear TtlBotExped
+ttlbot remove TtlBotExped

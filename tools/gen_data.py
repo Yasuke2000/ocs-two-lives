@@ -3259,6 +3259,215 @@ def check_requests(req: dict, data: dict) -> None:
         raise SystemExit(f"{w}: away.toml [groups] needs the ledger kind request")
 
 
+
+EXPED_KINDS = {"scout", "hunt", "trade_run", "envoy", "escort", "gather", "patrol", "request"}
+EXPED_FIGHT = {"hunt", "patrol", "escort"}
+
+
+def check_expedition(ex: dict, data: dict) -> None:
+    # subs/expedition.js (SO-S2, GRAND_DESIGN §2.2, §3.5): every job names a force, a market, an office or a faction that
+    # exists, so a typo cannot silently send a subordinate nowhere.
+    w = "expedition.toml"
+    coins = data.get("economy", {}).get("coins", {}).get("chain", [])
+    lim = ex.get("limits", {})
+    for key in ("open_nation", "open_envoy", "open_general", "open_solo", "max_units", "repeat_hours", "dangerous_min_loyalty", "xp"):
+        if not is_int(lim.get(key)) or lim[key] < 0:
+            raise SystemExit(f"{w}: [limits] {key} must be an integer >= 0")
+    if not (is_num(lim.get("repeat_mult")) and 0 <= lim["repeat_mult"] <= 1):
+        raise SystemExit(f"{w}: [limits] repeat_mult must be 0-1")
+    if not (is_num(ex.get("trade_rate")) and 0 <= ex["trade_rate"] <= 1) or not is_int(ex.get("trade_p")):
+        raise SystemExit(f"{w}: trade_rate 0-1 and trade_p (an integer)")
+    forces = {f["id"]: f for f in data.get("battle", {}).get("force", [])}
+    markets = {m["id"] for m in data.get("market", {}).get("market", []) if not m.get("roving")}
+    offices = {o["id"] for o in data.get("nations", {}).get("office", [])}
+    facs = {f["id"] for f in data.get("factions", {}).get("faction", [])}
+    seen = set()
+    kinds = set()
+    for j in ex.get("job", []):
+        jid = j.get("id")
+        jw = f"{w}: [[job]] {jid!r}"
+        if not isinstance(jid, str) or not re.fullmatch(r"[a-z0-9_]+", jid) or jid in seen:
+            raise SystemExit(f"{jw}: a unique [a-z0-9_]+ id")
+        seen.add(jid)
+        k = j.get("kind")
+        if k not in EXPED_KINDS:
+            raise SystemExit(f"{jw}: kind is one of {sorted(EXPED_KINDS)}")
+        kinds.add(k)
+        if not str(j.get("title", "")).strip() or not is_num(j.get("hours")) or not 0 < j["hours"] <= 48:
+            raise SystemExit(f"{jw}: needs a title and hours (0-48)")
+        if k in EXPED_FIGHT:
+            f = forces.get(j.get("force"))
+            if not f:
+                raise SystemExit(f"{jw}: a {k} job needs force = a battle.toml [[force]]")
+            if f.get("boss"):
+                raise SystemExit(f"{jw}: force {j['force']} is a boss (X14: never auto-resolved)")
+            if (f.get("context") == "dangerous") != bool(j.get("dangerous")):
+                raise SystemExit(f"{jw}: dangerous = true exactly when its force's context is dangerous")
+        else:
+            if "force" in j:
+                raise SystemExit(f"{jw}: only hunt, patrol and escort jobs fight a force")
+            if not is_int(j.get("lvl")) or not 1 <= j["lvl"] <= 10:
+                raise SystemExit(f"{jw}: a check job needs lvl 1-10")
+        if "office" in j and j["office"] not in offices:
+            raise SystemExit(f"{jw}: office {j['office']!r} is not a nations.toml [[office]]")
+        if "market" in j and j["market"] not in markets:
+            raise SystemExit(f"{jw}: market {j['market']!r} is not a market.toml market")
+        if "pay" in j:
+            coin_table(f"{jw} pay", j["pay"], coins)
+            if "market" not in j and k != "escort":
+                raise SystemExit(f"{jw}: a paid job names the market whose coffer pays")
+        if k == "scout" and j.get("target") not in forces:
+            raise SystemExit(f"{jw}: a scout job needs target = a battle.toml [[force]]")
+        if k == "trade_run" and (j.get("from") not in markets or j.get("to") not in markets or j.get("from") == j.get("to")):
+            raise SystemExit(f"{jw}: a trade run needs from and to, two different markets")
+        if k == "envoy" and (j.get("faction") not in facs or not is_int(j.get("rep")) or j["rep"] < 1):
+            raise SystemExit(f"{jw}: an envoy job needs faction (factions.toml) and rep >= 1")
+        if k == "request" and j.get("board") is not False:
+            raise SystemExit(f"{jw}: the request job is worked by standing orders only (board = false)")
+    if "request" not in kinds:
+        raise SystemExit(f"{w}: the standing orders need a [[job]] of kind request (GD-T13b)")
+    if "exped" not in data.get("away", {}).get("groups", {}):
+        raise SystemExit(f"{w}: away.toml [groups] needs the ledger kind exped")
+
+
+def check_caravan(market: dict, data: dict) -> None:
+    # market/caravan.js (EP4, ECONOMY §5.5): every knob by name, the routes it pays exist in roads.toml.
+    w = "market.toml [caravan]"
+    c = market.get("caravan")
+    if not isinstance(c, dict):
+        raise SystemExit(f"{w} missing")
+    coins = data.get("economy", {}).get("coins", {}).get("chain", [])
+    mins = c.get("minutes")
+    if not (isinstance(mins, list) and len(mins) == 2 and all(is_int(v) for v in mins) and 1 <= mins[0] <= mins[1]):
+        raise SystemExit(f"{w}: minutes = [min, max]")
+    for key in ("max_on_road", "poll_ticks", "spawn_radius", "escort_radius", "escort_deciles", "guards", "guard_linger_seconds", "test_y"):
+        if not is_int(c.get(key)) or c[key] < (0 if key == "guards" else 1):
+            raise SystemExit(f"{w}: {key} must be a positive integer")
+    if c["escort_deciles"] > 10:
+        raise SystemExit(f"{w}: escort_deciles is at most 10")
+    if not is_int(c.get("arrive_p")) or not is_int(c.get("raid_p")) or c["raid_p"] > 0:
+        raise SystemExit(f"{w}: arrive_p and raid_p (<= 0) are integers")
+    coin_table(f"{w} escort_pay", c.get("escort_pay"), coins)
+    for key in ("master_preset", "guard_preset"):
+        if not (ROOT / "pack" / "config" / "easy_npc" / "preset" / f"{c.get(key)}.npc.snbt").is_file():
+            raise SystemExit(f"{w}: {key} {c.get(key)!r} is not a preset in pack/config/easy_npc/preset")
+    if not re.fullmatch(r"[a-z0-9_]+:[a-z0-9_/]+", str(c.get("pack", ""))):
+        raise SystemExit(f"{w}: pack must be an entity id")
+    for it in c.get("cargo", []):
+        r = it.get("count")
+        if not re.fullmatch(r"[a-z0-9_]+:[a-z0-9_/]+", str(it.get("item", ""))) or not (isinstance(r, list) and len(r) == 2 and all(is_int(v) for v in r) and 0 <= r[0] <= r[1]):
+            raise SystemExit(f"{w}: cargo rows are an item id and count = [min, max]")
+    h = c.get("haul", {})
+    coin_table(f"{w} haul.value", h.get("value"), coins)
+    for key in ("margin", "road_margin", "want_margin"):
+        if not (is_num(h.get(key)) and 0 <= h[key] <= 1):
+            raise SystemExit(f"{w}: haul.{key} must be 0-1")
+    for key in ("minutes_base", "minutes_per_100", "per_day", "p"):
+        if not is_int(h.get(key)) or h[key] < 0:
+            raise SystemExit(f"{w}: haul.{key} must be an integer >= 0")
+    if not (is_num(h.get("offroad_mult")) and h["offroad_mult"] >= 1):
+        raise SystemExit(f"{w}: haul.offroad_mult must be >= 1")
+    choices = {ch.get("id"): ch for ch in data.get("roads", {}).get("choice", [])}
+    if "good" not in choices.get("caravan.escort", {}) or "dark" not in choices.get("caravan.raid", {}):
+        raise SystemExit("roads.toml: caravans need the choices caravan.escort (good) and caravan.raid (dark)")
+    if not any(ev.get("id") == "caravan" for ev in data.get("events", {}).get("event", [])):
+        raise SystemExit("events.toml: the director event caravan is missing (market/caravan.js registers it)")
+
+
+def check_recognition(nat: dict, data: dict) -> None:
+    # nations/recognition.js (SO-P2) and nations/envoy.js (SO-M1).
+    w = "nations.toml [recognition]"
+    r = nat.get("recognition")
+    if not isinstance(r, dict):
+        raise SystemExit(f"{w} missing")
+    facs = {f["id"] for f in data.get("factions", {}).get("faction", [])}
+    ranks = [x["id"] for x in nat.get("rank", [])]
+    bands = {"hostile", "unfriendly", "neutral", "friendly", "honored", "exalted"}
+    if r.get("min_rank") not in ranks or r.get("band") not in bands:
+        raise SystemExit(f"{w}: min_rank a nations.toml rank, band one of {sorted(bands)}")
+    fl = r.get("factions")
+    if not isinstance(fl, list) or not fl or any(f not in facs for f in fl):
+        raise SystemExit(f"{w}: factions must be factions.toml ids")
+    if not is_int(r.get("factions_needed")) or not 1 <= r["factions_needed"] <= len(fl) or not is_int(r.get("envoy_days")) or r["envoy_days"] < 1:
+        raise SystemExit(f"{w}: factions_needed 1..len(factions), envoy_days >= 1")
+    types = set(nat.get("treaty", {}).get("types", {}))
+    if any(t not in types for t in r.get("unlocks", [])):
+        raise SystemExit(f"{w}: unlocks must be treaty types ({sorted(types)})")
+    for key in ("title", "gained", "lost"):
+        if not str(r.get(key, "")).strip():
+            raise SystemExit(f"{w}: {key} text missing")
+    if "{nation}" not in r["gained"] or "{nation}" not in r["lost"]:
+        raise SystemExit(f"{w}: gained and lost name {{nation}}")
+    e = nat.get("envoy")
+    ew = "nations.toml [envoy]"
+    if not isinstance(e, dict):
+        raise SystemExit(f"{ew} missing")
+    for key in ("hours", "cooldown_days", "rep", "favoured_days"):
+        if not is_int(e.get(key)) or e[key] < 1:
+            raise SystemExit(f"{ew}: {key} must be an integer >= 1")
+    for key in ("base", "per_band", "office"):
+        if not (is_num(e.get(key)) and 0 <= e[key] <= 1):
+            raise SystemExit(f"{ew}: {key} must be 0-1")
+    if "{court}" not in str(e.get("insult", "")):
+        raise SystemExit(f"{ew}: insult names {{court}}")
+    coins = data.get("economy", {}).get("coins", {}).get("chain", [])
+    markets = {m["id"] for m in data.get("market", {}).get("market", []) if not m.get("roving")}
+    seen = set()
+    for c in e.get("court", []):
+        cw = f"{ew} court {c.get('id')!r}"
+        if not re.fullmatch(r"[a-z0-9_]+", str(c.get("id", ""))) or c["id"] in seen or not str(c.get("title", "")).strip():
+            raise SystemExit(f"{cw}: a unique id and a title")
+        seen.add(c["id"])
+        if c.get("faction") not in facs:
+            raise SystemExit(f"{cw}: faction must be a factions.toml id")
+        coin_table(f"{cw} gift", c.get("gift"), coins)
+        if "market" in c:
+            if c["market"] not in markets:
+                raise SystemExit(f"{cw}: market {c['market']!r} is not a market.toml market")
+        elif not (isinstance(c.get("anchor"), str) and c["anchor"] and is_int(c.get("radius"))):
+            raise SystemExit(f"{cw}: a court without a market needs anchor (anchors.toml) and radius")
+    if not seen:
+        raise SystemExit(f"{ew}: at least one [[envoy.court]]")
+
+
+def check_pair_delegate(subs: dict, req: dict, data: dict) -> None:
+    # subs/pair.js (GD-T3) and subs/standing.js (GD-T13b).
+    p = subs.get("pair")
+    w = "subs.toml [pair]"
+    if not isinstance(p, dict):
+        raise SystemExit(f"{w} missing")
+    rates = set(data.get("battle", {}).get("cp", {}).get("rates", {}))
+    if not p.get("rider_roles") or any(r not in rates for r in p["rider_roles"]) or p.get("role") not in rates:
+        raise SystemExit(f"{w}: rider_roles and role must be battle.toml [cp] rates roles")
+    for key in ("hp_rider", "atk_mount", "exped_time", "escort_bonus"):
+        if not (is_num(p.get(key)) and 0 <= p[key] <= 1):
+            raise SystemExit(f"{w}: {key} must be 0-1")
+    if not isinstance(p.get("need_saddle"), bool) or not is_num(p.get("banner_range")) or p["banner_range"] < 1:
+        raise SystemExit(f"{w}: need_saddle (bool) and banner_range (>= 1)")
+    if not any(k.get("mount") for k in subs.get("kind", [])):
+        raise SystemExit(f"{w}: no [[kind]] has mount = true")
+    d = (req or {}).get("delegate")
+    dw = "requests.toml [delegate]"
+    if not isinstance(d, dict):
+        raise SystemExit(f"{dw} missing")
+    for key in ("per_soul", "per_sub_per_day", "runs_per_away"):
+        if not is_int(d.get(key)) or d[key] < 1:
+            raise SystemExit(f"{dw}: {key} must be an integer >= 1")
+    for key in ("pay", "later_mult", "rep"):
+        if not (is_num(d.get(key)) and 0 <= d[key] <= 1):
+            raise SystemExit(f"{dw}: {key} must be 0-1")
+    h = d.get("hours")
+    if not (isinstance(h, list) and len(h) == 2 and all(is_int(v) for v in h) and 1 <= h[0] <= h[1]):
+        raise SystemExit(f"{dw}: hours = [min, max]")
+    markets = {m["id"] for m in data.get("market", {}).get("market", []) if not m.get("roving")}
+    if d.get("guild_market") not in markets:
+        raise SystemExit(f"{dw}: guild_market must be a market.toml market")
+    forces = {f["id"]: f for f in data.get("battle", {}).get("force", [])}
+    for r in ("f", "e", "d", "c"):
+        f = forces.get(f"{d.get('cull_force')}{r}")
+        if not f or f.get("context") == "dangerous" or f.get("boss"):
+            raise SystemExit(f"{dw}: battle.toml needs a normal [[force]] {d.get('cull_force')}{r} (§4b.2: injured, never fallen)")
+
 OWN_SPOTS = SOURCES / "own" / "spots.toml"
 TEMPEST_EXTRAS = SCRIPTS / "generated" / "tempest_extras.js"
 OWN_ROLES = {"arrival", "npc", "place", "inn", "resident", "innkeeper"}
@@ -3453,6 +3662,13 @@ def render() -> dict[Path, str]:
         check_battle(data["battle"], data)
     if "subs" in data:
         check_subs(data["subs"], data)
+        check_pair_delegate(data["subs"], data.get("requests"), data)
+    if "expedition" in data:
+        check_expedition(data["expedition"], data)
+    if "market" in data:
+        check_caravan(data["market"], data)
+    if "nations" in data:
+        check_recognition(data["nations"], data)
 
 
     if "arenas" in data:

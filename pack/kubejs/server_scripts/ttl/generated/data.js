@@ -1398,6 +1398,79 @@ const TtlData = {
             "type": "tensura:orc_lord"
           }
         ]
+      },
+      {
+        "context": "dangerous",
+        "ground": 1.1,
+        "hours": 6,
+        "id": "spider_nest",
+        "title": "a knight spider nest",
+        "units": [
+          {
+            "n": 2,
+            "type": "tensura:knight_spider"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 4,
+        "id": "caravan_raiders",
+        "title": "raiders on the caravan road",
+        "units": [
+          {
+            "n": 4,
+            "npc": "bandit"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 2,
+        "id": "req_cull_f",
+        "title": "a rank F cull",
+        "units": [
+          {
+            "n": 4,
+            "type": "tensura:goblin"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 3,
+        "id": "req_cull_e",
+        "title": "a rank E cull",
+        "units": [
+          {
+            "n": 4,
+            "type": "tensura:orc"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 4,
+        "id": "req_cull_d",
+        "title": "a rank D cull",
+        "units": [
+          {
+            "n": 3,
+            "type": "tensura:lizardman"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 4,
+        "id": "req_cull_c",
+        "title": "a rank C cull",
+        "units": [
+          {
+            "n": 3,
+            "type": "tensura:direwolf"
+          }
+        ]
       }
     ],
     "might": {
@@ -5278,6 +5351,23 @@ const TtlData = {
         "scope": "world"
       },
       {
+        "announce": {
+          "chat": "A caravan sets out from {from} for {to}.",
+          "story": "",
+          "subtitle": "sets out on the road",
+          "title": "A caravan"
+        },
+        "audience": "life2",
+        "capped": false,
+        "duration_minutes": 0,
+        "every": {
+          "hours": 8
+        },
+        "id": "caravan",
+        "label": "A caravan sets out",
+        "scope": "world"
+      },
+      {
         "action": {
           "gamerule": {
             "epGainMultiplier": 2
@@ -5426,6 +5516,159 @@ const TtlData = {
       "offer_hours": 48,
       "require_discord": true
     }
+  },
+  "expedition": {
+    "job": [
+      {
+        "hours": 3,
+        "id": "scout_dwarven_road",
+        "kind": "scout",
+        "lvl": 2,
+        "market": "dwargo",
+        "office": "envoy",
+        "pay": {
+          "bronze": 12
+        },
+        "target": "dwarven_road_south",
+        "title": "Scout the bandit camp south of the Dwarven Road"
+      },
+      {
+        "force": "mandate_t2",
+        "hours": 3,
+        "id": "hunt_wolves",
+        "kind": "hunt",
+        "market": "blumund",
+        "pay": {
+          "bronze": 45
+        },
+        "title": "Hunt the wolf pack on the Jura's rim"
+      },
+      {
+        "force": "orc_band",
+        "hours": 3,
+        "id": "hunt_orcs",
+        "kind": "hunt",
+        "market": "dwargo",
+        "pay": {
+          "bronze": 50
+        },
+        "title": "Drive off an orc band"
+      },
+      {
+        "dangerous": true,
+        "force": "spider_nest",
+        "hours": 6,
+        "id": "hunt_spiders",
+        "kind": "hunt",
+        "market": "dwargo",
+        "pay": {
+          "silver": 15
+        },
+        "title": "Burn out a knight spider nest"
+      },
+      {
+        "force": "bandit_camp_5",
+        "hours": 2,
+        "id": "patrol_bandits",
+        "kind": "patrol",
+        "market": "blumund",
+        "pay": {
+          "bronze": 30
+        },
+        "title": "Patrol the bandit camp on the trade road"
+      },
+      {
+        "force": "dwarven_road_south",
+        "hours": 2,
+        "id": "patrol_dwarven_road",
+        "kind": "patrol",
+        "market": "dwargo",
+        "pay": {
+          "bronze": 30
+        },
+        "title": "Patrol the Dwarven Road"
+      },
+      {
+        "from": "blumund",
+        "hours": 6,
+        "id": "trade_blumund_dwargo",
+        "kind": "trade_run",
+        "lvl": 1,
+        "title": "Run trade goods from Blumund to Dwargo",
+        "to": "dwargo"
+      },
+      {
+        "from": "blumund",
+        "hours": 6,
+        "id": "trade_blumund_englassia",
+        "kind": "trade_run",
+        "lvl": 1,
+        "title": "Run trade goods from Blumund to Englassia",
+        "to": "englassia"
+      },
+      {
+        "faction": "dwargon",
+        "hours": 8,
+        "id": "envoy_dwargon",
+        "kind": "envoy",
+        "lvl": 3,
+        "office": "envoy",
+        "rep": 2,
+        "title": "Carry greetings to the court of Dwargon"
+      },
+      {
+        "faction": "blumund",
+        "hours": 8,
+        "id": "envoy_blumund",
+        "kind": "envoy",
+        "lvl": 3,
+        "office": "envoy",
+        "rep": 2,
+        "title": "Carry greetings to the court of Blumund"
+      },
+      {
+        "force": "caravan_raiders",
+        "hours": 4,
+        "id": "escort_caravan",
+        "kind": "escort",
+        "pay": {
+          "bronze": 25
+        },
+        "title": "Ride with a caravan"
+      },
+      {
+        "hours": 4,
+        "id": "gather_herbs",
+        "kind": "gather",
+        "lvl": 1,
+        "market": "englassia",
+        "pay": {
+          "bronze": 20
+        },
+        "title": "Gather herbs for the Academy's apothecaries"
+      },
+      {
+        "board": false,
+        "hours": 4,
+        "id": "request",
+        "kind": "request",
+        "lvl": 1,
+        "title": "Standing order"
+      }
+    ],
+    "limits": {
+      "dangerous_min_loyalty": 25,
+      "max_units": 6,
+      "open_envoy": 1,
+      "open_general": 1,
+      "open_nation": 3,
+      "open_solo": 2,
+      "repeat_hours": 24,
+      "repeat_mult": 0.5,
+      "xp": 8
+    },
+    "trade_p": 1,
+    "trade_rate": 0.5
   },
   "factions": {
     "bands": {
@@ -6896,6 +7139,64 @@ const TtlData = {
     ]
   },
   "market": {
+    "caravan": {
+      "arrive_p": 4,
+      "cargo": [
+        {
+          "count": [
+            2,
+            6
+          ],
+          "item": "minecraft:iron_ingot"
+        },
+        {
+          "count": [
+            4,
+            12
+          ],
+          "item": "minecraft:bread"
+        },
+        {
+          "count": [
+            1,
+            4
+          ],
+          "item": "minecraft:leather"
+        }
+      ],
+      "escort_deciles": 3,
+      "escort_pay": {
+        "bronze": 25
+      },
+      "escort_radius": 32,
+      "guard_linger_seconds": 60,
+      "guard_preset": "ttl_adv_dwarf_axe",
+      "guards": 2,
+      "haul": {
+        "margin": 0.15,
+        "minutes_base": 20,
+        "minutes_per_100": 2,
+        "offroad_mult": 1.5,
+        "p": 1,
+        "per_day": 2,
+        "road_margin": 0.1,
+        "value": {
+          "bronze": 60
+        },
+        "want_margin": 0.15
+      },
+      "master_preset": "ttl_client_caravan_master",
+      "max_on_road": 2,
+      "minutes": [
+        45,
+        60
+      ],
+      "pack": "minecraft:mule",
+      "poll_ticks": 40,
+      "raid_p": -6,
+      "spawn_radius": 64,
+      "test_y": 150
+    },
     "city_bounty": {
       "below": 85
     },
@@ -7149,6 +7450,46 @@ const TtlData = {
     "diplomacy": {
       "war_notice_hours": 24
     },
+    "envoy": {
+      "base": 0.5,
+      "cooldown_days": 7,
+      "court": [
+        {
+          "faction": "dwargon",
+          "gift": {
+            "silver": 5
+          },
+          "id": "dwargon",
+          "market": "dwargo",
+          "title": "the throne of King Gazel in Dwargon"
+        },
+        {
+          "faction": "blumund",
+          "gift": {
+            "silver": 5
+          },
+          "id": "blumund",
+          "market": "blumund",
+          "title": "the court of Blumund"
+        },
+        {
+          "anchor": "lizardmen_village",
+          "faction": "lizardmen",
+          "gift": {
+            "silver": 5
+          },
+          "id": "lizardmen",
+          "radius": 48,
+          "title": "the chief of the Lizardmen"
+        }
+      ],
+      "favoured_days": 7,
+      "hours": 48,
+      "insult": "They say an envoy was sent away from {court} in disgrace.",
+      "office": 0.15,
+      "per_band": 0.15,
+      "rep": 3
+    },
     "office": [
       {
         "canon": "Benimaru",
@@ -7227,6 +7568,29 @@ const TtlData = {
         "value": 2000
       }
     ],
+    "recognition": {
+      "band": "friendly",
+      "envoy_days": 30,
+      "factions": [
+        "tempest",
+        "dwargon",
+        "blumund",
+        "falmuth",
+        "holy_church",
+        "orc_horde",
+        "lizardmen",
+        "eurazania"
+      ],
+      "factions_needed": 3,
+      "gained": "The World recognises the nation {nation}.",
+      "lost": "{nation} is no longer recognised by the World.",
+      "min_rank": "village",
+      "title": "Recognised by the World",
+      "unlocks": [
+        "trade",
+        "vassal"
+      ]
+    },
     "rules": {
       "base_chunks": 4,
       "charter_cost": {
@@ -9782,6 +10146,20 @@ const TtlData = {
         32
       ]
     },
+    "delegate": {
+      "cull_force": "req_cull_",
+      "guild_market": "blumund",
+      "hours": [
+        2,
+        6
+      ],
+      "later_mult": 0.5,
+      "pay": 0.5,
+      "per_soul": 2,
+      "per_sub_per_day": 1,
+      "rep": 0.5,
+      "runs_per_away": 3
+    },
     "limits": {
       "held": {
         "city": 2,
@@ -9969,6 +10347,35 @@ const TtlData = {
         },
         "id": "enemies.slay",
         "label": "Who you put to the sword"
+      },
+      {
+        "fair": "good",
+        "good": {
+          "balance": "light_deed",
+          "order": 1,
+          "victim": 2
+        },
+        "id": "caravan.escort",
+        "label": "Escort a caravan to its market"
+      },
+      {
+        "dark": {
+          "balance": "dark_deed",
+          "chaos": 3,
+          "renown": -1,
+          "rep": {
+            "orc_horde": 10,
+            "outcast": 10
+          },
+          "story": "A caravan was cut down on the road in {region}; its cargo is gone.",
+          "victim": -20
+        },
+        "fair": "good",
+        "good": {
+          "balance": "none"
+        },
+        "id": "caravan.raid",
+        "label": "Raid a caravan on the road"
       },
       {
         "fair": "grey",
@@ -12541,7 +12948,7 @@ const TtlData = {
         },
         {
           "kind": "exped",
-          "text": "{name} returned from {place}: +{coins}"
+          "text": "{name} returned from {place}: {what} (+{coins})"
         },
         {
           "kind": "battle",
@@ -13523,6 +13930,18 @@ const TtlData = {
       "range": 48,
       "sweep_ticks": 100,
       "wander_radius": 20
+    },
+    "pair": {
+      "atk_mount": 0.5,
+      "banner_range": 2,
+      "escort_bonus": 0.1,
+      "exped_time": 0.75,
+      "hp_rider": 0.5,
+      "need_saddle": true,
+      "rider_roles": [
+        "infantry"
+      ],
+      "role": "cavalry"
     },
     "stance": {
       "default": "line",

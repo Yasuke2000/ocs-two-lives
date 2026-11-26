@@ -1,0 +1,26 @@
+# Expeditions, restart pair part B (after expeditions_a.rcon and a restart): the job, its timer and the away subordinate
+# survived; `ttl day timer finish` resolves it after the restart (draw 0.1: passed, 20 bronze from the Englassia coffer in
+# the purse, the subordinate back at rest), then it cleans up. Also passes with a /reload instead of the restart.
+ttlbot spawn TtlBotExpA
+@sleep 3
+ttl nation test TtlBotExpA life2
+ttl exped expect TtlBotExpA open 1
+ttl day expect timer exped.TtlBotExpA.gather_herbs yes
+ttl sub expect TtlBotExpA st first away
+ttl sub expect TtlBotExpA post first expedition:gather_herbs
+ttl away test TtlBotExpA reset
+ttl market set englassia coffer 5000
+ttl battle test seed 0.1
+ttl day timer finish exped.TtlBotExpA.gather_herbs
+ttl exped expect TtlBotExpA open 0
+ttl sub expect TtlBotExpA st first stowed
+ttl sub expect TtlBotExpA post first rest
+ttl away expect TtlBotExpA purse 20
+ttl exped expect TtlBotExpA ledger exped:gather_herbs 1
+# Clean up.
+ttl exped test TtlBotExpA reset
+ttl sub test TtlBotExpA wipe
+ttl away test TtlBotExpA reset
+ttl market set englassia coffer 0
+clear TtlBotExpA
+ttlbot remove TtlBotExpA

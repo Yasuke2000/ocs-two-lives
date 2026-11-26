@@ -1,0 +1,31 @@
+# Caravans, restart pair part B (after caravans_a.rcon and a restart): the caravan is still on the road; stray entities
+# were removed or despawned; by the bot it spawns again (4 entities), and at the end of its road it arrives: P +4 at both
+# markets. Also passes with a /reload instead of the restart.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotCaravan
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotCaravan life2
+execute in minecraft:overworld run tp TtlBotCaravan 0 150 -2998
+ttl caravan expect last state road
+ttl caravan expect count 1
+ttl market set blumund prosperity 100
+ttl market set dwargo prosperity 100
+ttl caravan test last at 0.6
+ttl caravan test poll
+ttl caravan expect last entities 4
+ttl caravan test last at 1.0
+ttl caravan test poll
+ttl caravan expect last state arrived
+ttl caravan expect last entities 0
+ttl market expect blumund prosperity 104
+ttl market expect dwargo prosperity 104
+# Clean up.
+ttl caravan test clear
+ttl market set blumund prosperity 100
+ttl market set dwargo prosperity 100
+ttl market set dwargo coffer 0
+ttl probe cleanup
+ttlbot remove TtlBotCaravan
+ttlbot remove TtlBotProbe

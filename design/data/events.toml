@@ -93,6 +93,19 @@ scope = "world"
 capped = false
 announce = { title = "Market Day", chat = "The markets reckon their day.", story = "" }
 
+# Caravans (EP4, market/caravan.js): every 8 hours a caravan sets out between two road-linked markets, only while a Life 2
+# soul (not a test bot) is online (canStart) and fewer than [caravan] max_on_road are on the road. `ttl events fire caravan`
+# sends one now; `/ttl caravan start <from> <to>` picks the route. Its arrival or raid moves the markets' prosperity.
+[[event]]
+id = "caravan"
+label = "A caravan sets out"
+every = { hours = 8 }
+duration_minutes = 0
+scope = "world"
+audience = "life2"
+capped = false
+announce = { title = "A caravan", subtitle = "sets out on the road", chat = "A caravan sets out from {from} for {to}.", story = "" }
+
 # ---------------------------------------------------------------------------------------------------------------------
 # World's Favor: weekly, one struggling but active Life 2 player picks 1 of `offer_count` blessings drawn from `choices`.
 # Eligible = online, Life 2, at least `min_hours` played this week (ttl.play.week, counted in Life 2 only), no Favor in

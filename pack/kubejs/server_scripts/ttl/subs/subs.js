@@ -37,6 +37,7 @@ const TtlSub = {
     'Passengers', 'HurtTime', 'DeathTime', 'HurtByTimestamp', 'AngryAt', 'AngerTime', 'WanderPosX', 'WanderPosY', 'WanderPosZ'],
   hurtAt: {},
   rousing: 0,
+  pairRousing: false,
   seenOff: {},
   idleSince: {},
 
@@ -253,12 +254,28 @@ const TtlSub = {
     return TtlBattleFormula.cfgOf((TtlData.battle || {}).cp)
   },
 
-  // CP of a roster entry, or of a legion entry (necro/legion.js: subs.toml [legion] sheet per kind).
+  // The unit sheet of a roster entry: its base sheet, level, loyalty and role; a pair's mount carries the pair's sheet and a
+  // rider none (GD-T3 subs/pair.js: TtlPair.sheet, one unit).
+  unitSheet(x) {
+    if (x.pair && x.pair.as === 'mount' && typeof TtlPair !== 'undefined') {
+      try {
+        var ps = TtlPair.sheet(x)
+        if (ps) return ps
+      } catch (e) {
+        console.warn(`[ttl] subs: pair sheet of #${x.id} unread: ${e}`)
+      }
+    }
+    return { hp: x.sheet.hp, atk: x.sheet.atk, arm: x.sheet.arm, ep: x.sheet.ep, lvl: x.lvl, loy: x.loy, role: x.role, hpNow: x.hpNow }
+  },
+
+  // CP of a roster entry, or of a legion entry (necro/legion.js: subs.toml [legion] sheet per kind). A rider counts 0: its
+  // strength is in its mount's pair (GD-T3).
   cpOf(x) {
     if (!x) return 0
     if (x.sheet) {
       if (x.unsustained || x.st === 'fallen') return 0
-      return TtlBattleFormula.cp({ hp: x.sheet.hp, atk: x.sheet.atk, arm: x.sheet.arm, ep: x.sheet.ep, lvl: x.lvl, loy: x.loy, role: x.role, hpNow: x.hpNow }, this.cfg())
+      if (x.pair && x.pair.as === 'rider') return 0
+      return TtlBattleFormula.cp(this.unitSheet(x), this.cfg())
     }
     if (x.st === 'fallen') return 0
     var leg = this.part('legion')
@@ -272,6 +289,7 @@ const TtlSub = {
     var self = this
     this.list(server, uuid).forEach(x => {
       if (x.st === 'fallen' || x.unsustained) return
+      if (x.pair && x.pair.as === 'rider') return // GD-T3: one unit with its mount
       var item = { src: 'sub', id: x.id, name: x.tname, cp: self.cpOf(x), entry: x }
       if (!filter || filter(item)) out.push(item)
     })
@@ -412,6 +430,11 @@ const TtlSub = {
     var entry = this.entry(rec, id)
     if (!entry) return { ok: false, why: 'none' }
     if (entry.st !== 'awake') return { ok: false, why: 'not awake' }
+    // GD-T3: a rider is stowed with its mount (the pair goes together), unless its mount is the one stowing it.
+    if (entry.pair && entry.pair.as === 'rider' && !opts.withMount) {
+      var mt = this.entry(rec, entry.pair.with)
+      if (mt && mt.st === 'awake') return this.stow(server, ownerUuid, mt.id, opts)
+    }
     var why = opts.force ? '' : this.locked(server, entry)
     if (why) return { ok: false, why: why }
     var e = this.loadedEntity(server, entry)
@@ -435,11 +458,13 @@ const TtlSub = {
     }
     e.discard()
     console.info(`[ttl] subs: #${id} ${entry.tname} stowed${opts.why ? ` (${opts.why})` : ''}`)
+    if (typeof TtlPair !== 'undefined' && entry.pair && entry.pair.as === 'mount') try { TtlPair.afterStow(server, ownerUuid, entry, opts) } catch (err) { console.error(`[ttl] subs: pair stow of #${id} failed: ${err}`) } // GD-T3
     return { ok: true }
   },
 
+  // Awake subordinates of a soul; a rider in the saddle of its awake mount takes no slot of its own (GD-T3: a pair is one).
   awakeOf(server, uuid) {
-    return this.list(server, uuid).filter(x => x.st === 'awake').length
+    return this.list(server, uuid).filter(x => x.st === 'awake' && !(x.pair && x.pair.as === 'rider')).length
   },
 
   serverAwake(server) {
@@ -490,6 +515,8 @@ const TtlSub = {
     if (entry.st === 'fallen') return 'fallen'
     if (entry.st === 'injured' && Number(entry.until) > Date.now()) return 'injured'
     if (entry.st === 'awake') return 'awake'
+    if (entry.st === 'away') return 'away'
+    if (entry.pair && entry.pair.as === 'rider' && !this.pairRousing) return 'saddle' // GD-T3: called with its mount
     if (!entry.nbt) return 'none'
     if (this.countTagged(server, entry.id) > 0) return 'duplicate'
     var lock = this.locked(server, entry)
@@ -502,7 +529,7 @@ const TtlSub = {
     }
     if (this.foreignNear(server, player)) return 'foreign'
     var c = this.part('caps')
-    if (this.awakeOf(server, this.uid(player)) >= this.retinueOf(server, player)) return 'retinue'
+    if (!this.pairRousing && this.awakeOf(server, this.uid(player)) >= this.retinueOf(server, player)) return 'retinue' // a rider rides in its mount's slot (GD-T3)
     var ar = this.num(c.area_radius, 32)
     var near = TtlCmd.run(server, `execute as ${player.username} at @s if entity @e[tag=${this.TAG},distance=..${ar}]`)
     if (near >= this.num(c.area_awake, 12)) return 'area'
@@ -516,7 +543,8 @@ const TtlSub = {
       injured: 'Still healing.', awake: 'Already at your side.', duplicate: 'It already walks the world.', combat: 'Not in the heat of a fight.',
       cooldown: 'Give it a minute: it only just moved.', domain: 'Not on land that is not yours.', foreign: 'Not with a stranger this close.',
       retinue: 'Your retinue is full.', area: 'Too many subordinates crowd this place.', full: 'The world is crowded: queued.',
-      spawn: 'It could not be called here.', 'not awake': 'It is not at your side.', 'not loaded': 'It is too far away to call back.'
+      spawn: 'It could not be called here.', 'not awake': 'It is not at your side.', 'not loaded': 'It is too far away to call back.',
+      away: 'It is away on a job.', saddle: 'It rides with its mount: call the mount.'
     }
     return t[code] || String(code)
   },
@@ -564,6 +592,7 @@ const TtlSub = {
     entry.z = Math.floor(z)
     this.save(server, uuid, rec)
     console.info(`[ttl] subs: #${id} ${entry.tname} roused at ${player.username}`)
+    if (typeof TtlPair !== 'undefined' && entry.pair && entry.pair.as === 'mount') try { TtlPair.afterRouse(server, player, entry) } catch (err) { console.error(`[ttl] subs: pair rouse of #${id} failed: ${err}`) } // GD-T3
     return { ok: true }
   },
 
@@ -591,6 +620,7 @@ const TtlSub = {
     }
     var e = this.loadedEntity(server, entry)
     if (e) [this.TAG, `ttl.sub.o.${uuid}`, `ttl.sid.${id}`].forEach(t => e.removeTag(t))
+    if (entry.pair && typeof TtlPair !== 'undefined') try { TtlPair.unpairIn(rec, entry, 'released') } catch (err) { console.error(`[ttl] subs: unpair at a release failed: ${err}`) } // GD-T3
     rec.list = rec.list.filter(x => Number(x.id) !== Number(id))
     if (!entry.unsustained && entry.st !== 'fallen') rec.released.push(Date.now())
     this.save(server, uuid, rec)
@@ -625,6 +655,7 @@ const TtlSub = {
     var x = this.entry(rec, id)
     if (!x || x.st === 'fallen') return x
     var held = String(x.post || '')
+    if (x.pair && typeof TtlPair !== 'undefined') try { TtlPair.unpairIn(rec, x, 'fallen') } catch (e) { console.error(`[ttl] subs: unpair at a fall failed: ${e}`) } // GD-T3
     x.st = 'fallen'
     x.until = 0
     x.post = 'none'

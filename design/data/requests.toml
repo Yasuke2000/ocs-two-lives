@@ -32,6 +32,24 @@ drive = { quota = [64, 256], pool_pct = 0.10, pool_max = { gold = 5 }, share_cap
 order_p = 1                        # prosperity of the market + this per completed order (the drive gives drive.p)
 order_rep = 1                      # reputation with the market's faction per completed order (and drive share)
 
+# Standing orders (GD-T13b, subs/standing.js; §4b.2 "Standing orders", Q8, Q9, Q12). A subordinate works a board by
+# itself: `/ttl sub standing <id> city <market> | guild [rank]`. The world_day step `standing` (after `requests`) starts one
+# SO-S2 job of kind `request` per order (expedition.toml [[job]] request) for a row it has not done, `hours` long (seeded).
+# per_soul orders per soul; per_sub_per_day runs per subordinate a day; runs_per_away runs per away period of the owner
+# (Q9), the second and later x later_mult; pay = `pay` x the row's pay x the away factor, FROM A COFFER (city rows: their
+# market; guild rows: guild_market); reputation x rep (rounded down); no guild points. Guild culls fight battle.toml
+# [[force]] <cull_force><rank> (req_cull_f .. req_cull_c: ranks B and up are not delegable).
+[delegate]
+per_soul = 2
+per_sub_per_day = 1
+runs_per_away = 3
+pay = 0.5
+later_mult = 0.5
+rep = 0.5
+hours = [2, 6]
+guild_market = "blumund"
+cull_force = "req_cull_"
+
 # Templates. `kind`: supply (hand in N units of one of the market's wants of the day), parcel (carry a sealed parcel from
 # this market's keeper to a keeper of another market), cull (the market's city bounty while it is below [city_bounty] below:
 # taken and paid through the guild board, economy.toml funded_by), drive (weekly: one import good, a quota for all souls).

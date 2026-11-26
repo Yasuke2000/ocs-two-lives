@@ -811,7 +811,7 @@ text = "{what}"
 
 [[away.line]]
 kind = "exped"
-text = "{name} returned from {place}: +{coins}"
+text = "{name} returned from {place}: {what} (+{coins})"
 
 [[away.line]]
 kind = "battle"

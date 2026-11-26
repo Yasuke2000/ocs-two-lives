@@ -1,0 +1,94 @@
+# Standing orders (GD-T13b: subs/standing.js, +lines subs/expedition.js (job kind request), subs/menu.js, subs/commands.js;
+# design/data/requests.toml [delegate], expedition.toml [[job]] request, battle.toml [[force]] req_cull_f..c). TtlBotStand's
+# fixture "Rigur" works the Blumund city board by itself: four parcel orders are pinned (Blumund -> Dwargo, 39 bronze each:
+# 15 + 1 per 100 blocks of the 2,440-block straight line). Each `world_day` starts one run (a request job, 2-6 h); the timer
+# pays 50% of the order from the Blumund coffer into the purse (19), the second and third run x0.5 again (9 each), a ledger
+# line `exped` with the key `req:city` (merged), no guild points. The fourth run in one away period is refused (Q9); with an
+# empty coffer nothing runs; a Fuze contract is never delegable; at loyalty 20 the order stops.
+# Expect in the log: "[ttl] standing: #<n> (city blumund): a run started (1 this away period)", "[ttl] exped: TtlBotStand
+# sent Rigur on request", "[ttl] standing: #<n> (city blumund): refused: 3 runs this away period", "the Blumund coffer is
+# empty", "[ttl] standing: order refused: Fuze's contracts are not delegable", "[ttl] standing: #<n> order cleared (loyalty)".
+ttlbot spawn TtlBotStand
+@sleep 3
+ttl nation test TtlBotStand leaveparty
+ttl nation test TtlBotStand life2
+ttl exped test TtlBotStand reset
+ttl standing test TtlBotStand reset
+ttl sub test TtlBotStand wipe
+ttl away test TtlBotStand reset
+ttl sub test TtlBotStand fast on
+ttl guild test TtlBotStand points_0
+clear TtlBotStand
+ttl market set blumund prosperity 100
+ttl market set blumund coffer 5000
+ttl sub test TtlBotStand fake Rigur tensura:goblin 20 7 11 1750 3 60 infantry
+ttl req roll
+ttl req test row blumund 1 parcel dwargo
+ttl req test row blumund 2 parcel dwargo
+ttl req test row blumund 3 parcel dwargo
+ttl req test row blumund 4 parcel dwargo
+# The order: the post expedition:request, no new post.
+execute as TtlBotStand run ttl sub standing first city blumund
+ttl standing expect TtlBotStand has first yes
+ttl sub expect TtlBotStand post first expedition:request
+execute as TtlBotStand run ttl sub standing
+# Run 1: world_day -> a request job -> the timer -> 50% of 39 from the coffer.
+ttl events fire world_day
+ttl standing expect TtlBotStand runs first 1
+ttl exped expect TtlBotStand open 1
+ttl sub expect TtlBotStand st first away
+ttl battle test seed 0.1
+ttl day timer finish exped.TtlBotStand.request
+ttl exped expect TtlBotStand open 0
+ttl away expect TtlBotStand purse 19
+ttl exped expect TtlBotStand ledger req:city 1
+ttl guild expect TtlBotStand points 0
+ttl sub expect TtlBotStand post first expedition:request
+# Runs 2 and 3 (one a day: the next day by the test hook): x0.5 from the second run.
+ttl standing test TtlBotStand nextday
+ttl market set blumund coffer 5000
+ttl events fire world_day
+ttl battle test seed 0.1
+ttl day timer finish exped.TtlBotStand.request
+ttl away expect TtlBotStand purse 28
+ttl standing test TtlBotStand nextday
+ttl market set blumund coffer 5000
+ttl events fire world_day
+ttl battle test seed 0.1
+ttl day timer finish exped.TtlBotStand.request
+ttl away expect TtlBotStand purse 37
+ttl exped expect TtlBotStand ledger req:city 3
+# Run 4 in the same away period: refused.
+ttl standing test TtlBotStand nextday
+ttl events fire world_day
+ttl standing expect TtlBotStand runs first 3
+ttl exped expect TtlBotStand open 0
+# A new away period with an empty coffer: no run.
+ttl standing test TtlBotStand period
+ttl standing test TtlBotStand nextday
+ttl market set blumund coffer 0
+ttl events fire world_day
+ttl exped expect TtlBotStand open 0
+ttl standing expect TtlBotStand runs first 0
+# Never delegable: Fuze's contracts.
+ttl standing expect TtlBotStand tryset first guild fuze refused
+ttl standing expect TtlBotStand tryset first guild fz_fortress_raid refused
+# Loyalty 20: the order stops at the next run.
+ttl sub test TtlBotStand loy first 20
+ttl market set blumund coffer 5000
+ttl standing test TtlBotStand nextday
+ttl events fire world_day
+ttl standing expect TtlBotStand has first no
+ttl exped expect TtlBotStand open 0
+ttl sub expect TtlBotStand post first retinue
+# Clean up.
+ttl exped test TtlBotStand reset
+ttl standing test TtlBotStand reset
+ttl sub test TtlBotStand wipe
+ttl sub test TtlBotStand fast off
+ttl away test TtlBotStand reset
+ttl req roll
+ttl market set blumund prosperity 100
+ttl market set blumund coffer 0
+clear TtlBotStand
+ttlbot remove TtlBotStand

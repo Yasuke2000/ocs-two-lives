@@ -176,7 +176,8 @@ const TtlBattle = {
 
   unitOf(x) {
     var cfg = this.cfg()
-    var sh = TtlBattleFormula.sheet({ hp: x.sheet.hp, atk: x.sheet.atk, arm: x.sheet.arm, ep: x.sheet.ep, lvl: x.lvl, loy: x.loy, role: x.role, stance: x.stance, hpNow: x.hpNow }, cfg)
+    var u = TtlSub.unitSheet(x) // GD-T3: a pair's sheet on its mount
+    var sh = TtlBattleFormula.sheet({ hp: u.hp, atk: u.atk, arm: u.arm, ep: u.ep, lvl: u.lvl, loy: u.loy, role: u.role, stance: x.stance, hpNow: u.hpNow }, cfg)
     return { id: Number(x.id), name: String(x.tname), cp: TtlSub.cpOf(x), hp: sh.hpNow, max: sh.hp, arm: sh.arm, atk: sh.atk, stance: String(x.stance || 'line') }
   },
 
@@ -184,7 +185,8 @@ const TtlBattle = {
     var now = Date.now()
     var self = this
     return TtlSub.list(server, uuid).filter(x => {
-      if (!self.eligible(x, now)) return false
+      if (!self.eligible(x, now) && !(opts.away && x.st === 'away')) return false
+      if (x.pair && x.pair.as === 'rider') return false // GD-T3: a rider fights as part of its mount's pair
       if (opts.ids && opts.ids.indexOf(Number(x.id)) < 0) return false
       if (opts.squad && opts.squad !== 'all' && String(x.squad || 'a') !== String(opts.squad)) return false
       return true
@@ -205,11 +207,16 @@ const TtlBattle = {
   // ---- plan and preview -----------------------------------------------------------------------------------------------
 
   plan(server, player, forceId, opts) {
+    return this.planFor(server, TtlSub.uid(player), forceId, opts)
+  },
+
+  // The same plan for an owner by uuid (SO-S2 expeditions and GD-T13b standing orders plan and resolve while the owner may
+  // be offline).
+  planFor(server, uuid, forceId, opts) {
     opts = opts || {}
     var f = this.force(forceId)
     if (!f) return { ok: false, why: 'unknown', text: `No force ${forceId}.` }
     if (f.boss) return { ok: false, why: 'refused', text: `${f.title} is not fought by the numbers: it must be met in person.` }
-    var uuid = TtlSub.uid(player)
     var entries = this.side(server, uuid, opts)
     if (!entries.length) return { ok: false, why: 'empty', text: 'None of your subordinates can march.' }
     var st = this.stockOf(server, f)
@@ -387,6 +394,28 @@ const TtlBattle = {
     player.tell((out.win ? Text.gold : Text.red)(`Battle #${id}: your force ${what}.`))
     if (typeof TtlAway !== 'undefined') try { TtlAway.note(server, uuid, 'battle', { name: `Battle #${id}`, what: what }, { key: `battle:${id}` }) } catch (e) { console.error(`[ttl] battle: away note failed: ${e}`) }
     return { id: id, out: out, plan: plan }
+  },
+
+  // A fight from a plan made earlier (SO-S2: the plan frozen at dispatch, X5), for an owner who may be offline: the seeded
+  // draws of a new battle id (or the test draws), the outcome applied to the roster and the force, logged. {id, out}.
+  fight(server, uuid, plan, opts) {
+    opts = opts || {}
+    var id = Number(server.persistentData.getInt(this.SEQ) || 0) + 1
+    server.persistentData.putInt(this.SEQ, id)
+    var forced = this.testDraws(server)
+    var draws = forced || this.draws(server, id, 2 + plan.a.length + 2)
+    var out = this.compute(plan, draws)
+    this.apply(server, uuid, plan, out)
+    var entry = { id: id, t: Date.now(), o: uuid, n: String(opts.name || uuid), force: plan.force, plan: plan, draws: draws, forced: !!forced, out: out, why: String(opts.why || '') }
+    var log = this.log(server)
+    log.push(entry)
+    var max = this.num(this.res().log_size, 200)
+    while (log.length > max) log.shift()
+    this.put(server, this.LOG, log)
+    var downs = out.units.filter(u => u.down)
+    var fell = downs.filter(u => u.fate && u.fate.fallen)
+    console.info(`[ttl] battle: #${id} ${entry.n} vs ${plan.force}${opts.why ? ` (${opts.why})` : ''}: S ${Math.round(plan.sA)} vs ${Math.round(plan.sB)}, p ${out.p}, draws ${draws.slice(0, 2).map(d => Math.round(d * 1000) / 1000).join('/')}${forced ? ' (test)' : ''} -> ${out.win ? 'win' : 'loss'}, ${downs.length} down, ${fell.length} fallen, killed ${out.killed}, supply ${plan.supply}`)
+    return { id: id, out: out }
   },
 
   xpNext(lvl) {

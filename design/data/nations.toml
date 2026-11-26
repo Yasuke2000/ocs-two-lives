@@ -280,3 +280,61 @@ title = "Priestess"
 canon = "Shuna"
 blessing = 0.5
 blessing_days = 7
+
+# Recognition by the World (SO-P2, nations/recognition.js; SOCIETY_RESEARCH P2). A nation is RECOGNISED while it is of rank
+# min_rank or higher and at least factions_needed of `factions` stand with it: its owner is `band` or better with the faction
+# (read while the owner is online, kept as a snapshot for offline checks), or an envoy of the nation was received by it
+# within envoy_days (SO-M1 envoy missions, the expedition job `envoy`). Checked by the world_day step `recognition`, after a
+# received envoy and by `/ttl nation recognition`. `gained` / `lost` are the #world-news lines ({nation}); the treaty types in
+# `unlocks` need both nations recognised; `title` shows in /ttl nation info (the council seat of SO-P3 reads it later).
+[recognition]
+factions_needed = 3
+min_rank = "village"
+band = "friendly"
+factions = ["tempest", "dwargon", "blumund", "falmuth", "holy_church", "orc_horde", "lizardmen", "eurazania"]
+envoy_days = 30
+unlocks = ["trade", "vassal"]
+title = "Recognised by the World"
+gained = "The World recognises the nation {nation}."
+lost = "{nation} is no longer recognised by the World."
+
+# Envoy missions (SO-M1, nations/envoy.js; SOCIETY_RESEARCH M1, ECONOMY_POLITICS_DESIGN §5.10). A member carries a sealed
+# letter and a gift to a court: `/ttl nation envoy send <court>` buys the gift at the court's market (`gift`, a sink counted as
+# a purchase there), the letter must be presented within `hours` (`/ttl nation envoy present`, by a keeper of the court's
+# market, or within `radius` of `anchor` for a court without a market). Hostile: not received; Unfriendly or worse: refused
+# ("rep too low"); else p = base + per_band x (band - neutral) + office (the nation's Envoy office counts), clamped to
+# 0.05-0.95, one seeded draw. Received: every member + `rep` (the court's own, else [envoy] rep) with the court's faction,
+# the nation's envoy standing (Recognition), favoured trade at the court's market for favoured_days (one band better), a
+# #world-news line. Refused: an insult rumour (`insult`, {court}). One envoy on the road per nation; a court receives a
+# nation's envoy once per cooldown_days.
+[envoy]
+hours = 48
+cooldown_days = 7
+base = 0.5
+per_band = 0.15
+office = 0.15
+rep = 3
+favoured_days = 7
+insult = "They say an envoy was sent away from {court} in disgrace."
+
+[[envoy.court]]
+id = "dwargon"
+title = "the throne of King Gazel in Dwargon"
+faction = "dwargon"
+market = "dwargo"
+gift = { silver = 5 }
+
+[[envoy.court]]
+id = "blumund"
+title = "the court of Blumund"
+faction = "blumund"
+market = "blumund"
+gift = { silver = 5 }
+
+[[envoy.court]]
+id = "lizardmen"
+title = "the chief of the Lizardmen"
+faction = "lizardmen"
+anchor = "lizardmen_village"
+radius = 48
+gift = { silver = 5 }

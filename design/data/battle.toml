@@ -135,6 +135,53 @@ units = [{ type = "tensura:orc_lord", n = 1 }]
 boss = true
 context = "dangerous"
 
+# Expeditions (SO-S2, expedition.toml): a knight spider nest (dangerous: "may die") and the raiders a caravan escort meets.
+[[force]]
+id = "spider_nest"
+title = "a knight spider nest"
+units = [{ type = "tensura:knight_spider", n = 2 }]
+ground = 1.10
+hours = 6
+context = "dangerous"
+
+[[force]]
+id = "caravan_raiders"
+title = "raiders on the caravan road"
+units = [{ npc = "bandit", n = 4 }]
+hours = 4
+context = "normal"
+
+# Standing orders (GD-T13b, requests.toml [delegate]): a delegated guild cull of rank F, E, D or C fights one of these
+# (a unit of about the rank's CP: goblin F 32, orc E 77, lizardman D 111, direwolf C 214). Context normal: injured, never
+# fallen. Ranks B and up have no row, so they are not delegable.
+[[force]]
+id = "req_cull_f"
+title = "a rank F cull"
+units = [{ type = "tensura:goblin", n = 4 }]
+hours = 2
+context = "normal"
+
+[[force]]
+id = "req_cull_e"
+title = "a rank E cull"
+units = [{ type = "tensura:orc", n = 4 }]
+hours = 3
+context = "normal"
+
+[[force]]
+id = "req_cull_d"
+title = "a rank D cull"
+units = [{ type = "tensura:lizardman", n = 3 }]
+hours = 4
+context = "normal"
+
+[[force]]
+id = "req_cull_c"
+title = "a rank C cull"
+units = [{ type = "tensura:direwolf", n = 3 }]
+hours = 4
+context = "normal"
+
 # ---- Threat ratings (GD-T7a battle/might.js, §4 T7) -------------------------------------------------------------------
 # Might of a nation = the sum of the `top` highest CP of its members' subordinates and legionnaires (members seen within the
 # away ledger's half_days, X13: TtlAway.factor > 0) x COH ([cp] coh_step, coh_cap). The class is public when it changes

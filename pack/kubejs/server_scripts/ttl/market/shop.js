@@ -156,12 +156,13 @@ const TtlShop = {
   },
 
   // The soul's band in a faction with the world mood shift (the same shift as TtlRep.shopOpen); 'neutral' without a faction.
-  band(player, faction) {
+  band(player, faction, marketId) {
     if (!faction) return 'neutral'
     var i = TtlRep.rank(TtlRep.band(player, faction))
     if (typeof TtlTreaty !== 'undefined' && TtlTreaty.playerOathbreaker(player.getServer(), player)) i -= 1 // SO-P1: oathbreaker
     if (typeof TtlWar !== 'undefined' && TtlWar.playerAggressor(player.getServer(), player)) i -= 1 // SO-P4: a war without a cause
     if (typeof TtlOffice !== 'undefined') try { i += Number(TtlOffice.memberEffect(player.getServer(), player, 'band', 0)) } catch (e) { console.warn(`[ttl] shop: office band failed: ${e}`) } // SO-S1: the Envoy
+    if (typeof TtlEnvoy !== 'undefined' && marketId) i += TtlEnvoy.favoured(player.getServer(), player, marketId) // SO-M1: favoured trade at this market
     try {
       if (typeof TtlChronicle !== 'undefined') i += Number(TtlChronicle.mood(faction, player.getServer()) || 0)
     } catch (e) {
@@ -269,7 +270,7 @@ const TtlShop = {
     var p = this.prosperity(market)
     var bought = Number(this.sread(server).demand[`${market.id}:${good.id}`] || 0)
     var demand = Math.min(Number(s.demand_cap || 1.5), 1 + Number(s.demand_step || 0.02) * bought)
-    var band = Number((s.band || {})[this.band(player, String(market.faction || ''))] || 1)
+    var band = Number((s.band || {})[this.band(player, String(market.faction || ''), market.id)] || 1)
     var tariff = 1 // EP5 (§5.6)
     var event = 1 // EP2 market events (§5.8)
     if (this.eventFn && !market.roving) {

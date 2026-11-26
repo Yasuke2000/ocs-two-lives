@@ -1,0 +1,20 @@
+# Caravans, restart pair part A (EP4; GRAND_DESIGN §5.4 step 4): a caravan on a test route across the probe platform is
+# put at 30% of its road, polled (its entities spawn by the bot) and left on the road; the bots leave, so the next polls
+# despawn its entities (no soul near). Restart the server, then run caravans_b.rcon: the record (server persistentData
+# ttl.caravans: the route, the start, the escort tenths) must survive and the caravan must come back by the bot and arrive.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotCaravan
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotCaravan life2
+ttl caravan test clear
+execute in minecraft:overworld run tp TtlBotCaravan 0 150 -2998
+ttl caravan test start blumund dwargo probe
+ttl caravan test last at 0.3
+ttl caravan test poll
+ttl caravan expect last entities 4
+ttl caravan expect last state road
+ttl probe cleanup
+ttlbot remove TtlBotCaravan
+ttlbot remove TtlBotProbe

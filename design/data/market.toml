@@ -81,6 +81,48 @@ deck = "minecraft:spruce_planks"
 railing = "minecraft:spruce_fence"
 pillar = "minecraft:spruce_log"
 
+# Caravans and haul contracts (EP4, market/caravan.js; ECONOMY_POLITICS_DESIGN §5.5). An NPC caravan (the director event
+# `caravan`, events.toml, or `/ttl caravan start`) walks the shortest road path between two road-linked markets in `minutes`;
+# its position is a function of time, its entities (master_preset, guards x guard_preset, the pack animal `pack`) exist
+# only while a Life 2 soul is within spawn_radius. A soul within escort_radius in at least escort_deciles tenths of the road
+# is an escort. Arrival: P + arrive_p at both markets, the destination restocks, escort_pay to each escort FROM THE
+# DESTINATION COFFER (never more than it holds) and the good route roads.toml caravan.escort. Killing the master or the pack
+# animal: the dark route caravan.raid (by a Life 2 soul), the cargo to the raider, the guards turn on it, P + raid_p (< 0)
+# at both markets; killed by anything else: lost (raid_p, no route).
+[caravan]
+minutes = [45, 60]
+max_on_road = 2                # caravans on the road at once (the director waits when they are)
+poll_ticks = 40                # position, entities and escorts are updated this often
+spawn_radius = 64              # entities only while a Life 2 soul is this close (despawned 32 blocks farther out)
+escort_radius = 32
+escort_deciles = 3             # tenths of the road a soul must ride with it to count as an escort
+escort_pay = { bronze = 25 }
+arrive_p = 4
+raid_p = -6
+guards = 2
+guard_linger_seconds = 60      # after a raid the guards fight on this long, then they go
+master_preset = "ttl_client_caravan_master"   # Easy NPC presets (config/easy_npc/preset/<id>.npc.snbt)
+guard_preset = "ttl_adv_dwarf_axe"
+pack = "minecraft:mule"
+test_y = 150                   # the probe platform's floor (test routes, `ttl caravan test start ... probe`)
+cargo = [{ item = "minecraft:iron_ingot", count = [2, 6] }, { item = "minecraft:bread", count = [4, 12] }, { item = "minecraft:leather", count = [1, 4] }]
+
+# Haul contracts: a sealed trade crate bought at a keeper of market A (`/ttl caravan haul <B>`) for `value` (a sink; the
+# market's coffer keeps its shops.toml coffer_pct, as a purchase), delivered to a keeper of B within minutes_base +
+# minutes_per_100 x road distance (straight line x offroad_mult when no road joins them): B's coffer pays value x (1 + margin
+# + road_margin when road-linked + want_margin when B wants a good of A's specialities), never more than it holds; P + p at
+# both markets. One crate at a time, per_day a day.
+[caravan.haul]
+value = { bronze = 60 }
+margin = 0.15
+road_margin = 0.10
+want_margin = 0.15
+minutes_base = 20
+minutes_per_100 = 2
+offroad_mult = 1.5
+per_day = 2
+p = 1
+
 # Road haste (market/road_haste.js): a Life 2 soul standing on a road surface block inside a road corridor (a world road or
 # a chartered one, within its half width + 2) gets Speed I for `seconds`, refreshed every `ticks`.
 [road_haste]

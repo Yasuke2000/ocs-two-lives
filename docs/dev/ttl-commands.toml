@@ -681,6 +681,8 @@ does = "Nations: an FTB party that its owner founds (create and fill the party w
 subs = [
   ["treaty", "player", "Treaties (nations/treaties.js, SO-P1/I3): offer, sign, break, list; ops expect and test."],
   ["office", "player", "Nation offices (nations/offices.js, SO-S1): the list; the owner's appoint `<office> <id>` and dismiss; ops test and expect."],
+  ["envoy", "player", "Envoy missions (nations/envoy.js, SO-M1): your nation's envoy and favoured trade; `send <court>` buys the gift at the court's market and gives you the sealed letter, `present` at the court (rep, the Envoy office and one seeded draw decide); ops `test <player> reset` and `expect <player> open|standing|favoured|last`."],
+  ["recognition", "player", "Recognition by the World (nations/recognition.js, SO-P2): checks and shows your nation's standing (rank village+ and 3 canon factions Friendly or with a received envoy); ops `check` (every nation now) and `expect <player> yes|no|factions <n>`."],
   ["info", "player", "Your nation, or any nation by name: rank, value, members, land, treasury, allies, wars."],
   ["found", "player", "Found the nation of your party: the party owner, Life 2, in the overworld, with the boss stage and the charter fee."],
   ["dissolve", "player", "The owner ends the nation (the treasury is paid back; the party stays)."],
@@ -1148,8 +1150,46 @@ subs = [
   ["squad", "player", "Put `<id|all>` in squad `a` or `b`."],
   ["stance", "player", "A squad's stance (`line`, `wedge`, `guard`, `skirmish`) [a|b|all]: attribute modifiers, the same numbers in CP."],
   ["table", "player", "The War Table (also the baton, sneaking): squads, the orders, the stances, rouse and stow."],
-  ["test", "test", "`<player>` fast, slots, enlist, cycle, wipe, fake (a stowed fixture record), fall, fate, loy/lvl/post/stance/squad, baton, raw, sweep."],
-  ["expect", "test", "count, used, slots, unsustained, awake, fallen, injured, cp, cpmin, entities, st, name, tryrouse, behaviour, order, attack, armor, hp, maxhp, until, post, squad, stance, loy, lvl, xp, hpnow, sheet, tryattack."],
+  ["pair", "player", "Goblin Riders (subs/pair.js, GD-T3): `<rider> <mount>` (a named goblin, orc or lizardman and a saddled named mount) ride as one unit: one CP, one awake slot, expedition time x0.75."],
+  ["unpair", "player", "Split `<id>`'s pair."],
+  ["standing", "player", "Standing orders (subs/standing.js, GD-T13b): your orders; `<id> city <market>` or `guild [rank]` makes it work that board by itself once a day (also while you are away), `<id> clear`, `<id> menu`."],
+  ["test", "test", "`<player>` fast, slots, enlist, cycle, wipe, fake (a stowed fixture record), fall, fate, loy/lvl/post/stance/squad, baton, raw, nosaddle, sweep."],
+  ["expect", "test", "count, used, slots, unsustained, awake, fallen, injured, cp, cpmin, entities, st, name, tryrouse, behaviour, order, attack, armor, hp, maxhp, until, post, squad, stance, loy, lvl, xp, hpnow, sheet, tryattack, units, riding, paired."],
+]
+
+[exped]
+group = "nations"
+who = "player"
+does = "Expeditions (subs/expedition.js, SO-S2): send subordinates on timed jobs (scout, hunt, trade run, envoy, escort, gather, patrol) from the board; the odds are the battle engine's; pay from a market coffer into your purse."
+subs = [
+  ["status", "player", "Your nation's jobs on the road (the same as /ttl exped)."],
+  ["board", "player", "The jobs that can run now, with their hours, pay and danger."],
+  ["menu", "player", "The board as a screen for subordinate `<id>` (also the roster card's \"Send on a job\")."],
+  ["preview", "player", "`<job> <id,...>`: the win or success chance, hours, supplies and fate context, nothing committed."],
+  ["send", "player", "`<job> <id,...>`: dispatch (supplies charged, the subordinates away until the timer)."],
+  ["test", "test", "`<player>` finish `<last|n>`, hist, reset."],
+  ["expect", "test", "`<player>` open, preview, trysend, timer, last p|hours, ledger, hist."],
+]
+
+[caravan]
+group = "world"
+who = "player"
+does = "Caravans and haul contracts (market/caravan.js, EP4): caravans on the road between road-linked markets; buy a sealed trade crate at one market and deliver it to another."
+subs = [
+  ["haul", "player", "Buy a trade crate for `<market>` at a keeper (pays more on a road and for a wanted good)."],
+  ["deliver", "player", "Hand your crate to a keeper of its market within the time limit."],
+  ["start", "staff", "Send a caravan `<from> <to>` along the road now."],
+  ["test", "test", "start `<from> <to> probe` (a test route on the probe platform), `<id|last>` at/raid/arrive, poll, clear, haulreset."],
+  ["expect", "test", "`<id|last>` state, escorts, entities; count; haul `<player>`; quote `<from> <to>`."],
+]
+
+[standing]
+group = "nations"
+who = "test"
+does = "Test hooks of the standing orders (subs/standing.js, GD-T13b); players use /ttl sub standing."
+subs = [
+  ["test", "test", "`<player>` nextday, period, reset."],
+  ["expect", "test", "`<player>` count, runs, has, tryset."],
 ]
 
 [battle]

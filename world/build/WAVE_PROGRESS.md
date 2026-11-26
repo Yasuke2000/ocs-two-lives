@@ -304,3 +304,71 @@ Was 104 passed, 6 skipped, 1 failing of 111 (the intel flake, fixed since). The 
 requests, requests_a, requests_b) pass inside the full run; skipped are the same 6 (lerfing, lerfing_sea, works, tempest_pass2,
 world_landmarks, spirit_gate). `python tools/validate.py` passes (packwiz not on PATH, index freshness skipped),
 `gen_data --check` and `gen_ttl_commands --check` pass.
+
+## Wave 4a: things move along the roads, subordinates act for you (26/11/2026)
+
+Environment: as Wave 3b (own world, RCON 25576; files copied one by one into `server/` and local.sh's baseline `pack/`, then
+`/reload`; `tools/local.sh sync` not used). Test cell: the Wave 0 probe platform (x 0, y 150, z -3000; the bot at z -3008.5).
+Caravans run on a test route across the platform (x -8..8 at z -3002, `ttl caravan test start <a> <b> probe`), so no caravan
+entity enters the real world in a test. Wave 4b (GD-B4 hybrid, GD-B5 calibration, CL2 construction, GD-T2 tribes, GD-T4
+dojo) is not part of this.
+
+**No restart needed and no new startup registration.** Every Wave 4a file is a server script or data. The haul crate uses
+`ttl:trade_crate` once that Wave 3b startup item exists (it waits for the restart Wave 3b already asked for), sealed paper
+until then. **Restart pairs for the coordinator:** `expeditions_a` -> restart -> `expeditions_b`, and `caravans_a` -> restart ->
+`caravans_b` (both pass back-to-back with a `/reload` in between). Also fixed here: `world/day.js` started its poll loop in `ServerEvents.loaded`, which `/reload` does not fire, so after a
+reload the loop of the last boot kept the boot-time timer handlers and would have dropped a due `exped` timer as "no
+handler". The loop now starts on the first tick after a (re)load with a stamp (the boss.js pattern); away, report and the
+restart pairs were rerun after it.
+
+| Pkg | Status | Files | Test |
+| --- | --- | --- | --- |
+| EP4 caravans + haul contracts | **done** | `market/caravan.js` (new); `market.toml [caravan] [caravan.haul]`, `roads.toml` choices `caravan.escort` / `caravan.raid`, `events.toml` event `caravan`; gen_data `check_caravan` | `caravans.rcon`, `caravans_a/_b.rcon` ok |
+| SO-S2 expeditions | **done** | `subs/expedition.js` (new); +lines `battle/battle.js` (`planFor`, `fight`, `away`), `subs/subs.js` (state `away`), `subs/menu.js`; `design/data/expedition.toml`; `story.toml` exped line; gen_data `check_expedition` | `expeditions.rcon`, `expeditions_a/_b.rcon` ok |
+| SO-M1 + SO-P2 envoys, recognition | **done** | `nations/envoy.js`, `nations/recognition.js` (new); +lines `nations/treaties.js` (gate), `market/shop.js` (favoured band), `nations/nations.js` (info); `nations.toml [recognition] [envoy] [[envoy.court]]`; gen_data `check_recognition` | `envoys.rcon` ok |
+| GD-T3 Goblin Riders | **done** | `subs/pair.js` (new); +lines `subs/subs.js`, `battle/battle.js`, `subs/commands.js`, `subs/menu.js`; `subs.toml [pair]`; gen_data `check_pair_delegate` | `riders.rcon` ok (fixtures and live riding) |
+| GD-T13b standing orders | **done** | `subs/standing.js` (new); +lines `subs/expedition.js` (kind `request`), `subs/menu.js`, `subs/commands.js`; `requests.toml [delegate]`, `expedition.toml [[job]] request`, `battle.toml [[force]] req_cull_f..c`; gen_data `check_pair_delegate` | `standing.rcon` ok |
+
+Player-facing changes worth knowing (rows in design/decisions.md 26/11/2026, one per package):
+- Expeditions refuse a dispatch whose supplies cannot be paid (a `ttl battle` fight may still go unpaid at x0.80). An office
+  holder may take a job of its own office and keeps the office (§3.5 example 3). A subordinate on a standing order takes no
+  board job. Jobs pay coins from a market coffer only (no loot items). The away ledger's `exped` line now reads "{name}
+  returned from {place}: {what} (+{coins})".
+- Caravans set out every 8 h only while a real Life 2 soul is online (test bots do not count, as Laplace), at most 2 on the
+  road; their arrival moves both markets' prosperity (+4), a raid or a loss -6. They announce to Life 2 souls ("A caravan
+  sets out from X for Y."). Escorts are paid from the destination coffer and earn +2 reputation; raiders pay the dark route.
+- Haul contracts: 60 bronze crate, up to 84 back (road and want margins), from the destination coffer.
+- Envoys: favoured trade (one band better at the court's market) for 7 days after a received envoy; an Unfriendly envoy is
+  refused and the rumour mill hears of it. Recognition needs village rank + 3 canon factions; trade and vassal treaties now
+  need both nations recognised (trade stays disabled until EP6 anyway).
+- Riders: a pair takes one awake slot; stowing either stows both; the rider cannot be roused alone.
+- Standing orders: the city source delegates parcels only until a nation Warehouse exists (CL3); guild culls up to rank C;
+  the 15-gold request coin cap does not apply to delegated runs (Q9's 3 runs and halving cap them).
+
+Hooks left for Wave 4b and later: `TtlExped.kind(id, {fight, available, finish})` (tribes, dojo, mandate patrols add job kinds)
+and `TtlExped.listen(fn)`; `TtlPair.bannerRange` (SO-W2); `TtlRecognition.recognised` (SO-P3 council seat);
+`TtlCaravan.onRoad`, `haulQuote`, `route` (EP6 nation-market stops and dues); `TtlEnvoy.repTo` (reputation for offline souls).
+
+gen_data checks added: `check_expedition`, `check_caravan` (presets exist, routes in roads.toml, the director event),
+`check_recognition` (factions, ranks, treaty types, courts), `check_pair_delegate` (roles, a mount kind, the four cull forces
+normal). docs/dev/ttl-commands.toml: rows for `exped`, `caravan`, `standing`, `sub pair|unpair|standing`, `nation
+envoy|recognition`; ttl-commands.md regenerated (104 commands). docs/dev/data-schema.md: `ttl.exped`, roster `pair` / post
+`expedition:<job>` / st `away`, `ttl.pair.testnosaddle`, `ttl.req.orders`, `ttl.caravans`, `ttl.haul`, caravan tags, the crate,
+`ttl.envoy`, nation fields `favoured`, `envoys`, `repSnap`, `recognised`, `recogFactions`.
+
+Environment findings (Wave 4a):
+- The bash tool here refuses some heredocs (an unmatched-quote error on text with apostrophes inside `<<'EOF'`); files were
+  written with the Write tool instead.
+- A second Life 2 bot on the platform counts as an escort (TtlBotProbe) and as a stranger that blocks a rouse (X6): the live
+  rider test moves TtlBotProbe away first; the caravan test expects 2 escorts.
+- `damage <entity> <n> minecraft:player_attack by <player>` fires EntityEvents.death with `source.getPlayer()` = that player:
+  a real raid path in a test, no hook needed.
+
+After (`tools/local.sh test all`, own world, 26/11 ~11:10-11:44, 2046 s, 127 tests): **121 passed, 6 skipped, 0 failing**. Was
+112 passed, 6 skipped, 0 failing of 118 (Wave 3b). The 9 new tests (expeditions, expeditions_a, expeditions_b, caravans,
+caravans_a, caravans_b, envoys, riders, standing) pass inside the full run (the restart pairs back-to-back, without a restart
+between: the coordinator still runs each pair around a real restart); skipped are the same 6 (lerfing, lerfing_sea, works,
+tempest_pass2, world_landmarks, spirit_gate). The day.js loop change came after that run: away, report, expeditions_a ->
+reload -> expeditions_b and standing were rerun green on it. `python tools/validate.py` passes (packwiz not on PATH, index
+freshness skipped), `gen_data --check` and `gen_ttl_commands --check` pass.
+

@@ -12,7 +12,7 @@ const TtlSubMenu = {
       `CP ${cp} (${TtlBattleFormula.rank(cp, TtlSub.cfg())})${x.unsustained ? ' · UNSUSTAINED: no name slot' : ''}`,
       `State: ${x.st}${x.st === 'injured' ? ` until ${new Date(Number(x.until)).toISOString().substring(11, 16)} UTC` : ''} · post ${x.post}`,
       `Level ${x.lvl} · loyalty ${x.loy}`
-    ]
+    ].concat(x.pair ? [x.pair.as === 'mount' ? `Rides with ${x.pair.r ? x.pair.r.name : 'its rider'} (one unit)` : 'In the saddle of its mount'] : []) // GD-T3
   },
 
   open(server, player) {
@@ -38,6 +38,8 @@ const TtlSubMenu = {
     var items = [{ slot: 4, item: this.ICON[x.st] || 'minecraft:name_tag', name: x.tname || `#${x.id}`, color: '#FDC300', lore: this.lore(server, x) }]
     if (x.st === 'stowed') items.push({ slot: 20, item: 'minecraft:bell', name: 'Call to my side', color: '#2ECC71', lore: [], command: `ttl sub rouse ${x.id}` })
     if (x.st === 'awake') items.push({ slot: 20, item: 'minecraft:red_bed', name: 'Send to rest', color: '#3498DB', lore: ['Stowed until you call it'], command: `ttl sub stow ${x.id}` })
+    if (typeof TtlExped !== 'undefined' && x.st !== 'fallen' && x.st !== 'away') items.push({ slot: 22, item: 'minecraft:map', name: 'Send on a job', color: '#FDC300', lore: ['The expedition board'], command: `ttl exped menu ${x.id}` }) // SO-S2
+    if (typeof TtlStanding !== 'undefined' && x.st !== 'fallen') items.push({ slot: 31, item: 'minecraft:paper', name: 'Standing order', color: '#FDC300', lore: ['A request a day, also while you are away'], command: `ttl sub standing ${x.id} menu` }) // GD-T13b
     items.push({ slot: 24, item: 'minecraft:lead', name: 'Release', color: '#E74C3C', lore: ['It stays a Tensura subordinate but leaves your roster.', 'The name slot frees after a day.'], command: `ttl sub release ${x.id}` })
     items.push({ slot: 49, item: 'minecraft:arrow', name: 'Back', color: '#FFFFFF', lore: [], command: 'ttl sub' })
     server.runCommandSilent(`ttlmenu ${player.username} ${JSON.stringify({ title: x.tname || 'Subordinate', rows: 6, items: items })}`)

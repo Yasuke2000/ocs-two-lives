@@ -1,0 +1,114 @@
+# Envoy missions and Recognition by the World (SO-M1 + SO-P2: nations/envoy.js, nations/recognition.js, +lines
+# nations/treaties.js (trade and vassal need recognised nations), market/shop.js (favoured trade), nations/nations.js (info);
+# design/data/nations.toml [envoy] [[envoy.court]] [recognition]). A real nation on the Wave 0 probe platform: TtlBotEnvA
+# (owner) and TtlBotEnvB. A carries a letter and a gift (5 silver: a sink at Dwargo, its coffer keeps 40%) to Gazel's
+# throne; at Dwargo's keeper, Friendly (30): p = 0.5 + 0.15 = 65%, the draw 0.1: received: both members +3 Dwargon
+# reputation, the nation's Dwargon standing, favoured trade at Dwargo for 7 days, a #world-news line. A second envoy to
+# Dwargon within 7 days is refused. At Blumund, Unfriendly: refused ("rep too low"), an insult rumour. Recognition: a
+# hamlet is never recognised; a village with three canon factions (Dwargon by its envoy, Blumund and the Lizardmen by the
+# owner's Friendly standing) is ("The World recognises the nation"); the owner falls back to neutral with two of them: lost.
+# Expect in the log: "[ttl] envoy: TtlBotEnvA of TtlBotEnvoy at dwargon: friendly, p 0.65, draw 0.1 (test) -> received",
+# "[ttl] rumour envoy_insult: They say an envoy was sent away from the court of Blumund in disgrace.",
+# "[ttl] recognition: The World recognises the nation TtlBotEnvoy.", "... is no longer recognised by the World.".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotEnvA
+ttlbot spawn TtlBotEnvB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotEnvA drop
+ttl nation test TtlBotEnvB leaveparty
+ttl nation test TtlBotEnvA leaveparty
+ttl nation test TtlBotEnvA life2
+ttl nation test TtlBotEnvB life2
+ttl away test TtlBotEnvA reset
+ttl away test TtlBotEnvB reset
+ttl shop test TtlBotEnvA nokeeper
+clear TtlBotEnvA
+execute in minecraft:overworld run tp TtlBotEnvA 2 150 -2995
+execute in minecraft:overworld run tp TtlBotEnvB 3 150 -2995
+ttl as TtlBotEnvA ftbteams party create TtlBotEnvParty
+ttl as TtlBotEnvA ftbteams party invite TtlBotEnvB
+ttl as TtlBotEnvB ftbteams party join TtlBotEnvA
+ttl nation test TtlBotEnvA boss1
+ttl econ give TtlBotEnvA 5000
+ttl nation expect TtlBotEnvA try_found_TtlBotEnvoy ok
+ttl nation envoy test TtlBotEnvA reset
+clear TtlBotEnvA
+ttl rep set TtlBotEnvA dwargon 30
+ttl rep set TtlBotEnvB dwargon 0
+ttl rep set TtlBotEnvA blumund -40
+ttl rep set TtlBotEnvA lizardmen 0
+ttl market set dwargo coffer 0
+# The envoy to Dwargon: the gift bought at its market, the letter carried and presented.
+ttl econ give TtlBotEnvA 200
+ttl shop test TtlBotEnvA keeper dwargo_smith
+execute as TtlBotEnvA run ttl nation envoy send dwargon
+ttl econ expect TtlBotEnvA balance 150
+ttl market expect dwargo coffer 20
+ttl nation envoy expect TtlBotEnvA open yes
+execute as TtlBotEnvA run ttl nation envoy
+ttl battle test seed 0.1
+execute as TtlBotEnvA run ttl nation envoy present
+ttl nation envoy expect TtlBotEnvA last ok
+ttl nation envoy expect TtlBotEnvA open no
+ttl news expect world_news is received at the throne of King Gazel
+ttl rep expect TtlBotEnvA dwargon value 33
+ttl rep expect TtlBotEnvB dwargon value 3
+ttl nation envoy expect TtlBotEnvA standing dwargon yes
+ttl nation envoy expect TtlBotEnvA favoured dwargo yes
+ttl away expect TtlBotEnvB lines treaty 1
+# The same court again within 7 days: refused.
+execute as TtlBotEnvA run ttl nation envoy send dwargon
+ttl nation envoy expect TtlBotEnvA open no
+ttl econ expect TtlBotEnvA balance 150
+# Blumund, Unfriendly: the letter is presented and refused; an insult rumour, no name.
+ttl shop test TtlBotEnvA nokeeper
+ttl shop test TtlBotEnvA keeper blumund_general
+execute as TtlBotEnvA run ttl nation envoy send blumund
+ttl battle test seed 0.1
+execute as TtlBotEnvA run ttl nation envoy present
+ttl nation envoy expect TtlBotEnvA last failed
+ttl nation envoy expect TtlBotEnvA standing blumund no
+ttl rumour expect noname
+# Recognition: a hamlet is not recognised, whatever its friends.
+ttl rep set TtlBotEnvA blumund 30
+ttl rep set TtlBotEnvA lizardmen 30
+ttl nation expect TtlBotEnvA rank hamlet
+ttl nation recognition check
+ttl nation recognition expect TtlBotEnvA factions 3
+ttl nation recognition expect TtlBotEnvA no
+# A village with three canon factions is recognised.
+ttl econ give TtlBotEnvA 15500
+execute as TtlBotEnvA run ttl nation deposit gold 155
+ttl nation expect TtlBotEnvA rank village
+ttl nation recognition check
+ttl nation recognition expect TtlBotEnvA yes
+ttl news expect world_news The World recognises the nation TtlBotEnvoy
+execute as TtlBotEnvA run ttl nation recognition
+execute as TtlBotEnvA run ttl nation info
+# The owner falls back to neutral with two of them: only Dwargon (rep and envoy) stands; recognition is lost.
+ttl rep set TtlBotEnvA blumund 0
+ttl rep set TtlBotEnvA lizardmen 0
+ttl nation recognition check
+ttl nation recognition expect TtlBotEnvA factions 1
+ttl nation recognition expect TtlBotEnvA no
+ttl news expect world_news is no longer recognised by the World
+# Clean up.
+ttl shop test TtlBotEnvA nokeeper
+ttl nation envoy test TtlBotEnvA reset
+ttl rep set TtlBotEnvA dwargon 0
+ttl rep set TtlBotEnvB dwargon 0
+ttl rep set TtlBotEnvA blumund 0
+ttl rep set TtlBotEnvA lizardmen 0
+ttl market set dwargo coffer 0
+ttl away test TtlBotEnvA reset
+ttl away test TtlBotEnvB reset
+ttl nation test TtlBotEnvA drop
+ttl nation test TtlBotEnvB leaveparty
+ttl nation test TtlBotEnvA leaveparty
+clear TtlBotEnvA
+ttl probe cleanup
+ttlbot remove TtlBotEnvA
+ttlbot remove TtlBotEnvB
+ttlbot remove TtlBotProbe

@@ -5,6 +5,8 @@
 //                   /ttl sub rouse <id|all> · stow <id|all> · release <id> · enlist (the nearest named, owned entity in 6 blocks)
 //                   /ttl sub order <follow|hold|guard|protect|standdown|neutral> [a|b|all] · squad <id|all> <a|b> ·
 //                   stance <line|wedge|guard|skirmish> [a|b|all] · table [a|b|all] (the War Table; GD-B2 subs/orders.js)
+//                   /ttl sub pair <rider> <mount> · unpair <id> (Goblin Riders, GD-T3 subs/pair.js)
+//                   /ttl sub standing [<id> city <market> | guild [rank] | clear | menu] (standing orders, GD-T13b subs/standing.js)
 // Ops:              /ttl sub test <player> fast on|off       no cooldown or combat lock (test hook ttl.subs.testfast)
 //                   /ttl sub test <player> slots <n>|clear   the soul's name slots fixed (test hook ttl.subs.testslots)
 //                   /ttl sub test <player> enlist [naming]   enlist the nearest named, owned entity (32 blocks)
@@ -13,9 +15,11 @@
 //                   /ttl sub test <player> fake <name> <type> <hp> <atk> <arm> <ep> [lvl] [loy] [role]   a stowed fixture record
 //                   /ttl sub test <player> fall <id> · fate fallen|injured|clear · loy|lvl|post|stance|squad <id> <v> ·
 //                                   baton entity <tag>|block <x> <y> <z>|table · raw <id> <behaviour> · sweep   (GD-B2)
+//                   /ttl sub test <player> nosaddle on|off   a pair's mount needs no saddle (GD-T3 test hook ttl.pair.testnosaddle)
 //                   /ttl sub expect <player> count <n> | used <n> | slots <n> | unsustained <n> | awake <n> |
 //                                   cp <id|first|last> <n> [tol] | cpmin <id|first|last> <n> | entities <id|first|last> <n> | st <id|first|last> <state> |
-//                                   name <id|first|last> <name> | tryrouse <id|first|last> <ok|why>
+//                                   name <id|first|last> <name> | tryrouse <id|first|last> <ok|why> | units <n> |
+//                                   riding <id> yes|no | paired <id> rider|mount|no   (GD-T3)
 // Every expect answers "ttl: ..." when the value is wrong. A player's own refused action is told in red.
 ServerEvents.commandRegistry(event => {
   var { commands: Commands, arguments: Arguments } = event
@@ -152,8 +156,9 @@ ServerEvents.commandRegistry(event => {
       var calls = { neutral: 'setNeutral', passive: 'setPassive', aggressive: 'setAggressive', protect: 'setProtect' }
       if (!calls[a[2]]) throw 'raw <id> neutral|passive|aggressive|protect'
       TtlSubOrders.call(s, re, calls[a[2]], `{Behaviour:${['neutral', 'passive', 'aggressive', 'protect'].indexOf(a[2])}}`)
-    } else if (a[0] === 'sweep') TtlSubGuard.sweep(s)
-    else throw 'sub test <player> fast on|off | slots <n>|clear | enlist [naming] | cycle <id> <n> | wipe | fake <name> <type> <hp> <atk> <arm> <ep> [lvl] [loy] [role] | fall <id> | fate fallen|injured|clear | loy|lvl|post|stance|squad <id> <v> | baton entity <tag>|block <x> <y> <z>|table | raw <id> <behaviour> | sweep'
+    } else if (a[0] === 'nosaddle') s.persistentData.putBoolean('ttl.pair.testnosaddle', a[1] !== 'off') // GD-T3: a saddle is not checked
+    else if (a[0] === 'sweep') TtlSubGuard.sweep(s)
+    else throw 'sub test <player> fast on|off | slots <n>|clear | enlist [naming] | cycle <id> <n> | wipe | fake <name> <type> <hp> <atk> <arm> <ep> [lvl] [loy] [role] | fall <id> | fate fallen|injured|clear | loy|lvl|post|stance|squad <id> <v> | baton entity <tag>|block <x> <y> <z>|table | raw <id> <behaviour> | nosaddle on|off | sweep'
     say(ctx, `subs ${p.username}: test ${a.join(' ')} done`)
     return 1
   }
@@ -235,6 +240,17 @@ ServerEvents.commandRegistry(event => {
       got = tw ? 'refused' : 'ok'
       if (tw) console.info(`[ttl] subs: attack on ${a[1]} refused: ${tw}`)
     } else if (a[0] === 'fallen' || a[0] === 'injured') got = String(list.filter(x => x.st === a[0]).length)
+    else if (a[0] === 'units') got = String(TtlSub.forceOf(s, uuid, it => it.src === 'sub').length) // GD-T3: a pair is one unit
+    else if (a[0] === 'riding') {
+      var rx = one()
+      var re2 = TtlSub.loadedEntity(s, rx)
+      want = a[2]
+      got = re2 && re2.getVehicle() ? 'yes' : 'no'
+    } else if (a[0] === 'paired') {
+      var px = one()
+      want = a[2]
+      got = px.pair ? px.pair.as : 'no'
+    }
     else throw 'sub expect: count|used|slots|unsustained|awake|fallen|injured <n> | cp <id> <n> [tol] | entities <id> <n> | st <id> <state> | name <id> <name> | tryrouse <id> <ok|why> | behaviour <id> <0-3> | order <id> follow|hold|guard | attack|armor|hp|maxhp <id> <v> [tol] | until <id> <hours> [tol] | post|squad|stance|loy|lvl|xp|hpnow <id> <v>'
     if (ok === null) ok = got === want
     if (!ok) throw `subs ${p.username}: expected ${a.join(' ')}, got ${got}`
@@ -289,6 +305,32 @@ ServerEvents.commandRegistry(event => {
     }))))
     .then(Commands.literal('table').executes(own((ctx, p) => TtlSubOrders.table(server(ctx), p, 'all')))
       .then(Commands.argument('args', Arguments.GREEDY_STRING.create(event)).executes(own((ctx, p) => TtlSubOrders.table(server(ctx), p, words(ctx)[0])))))
+    .then(Commands.literal('pair').then(Commands.argument('args', Arguments.GREEDY_STRING.create(event)).executes(own((ctx, p) => {
+      // GD-T3 (subs/pair.js): /ttl sub pair <rider> <mount>
+      var w = words(ctx)
+      if (w.length < 2) throw 'Pair a rider and a mount: /ttl sub pair <rider> <mount>.'
+      TtlPair.pair(server(ctx), p, idOf(server(ctx), p, w[0]), idOf(server(ctx), p, w[1]))
+      return 1
+    }))))
+    .then(Commands.literal('unpair').then(Commands.argument('args', Arguments.GREEDY_STRING.create(event)).executes(own((ctx, p) => {
+      TtlPair.unpair(server(ctx), p, idOf(server(ctx), p, words(ctx)[0]))
+      return 1
+    }))))
+    .then(Commands.literal('standing').executes(own((ctx, p) => {
+      // GD-T13b (subs/standing.js): /ttl sub standing [<id> <city <market>|guild [rank]|clear|menu>]
+      TtlStanding.lines(server(ctx), p).forEach(l => p.tell(Text.of(l)))
+      return 1
+    }))
+      .then(Commands.argument('args', Arguments.GREEDY_STRING.create(event)).executes(own((ctx, p) => {
+        var w = words(ctx)
+        var s = server(ctx)
+        var list = TtlSub.list(s, TtlSub.uid(p))
+        var sid = /^\d+$/.test(w[0]) && !list.some(x => Number(x.id) === Number(w[0])) && list[Number(w[0]) - 1] ? Number(list[Number(w[0]) - 1].id) : idOf(s, p, w[0])
+        if (w[1] === 'clear') TtlStanding.clear(s, p, sid)
+        else if (w[1] === 'menu' || !w[1]) TtlStanding.menu(s, p, sid)
+        else TtlStanding.set(s, p, sid, w[1], w[2] || '')
+        return 1
+      }))))
     .then(Commands.literal('enlist').executes(own((ctx, p) => {
       var s = server(ctx)
       var e = nearestNamed(s, p, 6, false)

@@ -73,6 +73,22 @@ mount = true
 types = ["tensura:lesser_daemon", "tensura:greater_daemon", "tensura:arch_daemon", "tensura:ifrit",
          "tensura:sylphide", "tensura:undine", "tensura:war_gnome", "tensura:akash", "tensura:megalodon"]
 
+# ---- Goblin Riders (GD-T3, subs/pair.js; §4 T3) -------------------------------------------------------------------
+# `/ttl sub pair <rider> <mount>`: a rider of rider_roles and a saddled [[kind]] with mount = true of the same soul ride as
+# ONE unit of `role`: hp = mount.hp + hp_rider x rider.hp, atk = rider.atk + atk_mount x mount.atk, armour = the rider's,
+# EP = the higher, level and loyalty = the lower. Two name slots, one awake slot (the rider rides in the mount's). Live:
+# rousing the mount rouses the rider and seats it (Wave 0 probe `ride`). Expedition time x exped_time; caravan escorts
+# + escort_bonus; war banners from banner_range x the distance (SO-W2, later).
+[pair]
+rider_roles = ["infantry"]
+role = "cavalry"
+hp_rider = 0.5
+atk_mount = 0.5
+need_saddle = true
+exped_time = 0.75
+escort_bonus = 0.10
+banner_range = 2
+
 # The legion adapter (TtlSub.forceOf): a legionnaire's sheet until GD-B3 samples real ones.
 [legion]
 skeleton = { hp = 20, atk = 3, arm = 0, ep = 1000 }

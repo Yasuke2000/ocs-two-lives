@@ -219,9 +219,14 @@ if (typeof TtlEvents !== 'undefined') {
 // A test timer kind: `ttl day timer test <id> <seconds>` (the test hook of tests/ingame/away.rcon).
 TtlDay.onTimer('test', (server, t) => console.info(`[ttl] day: test timer ${t.id} fired (${JSON.stringify(t.p)})`))
 
-ServerEvents.loaded(event => {
+// The loop starts on the first tick after a (re)load: a /reload does not fire ServerEvents.loaded, and a loop of the older
+// scripts would finish timers with the older handlers (a kind added since would be dropped as "no handler"). The stamp
+// makes the older loop stop instead of doubling up.
+TtlDay.started = false
+ServerEvents.tick(event => {
+  if (TtlDay.started) return
+  TtlDay.started = true
   var server = event.server
-  // A script reload runs this again; the stamp makes the older loop stop instead of doubling up.
   var stamp = String(Date.now())
   server.persistentData.putString('ttl.day.loop', stamp)
   var alive = () => String(server.persistentData.getString('ttl.day.loop')) === stamp

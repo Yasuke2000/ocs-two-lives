@@ -825,6 +825,7 @@ const TtlNations = {
     out.push(`  wars: ${wars.join(', ') || 'none'}`)
     if (typeof TtlWar !== 'undefined') try { TtlWar.lines(server, key).forEach(l => out.push(l)) } catch (e) { console.error(`[ttl] nations: war lines failed: ${e}`) } // SO-W1
     if (typeof TtlSettle !== 'undefined') try { TtlSettle.lines(server, key).forEach(l => out.push(l)) } catch (e) { console.error(`[ttl] nations: settlement lines failed: ${e}`) } // CL1
+    if (typeof TtlRecognition !== 'undefined') try { TtlRecognition.lines(server, key).forEach(l => out.push(l)); TtlEnvoy.lines(server, key).forEach(l => out.push(l)) } catch (e) { console.error(`[ttl] nations: recognition lines failed: ${e}`) } // SO-P2, SO-M1
     return out
   },
 
