@@ -15,6 +15,7 @@ release_hours = 24         # a released subordinate's slot frees after this long
 retinue = 4                # awake per soul (GR7)
 retinue_general = 6        # with a General (SO-S1, later)
 server_awake = 40          # living subordinates awake server-wide (the legion keeps its own 60)
+garrison_live = 6          # garrison units standing at once in a live hybrid fight (GR7, battle/hybrid.js); the rest is the reserve
 area_awake = 12            # awake within area_radius blocks of the rouse spot
 area_radius = 32
 
@@ -52,6 +53,23 @@ range = 48                 # orders (command, baton, War Table) reach the soul's
 wander_radius = 20         # "guard here": Tensura's tamedWanderRadius (entity_config.toml)
 sweep_ticks = 100          # the guard sweep: Aggressive inside a domain becomes Protect, Guard and Skirmish are kept
 post_cooldown_minutes = 10 # between two post changes of one subordinate (an office is a post, GR3)
+
+# ---- Hakurou's Dojo (GD-T4: subs/dojo.js; §4 T4, X9) ----------------------------------------------------------------
+# Trainees (post `training`) take xp_day xp on every world_day (the `dojo` step), x instructor_mult with an instructor of the
+# same soul (post `instructor`, level >= instructor_min_level), x the away factor, up to [level] cap_without_rite. A soul's
+# trainee slots = per_yard_level x the levels of its nation's training yards (settle.toml building `yard`). Bouts at a yard
+# are live and safe (battle.toml [fate] safe); each logs its predicted p into ttl.battle.calib.
+[training]
+xp_day = 6
+instructor_mult = 1.5
+instructor_min_level = 5
+per_yard_level = 2
+yard = "training_yard"
+reach = 24                 # a bout starts within this many blocks of a yard of the soul's nation
+spar_seconds = 120         # both still standing after this long: a draw
+promo_level = 5            # a winner of this level that beat an equal or higher CP is ready for the Promotion rite (T11)
+disciple_bouts = 10        # a soul that watched this many bouts of its own gets the title (ER1: a title only)
+disciple_title = "Disciple of the Dojo"
 
 # Launch kinds (§3.1). Every other Tensura entity that carries a name and a permanent owner enlists as `beast_role`,
 # except the denied types (daemons, spirits, the megalodon: G13) and the legion's undead (tag ttl.legion).

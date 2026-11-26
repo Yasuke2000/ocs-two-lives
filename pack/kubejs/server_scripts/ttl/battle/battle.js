@@ -228,11 +228,11 @@ const TtlBattle = {
     var cost = Math.round(this.num(this.res().supply_per_unit_hour, 2) * a.length * hours)
     var supply = opts.supply || (opts.nosupply ? 'unpaid' : 'paid')
     var lead = !!opts.lead || this.lead(server, entries)
-    var sA = TtlBattleFormula.strength(a.map(u => u.cp), { lead: lead, ground: 1, supply: supply }, cfg)
+    var sA = TtlBattleFormula.strength(a.map(u => u.cp), { lead: lead, ground: this.num(opts.ground, 1), supply: supply }, cfg) // GD-B4: a garrison's ground
     var sB = TtlBattleFormula.strength(b.map(u => u.cp), { ground: this.num(f.ground, 1) }, cfg)
     var p = TtlBattleFormula.chance(sA, sB, cfg)
     return { ok: true, force: String(f.id), title: String(f.title), ctx: String(f.context || 'normal'), a: a, b: b, sA: sA, sB: sB, p: p, cost: cost,
-      supply: supply, lead: lead, hours: hours, stock: st.stock, owner: uuid, cpA: a.reduce((s, u) => s + u.cp, 0), cpB: b.reduce((s, u) => s + u.cp, 0) }
+      groundA: this.num(opts.ground, 1), supply: supply, lead: lead, hours: hours, stock: st.stock, owner: uuid, cpA: a.reduce((s, u) => s + u.cp, 0), cpB: b.reduce((s, u) => s + u.cp, 0) }
   },
 
   pct(p) {

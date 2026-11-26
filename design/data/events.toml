@@ -194,3 +194,17 @@ scope = "world"
 audience = "life2"
 boss_id = "charybdis"
 announce = { title = "Calamity Rising", subtitle = "{boss}", chat = "{boss} has begun roaming {region} from x {x}, z {z}.", sound = "minecraft:entity.ender_dragon.growl", color = "red", story = "{boss} is roaming {region} from x {x}, z {z}." }
+
+# The Boastful Envoy (GD-T2, tribes/tribes.js): a tribe's champion visits the nation of an online Life 2 soul (test bots do
+# not count) that has a Town Hall and demands fealty. Only that nation's online members see it; the answer is
+# `/ttl tribe envoy accept [subordinate]` (a duel) or `refuse`. canStart refuses while no soul qualifies.
+[[event]]
+id = "tribe_envoy"
+label = "A tribe's envoy"
+every = { hours = 72 }
+duration_minutes = 0
+scope = "player"
+audience = "life2"
+capped = true
+announce = { title = "An envoy", subtitle = "demands fealty", chat = "The champion of {tribe} stands before your Town Hall and demands fealty: /ttl tribe envoy accept [subordinate] or /ttl tribe envoy refuse.", story = "" }
+

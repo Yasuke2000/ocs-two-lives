@@ -2,7 +2,8 @@
 # computed from a unit's own attributes and Tensura EP; the live fight and the auto-resolve read the same sheet (GR4).
 # battle/formula.js DEFAULTS mirror [cp] (tests/test_battle_formula.py checks it); the golden vectors are §3.3 and the
 # examples of §3.5-3.6 (tests/battle_formula.js). [fate] is GD-B2's downed rule (subs/guard.js); [resolve], [samples] and
-# [[force]] are GD-B3's engine (battle/battle.js); [might] is GD-T7a (battle/might.js); [hybrid] comes with GD-B4 (Wave 4).
+# [[force]] are GD-B3's engine (battle/battle.js); [might] is GD-T7a (battle/might.js); [hybrid] is GD-B4 (battle/hybrid.js);
+# [spar] is GD-B5's calibration (battle/spar.js, tools/calibrate_cp.py).
 # Edit, then run `python tools/gen_data.py`.
 
 [cp]
@@ -75,6 +76,35 @@ loyalty = { won = 2, injured = -5, mate_fell = -10 }
 # Attack bonus of an Easy NPC archetype's main hand (enemies.toml `main`): the sheet is health, damage + this, armour, EP
 # [cp] default_ep. Same values as the item's own attack modifier (an iron axe is 9 = 1 base + 8).
 weapons = { "minecraft:iron_axe" = 8, "minecraft:iron_sword" = 5, "minecraft:stone_axe" = 8, "minecraft:bow" = 0, "tensura:iron_short_sword" = 4 }
+
+# ---- hybrid fights (GD-B4 battle/hybrid.js, §3.6) ----------------------------------------------------------------------
+# A fight against a soul's garrison: LIVE when a member of the side is within live_radius of the post at the start; a HORN
+# when a member is online but farther (horn_seconds to arrive, else AUTO); nobody online: a raid does not start. A live fight
+# CONVERTS to auto from the current hp (supplies [cp] supply_logout) when every member logs out, stays beyond leave_radius
+# for leave_seconds, the post unloads, or it runs max_seconds.
+[hybrid]
+live_radius = 64           # blocks from the post
+horn_seconds = 180         # the horn: time to arrive
+banner_radius = 48         # SO-W2 banners: a garrison is roused when an enemy enters this radius (Wave 6)
+garrison_live = 6          # garrison units standing at once (GR7; subs.toml [caps] garrison_live caps it too); the rest is the reserve
+garrison_ground = 1.10     # a garrison's GROUND (+0.10 with a Guard post, +0.20 with Walls and gate: CL4 passes its own)
+leave_radius = 96          # a live fight converts when every member is farther than this ...
+leave_seconds = 15         # ... for this long
+max_seconds = 900          # a live fight longer than this converts
+spawn_spread = 3           # blocks between units at the post
+enemy_gap = 8              # the enemy force spawns this far south of the post
+poll_ticks = 20            # the horn and live check
+log_size = 50              # fights kept in ttl.hybrid
+
+# ---- calibration spars (GD-B5 battle/spar.js, tools/calibrate_cp.py, §3.8) -------------------------------------------
+# `/ttl battle spar <A> <B> <n>` runs n real fights in the closed probe cell; each fight logs its predicted p and result into
+# ttl.battle.calib (tools/calibrate_cp.py drives the matchups and writes world/build/receipts/cp_calibration.json).
+[spar]
+cell = [0, 150, -3000]     # the glass-walled Wave 0 probe platform (open sea, off the continent): `ttl probe setup` first
+gap = 8                    # the two sides spawn this far apart
+max_seconds = 60           # both sides still standing after this long: a draw (scored 0.5)
+max_fights = 50            # n at most per command
+calib_size = 2000          # rows kept in ttl.battle.calib
 
 # Fallback sheets of Tensura types until the sample cache (ttl.battle.samples, `/ttl battle sample <type>`: 5 summoned in the
 # probe cell, read, discarded) holds a live one: base attributes and the midpoint EP read from the jar (§1.1, §3.3).
@@ -149,6 +179,14 @@ id = "caravan_raiders"
 title = "raiders on the caravan road"
 units = [{ npc = "bandit", n = 4 }]
 hours = 4
+context = "normal"
+
+# Hybrid tests (GD-B4 battle_hybrid.rcon): a pair of knight spiders (2 x CP 1,006, ground 1.05 for two) against a garrison.
+[[force]]
+id = "spider_pair"
+title = "two knight spiders"
+units = [{ type = "tensura:knight_spider", n = 2 }]
+hours = 1
 context = "normal"
 
 # Standing orders (GD-T13b, requests.toml [delegate]): a delegated guild cull of rank F, E, D or C fights one of these

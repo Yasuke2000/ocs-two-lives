@@ -1,0 +1,142 @@
+# Construction sites (CL2: settle/site.js, +lines settle/settle.js (slots, overlap, report, desk menu) and life/works.js (works
+# kind `site`); design/data/settle.toml [site] [[template]]; templates blueprints/civic/*.py -> tools/civic_bom.py ->
+# generated/civic.js). A real nation on the Wave 0 probe platform (x 0, y 150, z -3000, open sea), set up as settle.rcon:
+# TtlBotSiteA (owner) and TtlBotSiteB, chunk 0,-188 claimed, a Build Desk record at A's feet (the hook: the desk block needs
+# a restart), found (5 gold) and one step of infrastructure (100 bronze: infra 50, one slot). The live stage loop is held so
+# only the hook's stages count.
+# House, Tempest timber (house_tempest: 5 x 5 x 5, 5 layers; 70 oak planks, 12 oak logs, a door, 2 panes, 2 beds, a torch) at
+# 1 150 -3004 (box 1..5, 150..154, -3004..-3000): 1 gold from the treasury, the Site Chest at 0 150 -3003, 20 fence posts at
+# the outer corners. An empty chest stalls the first stage; filled with the exact bill, one stage lays the floor (20%); with
+# a Builder (SO-S1, roster #1 appointed) a stage lays two layers (60%, then 100%): the frame goes, the House is registered at
+# level 1 and the chest is empty. Then the upgrade to the loft (house_tempest_2: 7 layers, only what differs; its chest at
+# 6 150 -3003 because the old one still stands west), paid by the world_day path (day stages for the nation) -> level 2.
+# Refused: a village template in a hamlet (tier), a box with the platform's glass wall in it (clear), a member who is not the
+# owner (notowner), a second site while a hamlet's one site is open (sites), a CL1 registration while the site holds the only
+# slot (slots), an upgrade with no level-1 House yet (upgrade). Every placed block and drop is removed at the end.
+# Expect in the log: "[ttl] site: TtlBotSiteNation started house_tempest #1 in TtlBotSiteTown at 1 150 -3004 5 154 -3000 for
+# 100 bronze (5 layers)", "[ttl] site: #1 house_tempest of ... stalled: needs 25 oak_planks", "[ttl] site: TtlBotSiteNation
+# raises a house at TtlBotSiteTown (site #1, House (Tempest timber))".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotSiteA
+ttlbot spawn TtlBotSiteB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl settle site test TtlBotProbe hold on
+ttl settle test TtlBotSiteA wipe
+ttl nation test TtlBotSiteA drop
+ttl nation test TtlBotSiteB leaveparty
+ttl nation test TtlBotSiteA leaveparty
+ttl nation test TtlBotSiteA life2
+ttl nation test TtlBotSiteB life2
+ttl sub test TtlBotSiteA wipe
+clear TtlBotSiteA
+execute in minecraft:overworld run tp TtlBotSiteA 6 150 -2994
+execute in minecraft:overworld run tp TtlBotSiteB 5 150 -2994
+ttl as TtlBotSiteA ftbteams party create TtlBotSiteParty
+ttl as TtlBotSiteA ftbteams party invite TtlBotSiteB
+ttl as TtlBotSiteB ftbteams party join TtlBotSiteA
+ttl nation test TtlBotSiteA boss1
+ttl econ give TtlBotSiteA 5000
+ttl nation expect TtlBotSiteA try_found_TtlBotSiteNation ok
+execute as TtlBotSiteA at TtlBotSiteA run ftbchunks claim
+ttl nation expect TtlBotSiteA claims 1
+ttl econ give TtlBotSiteA 3000
+execute as TtlBotSiteA run ttl nation deposit gold 30
+ttl settle test TtlBotSiteA desk
+ttl settle expect TtlBotSiteA tryfound TtlBotSiteTown ok
+ttl settle expect TtlBotSiteA tryinfra 1 ok
+ttl settle expect TtlBotSiteA slots 1
+ttl nation expect TtlBotSiteA treasury 2400
+# Refused at once: a village template in a hamlet; a box with the glass wall in it.
+ttl settle site expect TtlBotSiteA trystart inn_tempest 1 150 -3004 tier
+ttl settle site expect TtlBotSiteA trystart house_tempest 8 150 -3004 clear
+ttl settle site expect TtlBotSiteA tryupgrade house house_tempest_2 upgrade
+ttl settle site expect TtlBotSiteB trystart house_tempest 1 150 -3004 notowner
+# The site: 1 gold, the chest, the frame; it holds the only slot (a hamlet runs one site at a time).
+ttl settle site expect TtlBotSiteA trystart house_tempest 1 150 -3004 ok
+ttl nation expect TtlBotSiteA treasury 2300
+ttl settle site expect TtlBotSiteA sites 1
+ttl settle site expect TtlBotSiteA progress last 0
+ttl settle site expect TtlBotSiteA frame last 20
+ttl settle site expect TtlBotSiteA chest last 0
+ttl settle site expect TtlBotSiteA block 0 150 -3003 minecraft:chest
+ttl settle site expect TtlBotSiteA trystart granary_tempest 7 150 -3004 sites
+ttl settle expect TtlBotSiteA tryregister house 7 150 -3004 9 152 -3001 slots
+execute as TtlBotSiteA run ttl settle site
+execute as TtlBotSiteA run ttl settle site bom last
+execute as TtlBotSiteA run ttl settle templates
+# An empty chest: the stage waits.
+ttl settle site test TtlBotSiteA stage 1
+@until 20 ttl settle site expect TtlBotSiteA stalled last yes
+ttl settle site expect TtlBotSiteA progress last 0
+# The exact bill of materials; one stage lays the floor.
+item replace block 0 150 -3003 container.0 with minecraft:oak_planks 64
+item replace block 0 150 -3003 container.1 with minecraft:oak_planks 6
+item replace block 0 150 -3003 container.2 with minecraft:oak_log 12
+item replace block 0 150 -3003 container.3 with minecraft:oak_door 1
+item replace block 0 150 -3003 container.4 with minecraft:glass_pane 2
+item replace block 0 150 -3003 container.5 with minecraft:brown_bed 1
+item replace block 0 150 -3003 container.6 with minecraft:green_bed 1
+item replace block 0 150 -3003 container.7 with minecraft:torch 1
+ttl settle site expect TtlBotSiteA chest last 88
+ttl settle site test TtlBotSiteA stage 1
+@until 20 ttl settle site expect TtlBotSiteA progress last 20
+ttl settle site expect TtlBotSiteA stalled last no
+ttl settle site expect TtlBotSiteA chest last 63
+ttl settle site expect TtlBotSiteA block 1 150 -3004 minecraft:oak_planks
+# A Builder doubles the layers of a stage.
+ttl sub test TtlBotSiteA fake Geldo tensura:goblin 20 3 2 1200 1 60 infantry
+ttl nation office test TtlBotSiteA appoint builder TtlBotSiteA first
+ttl nation office expect TtlBotSiteA counts builder yes
+ttl settle site test TtlBotSiteA stage 1
+@until 20 ttl settle site expect TtlBotSiteA progress last 60
+ttl settle site test TtlBotSiteA stage 1
+@until 20 ttl settle site expect TtlBotSiteA progress last 100
+# Finished: registered at level 1, the frame gone, every item used.
+@until 10 ttl settle expect TtlBotSiteA building house 1
+ttl settle site expect TtlBotSiteA level house 1
+ttl settle site expect TtlBotSiteA sites 0
+ttl settle site expect TtlBotSiteA frame last 0
+ttl settle site expect TtlBotSiteA chest last 0
+ttl settle site expect TtlBotSiteA block 2 151 -3002 minecraft:brown_bed
+ttl settle site expect TtlBotSiteA block 3 151 -3000 minecraft:oak_door
+ttl settle site expect TtlBotSiteA block 1 154 -3004 minecraft:oak_slab
+# The upgrade: the loft on the same box, no new slot, only what differs (its own chest east of the box).
+ttl settle site expect TtlBotSiteA tryupgrade house house_tempest_2 ok
+ttl nation expect TtlBotSiteA treasury 2200
+ttl settle site expect TtlBotSiteA frame last 32
+ttl settle site expect TtlBotSiteA block 6 150 -3003 minecraft:chest
+item replace block 6 150 -3003 container.0 with minecraft:oak_planks 59
+item replace block 6 150 -3003 container.1 with minecraft:oak_log 8
+item replace block 6 150 -3003 container.2 with minecraft:ladder 4
+item replace block 6 150 -3003 container.3 with minecraft:glass_pane 2
+item replace block 6 150 -3003 container.4 with minecraft:brown_bed 1
+item replace block 6 150 -3003 container.5 with minecraft:green_bed 1
+ttl settle site test TtlBotSiteA day
+@until 30 ttl settle site expect TtlBotSiteA progress last 100
+@until 10 ttl settle site expect TtlBotSiteA level house 2
+ttl settle expect TtlBotSiteA buildings 1
+ttl settle site expect TtlBotSiteA chest last 0
+ttl settle site expect TtlBotSiteA frame last 0
+ttl settle site expect TtlBotSiteA block 1 154 -3004 minecraft:oak_planks
+ttl settle site expect TtlBotSiteA block 1 157 -3004 minecraft:oak_slab
+ttl settle site expect TtlBotSiteA block 4 151 -3001 minecraft:ladder
+execute as TtlBotSiteA run ttl settle
+# Clean up: the building, both chests, any frame post, every drop.
+fill 0 150 -3005 6 157 -2999 minecraft:air
+kill @e[type=minecraft:item,x=-11,y=148,z=-3011,dx=22,dy=12,dz=22]
+ttl settle site expect TtlBotSiteA block 1 150 -3004 minecraft:air
+ttl settle site expect TtlBotSiteA block 0 150 -3003 minecraft:air
+ttl settle site test TtlBotProbe hold off
+ttl sub test TtlBotSiteA wipe
+ttl settle test TtlBotSiteA wipe
+execute as TtlBotSiteA at TtlBotSiteA run ftbchunks unclaim
+ttl nation test TtlBotSiteA drop
+ttl nation test TtlBotSiteB leaveparty
+ttl nation test TtlBotSiteA leaveparty
+clear TtlBotSiteA
+ttl probe cleanup
+ttlbot remove TtlBotSiteA
+ttlbot remove TtlBotSiteB
+ttlbot remove TtlBotProbe

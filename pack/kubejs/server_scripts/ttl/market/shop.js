@@ -281,6 +281,7 @@ const TtlShop = {
       }
     }
     var mult = this.spec(market, good) * (1 + (0.4 * (100 - p)) / 100) * demand * band * tariff * event
+    if (typeof TtlTribes !== 'undefined' && String(good.kind || '') === 'intel') mult *= TtlTribes.intelMult(server, player) // GD-T2: a tribe's scouts contract
     var clamp = s.clamp || [0.5, 3.0]
     mult = Math.max(Number(clamp[0]), Math.min(Number(clamp[1]), mult))
     return Math.max(1, Math.round(base * this.rareMult(shop, good) * mult))

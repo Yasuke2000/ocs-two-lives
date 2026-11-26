@@ -1426,6 +1426,18 @@ const TtlData = {
       },
       {
         "context": "normal",
+        "hours": 1,
+        "id": "spider_pair",
+        "title": "two knight spiders",
+        "units": [
+          {
+            "n": 2,
+            "type": "tensura:knight_spider"
+          }
+        ]
+      },
+      {
+        "context": "normal",
         "hours": 2,
         "id": "req_cull_f",
         "title": "a rank F cull",
@@ -1473,6 +1485,20 @@ const TtlData = {
         ]
       }
     ],
+    "hybrid": {
+      "banner_radius": 48,
+      "enemy_gap": 8,
+      "garrison_ground": 1.1,
+      "garrison_live": 6,
+      "horn_seconds": 180,
+      "leave_radius": 96,
+      "leave_seconds": 15,
+      "live_radius": 64,
+      "log_size": 50,
+      "max_seconds": 900,
+      "poll_ticks": 20,
+      "spawn_spread": 3
+    },
     "might": {
       "class_top": "Calamity",
       "classes": [
@@ -1555,6 +1581,17 @@ const TtlData = {
         "ep": 85000,
         "hp": 200
       }
+    },
+    "spar": {
+      "calib_size": 2000,
+      "cell": [
+        0,
+        150,
+        -3000
+      ],
+      "gap": 8,
+      "max_fights": 50,
+      "max_seconds": 60
     }
   },
   "bosses": {
@@ -5438,6 +5475,23 @@ const TtlData = {
         "id": "calamity_rising",
         "label": "Calamity Rising",
         "scope": "world"
+      },
+      {
+        "announce": {
+          "chat": "The champion of {tribe} stands before your Town Hall and demands fealty: /ttl tribe envoy accept [subordinate] or /ttl tribe envoy refuse.",
+          "story": "",
+          "subtitle": "demands fealty",
+          "title": "An envoy"
+        },
+        "audience": "life2",
+        "capped": true,
+        "duration_minutes": 0,
+        "every": {
+          "hours": 72
+        },
+        "id": "tribe_envoy",
+        "label": "A tribe's envoy",
+        "scope": "player"
       }
     ],
     "favor": {
@@ -8660,6 +8714,38 @@ const TtlData = {
         "shop": "englassia_books",
         "skin": "PROFESSOR_01",
         "texture": ""
+      },
+      {
+        "description": "The elder of a goblin tribe of the Jura forest.",
+        "id": "tribe_chief_goblin",
+        "name": "Goblin chief",
+        "name_color": "#7DAA4A",
+        "statue": "tensura:goblin",
+        "talk": "tribe_chief_goblin"
+      },
+      {
+        "description": "The leader of a direwolf pack of the Jura forest.",
+        "id": "tribe_chief_direwolf",
+        "name": "Pack leader",
+        "name_color": "#5D6D7E",
+        "statue": "tensura:direwolf",
+        "talk": "tribe_chief_direwolf"
+      },
+      {
+        "description": "The headman of the lizardmen's stilt village on Lake Siss (no late canon names).",
+        "id": "tribe_chief_lizardman",
+        "name": "Lizardman headman",
+        "name_color": "#1E8449",
+        "statue": "tensura:lizardman",
+        "talk": "tribe_chief_lizardman"
+      },
+      {
+        "description": "The eldest of the orc survivors who stayed after the Orc War.",
+        "id": "tribe_chief_orc",
+        "name": "Orc elder",
+        "name_color": "#A04000",
+        "statue": "tensura:orc",
+        "talk": "tribe_chief_orc"
       }
     ],
     "settings": {
@@ -10079,6 +10165,139 @@ const TtlData = {
             "z": 52
           }
         ]
+      },
+      {
+        "anchor": "shizu_spawn",
+        "id": "tribe_hamlet_goblins",
+        "radius": 130,
+        "road": [
+          -320,
+          73,
+          -127
+        ],
+        "spot": [
+          {
+            "facing": "south",
+            "ground_y": 72,
+            "id": "chief",
+            "ref": "hamlet_goblins",
+            "role": "tribe",
+            "x": -321,
+            "y": 73,
+            "yaw": 0,
+            "z": -139
+          },
+          {
+            "id": "riverbend",
+            "pending": "no goblin village built for this tribe yet (a camp build needs the owner's approval)",
+            "ref": "riverbend_goblins",
+            "role": "tribe"
+          },
+          {
+            "id": "stoneford",
+            "pending": "no goblin village built for this tribe yet (a camp build needs the owner's approval)",
+            "ref": "stoneford_goblins",
+            "role": "tribe"
+          },
+          {
+            "id": "thornwood",
+            "pending": "no goblin village built for this tribe yet (a camp build needs the owner's approval)",
+            "ref": "thornwood_goblins",
+            "role": "tribe"
+          }
+        ]
+      },
+      {
+        "anchor": "ogre_village_ruin",
+        "id": "tribe_east_hills_pack",
+        "radius": 120,
+        "road": [
+          418,
+          80,
+          380
+        ],
+        "spot": [
+          {
+            "facing": "west",
+            "ground_y": 81,
+            "id": "den",
+            "ref": "east_hills_pack",
+            "role": "tribe",
+            "x": 420,
+            "y": 82,
+            "yaw": 90,
+            "z": 379
+          }
+        ]
+      },
+      {
+        "anchor": "rookie_camp",
+        "id": "tribe_north_wood_pack",
+        "radius": 120,
+        "road": [
+          -212,
+          68,
+          -620
+        ],
+        "spot": [
+          {
+            "facing": "south",
+            "ground_y": 69,
+            "id": "den",
+            "ref": "north_wood_pack",
+            "role": "tribe",
+            "x": -210,
+            "y": 70,
+            "yaw": 0,
+            "z": -620
+          }
+        ]
+      },
+      {
+        "anchor": "lizardmen_village",
+        "id": "tribe_siss_lizardmen",
+        "radius": 60,
+        "road": [
+          1122,
+          66,
+          255
+        ],
+        "spot": [
+          {
+            "facing": "south",
+            "ground_y": 66,
+            "id": "chief",
+            "ref": "siss_lizardmen",
+            "role": "tribe",
+            "x": 1095,
+            "y": 67,
+            "yaw": 0,
+            "z": 268
+          }
+        ]
+      },
+      {
+        "anchor": "orc_camp",
+        "id": "tribe_bivouac_orcs",
+        "radius": 40,
+        "road": [
+          1740,
+          68,
+          560
+        ],
+        "spot": [
+          {
+            "facing": "south",
+            "ground_y": 68,
+            "id": "chief",
+            "ref": "bivouac_orcs",
+            "role": "tribe",
+            "x": 1749,
+            "y": 69,
+            "yaw": 0,
+            "z": 551
+          }
+        ]
       }
     ]
   },
@@ -10684,6 +10903,33 @@ const TtlData = {
         "title": "Guard post"
       },
       {
+        "entities": [
+          {
+            "min": 2,
+            "type": "minecraft:armor_stand",
+            "what": "armour stands"
+          }
+        ],
+        "id": "training_yard",
+        "min_size": [
+          9,
+          1,
+          9
+        ],
+        "needs": [
+          {
+            "match": [
+              "*_fence",
+              "*_fence_gate"
+            ],
+            "min": 28,
+            "what": "a fence ring"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "Training yard"
+      },
+      {
         "amenity": true,
         "id": "shrine",
         "needs": [
@@ -10752,7 +10998,91 @@ const TtlData = {
       "name_min": 3,
       "radius": 64,
       "value_per_infra": 0.1
-    }
+    },
+    "site": {
+      "builder_factor": 2,
+      "clear": [
+        "minecraft:air",
+        "minecraft:cave_air",
+        "minecraft:short_grass",
+        "minecraft:tall_grass",
+        "minecraft:fern",
+        "minecraft:large_fern",
+        "minecraft:snow",
+        "minecraft:dead_bush",
+        "*_flower",
+        "minecraft:dandelion",
+        "minecraft:poppy"
+      ],
+      "day_stages": 12,
+      "layers_per_stage": 1,
+      "max_sites": {
+        "city": 4,
+        "hamlet": 1,
+        "kingdom": 5,
+        "town": 3,
+        "village": 2
+      },
+      "preview_seconds": 30,
+      "stage_minutes": 5
+    },
+    "template": [
+      {
+        "blueprint": "house_tempest",
+        "building": "house",
+        "cost": {
+          "gold": 1
+        },
+        "id": "house_tempest",
+        "level": 1,
+        "style": "tempest",
+        "title": "House (Tempest timber)"
+      },
+      {
+        "blueprint": "house_dwarven",
+        "building": "house",
+        "cost": {
+          "gold": 1
+        },
+        "id": "house_dwarven",
+        "level": 1,
+        "style": "dwarven",
+        "title": "House (dwarven stone)"
+      },
+      {
+        "blueprint": "house_tempest_2",
+        "building": "house",
+        "cost": {
+          "gold": 1
+        },
+        "id": "house_tempest_2",
+        "level": 2,
+        "style": "tempest",
+        "title": "House with a loft (Tempest timber)"
+      },
+      {
+        "blueprint": "granary_tempest",
+        "building": "granary",
+        "cost": {
+          "gold": 2
+        },
+        "id": "granary_tempest",
+        "level": 1,
+        "style": "tempest",
+        "title": "Granary (Tempest timber)"
+      },
+      {
+        "blueprint": "inn_tempest",
+        "building": "inn",
+        "cost": {
+          "gold": 8
+        },
+        "id": "inn_tempest",
+        "level": 1,
+        "style": "tempest",
+        "title": "Inn (Tempest timber)"
+      }
+    ]
   },
   "shops": {
     "category": [
@@ -12981,6 +13311,10 @@ const TtlData = {
         {
           "kind": "site",
           "text": "{place}: {what}"
+        },
+        {
+          "kind": "tribe",
+          "text": "{name}: {what}"
         }
       ]
     },
@@ -13698,6 +14032,50 @@ const TtlData = {
             "text": "She curtsies, which does not mean she is on your side. Falmuth's otherworlders are loyal to the crown that feeds them."
           }
         ]
+      },
+      {
+        "color": "green",
+        "id": "tribe_chief_goblin",
+        "name": "Goblin chief",
+        "talk": [
+          {
+            "act": 1,
+            "text": "The old goblin leans on his staff and squints at you. Food is short and the wolves are bold this year. A strong neighbour would be welcome, if the neighbour is kind."
+          }
+        ]
+      },
+      {
+        "color": "gray",
+        "id": "tribe_chief_direwolf",
+        "name": "Pack leader",
+        "talk": [
+          {
+            "act": 1,
+            "text": "The great wolf does not growl. It watches you, then the meat at your belt, then you again. A pack follows the strong and the generous."
+          }
+        ]
+      },
+      {
+        "color": "dark_green",
+        "id": "tribe_chief_lizardman",
+        "name": "Lizardman headman",
+        "talk": [
+          {
+            "act": 1,
+            "text": "The headman's tongue flicks. The marsh feeds us, but the forest is restless and the horde is said to be hungry. Speak, outsider, and speak plainly."
+          }
+        ]
+      },
+      {
+        "color": "gold",
+        "id": "tribe_chief_orc",
+        "name": "Orc elder",
+        "talk": [
+          {
+            "act": 1,
+            "text": "The old orc bows his head. We ate until there was nothing left, and then we marched. Now we only ask for work and bread, and a name to carry."
+          }
+        ]
       }
     ],
     "oath": {
@@ -13766,6 +14144,7 @@ const TtlData = {
       "area_awake": 12,
       "area_radius": 32,
       "base_slots": 3,
+      "garrison_live": 6,
       "rank_slots": {
         "city": 5,
         "hamlet": 1,
@@ -13957,6 +14336,18 @@ const TtlData = {
       "idle_radius": 96,
       "offline_minutes": 5,
       "poll_ticks": 200
+    },
+    "training": {
+      "disciple_bouts": 10,
+      "disciple_title": "Disciple of the Dojo",
+      "instructor_min_level": 5,
+      "instructor_mult": 1.5,
+      "per_yard_level": 2,
+      "promo_level": 5,
+      "reach": 24,
+      "spar_seconds": 120,
+      "xp_day": 6,
+      "yard": "training_yard"
     }
   },
   "trials": {
@@ -14142,6 +14533,196 @@ const TtlData = {
       "nemesis_health": 60
     }
   },
+  "tribes": {
+    "contract": {
+      "food_by_kind": {
+        "direwolf": {
+          "minecraft:cooked_mutton": 8
+        },
+        "lizardman": {
+          "minecraft:cooked_salmon": 8
+        },
+        "orc": {
+          "minecraft:baked_potato": 12
+        }
+      },
+      "food_items": {
+        "minecraft:cooked_beef": 8
+      },
+      "guards": 1,
+      "kinds": [
+        "food",
+        "guards",
+        "scouts"
+      ],
+      "larder_max": 64,
+      "scout_mult": 0.9
+    },
+    "duel": {
+      "champion_loy": 60,
+      "champion_lvl": 3,
+      "win": 15
+    },
+    "envoy": {
+      "answer_minutes": 10,
+      "lose_loyalty": -3,
+      "refuse": -10,
+      "win": 25
+    },
+    "gift": {
+      "direwolf": {
+        "minecraft:beef": 3,
+        "minecraft:bone": 1,
+        "minecraft:chicken": 2,
+        "minecraft:cooked_beef": 2,
+        "minecraft:mutton": 3,
+        "minecraft:porkchop": 3,
+        "minecraft:rabbit": 2
+      },
+      "famine_mult": 2,
+      "goblin": {
+        "minecraft:apple": 1,
+        "minecraft:baked_potato": 1,
+        "minecraft:bread": 2,
+        "minecraft:cooked_beef": 3,
+        "minecraft:cooked_chicken": 2,
+        "minecraft:cooked_mutton": 3,
+        "minecraft:cooked_porkchop": 3,
+        "minecraft:sweet_berries": 1
+      },
+      "lizardman": {
+        "minecraft:bread": 1,
+        "minecraft:cod": 2,
+        "minecraft:cooked_cod": 2,
+        "minecraft:cooked_salmon": 3,
+        "minecraft:salmon": 3
+      },
+      "max_items": 16,
+      "max_per_gift": 20,
+      "orc": {
+        "minecraft:baked_potato": 2,
+        "minecraft:bread": 3,
+        "minecraft:carrot": 1,
+        "minecraft:cooked_beef": 3,
+        "minecraft:cooked_porkchop": 3,
+        "minecraft:potato": 1,
+        "minecraft:wheat": 1
+      }
+    },
+    "petition": {
+      "every_days": 7,
+      "hours": 48,
+      "residents_per_worker": 5,
+      "two_at": 80
+    },
+    "tribe": [
+      {
+        "chief": "tribe_chief_goblin",
+        "faction": "",
+        "id": "hamlet_goblins",
+        "kind": "goblin",
+        "milestone": "",
+        "size": 24,
+        "title": "the goblins of the forest hamlet",
+        "type": "tensura:goblin"
+      },
+      {
+        "chief": "tribe_chief_goblin",
+        "faction": "",
+        "id": "riverbend_goblins",
+        "kind": "goblin",
+        "milestone": "",
+        "size": 18,
+        "title": "the goblins of the river bend",
+        "type": "tensura:goblin"
+      },
+      {
+        "chief": "tribe_chief_goblin",
+        "faction": "",
+        "id": "stoneford_goblins",
+        "kind": "goblin",
+        "milestone": "",
+        "size": 20,
+        "title": "the goblins of the stone ford",
+        "type": "tensura:goblin"
+      },
+      {
+        "chief": "tribe_chief_goblin",
+        "faction": "",
+        "id": "thornwood_goblins",
+        "kind": "goblin",
+        "milestone": "",
+        "size": 15,
+        "title": "the goblins of the thornwood",
+        "type": "tensura:goblin"
+      },
+      {
+        "chief": "tribe_chief_direwolf",
+        "faction": "",
+        "id": "east_hills_pack",
+        "kind": "direwolf",
+        "milestone": "",
+        "size": 12,
+        "title": "the direwolf pack of the eastern hills",
+        "type": "tensura:direwolf"
+      },
+      {
+        "chief": "tribe_chief_direwolf",
+        "faction": "",
+        "id": "north_wood_pack",
+        "kind": "direwolf",
+        "milestone": "",
+        "size": 10,
+        "title": "the direwolf pack of the northern wood",
+        "type": "tensura:direwolf"
+      },
+      {
+        "chief": "tribe_chief_lizardman",
+        "faction": "lizardmen",
+        "id": "siss_lizardmen",
+        "kind": "lizardman",
+        "milestone": "lizard_pact",
+        "size": 40,
+        "title": "the lizardmen of the Siss stilt village",
+        "type": "tensura:lizardman"
+      },
+      {
+        "chief": "tribe_chief_orc",
+        "faction": "orc_horde",
+        "id": "bivouac_orcs",
+        "kind": "orc",
+        "milestone": "tempest_town",
+        "size": 30,
+        "title": "the orc survivors at the old bivouac",
+        "type": "tensura:orc"
+      },
+      {
+        "chief": "tribe_chief_goblin",
+        "faction": "",
+        "id": "test_goblins",
+        "kind": "goblin",
+        "milestone": "",
+        "size": 8,
+        "test": true,
+        "title": "the test goblins",
+        "type": "tensura:goblin"
+      }
+    ],
+    "tribes": {
+      "attitude_max": 100,
+      "attitude_min": -100,
+      "chief_check_ticks": 400,
+      "court_margin": 10,
+      "housing_min": 2,
+      "leave_attitude": -30,
+      "protect_at": 50,
+      "reach": 6,
+      "rep_cap": 3,
+      "rep_per_attitude": 5,
+      "unfed_days": 14,
+      "week_days": 7
+    }
+  },
   "world": {
     "balance": {
       "decay_per_week": 2,
@@ -14218,6 +14799,15 @@ const TtlData = {
           "kills": {
             "horde_band": 1
           }
+        }
+      },
+      {
+        "effects": {
+          "story": "The lizardmen of Lake Siss send word through the forest: against the horde, they will treat with outsiders."
+        },
+        "id": "lizard_pact",
+        "when": {
+          "milestone": "horde_seen"
         }
       },
       {

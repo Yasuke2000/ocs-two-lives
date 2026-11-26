@@ -64,6 +64,7 @@ const TtlSubGuard = {
 
   // The fate context of a killing blow on subordinate e by attacker (may be null).
   context(server, e, attacker) {
+    if (typeof TtlDojo !== 'undefined' && TtlDojo.sparring(e)) return 'safe' // GD-T4: a dojo bout
     try {
       if (typeof TtlLegion !== 'undefined' && TtlLegion.inArena(server, e)) return 'safe'
     } catch (err) {

@@ -32,6 +32,7 @@ const TtlWorks = {
     if (typeof TtlForests !== 'undefined') out.forest = TtlForests
     if (typeof TtlWorldFixes !== 'undefined') out.fix = TtlWorldFixes
     if (typeof TtlRoadCharter !== 'undefined') out.charter = TtlRoadCharter // EP3: chartered roads (life/road_charter.js)
+    if (typeof TtlSite !== 'undefined') out.site = TtlSite // CL2: construction sites (settle/site.js)
     return out
   },
   queue: [],

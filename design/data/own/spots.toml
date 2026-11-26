@@ -788,3 +788,111 @@ ground_y = 69
 z = 52
 facing = "west"
 note = "inside the rest shelter (its `surface` spot put the Outcast on the shelter's roof on the own world)"
+
+# --- Tribes of the Jura (GD-T2, tribes/tribes.js, design/data/tribes.toml): where each tribe's chief stands (role `tribe`,
+# ref = the tribe id). Live survey 27/11 through the bridge. The chief is a tame NoAI statue of the tribe's own Tensura
+# entity; a tribe with a milestone gate shows no chief before it (the lizardmen village and the orc bivouac keep their
+# receipts' "no NPCs" for the E10 era: lizard_pact, act 3). A tribe without a fitting build stays pending (dormant): no
+# camp is built for a tribe without the owner's approval.
+[[site]]
+id = "tribe_hamlet_goblins"
+anchor = "shizu_spawn"
+radius = 130
+road = [-320, 73, -127]
+source = "receipt extra_goblin_hamlet.json + live survey 27/11"
+
+[[site.spot]]
+id = "chief"
+role = "tribe"
+ref = "hamlet_goblins"
+x = -321
+ground_y = 72
+z = -139
+facing = "south"
+note = "the goblin hamlet's centre, on the dirt path beside the middle (box -332..-307, -153..-127)"
+
+[[site.spot]]
+id = "riverbend"
+role = "tribe"
+ref = "riverbend_goblins"
+pending = "no goblin village built for this tribe yet (a camp build needs the owner's approval)"
+
+[[site.spot]]
+id = "stoneford"
+role = "tribe"
+ref = "stoneford_goblins"
+pending = "no goblin village built for this tribe yet (a camp build needs the owner's approval)"
+
+[[site.spot]]
+id = "thornwood"
+role = "tribe"
+ref = "thornwood_goblins"
+pending = "no goblin village built for this tribe yet (a camp build needs the owner's approval)"
+
+[[site]]
+id = "tribe_east_hills_pack"
+anchor = "ogre_village_ruin"
+radius = 120
+road = [418, 80, 380]
+source = "live survey 27/11 (open forest between Treyni's grove and the north-eastern hills)"
+
+[[site.spot]]
+id = "den"
+role = "tribe"
+ref = "east_hills_pack"
+x = 420
+ground_y = 81
+z = 379
+facing = "west"
+note = "a grass knoll in the eastern forest; wolves need no build"
+
+[[site]]
+id = "tribe_north_wood_pack"
+anchor = "rookie_camp"
+radius = 120
+road = [-212, 68, -620]
+source = "live survey 27/11 (the wood north-west of the rookie camp)"
+
+[[site.spot]]
+id = "den"
+role = "tribe"
+ref = "north_wood_pack"
+x = -210
+ground_y = 69
+z = -620
+facing = "south"
+note = "a clearing in the northern wood; wolves need no build"
+
+[[site]]
+id = "tribe_siss_lizardmen"
+anchor = "lizardmen_village"
+radius = 60
+road = [1122, 66, 255]
+source = "receipt lizardmen_village.json + live survey 27/11"
+
+[[site.spot]]
+id = "chief"
+role = "tribe"
+ref = "siss_lizardmen"
+x = 1095
+ground_y = 66
+z = 268
+facing = "south"
+note = "the central meeting platform of the stilt village (oak deck y 66); the boardwalk (1122, 66, 255) leads to it from the shore"
+
+[[site]]
+id = "tribe_bivouac_orcs"
+anchor = "orc_camp"
+radius = 40
+road = [1740, 68, 560]
+source = "receipt orc_camp.json + live survey 27/11"
+
+[[site.spot]]
+id = "chief"
+role = "tribe"
+ref = "bivouac_orcs"
+x = 1749
+ground_y = 68
+z = 551
+facing = "south"
+note = "the trampled middle of the old bivouac, beside the cold fire rings"

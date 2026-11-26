@@ -372,3 +372,70 @@ tempest_pass2, world_landmarks, spirit_gate). The day.js loop change came after 
 reload -> expeditions_b and standing were rerun green on it. `python tools/validate.py` passes (packwiz not on PATH, index
 freshness skipped), `gen_data --check` and `gen_ttl_commands --check` pass.
 
+
+## Wave 4b: the horn sounds, towns rise, tribes swear, the dojo trains (26/11/2026)
+
+Environment: as Wave 4a (own world, RCON 25576; files copied one by one into `server/` and local.sh's baseline `pack/`, then
+`/reload`; `tools/local.sh sync` not used). CL2 and GD-T2 were built by two forked agents in parallel with GD-B4, GD-B5 and
+GD-T4 (same worktree and server, reloads only while the lock was free). Test cell: the Wave 0 probe platform for every new test.
+
+**No restart needed and no new startup registration**: every Wave 4b file is a server script, data or a tool. **Restart pairs
+for the coordinator:** `hybrid_a` -> restart -> `hybrid_b` and `tribes_a` -> restart -> `tribes_b` (both pass with a `/reload`
+in between). **No world build awaits approval:** tribes run on registered spots alone; no camp program was prepared.
+
+| Pkg | Status | Files | Test |
+| --- | --- | --- | --- |
+| GD-B4 hybrid | **done** (Wave 4 exit met) | `battle/hybrid.js` (new: TtlHybrid start/horn/live/auto/convert, garrison rouse at the post, reserve, `/ttl battle horn`, ops `/ttl battle hybrid start|list|test|expect`); +line `battle/battle.js` (`planFor` takes the garrison's ground); `battle.toml [hybrid]`, force `spider_pair`; `subs.toml [caps] garrison_live`; gen_data `check_battle` [hybrid] | `battle_hybrid.rcon` ok; `hybrid_a` -> reload -> `hybrid_b` ok |
+| GD-B5 calibration | **tool + spar done, receipt partial** (below) | `battle/spar.js` (new: `/ttl battle spar`, the ttl.battle.calib ring), `tools/calibrate_cp.py` (new); `battle.toml [spar]`; gen_data `check_battle` [spar]; receipt `world/build/receipts/cp_calibration.json` | `spar.rcon` ok |
+| CL2 construction sites (fork) | **done** | `settle/site.js` (new: TtlSite, works kind `site`, `/ttl settle templates`, `/ttl settle site ...`), `tools/civic_bom.py` -> `generated/civic.js` (TtlCivic, also rendered by gen_data) + `data/ttl/structure/civic/*.nbt`, `blueprints/civic/*.py` (house_tempest, house_dwarven, house_tempest_2, granary_tempest, inn_tempest); +lines `settle/settle.js` (slots, overlap, report, desk menu), `life/works.js` (kind), `tools/validate.py`; `settle.toml [site] [[template]]`; gen_data `check_site` | `construction.rcon` ok (2 runs green) |
+| GD-T2 Tribes (fork) | **done** (3 goblin tribes pending a village) | `tribes/tribes.js`, `tribes/commands.js` (new); +lines `story/cast.js` (chief click), `market/shop.js` (scouts on intel), `life/own_spots.js` (`TtlOwnSpots.tribe`, mark kind `tribe`); `design/data/tribes.toml` (new), `npcs.toml` 4 chief statue kinds, `story.toml` 4 chief greetings + `[[away.line]] tribe`, `events.toml` `tribe_envoy`, `world.toml` milestone `lizard_pact`, `own/spots.toml` 5 tribe sites (role `tribe`); gen_data `check_tribes`, OWN_ROLES `tribe` | `tribes.rcon` ok; `tribes_a` -> reload -> `tribes_b` ok |
+| GD-T4 Dojo | **done** | `subs/dojo.js` (new: training post, instructor, the `dojo` world_day step order 15, live safe bouts, promotion flag, the disciple title, `/ttl dojo ...`); +line `subs/guard.js` (a bout fighter's blow is context safe), +lines `settle/settle.js` (a type's `min_size` and `entities` needs); `subs.toml [training]`, `settle.toml` building `training_yard`; gen_data `check_subs` [training], `check_settle` (min_size, entities) | `dojo.rcon` ok |
+
+Wave 4 exit: a horn fight goes live when the bot arrives and auto when it does not, with the predicted odds
+(`battle_hybrid.rcon`: horn 43% -> auto battle at 43%; horn 47% -> bot teleported in -> live, 6 garrison entities, 1 in
+reserve -> `ttlbot remove` -> converted at 51% from hpNow, supplies x0.90).
+
+**GD-B5 calibration result (honest): partial and NOT within target.** `tools/calibrate_cp.py --fights 10 --limit-minutes 55`
+ran 190 live fights in 19 of the 20 matchups (10 each instead of 30: a live fight takes 10-60 s here, ~25 s on average, so the
+full 600 fights would take about 4 h; the time limit stopped before matchup 20). Receipt `world/build/receipts/cp_calibration.json`
+(`"partial": true`, `"knobs_changed": false`): **MAE 35.6 points, max 69.6** (target 8 / 15). The best grid refit (aura_exp 0.40,
+coh_step 0, p_exp 4, beast 1.4, infantry 0.9) still has MAE 22.6, max 68.2, so **battle.toml was not changed** (the knobs also pin
+the §3.3 golden vectors and every battle test). What the spars show: live outcomes are near-deterministic (16 of 19 matchups 10-0,
+0-10 or 9-1) and one stronger unit beats a crowd of weaker ones far more often than the square law says (1 orc vs 3 goblins 10/10 at
+p 35%; 1 direwolf vs 8 goblins 10/10 at p 30%; 1 knight spider vs 10 orcs 10/10 at p 52%); numbers do not help in a Minecraft
+melee. Correcting it is a formula change (a crowd term in place of COH, attack against armour), an owner decision before the
+Wave 7 rerun. The live sample of the lizardman has armour 6 (the `[samples]` fallback row says 0).
+
+Player-facing changes worth knowing:
+- Hybrid: a garrison fight is live, a horn (3 minutes to arrive) or refused when nobody of the side is online; logging out or
+  leaving the post converts it from the current hp with supplies x0.90. Only ops start fights until CL4 raids / SO-W2 banners
+  call `TtlHybrid.start`; `/ttl battle horn` lists a soul's open fights.
+- Dojo: a nation needs a registered training yard (9 x 9 box, 28 fences, 2 armour stands; hamlet tier, one improvement slot);
+  trainees take no job; same-owner bouts are fought with the dojo's own blows (Tensura: one owner's subordinates cannot hurt
+  each other).
+- Tribes (fork): chief statues stand at the goblin hamlet and the two wolf dens on the own world; the new milestone
+  `lizard_pact` (after `horde_seen`) posts one story line, at once on a server already past `horde_seen`.
+- Construction (fork): sites stage every 5 minutes while a member is online; the Site Chest is a vanilla chest that stays.
+
+Environment findings (Wave 4b):
+- Tensura makes subordinates of one owner invulnerable to each other's `mob_attack` (`damage ... by` refuses: "Target is
+  invulnerable to the given damage type"); AI targeting between them does not land blows either.
+- Wild Tensura mobs set on each other with `setTarget` every 10 ticks do fight (orcs, goblins, lizardmen, direwolves, knight
+  spiders); a 1 v 1 goblin fight takes ~12 s, crowds 20-60 s.
+- `TtlProbe.setup` throws unless TtlBotProbe is online: the spar refuses without the cell; calibrate_cp.py spawns the bot.
+- Some worktree files had CRLF line endings after Python edits (guard.js, works.js, validate.py, settle.js, battle.toml);
+  normalised to LF (the repo's `eol=lf`).
+- Python's `round` is banker's rounding; calibrate_cp.py uses floor(x + 0.5) to match JS `Math.round`.
+
+gen_data checks added: `check_battle` [hybrid] and [spar], `check_subs` [training], `check_settle` (`min_size`, `entities`),
+`check_site` (CL2), `check_tribes` (GD-T2), OWN_ROLES `tribe`. docs/dev/ttl-commands.toml: `battle horn|hybrid ...|spar`,
+`dojo`, `settle templates|site ...`, `tribe`; ttl-commands.md regenerated (106 commands). docs/dev/data-schema.md: `ttl.hybrid`,
+`ttl.battle.spar` / `ttl.battle.calib`, `ttl.dojo` (posts, promo, the disciple title), the settle building fields, CL2's sites and
+`generated/civic.js`, `ttl.tribes` and the tribe/petitioner tags.
+
+After (`tools/local.sh test all`, own world, 26/11 ~14:00-14:40, 2243 s, 136 tests): **130 passed, 6 skipped, 0 failing**. Was
+121 passed, 6 skipped, 0 failing of 127 (Wave 4a). The 9 new tests (battle_hybrid, hybrid_a, hybrid_b, spar, construction, dojo,
+tribes, tribes_a, tribes_b) pass inside the full run (the restart pairs back-to-back, without a restart between: the coordinator
+still runs each pair around a real restart); skipped are the same 6. `gen_data --check`, `gen_ttl_commands --check`,
+`civic_bom --check`, `gen_npcs --check` and `python -m unittest tests.test_battle_formula` pass; `python tools/validate.py` passes
+(packwiz not on PATH, index freshness skipped).

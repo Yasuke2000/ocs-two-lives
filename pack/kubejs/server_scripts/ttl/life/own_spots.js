@@ -10,9 +10,10 @@
 //   TtlOwnSpots.arrival(server, siteId)    a site's arrival point (Tempest's stands in for ttl.tempest.arrival)
 //   TtlOwnSpots.arrivalText(server)        "x y z" of Tempest's arrival: the placer's record, else the own spot, else ''
 //   TtlOwnSpots.residents(server)          [{id, name, x, y, z, yaw}] of Tempest's residents, or null when not an own world
+//   TtlOwnSpots.tribe(server, tribeId)     where a tribes.toml tribe's chief stands (GD-T2 tribes/tribes.js), or null
 //   TtlOwnSpots.hasSite(server, id)        true when the own world registers at least one spot for that site (a stand-in
 //                                          npcs.toml spot with unless_build = <id> is then off)
-// Ops: /ttl spots list [site] | verify [site] | load | unload | mark <npc|place|inn|resident|arrival> <ref> | unmark
+// Ops: /ttl spots list [site] | verify [site] | load | unload | mark <npc|place|inn|resident|arrival|tribe> <ref> | unmark
 // (verify: ground solid, feet and head free, for every spot in a loaded chunk; load/unload force-load every spot's chunk;
 // both only on an own world)
 // `mark` resolves through the world's own lookup (placer records on Lerfing, the spots here on an own world) and summons a
@@ -20,7 +21,7 @@
 const TtlOwnSpots = {
   DIM: 'minecraft:overworld',
   MARK: 'ttl.spot',
-  KINDS: ['npc', 'place', 'inn', 'resident', 'arrival'],
+  KINDS: ['npc', 'place', 'inn', 'resident', 'arrival', 'tribe'],
   idx: null,
 
   sites() {
@@ -89,6 +90,10 @@ const TtlOwnSpots = {
     return this.lookup(server, 'arrival', String(siteId))
   },
 
+  tribe(server, tribeId) {
+    return this.lookup(server, 'tribe', String(tribeId))
+  },
+
   arrivalText(server) {
     var rec = String(server.persistentData.getString('ttl.tempest.arrival') || '')
     if (rec) return rec
@@ -137,6 +142,7 @@ const TtlOwnSpots = {
       var r = TtlDomains.residents(server).filter(x => x.id === ref)[0]
       return r ? { dim: r.dim, x: r.x, y: r.y, z: r.z } : null
     }
+    if (kind === 'tribe') return this.tribe(server, ref)
     if (kind === 'arrival') {
       if (ref !== 'tempest') return this.arrival(server, ref)
       var t = this.arrivalText(server).split(/\s+/).map(Number)

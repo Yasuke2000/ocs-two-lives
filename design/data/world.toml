@@ -79,6 +79,13 @@ id = "horde_seen"
 when = { kills = { horde_band = 1 } }
 effects = { stage = "ttl.world.milestone.horde_seen", story = "Starving orcs have been seen on the roads of Jura." }
 
+# The lizardmen seek allies once the starving horde is seen on Jura's roads (canon ep. 13-15: Avalos sends an envoy before the
+# Orc War). Opens the Siss lizardmen as a tribe (GD-T2, design/data/tribes.toml milestone).
+[[milestone]]
+id = "lizard_pact"
+when = { milestone = "horde_seen" }
+effects = { story = "The lizardmen of Lake Siss send word through the forest: against the horde, they will treat with outsiders." }
+
 [[milestone]]
 id = "tempest_town"
 when = { acts = { act = 3 } }

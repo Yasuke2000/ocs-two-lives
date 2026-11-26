@@ -316,8 +316,9 @@ const TtlSettle = {
   boxRefusal(server, nat, s, t, box) {
     var max = (this.conf().scan || {}).max_size || [32, 24, 32]
     if (box[3] - box[0] + 1 > max[0] || box[4] - box[1] + 1 > max[1] || box[5] - box[2] + 1 > max[2]) return `size: a building box is at most ${max.join(' x ')} blocks`
+    if (t.min_size && (box[3] - box[0] + 1 < t.min_size[0] || box[4] - box[1] + 1 < t.min_size[1] || box[5] - box[2] + 1 < t.min_size[2])) return `size: a ${t.title} needs a box of at least ${t.min_size.join(' x ')} blocks` // GD-T4 (the training yard)
     if (this.tierIndex(this.tierOf(s)) < this.tierIndex(t.tier)) return `tier: a ${t.title} needs a ${t.tier} (${s.name} is a ${this.tierOf(s)})`
-    if (s.buildings.length >= this.slots(s)) return `slots: ${s.name} has ${this.slots(s)} improvement slot${this.slots(s) === 1 ? '' : 's'}, all used (buy infrastructure)`
+    if (s.buildings.length + (typeof TtlSite !== 'undefined' ? TtlSite.reserved(s) : 0) >= this.slots(s)) return `slots: ${s.name} has ${this.slots(s)} improvement slot${this.slots(s) === 1 ? '' : 's'}, all used (buy infrastructure)`
     var r = this.num(this.sc().radius, 64)
     for (var cx = box[0] >> 4; cx <= box[3] >> 4; cx++) {
       for (var cz = box[2] >> 4; cz <= box[5] >> 4; cz++) {
@@ -336,6 +337,7 @@ const TtlSettle = {
     Object.keys(all).forEach(k => (all[k].list || []).forEach(o => (o.buildings || []).forEach(b => {
       if (!hit && self.overlaps(box, b.box)) hit = `overlap: the box overlaps the ${(self.type(b.type) || { title: b.type }).title} of ${o.name}`
     })))
+    if (!hit && typeof TtlSite !== 'undefined') hit = TtlSite.overlapIn(all, box, -1, null) // CL2: open construction sites
     return hit
   },
 
@@ -360,6 +362,17 @@ const TtlSettle = {
       if (n < self.num(nd.min, 1)) out = `needs: ${t.title} needs ${nd.what} (${n} of ${nd.min})`
     })
     if (!out && t.height && (height < Number(t.height) || !topSolid)) out = `needs: a ${t.title} needs a tower ${t.height} blocks high (a solid block in its top layer)`
+    return out
+  },
+
+  // A type's `entities` needs (GD-T4: a training yard's armour stands): '' or "needs <what> (n of m)".
+  entityRefusal(server, t, box) {
+    var out = ''
+    ;(t.entities || []).forEach(nd => {
+      if (out) return
+      var n = TtlCmd.run(server, `execute in ${TtlLife.OVERWORLD} if entity @e[type=${nd.type},x=${box[0]},y=${box[1]},z=${box[2]},dx=${box[3] - box[0]},dy=${box[4] - box[1]},dz=${box[5] - box[2]}]`)
+      if (n < Number(nd.min || 1)) out = `needs: ${t.title} needs ${nd.what} (${n} of ${nd.min})`
+    })
     return out
   },
 
@@ -390,6 +403,7 @@ const TtlSettle = {
       var s = null
       r.list.forEach(o => { if (o.n === sn) s = o })
       if (!refusal && s) refusal = self.boxRefusal(server, at.nat, s, t, box)
+      if (!refusal && t.entities) refusal = self.entityRefusal(server, t, box) // GD-T4: armour stands are entities, not blocks
       if (!s) refusal = 'none: the settlement is gone'
       r.last = { type: t.id, ok: !refusal, why: refusal, at: Date.now() }
       if (!refusal) {
@@ -514,6 +528,7 @@ const TtlSettle = {
       var bl = Object.keys(counts).map(k => `${(self.type(k) || { title: k }).title}${counts[k] > 1 ? ` x${counts[k]}` : ''}`)
       out.push(`  ${s.name}${s.capital ? ' (capital)' : ''} · ${self.tierOf(s)} · infra ${s.infra} · slots ${s.buildings.length}/${self.slots(s)} · happiness ${s.happiness}`)
       out.push(`    buildings: ${bl.join(', ') || 'none'} · next 50 infra ${TtlEcon.text(self.stepCost(s.infra))}`)
+      if (typeof TtlSite !== 'undefined') TtlSite.open(s).forEach(x => out.push(`    site #${x.n}: ${x.tpl} ${TtlSite.progress(x)}%${x.stall ? ` (stalled: ${x.stall})` : ''}`)) // CL2
     })
     return out
   },
@@ -534,6 +549,7 @@ const TtlSettle = {
       items.push({ slot: 20, item: 'minecraft:bricks', name: `Buy ${this.num((this.conf().infra || {}).step, 50)} infrastructure`, color: '#FDC300', lore: [`Costs ${TtlEcon.text(this.stepCost(s.infra))} from the treasury`, 'The owner only'], command: 'ttl settle infra 1' })
       items.push({ slot: 22, item: 'minecraft:anvil', name: 'Register a building', color: '#009FE3', lore: ['/ttl settle register <type> <x1 y1 z1> <x2 y2 z2>', '/ttl settle types: what each type needs'] })
       items.push({ slot: 24, item: 'minecraft:writable_book', name: 'Settlement report', color: '#FFFFFF', lore: [], command: 'ttl settle' })
+      items.push({ slot: 26, item: 'minecraft:scaffolding', name: 'Construction sites', color: '#009FE3', lore: ['/ttl settle templates: what can be built', '/ttl settle site start <template> <x> <y> <z>'], command: 'ttl settle site' }) // CL2
     }
     server.runCommandSilent(`ttlmenu ${player.username} ${JSON.stringify({ title: 'Build Desk', rows: 3, items: items })}`)
   }

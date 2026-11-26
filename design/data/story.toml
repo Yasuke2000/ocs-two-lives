@@ -780,6 +780,44 @@ text = "She curtsies, which does not mean she is on your side. Falmuth's otherwo
 # Slots: {name} (who: a subordinate, a nation), {place}, {n} (count, merged lines add up), {coins} (the sum in coins),
 # {what} (free text a caller passes). A kind without a line here prints "<kind>: <what>".
 # ---------------------------------------------------------------------------------------------------------------------
+# Tribe chiefs (GD-T2, tribes/tribes.js): the greeting told before the tribe menu opens. Generic names only (no canon chief
+# before his time: Avalos and Gabiru stay out).
+[[npc]]
+id = "tribe_chief_goblin"
+name = "Goblin chief"
+color = "green"
+
+[[npc.talk]]
+act = 1
+text = "The old goblin leans on his staff and squints at you. Food is short and the wolves are bold this year. A strong neighbour would be welcome, if the neighbour is kind."
+
+[[npc]]
+id = "tribe_chief_direwolf"
+name = "Pack leader"
+color = "gray"
+
+[[npc.talk]]
+act = 1
+text = "The great wolf does not growl. It watches you, then the meat at your belt, then you again. A pack follows the strong and the generous."
+
+[[npc]]
+id = "tribe_chief_lizardman"
+name = "Lizardman headman"
+color = "dark_green"
+
+[[npc.talk]]
+act = 1
+text = "The headman's tongue flicks. The marsh feeds us, but the forest is restless and the horde is said to be hungry. Speak, outsider, and speak plainly."
+
+[[npc]]
+id = "tribe_chief_orc"
+name = "Orc elder"
+color = "gold"
+
+[[npc.talk]]
+act = 1
+text = "The old orc bows his head. We ate until there was nothing left, and then we marched. Now we only ask for work and bread, and a name to carry."
+
 [report]
 clip = "kakunin_shimashita"          # Great Sage world-voice clip played with the report (TtlCorridor.CLIPS)
 title = "Report. You were away {away}."
@@ -844,6 +882,10 @@ text = "{place}: {what}"
 [[away.line]]
 kind = "site"
 text = "{place}: {what}"
+
+[[away.line]]
+kind = "tribe"
+text = "{name}: {what}"
 
 # Shopkeepers' greetings (EP1: tools/gen_npcs.py writes them into the shop presets; market/shop.js runs the screen).
 [shop.greeting]

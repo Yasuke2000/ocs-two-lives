@@ -1058,3 +1058,38 @@ x = 47
 y = 5
 z = 18
 yaw = -90
+
+# Tribe chiefs (GD-T2, tribes/tribes.js; design/data/tribes.toml `chief`): tame NoAI statues of the tribe's own Tensura
+# entity, kept by the tribes loop at the tribe's own-world spot (design/data/own/spots.toml role `tribe`), not by a [[spot]]
+# here. Right-click opens the tribe menu (story/cast.js +line); the greeting is the story.toml [[npc]] of `talk`.
+[[kind]]
+id = "tribe_chief_goblin"
+name = "Goblin chief"
+name_color = "#7DAA4A"
+statue = "tensura:goblin"
+talk = "tribe_chief_goblin"
+description = "The elder of a goblin tribe of the Jura forest."
+
+[[kind]]
+id = "tribe_chief_direwolf"
+name = "Pack leader"
+name_color = "#5D6D7E"
+statue = "tensura:direwolf"
+talk = "tribe_chief_direwolf"
+description = "The leader of a direwolf pack of the Jura forest."
+
+[[kind]]
+id = "tribe_chief_lizardman"
+name = "Lizardman headman"
+name_color = "#1E8449"
+statue = "tensura:lizardman"
+talk = "tribe_chief_lizardman"
+description = "The headman of the lizardmen's stilt village on Lake Siss (no late canon names)."
+
+[[kind]]
+id = "tribe_chief_orc"
+name = "Orc elder"
+name_color = "#A04000"
+statue = "tensura:orc"
+talk = "tribe_chief_orc"
+description = "The eldest of the orc survivors who stayed after the Orc War."

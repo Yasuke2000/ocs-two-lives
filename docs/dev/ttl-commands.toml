@@ -377,7 +377,7 @@ subs = [
   ["verify", "test", "Check every spot in a loaded chunk (or one site's): solid ground, feet and head free. Passes on a world that is not an own world."],
   ["load", "test", "Force-load the chunk of every registered spot (own world only)."],
   ["unload", "test", "Release those chunks again."],
-  ["mark", "test", "Summon a marker (tags `ttl.spot`, `ttl.spot.<kind>.<ref>`) where an npc, place, inn, resident or arrival resolves in this world, through the feature's own lookup."],
+  ["mark", "test", "Summon a marker (tags `ttl.spot`, `ttl.spot.<kind>.<ref>`) where an npc, place, inn, resident, arrival or tribe chief resolves in this world, through the feature's own lookup."],
   ["unmark", "test", "Remove every ttl.spot marker."],
 ]
 
@@ -557,6 +557,15 @@ subs = [
   ["infra", "player", "The owner buys `[steps]` x 50 infrastructure at a desk of the settlement (treasury; one slot per step)."],
   ["register", "player", "Register your own build `<type> <x1 y1 z1> <x2 y2 z2>` at a desk: scanned, checked against the type's needs, one slot."],
   ["unregister", "player", "The owner frees a building's slot `<n|type>`."],
+  ["templates", "player", "Construction-site templates (settle/site.js, CL2): building, level, style, tier, cost, box and bill of materials."],
+  ["site", "player", "Your nation's open construction sites: progress, what stalls them, the Site Chest."],
+  ["site preview", "player", "The particle outline of a `<template>` box at `<x> <y> <z>` for 30 s."],
+  ["site start", "player", "The owner starts a `<template>` site at `<x> <y> <z>` at a desk: a slot, the tier, a clear box in the claims, the cost from the treasury; a Site Chest and a fence frame are set."],
+  ["site upgrade", "player", "The owner starts the next level `<template>` of a registered `<building>` on its box (only what differs is built)."],
+  ["site bom", "player", "What site `<n|last>` still needs: the next layer and the rest."],
+  ["site cancel", "player", "The owner gives site `<n|last>` up: the frame goes, what stands stays, the slot frees."],
+  ["site test", "test", "Request stages for a player's nation, the world_day path for it, hold the live stage loop."],
+  ["site expect", "test", "Assert open sites, a site's progress, stall, chest items and frame, a building's level, a block, or try start/upgrade."],
   ["test", "test", "A virtual desk at a player, no desk, the daily step, wipe, set infra."],
   ["expect", "test", "Assert settlements, tier, infra, slots, buildings, happiness, value, the last scan, or try found/infra/register."],
 ]
@@ -1192,6 +1201,38 @@ subs = [
   ["expect", "test", "`<player>` count, runs, has, tryset."],
 ]
 
+[dojo]
+group = "nations"
+who = "player"
+does = "Hakurou's Dojo (subs/dojo.js, GD-T4): post subordinates to train at your nation's training yard (xp every world_day, more with an instructor), spar them safely, earn a promotion bout."
+subs = [
+  ["train", "player", "Post `<id>` to training (a yard slot)."],
+  ["instructor", "player", "Post `<id>` (level 5 or more) as your instructor: trainees gain x1.5."],
+  ["leave", "player", "Take `<id>` off the yard (post rest)."],
+  ["spar", "player", "A safe bout at your yard: `<id>` `<id>` (two of yours) or `<id>` `<player>` `<their id>` (an ally's, by invitation)."],
+  ["accept", "player", "Accept an ally's invitation to a bout."],
+  ["test", "test", "`<player>` strike `<winner>` `<loser>` (a killing blow, the downed rule decides), end (a draw), reset."],
+  ["expect", "test", "A soul's trainees/slots/instructor/bouts/promo, a bout's win/ctx/p/state, the last dojo calibration row."],
+]
+
+[tribe]
+group = "nations"
+who = "player"
+does = "Tribes of the Jura (tribes/tribes.js, GD-T2): win goblin, wolf, lizardman and orc tribes with food, duels and protection; sworn tribes send petitioners to your Town Hall to name or settle and take a standing contract."
+subs = [
+  ["menu", "player", "The chief's menu of `<tribe>` (also a right-click on the chief)."],
+  ["gift", "player", "At the chief: give the food in your main hand; attitude rises, a second gift the same day counts half."],
+  ["duel", "player", "At the chief: one subordinate (`<sub>` or the first) against the tribe's champion, once a day; a safe bout."],
+  ["protect", "player", "At the chief, the nation owner: the tribe swears at attitude 50 with free housing."],
+  ["contract", "player", "The owner of the sworn nation: `<kind>` food, guards, scouts or none."],
+  ["name", "player", "Name a waiting petitioner `<pet>` with Tensura's own naming (`<naming>` low, medium or high): a name slot."],
+  ["settle", "player", "Settle a waiting petitioner as a resident (a housing bed)."],
+  ["larder", "player", "Take what the tribes' food contracts brought."],
+  ["envoy", "player", "Answer the Boastful Envoy: accept (a duel) or refuse."],
+  ["test", "test", "`<tribe>` chief, gate, att, unfed, petruns, weekruns, petition, envoy, reset; loop."],
+  ["expect", "test", "A tribe's attitude, sworn, contract, chief, unfed, residents, named, open, try; pets, petentities, housing, guards, intel, larder, envoy."],
+]
+
 [battle]
 group = "nations"
 who = "player"
@@ -1203,6 +1244,12 @@ subs = [
   ["sample", "staff", "Sample a Tensura `<type>` live into the sheet cache (5 summoned in the probe cell, read, discarded)."],
   ["test", "test", "seed (the next draws), reset (samples and stocks), `<player>` fight `<force>`, replay `<id|last>`."],
   ["expect", "test", "A preview, a logged battle's win/downed/fallen/killed/p/supply, a force's stock."],
+  ["horn", "player", "Hybrid fights (battle/hybrid.js, GD-B4): your garrison's open fights: the horn with its odds and time left, or the live fight."],
+  ["hybrid start", "test", "Start a hybrid fight: `<player>` `<force>` `<x>` `<y>` `<z>` [ground `<g>`] [horn `<s>`] [still] [auto] [ids `<a,b>`] [place `<name>`]: live, horn or auto by who is near."],
+  ["hybrid list", "staff", "The last hybrid fights: mode, odds, live units, the battle of the auto part."],
+  ["hybrid test", "test", "wipe, hornnow `<ref>` (the horn runs out now), hp `<ref>` a|b `<n>` `<hp>`, poll."],
+  ["hybrid expect", "test", "A fight's mode/state/result/garrison/enemies/reserve/p/pconv, its battle's win/p/supply, a soul's open fights."],
+  ["spar", "test", "Calibration spars (battle/spar.js, GD-B5): `<A>` `<B>` `<n>` [src] real fights in the probe cell, logged into ttl.battle.calib; status, stop, calib [n] [src], clear `<src>`, expect last state|done|p|rows."],
 ]
 
 [might]

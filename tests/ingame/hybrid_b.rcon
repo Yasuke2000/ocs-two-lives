@@ -1,0 +1,22 @@
+# Hybrid fights, restart pair part B (after hybrid_a.rcon and a restart): the converted fight and its logged battle survived,
+# the horn is still sounding (its hornEnd is a stored stamp) and runs out now (`hornnow`, the test hook in place of the 900 s):
+# auto at the predicted 43% (draw 0.3: a win). Also passes with a /reload instead of the restart.
+ttl battle hybrid expect last-1 mode convert
+ttl battle hybrid expect last-1 state done
+ttl battle hybrid expect last-1 battle supply logout
+ttl battle hybrid expect last-1 battle win no
+ttl battle hybrid expect last mode horn
+ttl battle hybrid expect last state open
+ttl battle hybrid expect last p 43
+ttl battle test seed 0.3 0.5
+ttl battle hybrid test hornnow last
+ttl battle hybrid expect last mode auto
+ttl battle hybrid expect last battle p 43
+ttl battle hybrid expect last battle win yes
+# Clean up.
+ttlbot spawn TtlBotHyb
+@sleep 3
+ttl sub test TtlBotHyb wipe
+ttl battle hybrid test wipe
+ttl battle test reset
+ttlbot remove TtlBotHyb

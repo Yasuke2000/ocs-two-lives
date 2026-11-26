@@ -104,9 +104,91 @@ guard = true
 height = 6
 needs = []
 
+# GD-T4 Hakurou's Dojo (subs/dojo.js): a fenced ring of at least 9 x 9 with two armour stands (`min_size` = the box at least
+# x, y, z; `entities` = entities the box must hold when its scan ends).
+[[building]]
+id = "training_yard"
+title = "Training yard"
+tier = "hamlet"
+min_size = [9, 1, 9]
+needs = [{ what = "a fence ring", match = ["*_fence", "*_fence_gate"], min = 28 }]
+entities = [{ what = "armour stands", type = "minecraft:armor_stand", min = 2 }]
+
 [[building]]
 id = "shrine"
 title = "Shrine"
 tier = "town"
 amenity = true
 needs = [{ what = "candles", match = ["*candle"], min = 4 }, { what = "a lectern", match = ["minecraft:lectern"], min = 1 }]
+
+# ---- Construction sites (CL2: settle/site.js; templates from blueprints/civic/*.py via tools/civic_bom.py -> TtlCivic) ----
+# Way (a) of §6.4.1: at a Build Desk of the settlement the owner starts a SITE from a template: `/ttl settle site start
+# <template> <x> <y> <z>` (the box's north-west-bottom corner; the door faces south). It needs a free improvement slot (a site
+# holds one until it is finished or cancelled), the template's tier, the box inside the settlement's claims and radius, no
+# overlap with a building or another site, a clear box (only `clear` blocks in it), at most max_sites open sites per tier,
+# and the template's `cost` from the treasury (a sink). It places a SITE CHEST beside the box and a fence post at each outer
+# corner (the scaffold frame). Every stage_minutes, while a member of the nation is online, each site takes the materials of
+# its next layer group out of the Site Chest (the bill of materials, `/ttl settle site bom <n>`) and lays it, bottom-up, as a
+# TtlWorks job `site` under a chunk ticket: layers_per_stage layers, x builder_factor while the nation's Builder office counts
+# (SO-S1). A layer whose materials are missing waits ("stalled"). With no member online, the `site` step of world_day gives
+# day_stages stages instead (x the away factor, A1). At 100% the frame goes, the building is registered (way (a): no scan),
+# the members are told and #world-news hears "X raises a house at Y". An upgrade (`/ttl settle site upgrade <building>
+# <template>`) is a site for the next level of a registered building of that type, on its box: it builds only what differs.
+[site]
+stage_minutes = 5
+layers_per_stage = 1
+builder_factor = 2               # layers per stage x this while the nation's Builder office counts (nations.toml [[office]])
+day_stages = 12                  # stages per world_day for a nation with no member online (x the away factor)
+preview_seconds = 30             # the particle outline of `/ttl settle site preview`
+max_sites = { hamlet = 1, village = 2, town = 3, city = 4, kingdom = 5 }   # open sites at once, by the settlement's tier
+# Blocks a site may build over (everything else in the box refuses the start): air and soft plants.
+clear = ["minecraft:air", "minecraft:cave_air", "minecraft:short_grass", "minecraft:tall_grass", "minecraft:fern",
+  "minecraft:large_fern", "minecraft:snow", "minecraft:dead_bush", "*_flower", "minecraft:dandelion", "minecraft:poppy"]
+
+# Templates. `blueprint` = blueprints/civic/<name>.py; `building` = the settle.toml building type it registers as; `level` 1-3
+# (level > 1 is an upgrade: its blueprint has FROM = the level below's blueprint); `style` = the culture variant; `tier`
+# defaults to the building type's; `cost` from the treasury at the start (§6.4.3 catalogue prices).
+[[template]]
+id = "house_tempest"
+title = "House (Tempest timber)"
+blueprint = "house_tempest"
+building = "house"
+level = 1
+style = "tempest"
+cost = { gold = 1 }
+
+[[template]]
+id = "house_dwarven"
+title = "House (dwarven stone)"
+blueprint = "house_dwarven"
+building = "house"
+level = 1
+style = "dwarven"
+cost = { gold = 1 }
+
+[[template]]
+id = "house_tempest_2"
+title = "House with a loft (Tempest timber)"
+blueprint = "house_tempest_2"
+building = "house"
+level = 2
+style = "tempest"
+cost = { gold = 1 }
+
+[[template]]
+id = "granary_tempest"
+title = "Granary (Tempest timber)"
+blueprint = "granary_tempest"
+building = "granary"
+level = 1
+style = "tempest"
+cost = { gold = 2 }
+
+[[template]]
+id = "inn_tempest"
+title = "Inn (Tempest timber)"
+blueprint = "inn_tempest"
+building = "inn"
+level = 1
+style = "tempest"
+cost = { gold = 8 }
