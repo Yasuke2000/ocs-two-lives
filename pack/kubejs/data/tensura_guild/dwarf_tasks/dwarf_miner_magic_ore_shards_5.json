@@ -1,0 +1,19 @@
+{
+  "title": "dwarf_task.tensura_guild.dwarf_miner_magic_ore_shards.title",
+  "description": "dwarf_task.tensura_guild.dwarf_miner_magic_ore_shards_5.description",
+  "dialogue": {
+    "offer": "dialogue.tensura_guild.dwarf_task.dwarf_miner_magic_ore_shards_5.offer",
+    "active": "dialogue.tensura_guild.dwarf_task.dwarf_miner_magic_ore_shards.active",
+    "ready": "dialogue.tensura_guild.dwarf_task.dwarf_miner_magic_ore_shards.ready"
+  },
+  "required_item": "tensura:magic_ore_shard",
+  "profession": "tensura:miner",
+  "amount": 15,
+  "max_amount": 30,
+  "time_limit_ticks": 576000,
+  "reward_item": "tensura:pure_magisteel_pickaxe",
+  "reward_count": 1,
+  "experience": 10,
+  "dwarf_reputation": 5,
+  "required_mod": "ttl_never_loaded"
+}

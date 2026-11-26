@@ -1,0 +1,19 @@
+{
+  "title": "dwarf_task.tensura_guild.dwarf_leatherworker_monster_leather_a.title",
+  "description": "dwarf_task.tensura_guild.dwarf_leatherworker_monster_leather_a_2.description",
+  "dialogue": {
+    "offer": "dialogue.tensura_guild.dwarf_task.dwarf_leatherworker_monster_leather_a_2.offer",
+    "active": "dialogue.tensura_guild.dwarf_task.dwarf_leatherworker_monster_leather_a.active",
+    "ready": "dialogue.tensura_guild.dwarf_task.dwarf_leatherworker_monster_leather_a.ready"
+  },
+  "required_item": "tensura:monster_leather_a",
+  "profession": "minecraft:leatherworker",
+  "amount": 7,
+  "max_amount": 20,
+  "time_limit_ticks": 288000,
+  "reward_item": "tensura:silver_coin",
+  "reward_count": 16,
+  "experience": 5,
+  "dwarf_reputation": 5,
+  "required_mod": "ttl_never_loaded"
+}

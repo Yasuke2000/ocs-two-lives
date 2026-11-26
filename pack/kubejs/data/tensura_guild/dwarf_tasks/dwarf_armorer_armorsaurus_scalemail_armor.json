@@ -1,0 +1,24 @@
+{
+  "title": "dwarf_task.tensura_guild.dwarf_armorer_armorsaurus_scalemail_armor.title",
+  "description": "dwarf_task.tensura_guild.dwarf_armorer_armorsaurus_scalemail_armor.description",
+  "dialogue": {
+    "offer": "dialogue.tensura_guild.dwarf_task.dwarf_armorer_armorsaurus_scalemail_armor.offer",
+    "active": "dialogue.tensura_guild.dwarf_task.dwarf_armorer_armor_set.active",
+    "ready": "dialogue.tensura_guild.dwarf_task.dwarf_armorer_armor_set.ready"
+  },
+  "required_item": "tensura:armorsaurus_scalemail_helmet",
+  "required_items": [
+    "tensura:armorsaurus_scalemail_helmet",
+    "tensura:armorsaurus_scalemail_chestplate",
+    "tensura:armorsaurus_scalemail_leggings",
+    "tensura:armorsaurus_scalemail_boots"
+  ],
+  "profession": "minecraft:armorer",
+  "amount": 1,
+  "time_limit_ticks": 576000,
+  "reward_item": "tensura:silver_coin",
+  "reward_count": 16,
+  "experience": 5,
+  "dwarf_reputation": 5,
+  "required_mod": "ttl_never_loaded"
+}

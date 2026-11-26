@@ -1,0 +1,6 @@
+# Lootr (EltpO5cN): per-player loot. Defaults otherwise. design/decisions.md 25/11/2026, world/build/MODS_RESEARCH.md section 6.
+# Our hand-placed builds use plain `Items` (no LootTable), so Lootr leaves them alone. The only scripted loot-table
+# containers are the two Tempest goblin chests (kubejs life/tempest.js `extras`, a protected, re-placed build): keep them
+# as ordinary shared chests. Side effect: natural Tensura goblin villages that use the same two tables stay shared too.
+[whitelist]
+	loot_table_blacklist = ["tensura:chests/goblin_tower", "tensura:chests/oak_goblin_village"]

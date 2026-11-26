@@ -1,0 +1,18 @@
+{
+  "title": "dwarf_task.tensura_guild.dwarf_hipokute_flowers.title",
+  "description": "dwarf_task.tensura_guild.dwarf_hipokute_flowers_2.description",
+  "dialogue": {
+    "offer": "dialogue.tensura_guild.dwarf_task.dwarf_hipokute_flowers_2.offer",
+    "active": "dialogue.tensura_guild.dwarf_task.dwarf_hipokute_flowers.active",
+    "ready": "dialogue.tensura_guild.dwarf_task.dwarf_hipokute_flowers.ready"
+  },
+  "required_item": "tensura:hipokute_flower",
+  "amount": 14,
+  "max_amount": 27,
+  "time_limit_ticks": 288000,
+  "reward_item": "tensura:low_potion",
+  "reward_count": 1,
+  "experience": 5,
+  "dwarf_reputation": 5,
+  "required_mod": "ttl_never_loaded"
+}

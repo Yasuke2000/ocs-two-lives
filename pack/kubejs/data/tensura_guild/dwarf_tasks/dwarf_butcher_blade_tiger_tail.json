@@ -1,0 +1,19 @@
+{
+  "title": "dwarf_task.tensura_guild.dwarf_butcher_rare.title",
+  "description": "dwarf_task.tensura_guild.dwarf_butcher_blade_tiger_tail.description",
+  "dialogue": {
+    "offer": "dialogue.tensura_guild.dwarf_task.dwarf_butcher_blade_tiger_tail.offer",
+    "active": "dialogue.tensura_guild.dwarf_task.dwarf_butcher_rare.active",
+    "ready": "dialogue.tensura_guild.dwarf_task.dwarf_butcher_rare.ready"
+  },
+  "required_item": "tensura:blade_tiger_tail",
+  "profession": "minecraft:butcher",
+  "amount": 3,
+  "max_amount": 8,
+  "time_limit_ticks": 576000,
+  "reward_item": "tensura:gold_coin",
+  "reward_count": 3,
+  "experience": 5,
+  "dwarf_reputation": 5,
+  "required_mod": "ttl_never_loaded"
+}

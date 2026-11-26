@@ -1,0 +1,67 @@
+{
+  "title": "dwarf_task.tensura_guild.dwarf_butcher_meat.title",
+  "description": "dwarf_task.tensura_guild.dwarf_butcher_raw_blade_tiger_meat.description",
+  "dialogue": {
+    "offer": "dialogue.tensura_guild.dwarf_task.dwarf_butcher_raw_blade_tiger_meat.offer",
+    "active": "dialogue.tensura_guild.dwarf_task.dwarf_butcher_meat.active",
+    "ready": "dialogue.tensura_guild.dwarf_task.dwarf_butcher_meat.ready"
+  },
+  "required_item": "tensura:raw_blade_tiger_meat",
+  "profession": "minecraft:butcher",
+  "amount": 8,
+  "max_amount": 16,
+  "time_limit_ticks": 576000,
+  "reward_item": "tensura:silver_coin",
+  "reward_count": 16,
+  "random_bonus_rewards": [
+    {
+      "item": "tensura:blade_tiger_steak",
+      "count": 4,
+      "max_count": 8
+    },
+    {
+      "item": "tensura:cooked_armorsaurus_meat",
+      "count": 4,
+      "max_count": 8
+    },
+    {
+      "item": "tensura:cattledeer_steak",
+      "count": 4,
+      "max_count": 8
+    },
+    {
+      "item": "tensura:cooked_giant_bat_meat",
+      "count": 4,
+      "max_count": 8
+    },
+    {
+      "item": "tensura:cooked_knight_spider_leg",
+      "count": 4,
+      "max_count": 8
+    },
+    {
+      "item": "tensura:cooked_giant_ant_leg",
+      "count": 4,
+      "max_count": 8
+    },
+    {
+      "item": "tensura:cooked_serpent_meat",
+      "count": 4,
+      "max_count": 8
+    },
+    {
+      "item": "tensura:cooked_spear_toro_meat",
+      "count": 4,
+      "max_count": 8
+    },
+    {
+      "item": "tensura:cooked_spear_toro_fin",
+      "count": 4,
+      "max_count": 8
+    }
+  ],
+  "random_bonus_text": "screen.tensura_guild.dwarf_task.reward_random_cooked_meat_line",
+  "experience": 5,
+  "dwarf_reputation": 5,
+  "required_mod": "ttl_never_loaded"
+}

@@ -1,0 +1,19 @@
+{
+  "title": "dwarf_task.tensura_guild.dwarf_butcher_material.title",
+  "description": "dwarf_task.tensura_guild.dwarf_butcher_armorsaurus_shell.description",
+  "dialogue": {
+    "offer": "dialogue.tensura_guild.dwarf_task.dwarf_butcher_armorsaurus_shell.offer",
+    "active": "dialogue.tensura_guild.dwarf_task.dwarf_butcher_material.active",
+    "ready": "dialogue.tensura_guild.dwarf_task.dwarf_butcher_material.ready"
+  },
+  "required_item": "tensura:armorsaurus_shell",
+  "profession": "minecraft:butcher",
+  "amount": 4,
+  "max_amount": 12,
+  "time_limit_ticks": 576000,
+  "reward_item": "tensura:silver_coin",
+  "reward_count": 30,
+  "experience": 5,
+  "dwarf_reputation": 5,
+  "required_mod": "ttl_never_loaded"
+}

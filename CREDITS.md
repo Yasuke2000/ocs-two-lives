@@ -31,6 +31,9 @@ OCS Tensura: Two Lives is a free, non-commercial fan modpack. Nothing here is so
   (`t_and_t`) and Tombstone for shapes and palettes only; every block of these builds is our own code.
 - **Great Sage** addon, **ManasCore**, and every other mod in `pack/mods/` — by their respective authors, under
   their own licences; the pack only links to them (packwiz), it does not redistribute their jars.
+- **TenSura Guild** (`tensura_guild`, CurseForge 1595198) — by AblazeAQZL, All Rights Reserved. Linked through packwiz
+  (`mode = "metadata:curseforge"`, the jar is downloaded from CurseForge, never rehosted) and used only for its Laplace
+  entity; its other content is switched off by datapack overrides in `pack/kubejs/data/tensura_guild/` (EP0).
 - **Lightman's Currency** — by Lightman314 (Apache-2.0 on Modrinth). Our Mana Ledger (ATM block, pocket item and card)
   textures in `pack/kubejs/assets/lightmanscurrency/` are palette recolours of the mod's own textures.
 - Map references: the fan-made Tensura political and illustrated maps were used to read which nation is where on Lerfing's

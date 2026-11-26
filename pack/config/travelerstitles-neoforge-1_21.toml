@@ -1,0 +1,6 @@
+# Traveler's Titles (client). Biome titles off: our regions are painted from shared vanilla biomes (plains/forest in 15+
+# nations), so a biome title would say "Plains", not a nation. Dimension titles use kubejs/assets/travelerstitles/lang.
+[biomes]
+	enabled = false
+[dimensions]
+	enabled = true

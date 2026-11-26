@@ -1,0 +1,24 @@
+# Waystones 21.1.47 (Balm config). Everything default (crafting, village + wild generation, warp stones and scrolls) except
+# warpRequirements: the default XP rules are kept as they are, and a coin cost in Tensura bronze coins is added on top.
+# Knobs: 0.01 = bronze coins per block of distance (1000 blocks = 10 bronze = 1 silver), 30 = flat bronze for another
+# dimension, 60 = cap per teleport. Scrolls (already consumed), global/fleeting waystones stay free of coins as of XP.
+# Warp plates and the inventory button are NOT exempt from the coin cost (a plate is a permanent free network otherwise).
+# design/decisions.md 25/11/2026, world/build/MODS_RESEARCH.md section 5.
+[teleports]
+	warpRequirements = [
+		"[is_not_interdimensional] scaled_add_xp_cost(distance, 0.01)",
+		"[is_interdimensional] add_xp_cost(27)",
+		"[source_is_warp_plate] multiply_xp_cost(0)",
+		"[source_is_scroll] multiply_xp_cost(0)",
+		"[target_is_global] multiply_xp_cost(0)",
+		"[target_is_fleeting_memorial] multiply_xp_cost(0)",
+		"min_xp_cost(0)",
+		"max_xp_cost(27)",
+		"[is_not_interdimensional] scaled_add_item_cost(distance, tensura:bronze_coin, 0.01)",
+		"[is_interdimensional] add_item_cost(tensura:bronze_coin, 30)",
+		"[source_is_scroll] multiply_item_cost(0)",
+		"[target_is_global] multiply_item_cost(0)",
+		"[target_is_fleeting_memorial] multiply_item_cost(0)",
+		"max_item_cost(tensura:bronze_coin, 60)",
+		"[source_is_inventory_button] add_cooldown(inventory_button, 300)"
+	]
