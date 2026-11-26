@@ -220,6 +220,7 @@ const TtlEnvoy = {
       TtlNations.save(server, all)
     }
     if (typeof TtlRecognition !== 'undefined') TtlRecognition.envoyStanding(server, key, String(c.faction), 'envoy')
+    if (typeof TtlObjectives !== 'undefined') TtlObjectives.count(server, key, 'envoy', 1) // SO-M3
     var line = `The envoy of ${rec.name} is received at ${c.title}.`
     TtlNations.tell(server, key, line)
     if (typeof TtlNews !== 'undefined') try { TtlNews.post(server, 'world_news', line) } catch (e) { console.warn(`[ttl] envoy: news failed: ${e}`) }

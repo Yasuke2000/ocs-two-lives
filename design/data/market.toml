@@ -133,6 +133,108 @@ blocks = ["minecraft:dirt_path", "minecraft:gravel", "minecraft:coarse_dirt", "m
   "minecraft:andesite", "minecraft:tuff", "minecraft:spruce_planks", "minecraft:cobblestone_slab", "minecraft:andesite_slab",
   "minecraft:stone_bricks", "minecraft:mud_bricks", "minecraft:packed_mud"]
 
+
+# Nation markets (EP6, ECONOMY_POLITICS_DESIGN §6.3, §5.6; market/market.js `nation` part). A nation of rank min_rank or
+# higher with a registered `building` (settle.toml market_hall, a town-tier building) founds its market there:
+# `/ttl nation market found` (the owner, at a Build Desk of that settlement; found_cost from the treasury, a sink). The market
+# is a node of the road graph (`n:<nation>`, life/road_charter.js +line) with its own prosperity P (0-200), recomputed on
+# Market Day: it drifts toward base_offset + the settlement's happiness by revert_pct, + trade_k x ln(1 + the Lightman's
+# Currency trade volume in the nation's claims since the last Market Day / volume_div) (market/lightman.js), + link_p per
+# canon market it reaches by road (at most link_cap), + war_p while the nation is at war, + debuff_p[stage] while upkeep is
+# unpaid. A market that reaches at least dues_links canon markets by road gets a CARAVAN VISIT each Market Day: visit_p and
+# dues per canon market reached; the dues are a faucet (`dues:<nation>`) capped at dues_cap a week: coffer_pct of them stay
+# in the market's coffer (the Steward's nations.toml nation_coffer replaces it), the rest goes to the treasury. The coffer
+# pays the trade-pact income (EP5) and is capped at coffer_cap. P feeds the nation's value (+ P / value_div, + golden_value
+# when Golden) and its upkeep (x 1 - upkeep_k x (P - 100) / 100, between upkeep_min and upkeep_max; nations.js +lines).
+[nation_market]
+min_rank = "town"
+building = "market_hall"
+found_cost = { gold = 20 }
+base_offset = 50               # base P = this + the settlement's happiness (happiness 50 -> P 100)
+revert_pct = 0.10
+trade_k = 3
+volume_div = 200
+link_p = 3
+link_cap = 12
+war_p = -2
+debuff_p = [0, -2, -4]         # by the unpaid-upkeep stage (nations.toml [upkeep.debuff])
+dues_links = 2
+dues = { bronze = 20 }         # per canon market reached, per Market Day visit
+dues_cap = { gold = 5 }        # a week, per nation
+visit_p = 2
+coffer_pct = 0.40
+coffer_cap = { gold = 50 }
+value_div = 10
+golden_value = 5
+upkeep_k = 0.2
+upkeep_min = 0.8
+upkeep_max = 1.1
+
+# Market politics (EP5, ECONOMY_POLITICS_DESIGN §5.6, §5.7, §5.10 E1; market/politics.js, market/lightman.js).
+# TARIFF at canon markets, for members of a player nation only (solo souls pay none): base x a relation step of `steps`:
+# favoured (0: the nation's owner is favoured_band or better with the market's faction and it is the nation's home faction,
+# or the nation is the vassal of such a nation), Friendly+ (0.5), neutral (1), Unfriendly or worse (2), read from the owner's
+# standing (the recognition snapshot while the owner is offline). The Envoy office moves one step toward favoured; a council
+# trade_sanction (arena/council.js) multiplies the tariff; markets of [politics.neutral] factions always charge `base` x 1 with
+# no modifier. A market without a faction charges the neutral step.
+[politics.tariff]
+base = 0.05
+steps = [0, 0.5, 1, 2]
+favoured_band = "honored"
+
+[politics.neutral]
+factions = ["dwargon"]         # canon: Dwargon trades with all; never embargoed, war does not lower its P
+
+# WAR DEMAND: while any war between player nations is active, goods of these categories cost x mult at every market and
+# are added to every market's wants. The declaration fee is economy.toml [fees] war_declare (nations/war.js +line).
+[politics.war]
+categories = ["smithing", "potions"]
+mult = 1.25
+
+# The CHURCH (Lubelius and Church chapels; no Church market exists yet: EP7 adds Lubelius): at the listed markets souls with
+# the Church's Sense above 0 are refused, and souls of `monster_races` pay x monster_mult tariff below Friendly. A holy tithe
+# of tithe_pct of the day's purchases at tithe_markets leaves their coffers each Market Day while the world's tide is light
+# (a sink).
+[politics.church]
+markets = []
+faction = "holy_church"
+monster_races = ["goblin", "hobgoblin", "lizardman", "dragonewt", "orc", "high_orc", "ogre", "kijin", "wight", "ghoul",
+  "slime", "demon_slime", "harpy", "beastfolk", "majin", "daemon", "vampire"]
+monster_mult = 1.5
+tithe_pct = 0.05
+tithe_markets = ["blumund", "englassia"]
+
+# EMBARGO: a member of a nation at active war with another nation is refused at that nation's stalls (Lightman traders in its
+# claims: PreTradeEvent denial, market/lightman.js). Dwargon (neutral) is never embargoed.
+[politics.embargo]
+enabled = true
+
+# TRADE PACT (SOCIETY E1): a `trade` treaty needs both nations recognised and their nation markets joined by road. Each
+# Monday's world_day pays each nation pact_k x ln(1 + volume / volume_div) bronze, volume = what its members traded at the
+# other nation's stalls that week; paid from the OTHER nation's market coffer (recycled money, never more than it holds),
+# at most pact_cap a week. Nothing is paid while the two are at war.
+[politics.pact]
+pact_k = 20
+volume_div = 100
+pact_cap = { gold = 5 }
+
+# NATION TAX: Lightman's Tax Collector (lightmanscurrency:tax_block) may be placed only by a nation's owner inside the
+# nation's own claims (the placement is cancelled otherwise). Its rate is capped by Lightman's server config
+# [taxes] maxTaxRate (pack/config/lightmanscurrency-server.txt: 10).
+[politics.tax]
+block = "lightmanscurrency:tax_block"
+max_tax_pct = 10
+
+# PLAYER SHOPS near a canon market (within domain_radius of its graph node) add + ln(1 + volume / volume_div) to its P.
+[politics.shops]
+domain_radius = 96
+volume_div = 200
+
+# The tithe of a ruled canon market waits for thrones (WP-W16).
+[politics.tithe]
+pct = 0.10
+requires_thrones = true
+
 [[market]]
 id = "blumund"
 anchor = "blumund"

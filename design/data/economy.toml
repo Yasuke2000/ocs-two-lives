@@ -613,6 +613,7 @@ reward = { coins = { gold = 9 }, rep = { blumund = 6 } }
 upkeep_per_chunk_week = { silver = 1 }
 altar = { silver = 5 }
 core_identify = { gold = 2 }
+war_declare = { gold = 10 }      # EP5: a declaration of war, from the declaring nation's treasury (nations/war.js)
 
 # Merit-lite (O5): placing infrastructure blocks inside a Public Works chunk earns merit; 100 merit = rep_per_100 rep
 # with the faction whose canon region the chunk lies in, and total merit >= builder_at gives the Builder title.

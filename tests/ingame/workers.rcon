@@ -1,0 +1,164 @@
+# Workers and production (CL3: settle/workers.js, +lines settle/settle.js (happiness food part, desk menu), subs/standing.js
+# (supply ships from the Warehouse); design/data/settle.toml [workers] [upkeep] [[job]] [[recipe]] and the production buildings).
+# A real nation on the Wave 0 probe platform (as dojo.rcon): TtlBotWrkA (owner) and TtlBotWrkB, chunk 0,-188 claimed, a
+# settlement with infra 200 (a village: 4 slots, 5 workers). Buildings (inside the platform's glass walls): a farm (48
+# farmland at 2..9 150 -3006..-3001 moist and under young wheat, so it stays farmland; a chest at 2 150 -3007), a granary (6 barrels
+# at 2..7 150 -3008, 32 bread), a woodcutter's lodge (9 oak logs at 2..4 150 -2999..-2997, a chest at 2 151 -2999), later a
+# warehouse (8 barrels at 6..9 150 -2999..-2998). Happiness 50 (x1.0). Bots are put back at the desk before the unclaim (a
+# world_day may move them).
+#   Hired hand on the farm: 200 bronze from the treasury, the wage 50. world_day without a hoe -> 4 wheat (x0.5); a hoe ->
+#   8 wheat, the hoe worn 8. A roster worker (fixture Woodsy) posted to the lodge -> post worker:1.3, 8 oak logs.
+#   Both souls away 100 h: away factor 0.5 x regency 0.8 -> 3 each; with the Steward (fixture Rigurd) x1.0 -> 4 = half.
+#   The Granary emptied: nobody eats, 0 output, the Needs board lists both. A Warehouse: the next day's output goes there,
+#   7 each (happiness 40 after the unfed day: x0.9, with the carried fractions).
+# Every block and entity is removed at the end.
+# Expect in the log: "[ttl] workers: TtlBotWrkA hired a farmer for the farm #1 of TtlBotWrkTown (200 bronze)",
+# "[ttl] workers: TtlBotWrkTown farm #1 (a hired farmer): 4 wheat (x1; lacks a tool (hoe))", "[ttl] workers: #<n> Woodsy of
+# TtlBotWrkA works the woodcutter_lodge #3 of TtlBotWrkTown", "... made 6 units (away 0.5, regency 0.8)".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotWrkA
+ttlbot spawn TtlBotWrkB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl settle test TtlBotWrkA wipe
+ttl nation test TtlBotWrkA drop
+ttl nation test TtlBotWrkB leaveparty
+ttl nation test TtlBotWrkA leaveparty
+ttl nation test TtlBotWrkA life2
+ttl nation test TtlBotWrkB life2
+ttl sub test TtlBotWrkA wipe
+ttl sub test TtlBotWrkA fast on
+ttl away test TtlBotWrkA reset
+ttl away test TtlBotWrkB reset
+clear TtlBotWrkA
+execute in minecraft:overworld run tp TtlBotWrkA 6 150 -2994
+execute in minecraft:overworld run tp TtlBotWrkB 5 150 -2994
+execute as TtlBotWrkA at TtlBotWrkA run ftbchunks unclaim
+ttl as TtlBotWrkA ftbteams party create TtlBotWrkParty
+ttl as TtlBotWrkA ftbteams party invite TtlBotWrkB
+ttl as TtlBotWrkB ftbteams party join TtlBotWrkA
+ttl nation test TtlBotWrkA boss1
+ttl econ give TtlBotWrkA 8000
+ttl nation expect TtlBotWrkA try_found_TtlBotWorkers ok
+execute as TtlBotWrkA at TtlBotWrkA run ftbchunks claim
+ttl nation expect TtlBotWrkA claims 1
+ttl settle test TtlBotWrkA desk
+execute as TtlBotWrkA run ttl nation deposit gold 30
+ttl settle expect TtlBotWrkA tryfound TtlBotWrkTown ok
+ttl settle test TtlBotWrkA infra 200
+ttl settle expect TtlBotWrkA slots 4
+ttl settle expect TtlBotWrkA tier village
+ttl nation expect TtlBotWrkA treasury 2500
+# The buildings: farm (#1), granary (#2), woodcutter's lodge (#3).
+execute in minecraft:overworld run fill 2 150 -3006 9 150 -3001 minecraft:farmland[moisture=7]
+execute in minecraft:overworld run fill 2 151 -3006 9 151 -3001 minecraft:wheat
+execute in minecraft:overworld run setblock 2 150 -3007 minecraft:chest
+execute in minecraft:overworld run fill 2 150 -3008 7 150 -3008 minecraft:barrel
+execute in minecraft:overworld run fill 2 150 -2999 4 150 -2997 minecraft:oak_log
+execute in minecraft:overworld run setblock 2 151 -2999 minecraft:chest
+ttl settle expect TtlBotWrkA tryregister farm 2 150 -3007 9 151 -3001 scanning
+@until 10 ttl settle expect TtlBotWrkA building farm 1
+ttl settle expect TtlBotWrkA tryregister granary 2 150 -3008 7 150 -3008 scanning
+@until 10 ttl settle expect TtlBotWrkA building granary 1
+ttl settle expect TtlBotWrkA tryregister woodcutter_lodge 2 150 -2999 4 151 -2997 scanning
+@until 10 ttl settle expect TtlBotWrkA building woodcutter_lodge 1
+execute in minecraft:overworld run item replace block 2 150 -3008 container.0 with minecraft:bread 32
+# A granary takes no worker; the owner hires a hand for the farm (hire cost, then the weekly wage, both from the treasury).
+ttl settle worker expect TtlBotWrkA try hire 2 job
+ttl settle worker expect TtlBotWrkA try hire 1 ok
+ttl settle worker expect TtlBotWrkA worker 1 hired
+ttl settle worker expect TtlBotWrkA try hire 1 taken
+ttl nation expect TtlBotWrkA treasury 2300
+ttl settle worker test TtlBotWrkA wages
+ttl nation expect TtlBotWrkA treasury 2250
+# Day 1: no hoe in the farm's chest -> half output.
+ttl events fire world_day
+ttl settle worker expect TtlBotWrkA last 1 4
+ttl settle worker expect TtlBotWrkA chest 1 minecraft:wheat 4
+ttl settle worker expect TtlBotWrkA lack 1 tool
+ttl settle worker expect TtlBotWrkA fed 1
+ttl settle worker expect TtlBotWrkA granary minecraft:bread 31
+# A hoe for the farm, an axe for the lodge; a roster worker for the lodge.
+execute in minecraft:overworld run item replace block 2 150 -3007 container.1 with minecraft:iron_hoe
+execute in minecraft:overworld run item replace block 2 151 -2999 container.1 with minecraft:iron_axe
+ttl sub test TtlBotWrkA fake Woodsy tensura:goblin 14 1 0 800 1 60 infantry
+ttl sub test TtlBotWrkA fake Rigurd tensura:goblin 20 3 2 1200 1 60 infantry
+ttl settle worker expect TtlBotWrkA try assign 2 @1 job
+ttl settle worker expect TtlBotWrkA try assign 3 @1 ok
+ttl settle worker expect TtlBotWrkA worker 3 sub
+ttl sub expect TtlBotWrkA post @1 worker:1.3
+ttl settle worker expect TtlBotWrkA try assign 1 @2 taken
+# Day 2: 8 wheat, the hoe worn; 8 logs at the lodge; two eat.
+ttl events fire world_day
+ttl settle worker expect TtlBotWrkA last 1 8
+ttl settle worker expect TtlBotWrkA chest 1 minecraft:wheat 12
+ttl settle worker expect TtlBotWrkA tool 1 8
+ttl settle worker expect TtlBotWrkA lack 1 none
+ttl settle worker expect TtlBotWrkA last 3 8
+ttl settle worker expect TtlBotWrkA chest 3 minecraft:oak_log 8
+ttl settle worker expect TtlBotWrkA fed 2
+ttl settle worker expect TtlBotWrkA granary minecraft:bread 29
+execute as TtlBotWrkA run ttl settle workers
+# Both souls away 100 h: away factor 0.5, regency 0.8 (no Steward) -> 3.2.
+ttl away test TtlBotWrkA offline 100
+ttl away test TtlBotWrkB offline 100
+ttl away expect TtlBotWrkA factor 0.5
+ttl events fire world_day
+ttl settle worker expect TtlBotWrkA last 1 3
+ttl settle worker expect TtlBotWrkA last 3 3
+# With the Steward the regency is x1.0: half of the full day (4.2 with the carried 0.2).
+ttl nation office test TtlBotWrkA appoint steward TtlBotWrkA @2
+ttl events fire world_day
+ttl settle worker expect TtlBotWrkA last 1 4
+ttl settle worker expect TtlBotWrkA last 3 4
+ttl settle worker expect TtlBotWrkA chest 1 minecraft:wheat 19
+ttl away test TtlBotWrkA reset
+ttl away test TtlBotWrkB reset
+# The Granary runs empty: nobody eats, nothing is made, the Needs board lists both.
+execute in minecraft:overworld run item replace block 2 150 -3008 container.0 with minecraft:air
+ttl events fire world_day
+ttl settle worker expect TtlBotWrkA unfed 2
+ttl settle worker expect TtlBotWrkA last 1 0
+ttl settle worker expect TtlBotWrkA last 3 0
+ttl settle worker expect TtlBotWrkA lack 1 food
+ttl settle worker expect TtlBotWrkA needs 2
+ttl settle worker expect TtlBotWrkA days 0
+execute as TtlBotWrkA run ttl settle needs
+# A Warehouse (#4): fed again, the day's output goes there; happiness 40 after the unfed day (x0.9).
+execute in minecraft:overworld run fill 6 150 -2999 9 150 -2998 minecraft:barrel
+ttl settle expect TtlBotWrkA tryregister warehouse 6 150 -2999 9 150 -2998 scanning
+@until 10 ttl settle expect TtlBotWrkA building warehouse 1
+execute in minecraft:overworld run item replace block 2 150 -3008 container.0 with minecraft:bread 16
+ttl settle worker expect TtlBotWrkA days 8
+ttl events fire world_day
+ttl settle expect TtlBotWrkA happiness 40
+ttl settle worker expect TtlBotWrkA warehouse minecraft:wheat 7
+ttl settle worker expect TtlBotWrkA warehouse minecraft:oak_log 7
+ttl settle worker expect TtlBotWrkA chest 1 minecraft:wheat 19
+ttl settle worker expect TtlBotWrkA fed 2
+# Levels come from days worked; freeing the roster worker gives its post back.
+ttl settle worker test TtlBotWrkA lvl 1 7
+ttl settle worker expect TtlBotWrkA level 1 2
+execute as TtlBotWrkA run ttl settle worker clear 3
+ttl settle worker expect TtlBotWrkA worker 3 none
+ttl sub expect TtlBotWrkA post @1 retinue
+# Clean up.
+ttl sub test TtlBotWrkA fast off
+ttl sub test TtlBotWrkA wipe
+execute in minecraft:overworld run fill 2 150 -3008 9 151 -2997 minecraft:air
+kill @e[type=minecraft:item,x=-11,y=148,z=-3011,dx=22,dy=8,dz=22]
+ttl settle test TtlBotWrkA wipe
+execute in minecraft:overworld run tp TtlBotWrkA 6 150 -2994
+execute as TtlBotWrkA at TtlBotWrkA run ftbchunks unclaim
+ttl nation test TtlBotWrkA drop
+ttl nation test TtlBotWrkB leaveparty
+ttl nation test TtlBotWrkA leaveparty
+execute as TtlBotWrkA at TtlBotWrkA run ftbchunks unclaim
+ttl away test TtlBotWrkA reset
+ttl away test TtlBotWrkB reset
+clear TtlBotWrkA
+ttl probe cleanup
+ttlbot remove TtlBotWrkA
+ttlbot remove TtlBotWrkB
+ttlbot remove TtlBotProbe

@@ -193,6 +193,7 @@ const TtlRoadCharter = {
       nodes[`t:${t}`] = tn[t]
       Object.keys(roads).forEach(r => { if (self.nearest(roads[r].pts, tn[t]) <= lr) edge(`t:${t}`, r) })
     })
+    if (typeof TtlNationMarket !== 'undefined') try { var nm = TtlNationMarket.nodes(server); Object.keys(nm).forEach(k => { nodes[`n:${k}`] = nm[k]; Object.keys(roads).forEach(r => { if (self.nearest(roads[r].pts, nm[k]) <= lr) edge(`n:${k}`, r) }) }) } catch (e) { console.error(`[ttl] road charter: nation market nodes failed: ${e}`) } // EP6: nation markets are nodes
     var laid = this.laidRoads(server)
     Object.keys(laid).forEach(id => {
       var c = laid[id]
@@ -235,7 +236,7 @@ const TtlRoadCharter = {
   // Other markets and test nodes reachable by road from `node` ("m:blumund", "t:a").
   reachable(server, node) {
     var d = this.reach(server, node)
-    return Object.keys(d).filter(n => n !== node && (n.indexOf('m:') === 0 || n.indexOf('t:') === 0)).map(n => ({ node: n, dist: d[n] }))
+    return Object.keys(d).filter(n => n !== node && (n.indexOf('m:') === 0 || n.indexOf('t:') === 0 || n.indexOf('n:') === 0)).map(n => ({ node: n, dist: d[n] }))
   },
 
   links(server, node) {

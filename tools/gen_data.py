@@ -2009,7 +2009,7 @@ def check_world(world: dict, data: dict) -> None:
     # world/chronicle.js reads this as TtlData.world; a wrong id would make a milestone that can never be reached, or an
     # effect that silently names nothing (design/architecture/world-state.md §3).
     ident, dim = r"[a-z0-9_]+", r"[a-z0-9_.-]+:[a-z0-9_/.-]+"
-    unknown = set(world) - {"chronicle", "continent", "threshold", "places", "rule", "balance", "milestone", "tide"}
+    unknown = set(world) - {"chronicle", "continent", "threshold", "places", "rule", "balance", "milestone", "tide", "council"}
     if unknown:
         raise SystemExit(f"world.toml: unknown tables {sorted(unknown)}")
     chron = world.get("chronicle", {})
@@ -3204,6 +3204,90 @@ def check_site(st: dict, data: dict) -> None:
         seen[tid] = t
 
 
+def check_workers(st: dict, data: dict) -> None:
+    """design/data/settle.toml [workers] [upkeep] [[job]] [[recipe]] (CL3: settle/workers.js)."""
+    w = "settle.toml"
+    coins = data.get("economy", {}).get("coins", {}).get("chain", [])
+    item_re = r"[a-z0-9_]+:[a-z0-9_/]+"
+    glob_re = r"\*[a-z0-9_]+|[a-z0-9_]+:[a-z0-9_/]+"
+    wk = st.get("workers", {})
+    tiers = st.get("infra", {}).get("tiers", {})
+    pt = wk.get("per_tier", {})
+    if sorted(pt) != sorted(tiers) or not all(is_int(v) and v >= 1 for v in pt.values()):
+        raise SystemExit(f"{w}: [workers] per_tier needs every [infra] tier ({', '.join(tiers)}) = an integer >= 1")
+    for k in ("buffer_days", "tool_wear", "chunk_loads"):
+        if not is_int(wk.get(k)) or wk[k] < 1:
+            raise SystemExit(f"{w}: [workers] {k} must be an integer >= 1")
+    for k in ("regency", "tool_missing"):
+        if not (is_num(wk.get(k)) and 0 <= wk[k] <= 1):
+            raise SystemExit(f"{w}: [workers] {k} must be a number 0-1")
+    if not (is_num(wk.get("level_step")) and 0 <= wk["level_step"] <= 1) or not is_int(wk.get("evolved_level")) or not 0 <= wk["evolved_level"] <= 4:
+        raise SystemExit(f"{w}: [workers] level_step 0-1 and evolved_level 0-4")
+    ld = wk.get("level_days")
+    if not (isinstance(ld, list) and len(ld) == 4 and all(is_int(v) and v >= 1 for v in ld) and ld == sorted(ld)):
+        raise SystemExit(f"{w}: [workers] level_days = 4 rising integers (days worked for levels 2-5)")
+    coin_table(f"{w}: [workers] hire_cost", wk.get("hire_cost"), coins)
+    coin_table(f"{w}: [workers] wage", wk.get("wage"), coins)
+    if not is_int(wk.get("unfed_happiness")):
+        raise SystemExit(f"{w}: [workers] unfed_happiness must be an integer")
+    mh = wk.get("meal_happiness")
+    if not (isinstance(mh, list) and len(mh) == 3 and all(is_int(v) for v in mh)):
+        raise SystemExit(f"{w}: [workers] meal_happiness = [tier 1, tier 2, tier 3] integers")
+    stor = wk.get("storage")
+    if not (isinstance(stor, list) and stor and all(re.fullmatch(item_re, str(x)) for x in stor)):
+        raise SystemExit(f"{w}: [workers] storage = [block ids]")
+    up = st.get("upkeep", {})
+    if not (is_num(up.get("food_per_day")) and up["food_per_day"] > 0):
+        raise SystemExit(f"{w}: [upkeep] food_per_day must be a number > 0")
+    foods = up.get("food", [])
+    if not foods:
+        raise SystemExit(f"{w}: [[upkeep.food]] needs at least one food")
+    for f in foods:
+        if not re.fullmatch(item_re, str(f.get("item", ""))) or not (is_num(f.get("value")) and f["value"] > 0) or f.get("tier") not in (1, 2, 3):
+            raise SystemExit(f"{w}: [[upkeep.food]] {f.get('item')!r}: item id, value > 0, tier 1-3")
+    recipes = {}
+    for r in st.get("recipe", []):
+        rw = f"{w}: recipe {r.get('id', '?')!r}"
+        if not re.fullmatch(r"[a-z0-9_]+", str(r.get("id", ""))) or r["id"] in recipes:
+            raise SystemExit(f"{rw}: a unique [a-z0-9_] id")
+        for part in ("input", "output"):
+            m = r.get(part)
+            if not isinstance(m, dict) or not m or not all(re.fullmatch(item_re, str(k)) and is_int(v) and v >= 1 for k, v in m.items()):
+                raise SystemExit(f"{rw}: {part} = {{\"ns:item\" = count >= 1}}")
+        recipes[r["id"]] = r
+    types = {b["id"] for b in st.get("building", [])}
+    seen_j, seen_b = set(), set()
+    for j in st.get("job", []):
+        jw = f"{w}: job {j.get('id', '?')!r}"
+        if not re.fullmatch(r"[a-z0-9_]+", str(j.get("id", ""))) or j["id"] in seen_j or not str(j.get("title", "")).strip():
+            raise SystemExit(f"{jw}: a unique [a-z0-9_] id and a title")
+        seen_j.add(j["id"])
+        if j.get("building") not in types:
+            raise SystemExit(f"{jw}: building {j.get('building')!r} is not a [[building]] type")
+        if j["building"] in seen_b:
+            raise SystemExit(f"{jw}: one job per building type ({j['building']} has one already)")
+        seen_b.add(j["building"])
+        has_out, has_rec = "output" in j, "recipes" in j
+        if has_out == has_rec:
+            raise SystemExit(f"{jw}: a producer has output, a converter has recipes (exactly one)")
+        if has_out:
+            m = j["output"]
+            if not isinstance(m, dict) or not m or not all(re.fullmatch(item_re, str(k)) and is_num(v) and v > 0 for k, v in m.items()):
+                raise SystemExit(f"{jw}: output = {{\"ns:item\" = per day > 0}}")
+        else:
+            if not isinstance(j["recipes"], list) or not j["recipes"] or any(x not in recipes for x in j["recipes"]):
+                raise SystemExit(f"{jw}: recipes must name [[recipe]] ids")
+            if not is_int(j.get("per_day")) or j["per_day"] < 1:
+                raise SystemExit(f"{jw}: per_day must be an integer >= 1")
+        if "tool" in j and not (isinstance(j["tool"], list) and all(re.fullmatch(glob_re, str(x)) for x in j["tool"])):
+            raise SystemExit(f"{jw}: tool = [item ids or *suffix globs]")
+        if "to" in j and j["to"] != "granary":
+            raise SystemExit(f"{jw}: to may only be \"granary\"")
+    for need in ("granary", "warehouse"):
+        if need not in types:
+            raise SystemExit(f"{w}: CL3 needs a [[building]] {need}")
+
+
 def check_war(nat: dict) -> None:
     """nations.toml [war] (SO-W1 + SO-P4 + SO-W3: nations/war.js)."""
     w = "nations.toml [war]"
@@ -3466,6 +3550,145 @@ def check_caravan(market: dict, data: dict) -> None:
         raise SystemExit("events.toml: the director event caravan is missing (market/caravan.js registers it)")
 
 
+def check_nation_market(market: dict, data: dict) -> None:
+    # market/market.js TtlNationMarket (EP6, ECONOMY §6.3): every knob by name, the rank and the hall building exist.
+    w = "market.toml [nation_market]"
+    c = market.get("nation_market")
+    if not isinstance(c, dict):
+        raise SystemExit(f"{w} missing")
+    coins = data.get("economy", {}).get("coins", {}).get("chain", [])
+    ranks = [str(r.get("id")) for r in data.get("nations", {}).get("rank", [])]
+    if str(c.get("min_rank")) not in ranks:
+        raise SystemExit(f"{w}: min_rank {c.get('min_rank')!r} is not a nations.toml rank ({', '.join(ranks)})")
+    types = {str(b.get("id")) for b in data.get("settle", {}).get("building", [])}
+    if str(c.get("building")) not in types:
+        raise SystemExit(f"{w}: building {c.get('building')!r} is not a settle.toml [[building]]")
+    for key in ("found_cost", "dues", "dues_cap", "coffer_cap"):
+        coin_table(f"{w} {key}", c.get(key), coins)
+    for key in ("base_offset", "trade_k", "volume_div", "link_p", "link_cap", "dues_links", "visit_p", "value_div", "golden_value"):
+        if not is_num(c.get(key)) or c[key] < 0:
+            raise SystemExit(f"{w}: {key} must be a number >= 0")
+    if c["volume_div"] <= 0 or c["value_div"] <= 0:
+        raise SystemExit(f"{w}: volume_div and value_div must be > 0")
+    for key in ("revert_pct", "coffer_pct", "upkeep_k"):
+        if not (is_num(c.get(key)) and 0 <= c[key] <= 1):
+            raise SystemExit(f"{w}: {key} must be 0-1")
+    if not (is_num(c.get("war_p")) and c["war_p"] <= 0):
+        raise SystemExit(f"{w}: war_p must be <= 0")
+    dp = c.get("debuff_p")
+    if not (isinstance(dp, list) and dp and all(is_num(v) and v <= 0 for v in dp)):
+        raise SystemExit(f"{w}: debuff_p is a list of numbers <= 0, one per upkeep debuff stage")
+    if not (is_num(c.get("upkeep_min")) and is_num(c.get("upkeep_max")) and 0 < c["upkeep_min"] <= 1 <= c["upkeep_max"]):
+        raise SystemExit(f"{w}: upkeep_min <= 1 <= upkeep_max")
+
+
+def check_politics(market: dict, data: dict) -> None:
+    # market/politics.js + market/lightman.js (EP5, ECONOMY §5.6, §5.7, §5.10 E1).
+    w = "market.toml [politics]"
+    p = market.get("politics")
+    if not isinstance(p, dict):
+        raise SystemExit(f"{w} missing")
+    known = {"tariff", "neutral", "war", "church", "embargo", "pact", "tax", "shops", "tithe"}
+    extra = set(p) - known
+    if extra:
+        raise SystemExit(f"{w}: unknown tables {sorted(extra)} (known: {sorted(known)})")
+    coins = data.get("economy", {}).get("coins", {}).get("chain", [])
+    factions = {str(f.get("id")) for f in data.get("factions", {}).get("faction", [])}
+    markets = {str(m.get("id")) for m in market.get("market", []) if not m.get("roving")}
+    t = p.get("tariff", {})
+    if not (is_num(t.get("base")) and 0 <= t["base"] <= 0.5):
+        raise SystemExit(f"{w}.tariff: base must be 0-0.5")
+    st = t.get("steps")
+    if not (isinstance(st, list) and len(st) == 4 and all(is_num(v) and v >= 0 for v in st) and st == sorted(st) and st[0] == 0):
+        raise SystemExit(f"{w}.tariff: steps = [favoured 0, friendly, neutral, unfriendly], rising")
+    if str(t.get("favoured_band")) not in ("friendly", "honored", "exalted"):
+        raise SystemExit(f"{w}.tariff: favoured_band is friendly, honored or exalted")
+    for fid in p.get("neutral", {}).get("factions", []):
+        if str(fid) not in factions:
+            raise SystemExit(f"{w}.neutral: {fid!r} is not a factions.toml faction")
+    war = p.get("war", {})
+    cats = {str(c.get("id")) for c in data.get("shops", {}).get("category", [])}
+    for cat in war.get("categories", []):
+        if str(cat) not in cats:
+            raise SystemExit(f"{w}.war: {cat!r} is not a shops.toml category")
+    if not (is_num(war.get("mult")) and war["mult"] >= 1):
+        raise SystemExit(f"{w}.war: mult must be >= 1")
+    ch = p.get("church", {})
+    for key in ("markets", "tithe_markets"):
+        for mid in ch.get(key, []):
+            if str(mid) not in markets:
+                raise SystemExit(f"{w}.church: {key} {mid!r} is not a market.toml market")
+    if str(ch.get("faction")) not in factions:
+        raise SystemExit(f"{w}.church: faction {ch.get('faction')!r} is not a factions.toml faction")
+    if not (is_num(ch.get("monster_mult")) and ch["monster_mult"] >= 1 and is_num(ch.get("tithe_pct")) and 0 <= ch["tithe_pct"] <= 0.5):
+        raise SystemExit(f"{w}.church: monster_mult >= 1, tithe_pct 0-0.5")
+    if not all(re.fullmatch(r"[a-z0-9_]+", str(r)) for r in ch.get("monster_races", [])):
+        raise SystemExit(f"{w}.church: monster_races are race ids without a namespace")
+    pact = p.get("pact", {})
+    if not (is_num(pact.get("pact_k")) and pact["pact_k"] >= 0 and is_num(pact.get("volume_div")) and pact["volume_div"] > 0):
+        raise SystemExit(f"{w}.pact: pact_k >= 0, volume_div > 0")
+    coin_table(f"{w}.pact pact_cap", pact.get("pact_cap"), coins)
+    tax = p.get("tax", {})
+    if not re.fullmatch(r"[a-z0-9_]+:[a-z0-9_/]+", str(tax.get("block", ""))):
+        raise SystemExit(f"{w}.tax: block must be a block id")
+    if not (is_int(tax.get("max_tax_pct")) and 1 <= tax["max_tax_pct"] <= 99):
+        raise SystemExit(f"{w}.tax: max_tax_pct 1-99")
+    lc = (ROOT / "pack" / "config" / "lightmanscurrency-server.txt").read_text(encoding="utf-8")
+    m = re.search(r"^\s*maxTaxRate\s*=\s*(\d+)", lc, re.M)
+    if not m or int(m.group(1)) != tax["max_tax_pct"]:
+        raise SystemExit(f"{w}.tax: max_tax_pct {tax['max_tax_pct']} must match pack/config/lightmanscurrency-server.txt [taxes] maxTaxRate")
+    sh = p.get("shops", {})
+    if not (is_num(sh.get("domain_radius")) and sh["domain_radius"] > 0 and is_num(sh.get("volume_div")) and sh["volume_div"] > 0):
+        raise SystemExit(f"{w}.shops: domain_radius and volume_div > 0")
+    if "war_declare" not in data.get("economy", {}).get("sinks", {}):
+        raise SystemExit("economy.toml [sinks]: war_declare missing (EP5: nations/war.js charges it)")
+
+
+OBJECTIVE_TYPES = {"deposit", "requests", "wants", "haul", "envoy", "produce", "treaty", "road", "feast", "contract", "duties", "ward"}
+
+
+def check_objectives(nat: dict, data: dict) -> None:
+    # nations/objectives.js (SO-M3): known types (a typo would never count), targets, rewards, needs.
+    w = "nations.toml [objectives]"
+    c = nat.get("objectives")
+    if not isinstance(c, dict):
+        raise SystemExit(f"{w} missing")
+    coins = data.get("economy", {}).get("coins", {}).get("chain", [])
+    if not (is_int(c.get("per_week")) and 1 <= c["per_week"] <= 5):
+        raise SystemExit(f"{w}: per_week 1-5")
+    coin_table(f"{w} reward_cap", c.get("reward_cap"), coins)
+    for key in ("seen_days", "renown"):
+        if not (is_int(c.get(key)) and c[key] >= 0):
+            raise SystemExit(f"{w}: {key} must be an integer >= 0")
+    rows = nat.get("objective", [])
+    ids = set()
+    enabled_types = set()
+    for r in rows:
+        rid = str(r.get("id", ""))
+        ww = f"nations.toml [[objective]] {rid}"
+        if not re.fullmatch(r"[a-z0-9_]+", rid) or rid in ids:
+            raise SystemExit(f"{ww}: id missing or repeated")
+        ids.add(rid)
+        if str(r.get("type")) not in OBJECTIVE_TYPES:
+            raise SystemExit(f"{ww}: type {r.get('type')!r} is not one of {sorted(OBJECTIVE_TYPES)}")
+        if not str(r.get("title", "")).strip() or not str(r.get("text", "")).strip():
+            raise SystemExit(f"{ww}: title and text are needed")
+        t = r.get("target")
+        if not (isinstance(t, list) and len(t) == 2 and all(is_int(v) for v in t) and 1 <= t[0] <= t[1]):
+            raise SystemExit(f"{ww}: target = [low, high], 1 <= low <= high")
+        if "per_member" in r and not (is_int(r["per_member"]) and r["per_member"] >= 0):
+            raise SystemExit(f"{ww}: per_member must be an integer >= 0")
+        coin_table(f"{ww} reward", r.get("reward"), coins)
+        if not (is_num(r.get("weight", 1)) and r.get("weight", 1) > 0):
+            raise SystemExit(f"{ww}: weight must be > 0")
+        if r.get("needs") not in (None, "market", "settlement", "workers", "partner"):
+            raise SystemExit(f"{ww}: needs is market, settlement, workers or partner")
+        if r.get("enabled", True) is not False:
+            enabled_types.add(str(r.get("type")))
+    if len(enabled_types) < c["per_week"]:
+        raise SystemExit(f"{w}: per_week {c['per_week']} needs at least that many enabled objective types")
+
+
 def check_recognition(nat: dict, data: dict) -> None:
     # nations/recognition.js (SO-P2) and nations/envoy.js (SO-M1).
     w = "nations.toml [recognition]"
@@ -3520,6 +3743,70 @@ def check_recognition(nat: dict, data: dict) -> None:
             raise SystemExit(f"{cw}: a court without a market needs anchor (anchors.toml) and radius")
     if not seen:
         raise SystemExit(f"{ew}: at least one [[envoy.court]]")
+
+
+COUNCIL_MOTIONS = {"trade_sanction", "sanction", "pardon", "world_law", "recognise_claim"}
+
+
+def check_council(world: dict) -> None:
+    # arena/council.js (SO-P3) reads these by name; a missing motion type or a law without days breaks a session silently.
+    w = "world.toml [council]"
+    c = world.get("council")
+    if not isinstance(c, dict):
+        raise SystemExit(f"{w} missing")
+    for key, lo, hi in (("vote_hours", 1, 24 * 14), ("session_days", 1, 28), ("max_motions", 1, 10), ("per_seat", 1, 10),
+                        ("min_seats", 1, 50), ("step_order", 1, 99)):
+        if not is_int(c.get(key)) or not lo <= c[key] <= hi:
+            raise SystemExit(f"{w}: {key} must be an integer {lo}-{hi}")
+    for key in ("quorum", "majority"):
+        if not (is_num(c.get(key)) and 0 <= c[key] < 1):
+            raise SystemExit(f"{w}: {key} must be 0 <= x < 1")
+    for key in ("legendary_seats", "draw_law", "month_step"):
+        if not isinstance(c.get(key), bool):
+            raise SystemExit(f"{w}: {key} must be true or false")
+    for key, slots in (("news_open", ("{seats}",)), ("news_motion", ("{n}", "{what}")), ("news_passed", ("{n}", "{what}", "{yes}", "{no}")),
+                       ("news_failed", ("{n}", "{what}", "{yes}", "{no}"))):
+        if not all(x in str(c.get(key, "")) for x in slots):
+            raise SystemExit(f"{w}: {key} must name {', '.join(slots)}")
+    motions = c.get("motion", {})
+    if set(motions) != COUNCIL_MOTIONS:
+        raise SystemExit(f"{w}: [council.motion.*] must be exactly {sorted(COUNCIL_MOTIONS)}")
+    for mid, m in motions.items():
+        mw = f"{w} motion {mid}"
+        if not str(m.get("what", "")).strip():
+            raise SystemExit(f"{mw}: what text missing")
+        if m.get("enabled", True) is False:
+            if not str(m.get("refused", "")).strip():
+                raise SystemExit(f"{mw}: a disabled motion needs a refused text")
+            continue
+        want = {"trade_sanction": "nation", "sanction": "nation", "pardon": "nation", "world_law": "law"}.get(mid)
+        if m.get("target") != want:
+            raise SystemExit(f"{mw}: target must be {want!r}")
+    for mid, knob, lo, hi in (("trade_sanction", "tariff", 1, 5), ("sanction", "upkeep", 1, 5)):
+        m = motions[mid]
+        if not (is_num(m.get(knob)) and lo < m[knob] <= hi) or not is_int(m.get("days")) or not 1 <= m["days"] <= 90:
+            raise SystemExit(f"{w} motion {mid}: {knob} in ({lo}, {hi}] and days 1-90")
+    seen = set()
+    for law in c.get("law", []):
+        lw = f"{w} law {law.get('id')!r}"
+        if not re.fullmatch(r"[a-z0-9_]+", str(law.get("id", ""))) or law["id"] in seen:
+            raise SystemExit(f"{lw}: a unique id [a-z0-9_]")
+        seen.add(law["id"])
+        if not str(law.get("title", "")).strip() or not str(law.get("text", "")).strip():
+            raise SystemExit(f"{lw}: title and text")
+        if not is_int(law.get("days")) or not 1 <= law["days"] <= 90:
+            raise SystemExit(f"{lw}: days 1-90")
+        knobs = set(law) - {"id", "title", "text", "days", "drawn"}
+        if not knobs or knobs - {"no_war", "tariff"}:
+            raise SystemExit(f"{lw}: effect knobs are no_war (true) and tariff (a factor); got {sorted(knobs)}")
+        if "no_war" in law and law["no_war"] is not True:
+            raise SystemExit(f"{lw}: no_war must be true")
+        if "tariff" in law and not (is_num(law["tariff"]) and 0 <= law["tariff"] <= 3):
+            raise SystemExit(f"{lw}: tariff must be a factor 0-3")
+        if not isinstance(law.get("drawn", False), bool):
+            raise SystemExit(f"{lw}: drawn must be true or false")
+    if not seen:
+        raise SystemExit(f"{w}: at least one [[council.law]]")
 
 
 def check_pair_delegate(subs: dict, req: dict, data: dict) -> None:
@@ -3829,6 +4116,7 @@ def render() -> dict[Path, str]:
     if "settle" in data:
         check_settle(data["settle"], data)
         check_site(data["settle"], data)
+        check_workers(data["settle"], data)
     if "battle" in data:
         check_battle(data["battle"], data)
     if "subs" in data:
@@ -3838,8 +4126,11 @@ def render() -> dict[Path, str]:
         check_expedition(data["expedition"], data)
     if "market" in data:
         check_caravan(data["market"], data)
+        check_nation_market(data["market"], data)
+        check_politics(data["market"], data)
     if "nations" in data:
         check_recognition(data["nations"], data)
+        check_objectives(data["nations"], data)
     if "tribes" in data:
         check_tribes(data["tribes"], data)
 
@@ -3848,6 +4139,7 @@ def render() -> dict[Path, str]:
         check_arenas(data["arenas"], data.get("bosses"))
     if "world" in data:
         check_world(data["world"], data)
+        check_council(data["world"])
     if "npc_gear" in data:
         from npc_gear_check import check_npc_gear  # noqa: E402 (tools/ is on sys.path above)
         check_npc_gear(data["npc_gear"])

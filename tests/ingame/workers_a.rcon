@@ -1,0 +1,50 @@
+# Workers, restart pair part A (CL3; GRAND_DESIGN §5.4 step 4): TtlBotWrkR's nation (with TtlBotProbe) founds a settlement
+# on the probe platform with a farm WITHOUT a chest (48 farmland at 2..9 150 -3006..-3001) and a granary (6 barrels, 10
+# bread), and hires a hand for the farm. A world_day makes 4 wheat (no hoe: x0.5) that has nowhere to go: it waits in the
+# farm's buffer. Then the bots are removed and everything stays: restart the server (tools/local.sh restart) and run
+# workers_b.rcon, which checks the hired hand, the buffer and the Granary, puts a chest in the farm, and cleans up.
+# Also passes with a /reload instead of the restart.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotWrkR
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl settle test TtlBotWrkR wipe
+ttl nation test TtlBotWrkR drop
+ttl nation test TtlBotProbe leaveparty
+ttl nation test TtlBotWrkR leaveparty
+ttl nation test TtlBotWrkR life2
+ttl nation test TtlBotProbe life2
+ttl away test TtlBotWrkR reset
+ttl away test TtlBotProbe reset
+clear TtlBotWrkR
+execute in minecraft:overworld run tp TtlBotWrkR 6 150 -2994
+execute as TtlBotWrkR at TtlBotWrkR run ftbchunks unclaim
+ttl as TtlBotWrkR ftbteams party create TtlBotWrkRParty
+ttl as TtlBotWrkR ftbteams party invite TtlBotProbe
+ttl as TtlBotProbe ftbteams party join TtlBotWrkR
+ttl nation test TtlBotWrkR boss1
+ttl econ give TtlBotWrkR 8000
+ttl nation expect TtlBotWrkR try_found_TtlBotWorkersR ok
+execute as TtlBotWrkR at TtlBotWrkR run ftbchunks claim
+ttl settle test TtlBotWrkR desk
+execute as TtlBotWrkR run ttl nation deposit gold 30
+ttl settle expect TtlBotWrkR tryfound TtlBotWrkRTown ok
+ttl settle test TtlBotWrkR infra 100
+execute in minecraft:overworld run fill 2 150 -3006 9 150 -3001 minecraft:farmland[moisture=7]
+execute in minecraft:overworld run fill 2 151 -3006 9 151 -3001 minecraft:wheat
+execute in minecraft:overworld run fill 2 150 -3008 7 150 -3008 minecraft:barrel
+ttl settle expect TtlBotWrkR tryregister farm 2 150 -3007 9 151 -3001 scanning
+@until 10 ttl settle expect TtlBotWrkR building farm 1
+ttl settle expect TtlBotWrkR tryregister granary 2 150 -3008 7 150 -3008 scanning
+@until 10 ttl settle expect TtlBotWrkR building granary 1
+execute in minecraft:overworld run item replace block 2 150 -3008 container.0 with minecraft:bread 10
+ttl settle worker expect TtlBotWrkR try hire 1 ok
+ttl events fire world_day
+ttl settle worker expect TtlBotWrkR last 1 4
+ttl settle worker expect TtlBotWrkR buffer 1 minecraft:wheat 4
+ttl settle worker expect TtlBotWrkR lack 1 room
+ttl settle worker expect TtlBotWrkR granary minecraft:bread 9
+clear TtlBotWrkR
+ttlbot remove TtlBotWrkR
+ttlbot remove TtlBotProbe

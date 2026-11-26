@@ -1,0 +1,78 @@
+# The Walpurgis council, restart pair part A (SO-P3: arena/council.js). The three nations of council.rcon (A and B recognised,
+# two seats; C a hamlet); a session opens, A tables a trade sanction on C and both seats vote yes. The motion stays open: its
+# timer (council.1, 48 h) and the votes must survive the restart; council_b.rcon closes it and cleans up.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotCouA
+ttlbot spawn TtlBotCouB
+ttlbot spawn TtlBotCouC
+ttlbot spawn TtlBotCouA2
+ttlbot spawn TtlBotCouB2
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotCouA drop
+ttl nation test TtlBotCouB drop
+ttl nation test TtlBotCouC drop
+ttl nation test TtlBotCouA leaveparty
+ttl nation test TtlBotCouB leaveparty
+ttl nation test TtlBotCouC leaveparty
+ttl nation test TtlBotCouA2 leaveparty
+ttl nation test TtlBotCouB2 leaveparty
+ttl nation test TtlBotProbe leaveparty
+ttl nation test TtlBotCouA life2
+ttl nation test TtlBotCouB life2
+ttl nation test TtlBotCouC life2
+ttl away test TtlBotCouA reset
+ttl away test TtlBotCouB reset
+ttl away test TtlBotCouC reset
+ttl council test reset
+ttl council test seats nations
+clear TtlBotCouA
+clear TtlBotCouB
+clear TtlBotCouC
+execute in minecraft:overworld run tp TtlBotCouA 2 150 -2995
+execute in minecraft:overworld run tp TtlBotCouB 3 150 -2995
+execute in minecraft:overworld run tp TtlBotCouC 4 150 -2995
+ttl as TtlBotCouA ftbteams party create TtlBotCouPartyA
+ttl as TtlBotCouB ftbteams party create TtlBotCouPartyB
+ttl as TtlBotCouC ftbteams party create TtlBotCouPartyC
+ttl as TtlBotCouA ftbteams party invite TtlBotCouA2
+ttl as TtlBotCouA2 ftbteams party join TtlBotCouA
+ttl as TtlBotCouB ftbteams party invite TtlBotCouB2
+ttl as TtlBotCouB2 ftbteams party join TtlBotCouB
+ttl as TtlBotCouC ftbteams party invite TtlBotProbe
+ttl as TtlBotProbe ftbteams party join TtlBotCouC
+ttl nation test TtlBotCouA boss1
+ttl nation test TtlBotCouB boss1
+ttl nation test TtlBotCouC boss1
+ttl econ give TtlBotCouA 5000
+ttl econ give TtlBotCouB 5000
+ttl econ give TtlBotCouC 5000
+ttl nation expect TtlBotCouA try_found_TtlBotCouNatA ok
+ttl nation expect TtlBotCouB try_found_TtlBotCouNatB ok
+ttl nation expect TtlBotCouC try_found_TtlBotCouNatC ok
+ttl rep set TtlBotCouA dwargon 30
+ttl rep set TtlBotCouA blumund 30
+ttl rep set TtlBotCouA lizardmen 30
+ttl rep set TtlBotCouB dwargon 30
+ttl rep set TtlBotCouB blumund 30
+ttl rep set TtlBotCouB lizardmen 30
+ttl econ give TtlBotCouA 15500
+ttl econ give TtlBotCouB 15500
+execute as TtlBotCouA run ttl nation deposit gold 155
+execute as TtlBotCouB run ttl nation deposit gold 155
+ttl nation expect TtlBotCouA rank village
+ttl nation expect TtlBotCouB rank village
+ttl nation recognition check
+ttl nation recognition expect TtlBotCouA yes
+ttl nation recognition expect TtlBotCouB yes
+ttl nation recognition expect TtlBotCouC no
+ttl council open nodraw
+ttl council expect seats 2
+execute as TtlBotCouA run ttl council propose trade_sanction TtlBotCouNatC
+execute as TtlBotCouA run ttl council vote 1 yes
+execute as TtlBotCouB run ttl council vote 1 yes
+ttl council expect motion 1 state open
+ttl council expect motion 1 votes 2
+ttl day expect timer council.1 yes
+ttl council expect effect TtlBotCouNatC tariff 1

@@ -1192,6 +1192,7 @@ const TtlData = {
     },
     "groups": {
       "battle": "legion",
+      "council": "nation",
       "exped": "legion",
       "intel": "nation",
       "market": "realm",
@@ -4976,6 +4977,9 @@ const TtlData = {
       },
       "upkeep_per_chunk_week": {
         "silver": 1
+      },
+      "war_declare": {
+        "gold": 10
       }
     }
   },
@@ -7371,6 +7375,117 @@ const TtlData = {
         "specialities": []
       }
     ],
+    "nation_market": {
+      "base_offset": 50,
+      "building": "market_hall",
+      "coffer_cap": {
+        "gold": 50
+      },
+      "coffer_pct": 0.4,
+      "debuff_p": [
+        0,
+        -2,
+        -4
+      ],
+      "dues": {
+        "bronze": 20
+      },
+      "dues_cap": {
+        "gold": 5
+      },
+      "dues_links": 2,
+      "found_cost": {
+        "gold": 20
+      },
+      "golden_value": 5,
+      "link_cap": 12,
+      "link_p": 3,
+      "min_rank": "town",
+      "revert_pct": 0.1,
+      "trade_k": 3,
+      "upkeep_k": 0.2,
+      "upkeep_max": 1.1,
+      "upkeep_min": 0.8,
+      "value_div": 10,
+      "visit_p": 2,
+      "volume_div": 200,
+      "war_p": -2
+    },
+    "politics": {
+      "church": {
+        "faction": "holy_church",
+        "markets": [],
+        "monster_mult": 1.5,
+        "monster_races": [
+          "goblin",
+          "hobgoblin",
+          "lizardman",
+          "dragonewt",
+          "orc",
+          "high_orc",
+          "ogre",
+          "kijin",
+          "wight",
+          "ghoul",
+          "slime",
+          "demon_slime",
+          "harpy",
+          "beastfolk",
+          "majin",
+          "daemon",
+          "vampire"
+        ],
+        "tithe_markets": [
+          "blumund",
+          "englassia"
+        ],
+        "tithe_pct": 0.05
+      },
+      "embargo": {
+        "enabled": true
+      },
+      "neutral": {
+        "factions": [
+          "dwargon"
+        ]
+      },
+      "pact": {
+        "pact_cap": {
+          "gold": 5
+        },
+        "pact_k": 20,
+        "volume_div": 100
+      },
+      "shops": {
+        "domain_radius": 96,
+        "volume_div": 200
+      },
+      "tariff": {
+        "base": 0.05,
+        "favoured_band": "honored",
+        "steps": [
+          0,
+          0.5,
+          1,
+          2
+        ]
+      },
+      "tax": {
+        "block": "lightmanscurrency:tax_block",
+        "max_tax_pct": 10
+      },
+      "tithe": {
+        "pct": 0.1,
+        "requires_thrones": true
+      },
+      "war": {
+        "categories": [
+          "smithing",
+          "potions"
+        ],
+        "mult": 1.25
+      }
+    },
     "prosperity": {
       "bands": {
         "desperate": 50,
@@ -7544,6 +7659,194 @@ const TtlData = {
       "per_band": 0.15,
       "rep": 3
     },
+    "objective": [
+      {
+        "id": "deposit",
+        "per_member": 100,
+        "reward": {
+          "bronze": 60
+        },
+        "target": [
+          200,
+          400
+        ],
+        "text": "Pay {n} bronze into the treasury",
+        "title": "Fill the treasury",
+        "type": "deposit",
+        "weight": 3
+      },
+      {
+        "id": "requests",
+        "per_member": 1,
+        "reward": {
+          "bronze": 80
+        },
+        "target": [
+          3,
+          5
+        ],
+        "text": "Finish {n} paid guild or city requests",
+        "title": "Answer the boards",
+        "type": "requests",
+        "weight": 3
+      },
+      {
+        "id": "wants",
+        "per_member": 2,
+        "reward": {
+          "bronze": 60
+        },
+        "target": [
+          4,
+          8
+        ],
+        "text": "Fill {n} city wants",
+        "title": "Feed the cities",
+        "type": "wants",
+        "weight": 2
+      },
+      {
+        "id": "haul",
+        "reward": {
+          "bronze": 80
+        },
+        "target": [
+          1,
+          2
+        ],
+        "text": "Deliver {n} haul contracts",
+        "title": "Carry the trade",
+        "type": "haul",
+        "weight": 2
+      },
+      {
+        "id": "envoy",
+        "reward": {
+          "bronze": 100
+        },
+        "target": [
+          1,
+          1
+        ],
+        "text": "Have an envoy received at a canon court",
+        "title": "Be heard at court",
+        "type": "envoy",
+        "weight": 1
+      },
+      {
+        "id": "produce",
+        "needs": "workers",
+        "reward": {
+          "bronze": 80
+        },
+        "target": [
+          48,
+          96
+        ],
+        "text": "Produce {n} goods in your settlements",
+        "title": "Work the land",
+        "type": "produce",
+        "weight": 2
+      },
+      {
+        "id": "treaty",
+        "needs": "partner",
+        "reward": {
+          "bronze": 60
+        },
+        "target": [
+          1,
+          1
+        ],
+        "text": "Hold a treaty with another nation",
+        "title": "Keep your word",
+        "type": "treaty",
+        "weight": 1
+      },
+      {
+        "id": "road",
+        "needs": "market",
+        "reward": {
+          "bronze": 100
+        },
+        "target": [
+          1,
+          1
+        ],
+        "text": "Join your market to a canon market by road",
+        "title": "Open the roads",
+        "type": "road",
+        "weight": 1
+      },
+      {
+        "enabled": false,
+        "id": "feast",
+        "reward": {
+          "bronze": 80
+        },
+        "target": [
+          1,
+          1
+        ],
+        "text": "Hold a feast or a festival",
+        "title": "Hold a feast",
+        "type": "feast",
+        "weight": 1
+      },
+      {
+        "enabled": false,
+        "id": "contract",
+        "reward": {
+          "bronze": 120
+        },
+        "target": [
+          1,
+          1
+        ],
+        "text": "Ship an export contract four weeks running",
+        "title": "Keep a contract",
+        "type": "contract",
+        "weight": 1
+      },
+      {
+        "enabled": false,
+        "id": "duties",
+        "reward": {
+          "bronze": 60
+        },
+        "target": [
+          3,
+          6
+        ],
+        "text": "Finish {n} nation duties",
+        "title": "Serve the nation",
+        "type": "duties",
+        "weight": 2
+      },
+      {
+        "enabled": false,
+        "id": "ward",
+        "reward": {
+          "bronze": 80
+        },
+        "target": [
+          1,
+          1
+        ],
+        "text": "Keep your ward of the forest Calm",
+        "title": "Keep the ward calm",
+        "type": "ward",
+        "weight": 1
+      }
+    ],
+    "objectives": {
+      "per_week": 3,
+      "renown": 1,
+      "reward_cap": {
+        "gold": 3
+      },
+      "seen_days": 7
+    },
     "office": [
       {
         "canon": "Benimaru",
@@ -7687,8 +7990,7 @@ const TtlData = {
           "what": "a pact of non-aggression ({days} days)"
         },
         "trade": {
-          "enabled": false,
-          "refused": "A trade pact needs two nation markets joined by a road (they open with nation markets, EP6).",
+          "days": 0,
           "what": "a trade pact"
         },
         "tribute": {
@@ -10903,6 +11205,230 @@ const TtlData = {
         "title": "Guard post"
       },
       {
+        "id": "woodcutter_lodge",
+        "needs": [
+          {
+            "match": [
+              "*_log"
+            ],
+            "min": 8,
+            "what": "a log pile"
+          },
+          {
+            "match": [
+              "minecraft:chest",
+              "minecraft:barrel"
+            ],
+            "min": 1,
+            "what": "a chest or barrel"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "Woodcutter's lodge"
+      },
+      {
+        "id": "fishery",
+        "needs": [
+          {
+            "match": [
+              "minecraft:water"
+            ],
+            "min": 30,
+            "what": "water"
+          },
+          {
+            "match": [
+              "minecraft:chest",
+              "minecraft:barrel"
+            ],
+            "min": 1,
+            "what": "a chest or barrel"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "Fishery"
+      },
+      {
+        "id": "ranch",
+        "needs": [
+          {
+            "match": [
+              "*_fence",
+              "*_fence_gate"
+            ],
+            "min": 20,
+            "what": "a fenced pen"
+          },
+          {
+            "match": [
+              "minecraft:hay_block"
+            ],
+            "min": 1,
+            "what": "a hay bale"
+          },
+          {
+            "match": [
+              "minecraft:chest",
+              "minecraft:barrel"
+            ],
+            "min": 1,
+            "what": "a chest or barrel"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "Ranch"
+      },
+      {
+        "id": "sawmill",
+        "needs": [
+          {
+            "match": [
+              "minecraft:crafting_table"
+            ],
+            "min": 1,
+            "what": "a crafting table"
+          },
+          {
+            "match": [
+              "minecraft:chest",
+              "minecraft:barrel"
+            ],
+            "min": 1,
+            "what": "a chest or barrel"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "Sawmill"
+      },
+      {
+        "id": "mason_yard",
+        "needs": [
+          {
+            "match": [
+              "minecraft:stonecutter"
+            ],
+            "min": 1,
+            "what": "a stonecutter"
+          },
+          {
+            "match": [
+              "minecraft:chest",
+              "minecraft:barrel"
+            ],
+            "min": 1,
+            "what": "a chest or barrel"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "Mason's yard"
+      },
+      {
+        "id": "warehouse",
+        "needs": [
+          {
+            "match": [
+              "minecraft:chest",
+              "minecraft:barrel",
+              "minecraft:trapped_chest"
+            ],
+            "min": 8,
+            "what": "chests or barrels"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "Warehouse"
+      },
+      {
+        "id": "mine_entrance",
+        "needs": [
+          {
+            "match": [
+              "minecraft:ladder"
+            ],
+            "min": 6,
+            "what": "ladders (the shaft)"
+          },
+          {
+            "match": [
+              "minecraft:chest",
+              "minecraft:barrel"
+            ],
+            "min": 1,
+            "what": "a chest or barrel"
+          }
+        ],
+        "tier": "village",
+        "title": "Mine entrance"
+      },
+      {
+        "id": "kitchen",
+        "needs": [
+          {
+            "match": [
+              "minecraft:smoker",
+              "minecraft:furnace"
+            ],
+            "min": 1,
+            "what": "a smoker or furnace"
+          },
+          {
+            "match": [
+              "minecraft:chest",
+              "minecraft:barrel"
+            ],
+            "min": 1,
+            "what": "a chest or barrel"
+          }
+        ],
+        "tier": "village",
+        "title": "Kitchen"
+      },
+      {
+        "id": "smelter",
+        "needs": [
+          {
+            "match": [
+              "minecraft:furnace",
+              "minecraft:blast_furnace"
+            ],
+            "min": 2,
+            "what": "furnaces"
+          },
+          {
+            "match": [
+              "minecraft:chest",
+              "minecraft:barrel"
+            ],
+            "min": 1,
+            "what": "a chest or barrel"
+          }
+        ],
+        "tier": "village",
+        "title": "Smelter"
+      },
+      {
+        "id": "apothecary",
+        "needs": [
+          {
+            "match": [
+              "minecraft:brewing_stand"
+            ],
+            "min": 1,
+            "what": "a brewing stand"
+          },
+          {
+            "match": [
+              "minecraft:chest",
+              "minecraft:barrel"
+            ],
+            "min": 1,
+            "what": "a chest or barrel"
+          }
+        ],
+        "tier": "village",
+        "title": "Apothecary"
+      },
+      {
         "entities": [
           {
             "min": 2,
@@ -10928,6 +11454,31 @@ const TtlData = {
         ],
         "tier": "hamlet",
         "title": "Training yard"
+      },
+      {
+        "amenity": true,
+        "id": "market_hall",
+        "needs": [
+          {
+            "match": [
+              "minecraft:barrel",
+              "minecraft:chest",
+              "minecraft:trapped_chest"
+            ],
+            "min": 4,
+            "what": "barrels or chests (the stalls)"
+          },
+          {
+            "match": [
+              "*_wool",
+              "*_carpet"
+            ],
+            "min": 8,
+            "what": "an awning (wool or carpet)"
+          }
+        ],
+        "tier": "town",
+        "title": "Market Hall"
       },
       {
         "amenity": true,
@@ -10973,6 +11524,275 @@ const TtlData = {
         "village": 200
       }
     },
+    "job": [
+      {
+        "building": "farm",
+        "id": "farmer",
+        "output": {
+          "minecraft:wheat": 8
+        },
+        "title": "Farmer",
+        "tool": [
+          "*_hoe"
+        ]
+      },
+      {
+        "building": "woodcutter_lodge",
+        "id": "woodcutter",
+        "output": {
+          "minecraft:oak_log": 8
+        },
+        "title": "Woodcutter",
+        "tool": [
+          "*_axe"
+        ]
+      },
+      {
+        "building": "fishery",
+        "id": "fisher",
+        "output": {
+          "minecraft:cod": 4,
+          "minecraft:salmon": 2
+        },
+        "title": "Fisher",
+        "to": "granary",
+        "tool": [
+          "minecraft:fishing_rod"
+        ]
+      },
+      {
+        "building": "ranch",
+        "id": "rancher",
+        "output": {
+          "minecraft:beef": 2,
+          "minecraft:leather": 1,
+          "minecraft:white_wool": 2
+        },
+        "title": "Rancher",
+        "tool": [
+          "minecraft:shears"
+        ]
+      },
+      {
+        "building": "mine_entrance",
+        "id": "miner",
+        "output": {
+          "minecraft:coal": 3,
+          "minecraft:cobblestone": 12,
+          "minecraft:raw_iron": 2
+        },
+        "title": "Miner",
+        "tool": [
+          "*_pickaxe"
+        ]
+      },
+      {
+        "building": "sawmill",
+        "id": "sawyer",
+        "per_day": 8,
+        "recipes": [
+          "planks_oak",
+          "planks_spruce",
+          "planks_birch"
+        ],
+        "title": "Sawyer",
+        "tool": [
+          "*_axe"
+        ]
+      },
+      {
+        "building": "mason_yard",
+        "id": "mason",
+        "per_day": 16,
+        "recipes": [
+          "stone_bricks"
+        ],
+        "title": "Mason",
+        "tool": [
+          "*_pickaxe"
+        ]
+      },
+      {
+        "building": "smelter",
+        "id": "smelter",
+        "per_day": 8,
+        "recipes": [
+          "iron_ingot",
+          "gold_ingot"
+        ],
+        "title": "Smelter"
+      },
+      {
+        "building": "smithy",
+        "id": "smith",
+        "per_day": 2,
+        "recipes": [
+          "iron_pickaxe",
+          "iron_axe",
+          "shears"
+        ],
+        "title": "Smith"
+      },
+      {
+        "building": "kitchen",
+        "id": "cook",
+        "per_day": 8,
+        "recipes": [
+          "rabbit_stew",
+          "mushroom_stew",
+          "cooked_beef",
+          "bread"
+        ],
+        "title": "Cook",
+        "to": "granary"
+      },
+      {
+        "building": "apothecary",
+        "id": "apothecary",
+        "per_day": 2,
+        "recipes": [
+          "low_potion"
+        ],
+        "title": "Apothecary"
+      }
+    ],
+    "recipe": [
+      {
+        "id": "planks_oak",
+        "input": {
+          "minecraft:oak_log": 1
+        },
+        "output": {
+          "minecraft:oak_planks": 6
+        }
+      },
+      {
+        "id": "planks_spruce",
+        "input": {
+          "minecraft:spruce_log": 1
+        },
+        "output": {
+          "minecraft:spruce_planks": 6
+        }
+      },
+      {
+        "id": "planks_birch",
+        "input": {
+          "minecraft:birch_log": 1
+        },
+        "output": {
+          "minecraft:birch_planks": 6
+        }
+      },
+      {
+        "id": "stone_bricks",
+        "input": {
+          "minecraft:cobblestone": 1
+        },
+        "output": {
+          "minecraft:stone_bricks": 1
+        }
+      },
+      {
+        "id": "iron_ingot",
+        "input": {
+          "minecraft:raw_iron": 1
+        },
+        "output": {
+          "minecraft:iron_ingot": 1
+        }
+      },
+      {
+        "id": "gold_ingot",
+        "input": {
+          "minecraft:raw_gold": 1
+        },
+        "output": {
+          "minecraft:gold_ingot": 1
+        }
+      },
+      {
+        "id": "iron_pickaxe",
+        "input": {
+          "minecraft:iron_ingot": 3,
+          "minecraft:stick": 2
+        },
+        "output": {
+          "minecraft:iron_pickaxe": 1
+        }
+      },
+      {
+        "id": "iron_axe",
+        "input": {
+          "minecraft:iron_ingot": 3,
+          "minecraft:stick": 2
+        },
+        "output": {
+          "minecraft:iron_axe": 1
+        }
+      },
+      {
+        "id": "shears",
+        "input": {
+          "minecraft:iron_ingot": 2
+        },
+        "output": {
+          "minecraft:shears": 1
+        }
+      },
+      {
+        "id": "bread",
+        "input": {
+          "minecraft:wheat": 3
+        },
+        "output": {
+          "minecraft:bread": 1
+        }
+      },
+      {
+        "id": "cooked_beef",
+        "input": {
+          "minecraft:beef": 1
+        },
+        "output": {
+          "minecraft:cooked_beef": 1
+        }
+      },
+      {
+        "id": "mushroom_stew",
+        "input": {
+          "minecraft:bowl": 1,
+          "minecraft:brown_mushroom": 1,
+          "minecraft:red_mushroom": 1
+        },
+        "output": {
+          "minecraft:mushroom_stew": 1
+        }
+      },
+      {
+        "id": "rabbit_stew",
+        "input": {
+          "minecraft:baked_potato": 1,
+          "minecraft:bowl": 1,
+          "minecraft:brown_mushroom": 1,
+          "minecraft:carrot": 1,
+          "minecraft:cooked_rabbit": 1
+        },
+        "output": {
+          "minecraft:rabbit_stew": 1
+        }
+      },
+      {
+        "id": "low_potion",
+        "input": {
+          "minecraft:glass_bottle": 1,
+          "tensura:hipokute_grass": 4
+        },
+        "output": {
+          "tensura:low_potion": 1
+        }
+      }
+    ],
     "scan": {
       "budget_ms": 20,
       "max_size": [
@@ -11082,7 +11902,96 @@ const TtlData = {
         "style": "tempest",
         "title": "Inn (Tempest timber)"
       }
-    ]
+    ],
+    "upkeep": {
+      "food": [
+        {
+          "item": "minecraft:bread",
+          "tier": 1,
+          "value": 1
+        },
+        {
+          "item": "minecraft:baked_potato",
+          "tier": 1,
+          "value": 1
+        },
+        {
+          "item": "minecraft:carrot",
+          "tier": 1,
+          "value": 0.5
+        },
+        {
+          "item": "minecraft:cod",
+          "tier": 1,
+          "value": 0.5
+        },
+        {
+          "item": "minecraft:cooked_cod",
+          "tier": 2,
+          "value": 1
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "tier": 2,
+          "value": 2
+        },
+        {
+          "item": "minecraft:cooked_chicken",
+          "tier": 2,
+          "value": 1.5
+        },
+        {
+          "item": "minecraft:mushroom_stew",
+          "tier": 3,
+          "value": 2
+        },
+        {
+          "item": "minecraft:rabbit_stew",
+          "tier": 3,
+          "value": 3
+        }
+      ],
+      "food_per_day": 1
+    },
+    "workers": {
+      "buffer_days": 3,
+      "chunk_loads": 64,
+      "evolved_level": 1,
+      "hire_cost": {
+        "silver": 20
+      },
+      "level_days": [
+        7,
+        21,
+        42,
+        70
+      ],
+      "level_step": 0.1,
+      "meal_happiness": [
+        0,
+        5,
+        10
+      ],
+      "per_tier": {
+        "city": 12,
+        "hamlet": 3,
+        "kingdom": 12,
+        "town": 8,
+        "village": 5
+      },
+      "regency": 0.8,
+      "storage": [
+        "minecraft:chest",
+        "minecraft:barrel",
+        "minecraft:trapped_chest"
+      ],
+      "tool_missing": 0.5,
+      "tool_wear": 8,
+      "unfed_happiness": -10,
+      "wage": {
+        "silver": 5
+      }
+    }
   },
   "shops": {
     "category": [
@@ -13265,6 +14174,10 @@ const TtlData = {
           "text": "{what}"
         },
         {
+          "kind": "council",
+          "text": "The Walpurgis council: {what}"
+        },
+        {
           "kind": "war",
           "text": "War: {what}"
         },
@@ -14775,6 +15688,68 @@ const TtlData = {
       ],
       "outside_counts": true,
       "overworld": "minecraft:overworld"
+    },
+    "council": {
+      "draw_law": true,
+      "law": [
+        {
+          "days": 14,
+          "drawn": true,
+          "id": "walpurgis_truce",
+          "no_war": true,
+          "text": "No nation may declare a war while the truce holds.",
+          "title": "the Walpurgis Truce"
+        },
+        {
+          "days": 28,
+          "drawn": true,
+          "id": "open_roads",
+          "tariff": 0.5,
+          "text": "Canon markets halve the tariff they charge the nations' members.",
+          "title": "the Law of Open Roads"
+        }
+      ],
+      "legendary_seats": true,
+      "majority": 0.5,
+      "max_motions": 3,
+      "min_seats": 2,
+      "month_step": true,
+      "motion": {
+        "pardon": {
+          "target": "nation",
+          "what": "a pardon for {nation} (its oathbreaker mark is lifted)"
+        },
+        "recognise_claim": {
+          "enabled": false,
+          "refused": "No throne can be claimed yet: the council recognises claims once thrones exist.",
+          "what": "a throne claim"
+        },
+        "sanction": {
+          "days": 14,
+          "target": "nation",
+          "upkeep": 1.25,
+          "what": "a sanction on {nation} (+25% upkeep for {days} days)"
+        },
+        "trade_sanction": {
+          "days": 14,
+          "target": "nation",
+          "tariff": 1.5,
+          "what": "a trade sanction on {nation} (x1.5 tariff at every canon market for {days} days)"
+        },
+        "world_law": {
+          "target": "law",
+          "what": "{law} as a world law for {days} days"
+        }
+      },
+      "news_failed": "The Walpurgis council rejects motion #{n}: {what} ({yes} for, {no} against, {abstain} abstaining{why}).",
+      "news_motion": "Motion #{n} before the Walpurgis council: {what}. The seats vote within {hours} hours.",
+      "news_open": "The Walpurgis council sits: {seats} seats. Motions may be tabled for {days} days (/ttl council).",
+      "news_passed": "The Walpurgis council passes motion #{n}: {what} ({yes} for, {no} against, {abstain} abstaining).",
+      "per_seat": 1,
+      "quorum": 0.5,
+      "session_days": 3,
+      "step_order": 64,
+      "vote_hours": 48
     },
     "milestone": [
       {

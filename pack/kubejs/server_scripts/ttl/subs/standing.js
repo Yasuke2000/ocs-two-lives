@@ -195,6 +195,7 @@ const TtlStanding = {
   // The first row this order may take now: {rid, src, market, pay, place, force?, title} or null.
   pick(server, uuid, order, x) {
     var done = order.done || []
+    var self = this
     if (order.src === 'city') {
       var mid = String(order.filter)
       var tpls = {}
@@ -204,17 +205,18 @@ const TtlStanding = {
         var t = tpls[String(r.tpl)]
         if (!t || !t.delegable || done.indexOf(String(r.rid)) >= 0) return false
         if (r.kind === 'parcel') return true
-        if (r.kind === 'supply') return typeof TtlWarehouse !== 'undefined' // CL3: supply ships from the nation Warehouse
+        if (r.kind === 'supply') return self.shipFor(server, uuid, r) !== null // CL3: supply ships from the nation Warehouse
         return false
       })
       if (!rows.length) return null
       var row = rows[0]
-      return { rid: String(row.rid), src: 'city', market: mid, pay: Number(row.pay || 0), place: `${TtlMarket.title(mid)}: ${TtlReq.describe({ kind: row.kind, market: mid, dest: row.dest, good: row.good, n: row.n })}`, kind: String(row.kind) }
+      var out = { rid: String(row.rid), src: 'city', market: mid, pay: Number(row.pay || 0), place: `${TtlMarket.title(mid)}: ${TtlReq.describe({ kind: row.kind, market: mid, dest: row.dest, good: row.good, n: row.n })}`, kind: String(row.kind) }
+      if (row.kind === 'supply') out.ship = self.shipFor(server, uuid, row)
+      return out
     }
     if (order.src === 'guild') {
       var cap = Math.min(this.letterIndex(x), Number(order.orank || 0))
       var only = this.RANKS.indexOf(String(order.filter)) >= 0 ? this.RANKS.indexOf(String(order.filter)) : -1
-      var self = this
       var es = TtlGuild.entries(server, 'desk').filter(e => {
         var b = e.b
         if (self.notDelegable(b) || done.indexOf(`g:${b.id}:${e.stamp}`) >= 0) return false
@@ -228,6 +230,17 @@ const TtlStanding = {
       return { rid: `g:${e.b.id}:${e.stamp}`, src: 'guild', market: String(this.conf().guild_market || 'blumund'), pay: coins, place: `the guild board: ${e.b.title}`, force: this.cullForce(e.b.min_rank), bounty: String(e.b.id), rep: (e.b.reward || {}).rep || {} }
     }
     return null
+  },
+
+  // CL3: a supply row ships from the owner's nation Warehouse: {key, item, n} when it holds the units, else null.
+  shipFor(server, uuid, row) {
+    if (typeof TtlWorkers === 'undefined') return null
+    var key = TtlWorkers.natOf(server, uuid)
+    if (!key || !TtlWorkers.hasWarehouse(server, key)) return null
+    var good = TtlShop.good(row.good)
+    var n = Number(row.n || 0) * Number(good.count || 1)
+    if (n <= 0 || TtlWorkers.count(server, key, String(good.item)) < n) return null
+    return { key: key, item: String(good.item), n: n }
   },
 
   hoursOf(server, uuid, sid) {
@@ -274,6 +287,7 @@ const TtlStanding = {
     if (!row) return 'no matching row'
     var coffer = Number(TtlMarket.read(server).coffer[String(row.market)] || 0)
     if (coffer <= 0) return `the ${TtlMarket.title(row.market)} coffer is empty`
+    if (row.ship && TtlWorkers.take(server, row.ship.key, row.ship.item, row.ship.n) < row.ship.n) return 'the Warehouse is short' // CL3: the goods leave with the subordinate
     var half = Number(order.runs) >= 1 ? this.num(this.conf().later_mult, 0.5) : 1
     var factor = 1
     try {

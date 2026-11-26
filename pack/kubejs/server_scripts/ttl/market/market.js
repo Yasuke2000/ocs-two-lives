@@ -66,7 +66,7 @@ const TtlMarket = {
 
   read(server) {
     var st = TtlShop.sread(server)
-    ;['p', 'spent', 'safety', 'merit', 'filled', 'wants', 'events', 'city', 'paid', 'inflow'].forEach(k => { if (!st[k] || typeof st[k] !== 'object') st[k] = {} })
+    ;['p', 'spent', 'safety', 'merit', 'filled', 'wants', 'events', 'city', 'paid', 'inflow', 'lvol', 'nation'].forEach(k => { if (!st[k] || typeof st[k] !== 'object') st[k] = {} })
     var wk = TtlEcon.weekKey()
     if (st.wk !== wk) {
       st.wk = wk
@@ -150,6 +150,30 @@ const TtlMarket = {
     this.write(server, st)
   },
 
+  // EP5 (market/lightman.js): a player shop's trade near a canon market (its graph node within [politics.shops]
+  // domain_radius) counts for that market's P on Market Day. Returns the market id or ''.
+  shopVolume(server, dim, x, z, bronze) {
+    if (String(dim) !== TtlLife.OVERWORLD || typeof TtlRoadCharter === 'undefined') return ''
+    var nodes = TtlRoadCharter.static().nodes || {}
+    var r = this.num((((this.conf().politics || {}).shops) || {}).domain_radius, 96)
+    var hit = ''
+    var best = r + 1
+    this.markets().forEach(m => {
+      var nd = nodes[String(m.id)]
+      if (!nd) return
+      var d = Math.sqrt(Math.pow(Number(nd[0]) - x, 2) + Math.pow(Number(nd[1]) - z, 2))
+      if (d <= r && d < best) {
+        best = d
+        hit = String(m.id)
+      }
+    })
+    if (!hit) return ''
+    var st = this.read(server)
+    st.lvol[hit] = Number(st.lvol[hit] || 0) + Math.floor(Number(bronze))
+    this.write(server, st)
+    return hit
+  },
+
   // ---- events --------------------------------------------------------------------------------------------------------
 
   eventDef(id) {
@@ -212,11 +236,15 @@ const TtlMarket = {
     var cats = (market.imports || []).map(String)
     var extra = []
     this.activeEvents(st, market.id).forEach(e => ((self.eventDef(e.id) || {}).wants || []).forEach(g => extra.push(String(g))))
+    if (typeof TtlPolitics !== 'undefined' && this.srv) try { if (TtlPolitics.warActive(this.srv)) TtlPolitics.warGoods().forEach(c => { if (cats.indexOf(c) < 0) cats.push(c) }) } catch (e) { console.error(`[ttl] market: war wants failed: ${e}`) } // EP5: war demand
     var goods = (TtlShop.conf().good || []).filter(g => !g.kind && (cats.indexOf(String(g.category)) >= 0 || extra.indexOf(String(g.id)) >= 0) && Number(g.tier) <= this.num((this.conf().wants || {}).max_tier, 2))
     return { goods: goods, extra: extra }
   },
 
+  srv: null,
+
   rollWants(server, st, market) {
+    this.srv = server
     var w = this.conf().wants || {}
     var pool = this.wantGoods(st, market)
     var list = pool.goods.slice()
@@ -269,6 +297,7 @@ const TtlMarket = {
     st.filled[mid] = Number(st.filled[mid] || 0) + 1
     this.write(server, st)
     TtlEcon.pay(server, player, Number(want.price), `want:${mid}:${good.id}`)
+    if (typeof TtlObjectives !== 'undefined') TtlObjectives.countPlayer(server, player, 'wants', 1) // SO-M3
     console.info(`[ttl] market: ${name} sold ${good.id} to ${mid} for ${want.price} bronze (coffer ${st.coffer[mid]})`)
     return { ok: true, paid: Number(want.price) }
   },
@@ -406,6 +435,7 @@ const TtlMarket = {
         p += Math.min(self.num(pc.merit_cap, 4), Math.floor(Number(st.merit[fac] || 0) / self.num(pc.merit_per, 100)))
       }
       p += self.num(pc.want_filled, 1) * Number(st.filled[mid] || 0)
+      if (Number(st.lvol[mid] || 0) > 0) p += Math.log(1 + Number(st.lvol[mid]) / self.num((((self.conf().politics || {}).shops) || {}).volume_div, 200)) // EP5: player shops nearby
       self.activeEvents(st, mid).forEach(e => { p += self.num((self.eventDef(e.id) || {}).p_per_day, 0) })
       p = Math.max(0, Math.min(200, Math.round(p * 10) / 10))
       st.p[mid] = p
@@ -425,7 +455,9 @@ const TtlMarket = {
         }
       }
     })
+    if (typeof TtlPolitics !== 'undefined') try { TtlPolitics.tithe(server, st) } catch (e) { console.error(`[ttl] market: holy tithe failed: ${e}`) } // EP5: the Church's tithe
     st.spent = {}
+    st.lvol = {}
     st.safety = {}
     st.merit = {}
     st.filled = {}
@@ -447,6 +479,11 @@ const TtlMarket = {
     this.postCityBounties(server, st)
     this.write(server, st)
     TtlShop.restock(server)
+    try {
+      TtlNationMarket.day(server, why).forEach(c => changes.push(c)) // EP6: nation markets
+    } catch (e) {
+      console.error(`[ttl] market: nation markets failed: ${e}`)
+    }
     console.info(`[ttl] market: Market Day (${why}): ${changes.join(', ')}`)
     return changes
   },
@@ -523,6 +560,426 @@ const TtlMarket = {
     })
   }
 }
+
+// ---- Nation markets (EP6, ECONOMY_POLITICS_DESIGN §6.3, §5.6; knobs market.toml [nation_market]) ----------------------
+// A nation of rank min_rank+ founds its market at a registered Market Hall (settle.toml market_hall): `/ttl nation market
+// found` (the owner, at a Build Desk of the hall's settlement; found_cost from the treasury, a sink). The market is the node
+// `n:<nation>` of the road graph (life/road_charter.js +line) at the hall's centre, with its own P (0-200), recomputed on
+// Market Day (TtlNationMarket.day, the end of TtlMarket.marketDay): toward base_offset + the settlement's happiness by
+// revert_pct, + trade_k x ln(1 + Lightman trade volume in the nation's claims / volume_div) (market/lightman.js), + link_p
+// per canon market reached by road (cap link_cap), + war_p at war, + debuff_p[upkeep debuff stage]. Reaching dues_links
+// canon markets by road brings a CARAVAN VISIT each Market Day: + visit_p and dues per canon market reached (a faucet booked
+// `dues:<nation>`, capped at dues_cap a week): the coffer keeps coffer_pct (the Steward's nation_coffer through
+// TtlMarket.nationCofferShare), the treasury gets the rest. The coffer pays trade-pact income (EP5) and an owner may fund it
+// from the treasury (`/ttl nation market fund <bronze>`, a transfer). P adds to the nation's value (P / value_div, +
+// golden_value when Golden) and scales its upkeep (nations.js +lines). A market whose hall is no longer registered closes.
+// Record: `ttl.market` (TtlMarket.read) .nation = {nationKey: {p, coffer, s (settlement n), b (building b), at: [x, z],
+//   founded, vol, links, dues, wk, visits, test: [node]}}; its P log rows use the market id `n:<nation>`.
+const TtlNationMarket = {
+  conf() {
+    return TtlMarket.conf().nation_market || {}
+  },
+
+  num(v, d) {
+    return TtlMarket.num(v, d)
+  },
+
+  all(server) {
+    return TtlMarket.read(server).nation
+  },
+
+  of(server, key) {
+    return key ? this.all(server)[String(key)] || null : null
+  },
+
+  // The hall a record stands on: {s, b} or null (the building was unregistered or the settlement is gone).
+  hallOf(server, key, r) {
+    if (r.fixture) return { s: { n: 0, happiness: 50 }, b: null } // the test hook's fixture market (no settlement)
+    if (typeof TtlSettle === 'undefined') return null
+    var type = String(this.conf().building || 'market_hall')
+    var out = null
+    TtlSettle.of(server, key).forEach(s => (s.buildings || []).forEach(b => {
+      if (!out && String(b.type) === type && Number(s.n) === Number(r.s) && Number(b.b) === Number(r.b)) out = { s: s, b: b }
+    }))
+    return out
+  },
+
+  rankIndex(id) {
+    return TtlNations.ranks().map(r => String(r.id)).indexOf(String(id))
+  },
+
+  // {nationKey: [x, z]} of every nation market (life/road_charter.js graph +line).
+  nodes(server) {
+    var all = this.all(server)
+    var out = {}
+    Object.keys(all).forEach(k => { if (Array.isArray(all[k].at)) out[k] = all[k].at })
+    return out
+  },
+
+  // Graph nodes this market reaches by road (and the test hook's links).
+  reached(server, key) {
+    var r = this.of(server, key)
+    if (!r) return []
+    var out = []
+    try {
+      if (typeof TtlRoadCharter !== 'undefined') Object.keys(TtlRoadCharter.reach(server, `n:${key}`)).forEach(n => { if (n !== `n:${key}` && (n.indexOf('m:') === 0 || n.indexOf('n:') === 0)) out.push(n) })
+    } catch (e) {
+      console.warn(`[ttl] market: nation market roads unreadable: ${e}`)
+    }
+    ;(r.test || []).forEach(n => { if (out.indexOf(String(n)) < 0) out.push(String(n)) })
+    return out
+  },
+
+  // Canon markets reached by road.
+  links(server, key) {
+    return this.reached(server, key).filter(n => n.indexOf('m:') === 0).length
+  },
+
+  // Two nation markets joined by road (either side's test links count).
+  linked(server, a, b) {
+    if (!this.of(server, a) || !this.of(server, b)) return false
+    return this.reached(server, a).indexOf(`n:${b}`) >= 0 || this.reached(server, b).indexOf(`n:${a}`) >= 0
+  },
+
+  cofferShare(server, key) {
+    return Number(TtlMarket.nationCofferShare(server, key, this.num(this.conf().coffer_pct, 0.4)))
+  },
+
+  found(server, player) {
+    if (TtlLife.phase(player) !== 'life2') throw 'life2: nation markets are for souls in their second life'
+    var nat = TtlNations.requireOwner(server, player)
+    var c = this.conf()
+    if (this.of(server, nat.key)) throw `exists: ${nat.rec.name} already has its market`
+    if (this.rankIndex(nat.rec.rank) < this.rankIndex(c.min_rank || 'town')) throw `rank: a nation market needs a nation of rank ${c.min_rank || 'town'} (${nat.rec.name} is a ${nat.rec.rank})`
+    var at = TtlSettle.deskAt(server, player)
+    if (!at.s) throw 'none: this desk stands in no settlement'
+    var type = String(c.building || 'market_hall')
+    var hall = null
+    ;(at.s.buildings || []).forEach(b => { if (!hall && String(b.type) === type) hall = b })
+    if (!hall) throw `hall: ${at.s.name} has no registered Market Hall (/ttl settle register ${type} <box>)`
+    var cost = TtlEcon.amount(c.found_cost || { gold: 20 })
+    var all = TtlNations.all(server)
+    if (Number(all[nat.key].treasury || 0) < cost) throw `funds: a market charter costs ${TtlEcon.text(cost)} from the treasury`
+    all[nat.key].treasury = Number(all[nat.key].treasury || 0) - cost
+    TtlNations.save(server, all)
+    if (cost > 0) TtlEcon.note(server, 'sink', cost, 'nation_market:found')
+    var st = TtlMarket.read(server)
+    var box = hall.box
+    var p = this.num(c.base_offset, 50) + Number(at.s.happiness || 50)
+    st.nation[nat.key] = { p: p, coffer: 0, s: Number(at.s.n), b: Number(hall.b), at: [Math.floor((box[0] + box[3]) / 2), Math.floor((box[2] + box[5]) / 2)], founded: Date.now(), vol: 0, links: 0, dues: 0, wk: TtlEcon.weekKey(), visits: 0, test: [] }
+    TtlMarket.write(server, st)
+    var line = `${nat.rec.name} opens its market at ${at.s.name}.`
+    console.info(`[ttl] market: ${line} (P ${p}, by ${player.username})`)
+    TtlNations.tell(server, nat.key, line)
+    if (typeof TtlNews !== 'undefined') try { TtlNews.post(server, 'world_news', line) } catch (e) { console.warn(`[ttl] market: news failed: ${e}`) }
+    try {
+      TtlNations.value(server, nat.key)
+    } catch (e) {
+      console.error(`[ttl] market: value refresh failed: ${e}`)
+    }
+    return st.nation[nat.key]
+  },
+
+  close(server, player) {
+    var nat = TtlNations.requireOwner(server, player)
+    var st = TtlMarket.read(server)
+    if (!st.nation[nat.key]) throw `none: ${nat.rec.name} has no market`
+    delete st.nation[nat.key]
+    TtlMarket.write(server, st)
+    console.info(`[ttl] market: ${nat.rec.name} closed its market (${player.username})`)
+  },
+
+  // The owner moves bronze from the treasury into the market's coffer (a transfer).
+  fund(server, player, bronze) {
+    var nat = TtlNations.requireOwner(server, player)
+    var n = Math.floor(Number(bronze))
+    if (!(n > 0)) throw 'amount: fund it with some bronze'
+    var st = TtlMarket.read(server)
+    var r = st.nation[nat.key]
+    if (!r) throw `none: ${nat.rec.name} has no market`
+    var all = TtlNations.all(server)
+    if (Number(all[nat.key].treasury || 0) < n) throw `funds: the treasury holds ${TtlEcon.text(Number(all[nat.key].treasury || 0)) || 'nothing'}`
+    var room = Math.max(0, TtlEcon.amount(this.conf().coffer_cap || { gold: 50 }) - Number(r.coffer || 0))
+    n = Math.min(n, room)
+    if (n <= 0) throw 'full: the market coffer is at its cap'
+    all[nat.key].treasury = Number(all[nat.key].treasury || 0) - n
+    TtlNations.save(server, all)
+    r.coffer = Number(r.coffer || 0) + n
+    TtlMarket.write(server, st)
+    return n
+  },
+
+  // EP5 trade-pact income: takes up to `want` from the coffer; returns what it took.
+  cofferTake(server, key, want) {
+    var st = TtlMarket.read(server)
+    var r = st.nation[String(key)]
+    if (!r) return 0
+    var n = Math.max(0, Math.min(Number(r.coffer || 0), Math.floor(Number(want))))
+    r.coffer = Number(r.coffer || 0) - n
+    TtlMarket.write(server, st)
+    return n
+  },
+
+  // market/lightman.js: trade at a stall in the nation's claims. True when it has a market.
+  volume(server, key, bronze) {
+    var st = TtlMarket.read(server)
+    var r = st.nation[String(key)]
+    if (!r) return false
+    r.vol = Number(r.vol || 0) + Math.floor(Number(bronze))
+    TtlMarket.write(server, st)
+    return true
+  },
+
+  atWar(server, key) {
+    var rec = TtlNations.all(server)[key]
+    return !!rec && (rec.wars || []).some(w => {
+      try {
+        return TtlNations.atWar(server, key, w.with)
+      } catch (e) {
+        return false
+      }
+    })
+  },
+
+  // Market Day for every nation market: P, the caravan visit and its dues. Returns ["n:<key> p0->p"].
+  day(server, why) {
+    var c = this.conf()
+    var st = TtlMarket.read(server)
+    var nations = TtlNations.all(server)
+    var self = this
+    var out = []
+    var wk = TtlEcon.weekKey()
+    var notes = []
+    Object.keys(st.nation).forEach(key => {
+      var r = st.nation[key]
+      if (!nations[key]) {
+        delete st.nation[key]
+        return
+      }
+      var hall = self.hallOf(server, key, r)
+      if (!hall) {
+        delete st.nation[key]
+        notes.push([key, 'its Market Hall is no longer registered: the nation market is closed'])
+        console.info(`[ttl] market: the nation market of ${nations[key].name} closed (no Market Hall)`)
+        return
+      }
+      if (r.wk !== wk) {
+        r.wk = wk
+        r.dues = 0
+      }
+      var p0 = Number(r.p)
+      var base = self.num(c.base_offset, 50) + Number(hall.s.happiness || 50)
+      var p = p0 + (base - p0) * self.num(c.revert_pct, 0.1)
+      p += self.num(c.trade_k, 3) * Math.log(1 + Number(r.vol || 0) / self.num(c.volume_div, 200))
+      var links = self.links(server, key)
+      p += Math.min(self.num(c.link_cap, 12), links * self.num(c.link_p, 3))
+      if (self.atWar(server, key)) p += self.num(c.war_p, -2)
+      var dp = c.debuff_p || [0, -2, -4]
+      p += self.num(dp[Math.max(0, Math.min(dp.length - 1, Number(nations[key].debuff || 0)))], 0)
+      if (links >= self.num(c.dues_links, 2)) {
+        p += self.num(c.visit_p, 2)
+        var dues = Math.max(0, Math.min(links * TtlEcon.amount(c.dues || { bronze: 20 }), TtlEcon.amount(c.dues_cap || { gold: 5 }) - Number(r.dues || 0)))
+        if (dues > 0) {
+          var keep = Math.floor(dues * self.cofferShare(server, key))
+          var room = Math.max(0, TtlEcon.amount(c.coffer_cap || { gold: 50 }) - Number(r.coffer || 0))
+          keep = Math.min(keep, room)
+          r.coffer = Number(r.coffer || 0) + keep
+          r.dues = Number(r.dues || 0) + dues
+          var nall = TtlNations.all(server)
+          nall[key].treasury = Number(nall[key].treasury || 0) + (dues - keep)
+          TtlNations.save(server, nall)
+          TtlEcon.note(server, 'faucet', dues, `dues:${key}`)
+          notes.push([key, `a caravan stopped at the market: ${TtlEcon.text(dues)} in trade dues (${TtlEcon.text(keep) || 'nothing'} to the market coffer)`])
+          console.info(`[ttl] market: a caravan visits the nation market of ${nations[key].name}: ${dues} bronze dues (${keep} to its coffer)`)
+        }
+        r.visits = Number(r.visits || 0) + 1
+      }
+      p = Math.max(0, Math.min(200, Math.round(p * 10) / 10))
+      r.p = p
+      r.vol = 0
+      r.links = links
+      out.push(`n:${key} ${p0}->${p}`)
+      TtlMarket.log(server, `n:${key}`, p0, p, why || 'market_day')
+    })
+    TtlMarket.write(server, st)
+    notes.forEach(n => {
+      try {
+        if (typeof TtlAway !== 'undefined') TtlAway.noteNation(server, n[0], 'market', { place: (nations[n[0]] || {}).name || n[0], what: n[1] }, { key: `nmarket:${TtlDay.index(Date.now())}` })
+      } catch (e) {
+        console.error(`[ttl] market: nation market ledger line failed: ${e}`)
+      }
+    })
+    return out
+  },
+
+  // nations.js valueParts +line: P / value_div (+ golden_value when Golden).
+  valueOf(server, key) {
+    var r = this.of(server, key)
+    if (!r) return 0
+    var c = this.conf()
+    return Math.round(Number(r.p) / this.num(c.value_div, 10) + (TtlMarket.band(Number(r.p)) === 'Golden' ? this.num(c.golden_value, 5) : 0))
+  },
+
+  // nations.js upkeep +line: upkeep x (1 - upkeep_k x (P - 100) / 100), clamped.
+  upkeepMult(server, key) {
+    var r = this.of(server, key)
+    if (!r) return 1
+    var c = this.conf()
+    var m = 1 - this.num(c.upkeep_k, 0.2) * (Number(r.p) - 100) / 100
+    return Math.round(Math.max(this.num(c.upkeep_min, 0.8), Math.min(this.num(c.upkeep_max, 1.1), m)) * 1000) / 1000
+  },
+
+  lines(server, key) {
+    var r = this.of(server, key)
+    if (!r) return ['  market: none (a town with a registered Market Hall: the owner opens one with /ttl nation market found)']
+    return [`  market: P ${Math.round(Number(r.p))} (${TtlMarket.band(Number(r.p))}) · coffer ${TtlEcon.text(Number(r.coffer || 0)) || '0 bronze'} · road links to ${r.links || 0} canon market${Number(r.links) === 1 ? '' : 's'} · dues this week ${TtlEcon.text(Number(r.dues || 0)) || 'none'} · upkeep x${this.upkeepMult(server, key)}`]
+  }
+}
+
+// Players: /ttl nation market                    your nation's market
+//          /ttl nation market found | close | fund <bronze>     the owner (found: at a Build Desk of the Market Hall's settlement)
+// Ops:     /ttl nation market test <player> link <node> | unlink | p <n> | coffer <n> | volume <bronze> | day | fixture | drop
+//          /ttl nation market expect <player> node yes|no | p <n> | p_min <n> | coffer <n> | links <n> | dues <n> | value <n> |
+//                                     upkeep <mult> | linked <otherPlayer> yes|no | tryfound ok|<reason>
+//          (<node> = m:<market>, or the name of another nation's member for that nation's market)
+ServerEvents.commandRegistry(event => {
+  var { commands: Commands, arguments: Arguments } = event
+  var server = ctx => ctx.source.getServer()
+  var say = (ctx, line) => ctx.source.sendSystemMessage(Text.of(line))
+  var ops = src => src.hasPermission(2)
+  var words = ctx => String(Arguments.GREEDY_STRING.getResult(ctx, 'args')).trim().split(/\s+/)
+  var logged = fn => ctx => {
+    try {
+      return fn(ctx)
+    } catch (e) {
+      console.info(`[ttl] market: command refused: ${e}`)
+      ctx.source.sendSystemMessage(Text.red(`ttl: ${e}`))
+      return 0
+    }
+  }
+  var own = fn => ctx => {
+    var p = ctx.source.getPlayerOrException()
+    try {
+      return fn(ctx, p)
+    } catch (e) {
+      p.tell(Text.red(String(e).replace(/^[a-z0-9]+: /, '')))
+      console.info(`[ttl] market: ${p.username} refused: ${e}`)
+      return 0
+    }
+  }
+  var who = (s, name) => {
+    var p = s.getPlayerList().getPlayerByName(String(name))
+    if (!p) throw `no player ${name} online`
+    return p
+  }
+  var reason = e => (/only the owner/.test(String(e)) ? 'notowner' : /not in a nation/.test(String(e)) ? 'nonation' : String(e).split(':')[0])
+  var keyOf = (s, name) => {
+    var n = TtlNations.of(s, who(s, name))
+    if (!n) throw `${name} is in no nation`
+    return n.key
+  }
+
+  var test = ctx => {
+    var s = server(ctx)
+    var a = words(ctx)
+    var key = keyOf(s, a[0])
+    var st = TtlMarket.read(s)
+    if (a[1] === 'fixture') { // a market without a hall or a rank check (the politics test: two nation markets on one platform)
+      var fp = who(s, a[0])
+      st.nation[key] = { p: 100, coffer: 0, s: 0, b: 0, at: [Math.floor(fp.getX()), Math.floor(fp.getZ())], founded: Date.now(), vol: 0, links: 0, dues: 0, wk: TtlEcon.weekKey(), visits: 0, test: [], fixture: 1 }
+      TtlMarket.write(s, st)
+      say(ctx, `market: nation test fixture done`)
+      return 1
+    }
+    if (a[1] === 'drop') {
+      delete st.nation[key]
+      TtlMarket.write(s, st)
+      say(ctx, `market: nation test drop done`)
+      return 1
+    }
+    var r = st.nation[key]
+    if (!r) throw `${a[0]}'s nation has no market`
+    if (a[1] === 'link') {
+      var node = a[2].indexOf('m:') === 0 ? a[2] : `n:${keyOf(s, a[2])}`
+      r.test = (r.test || []).filter(n => n !== node).concat([node])
+    } else if (a[1] === 'unlink') r.test = []
+    else if (a[1] === 'p') r.p = Number(a[2])
+    else if (a[1] === 'coffer') r.coffer = Math.max(0, Math.floor(Number(a[2])))
+    else if (a[1] === 'volume') r.vol = Number(r.vol || 0) + Math.floor(Number(a[2]))
+    else if (a[1] !== 'day') throw 'nation market test <player> link <node> | unlink | p <n> | coffer <n> | volume <bronze> | day | fixture | drop'
+    TtlMarket.write(s, st)
+    if (a[1] === 'day') TtlNationMarket.day(s, 'test')
+    say(ctx, `market: nation test ${a.slice(1).join(' ')} done`)
+    return 1
+  }
+
+  var expect = ctx => {
+    var s = server(ctx)
+    var a = words(ctx)
+    var p = who(s, a[0])
+    var n = TtlNations.of(s, p)
+    var key = n ? n.key : ''
+    var r = TtlNationMarket.of(s, key)
+    var want = a[a.length - 1]
+    var got
+    var ok = null
+    if (a[1] === 'node') {
+      var g = typeof TtlRoadCharter !== 'undefined' ? TtlRoadCharter.graph(s) : { nodes: {} }
+      got = r && g.nodes[`n:${key}`] ? 'yes' : 'no'
+    } else if (a[1] === 'p') got = String(r ? Math.round(Number(r.p)) : 0)
+    else if (a[1] === 'p_min') {
+      got = String(r ? Number(r.p) : 0)
+      ok = Number(got) >= Number(want)
+    } else if (a[1] === 'coffer') got = String(r ? Number(r.coffer || 0) : 0)
+    else if (a[1] === 'links') got = String(r ? TtlNationMarket.links(s, key) : 0)
+    else if (a[1] === 'dues') got = String(r ? Number(r.dues || 0) : 0)
+    else if (a[1] === 'value') got = String(TtlNationMarket.valueOf(s, key))
+    else if (a[1] === 'upkeep') {
+      var m = TtlNationMarket.upkeepMult(s, key)
+      got = String(m)
+      ok = Math.abs(m - Number(want)) < 0.001
+    } else if (a[1] === 'linked') got = TtlNationMarket.linked(s, key, keyOf(s, a[2])) ? 'yes' : 'no'
+    else if (a[1] === 'tryfound') {
+      try {
+        TtlNationMarket.found(s, p)
+        got = 'ok'
+      } catch (e) {
+        console.info(`[ttl] market: nation market refused: ${e}`)
+        got = reason(e)
+      }
+    } else throw 'nation market expect <player> node|p|p_min|coffer|links|dues|value|upkeep|linked <player>|tryfound <value>'
+    if (ok === null) ok = got === want
+    if (!ok) throw `nation market ${a.join(' ')}: expected ${want}, got ${got}`
+    say(ctx, `nation market ${a.join(' ')} as expected`)
+    return 1
+  }
+
+  event.register(Commands.literal('ttl').then(Commands.literal('nation').then(Commands.literal('market')
+    .executes(own((ctx, p) => {
+      var s = server(ctx)
+      var n = TtlNations.require(s, p)
+      p.tell(Text.gold(`The market of ${n.rec.name}:`))
+      TtlNationMarket.lines(s, n.key).forEach(l => p.tell(Text.of(l)))
+      return 1
+    }))
+    .then(Commands.literal('found').executes(own((ctx, p) => {
+      var r = TtlNationMarket.found(server(ctx), p)
+      p.tell(Text.green(`Your nation market is open (P ${Math.round(r.p)}). Join it to the canon markets by road for caravans and dues.`))
+      return 1
+    })))
+    .then(Commands.literal('close').executes(own((ctx, p) => {
+      TtlNationMarket.close(server(ctx), p)
+      p.tell(Text.gray('Your nation market is closed.'))
+      return 1
+    })))
+    .then(Commands.literal('fund').then(Commands.argument('bronze', Arguments.INTEGER.create(event)).executes(own((ctx, p) => {
+      var n = TtlNationMarket.fund(server(ctx), p, Arguments.INTEGER.getResult(ctx, 'bronze'))
+      p.tell(Text.green(`${TtlEcon.text(n)} moved from the treasury into the market coffer.`))
+      return 1
+    }))))
+    .then(Commands.literal('test').requires(ops).then(Commands.argument('args', Arguments.GREEDY_STRING.create(event)).executes(logged(test))))
+    .then(Commands.literal('expect').requires(ops).then(Commands.argument('args', Arguments.GREEDY_STRING.create(event)).executes(logged(expect)))))))
+})
 
 // shop.js reads P without a server at hand: the last P read or written (filled at load, kept by read/write).
 TtlShop.pFn = market => (TtlMarket.pcache[String(market.id)] !== undefined ? Number(TtlMarket.pcache[String(market.id)]) : TtlMarket.num(market.base, 100))

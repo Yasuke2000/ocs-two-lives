@@ -1,7 +1,7 @@
 # Treaties (SO-P1 + SO-I3: nations/treaties.js, +lines in nations.js and market/shop.js; nations.toml [treaty]). Two real
 # nations on the Wave 0 probe platform (x 0, y 150, z -3000): TtlBotPactA (A owner, B) and TtlBotPactC (C owner, D).
-# Offer, sign, break -> renown cost (break_renown 10) and oathbreaker (one band worse at every canon market: low_potion 20
-# at Neutral becomes 24 at Unfriendly); a secret treaty is absent from `nation info`; a tribute moves coins treasury to
+# Offer, sign, break -> renown cost (break_renown 10) and oathbreaker (one band worse at every canon market: low_potion 21
+# at Neutral, with the 5% nation tariff of EP5, becomes 25 at Unfriendly); a secret treaty is absent from `nation info`; a tribute moves coins treasury to
 # treasury; the old ally/unally commands use the ledger.
 # Expect in the log: "[ttl] treaties: TtlBotPactA offers nap to TtlBotPactC", "... signed nap", "... broke nap #<n> with
 # TtlBotPactC (by hand)", "[ttl] news world_news: A treaty was signed: ...", no news line for the secret alliance.
@@ -57,7 +57,7 @@ ttl news expect world_news TtlBotPactA
 ttl nation treaty expect info TtlBotPactA has nap
 # Broken: the breaker's owner pays renown, the nation is an oathbreaker (dearer at canon markets), the victim has a cause.
 ttl shop test TtlBotTreA keeper blumund_general
-ttl shop expect TtlBotTreA price blumund_general:low_potion 20
+ttl shop expect TtlBotTreA price blumund_general:low_potion 21
 execute as TtlBotTreA run ttl nation treaty break TtlBotPactC nap
 ttl nation treaty expect TtlBotPactA TtlBotPactC nap none
 ttl rep expect TtlBotTreA renown bonus 40
@@ -65,7 +65,7 @@ ttl nation treaty expect oathbreaker TtlBotPactA yes
 ttl nation treaty expect oathbreaker TtlBotPactC no
 ttl nation treaty expect casus TtlBotPactC TtlBotPactA yes
 ttl nation treaty expect casus TtlBotPactA TtlBotPactC no
-ttl shop expect TtlBotTreA price blumund_general:low_potion 24
+ttl shop expect TtlBotTreA price blumund_general:low_potion 25
 ttl nation treaty expect info TtlBotPactA has OATHBREAKER
 # A secret alliance: no news, absent from nation info, allied all the same (no war between them).
 execute as TtlBotTreC run ttl nation treaty offer TtlBotPactA alliance secret

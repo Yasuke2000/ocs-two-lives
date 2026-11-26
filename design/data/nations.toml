@@ -196,9 +196,10 @@ max_days = 90
 needs_days = true
 what = "a pact of non-aggression ({days} days)"
 
+# A trade pact (SOCIETY E1, EP5/EP6): both nations recognised (SO-P2) and their nation markets joined by road
+# (market/politics.js tradeGate); its weekly income is market.toml [politics.pact].
 [treaty.types.trade]
-enabled = false
-refused = "A trade pact needs two nation markets joined by a road (they open with nation markets, EP6)."
+days = 0
 what = "a trade pact"
 
 [treaty.types.tribute]
@@ -338,3 +339,142 @@ faction = "lizardmen"
 anchor = "lizardmen_village"
 radius = 48
 gift = { silver = 5 }
+
+# Nation weekly objectives (SO-M3, nations/objectives.js; SOCIETY_RESEARCH M3, ECONOMY_POLITICS_DESIGN §5.10, GRAND_DESIGN
+# §4b.2: they are the weekly rows of T13's source `nation`). Each nation gets per_week shared goals on the first world_day
+# of an ISO week (step `objectives`, order 66; a nation founded mid-week gets its three on the next world_day). Every
+# member's deeds count, online or not (the counters are called by the packages that see the deed); the first `target`
+# reached completes it at once: `reward` into the treasury (a faucet booked `objective:<id>`, at most reward_cap a week per
+# nation) and `renown` bonus renown for every member seen in the last seen_days days (offline ones get it at their next
+# login), a `treaty` ledger line and the members are told. A row is drawn by `weight` from the rows whose `needs` the nation
+# meets (`market`: a nation market, `settlement`: a settlement, `workers`: a worker, `partner`: another recognised nation);
+# `enabled = false` rows wait for their package (feast GD-T11, contract GD-T9, duties GD-T13c, ward GD-T6).
+# `target` = [low, high] drawn at the roll; `per_member` adds this much to both ends per member beyond the first.
+# Types and who counts them: deposit (bronze paid into the treasury, nations.js) · requests (paid guild or city requests,
+# quests/requests.js) · wants (city wants filled, market/market.js) · haul (haul contracts delivered, market/caravan.js) ·
+# envoy (envoys received at a court, nations/envoy.js) · produce (units made by workers, settle/workers.js) · treaty (a
+# treaty in force at the check: state) · road (the nation market reaches a canon market by road: state) · feast, contract,
+# duties, ward (Wave 5b/5c and later).
+[objectives]
+per_week = 3
+reward_cap = { gold = 3 }
+seen_days = 7
+renown = 1
+
+[[objective]]
+id = "deposit"
+type = "deposit"
+title = "Fill the treasury"
+text = "Pay {n} bronze into the treasury"
+target = [200, 400]
+per_member = 100
+reward = { bronze = 60 }
+weight = 3
+
+[[objective]]
+id = "requests"
+type = "requests"
+title = "Answer the boards"
+text = "Finish {n} paid guild or city requests"
+target = [3, 5]
+per_member = 1
+reward = { bronze = 80 }
+weight = 3
+
+[[objective]]
+id = "wants"
+type = "wants"
+title = "Feed the cities"
+text = "Fill {n} city wants"
+target = [4, 8]
+per_member = 2
+reward = { bronze = 60 }
+weight = 2
+
+[[objective]]
+id = "haul"
+type = "haul"
+title = "Carry the trade"
+text = "Deliver {n} haul contracts"
+target = [1, 2]
+reward = { bronze = 80 }
+weight = 2
+
+[[objective]]
+id = "envoy"
+type = "envoy"
+title = "Be heard at court"
+text = "Have an envoy received at a canon court"
+target = [1, 1]
+reward = { bronze = 100 }
+weight = 1
+
+[[objective]]
+id = "produce"
+type = "produce"
+title = "Work the land"
+text = "Produce {n} goods in your settlements"
+target = [48, 96]
+reward = { bronze = 80 }
+weight = 2
+needs = "workers"
+
+[[objective]]
+id = "treaty"
+type = "treaty"
+title = "Keep your word"
+text = "Hold a treaty with another nation"
+target = [1, 1]
+reward = { bronze = 60 }
+weight = 1
+needs = "partner"
+
+[[objective]]
+id = "road"
+type = "road"
+title = "Open the roads"
+text = "Join your market to a canon market by road"
+target = [1, 1]
+reward = { bronze = 100 }
+weight = 1
+needs = "market"
+
+[[objective]]
+id = "feast"
+type = "feast"
+title = "Hold a feast"
+text = "Hold a feast or a festival"
+target = [1, 1]
+reward = { bronze = 80 }
+weight = 1
+enabled = false
+
+[[objective]]
+id = "contract"
+type = "contract"
+title = "Keep a contract"
+text = "Ship an export contract four weeks running"
+target = [1, 1]
+reward = { bronze = 120 }
+weight = 1
+enabled = false
+
+[[objective]]
+id = "duties"
+type = "duties"
+title = "Serve the nation"
+text = "Finish {n} nation duties"
+target = [3, 6]
+reward = { bronze = 60 }
+weight = 2
+enabled = false
+
+[[objective]]
+id = "ward"
+type = "ward"
+title = "Keep the ward calm"
+text = "Keep your ward of the forest Calm"
+target = [1, 1]
+reward = { bronze = 80 }
+weight = 1
+enabled = false

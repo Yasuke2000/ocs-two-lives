@@ -209,6 +209,7 @@ const TtlWar = {
     // Test hook (`ttl nation war test <p> waive on`): the older nation tests check the flag mechanics without an army.
     var waived = !!this.read(server).waive[me.key]
     if (other.key === me.key) return 'self: that is your own nation'
+    if (typeof TtlCouncil !== 'undefined' && TtlCouncil.lawEffect(server, 'no_war', false) === true) return 'truce: the Walpurgis Truce holds: no nation may declare a war' // SO-P3: a council world law
     if (TtlNations.allied(server, me.key, other.key)) return `allied: ${other.rec.name} is your ally: end the alliance first`
     if (TtlNations.warState(server, me.key, other.key) !== 'none') return `war: there already is a war with ${other.rec.name}`
     if (!waived && this.rankIndex(me.rec.rank) < this.rankIndex(c.min_rank)) return `rank: a nation of rank ${c.min_rank} or higher may declare war`
@@ -224,7 +225,18 @@ const TtlWar = {
       var theirs = Number((TtlNations.value(server, other.key) || {}).total || 0)
       if (theirs < mine * Number(band[0]) || theirs > mine * Number(band[1])) return `band: ${other.rec.name} (value ${theirs}) is outside ${Math.round(Number(band[0]) * 100)}-${Math.round(Number(band[1]) * 100)}% of your value (${mine}); only a casus belli allows it`
     }
+    var fee = this.declareFee()
+    if (fee > 0 && Number((TtlNations.all(server)[me.key] || {}).treasury || 0) < fee) return `funds: a declaration of war costs ${TtlEcon.text(fee)} from the treasury` // EP5: economy.toml [sinks] war_declare
     return ''
+  },
+
+  // EP5 (ECONOMY_POLITICS_DESIGN §5.6 war demand): the declaration fee, economy.toml [sinks] war_declare (0 without it).
+  declareFee() {
+    try {
+      return TtlEcon.fee('war_declare')
+    } catch (e) {
+      return 0
+    }
   },
 
   declare(server, player, targetName) {
@@ -236,6 +248,15 @@ const TtlWar = {
     if (why) throw why
     var c = this.conf()
     if (typeof TtlTreaty !== 'undefined') TtlTreaty.onWar(server, me.key, other.key, player) // SO-P1: a war breaks a nap, ceasefire, pact
+    if (!this.read(server).waive[me.key]) {
+      var fee = this.declareFee()
+      if (fee > 0) {
+        var fall = TtlNations.all(server)
+        fall[me.key].treasury = Math.max(0, Number(fall[me.key].treasury || 0) - fee)
+        TtlNations.save(server, fall)
+        TtlEcon.note(server, 'sink', fee, 'war:declare')
+      }
+    }
     var renown = this.num(c.declare_renown, 5) * (ctx.casus ? 1 : this.num(c.unprovoked_mult, 2))
     try {
       if (renown > 0) TtlRep.addRenown(server, player, -renown, ctx.casus ? 'declared a just war' : 'declared war without a cause')

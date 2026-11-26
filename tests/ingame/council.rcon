@@ -1,0 +1,201 @@
+# The Walpurgis council (SO-P3: arena/council.js, +lines nations/nations.js (sanction upkeep), nations/war.js (the truce
+# law); design/data/world.toml [council]). Three two-member nations on the probe platform (C with TtlBotProbe): TtlBotCouNatA and TtlBotCouNatB
+# (villages, recognised by the World: three canon factions Friendly with their owners) hold the two seats; TtlBotCouNatC (a
+# hamlet) has none (`ttl council test seats nations`: Legendary records on the server do not seat anyone here).
+#   Session 1: a non-seat is refused; A tables a trade sanction on C, B a sanction; one motion a seat. Motion 1: 2 votes yes,
+#   `ttl day timer finish council.1` -> passed, C's tariff factor 1.5, #world-news, away lines; a second vote by a seat and a
+#   vote by a non-seat are refused. Motion 2: 1 yes 1 no -> rejected, no upkeep effect.
+#   Session 2: C marked oathbreaker; A tables a pardon (yes + abstain -> passed: the mark is gone), B the Walpurgis Truce (2 yes
+#   -> in force: A may not declare war on B, "truce").
+#   Session 3: A tables a sanction on C (1 yes of 2 seats: quorum met -> passed, upkeep x1.25); B a trade sanction on A, nobody
+#   votes -> rejected, no quorum.
+#   Session 4: the drawn law (only Open Roads is left to draw) -> passed: C's tariff 1.5 x 0.5 = 0.75, A's 0.5.
+# Every nation and record is removed at the end.
+# Expect in the log: "[ttl] council: session #1 opens (ops): ...", "[ttl] council: motion #1 tabled by TtlBotCouA: a trade
+# sanction on TtlBotCouNatC ...", "[ttl] council: motion #1 passed (ops): ... (2/0/0 of 2 seats)", "... motion #2 failed ...".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotCouA
+ttlbot spawn TtlBotCouB
+ttlbot spawn TtlBotCouC
+ttlbot spawn TtlBotCouA2
+ttlbot spawn TtlBotCouB2
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotCouA drop
+ttl nation test TtlBotCouB drop
+ttl nation test TtlBotCouC drop
+ttl nation test TtlBotCouA leaveparty
+ttl nation test TtlBotCouB leaveparty
+ttl nation test TtlBotCouC leaveparty
+ttl nation test TtlBotCouA2 leaveparty
+ttl nation test TtlBotCouB2 leaveparty
+ttl nation test TtlBotProbe leaveparty
+ttl nation test TtlBotCouA life2
+ttl nation test TtlBotCouB life2
+ttl nation test TtlBotCouC life2
+ttl away test TtlBotCouA reset
+ttl away test TtlBotCouB reset
+ttl away test TtlBotCouC reset
+ttl council test reset
+ttl council test seats nations
+clear TtlBotCouA
+clear TtlBotCouB
+clear TtlBotCouC
+execute in minecraft:overworld run tp TtlBotCouA 2 150 -2995
+execute in minecraft:overworld run tp TtlBotCouB 3 150 -2995
+execute in minecraft:overworld run tp TtlBotCouC 4 150 -2995
+ttl as TtlBotCouA ftbteams party create TtlBotCouPartyA
+ttl as TtlBotCouB ftbteams party create TtlBotCouPartyB
+ttl as TtlBotCouC ftbteams party create TtlBotCouPartyC
+ttl as TtlBotCouA ftbteams party invite TtlBotCouA2
+ttl as TtlBotCouA2 ftbteams party join TtlBotCouA
+ttl as TtlBotCouB ftbteams party invite TtlBotCouB2
+ttl as TtlBotCouB2 ftbteams party join TtlBotCouB
+ttl as TtlBotCouC ftbteams party invite TtlBotProbe
+ttl as TtlBotProbe ftbteams party join TtlBotCouC
+ttl nation test TtlBotCouA boss1
+ttl nation test TtlBotCouB boss1
+ttl nation test TtlBotCouC boss1
+ttl econ give TtlBotCouA 5000
+ttl econ give TtlBotCouB 5000
+ttl econ give TtlBotCouC 5000
+ttl nation expect TtlBotCouA try_found_TtlBotCouNatA ok
+ttl nation expect TtlBotCouB try_found_TtlBotCouNatB ok
+ttl nation expect TtlBotCouC try_found_TtlBotCouNatC ok
+ttl rep set TtlBotCouA dwargon 30
+ttl rep set TtlBotCouA blumund 30
+ttl rep set TtlBotCouA lizardmen 30
+ttl rep set TtlBotCouB dwargon 30
+ttl rep set TtlBotCouB blumund 30
+ttl rep set TtlBotCouB lizardmen 30
+ttl econ give TtlBotCouA 15500
+ttl econ give TtlBotCouB 15500
+execute as TtlBotCouA run ttl nation deposit gold 155
+execute as TtlBotCouB run ttl nation deposit gold 155
+ttl nation expect TtlBotCouA rank village
+ttl nation expect TtlBotCouB rank village
+ttl nation recognition check
+ttl nation recognition expect TtlBotCouA yes
+ttl nation recognition expect TtlBotCouB yes
+ttl nation recognition expect TtlBotCouC no
+# Not in session: nothing can be tabled.
+ttl council expect session none
+ttl council expect TtlBotCouA trypropose sanction TtlBotCouNatC session
+# Session 1.
+ttl council open nodraw
+ttl council expect session open
+ttl council expect seats 2
+ttl council expect seat TtlBotCouA yes
+ttl council expect seat TtlBotCouB yes
+ttl council expect seat TtlBotCouC no
+ttl news expect world_news The Walpurgis council sits: 2 seats
+ttl council expect TtlBotCouC trypropose sanction TtlBotCouNatA seat
+ttl council expect TtlBotCouA trypropose recognise_claim disabled
+ttl council expect TtlBotCouA trypropose pardon TtlBotCouNatC target
+execute as TtlBotCouA run ttl council propose trade_sanction TtlBotCouNatC
+ttl council expect motion 1 type trade_sanction
+ttl council expect motions 1
+ttl news expect world_news Motion #1 before the Walpurgis council
+ttl day expect timer council.1 yes
+ttl council expect TtlBotCouA trypropose sanction TtlBotCouNatC tabled
+execute as TtlBotCouB run ttl council propose sanction TtlBotCouNatC
+ttl council expect motion 2 type sanction
+ttl council expect motions 2
+# Motion 1: two votes yes -> passed when its timer finishes.
+execute as TtlBotCouA run ttl council vote 1 yes
+execute as TtlBotCouB run ttl council vote 1 yes
+ttl council expect motion 1 votes 2
+ttl council expect TtlBotCouA tryvote 1 no voted
+ttl council expect TtlBotCouC tryvote 1 yes seat
+ttl council expect effect TtlBotCouNatC tariff 1
+ttl day timer finish council.1
+ttl council expect motion 1 state passed
+ttl day expect timer council.1 no
+ttl council expect effect TtlBotCouNatC tariff 1.5
+ttl council expect effect TtlBotCouNatA tariff 1
+ttl news expect world_news The Walpurgis council passes motion #1
+ttl away expect TtlBotCouA lines council 1
+ttl away expect TtlBotCouC lines council 1
+ttl council expect TtlBotCouB tryvote 1 yes closed
+# Motion 2: 1 for, 1 against -> rejected; no upkeep effect.
+execute as TtlBotCouA run ttl council vote 2 no
+execute as TtlBotCouB run ttl council vote 2 yes
+ttl day timer finish council.2
+ttl council expect motion 2 state failed
+ttl council expect effect TtlBotCouNatC upkeep 1
+ttl news expect world_news The Walpurgis council rejects motion #2
+# Session 2: a pardon and the Walpurgis Truce.
+ttl council open nodraw
+ttl council test oath TtlBotCouNatC
+ttl nation treaty expect oathbreaker TtlBotCouNatC yes
+execute as TtlBotCouA run ttl council propose pardon TtlBotCouNatC
+execute as TtlBotCouB run ttl council propose world_law walpurgis_truce
+ttl council expect motion 3 type pardon
+ttl council expect motion 4 type world_law
+execute as TtlBotCouA run ttl council vote 3 yes
+execute as TtlBotCouB run ttl council vote 3 abstain
+execute as TtlBotCouA run ttl council vote 4 yes
+execute as TtlBotCouB run ttl council vote 4 yes
+ttl day timer finish council.3
+ttl council expect motion 3 state passed
+ttl nation treaty expect oathbreaker TtlBotCouNatC no
+ttl day timer finish council.4
+ttl council expect motion 4 state passed
+ttl council expect law walpurgis_truce yes
+ttl council expect lawknob no_war true
+ttl nation war expect TtlBotCouA trydeclare TtlBotCouNatB truce
+# Session 3: one vote of two seats is a quorum; no vote at all is not.
+ttl council open nodraw
+execute as TtlBotCouA run ttl council propose sanction TtlBotCouNatC
+execute as TtlBotCouB run ttl council propose trade_sanction TtlBotCouNatA
+execute as TtlBotCouA run ttl council vote 5 yes
+ttl day timer finish council.5
+ttl council expect motion 5 state passed
+ttl council expect effect TtlBotCouNatC upkeep 1.25
+ttl day timer finish council.6
+ttl council expect motion 6 state failed
+ttl council expect effect TtlBotCouNatA tariff 1
+ttl news expect world_news no quorum
+# Session 4: the drawn law (the truce is in force, so only Open Roads can be drawn).
+ttl council open
+ttl council expect motion last type world_law
+execute as TtlBotCouA run ttl council vote 7 yes
+ttl council test close 7
+ttl council expect motion 7 state passed
+ttl council expect law open_roads yes
+ttl council expect effect TtlBotCouNatC tariff 0.75
+ttl council expect effect TtlBotCouNatA tariff 0.5
+execute as TtlBotCouA run ttl council
+# Clean up.
+ttl council test reset
+ttl council test seats all
+ttl council expect law walpurgis_truce no
+ttl rep set TtlBotCouA dwargon 0
+ttl rep set TtlBotCouA blumund 0
+ttl rep set TtlBotCouA lizardmen 0
+ttl rep set TtlBotCouB dwargon 0
+ttl rep set TtlBotCouB blumund 0
+ttl rep set TtlBotCouB lizardmen 0
+ttl away test TtlBotCouA reset
+ttl away test TtlBotCouB reset
+ttl away test TtlBotCouC reset
+ttl nation test TtlBotCouA drop
+ttl nation test TtlBotCouB drop
+ttl nation test TtlBotCouC drop
+ttl nation test TtlBotCouA leaveparty
+ttl nation test TtlBotCouB leaveparty
+ttl nation test TtlBotCouC leaveparty
+ttl nation test TtlBotCouA2 leaveparty
+ttl nation test TtlBotCouB2 leaveparty
+ttl nation test TtlBotProbe leaveparty
+clear TtlBotCouA
+clear TtlBotCouB
+clear TtlBotCouC
+ttl probe cleanup
+ttlbot remove TtlBotCouA
+ttlbot remove TtlBotCouB
+ttlbot remove TtlBotCouC
+ttlbot remove TtlBotCouA2
+ttlbot remove TtlBotCouB2
+ttlbot remove TtlBotProbe

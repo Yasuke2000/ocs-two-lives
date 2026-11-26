@@ -227,6 +227,7 @@ const TtlShop = {
     if (TtlLife.phase(player) !== 'life2') return 'Shops serve souls in their second life.'
     var fac = String(this.market(shop.market).faction || '')
     if (fac && !TtlRep.shopOpen(player, fac)) return `${shop.title} will not serve you (${this.factionName(fac)}: ${this.cap(TtlRep.band(player, fac))}).`
+    if (typeof TtlPolitics !== 'undefined') return TtlPolitics.shopRefusal(server, player, this.market(shop.market)) // EP5: the Church, later rules
     return null
   },
 
@@ -271,7 +272,14 @@ const TtlShop = {
     var bought = Number(this.sread(server).demand[`${market.id}:${good.id}`] || 0)
     var demand = Math.min(Number(s.demand_cap || 1.5), 1 + Number(s.demand_step || 0.02) * bought)
     var band = Number((s.band || {})[this.band(player, String(market.faction || ''), market.id)] || 1)
-    var tariff = 1 // EP5 (§5.6)
+    var tariff = 1 // EP5 (§5.6): (1 + the nation's tariff) x war demand (market/politics.js)
+    if (typeof TtlPolitics !== 'undefined' && !market.roving) {
+      try {
+        tariff = Number(TtlPolitics.priceMult(server, player, market, good)) || 1
+      } catch (e) {
+        console.error(`[ttl] shop: tariff at ${market.id} failed: ${e}`)
+      }
+    }
     var event = 1 // EP2 market events (§5.8)
     if (this.eventFn && !market.roving) {
       try {

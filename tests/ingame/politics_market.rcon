@@ -1,0 +1,224 @@
+# Market politics (EP5: market/politics.js, market/lightman.js, +lines market/shop.js (tariff x war demand, the Church's
+# refusal), market/market.js (war wants, the holy tithe), nations/treaties.js (trade pact gate), nations/war.js (the war fee);
+# design/data/market.toml [politics.*], economy.toml [sinks] war_declare, nations.toml [treaty.types.trade]). Two real nations
+# on the Wave 0 probe platform: A (TtlBotPolA owner, TtlBotPolB) claims chunk 0,-188, C (TtlBotPolC owner, TtlBotPolD)
+# claims chunk -1,-188; TtlBotProbe is a solo soul.
+#   Tariff: a solo soul pays none; a member pays 5% x the OWNER's relation with the market's faction: neutral 1, Friendly 0.5,
+#   Unfriendly 2, favoured 0 (home faction + Honored); Dwargon always charges the base; Englassia (no faction) the neutral step.
+#   At the Blumund general store (P 100) a member pays 21 where a solo soul pays 20.
+#   War: A declares on C (the waive hook, no fee), the war made active: potions x1.25 at every market (25; A's member 32 with
+#   the aggressor band); C's stalls
+#   refuse A's members and A's refuse C's (the embargo, PreTradeEvent's check), a solo soul trades on; mutual peace lifts it.
+#   Nation tax: a Tax Collector only by an owner inside its own claims. The Church (Englassia made a Church market by the test
+#   hook): a soul with the Church's Sense 5 is refused, at 0 served.
+#   Trade pact: both nations recognised (village + 3 factions), refused without nation markets and without a road between
+#   them (fixture markets, the test hook's link), then signed; 500 bronze of A's trade at C's stalls -> A earns floor(20 ln 6)
+#   = 35 from C's coffer; C's 100 at A's would earn 13 but A's coffer holds 5. A vassal of a nation favoured at Blumund pays 0.
+# Every record is removed at the end.
+# Expect in the log: "[ttl] politics: trade pact: TtlBotPolNatA earns 35 bronze from TtlBotPolNatC's market coffer",
+# "[ttl] lightman: test of 500 bronze at -5 -3000 counted for trade pact".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotPolA
+ttlbot spawn TtlBotPolB
+ttlbot spawn TtlBotPolC
+ttlbot spawn TtlBotPolD
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotPolA drop
+ttl nation test TtlBotPolC drop
+ttl nation test TtlBotPolB leaveparty
+ttl nation test TtlBotPolA leaveparty
+ttl nation test TtlBotPolD leaveparty
+ttl nation test TtlBotPolC leaveparty
+ttl nation test TtlBotPolA life2
+ttl nation test TtlBotPolB life2
+ttl nation test TtlBotPolC life2
+ttl nation test TtlBotPolD life2
+ttl away test TtlBotPolA reset
+ttl away test TtlBotPolB reset
+ttl away test TtlBotPolC reset
+ttl away test TtlBotPolD reset
+ttl council test reset
+ttl politics test reset
+clear TtlBotPolA
+clear TtlBotPolC
+execute in minecraft:overworld run tp TtlBotPolA 6 150 -2994
+execute in minecraft:overworld run tp TtlBotPolB 5 150 -2994
+execute in minecraft:overworld run tp TtlBotPolC -6 150 -2994
+execute in minecraft:overworld run tp TtlBotPolD -5 150 -2994
+ttl as TtlBotPolA ftbteams party create TtlBotPolPartyA
+ttl as TtlBotPolA ftbteams party invite TtlBotPolB
+ttl as TtlBotPolB ftbteams party join TtlBotPolA
+ttl as TtlBotPolC ftbteams party create TtlBotPolPartyC
+ttl as TtlBotPolC ftbteams party invite TtlBotPolD
+ttl as TtlBotPolD ftbteams party join TtlBotPolC
+ttl nation test TtlBotPolA boss1
+ttl nation test TtlBotPolC boss1
+ttl econ give TtlBotPolA 5000
+ttl econ give TtlBotPolC 5000
+ttl nation expect TtlBotPolA try_found_TtlBotPolNatA ok
+ttl nation expect TtlBotPolC try_found_TtlBotPolNatC ok
+execute as TtlBotPolA at TtlBotPolA run ftbchunks claim
+execute as TtlBotPolC at TtlBotPolC run ftbchunks claim
+ttl nation expect TtlBotPolA claims 1
+ttl nation expect TtlBotPolC claims 1
+ttl politics expect hooks ok
+# Tariffs: solo souls pay none; members pay base x the owner's relation step.
+ttl rep set TtlBotPolA blumund 0
+ttl rep set TtlBotPolA dwargon 0
+ttl rep set TtlBotProbe blumund 0
+ttl politics expect TtlBotProbe tariff blumund 0
+ttl politics expect TtlBotPolA tariff blumund 0.05
+ttl politics expect TtlBotPolB tariff blumund 0.05
+ttl rep set TtlBotPolA blumund 30
+ttl politics expect TtlBotPolB tariff blumund 0.025
+ttl rep set TtlBotPolA blumund -40
+ttl politics expect TtlBotPolB tariff blumund 0.1
+# Favoured trade: the home faction and an Honored owner.
+ttl politics test home TtlBotPolA blumund
+ttl rep set TtlBotPolA blumund 60
+ttl politics expect TtlBotPolB tariff blumund 0
+ttl politics test home TtlBotPolA none
+ttl politics expect TtlBotPolB tariff blumund 0.025
+# Dwargon is neutral: the base tariff whatever the standing; Englassia has no faction: the neutral step.
+ttl politics test home TtlBotPolA dwargon
+ttl rep set TtlBotPolA dwargon 60
+ttl politics expect TtlBotPolB tariff dwargo 0.05
+ttl rep set TtlBotPolA dwargon -40
+ttl politics expect TtlBotPolB tariff dwargo 0.05
+ttl politics test home TtlBotPolA none
+ttl rep set TtlBotPolA dwargon 0
+ttl politics expect TtlBotPolA tariff englassia 0.05
+execute as TtlBotPolB run ttl politics
+# The price at the Blumund general store: a member pays the tariff on top.
+ttl rep set TtlBotPolA blumund 0
+ttl rep set TtlBotPolB blumund 0
+ttl market set blumund prosperity 100
+ttl shop restock
+ttl shop expect TtlBotProbe price blumund_general:low_potion 20
+ttl shop expect TtlBotPolB price blumund_general:low_potion 21
+# War demand and the embargo while a war is active.
+ttl nation war test TtlBotPolA waive on
+ttl nation expect TtlBotPolA try_war_TtlBotPolNatC ok
+ttl nation test TtlBotPolA warnow
+ttl politics expect waractive yes
+ttl shop expect TtlBotProbe price blumund_general:low_potion 25
+ttl shop expect TtlBotPolB price blumund_general:low_potion 32
+ttl politics expect TtlBotPolB trade -5 -3000 refused
+ttl politics expect TtlBotPolD trade 5 -3000 refused
+ttl politics expect TtlBotPolB trade 5 -3000 ok
+ttl politics expect TtlBotProbe trade -5 -3000 ok
+execute as TtlBotPolA run ttl nation peace TtlBotPolNatC
+execute as TtlBotPolC run ttl nation peace TtlBotPolNatA
+ttl nation expect TtlBotPolA war_TtlBotPolNatC none
+ttl nation war test TtlBotPolA reset
+ttl nation war test TtlBotPolC reset
+ttl politics expect waractive no
+ttl politics expect TtlBotPolB trade -5 -3000 ok
+ttl shop expect TtlBotProbe price blumund_general:low_potion 20
+# The nation tax: a Tax Collector only by an owner, inside its own claims.
+ttl politics expect TtlBotPolA taxplace 5 -3000 ok
+ttl politics expect TtlBotPolB taxplace 5 -3000 notowner
+ttl politics expect TtlBotPolA taxplace -5 -3000 claims
+ttl politics expect TtlBotProbe taxplace 5 -3000 nonation
+# The Church: a soul it senses darkness in is refused at its markets.
+ttl shop test TtlBotPolB keeper englassia_books
+ttl politics test church englassia on
+ttl necro sense TtlBotPolB set 5
+ttl shop expect TtlBotPolB open englassia_books no
+ttl necro sense TtlBotPolB set 0
+ttl shop expect TtlBotPolB open englassia_books yes
+ttl politics test church englassia off
+ttl shop test TtlBotPolB nokeeper
+# Trade pacts: both nations recognised.
+ttl rep set TtlBotPolA blumund 30
+ttl rep set TtlBotPolA lizardmen 30
+ttl rep set TtlBotPolA dwargon 30
+ttl rep set TtlBotPolC blumund 30
+ttl rep set TtlBotPolC lizardmen 30
+ttl rep set TtlBotPolC dwargon 30
+ttl econ give TtlBotPolA 15500
+ttl econ give TtlBotPolC 15500
+execute as TtlBotPolA run ttl nation deposit gold 155
+execute as TtlBotPolC run ttl nation deposit gold 155
+ttl nation expect TtlBotPolA rank village
+ttl nation expect TtlBotPolC rank village
+ttl nation recognition check
+ttl nation recognition expect TtlBotPolA yes
+ttl nation recognition expect TtlBotPolC yes
+# No nation markets: refused.
+execute as TtlBotPolA run ttl nation treaty offer TtlBotPolNatC trade
+ttl nation treaty expect TtlBotPolNatA TtlBotPolNatC trade none
+# Two nation markets, but no road between them: refused.
+ttl nation market test TtlBotPolA fixture
+ttl nation market test TtlBotPolC fixture
+ttl nation market expect TtlBotPolA linked TtlBotPolC no
+execute as TtlBotPolA run ttl nation treaty offer TtlBotPolNatC trade
+ttl nation treaty expect TtlBotPolNatA TtlBotPolNatC trade none
+# Joined by road: offered and signed.
+ttl nation market test TtlBotPolA link TtlBotPolC
+ttl nation market expect TtlBotPolC linked TtlBotPolA yes
+execute as TtlBotPolA run ttl nation treaty offer TtlBotPolNatC trade
+ttl nation treaty expect TtlBotPolNatA TtlBotPolNatC trade offered
+execute as TtlBotPolC run ttl nation treaty sign TtlBotPolNatA trade
+ttl nation treaty expect TtlBotPolNatA TtlBotPolNatC trade active
+# A week of trade at each other's stalls, then the weekly income from the other's market coffer.
+ttl politics test pact
+ttl politics test trade TtlBotPolB -5 -3000 500
+ttl politics test trade TtlBotPolD 5 -3000 100
+ttl politics expect TtlBotPolB pact TtlBotPolD 500
+ttl politics expect TtlBotPolD pact TtlBotPolB 100
+ttl nation market test TtlBotPolC coffer 300
+ttl nation market test TtlBotPolA coffer 5
+ttl nation expect TtlBotPolA treasury 15500
+ttl nation expect TtlBotPolC treasury 15500
+ttl politics test pact
+ttl nation expect TtlBotPolA treasury 15535
+ttl nation expect TtlBotPolC treasury 15505
+ttl nation market expect TtlBotPolC coffer 265
+ttl nation market expect TtlBotPolA coffer 0
+ttl politics expect TtlBotPolB pact TtlBotPolD 0
+ttl away expect TtlBotPolB lines pact 1
+execute as TtlBotPolA run ttl politics
+# A vassal shares its overlord's favoured trade.
+execute as TtlBotPolA run ttl nation treaty offer TtlBotPolNatC vassal
+execute as TtlBotPolC run ttl nation treaty sign TtlBotPolNatA vassal
+ttl nation treaty expect TtlBotPolNatA TtlBotPolNatC vassal active
+ttl politics expect TtlBotPolB tariff blumund 0.025
+ttl politics test home TtlBotPolC blumund
+ttl rep set TtlBotPolC blumund 60
+ttl politics expect TtlBotPolB tariff blumund 0
+# Clean up.
+ttl nation market test TtlBotPolA drop
+ttl nation market test TtlBotPolC drop
+ttl politics test reset
+ttl rep set TtlBotPolA blumund 0
+ttl rep set TtlBotPolA lizardmen 0
+ttl rep set TtlBotPolA dwargon 0
+ttl rep set TtlBotPolB blumund 0
+ttl rep set TtlBotPolC blumund 0
+ttl rep set TtlBotPolC lizardmen 0
+ttl rep set TtlBotPolC dwargon 0
+execute in minecraft:overworld run tp TtlBotPolA 6 150 -2994
+execute in minecraft:overworld run tp TtlBotPolC -6 150 -2994
+execute as TtlBotPolA at TtlBotPolA run ftbchunks unclaim
+execute as TtlBotPolC at TtlBotPolC run ftbchunks unclaim
+ttl nation test TtlBotPolA drop
+ttl nation test TtlBotPolC drop
+ttl nation test TtlBotPolB leaveparty
+ttl nation test TtlBotPolA leaveparty
+ttl nation test TtlBotPolD leaveparty
+ttl nation test TtlBotPolC leaveparty
+ttl away test TtlBotPolA reset
+ttl away test TtlBotPolB reset
+ttl away test TtlBotPolC reset
+ttl away test TtlBotPolD reset
+clear TtlBotPolA
+clear TtlBotPolC
+ttl probe cleanup
+ttlbot remove TtlBotPolA
+ttlbot remove TtlBotPolB
+ttlbot remove TtlBotPolC
+ttlbot remove TtlBotPolD
+ttlbot remove TtlBotProbe

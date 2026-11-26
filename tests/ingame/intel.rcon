@@ -2,7 +2,7 @@
 # sidequests.toml [intel] token_places). Two real nations (FTB parties that paid the charter, as in nations.rcon) on the
 # Wave 0 probe platform (x 0, y 150, z -3000, open sea): TtlBotSpyland (A owner, B) and TtlBotMarkland (C owner, D).
 # Fuze is a stand-in keeper (`ttl shop test <bot> keeper fuze_intel`). Prices pin shops.toml: intel_normal 80, intel_cheap
-# 40 at Blumund at Neutral (no speciality). Markland's treasury of 30 gold is "comfortable" ([intel] treasury_bands).
+# 40 at Blumund at Neutral (no speciality); A owns a nation, so it pays the 5% nation tariff of EP5 (84). Markland's treasury of 30 gold is "comfortable" ([intel] treasury_bands).
 # Expect in the log: "[ttl] intel: TtlBotIntA bought a normal report on TtlBotMarkland", "... (token) report ...",
 # "[ttl] intel: TtlBotIntB found an intelligence token (discovered old_well)".
 ttlbot spawn TtlBotProbe
@@ -68,24 +68,24 @@ ttl shop test TtlBotIntA keeper fuze_intel
 ttl shop test TtlBotIntA keeper laplace
 ttl econ give TtlBotIntA 1000
 ttl shop expect TtlBotIntA open fuze_intel yes
-ttl shop expect TtlBotIntA price fuze_intel:intel_normal 80
+ttl shop expect TtlBotIntA price fuze_intel:intel_normal 84
 # Buy: a sink, the report names the treasury band.
 execute as TtlBotIntA run ttl shop buy fuze_intel intel_normal TtlBotMarkland
-ttl econ expect TtlBotIntA balance 920
+ttl econ expect TtlBotIntA balance 916
 ttl intel expect TtlBotIntA today 1
 ttl intel expect TtlBotIntA last TtlBotMarkland
 ttl intel expect TtlBotIntA has treasury: comfortable
 ttl intel expect TtlBotIntA has members:
 # A second report the same day is refused (either broker), nothing is taken.
 execute as TtlBotIntA run ttl shop buy fuze_intel intel_cheap TtlBotMarkland
-ttl econ expect TtlBotIntA balance 920
+ttl econ expect TtlBotIntA balance 916
 ttl intel expect TtlBotIntA today 1
 ttl shop expect TtlBotIntA refused fuze_intel:intel_cheap yes
 # Own nation: refused.
 ttl intel test TtlBotIntA reset
 ttl shop expect TtlBotIntA refused fuze_intel:intel_cheap no
 execute as TtlBotIntA run ttl shop buy fuze_intel intel_cheap TtlBotSpyland
-ttl econ expect TtlBotIntA balance 920
+ttl econ expect TtlBotIntA balance 916
 ttl intel expect TtlBotIntA today 0
 # Tokens (SO-M4): the first discovery of a token place gives one; spending it is a report that does not use up the day.
 ttl intel test TtlBotIntB discover old_well

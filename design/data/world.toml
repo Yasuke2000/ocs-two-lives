@@ -144,3 +144,76 @@ unlock_events = ["outcast_uprising"]
 mood = { outcast = -1 }
 story = "The light holds Jura. The Outcasts stir in the shadows."
 end_story = "The light over Jura wavers; the Outcasts breathe again."
+
+# The Walpurgis council (SO-P3, arena/council.js; SOCIETY_RESEARCH P3, ECONOMY_POLITICS_DESIGN §5.6 "Council trade sanctions",
+# §9 #13). A TABLE WHERE WORDS START WARS. Once a month (the first `council` step of world_day in a new UTC month; ops:
+# `/ttl council open`) a session opens. SEATS = the owners of nations recognised by the World (SO-P2) + the holders of a
+# Legendary unique (the Ten) when legendary_seats; solo souls have no seat (§9 #14). The seats are fixed when the session
+# opens. For session_days a seat may table one MOTION (`/ttl council propose <type> [target]`), at most max_motions a session;
+# draw_law adds one drawn world law when the session opens. Each motion is voted for vote_hours (`/ttl council vote <n>
+# yes|no|abstain`, one vote per seat, final); it closes on its own TtlDay timer (kind `council`, id `council.<n>`). It passes
+# when at least quorum x seats voted and yes > majority of (yes + no). Results go to #world-news with the tally and to the
+# seats' away ledger (kind `council`). Effects hold `days` and are read through TtlCouncil.effect(server, key, knob, dflt).
+[council]
+vote_hours = 48
+session_days = 3                 # proposals are open this long after a session opens
+max_motions = 3                  # motions per session (drawn ones count)
+per_seat = 1                     # motions a seat may table per session
+min_seats = 2                    # a month with fewer seats holds no session
+quorum = 0.5                     # share of the seats that must cast a vote (abstain counts)
+majority = 0.5                   # yes / (yes + no) must be above this
+legendary_seats = true
+draw_law = true                  # a session opens with one drawn world law on the table
+month_step = true                # the world_day step opens the month's session
+step_order = 64                  # after recognition (63)
+news_open = "The Walpurgis council sits: {seats} seats. Motions may be tabled for {days} days (/ttl council)."
+news_motion = "Motion #{n} before the Walpurgis council: {what}. The seats vote within {hours} hours."
+news_passed = "The Walpurgis council passes motion #{n}: {what} ({yes} for, {no} against, {abstain} abstaining)."
+news_failed = "The Walpurgis council rejects motion #{n}: {what} ({yes} for, {no} against, {abstain} abstaining{why})."
+
+# Motion types. `target = "nation"` names a nation; `days` = how long the effect holds; the knobs are what
+# TtlCouncil.effect returns for the target while it holds (tariff: market/politics.js multiplies the canon-market tariff of
+# its members; upkeep: nations.js multiplies the weekly bill).
+[council.motion.trade_sanction]
+target = "nation"
+days = 14
+tariff = 1.5
+what = "a trade sanction on {nation} (x1.5 tariff at every canon market for {days} days)"
+
+[council.motion.sanction]
+target = "nation"
+days = 14
+upkeep = 1.25
+what = "a sanction on {nation} (+25% upkeep for {days} days)"
+
+[council.motion.pardon]
+target = "nation"
+what = "a pardon for {nation} (its oathbreaker mark is lifted)"
+
+[council.motion.world_law]
+target = "law"
+what = "{law} as a world law for {days} days"
+
+[council.motion.recognise_claim]
+enabled = false
+refused = "No throne can be claimed yet: the council recognises claims once thrones exist."
+what = "a throne claim"
+
+# World laws for the month (`/ttl council propose world_law <id>`). Effect knobs: `no_war` = no war may be declared while it
+# holds (nations/war.js +line); `tariff` = a factor on every nation's canon-market tariff (TtlCouncil.effect, EP5).
+# `drawn = true`: may be drawn onto a new session's table.
+[[council.law]]
+id = "walpurgis_truce"
+title = "the Walpurgis Truce"
+days = 14
+no_war = true
+drawn = true
+text = "No nation may declare a war while the truce holds."
+
+[[council.law]]
+id = "open_roads"
+title = "the Law of Open Roads"
+days = 28
+tariff = 0.5
+drawn = true
+text = "Canon markets halve the tariff they charge the nations' members."

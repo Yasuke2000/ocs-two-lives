@@ -134,6 +134,7 @@ const TtlTreaty = {
     var d = this.typeDef(type)
     if (d.enabled === false) throw String(d.refused || `${type} treaties are not possible yet`)
     if (typeof TtlRecognition !== 'undefined') TtlRecognition.treatyGate(server, me.key, other.key, type) // SO-P2: trade and vassal need recognised nations
+    if (type === 'trade' && typeof TtlPolitics !== 'undefined') TtlPolitics.tradeGate(server, me.key, other.key) // EP5/EP6: two nation markets joined by road
     var war = TtlNations.warState(server, me.key, other.key)
     if (type === 'ceasefire' && war === 'none') throw `there is no war with ${other.rec.name} to end`
     if (type !== 'ceasefire' && war !== 'none') throw `you are at war with ${other.rec.name}: offer a ceasefire first`

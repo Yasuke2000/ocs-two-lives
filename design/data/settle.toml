@@ -104,6 +104,69 @@ guard = true
 height = 6
 needs = []
 
+# CL3 production buildings (settle/workers.js; their jobs are the [[job]] rows at the end of this file).
+[[building]]
+id = "woodcutter_lodge"
+title = "Woodcutter's lodge"
+tier = "hamlet"
+needs = [{ what = "a log pile", match = ["*_log"], min = 8 }, { what = "a chest or barrel", match = ["minecraft:chest", "minecraft:barrel"], min = 1 }]
+
+[[building]]
+id = "fishery"
+title = "Fishery"
+tier = "hamlet"
+needs = [{ what = "water", match = ["minecraft:water"], min = 30 }, { what = "a chest or barrel", match = ["minecraft:chest", "minecraft:barrel"], min = 1 }]
+
+[[building]]
+id = "ranch"
+title = "Ranch"
+tier = "hamlet"
+needs = [{ what = "a fenced pen", match = ["*_fence", "*_fence_gate"], min = 20 }, { what = "a hay bale", match = ["minecraft:hay_block"], min = 1 },
+  { what = "a chest or barrel", match = ["minecraft:chest", "minecraft:barrel"], min = 1 }]
+
+[[building]]
+id = "sawmill"
+title = "Sawmill"
+tier = "hamlet"
+needs = [{ what = "a crafting table", match = ["minecraft:crafting_table"], min = 1 }, { what = "a chest or barrel", match = ["minecraft:chest", "minecraft:barrel"], min = 1 }]
+
+[[building]]
+id = "mason_yard"
+title = "Mason's yard"
+tier = "hamlet"
+needs = [{ what = "a stonecutter", match = ["minecraft:stonecutter"], min = 1 }, { what = "a chest or barrel", match = ["minecraft:chest", "minecraft:barrel"], min = 1 }]
+
+# The Warehouse: its chests are every worker's store (inputs and outputs, no couriers); standing orders ship supply from it.
+[[building]]
+id = "warehouse"
+title = "Warehouse"
+tier = "hamlet"
+needs = [{ what = "chests or barrels", match = ["minecraft:chest", "minecraft:barrel", "minecraft:trapped_chest"], min = 8 }]
+
+[[building]]
+id = "mine_entrance"
+title = "Mine entrance"
+tier = "village"
+needs = [{ what = "ladders (the shaft)", match = ["minecraft:ladder"], min = 6 }, { what = "a chest or barrel", match = ["minecraft:chest", "minecraft:barrel"], min = 1 }]
+
+[[building]]
+id = "kitchen"
+title = "Kitchen"
+tier = "village"
+needs = [{ what = "a smoker or furnace", match = ["minecraft:smoker", "minecraft:furnace"], min = 1 }, { what = "a chest or barrel", match = ["minecraft:chest", "minecraft:barrel"], min = 1 }]
+
+[[building]]
+id = "smelter"
+title = "Smelter"
+tier = "village"
+needs = [{ what = "furnaces", match = ["minecraft:furnace", "minecraft:blast_furnace"], min = 2 }, { what = "a chest or barrel", match = ["minecraft:chest", "minecraft:barrel"], min = 1 }]
+
+[[building]]
+id = "apothecary"
+title = "Apothecary"
+tier = "village"
+needs = [{ what = "a brewing stand", match = ["minecraft:brewing_stand"], min = 1 }, { what = "a chest or barrel", match = ["minecraft:chest", "minecraft:barrel"], min = 1 }]
+
 # GD-T4 Hakurou's Dojo (subs/dojo.js): a fenced ring of at least 9 x 9 with two armour stands (`min_size` = the box at least
 # x, y, z; `entities` = entities the box must hold when its scan ends).
 [[building]]
@@ -113,6 +176,16 @@ tier = "hamlet"
 min_size = [9, 1, 9]
 needs = [{ what = "a fence ring", match = ["*_fence", "*_fence_gate"], min = 28 }]
 entities = [{ what = "armour stands", type = "minecraft:armor_stand", min = 2 }]
+
+# EP6 nation markets (market/market.js [nation_market]): a registered Market Hall in a settlement of tier town makes the
+# nation's market node (`/ttl nation market found`). A hall of stalls: counters (barrels or chests) and awnings.
+[[building]]
+id = "market_hall"
+title = "Market Hall"
+tier = "town"
+amenity = true
+needs = [{ what = "barrels or chests (the stalls)", match = ["minecraft:barrel", "minecraft:chest", "minecraft:trapped_chest"], min = 4 },
+  { what = "an awning (wool or carpet)", match = ["*_wool", "*_carpet"], min = 8 }]
 
 [[building]]
 id = "shrine"
@@ -192,3 +265,214 @@ building = "inn"
 level = 1
 style = "tempest"
 cost = { gold = 8 }
+
+# ---- Workers and production (CL3: settle/workers.js; GRAND_DESIGN §2.2, §2.3 A1/A2/A8, §2.6) ----------------------------
+# Nothing walks around: a production building has ONE worker, a named subordinate posted to it (`/ttl settle worker assign
+# <building> <id>`, the post `worker:<settlement>.<building>`, stowed while at work) or a HIRED hand (`/ttl settle worker hire
+# <building>`, the owner: hire_cost from the treasury, then the weekly wage on the first world_day of each week; unpaid, it
+# leaves). The `workers` step of world_day (order 22): every worker eats [upkeep] food_per_day from the settlement's Granary
+# chests (best meal first; unfed = no output, happiness unfed_happiness the next day), then works: its job's output x the away
+# factor (A1) x regency (only while no member of the nation is online: x [workers] regency, x1.0 while the Steward counts) x
+# (0.5 + happiness / 100) x its level (1 + level_step x (level - 1); levels from days worked, +evolved_level for an evolved
+# subordinate) x tool (a job with `tool` needs one in the building's chests, else x tool_missing; a tool loses tool_wear
+# durability a day) x the multipliers other packages register (GD-T8 specialists, GD-T9 signature). Fractions carry over.
+# Output goes into the nation's Warehouse (when it has one with room), else the building's own chests; what does not fit
+# waits in the building's buffer (at most buffer_days days of output) and is put in later. Converters (`recipes`) take
+# their inputs from the building's chests, then the Warehouse. Each line the Needs board shows (`/ttl settle needs`) comes
+# from the last run.
+[workers]
+per_tier = { hamlet = 3, village = 5, town = 8, city = 12, kingdom = 12 }   # workers per settlement (§9 #17)
+buffer_days = 3
+regency = 0.8
+level_days = [7, 21, 42, 70]     # days worked for level 2, 3, 4, 5
+level_step = 0.1
+evolved_level = 1
+tool_missing = 0.5
+tool_wear = 8
+hire_cost = { silver = 20 }
+wage = { silver = 5 }
+unfed_happiness = -10
+meal_happiness = [0, 5, 10]      # happiness by the best meal tier eaten the last day (tier 1, 2, 3)
+chunk_loads = 64                 # unloaded chunks one run may load to reach the chests (claimed, existing chunks)
+storage = ["minecraft:chest", "minecraft:barrel", "minecraft:trapped_chest"]
+
+[upkeep]
+food_per_day = 1                 # meal units a worker eats a day
+# Foods the Granary serves: `value` = meal units per item, `tier` = meal quality (1 raw/bread, 2 cooked, 3 Kitchen meals).
+[[upkeep.food]]
+item = "minecraft:bread"
+value = 1
+tier = 1
+[[upkeep.food]]
+item = "minecraft:baked_potato"
+value = 1
+tier = 1
+[[upkeep.food]]
+item = "minecraft:carrot"
+value = 0.5
+tier = 1
+[[upkeep.food]]
+item = "minecraft:cod"
+value = 0.5
+tier = 1
+[[upkeep.food]]
+item = "minecraft:cooked_cod"
+value = 1
+tier = 2
+[[upkeep.food]]
+item = "minecraft:cooked_beef"
+value = 2
+tier = 2
+[[upkeep.food]]
+item = "minecraft:cooked_chicken"
+value = 1.5
+tier = 2
+[[upkeep.food]]
+item = "minecraft:mushroom_stew"
+value = 2
+tier = 3
+[[upkeep.food]]
+item = "minecraft:rabbit_stew"
+value = 3
+tier = 3
+
+# Jobs: `building` = the settle building type it works in; producers have `output` = {item = per day}; converters have
+# `recipes` (tried in order, each batch takes the first recipe whose inputs are at hand) and `per_day` batches; `tool` =
+# globs of an item that must lie in the building's chests; `to = "granary"` puts the output into the Granary first.
+[[job]]
+id = "farmer"
+title = "Farmer"
+building = "farm"
+output = { "minecraft:wheat" = 8 }
+tool = ["*_hoe"]
+
+[[job]]
+id = "woodcutter"
+title = "Woodcutter"
+building = "woodcutter_lodge"
+output = { "minecraft:oak_log" = 8 }
+tool = ["*_axe"]
+
+[[job]]
+id = "fisher"
+title = "Fisher"
+building = "fishery"
+output = { "minecraft:cod" = 4, "minecraft:salmon" = 2 }
+tool = ["minecraft:fishing_rod"]
+to = "granary"
+
+[[job]]
+id = "rancher"
+title = "Rancher"
+building = "ranch"
+output = { "minecraft:beef" = 2, "minecraft:leather" = 1, "minecraft:white_wool" = 2 }
+tool = ["minecraft:shears"]
+
+[[job]]
+id = "miner"
+title = "Miner"
+building = "mine_entrance"
+output = { "minecraft:cobblestone" = 12, "minecraft:coal" = 3, "minecraft:raw_iron" = 2 }
+tool = ["*_pickaxe"]
+
+[[job]]
+id = "sawyer"
+title = "Sawyer"
+building = "sawmill"
+recipes = ["planks_oak", "planks_spruce", "planks_birch"]
+per_day = 8
+tool = ["*_axe"]
+
+[[job]]
+id = "mason"
+title = "Mason"
+building = "mason_yard"
+recipes = ["stone_bricks"]
+per_day = 16
+tool = ["*_pickaxe"]
+
+[[job]]
+id = "smelter"
+title = "Smelter"
+building = "smelter"
+recipes = ["iron_ingot", "gold_ingot"]
+per_day = 8
+
+[[job]]
+id = "smith"
+title = "Smith"
+building = "smithy"
+recipes = ["iron_pickaxe", "iron_axe", "shears"]
+per_day = 2
+
+[[job]]
+id = "cook"
+title = "Cook"
+building = "kitchen"
+recipes = ["rabbit_stew", "mushroom_stew", "cooked_beef", "bread"]
+per_day = 8
+to = "granary"
+
+[[job]]
+id = "apothecary"
+title = "Apothecary"
+building = "apothecary"
+recipes = ["low_potion"]
+per_day = 2
+
+[[recipe]]
+id = "planks_oak"
+input = { "minecraft:oak_log" = 1 }
+output = { "minecraft:oak_planks" = 6 }
+[[recipe]]
+id = "planks_spruce"
+input = { "minecraft:spruce_log" = 1 }
+output = { "minecraft:spruce_planks" = 6 }
+[[recipe]]
+id = "planks_birch"
+input = { "minecraft:birch_log" = 1 }
+output = { "minecraft:birch_planks" = 6 }
+[[recipe]]
+id = "stone_bricks"
+input = { "minecraft:cobblestone" = 1 }
+output = { "minecraft:stone_bricks" = 1 }
+[[recipe]]
+id = "iron_ingot"
+input = { "minecraft:raw_iron" = 1 }
+output = { "minecraft:iron_ingot" = 1 }
+[[recipe]]
+id = "gold_ingot"
+input = { "minecraft:raw_gold" = 1 }
+output = { "minecraft:gold_ingot" = 1 }
+[[recipe]]
+id = "iron_pickaxe"
+input = { "minecraft:iron_ingot" = 3, "minecraft:stick" = 2 }
+output = { "minecraft:iron_pickaxe" = 1 }
+[[recipe]]
+id = "iron_axe"
+input = { "minecraft:iron_ingot" = 3, "minecraft:stick" = 2 }
+output = { "minecraft:iron_axe" = 1 }
+[[recipe]]
+id = "shears"
+input = { "minecraft:iron_ingot" = 2 }
+output = { "minecraft:shears" = 1 }
+[[recipe]]
+id = "bread"
+input = { "minecraft:wheat" = 3 }
+output = { "minecraft:bread" = 1 }
+[[recipe]]
+id = "cooked_beef"
+input = { "minecraft:beef" = 1 }
+output = { "minecraft:cooked_beef" = 1 }
+[[recipe]]
+id = "mushroom_stew"
+input = { "minecraft:bowl" = 1, "minecraft:brown_mushroom" = 1, "minecraft:red_mushroom" = 1 }
+output = { "minecraft:mushroom_stew" = 1 }
+[[recipe]]
+id = "rabbit_stew"
+input = { "minecraft:bowl" = 1, "minecraft:cooked_rabbit" = 1, "minecraft:carrot" = 1, "minecraft:baked_potato" = 1, "minecraft:brown_mushroom" = 1 }
+output = { "minecraft:rabbit_stew" = 1 }
+[[recipe]]
+id = "low_potion"
+input = { "tensura:hipokute_grass" = 4, "minecraft:glass_bottle" = 1 }
+output = { "tensura:low_potion" = 1 }

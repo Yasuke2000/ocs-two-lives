@@ -836,6 +836,10 @@ kind = "treaty"
 text = "{what}"
 
 [[away.line]]
+kind = "council"
+text = "The Walpurgis council: {what}"
+
+[[away.line]]
 kind = "war"
 text = "War: {what}"
 

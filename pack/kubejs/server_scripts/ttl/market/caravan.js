@@ -635,6 +635,7 @@ const TtlCaravan = {
     delete p.open
     this.pwrite(player, p)
     console.info(`[ttl] caravan: ${player.username} delivered crate ${o.rid} ${o.from} -> ${o.to}: paid ${n} of ${o.pay}`)
+    if (typeof TtlObjectives !== 'undefined') TtlObjectives.countPlayer(server, player, 'haul', 1) // SO-M3
     player.tell(Text.green(`Crate delivered. ${n > 0 ? `${this.title(o.to)} pays ${TtlEcon.text(n)}.` : 'The city coffer is empty.'}`))
     return n
   },

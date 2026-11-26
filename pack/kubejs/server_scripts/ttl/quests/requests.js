@@ -556,6 +556,7 @@ const TtlReq = {
   },
 
   markBook(player, p, src, cadence) {
+    if (typeof TtlObjectives !== 'undefined') TtlObjectives.countPlayer(player.getServer(), player, 'requests', 1) // SO-M3: a paid request
     var day = this.day()
     if (!p.paid.dayStage[src]) {
       p.paid.dayStage[src] = day

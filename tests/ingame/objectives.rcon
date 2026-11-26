@@ -1,0 +1,139 @@
+# Nation weekly objectives (SO-M3: nations/objectives.js, +lines nations/nations.js (deposit), market/market.js (wants),
+# market/caravan.js (haul), quests/requests.js (requests), nations/envoy.js (envoy), quests/commands.js (the nation board);
+# design/data/nations.toml [objectives] [[objective]]). Two real nations on the Wave 0 probe platform: A (TtlBotObjA owner,
+# TtlBotObjB) and C (TtlBotObjC owner, TtlBotObjD).
+#   The world_day step draws 3 objectives for every nation. A fixed draw (deposit, wants, treaty): B's deposits count (100,
+#   then 500: past any target of 300-500 for two members): done, 60 bronze into the treasury, a `treaty` ledger line. A city
+#   want filled at the Blumund general store counts. B logs out; a pact of non-aggression with C completes "Keep your word":
+#   B's renown waits for its next login, then is paid. The road objective: a nation market (fixture) reaches Blumund by road
+#   (the test hook's link). haul counted through the counter. Rewards this week 220. A stored week that is over is replaced by
+#   the next world_day.
+# Every record is removed at the end.
+# Expect in the log: "[ttl] objectives: TtlBotObjNatA completed the weekly objective "Fill the treasury": 60 bronze into the
+# treasury, +1 renown for every active member."
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotObjA
+ttlbot spawn TtlBotObjB
+ttlbot spawn TtlBotObjC
+ttlbot spawn TtlBotObjD
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotObjA drop
+ttl nation test TtlBotObjC drop
+ttl nation test TtlBotObjB leaveparty
+ttl nation test TtlBotObjA leaveparty
+ttl nation test TtlBotObjD leaveparty
+ttl nation test TtlBotObjC leaveparty
+ttl nation test TtlBotObjA life2
+ttl nation test TtlBotObjB life2
+ttl nation test TtlBotObjC life2
+ttl nation test TtlBotObjD life2
+ttl away test TtlBotObjA reset
+ttl away test TtlBotObjB reset
+ttl council test reset
+clear TtlBotObjA
+clear TtlBotObjB
+execute in minecraft:overworld run tp TtlBotObjA 6 150 -2994
+execute in minecraft:overworld run tp TtlBotObjB 5 150 -2994
+execute in minecraft:overworld run tp TtlBotObjC -6 150 -2994
+execute in minecraft:overworld run tp TtlBotObjD -5 150 -2994
+ttl as TtlBotObjA ftbteams party create TtlBotObjPartyA
+ttl as TtlBotObjA ftbteams party invite TtlBotObjB
+ttl as TtlBotObjB ftbteams party join TtlBotObjA
+ttl as TtlBotObjC ftbteams party create TtlBotObjPartyC
+ttl as TtlBotObjC ftbteams party invite TtlBotObjD
+ttl as TtlBotObjD ftbteams party join TtlBotObjC
+ttl nation test TtlBotObjA boss1
+ttl nation test TtlBotObjC boss1
+ttl econ give TtlBotObjA 5000
+ttl econ give TtlBotObjC 5000
+ttl nation expect TtlBotObjA try_found_TtlBotObjNatA ok
+ttl nation expect TtlBotObjC try_found_TtlBotObjNatC ok
+ttl nation objectives test TtlBotObjA reset
+ttl nation objectives test TtlBotObjC reset
+# The world_day step draws three for every nation.
+ttl nation objectives expect TtlBotObjA count 0
+ttl events fire world_day
+ttl nation objectives expect TtlBotObjA count 3
+ttl nation objectives expect TtlBotObjC count 3
+# A fixed draw for the checks below.
+ttl nation objectives test TtlBotObjA roll deposit wants treaty
+ttl nation objectives expect TtlBotObjA count 3
+ttl nation objectives expect TtlBotObjA has deposit yes
+ttl nation objectives expect TtlBotObjA has haul no
+ttl nation objectives expect TtlBotObjA paid 0
+# Any member's deposits count; the target reached completes it at once.
+ttl nation expect TtlBotObjA treasury 0
+ttl econ give TtlBotObjB 600
+execute as TtlBotObjB run ttl nation deposit silver 10
+ttl nation objectives expect TtlBotObjA got deposit 100
+ttl nation objectives expect TtlBotObjA done deposit no
+execute as TtlBotObjB run ttl nation deposit gold 5
+ttl nation objectives expect TtlBotObjA done deposit yes
+ttl nation expect TtlBotObjA treasury 660
+ttl nation objectives expect TtlBotObjA paid 60
+ttl away expect TtlBotObjB lines treaty 1
+# A city want filled by a member.
+ttl market set blumund coffer 100
+ttl market test want blumund iron_sword 50
+ttl shop test TtlBotObjA keeper blumund_general
+give TtlBotObjA minecraft:iron_sword 1
+execute as TtlBotObjA run ttl shop sell blumund_general test
+ttl nation objectives expect TtlBotObjA got wants 1
+ttl shop test TtlBotObjA nokeeper
+ttl market set blumund coffer 0
+# A treaty in force (a state objective); B is offline when it completes: its renown waits for its next login.
+ttlbot remove TtlBotObjB
+@sleep 2
+execute as TtlBotObjA run ttl nation treaty offer TtlBotObjNatC nap 30
+execute as TtlBotObjC run ttl nation treaty sign TtlBotObjNatA nap
+ttl nation objectives expect TtlBotObjA done treaty no
+ttl nation objectives test TtlBotObjA check
+ttl nation objectives expect TtlBotObjA done treaty yes
+ttl nation objectives expect TtlBotObjA pendingof TtlBotObjB 1
+ttl nation objectives expect TtlBotObjA paid 120
+ttlbot spawn TtlBotObjB
+@sleep 3
+ttl nation objectives expect TtlBotObjB pending 0
+ttl nation objectives expect TtlBotObjA pendingof TtlBotObjB 0
+# The road objective: the nation market reaches a canon market by road.
+ttl nation objectives test TtlBotObjA roll road haul
+ttl nation objectives expect TtlBotObjA paid 120
+ttl nation market test TtlBotObjA fixture
+ttl nation objectives test TtlBotObjA check
+ttl nation objectives expect TtlBotObjA done road no
+ttl nation market test TtlBotObjA link m:blumund
+ttl nation objectives test TtlBotObjA check
+ttl nation objectives expect TtlBotObjA done road yes
+ttl nation objectives expect TtlBotObjA paid 220
+ttl nation objectives test TtlBotObjA count haul 1
+ttl nation objectives expect TtlBotObjA got haul 1
+execute as TtlBotObjA run ttl nation objectives
+execute as TtlBotObjA run ttl req board nation
+# A week that is over: the next world_day draws new objectives (no market and no treaty left, so none completes at once).
+ttl nation market test TtlBotObjA drop
+ttl nation test TtlBotObjC drop
+ttl nation objectives test TtlBotObjA age
+ttl nation objectives expect TtlBotObjA count 0
+ttl events fire world_day
+ttl nation objectives expect TtlBotObjA count 3
+ttl nation objectives expect TtlBotObjA paid 0
+# Clean up.
+ttl nation objectives test TtlBotObjA reset
+ttl nation test TtlBotObjA drop
+ttl nation test TtlBotObjC drop
+ttl nation test TtlBotObjB leaveparty
+ttl nation test TtlBotObjA leaveparty
+ttl nation test TtlBotObjD leaveparty
+ttl nation test TtlBotObjC leaveparty
+ttl away test TtlBotObjA reset
+ttl away test TtlBotObjB reset
+clear TtlBotObjA
+clear TtlBotObjB
+ttl probe cleanup
+ttlbot remove TtlBotObjA
+ttlbot remove TtlBotObjB
+ttlbot remove TtlBotObjC
+ttlbot remove TtlBotObjD
+ttlbot remove TtlBotProbe

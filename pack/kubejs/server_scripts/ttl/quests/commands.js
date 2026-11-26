@@ -1,7 +1,7 @@
 // priority: 57
 // /ttl req (GD-T13a, quests/requests.js; data design/data/requests.toml).
 // Players (Life 2): /ttl req                                   your requests and caps (also /ttl req status)
-//                   /ttl req board [guild [desk|fuze] | city <market|shop>]   a board (city at a shop: the chest menu too)
+//                   /ttl req board [guild [desk|fuze] | city <market|shop> | nation]   a board (city at a shop: the chest menu too; nation: SO-M3)
 //                   /ttl req take <n|rid> [shop] · take guild <slot|id> [desk|fuze]
 //                   /ttl req turnin [shop] · turnin guild [desk|fuze]
 //                   /ttl req drop <n|rid>                     a dropped city order cannot be taken again this period
@@ -51,6 +51,12 @@ ServerEvents.commandRegistry(event => {
     var s = server(ctx)
     var a = words(ctx)
     var p = ctx.source.getPlayer()
+    if (a[0] === 'nation') { // SO-M3 / GD-T13c: the nation board (objectives, later duties)
+      if (!p) throw 'the nation board is read by a player'
+      if (!TtlReq.sources.nation) throw 'no nation board yet'
+      TtlReq.sources.nation.lines(s, p).forEach(l => say(ctx, l))
+      return 1
+    }
     if (a[0] === 'guild') {
       if (!p) throw 'the guild board is read by a player'
       TtlReq.sources.guild.lines(s, p, a[1]).forEach(l => say(ctx, l))

@@ -439,3 +439,89 @@ tribes, tribes_a, tribes_b) pass inside the full run (the restart pairs back-to-
 still runs each pair around a real restart); skipped are the same 6. `gen_data --check`, `gen_ttl_commands --check`,
 `civic_bom --check`, `gen_npcs --check` and `python -m unittest tests.test_battle_formula` pass; `python tools/validate.py` passes
 (packwiz not on PATH, index freshness skipped).
+
+## Wave 5a: politics with teeth, towns that work (26/11/2026)
+
+Environment: as Wave 4b (own world, RCON 25576; files copied one by one into `server/` and local.sh's baseline `pack/`, then
+`/reload`; `tools/local.sh sync` not used). CL3 and SO-P3 were built by two forked agents in parallel with EP6, EP5 and SO-M3
+(same worktree and server, reloads only while the lock was free). Test cell: the Wave 0 probe platform for every new test.
+Wave 5b (SO-E3 + GD-T11 feasts, GD-T5, GD-T6, GD-T8, GD-T9) and 5c (GD-T12a, GD-T13c) are not part of this.
+
+**No restart needed and no new startup registration**: every Wave 5a file is a server script, data or a config seed. One
+server config changed: Lightman's `[taxes] maxTaxRate` 25 -> 10 (pack seed `pack/config/lightmanscurrency-server.txt` and the
+local server's `config/lightmanscurrency-server.txt`; NeoForge reloads server configs on change, a restart applies it for
+sure). **Restart pairs for the coordinator:** `council_a` -> restart -> `council_b` and `workers_a` -> restart -> `workers_b`
+(both pass with a `/reload` in between). **No world build awaits approval** (the Market Hall is a register-your-own building
+type; no civic template was added).
+
+| Pkg | Status | Files | Test |
+| --- | --- | --- | --- |
+| EP6 nation markets | **done** (the trade factor NPC is not built) | `market/market.js` (`TtlNationMarket`: found/close/fund, the node, Market Day P and caravan-visit dues, value and upkeep terms, `/ttl nation market ...`; +lines `shopVolume`, war wants, the tithe, `lvol`); +lines `life/road_charter.js` (node `n:<nation>`, reachable), `nations/nations.js` (value part `market`, upkeep x, info line); `market.toml [nation_market]`, `settle.toml` building `market_hall`; gen_data `check_nation_market` | `nation_market.rcon` ok (2 runs) |
+| EP5 market politics | **done** | `market/politics.js`, `market/lightman.js` (new); +lines `market/shop.js` (tariff x war demand, shop refusal), `market/market.js`, `nations/treaties.js` (trade gate), `nations/war.js` (declaration fee); `market.toml [politics.*]`, `economy.toml [sinks] war_declare`, `nations.toml [treaty.types.trade]` enabled, Lightman config `maxTaxRate` 10; gen_data `check_politics`; `tests/ingame/war.rcon`, `treaties.rcon`, `intel.rcon` (prices +5% tariff, the fee) | `politics_market.rcon` ok; war, treaties, nations, offices, envoys, intel rerun ok |
+| SO-P3 Walpurgis council (fork) | **done** | `arena/council.js` (new: TtlCouncil sessions, seats, motions, votes on `TtlDay` timers kind `council`, effects/laws, `/ttl council ...`); +lines `nations/nations.js` (sanction upkeep), `nations/war.js` (truce law); `world.toml [council] [council.motion.*] [[council.law]]`, `away.toml [groups] council`, `story.toml [[away.line]] council`; gen_data `check_council`; `tests/ingame/war.rcon` (council reset) | `council.rcon` ok; `council_a` -> reload -> `council_b` ok; nations, war, treaties rerun ok |
+| SO-M3 nation objectives | **done** | `nations/objectives.js` (new: TtlObjectives, step `objectives` order 66, the request source `nation`, `/ttl nation objectives ...`); +lines `nations/nations.js` (deposit), `quests/requests.js` (markBook), `market/market.js` (wants), `market/caravan.js` (haul), `nations/envoy.js` (envoy), `quests/commands.js` (`/ttl req board nation`); `nations.toml [objectives] [[objective]]`; gen_data `check_objectives` | `objectives.rcon` ok |
+| CL3 workers and production (fork) | **done** (Inn visitors and the Trader job deferred; hired hands are abstract records) | `settle/workers.js` (new: TtlWorkers, world_day step `workers` order 22, assign/hire/clear, Granary meals, tools, converters, Warehouse, buffers, Needs board, wages, `/ttl settle workers|needs|worker ...`); +lines `settle/settle.js` (happiness `food`, desk menu), `subs/standing.js` (supply ships from the Warehouse); `settle.toml` 10 building types, `[workers]` `[upkeep]` `[[job]]` `[[recipe]]`; gen_data `check_workers` | `workers.rcon` ok; `workers_a` -> reload -> `workers_b` ok; standing, settle, construction rerun ok |
+
+Decisions (rows in design/decisions.md 26/11/2026, one per package):
+- EP6: a nation market needs rank town and a registered Market Hall (new building type `market_hall`, town tier: 4 chests or
+  barrels + 8 wool or carpet); 20 gold. Caravan stops are a **Market Day visit** once the market reaches 2 canon markets by road
+  (dues 20 bronze per canon market reached, capped 5 gold a week, 40% / Steward 50% to the market coffer, the rest to the
+  treasury); no caravan entity reroutes. The coffer is funded by dues and by the owner (`fund`, a transfer) and pays trade-pact
+  income. Upkeep x(1 - 0.2 (P - 100) / 100), clamped 0.8-1.1, applied to the whole weekly bill (the design said "for the
+  market's chunks"). A market whose hall is unregistered closes on the next Market Day.
+- EP5: **tariffs only for members of player nations** (solo souls pay none), read from the owner's standing: player-facing,
+  a nation member pays 5% more than a solo soul at a neutral market (war.rcon and treaties.rcon: 20 -> 21, 24 -> 25; intel.rcon:
+  Fuze's report 80 -> 84). **A
+  declaration of war costs 10 gold from the treasury** (refused "funds" otherwise; war.rcon treasuries updated). War demand
+  (smithing, potions x1.25 and in every market's wants) while any war between player nations is active. Church markets are an
+  empty list until Lubelius exists (EP7). Embargo only at nation stalls (canon markets have no ruler until thrones). Trade pact
+  income is paid from the OTHER nation's market coffer (the market where the trade happened). Lightman's tax cap 10%.
+- SO-P3 (fork): seats fixed when a session opens (recognised owners + Legendary holders; none for solo souls; a month needs 2
+  seats); a motion passes with votes cast >= ceil(seats / 2), abstain included, and yes / (yes + no) > 0.5; the target nation
+  may vote; `walpurgis_monthly` is not a director event (the monthly world_day step opens the session); two laws: the Walpurgis
+  Truce (no war declarations, 14 d) and Open Roads (tariff x0.5, 28 d); `recognise_claim` off until thrones; a sanctioned
+  nation's members get an urgent `council` line.
+- SO-M3: rewards are a capped faucet (3 gold a week per nation) plus +1 renown per active member (seen in 7 days; offline
+  members get it at their next login, an award stored at completion); a guild cull that also closes a city row counts as two
+  requests; rows for Wave 5b/5c types wait with `enabled = false`.
+- CL3 (fork): regency x0.8 only while no member is present (x1.0 with a Steward), so "away 0.5 -> half" is pinned with a
+  Steward; output Granary (cooks, fishers) -> Warehouse -> the building's chests, 3-day buffer; hired hands are abstract (no
+  Easy NPC entity, no restart), 20 silver to hire, 5 silver a week; unloaded chest chunks are loaded synchronously, at most 64
+  a run; supply standing orders take the goods from the Warehouse when dispatched.
+
+Hooks left for Wave 5b/5c:
+- `TtlWorkers.mult(fn(server, nationKey, s, b, job) -> number)` (GD-T8 smithy x1.5, GD-T9 signature x1.25);
+  `TtlWorkers.count/take/put(server, key, item, n)`, `hasWarehouse(server, key)` (GD-T9 contracts, duties `shipment`);
+  `TtlWorkers.granaryDays(server, key)`, `needs(server, key) -> [{s, n, b, type, what}]` (GD-T13c `feed`, `fill_need`).
+- `TtlObjectives.count(server, key, type, n)`, `countPlayer`, `countUuid`; `TtlObjectives.type(id, {check(server, key)})` for
+  state types; rows `feast`, `contract`, `duties`, `ward` wait with `enabled = false`; the request source `nation`
+  (`TtlReq.sources.nation`, objectives.js) is where GD-T13c adds its duties.
+- `TtlPolitics.stepFns.push(fn(server, player, market, nationKey) -> steps)` (GD-T12a `tariff_step`),
+  `TtlPolitics.refusalFns.push(fn(server, player, market) -> reason)` (the western embargo), `TtlPolitics.tradeRefusal` (nation
+  stalls); `TtlCouncil.effect(server, key, 'tariff'|'upkeep', dflt)`, `lawEffect`, `laws`, `listen(fn)`, `table(server, {...})`
+  (GD-T12a `sanction` / `summons`); `TtlNationMarket.of/links/linked/cofferTake/volume` (GD-T9 nation-market speciality,
+  SO-E3 festival volume).
+
+Environment findings (Wave 5a):
+- A Tombstone grave cannot be removed with `setblock` or `fill` (Tombstone puts it back); a bot's grave in the probe volume
+  blocks every `ttl probe setup` (the CL3 fork removed one with a temporary server-side script, not in the repo).
+- Bots drift during a test: tests that claim a chunk should teleport the bot back before `ftbchunks unclaim` (settle.rcon does
+  not and leaves chunk 0,-188 claimed; construction.rcon runs first in test-all, so it does not show there).
+- `ttl nation war test <p> reset` clears the war ledger but not the nation records' `wars`: end a test war with mutual peace.
+- Founding a test nation needs 2 party members (`nations.toml` `min_members`).
+- Farmland placed with `fill` dries and turns to dirt: use `farmland[moisture=7]` with crops on top.
+- The bash tool refuses some `cat <<'EOF'` heredocs with apostrophes (as in Wave 4a); files were written with the Write tool.
+
+gen_data checks added: `check_nation_market`, `check_politics` (knob names, factions, categories, the tax cap matches
+Lightman's seed config, the war fee exists), `check_objectives` (known types, targets, rewards, needs, enough enabled types),
+`check_council` (fork), `check_workers` (fork). docs/dev/ttl-commands.toml: `politics`, `nation market`, `nation objectives`,
+`req board nation`, `council`, `settle workers|needs|worker`; ttl-commands.md regenerated (108 commands). docs/dev/data-schema.md:
+`ttl.market` EP5/EP6 fields, `ttl.politics`, `ttl.objectives`, the value part `market`, `ttl.council`, the CL3 worker rows.
+
+After (`tools/local.sh test all`, own world, 26/11 ~16:25-17:05, 2357 s, 145 tests): **138 passed, 6 skipped, 1 failing**. Was
+130 passed, 6 skipped, 0 failing of 136 (Wave 4b). The 9 new tests (nation_market, politics_market, objectives, council,
+council_a, council_b, workers, workers_a, workers_b) pass inside the full run (the restart pairs back-to-back: the coordinator
+still runs each pair around a real restart); skipped are the same 6. Failing: `intel`, an expected price of the EP5 tariff (its
+buyer owns a nation: Fuze's normal report 80 -> 84, balance 920 -> 916); intel.rcon updated, green alone since.
+`python tools/validate.py` passes (packwiz not on PATH, index freshness skipped), `gen_data --check` and
+`gen_ttl_commands --check` pass.

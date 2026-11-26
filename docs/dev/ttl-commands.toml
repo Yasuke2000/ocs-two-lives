@@ -566,6 +566,13 @@ subs = [
   ["site cancel", "player", "The owner gives site `<n|last>` up: the frame goes, what stands stays, the slot frees."],
   ["site test", "test", "Request stages for a player's nation, the world_day path for it, hold the live stage loop."],
   ["site expect", "test", "Assert open sites, a site's progress, stall, chest items and frame, a building's level, a block, or try start/upgrade."],
+  ["workers", "player", "Workers (settle/workers.js, CL3): each production building's worker, level, the last day's output and what waits in its buffer."],
+  ["needs", "player", "The Needs board: what each worker lacked at the last run (food, a tool, inputs, room)."],
+  ["worker assign", "player", "Post your own subordinate `<id>` to production `<building>` at a desk (post `worker:<settlement>.<building>`, stowed while at work)."],
+  ["worker hire", "player", "The owner hires a hand for `<building>` at a desk (hire cost from the treasury, then a weekly wage)."],
+  ["worker clear", "player", "The owner (or the subordinate's own soul) frees the worker of `<building>` at a desk."],
+  ["worker test", "test", "Run the workers step, bill the weekly wages now, set a worker's days worked."],
+  ["worker expect", "test", "Assert a building's worker, last output, chest/warehouse/granary items, buffer, tool wear, lack, fed/unfed, level, granary days, needs, or try assign/hire."],
   ["test", "test", "A virtual desk at a player, no desk, the daily step, wipe, set infra."],
   ["expect", "test", "Assert settlements, tier, infra, slots, buildings, happiness, value, the last scan, or try found/infra/register."],
 ]
@@ -692,6 +699,8 @@ subs = [
   ["office", "player", "Nation offices (nations/offices.js, SO-S1): the list; the owner's appoint `<office> <id>` and dismiss; ops test and expect."],
   ["envoy", "player", "Envoy missions (nations/envoy.js, SO-M1): your nation's envoy and favoured trade; `send <court>` buys the gift at the court's market and gives you the sealed letter, `present` at the court (rep, the Envoy office and one seeded draw decide); ops `test <player> reset` and `expect <player> open|standing|favoured|last`."],
   ["recognition", "player", "Recognition by the World (nations/recognition.js, SO-P2): checks and shows your nation's standing (rank village+ and 3 canon factions Friendly or with a received envoy); ops `check` (every nation now) and `expect <player> yes|no|factions <n>`."],
+  ["market", "player", "Nation markets (market/market.js TtlNationMarket, EP6): your market's P, coffer, road links and dues; the owner's `found` (rank town+, at a Build Desk of a settlement with a registered Market Hall, 20 gold from the treasury), `close` and `fund <bronze>` (treasury to the market coffer); ops `test <player> link|unlink|p|coffer|volume|day|fixture|drop` and `expect <player> node|p|coffer|links|dues|value|upkeep|linked|tryfound`."],
+  ["objectives", "player", "Nation weekly objectives (nations/objectives.js, SO-M3): this week's three shared goals and their progress (every member's deeds count; rewards to the treasury and renown); ops `test <player> roll [ids]|count <type> <n>|check|reset|renown|age` and `expect <player> count|has|got|done|target|paid|pending|pendingof`."],
   ["info", "player", "Your nation, or any nation by name: rank, value, members, land, treasury, allies, wars."],
   ["found", "player", "Found the nation of your party: the party owner, Life 2, in the overworld, with the boss stage and the charter fee."],
   ["dissolve", "player", "The owner ends the nation (the treasury is paid back; the party stays)."],
@@ -1129,13 +1138,22 @@ subs = [
   ["expect", "test", "prosperity (min/max), band, coffer, event, wants, city."],
 ]
 
+[politics]
+group = "nations"
+who = "player"
+does = "Market politics (market/politics.js, market/lightman.js, EP5): the tariff your nation pays at each canon market and why, war demand, your trade pacts' volume this week."
+subs = [
+  ["test", "test", "`church <market> on|off` (treat a market as the Church's), `trade <buyer> <x> <z> <bronze>` (the PostTradeEvent body: nation market volume, trade pact volume), `home <player> <faction|none>`, `pact` (pay the weekly pact income now), `reset`."],
+  ["expect", "test", "`<player> tariff <market> <n>` · `trade <x> <z> ok|refused` (the embargo) · `taxplace <x> <z> ok|<reason>` · `pact <player> <n>`; `waractive yes|no`, `hooks ok` (the Lightman listeners registered)."],
+]
+
 [req]
 group = "world"
 who = "player"
 does = "Standing Requests (quests/requests.js, GD-T13a): city orders paid from a market's coffer (supply, parcel, cull, the weekly drive) and the guild board through one layer; your requests and caps."
 subs = [
   ["status", "player", "Your requests, the day's and week's caps (the same as /ttl req)."],
-  ["board", "player", "A board: `guild [desk|fuze]` or `city <market|shop>` (at a shop also the chest menu \"Work for the city\")."],
+  ["board", "player", "A board: `guild [desk|fuze]`, `city <market|shop>` (at a shop also the chest menu \"Work for the city\") or `nation` (your nation's weekly objectives, SO-M3; GD-T13c adds duties)."],
   ["take", "player", "Take city order `<n|rid> [shop]` at a keeper of its market, or `guild <slot|id> [giver]`."],
   ["turnin", "player", "Hand in at a keeper `[shop]` (goods, parcels, drive units), or `guild [giver]`."],
   ["drop", "player", "Drop a held city order (it cannot be taken again this period)."],
@@ -1213,6 +1231,18 @@ subs = [
   ["accept", "player", "Accept an ally's invitation to a bout."],
   ["test", "test", "`<player>` strike `<winner>` `<loser>` (a killing blow, the downed rule decides), end (a draw), reset."],
   ["expect", "test", "A soul's trainees/slots/instructor/bouts/promo, a bout's win/ctx/p/state, the last dojo calibration row."],
+]
+
+[council]
+group = "nations"
+who = "player"
+does = "The Walpurgis council (arena/council.js, SO-P3): once a month the owners of recognised nations and the Ten sit; a seat tables a motion (trade sanction, sanction, pardon, world law) and every seat votes within 48 h; results are applied and posted to #world-news."
+subs = [
+  ["propose", "player", "A seat tables a motion: `trade_sanction|sanction|pardon <nation>` or `world_law <law>` (one per seat a session)."],
+  ["vote", "player", "A seat votes `<n> yes|no|abstain` on an open motion (once, final)."],
+  ["open", "staff", "Open the month's session now (`nodraw`: no drawn world law)."],
+  ["test", "test", "reset (wipe the ledger and its timers), close `<n|last>` (close a motion now), oath `<nation>` (mark an oathbreaker), seats nations|all (nation seats only, for tests)."],
+  ["expect", "test", "The session, seats, a seat, open motions, a motion's state/votes/type, a nation's effect (tariff/upkeep), a law, a law knob, trypropose/tryvote reasons."],
 ]
 
 [tribe]

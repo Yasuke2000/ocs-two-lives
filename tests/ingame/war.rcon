@@ -4,8 +4,9 @@
 # (155 gold in the treasury + 50 renown = value 205); C a hamlet. The muster reads the rosters (TtlSub.forceOf): 2 + 2
 # stowed goblins = 4, too few; A's goblin as General makes A's own count x1.5 = 3 + 2 = 5. A dormant defender, a target
 # outside the value band (C with an empty treasury) and a hamlet are refused. The war without a casus belli: renown 5 x 2,
-# A an aggressor (low_potion 20 -> 24 at Blumund). C accepts: active at once. A kill in war hours +1 for A; a champion duel
-# for points, won by C's champion, +10 for C; A surrenders: 25% of its treasury to C (15,500 -> 11,625), A rebuilds (upkeep
+# A an aggressor (low_potion 21 -> 25 at Blumund: a member pays the 5% tariff of EP5), the declaration fee (10 gold from the
+# treasury, EP5). C accepts: active at once. A kill in war hours +1 for A; a champion duel for points, won by C's champion,
+# +10 for C; A surrenders: 25% of its treasury to C (14,500 -> 10,875), A rebuilds (upkeep
 # x0.5, no declarations against it), C as the winning defender takes 5 gold of reparations. A second war ends on points.
 # Expect in the log: "[ttl] war: TtlBotWarNatA (Minor) has declared war on TtlBotWarNatC (Minor) without a cause", "[ttl] war:
 # TtlBotWarNatC wins the war against TtlBotWarNatA (surrender, 1 : 10)", "[ttl] war: TtlBotWarNatA pays TtlBotWarNatC
@@ -18,6 +19,8 @@ ttlbot spawn TtlBotWarD
 @sleep 3
 ttl probe setup
 @sleep 1
+# A Walpurgis Truce left by a broken council run would refuse every declaration ("truce"): no council effects here.
+ttl council test reset
 ttl nation test TtlBotWarA drop
 ttl nation test TtlBotWarC drop
 ttl nation test TtlBotWarB leaveparty
@@ -88,12 +91,13 @@ ttl rep set TtlBotWarA blumund 0
 ttl market set blumund prosperity 100
 ttl shop restock
 ttl shop test TtlBotWarA keeper blumund_general
-ttl shop expect TtlBotWarA price blumund_general:low_potion 20
+ttl shop expect TtlBotWarA price blumund_general:low_potion 21
 ttl nation war expect TtlBotWarA trydeclare TtlBotWarNatC ok
 ttl rep expect TtlBotWarA renown bonus 40
 ttl nation war expect TtlBotWarA aggressor yes
 ttl nation war expect TtlBotWarC aggressor no
-ttl shop expect TtlBotWarA price blumund_general:low_potion 24
+ttl shop expect TtlBotWarA price blumund_general:low_potion 25
+ttl nation expect TtlBotWarA treasury 14500
 ttl nation war expect TtlBotWarA state TtlBotWarNatC pending
 ttl news expect world_news has declared war on TtlBotWarNatC
 ttl away expect TtlBotWarC lines war 1
@@ -116,14 +120,14 @@ execute as TtlBotWarA run ttl nation info
 execute as TtlBotWarA run ttl nation surrender TtlBotWarNatC
 ttl nation war expect TtlBotWarA winner TtlBotWarNatC TtlBotWarNatC
 ttl nation expect TtlBotWarA war_TtlBotWarNatC none
-ttl nation expect TtlBotWarA treasury 11625
-ttl nation expect TtlBotWarC treasury 18875
+ttl nation expect TtlBotWarA treasury 10875
+ttl nation expect TtlBotWarC treasury 18625
 ttl nation war expect TtlBotWarA rebuilding yes
 ttl nation war expect TtlBotWarA upkeep 0.5
 ttl nation war expect TtlBotWarC upkeep 1
 execute as TtlBotWarC run ttl nation reparations TtlBotWarNatA 5
-ttl nation expect TtlBotWarA treasury 11125
-ttl nation expect TtlBotWarC treasury 19375
+ttl nation expect TtlBotWarA treasury 10375
+ttl nation expect TtlBotWarC treasury 19125
 ttl news expect world_news reparations
 # Rebuilding: nobody declares on A (C's checks waived to reach this one).
 ttl nation war test TtlBotWarC waive on

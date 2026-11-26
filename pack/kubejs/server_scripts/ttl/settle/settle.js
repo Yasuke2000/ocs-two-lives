@@ -15,7 +15,7 @@
 //               [scan] max_size, a free slot, the type's tier. It is scanned a slice per tick ([scan] budget_ms) and checked
 //               against the type's needs; the result is a building or a refusal ("needs a furnace").
 //   Happiness   0-100, the `settle` step of world_day (order 20): base + amenities + a guard post + roads that reach the Town
-//               Hall (EP3 graph) + war (nations at war).
+//               Hall (EP3 graph) + war (nations at war) + food (CL3 settle/workers.js: the last day's meals).
 //   Value       nations.js +line: + infra x value_per_infra over the nation's settlements.
 // API: TtlSettle.of(server, key) -> [settlement] · find(server, key, ref) · deskAt(server, player) · found(server, player, name)
 //      · buyInfra(server, player, steps) · register(server, player, type, box, done) · happiness(server, key, s) · daily(server)
@@ -458,7 +458,7 @@ const TtlSettle = {
 
   happiness(server, key, s) {
     var h = this.conf().happiness || {}
-    var parts = { base: this.num(h.base, 50), amenity: 0, guard: 0, road: 0, war: 0 }
+    var parts = { base: this.num(h.base, 50), amenity: 0, guard: 0, road: 0, war: 0, food: 0 }
     var self = this
     var amen = 0
     var guard = false
@@ -485,7 +485,8 @@ const TtlSettle = {
     } catch (e) {
       console.warn(`[ttl] settle: war state unreadable: ${e}`)
     }
-    var total = parts.base + parts.amenity + parts.guard + parts.road + parts.war
+    if (typeof TtlWorkers !== 'undefined') parts.food = TtlWorkers.foodHappiness(s) // CL3: the last day's meals (unfed, meal quality)
+    var total = parts.base + parts.amenity + parts.guard + parts.road + parts.war + parts.food
     return { value: Math.max(0, Math.min(100, Math.round(total))), parts: parts }
   },
 
@@ -549,6 +550,7 @@ const TtlSettle = {
       items.push({ slot: 20, item: 'minecraft:bricks', name: `Buy ${this.num((this.conf().infra || {}).step, 50)} infrastructure`, color: '#FDC300', lore: [`Costs ${TtlEcon.text(this.stepCost(s.infra))} from the treasury`, 'The owner only'], command: 'ttl settle infra 1' })
       items.push({ slot: 22, item: 'minecraft:anvil', name: 'Register a building', color: '#009FE3', lore: ['/ttl settle register <type> <x1 y1 z1> <x2 y2 z2>', '/ttl settle types: what each type needs'] })
       items.push({ slot: 24, item: 'minecraft:writable_book', name: 'Settlement report', color: '#FFFFFF', lore: [], command: 'ttl settle' })
+      if (typeof TtlWorkers !== 'undefined') items.push({ slot: 13, item: 'minecraft:iron_hoe', name: 'Workers and the Needs board', color: '#009FE3', lore: ['/ttl settle worker assign|hire <building> ...', 'What each worker lacks'], command: 'ttl settle needs' }) // CL3
       items.push({ slot: 26, item: 'minecraft:scaffolding', name: 'Construction sites', color: '#009FE3', lore: ['/ttl settle templates: what can be built', '/ttl settle site start <template> <x> <y> <z>'], command: 'ttl settle site' }) // CL2
     }
     server.runCommandSilent(`ttlmenu ${player.username} ${JSON.stringify({ title: 'Build Desk', rows: 3, items: items })}`)
