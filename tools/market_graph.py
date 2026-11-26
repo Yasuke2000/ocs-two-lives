@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""The market road graph (EP3, world/build/ECONOMY_POLITICS_DESIGN.md §6.1): generated/market_graph.js (`TtlMarketGraph`).
+
+Read by tools/gen_data.py (render) and written next to generated/data.js; `python tools/gen_data.py --check` keeps it fresh.
+
+Inputs: pack/config/ttl/world/roads.json (the world's road polylines: the own world's roads when present) and the markets
+of design/data/market.toml (their anchors.toml anchors), knobs in market.toml [graph]:
+  link_radius   a market is linked to a road when its anchor lies within this many blocks of the polyline
+  junction      two roads join when an end of one lies within this many blocks of a point of the other
+  step          the polyline is kept one point every `step` blocks of arc (the runtime corridor and haste test; the
+                lengths are measured on the full polyline)
+  hubs          anchors.toml ids of towns whose streets join every road that reaches them (within link_radius): Tempest,
+                where the Jura's roads meet, has no market of its own
+
+Output (JSON inside a const):
+  roads  {id: {kind, half, len, pts: [[x, z], ...]}}      len in blocks along the full polyline
+  joins  [[roadA, roadB], ...]                            junctions (unordered, each once)
+  links  {market: [roadId, ...]}                          markets and the roads at their anchor
+  nodes  {market: [x, z]}                                 market anchors (the runtime adds chartered roads and test nodes)
+  hubs   {anchor: [x, z]}, hub_links {anchor: [roadId, ...]}
+  link_radius, junction, step
+At runtime life/road_charter.js (TtlRoadCharter) adds the chartered roads with the same rules and answers reachability,
+road distance and connectivity = sum over reachable markets of 1 / (1 + road_distance / 2000).
+"""
+import json
+import math
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ROADS = ROOT / "pack" / "config" / "ttl" / "world" / "roads.json"
+TARGET = ROOT / "pack" / "kubejs" / "server_scripts" / "ttl" / "generated" / "market_graph.js"
+
+
+def _arc(points: list) -> float:
+    return sum(math.hypot(points[i + 1][0] - points[i][0], points[i + 1][1] - points[i][1]) for i in range(len(points) - 1))
+
+
+def _thin(points: list, step: float) -> list:
+    """One point every `step` blocks of arc, ends kept."""
+    out = [points[0]]
+    acc = 0.0
+    for i in range(1, len(points)):
+        acc += math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1])
+        if acc >= step:
+            out.append(points[i])
+            acc = 0.0
+    if out[-1] != points[-1]:
+        out.append(points[-1])
+    return out
+
+
+def _near(pts: list, x: float, z: float) -> float:
+    return min(math.hypot(p[0] - x, p[1] - z) for p in pts)
+
+
+def build(markets: list, conf: dict, anchor_point) -> dict:
+    """markets: market.toml [[market]] rows (roving ones are skipped); anchor_point(where, id) -> (x, z)."""
+    link_radius = float(conf.get("link_radius", 96))
+    junction = float(conf.get("junction", 24))
+    step = float(conf.get("step", 8))
+    raw = json.loads(ROADS.read_text(encoding="utf-8")).get("roads", []) if ROADS.is_file() else []
+    roads = {}
+    full = {}
+    for r in raw:
+        pts = [[round(float(p[0]), 1), round(float(p[1]), 1)] for p in r.get("points", [])]
+        if len(pts) < 2:
+            continue
+        full[r["id"]] = pts
+        roads[r["id"]] = {"kind": str(r.get("kind", "trail")), "half": int(r.get("half", 2)), "len": round(_arc(pts)),
+                          "pts": [[round(p[0]), round(p[1])] for p in _thin(pts, step)]}
+    ids = sorted(roads)
+    joins = []
+    for i, a in enumerate(ids):
+        for b in ids[i + 1:]:
+            pa, pb = full[a], full[b]
+            ends_a = (pa[0], pa[-1])
+            ends_b = (pb[0], pb[-1])
+            if any(_near(pb, e[0], e[1]) <= junction for e in ends_a) or any(_near(pa, e[0], e[1]) <= junction for e in ends_b):
+                joins.append([a, b])
+    links = {}
+    nodes = {}
+    for m in markets:
+        if m.get("roving"):
+            continue
+        x, z = anchor_point(f"market.toml: market {m['id']}", m["anchor"])
+        nodes[m["id"]] = [x, z]
+        links[m["id"]] = [rid for rid in ids if _near(full[rid], x, z) <= link_radius]
+    hubs = {}
+    hub_links = {}
+    for h in conf.get("hubs", []):
+        x, z = anchor_point(f"market.toml: [graph] hubs {h}", h)
+        hubs[h] = [x, z]
+        hub_links[h] = [rid for rid in ids if _near(full[rid], x, z) <= link_radius]
+    return {"roads": roads, "joins": joins, "links": links, "nodes": nodes, "hubs": hubs, "hub_links": hub_links,
+            "link_radius": link_radius, "junction": junction, "step": step}
+
+
+def render(markets: list, conf: dict, anchor_point) -> str:
+    body = json.dumps(build(markets, conf, anchor_point), separators=(",", ":"), sort_keys=True)
+    return ("// priority: 200\n"
+            "// GENERATED by tools/gen_data.py (tools/market_graph.py) from pack/config/ttl/world/roads.json and design/data/market.toml. Do not edit.\n"
+            f"const TtlMarketGraph = {body}\n")

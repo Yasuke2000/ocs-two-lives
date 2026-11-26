@@ -1,0 +1,166 @@
+# War (SO-W1 + SO-P4 + SO-W3: nations/war.js, +lines nations/nations.js (declare, peace, upkeep, info) and market/shop.js
+# (aggressor band); nations.toml [war]; the PvP side is pvp.rcon). Two real nations on the Wave 0 probe platform (x 0, y 150,
+# z -3000): TtlBotWarNatA (TtlBotWarA owner, TtlBotWarB) and TtlBotWarNatC (TtlBotWarC owner, TtlBotWarD). A is a village
+# (155 gold in the treasury + 50 renown = value 205); C a hamlet. The muster reads the rosters (TtlSub.forceOf): 2 + 2
+# stowed goblins = 4, too few; A's goblin as General makes A's own count x1.5 = 3 + 2 = 5. A dormant defender, a target
+# outside the value band (C with an empty treasury) and a hamlet are refused. The war without a casus belli: renown 5 x 2,
+# A an aggressor (low_potion 20 -> 24 at Blumund). C accepts: active at once. A kill in war hours +1 for A; a champion duel
+# for points, won by C's champion, +10 for C; A surrenders: 25% of its treasury to C (15,500 -> 11,625), A rebuilds (upkeep
+# x0.5, no declarations against it), C as the winning defender takes 5 gold of reparations. A second war ends on points.
+# Expect in the log: "[ttl] war: TtlBotWarNatA (Minor) has declared war on TtlBotWarNatC (Minor) without a cause", "[ttl] war:
+# TtlBotWarNatC wins the war against TtlBotWarNatA (surrender, 1 : 10)", "[ttl] war: TtlBotWarNatA pays TtlBotWarNatC
+# reparations: 5 gold.", "[ttl] war: TtlBotWarNatC wins the war against TtlBotWarNatA (points, 0 : 1)".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotWarA
+ttlbot spawn TtlBotWarB
+ttlbot spawn TtlBotWarC
+ttlbot spawn TtlBotWarD
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotWarA drop
+ttl nation test TtlBotWarC drop
+ttl nation test TtlBotWarB leaveparty
+ttl nation test TtlBotWarD leaveparty
+ttl nation test TtlBotWarA leaveparty
+ttl nation test TtlBotWarC leaveparty
+ttl nation test TtlBotWarA life2
+ttl nation test TtlBotWarB life2
+ttl nation test TtlBotWarC life2
+ttl nation test TtlBotWarD life2
+ttl away test TtlBotWarC reset
+ttl away test TtlBotWarD reset
+ttl pvp test hours off
+clear TtlBotWarA
+clear TtlBotWarC
+execute in minecraft:overworld run tp TtlBotWarA 2 150 -2995
+execute in minecraft:overworld run tp TtlBotWarB 3 150 -2995
+execute in minecraft:overworld run tp TtlBotWarC -3 150 -2995
+execute in minecraft:overworld run tp TtlBotWarD -4 150 -2995
+ttl as TtlBotWarA ftbteams party create TtlBotWarParty1
+ttl as TtlBotWarA ftbteams party invite TtlBotWarB
+ttl as TtlBotWarB ftbteams party join TtlBotWarA
+ttl nation test TtlBotWarA boss1
+ttl econ give TtlBotWarA 5000
+ttl nation expect TtlBotWarA try_found_TtlBotWarNatA ok
+ttl as TtlBotWarC ftbteams party create TtlBotWarParty2
+ttl as TtlBotWarC ftbteams party invite TtlBotWarD
+ttl as TtlBotWarD ftbteams party join TtlBotWarC
+ttl nation test TtlBotWarC boss1
+ttl econ give TtlBotWarC 5000
+ttl nation expect TtlBotWarC try_found_TtlBotWarNatC ok
+ttl nation war test TtlBotWarA reset
+ttl nation war test TtlBotWarC reset
+ttl nation treaty test renown TtlBotWarA 50
+ttl nation treaty test renown TtlBotWarC 0
+ttl econ give TtlBotWarA 15500
+execute as TtlBotWarA run ttl nation deposit gold 155
+ttl nation expect TtlBotWarA rank village
+ttl nation expect TtlBotWarC rank hamlet
+# A hamlet may not declare; a village without an army may not either.
+ttl nation war expect TtlBotWarC trydeclare TtlBotWarNatA rank
+ttl nation war expect TtlBotWarA trydeclare TtlBotWarNatC army
+# The muster: the rosters of the members (stowed fixture records), the General's owner x1.5.
+ttl sub test TtlBotWarA fast on
+ttl sub test TtlBotWarA wipe
+ttl sub test TtlBotWarB wipe
+ttl sub test TtlBotWarA fake Warga tensura:goblin 20 3 2 1200 1 60 infantry
+ttl sub test TtlBotWarA fake Wargo tensura:goblin 20 3 2 1200 1 60 infantry
+ttl sub test TtlBotWarB fake Wargi tensura:goblin 20 3 2 1200 1 60 infantry
+ttl sub test TtlBotWarB fake Wargu tensura:goblin 20 3 2 1200 1 60 infantry
+execute as TtlBotWarA run ttl nation muster
+ttl nation war expect TtlBotWarA army 4
+ttl nation war expect TtlBotWarA trydeclare TtlBotWarNatC army
+ttl nation office test TtlBotWarA appoint general TtlBotWarA first
+execute as TtlBotWarB run ttl nation muster
+ttl nation war expect TtlBotWarA army 5
+# A dormant defender cannot be attacked; nor a nation outside the value band (C: value 0 against 205).
+ttl away test TtlBotWarC offline 200
+ttl away test TtlBotWarD offline 200
+ttl nation war expect TtlBotWarA trydeclare TtlBotWarNatC dormant
+ttl away test TtlBotWarC reset
+ttl away test TtlBotWarD reset
+ttl nation war expect TtlBotWarA trydeclare TtlBotWarNatC band
+ttl econ give TtlBotWarC 15000
+execute as TtlBotWarC run ttl nation deposit gold 150
+# Declared without a casus belli: renown 10, an aggressor at the canon markets; pending until C accepts.
+ttl rep set TtlBotWarA blumund 0
+ttl market set blumund prosperity 100
+ttl shop restock
+ttl shop test TtlBotWarA keeper blumund_general
+ttl shop expect TtlBotWarA price blumund_general:low_potion 20
+ttl nation war expect TtlBotWarA trydeclare TtlBotWarNatC ok
+ttl rep expect TtlBotWarA renown bonus 40
+ttl nation war expect TtlBotWarA aggressor yes
+ttl nation war expect TtlBotWarC aggressor no
+ttl shop expect TtlBotWarA price blumund_general:low_potion 24
+ttl nation war expect TtlBotWarA state TtlBotWarNatC pending
+ttl news expect world_news has declared war on TtlBotWarNatC
+ttl away expect TtlBotWarC lines war 1
+execute as TtlBotWarC run ttl nation war accept TtlBotWarNatA
+ttl nation war expect TtlBotWarC state TtlBotWarNatA active
+ttl nation expect TtlBotWarA war_TtlBotWarNatC active
+# A kill in war hours: +1 for A. A champion duel for points: C's champion wins, +10.
+ttl pvp test hours on
+ttl nation war test TtlBotWarA kill TtlBotWarD
+ttl nation war expect TtlBotWarA score TtlBotWarNatC 1 0
+execute as TtlBotWarA run ttl nation duel TtlBotWarNatC score
+ttl nation war expect TtlBotWarC duel TtlBotWarNatA offered
+execute as TtlBotWarC run ttl nation duel accept TtlBotWarNatA TtlBotWarD
+ttl nation war expect TtlBotWarC duel TtlBotWarNatA open
+ttl nation war test TtlBotWarA duelwin TtlBotWarD
+ttl nation war expect TtlBotWarA score TtlBotWarNatC 1 10
+execute as TtlBotWarA run ttl nation war status
+execute as TtlBotWarA run ttl nation info
+# A surrenders: 25% of its treasury to C; A rebuilds; C, the winning defender, takes reparations.
+execute as TtlBotWarA run ttl nation surrender TtlBotWarNatC
+ttl nation war expect TtlBotWarA winner TtlBotWarNatC TtlBotWarNatC
+ttl nation expect TtlBotWarA war_TtlBotWarNatC none
+ttl nation expect TtlBotWarA treasury 11625
+ttl nation expect TtlBotWarC treasury 18875
+ttl nation war expect TtlBotWarA rebuilding yes
+ttl nation war expect TtlBotWarA upkeep 0.5
+ttl nation war expect TtlBotWarC upkeep 1
+execute as TtlBotWarC run ttl nation reparations TtlBotWarNatA 5
+ttl nation expect TtlBotWarA treasury 11125
+ttl nation expect TtlBotWarC treasury 19375
+ttl news expect world_news reparations
+# Rebuilding: nobody declares on A (C's checks waived to reach this one).
+ttl nation war test TtlBotWarC waive on
+ttl nation war expect TtlBotWarC trydeclare TtlBotWarNatA rebuilding
+# A second war ends on points after its days (the war step, forced).
+ttl nation war test TtlBotWarA rebuild off
+ttl nation war expect TtlBotWarC trydeclare TtlBotWarNatA ok
+ttl nation war test TtlBotWarC activate
+ttl nation war test TtlBotWarC kill TtlBotWarA
+ttl nation war test TtlBotWarC end
+ttl nation war expect TtlBotWarC winner TtlBotWarNatA TtlBotWarNatC
+ttl nation war expect TtlBotWarA rebuilding yes
+# Clean up.
+ttl pvp test hours off
+ttl shop test TtlBotWarA nokeeper
+ttl nation office test TtlBotWarA dismiss general
+ttl sub test TtlBotWarA wipe
+ttl sub test TtlBotWarB wipe
+ttl sub test TtlBotWarA fast off
+ttl nation war test TtlBotWarA reset
+ttl nation war test TtlBotWarC reset
+ttl nation treaty test renown TtlBotWarA 0
+ttl nation treaty test renown TtlBotWarC 0
+ttl away test TtlBotWarA reset
+ttl away test TtlBotWarC reset
+ttl away test TtlBotWarD reset
+ttl nation test TtlBotWarA drop
+ttl nation test TtlBotWarC drop
+ttl nation test TtlBotWarB leaveparty
+ttl nation test TtlBotWarD leaveparty
+ttl nation test TtlBotWarA leaveparty
+ttl nation test TtlBotWarC leaveparty
+clear TtlBotWarA
+clear TtlBotWarC
+ttl probe cleanup
+ttlbot remove TtlBotWarA
+ttlbot remove TtlBotWarB
+ttlbot remove TtlBotWarC
+ttlbot remove TtlBotWarD
+ttlbot remove TtlBotProbe

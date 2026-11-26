@@ -248,7 +248,9 @@ const TtlNations = {
     var builds = TtlNationClaims.builds(server, team)
     var treasury = Math.floor(Number(rec.treasury || 0) / Number(v.coins_per_value))
     var total = members + chunks * Number(v.chunk_value) + builds * Number(v.build_value) + treasury
-    return { members: members, chunks: chunks, builds: builds, treasury: treasury, total: Math.max(0, Math.round(total)) }
+    var settle = 0
+    if (typeof TtlSettle !== 'undefined') try { settle = Number(TtlSettle.valueOf(server, this.keyOf(team))) || 0; total += settle } catch (e) { console.error(`[ttl] nations: settlement value failed: ${e}`) } // CL1: infra x value_per_infra
+    return { members: members, chunks: chunks, builds: builds, treasury: treasury, settle: settle, total: Math.max(0, Math.round(total)) }
   },
 
   // Recomputes the value and rank of one nation, writes the record and the member mirrors, announces a rank-up.
@@ -653,6 +655,7 @@ const TtlNations = {
     var chunks = TtlNationClaims.count(team)
     var mult = 1
     if (typeof TtlOffice !== 'undefined') try { mult = Number(TtlOffice.effect(server, key, 'upkeep', 1)) } catch (e) { console.error(`[ttl] nations: office upkeep failed: ${e}`) } // SO-S1: the Steward
+    if (typeof TtlWar !== 'undefined') try { mult *= Number(TtlWar.upkeepMult(server, key)) } catch (e) { console.error(`[ttl] nations: rebuilding upkeep failed: ${e}`) } // SO-W1: Rebuilding halves it
     rec.owed = Number(rec.owed || 0) + Math.round(per * chunks * mult)
     var pay = Math.min(Number(rec.treasury || 0), rec.owed)
     rec.treasury = Number(rec.treasury || 0) - pay
@@ -720,6 +723,7 @@ const TtlNations = {
 
   // War v1 is a flag and a Discord post (S5 reads atWar): both nations carry the declaration; it counts after the notice.
   declareWar(server, player, targetName) {
+    if (typeof TtlWar !== 'undefined') return TtlWar.declare(server, player, targetName) // SO-W1/P4: muster, rank, value band, casus belli
     var me = this.requireOwner(server, player)
     var other = this.find(server, targetName)
     if (other.key === me.key) throw 'that is your own nation'
@@ -750,6 +754,7 @@ const TtlNations = {
   },
 
   endWar(server, player, targetName) {
+    if (typeof TtlWar !== 'undefined') return TtlWar.peace(server, player, targetName) // SO-W1: a peace both owners offer (surrender: war.js)
     var me = this.requireOwner(server, player)
     var other = this.find(server, targetName)
     if (this.warState(server, me.key, other.key) === 'none') throw `there is no war with ${other.rec.name}`
@@ -818,6 +823,8 @@ const TtlNations = {
     if (typeof TtlOffice !== 'undefined') try { TtlOffice.lines(server, key).forEach(l => out.push(l)) } catch (e) { console.error(`[ttl] nations: office lines failed: ${e}`) } // SO-S1
     var wars = (rec.wars || []).filter(w => all[w.with]).map(w => `${all[w.with].name} (${Number(w.active_at) <= Date.now() ? 'active' : 'begins ' + new Date(Number(w.active_at)).toISOString()})`)
     out.push(`  wars: ${wars.join(', ') || 'none'}`)
+    if (typeof TtlWar !== 'undefined') try { TtlWar.lines(server, key).forEach(l => out.push(l)) } catch (e) { console.error(`[ttl] nations: war lines failed: ${e}`) } // SO-W1
+    if (typeof TtlSettle !== 'undefined') try { TtlSettle.lines(server, key).forEach(l => out.push(l)) } catch (e) { console.error(`[ttl] nations: settlement lines failed: ${e}`) } // CL1
     return out
   },
 

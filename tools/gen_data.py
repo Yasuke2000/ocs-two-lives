@@ -23,12 +23,14 @@ sys.path.insert(0, str(ROOT / "tools"))  # python -I (validate.py) does not put 
 import nbt  # noqa: E402
 import anchor_refs  # noqa: E402
 import anchors_env  # noqa: E402 (tests/anchors.env, WP-L6)
+import market_graph  # noqa: E402 (generated/market_graph.js, EP3)
 
 SOURCES = ROOT / "design" / "data"
 BUILDS = ROOT / "design" / "builds"
 TARGET = ROOT / "pack" / "kubejs" / "server_scripts" / "ttl" / "generated" / "data.js"
 ANCHORS_JS = ROOT / "pack" / "kubejs" / "server_scripts" / "ttl" / "generated" / "anchors.js"
 FOOTPRINTS = ROOT / "pack" / "kubejs" / "server_scripts" / "ttl" / "generated" / "builds.js"
+MARKET_GRAPH = ROOT / "pack" / "kubejs" / "server_scripts" / "ttl" / "generated" / "market_graph.js"  # EP3 (tools/market_graph.py)
 CANON = ROOT / "pack" / "config" / "ttl" / "canon_regions.json"
 # The grid the mod reads (CanonMap): the own world's (tools/world/build.py --apply) when present, else Lerfing's.
 _OWN_WORLD_MAP = ROOT / "pack" / "config" / "ttl" / "world" / "canon_map.txt"
@@ -2821,6 +2823,49 @@ def check_shops(shops: dict, data: dict) -> None:
             raise SystemExit(f"npcs.toml: kind {k['id']}: shop {k['shop']!r} is not a shops.toml [[shop]]")
 
 
+def check_road_charter(mk: dict, data: dict) -> None:
+    """market.toml [graph], [road_charter], [road_haste] (EP3: tools/market_graph.py, life/road_charter.js, market/road_haste.js)."""
+    w = "market.toml"
+    coins = data.get("economy", {}).get("coins", {}).get("chain", [])
+    g = mk.get("graph", {})
+    for k in ("link_radius", "junction", "step"):
+        if not (is_num(g.get(k)) and g[k] > 0):
+            raise SystemExit(f"{w}: [graph] {k} must be a number > 0")
+    if not (is_num(g.get("link_bonus", 0)) and g.get("link_bonus", 0) >= 0):
+        raise SystemExit(f"{w}: [graph] link_bonus must be a number >= 0")
+    anchors = anchor_table()
+    for h in g.get("hubs", []):
+        if h not in anchors:
+            raise SystemExit(f"{w}: [graph] hubs {h!r} is not an anchors.toml anchor")
+    rc = mk.get("road_charter", {})
+    for k in ("per_block", "per_bridge_block"):
+        coin_table(f"{w}: [road_charter] {k}", rc.get(k), coins)
+    for k in ("max_length", "max_stake_gap", "cooldown_days", "end_radius", "market_end", "anchor_clear", "spawn_clear", "half",
+              "lantern_every", "gap_ticks"):
+        if not is_int(rc.get(k)) or rc[k] < 0:
+            raise SystemExit(f"{w}: [road_charter] {k} must be an integer >= 0")
+    if not 2 <= rc["max_stake_gap"] <= rc["max_length"] or not 1 <= rc["half"] <= 4:
+        raise SystemExit(f"{w}: [road_charter] 2 <= max_stake_gap <= max_length, half 1-4")
+    for k in ("merit_per_block", "max_grade"):
+        if not (is_num(rc.get(k)) and rc[k] > 0):
+            raise SystemExit(f"{w}: [road_charter] {k} must be a number > 0")
+    ranks = [str(r["id"]) for r in data.get("nations", {}).get("rank", [])]
+    if rc.get("min_rank") not in ranks:
+        raise SystemExit(f"{w}: [road_charter] min_rank must be a nations.toml rank ({', '.join(ranks)})")
+    surf = rc.get("surface", {})
+    if not surf or not all(re.fullmatch(r"[a-z0-9_]+:[a-z0-9_/]+", str(k)) and is_int(v) and v > 0 for k, v in surf.items()):
+        raise SystemExit(f"{w}: [road_charter.surface] block id = weight (> 0)")
+    br = rc.get("bridge", {})
+    for k in ("deck", "railing", "pillar"):
+        if not re.fullmatch(r"[a-z0-9_]+:[a-z0-9_/]+", str(br.get(k, ""))):
+            raise SystemExit(f"{w}: [road_charter.bridge] {k} must be a block id")
+    hs = mk.get("road_haste", {})
+    if not isinstance(hs.get("enabled"), bool) or not is_int(hs.get("ticks")) or hs["ticks"] < 10 or not is_int(hs.get("seconds")) or hs["seconds"] < 1:
+        raise SystemExit(f"{w}: [road_haste] enabled (bool), ticks >= 10, seconds >= 1")
+    if not hs.get("blocks") or not all(re.fullmatch(r"[a-z0-9_]+:[a-z0-9_/]+", str(b)) for b in hs["blocks"]):
+        raise SystemExit(f"{w}: [road_haste] blocks must be block ids")
+
+
 FATE_CONTEXTS = ("safe", "normal", "dangerous")
 
 
@@ -3006,6 +3051,119 @@ OFFICE_KNOBS = {"retinue": "int", "lead": "bool", "muster": "num", "upkeep": "sh
                 "blessing": "share", "blessing_days": "int"}
 
 
+def check_settle(st: dict, data: dict) -> None:
+    """design/data/settle.toml (CL1: settle/settle.js)."""
+    w = "settle.toml"
+    coins = data.get("economy", {}).get("coins", {}).get("chain", [])
+    s = st.get("settle", {})
+    for k in ("radius", "min_gap", "desk_reach", "name_min", "name_max"):
+        if not is_int(s.get(k)) or s[k] < 1:
+            raise SystemExit(f"{w}: [settle] {k} must be an integer >= 1")
+    if s["name_min"] > s["name_max"]:
+        raise SystemExit(f"{w}: [settle] name_min <= name_max")
+    coin_table(f"{w}: [settle] found_cost", s.get("found_cost"), coins)
+    if not (is_num(s.get("value_per_infra")) and s["value_per_infra"] >= 0):
+        raise SystemExit(f"{w}: [settle] value_per_infra must be a number >= 0")
+    ranks = [str(r["id"]) for r in data.get("nations", {}).get("rank", [])]
+    by = s.get("by_rank", {})
+    if sorted(by) != sorted(ranks) or not all(is_int(v) and v >= 0 for v in by.values()):
+        raise SystemExit(f"{w}: [settle.by_rank] needs every nations.toml rank ({', '.join(ranks)}) = an integer >= 0")
+    inf = st.get("infra", {})
+    for k in ("k", "step", "max"):
+        if not is_int(inf.get(k)) or inf[k] < 1:
+            raise SystemExit(f"{w}: [infra] {k} must be an integer >= 1")
+    tiers = inf.get("tiers", {})
+    if not tiers or not all(is_int(v) and v >= 0 for v in tiers.values()) or 0 not in tiers.values():
+        raise SystemExit(f"{w}: [infra] tiers = {{ id = infra }}, one of them 0")
+    sc = st.get("scan", {})
+    ms = sc.get("max_size")
+    if not (isinstance(ms, list) and len(ms) == 3 and all(is_int(v) and 1 <= v <= 64 for v in ms)) or not is_int(sc.get("budget_ms")) or sc["budget_ms"] < 1:
+        raise SystemExit(f"{w}: [scan] max_size = [x, y, z] (1-64), budget_ms >= 1")
+    h = st.get("happiness", {})
+    for k in ("base", "amenity", "amenity_cap", "guard", "road", "road_cap", "war"):
+        if not is_int(h.get(k)):
+            raise SystemExit(f"{w}: [happiness] {k} must be an integer")
+    seen = set()
+    for b in st.get("building", []):
+        bw = f"{w}: building {b.get('id', '?')!r}"
+        if not re.fullmatch(r"[a-z0-9_]+", str(b.get("id", ""))) or b["id"] in seen or not str(b.get("title", "")).strip():
+            raise SystemExit(f"{bw}: a unique [a-z0-9_] id and a title")
+        seen.add(b["id"])
+        if b.get("tier") not in tiers:
+            raise SystemExit(f"{bw}: tier must be one of [infra] tiers ({', '.join(tiers)})")
+        needs = b.get("needs")
+        if not isinstance(needs, list) or (not needs and not b.get("height")):
+            raise SystemExit(f"{bw}: needs = [{{what, match, min[, per]}}] (or a height)")
+        for nd in needs:
+            m = nd.get("match")
+            if not str(nd.get("what", "")).strip() or not isinstance(m, list) or not m or not is_int(nd.get("min")) or nd["min"] < 1:
+                raise SystemExit(f"{bw}: every need has what, match (a list) and min >= 1")
+            for x in m:
+                if not re.fullmatch(r"\*[a-z0-9_]+|[a-z0-9_]+:[a-z0-9_/]+", str(x)):
+                    raise SystemExit(f"{bw}: match {x!r} is a block id or a *suffix glob")
+            if "per" in nd and (not is_int(nd["per"]) or nd["per"] < 1):
+                raise SystemExit(f"{bw}: per must be an integer >= 1")
+        if "height" in b and (not is_int(b["height"]) or not 2 <= b["height"] <= ms[1]):
+            raise SystemExit(f"{bw}: height must be 2-{ms[1]} ([scan] max_size y)")
+        for k in ("amenity", "guard"):
+            if k in b and not isinstance(b[k], bool):
+                raise SystemExit(f"{bw}: {k} must be true or false")
+        if "housing" in b and (not is_int(b["housing"]) or b["housing"] < 0):
+            raise SystemExit(f"{bw}: housing must be an integer >= 0")
+
+
+def check_war(nat: dict) -> None:
+    """nations.toml [war] (SO-W1 + SO-P4 + SO-W3: nations/war.js)."""
+    w = "nations.toml [war]"
+    war = nat.get("war", {})
+    ranks = [str(r["id"]) for r in nat.get("rank", [])]
+    if war.get("min_rank") not in ranks:
+        raise SystemExit(f"{w}: min_rank must be a rank ({', '.join(ranks)})")
+    for k in ("army_min", "muster_valid_hours", "seen_days", "accept_or_active_days", "declare_renown", "aggressor_days", "max_days",
+              "surrender_cost_pct", "reparations_cap_pct", "reparations_hours", "tribute_weeks", "rebuilding_days", "champion_hours",
+              "champion_renown"):
+        if not is_int(war.get(k)) or war[k] < 0:
+            raise SystemExit(f"{w}: {k} must be an integer >= 0")
+    for k in ("surrender_cost_pct", "reparations_cap_pct"):
+        if war[k] > 100:
+            raise SystemExit(f"{w}: {k} is a percentage (0-100)")
+    band = war.get("value_band")
+    if not (isinstance(band, list) and len(band) == 2 and all(is_num(v) and v > 0 for v in band) and band[0] <= 1 <= band[1]):
+        raise SystemExit(f"{w}: value_band = [low <= 1, high >= 1]")
+    if not (is_num(war.get("unprovoked_mult")) and war["unprovoked_mult"] >= 1):
+        raise SystemExit(f"{w}: unprovoked_mult must be >= 1")
+    if not (is_num(war.get("rebuilding_upkeep")) and 0 <= war["rebuilding_upkeep"] <= 1):
+        raise SystemExit(f"{w}: rebuilding_upkeep must be 0-1")
+    sc = war.get("score", {})
+    if set(sc) != {"kill", "raid_objective", "champion"} or not all(is_int(v) and v >= 0 for v in sc.values()):
+        raise SystemExit(f"{w}: score = {{ kill, raid_objective, champion }} (integers >= 0)")
+
+
+def check_pvp(pvp: dict, data: dict) -> None:
+    """design/data/pvp.toml (WP-W4: pvp/pvp.js)."""
+    w = "pvp.toml"
+    c = pvp.get("pvp", {})
+    if c.get("mode") not in ("rules", "always", "never"):
+        raise SystemExit(f"{w}: [pvp] mode is rules, always or never")
+    if not is_int(c.get("warn_seconds")) or c["warn_seconds"] < 0:
+        raise SystemExit(f"{w}: [pvp] warn_seconds must be an integer >= 0")
+    al = c.get("allow", {})
+    for k in ("war", "event_sides", "quest_flags"):
+        if not isinstance(al.get(k), bool):
+            raise SystemExit(f"{w}: [pvp.allow] {k} must be true or false")
+    h = al.get("war_hours")
+    if not (isinstance(h, list) and (h == [] or (len(h) == 2 and all(is_int(v) and 0 <= v <= 23 for v in h)))):
+        raise SystemExit(f"{w}: [pvp.allow] war_hours = [from, to] (0-23) or []")
+    if not isinstance(al.get("arenas"), list) or not all(re.fullmatch(r"[a-z0-9_]+:[a-z0-9_/]+", str(d)) for d in al["arenas"]):
+        raise SystemExit(f"{w}: [pvp.allow] arenas lists dimension ids")
+    builds = {b["name"] for b in data.get("builds", [])} if isinstance(data.get("builds"), list) else None
+    for b in al.get("arena_builds", []):
+        if not re.fullmatch(r"[a-z0-9_]+", str(b)) or (builds is not None and b not in builds):
+            raise SystemExit(f"{w}: [pvp.allow] arena_builds {b!r} is not a design/builds/<name>.toml")
+    if al.get("duel_pact") not in ("anywhere", "arenas"):
+        raise SystemExit(f"{w}: [pvp.allow] duel_pact is anywhere or arenas")
+
+
 def check_offices(nat: dict) -> None:
     # nations/offices.js (SO-S1): one row per office, known effect knobs only (a typo would silently do nothing).
     seen = set()
@@ -3027,6 +3185,78 @@ def check_offices(nat: dict) -> None:
                   "share": is_num(v) and 0 < v <= 1}[kind]
             if not ok:
                 raise SystemExit(f"{w}: {k} must be {kind} ({'0 < x <= 1' if kind == 'share' else kind})")
+
+
+REQ_KINDS = {"supply", "parcel", "cull", "drive"}
+
+
+def check_requests(req: dict, data: dict) -> None:
+    # quests/requests.js (GD-T13a, GRAND_DESIGN §4b.2): every knob by name (a typo would silently use the script default).
+    w = "requests.toml"
+    cad = req.get("cadence", {})
+    if not is_int(cad.get("step_order")) or not 0 < cad["step_order"] < 100:
+        raise SystemExit(f"{w}: [cadence] step_order must be 1-99 (world_day step `requests`)")
+    if cad.get("weekly_on") != "monday":
+        raise SystemExit(f"{w}: [cadence] weekly_on must be \"monday\" (TtlEcon weeks start on Monday)")
+    g = cad.get("grace_hours", {})
+    if set(g) != {"daily", "weekly"} or not all(is_int(v) and v >= 0 for v in g.values()):
+        raise SystemExit(f"{w}: [cadence] grace_hours = {{ daily = h, weekly = h }}")
+    lim = req.get("limits", {})
+    if not isinstance(lim.get("held"), dict) or not all(is_int(v) and v >= 1 for v in lim["held"].values()) or "city" not in lim["held"]:
+        raise SystemExit(f"{w}: [limits] held needs city (and positive integers)")
+    if not isinstance(lim.get("paid_per_day"), dict) or not is_int(lim["paid_per_day"].get("city")):
+        raise SystemExit(f"{w}: [limits] paid_per_day needs city")
+    coins = data.get("economy", {}).get("coins", {}).get("chain", [])
+    coin_table(f"{w} [limits] weekly_coin_cap", lim.get("weekly_coin_cap"), coins)
+    for key in ("rep_per_faction_per_day", "no_repeat_days", "market_orders_full_pay"):
+        if not is_int(lim.get(key)) or lim[key] < 0:
+            raise SystemExit(f"{w}: [limits] {key} must be an integer >= 0")
+    if not (is_num(lim.get("late_order_mult")) and 0 <= lim["late_order_mult"] <= 1):
+        raise SystemExit(f"{w}: [limits] late_order_mult must be 0-1")
+    city = req.get("city", {})
+    for key in ("orders_per_day", "supply_divisor", "order_p", "order_rep"):
+        if not is_int(city.get(key)) or city[key] < 0:
+            raise SystemExit(f"{w}: [city] {key} must be an integer >= 0")
+    if not (is_num(city.get("supply_bonus")) and 0 <= city["supply_bonus"] <= 1):
+        raise SystemExit(f"{w}: [city] supply_bonus must be 0-1")
+    sn = city.get("supply_n")
+    if not (isinstance(sn, list) and len(sn) == 2 and all(is_int(v) for v in sn) and 1 <= sn[0] <= sn[1]):
+        raise SystemExit(f"{w}: [city] supply_n = [min, max]")
+    par = city.get("parcel", {})
+    coin_table(f"{w} [city] parcel.base", par.get("base"), coins)
+    coin_table(f"{w} [city] parcel.per_100_blocks", par.get("per_100_blocks"), coins)
+    if not is_int(par.get("hours")) or par["hours"] < 1:
+        raise SystemExit(f"{w}: [city] parcel.hours must be >= 1")
+    dr = city.get("drive", {})
+    q = dr.get("quota")
+    if not (isinstance(q, list) and len(q) == 2 and all(is_int(v) for v in q) and 1 <= q[0] <= q[1]):
+        raise SystemExit(f"{w}: [city] drive.quota = [min, max]")
+    if not (is_num(dr.get("pool_pct")) and 0 < dr["pool_pct"] <= 1 and is_num(dr.get("share_cap")) and 0 < dr["share_cap"] <= 1):
+        raise SystemExit(f"{w}: [city] drive pool_pct and share_cap must be 0-1")
+    coin_table(f"{w} [city] drive.pool_max", dr.get("pool_max"), coins)
+    if not is_int(dr.get("p")):
+        raise SystemExit(f"{w}: [city] drive.p must be an integer")
+    seen = set()
+    kinds = set()
+    for t in req.get("template", []):
+        tid = t.get("id")
+        tw = f"{w}: [[template]] {tid!r}"
+        if not isinstance(tid, str) or not re.fullmatch(r"[a-z0-9_]+", tid) or tid in seen:
+            raise SystemExit(f"{tw}: a unique [a-z0-9_]+ id")
+        seen.add(tid)
+        if t.get("source") != "city":
+            raise SystemExit(f"{tw}: source must be city (guild rows live in economy.toml, nation duties come in Wave 5)")
+        if t.get("kind") not in REQ_KINDS or t["kind"] in kinds:
+            raise SystemExit(f"{tw}: kind is one of {sorted(REQ_KINDS)}, once each")
+        kinds.add(t["kind"])
+        if t.get("cadence") != ("weekly" if t["kind"] == "drive" else "daily"):
+            raise SystemExit(f"{tw}: cadence must be {'weekly' if t['kind'] == 'drive' else 'daily'}")
+        if not isinstance(t.get("delegable"), bool) or not is_int(t.get("weight")) or t["weight"] < 1 or not str(t.get("text", "")).strip():
+            raise SystemExit(f"{tw}: needs delegable (bool), weight >= 1 and text")
+    if kinds != REQ_KINDS:
+        raise SystemExit(f"{w}: one template per kind ({sorted(REQ_KINDS)}), missing {sorted(REQ_KINDS - kinds)}")
+    if "request" not in data.get("away", {}).get("groups", {}):
+        raise SystemExit(f"{w}: away.toml [groups] needs the ledger kind request")
 
 
 OWN_SPOTS = SOURCES / "own" / "spots.toml"
@@ -3130,6 +3360,15 @@ def check_own_spots(own: dict, data: dict) -> dict:
                             "facing": s["facing"], "yaw": FACING_YAW[s["facing"]]})
             out.append(row)
         sites.append({"id": sid, "anchor": site["anchor"], "radius": site["radius"], "road": road, "spot": out})
+    # A sidequests.toml place with anchor = "own" exists only through its spots here: its day spot, and its inn spot when it
+    # has an inn (sidequests/places.js resolves nothing else for it).
+    for pid, pl in places.items():
+        if pl.get("anchor") != "own":
+            continue
+        if ("place", pid) not in taken:
+            raise SystemExit(f"{where}: sidequests.toml place {pid!r} (anchor own) needs a spot with role place, ref {pid!r}")
+        if "inn" in pl and ("inn", pid) not in taken:
+            raise SystemExit(f"{where}: sidequests.toml place {pid!r} (anchor own) has an inn: it needs a spot with role inn, ref {pid!r}")
     return {"sites": sites}
 
 
@@ -3202,7 +3441,14 @@ def render() -> dict[Path, str]:
     if "nations" in data:
         check_nations(data["nations"], data)
         check_treaty(data["nations"])
+        check_war(data["nations"])
         check_offices(data["nations"])
+    if "requests" in data:
+        check_requests(data["requests"], data)
+    if "market" in data:
+        check_road_charter(data["market"], data)
+    if "settle" in data:
+        check_settle(data["settle"], data)
     if "battle" in data:
         check_battle(data["battle"], data)
     if "subs" in data:
@@ -3220,6 +3466,8 @@ def render() -> dict[Path, str]:
         from sidequests_check import check_sidequests  # noqa: E402 (tools/ is on sys.path above)
         check_sidequests(data["sidequests"], data)
     data["builds"], footprints = check_builds()
+    if "pvp" in data:
+        check_pvp(data["pvp"], data)
     if "factions" in data:
         check_domains(data["factions"], data, data["builds"])
     if "enemies" in data:
@@ -3242,6 +3490,8 @@ def render() -> dict[Path, str]:
             f"const TtlBuildFootprints = {grids}\n"
         ),
         ANCHORS_JS: anchors_js(),
+        MARKET_GRAPH: market_graph.render(data.get("market", {}).get("market", []), data.get("market", {}).get("graph", {}),
+                                          anchor_refs.point),
     }
 
 

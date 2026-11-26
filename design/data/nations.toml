@@ -129,6 +129,51 @@ growth_skip = 0.5
 # before it counts (TtlNations.atWar); until then it is "pending". Allies cannot go to war with each other.
 war_notice_hours = 24
 
+# War (SO-W1 + SO-P4 + SO-W3, nations/war.js; design/architecture/world-state.md §6.5, SOCIETY_RESEARCH W1/W3/P4,
+# GRAND_DESIGN §5.1). Countries fight countries, fairly.
+#   MUSTER  `/ttl nation muster` counts the members' named subordinates and legionnaires from their records
+#           (TtlSub.forceOf; not fallen, unsustained, injured, away or holding another office), only members seen within
+#           seen_days (X13); the General's owner's units count x the office's `muster`. It is stored for muster_valid_hours.
+#   DECLARE the owner of a nation of rank min_rank+, with a fresh muster of army_min+, on a nation that is not an ally, not in
+#           Rebuilding and had a member seen within accept_or_active_days, whose value lies within value_band of yours
+#           (unless you hold a casus belli against it). A CASUS BELLI (SO-P4: a treaty it broke with you, TtlTreaty.casus)
+#           makes it a just war; without one the declaring owner pays declare_renown x unprovoked_mult renown and the nation
+#           is an AGGRESSOR for aggressor_days (one band worse at every canon market). The war starts after the existing
+#           [diplomacy] war_notice_hours, or at once when the defender's owner accepts (`/ttl nation war accept <nation>`).
+#   DURING  PvP between the two nations' members inside pvp.toml war_hours (pvp/pvp.js); a kill scores `score.kill` for the
+#           killer's side; raid objectives (SO-W2 banners, later) score `score.raid_objective`.
+#   ENDING  `/ttl nation surrender <nation>` (the loser pays surrender_cost_pct of its treasury to the winner, a transfer),
+#           after max_days on points (the `war` step of world_day; a tie is a draw), a champion duel with the stake
+#           `surrender`, or a peace both owners offer (`/ttl nation peace <nation>`). The loser is REBUILDING for
+#           rebuilding_days: no declarations against it, its upkeep x rebuilding_upkeep. A winning DEFENDER may demand
+#           reparations within reparations_hours: up to reparations_cap_pct of the attacker's treasury plus tribute_weeks of
+#           its weekly upkeep (`/ttl nation reparations <nation> <gold>`); what the attacker does not hold is owed and paid
+#           by the daily `war` step from its treasury.
+#   CHAMPIONS (SO-W3) `/ttl nation duel <nation> score|surrender|honour [champion]`, the other owner `/ttl nation duel accept
+#           <nation> [champion]`: the two champions (a member each; default the owners) fight inside an arena; the blow
+#           that would be fatal is cancelled and decides it. score: +score.champion war points; surrender: the loser
+#           surrenders; honour: no war needed, renown champion_renown to the winner. Offers lapse after champion_hours.
+[war]
+min_rank = "village"
+army_min = 5
+muster_valid_hours = 24
+seen_days = 7
+accept_or_active_days = 7
+value_band = [0.5, 2.0]
+declare_renown = 5
+unprovoked_mult = 2
+aggressor_days = 14
+max_days = 7
+score = { kill = 1, raid_objective = 5, champion = 10 }
+surrender_cost_pct = 25
+reparations_cap_pct = 50
+reparations_hours = 48
+tribute_weeks = 2
+rebuilding_days = 7
+rebuilding_upkeep = 0.5
+champion_hours = 24
+champion_renown = 5
+
 # The typed treaty ledger (SO-P1 + SO-I3, nations/treaties.js). Both owners sign; offers lapse after offer_hours. Breaking a
 # treaty (by hand, by declaring war through it, or the old /ttl nation unally) costs the breaker's owner break_renown
 # renown, marks the nation an oathbreaker for oathbreaker_days (one band worse at every canon market) and gives the victim

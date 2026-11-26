@@ -177,6 +177,9 @@ ttl nation expect TtlBotNatA ally_TtlBotLandTwo no
 ttl nation expect TtlBotNatA war_TtlBotLandTwo none
 ttl nation expect TtlBotNatB try_war_TtlBotLandTwo notowner
 ttl discord expect TtlBotNatA war 0
+# Wave 3b (nations/war.js): a real declaration needs a village, an army and a nation in the value band (war.rcon); this test
+# keeps to the flag mechanics, so those checks are waived for TtlBotLand.
+ttl nation war test TtlBotNatA waive on
 ttl nation expect TtlBotNatA try_war_TtlBotLandTwo ok
 ttl nation expect TtlBotNatA war_TtlBotLandTwo pending
 ttl discord expect TtlBotNatA war 1
@@ -185,6 +188,9 @@ ttl nation test TtlBotNatA warnow
 ttl nation expect TtlBotNatA war_TtlBotLandTwo active
 ttl nation expect TtlBotNatD war_TtlBotLand active
 execute as TtlBotNatD run ttl nation peace TtlBotLand
+ttl nation expect TtlBotNatA war_TtlBotLandTwo active
+execute as TtlBotNatA run ttl nation peace TtlBotLandTwo
+ttl nation war test TtlBotNatA reset
 ttl nation expect TtlBotNatA war_TtlBotLandTwo none
 ttl nation expect TtlBotNatD war_TtlBotLand none
 execute as TtlBotNatA run ttl nation info TtlBotLandTwo

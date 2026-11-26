@@ -244,3 +244,63 @@ because Blumund's prosperity had drifted with the Market Days that earlier tests
 an Envoy band would give 76). Green alone; intel.rcon now pins `ttl market set blumund prosperity 100` before its price
 checks, green again since. `python tools/validate.py`, `gen_data --check`, `gen_ttl_commands --check` and
 `python -m unittest tests.test_battle_formula` pass.
+
+## Wave 3b: roads build themselves, towns rise, wars are fair, requests repeat (26/11/2026)
+
+Environment: as Wave 3a (own world, RCON 25576; files copied one by one into `server/` and local.sh's baseline `pack/`, then
+`/reload`; `tools/local.sh sync` not used). GD-T13a was built by a forked agent in parallel (same server, reloads only while
+the lock was free). Test cell: the Wave 0 probe platform (x 0, y 150, z -3000; the bot at z -3008.5) for every new test; the
+Road Charter test lays a real 16-block road on the platform floor and takes it back (floor, the 4 blocks above, y 148 under it).
+
+**Restart needed:** the startup blocks `ttl:build_desk` and `ttl:survey_stake` (startup_scripts/ttl/blocks.js) and the item
+`ttl:trade_crate` (items.js), with their textures (assets/ttl/textures/block/build_desk.png, survey_stake.png,
+item/trade_crate.png) are copied into `server/` and `pack/`. Until the restart the recipes log "not added" (road_charter.js,
+settle.js) and placing the blocks is impossible; every test uses the hooks (`road charter test <p> stake ...`,
+`settle test <p> desk`), which run the same code. After the restart: run `requests_a`, restart, `requests_b` once (the fork's
+restart pair; it passes back-to-back with a reload in between too).
+
+| Pkg | Status | Files | Test |
+| --- | --- | --- | --- |
+| EP3 Road Charter | **done** (blocks wait for the restart) | `tools/market_graph.py` -> `generated/market_graph.js` (gen_data renders it; `--check` keeps it fresh); `life/road_charter.js` (new: stakes, quote, confirm, works kind `charter`, graph/links/connectivity, finish), `market/road_haste.js` (new); +lines `life/works.js` (kind), `market/market.js` (`expect links`); `startup_scripts/ttl/blocks.js` (`ttl:survey_stake`), `items.js` (`ttl:trade_crate`), `tools/gen_item_textures.py`; `market.toml` [graph] [road_charter] [road_charter.surface] [road_charter.bridge] [road_haste]; gen_data `check_road_charter`; story `[[away.line]] site` | `road_charter.rcon` ok |
+| CL1 settlements | **done** (desk block waits for the restart) | `settle/settle.js`, `settle/commands.js` (new); +line `nations/nations.js` (value term; also the settlement and war lines in `nation info`); `startup_scripts/ttl/blocks.js` (`ttl:build_desk`); `design/data/settle.toml`; gen_data `check_settle` | `settle.rcon` ok |
+| SO-W1 + SO-P4 + SO-W3 war, WP-W4 PvP | **done** | `nations/war.js`, `pvp/pvp.js`, `pvp/commands.js` (new); +lines `nations/nations.js` (declareWar -> TtlWar.declare, endWar -> mutual peace, upkeep x Rebuilding), `market/shop.js` (aggressor band); `nations.toml [war]`, `design/data/pvp.toml`; gen_data `check_war`, `check_pvp`; `tests/ingame/nations.rcon` (waive hook + mutual peace) | `war.rcon`, `pvp.rcon` ok; nations, treaties, offices, absorb, subs_downed rerun ok |
+| GD-T13a requests (fork) | **done** | `quests/requests.js` (TtlReq, step `requests` order 55), `quests/commands.js` (new); +lines `economy/guild.js` (`guildDone`), `market/market.js` (`cofferPay`), `market/shop.js` ("Work for the city", slot 51); `design/data/requests.toml`, `away.toml [groups] request`, `story.toml [[away.line]] request`; gen_data `check_requests` | `requests.rcon` (41 expects, twice), `requests_a/_b.rcon` (with a reload between) ok; guild, shops rerun ok |
+| Laura quest place (owner 26/11) | **done** | `sidequests.toml` place `laura_plaza` (anchor `own`) + quests `road_to_laura`, `mail_tempest_laura`, `laura_hides`; `own/spots.toml` site laura spots `plaza` (1321 70 1303) and `inn` (1326 75 1380); `tools/sidequests_check.py` (anchor own), gen_data `check_own_spots` (own places need their spots), `sidequests/places.js` (own places resolve only on an own world) | `check_own_spots.py --site laura`: 4 ok; `own_spots.rcon` ok (marks the place and inn) |
+
+Wave 3 exit: a squad obeys the baton (3a, `subs_orders.rcon`); `ttl battle preview` matches the vectors (3a, `battle.rcon`);
+the 3b tests above are green.
+
+Decisions (rows in design/decisions.md 26/11/2026, one per package):
+- EP3: `[graph] link_radius` 160 (Dwargo's anchor is 154 blocks from its road), Tempest as a graph **hub** (it joins every road
+  that reaches it: Blumund then reaches Englassia and Dwargo, `links 2`), `anchor_clear` 40 around build/settlement/landmark
+  anchors (the own world's hand-built towns are not placed boxes), `link_bonus` 0 until tuned (market tests pin P 100), the stake
+  is crafted (paper + 2 sticks -> 4) instead of sold, every canon domain refuses a charter (no thrones yet). Test ids:
+  `last.<player>` / `@<player>` resolve to that nation's newest charter (Brigadier words cannot start with @).
+- CL1: the desk and the stake are blocks, so they live in `blocks.js` (the §5.3 row says items.js); the Town Hall takes no slot;
+  the log ring sits inside the settlement record.
+- War: `duel_pact = "anywhere"` (decision 18/11 "duels anywhere", what absorb.js does; world-state §6.2 said arenas: a knob); the
+  muster reads records (GR1); peace is mutual now; tribute weeks paid with the reparations; SO-W2 banners and subordinate
+  champions later (`TtlWar.score` is the hook). The declaration checks run self/ally/war first, then rank (treaties.rcon
+  expects "allied" from a hamlet).
+- PvP: Life 2 PvP was open before this wave (server pvp=true, only the legion and subordinates were scoped); now a player's
+  blow on a player outside arenas, wars in war hours (19-23 Brussels), quest windows and duel pacts is cancelled.
+- Requests (fork): no new money (coffer pay booked off faucet and sink), caps only on TtlReq coins, guild rows unchanged, Q4
+  per request not per template, parcels are its own sealed paper (no TtlSide deliver reuse, straight-line distance).
+- Laura: own world only (anchor `own`); city requests cannot use Laura until it has a market (EP7).
+
+Environment findings (Wave 3b):
+- A test bot keeps no player persistentData across `ttlbot remove` + spawn (the fork's restart pair checks server-side state).
+- market.rcon run straight after shops.rcon sees Englassia drift to P 106 (shops' Englassia coins count at market's Market
+  Day): an ordering issue between the two tests; in test-all market runs first.
+- `tests.test_lerfing_quests` has 6 failures at HEAD too (Lerfing coordinates vs the own world's anchors), not this wave's.
+
+docs/dev/ttl-commands.toml: rows for `road`, `settle`, `pvp`, `req`, nation `muster|surrender|reparations|duel` and the
+war/peace changes; ttl-commands.md regenerated (101 commands, `--check` ok). docs/dev/data-schema.md: `ttl.wars`, nation
+`muster`, `ttl.pvp.*`, `ttl.quest.pvp.<id>`, `ttl.settle`, `ttl.settle.desks`, `ttl.roadcharter*`, `ttl.troad.charter_<id>.*`,
+`generated/market_graph.js`, `ttl.req*`.
+
+After (`tools/local.sh test all`, own world, 26/11 ~09:45-10:18, 1975 s, 118 tests): **112 passed, 6 skipped, 0 failing**.
+Was 104 passed, 6 skipped, 1 failing of 111 (the intel flake, fixed since). The 7 new tests (road_charter, settle, war, pvp,
+requests, requests_a, requests_b) pass inside the full run; skipped are the same 6 (lerfing, lerfing_sea, works, tempest_pass2,
+world_landmarks, spirit_gate). `python tools/validate.py` passes (packwiz not on PATH, index freshness skipped),
+`gen_data --check` and `gen_ttl_commands --check` pass.

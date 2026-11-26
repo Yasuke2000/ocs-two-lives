@@ -31,6 +31,7 @@ const TtlWorks = {
     if (typeof TtlTradeRoads !== 'undefined') out.road = TtlTradeRoads
     if (typeof TtlForests !== 'undefined') out.forest = TtlForests
     if (typeof TtlWorldFixes !== 'undefined') out.fix = TtlWorldFixes
+    if (typeof TtlRoadCharter !== 'undefined') out.charter = TtlRoadCharter // EP3: chartered roads (life/road_charter.js)
     return out
   },
   queue: [],

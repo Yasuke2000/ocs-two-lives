@@ -1,0 +1,131 @@
+# Standing Requests (GD-T13a: quests/requests.js, quests/commands.js, +lines economy/guild.js, market/market.js (cofferPay),
+# market/shop.js ("Work for the city"); data design/data/requests.toml). On the Wave 0 probe platform (x 0, y 150, z -3000)
+# with stand-in keepers (`ttl shop test <bot> keeper <shop>`): a Blumund keeper at TtlBotReqA, a Dwargo keeper at TtlBotReqB.
+# The roll is real (`ttl req roll` -> 2 daily orders per market); the rows the bots then work are pinned by test hooks so
+# the numbers are fixed: supply 2 iron swords at 50 = 100 + 10% = 110; a parcel Blumund -> Dwargo = 15 + 1 per 100 blocks
+# of straight line (2440) = 39; a drive of 8 units at a coffer of 5000: pool min(10% = 500, 5 gold) = 500, A 6 units (75%,
+# counted 25%) and B 2 (25%) -> 125 each. Every coin comes out of the Blumund coffer and is booked as a transfer: the
+# weekly faucet counter does not move (faucet_delta 0; `ttl econ expect faucet 0` would read the whole server's week).
+# Prosperity is pinned at 100 and the coffer at 5000 first (world_day in other tests drifts both).
+# Expect in the log: "[ttl] req: boards rolled (staff)", "[ttl] req: TtlBotReqA completed c..._blumund_1 (supply at blumund):
+# 110 bronze", "... (unpaid: the city pays two orders a day)", "[ttl] req: the blumund drive was met (pool 500 bronze, 2 souls)".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotReqA
+ttlbot spawn TtlBotReqB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotReqA life2
+ttl nation test TtlBotReqB life2
+execute in minecraft:overworld run tp TtlBotReqA 2 150 -2995
+execute in minecraft:overworld run tp TtlBotReqB 3 150 -2995
+clear TtlBotReqA
+clear TtlBotReqB
+ttl req test TtlBotReqA reset
+ttl req test TtlBotReqB reset
+ttl away test TtlBotReqA reset
+ttl guild reset TtlBotReqA
+ttl rep set TtlBotReqA blumund 0
+ttl shop test TtlBotReqA nokeeper
+ttl market set blumund prosperity 100
+ttl market set dwargo prosperity 100
+ttl market set englassia prosperity 100
+ttl market set blumund coffer 5000
+ttl shop test TtlBotReqA keeper blumund_general
+ttl shop test TtlBotReqB keeper dwargo_smith
+# The roll: every market posts two daily orders and, with `week`, one drive.
+ttl req roll week
+ttl req expect board blumund daily 2
+ttl req expect board dwargo daily 2
+ttl req expect board englassia daily 2
+ttl req expect board blumund drive yes
+execute as TtlBotReqA run ttl req board city blumund_general
+# Pinned rows for fixed numbers.
+ttl req test row blumund 1 supply iron_sword 2 50
+ttl req test row blumund 2 parcel dwargo
+ttl req test faucetmark
+# Supply: take, hand in -> paid from the coffer (110), prosperity +1, no faucet.
+execute as TtlBotReqA run ttl req take 1 blumund_general
+ttl req expect TtlBotReqA held 1
+ttl req expect TtlBotReqA stage city_open yes
+give TtlBotReqA minecraft:iron_sword 2
+execute as TtlBotReqA run ttl req turnin blumund_general
+ttl req expect TtlBotReqA held 0
+ttl req expect TtlBotReqA coins 110
+ttl req expect TtlBotReqA paid 1
+ttl req expect TtlBotReqA stage city_day yes
+ttl market expect blumund coffer 4890
+ttl market expect blumund prosperity 101
+ttl req expect faucet_delta 0
+# A done order is not taken twice.
+ttl req expect TtlBotReqA try_take 1 blumund_general refused
+# Parcel: a sealed parcel to a Dwargo keeper, paid by the Blumund coffer (39).
+execute as TtlBotReqA run ttl req take 2 blumund_general
+execute if items entity TtlBotReqA container.* minecraft:paper
+execute as TtlBotReqA run ttl req turnin dwargo_smith
+ttl req expect TtlBotReqA coins 149
+ttl req expect TtlBotReqA paid 2
+ttl market expect blumund coffer 4851
+# The third city order the same day completes unpaid (paid_per_day city 2).
+ttl req test row blumund 3 supply iron_sword 1 50
+execute as TtlBotReqA run ttl req take 3 blumund_general
+give TtlBotReqA minecraft:iron_sword 1
+execute as TtlBotReqA run ttl req turnin blumund_general
+ttl req expect TtlBotReqA held 0
+ttl req expect TtlBotReqA coins 149
+ttl req expect TtlBotReqA paid 2
+ttl market expect blumund coffer 4851
+ttl market expect blumund prosperity 103
+# An empty coffer: the take is refused.
+ttl market set blumund coffer 0
+ttl req test row blumund 4 supply iron_sword 1 50
+ttl req expect TtlBotReqB try_take 4 blumund_general refused
+# A dropped order cannot be taken again this period.
+ttl market set blumund coffer 5000
+execute as TtlBotReqB run ttl req take 4 blumund_general
+ttl req expect TtlBotReqB held 1
+execute as TtlBotReqB run ttl req drop 1
+ttl req expect TtlBotReqB held 0
+ttl req expect TtlBotReqB try_take 4 blumund_general refused
+# Guild rows are listed through /ttl req; the guild record is untouched.
+ttl guild expect TtlBotReqA points 0
+ttl req expect TtlBotReqA guild_lines_min 1
+execute as TtlBotReqA run ttl req board guild
+ttl guild expect TtlBotReqA points 0
+ttl guild expect TtlBotReqA active 0
+# The drive: A 6 units, B 2 -> met; pool 500, each share counted up to 25% -> 125 each; prosperity +3.
+ttl req test drive blumund iron_sword 8 10
+give TtlBotReqA minecraft:iron_sword 6
+give TtlBotReqB minecraft:iron_sword 2
+execute as TtlBotReqA run ttl req turnin blumund_general
+ttl req expect drive blumund got 6
+ttl req expect drive blumund met no
+execute as TtlBotReqB run ttl req turnin blumund_general
+ttl req expect drive blumund met yes
+ttl req expect TtlBotReqA coins 274
+ttl req expect TtlBotReqB coins 125
+ttl market expect blumund coffer 4750
+ttl market expect blumund prosperity 106
+ttl away expect TtlBotReqA lines request 1
+ttl req expect TtlBotReqA stage city_week yes
+# Reputation from requests: +1 a completed order, at most 3 a faction a day.
+ttl guild expect TtlBotReqA rep_blumund 3
+ttl req expect faucet_delta 0
+execute as TtlBotReqA run ttl req status
+# Back to the start.
+ttl shop test TtlBotReqA nokeeper
+ttl req roll week
+ttl req test TtlBotReqA reset
+ttl req test TtlBotReqB reset
+ttl away test TtlBotReqA reset
+ttl rep set TtlBotReqA blumund 0
+ttl market set blumund prosperity 100
+ttl market set dwargo prosperity 100
+ttl market set englassia prosperity 100
+ttl market set blumund coffer 0
+clear TtlBotReqA
+clear TtlBotReqB
+ttl probe cleanup
+ttlbot remove TtlBotReqA
+ttlbot remove TtlBotReqB
+ttlbot remove TtlBotProbe

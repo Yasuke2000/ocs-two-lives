@@ -1,0 +1,34 @@
+# Standing Requests, restart pair part A (GD-T13a; GRAND_DESIGN §5.4 step 4): leaves a half-delivered drive on the board and
+# an order held by TtlBotReqC, then removes the bot. Restart the server (tools/local.sh restart), then run requests_b.rcon:
+# the board (server persistentData ttl.req.board: rows, the drive and its shares) must survive (a test bot's own record does
+# not survive its removal, see requests_b.rcon).
+# Numbers: supply 1 iron sword at 50 + 10% = 55 paid; the 2 swords left over go to the drive (got 2 of 8).
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotReqC
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotReqC life2
+execute in minecraft:overworld run tp TtlBotReqC 2 150 -2995
+clear TtlBotReqC
+ttl req test TtlBotReqC reset
+ttl shop test TtlBotReqC nokeeper
+ttl market set blumund prosperity 100
+ttl market set blumund coffer 5000
+ttl shop test TtlBotReqC keeper blumund_general
+ttl req roll week
+ttl req test drive blumund iron_sword 8 10
+ttl req test row blumund 1 supply iron_sword 1 50
+ttl req test row blumund 2 supply iron_sword 4 50
+execute as TtlBotReqC run ttl req take 1 blumund_general
+give TtlBotReqC minecraft:iron_sword 3
+execute as TtlBotReqC run ttl req turnin blumund_general
+ttl req expect TtlBotReqC coins 55
+ttl req expect drive blumund got 2
+execute as TtlBotReqC run ttl req take 2 blumund_general
+ttl req expect TtlBotReqC held 1
+ttl shop test TtlBotReqC nokeeper
+clear TtlBotReqC
+ttl probe cleanup
+ttlbot remove TtlBotReqC
+ttlbot remove TtlBotProbe

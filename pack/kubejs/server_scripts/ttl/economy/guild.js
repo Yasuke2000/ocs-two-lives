@@ -514,6 +514,7 @@ const TtlGuild = {
     console.info(`[ttl] guild: ${player.username} completed ${b.id}: ${coins} bronze, +${b.points} points (${g.points}, rank ${this.rankOf(g).id})`)
     player.tell(Text.green(`Free Guild: "${b.title}" complete. Paid ${TtlEcon.text(rw.coins)}.`))
     if (after > before) this.rankUp(server, player, after)
+    if (typeof TtlReq !== 'undefined') try { TtlReq.guildDone(server, player, b) } catch (e) { console.error(`[ttl] guild: request hook failed: ${e}`) } // GD-T13a
   },
 
   rankUp(server, player, index) {

@@ -160,6 +160,7 @@ const TtlShop = {
     if (!faction) return 'neutral'
     var i = TtlRep.rank(TtlRep.band(player, faction))
     if (typeof TtlTreaty !== 'undefined' && TtlTreaty.playerOathbreaker(player.getServer(), player)) i -= 1 // SO-P1: oathbreaker
+    if (typeof TtlWar !== 'undefined' && TtlWar.playerAggressor(player.getServer(), player)) i -= 1 // SO-P4: a war without a cause
     if (typeof TtlOffice !== 'undefined') try { i += Number(TtlOffice.memberEffect(player.getServer(), player, 'band', 0)) } catch (e) { console.warn(`[ttl] shop: office band failed: ${e}`) } // SO-S1: the Envoy
     try {
       if (typeof TtlChronicle !== 'undefined') i += Number(TtlChronicle.mood(faction, player.getServer()) || 0)
@@ -448,6 +449,7 @@ const TtlShop = {
       }
     }
     if (typeof TtlMarket !== 'undefined' && shop.buys) items.push({ slot: 50, item: 'minecraft:hopper', name: 'Sell to the city', color: '#2ECC71', lore: ['What this market wants today'], command: `ttl shop wants ${shop.id}` })
+    if (typeof TtlReq !== 'undefined' && !market.roving) items.push({ slot: 51, item: 'minecraft:writable_book', name: 'Work for the city', color: '#FDC300', lore: ['City orders paid from the coffer'], command: `ttl req board city ${shop.id}` }) // GD-T13a
     server.runCommandSilent(`ttlmenu ${player.username} ${JSON.stringify({ title: shop.title, rows: 6, items: items })}`)
     return items.length - 1
   },

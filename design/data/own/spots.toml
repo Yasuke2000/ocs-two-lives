@@ -576,6 +576,29 @@ z = 1383
 facing = "north"
 note = "behind the bar counter of The Golden Fang (receipt laura_inn.json), kegs at his back; the counter is z 1382"
 
+# Laura as a quest place (owner decision 26/11/2026; sidequests.toml place laura_plaza, anchor own): the plaza by the
+# fountain in the city quarter (receipt laura_quarter.json npc_quest_spots "plaza: fountain, north side") and the taproom
+# of The Golden Fang for the night (receipt laura_inn.json npc_quest_spots "taproom": the free floor by the hearth).
+[[site.spot]]
+id = "plaza"
+role = "place"
+ref = "laura_plaza"
+x = 1321
+ground_y = 70
+z = 1303
+facing = "south"
+note = "the city quarter's plaza, north side of the fountain (stalls to the north and west, the warriors' hall porch south)"
+
+[[site.spot]]
+id = "inn"
+role = "inn"
+ref = "laura_plaza"
+x = 1326
+ground_y = 75
+z = 1380
+facing = "east"
+note = "The Golden Fang's taproom, the free floor by the corner hearth (1324, 76, 1380); the adventurers sleep it off here"
+
 # --- Quest places on the roads and in the small sites (live survey 26/11). A place here is a fixed point on the own world:
 # the surface lookup at the anchor's centre (and the adventurers' spread over `radius`) landed on roofs at some of these
 # sites (the Englassia road post's shelter, the old well's roof), so they get a spot of their own.

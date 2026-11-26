@@ -32,6 +32,65 @@ cap = { gold = 50 }            # above this the coffer burns the excess on Marke
 [city_bounty]
 below = 85                     # a market below this P posts one of its city bounties (economy.toml funded_by = <market>)
 
+# The road graph (EP3, tools/market_graph.py -> generated/market_graph.js; ECONOMY_POLITICS_DESIGN §6.1). A market is linked
+# to a road when its anchor lies within link_radius of the polyline (160, not the design's 96: Dwargo's anchor lies in the
+# cavern 154 blocks from the end of its road); two roads join when an end of one lies within `junction` of the other; a
+# hub town joins every road that reaches it. Chartered roads join the graph by the same rules at runtime
+# (life/road_charter.js). Connectivity = sum over reachable markets of 1 / (1 + road distance / 2000).
+[graph]
+link_radius = 160
+junction = 24
+step = 8                       # one polyline point kept every 8 blocks (runtime corridor and road haste test)
+hubs = ["tempest"]             # Tempest has no market, but the Jura's roads meet in its streets
+link_bonus = 0                 # P target + link_bonus x connectivity on Market Day (§6.1); 0 until tuned (tests pin P 100)
+
+# Road Charter (EP3, life/road_charter.js; §6.2). A nation member places Survey Stakes (ttl:survey_stake) at most
+# max_stake_gap apart; `/ttl road charter quote` builds the line from the stakes in order and checks it: each end inside
+# the nation's (or an ally's) claims, within market_end of a market or hub, or within end_radius of a road; no column in a
+# canon domain, another (non-allied) nation's claims, a placed build / landmark / keepout box, within anchor_clear of a
+# build, settlement or landmark anchor (the hand-built towns of the own world) or within spawn_clear of Tempest. The owner
+# confirms (`/ttl road charter confirm`): the cost leaves the TREASURY (a sink; x0.9 with a Builder in office), rank
+# min_rank or higher, one charter building per nation, cooldown_days between two. The crew lays it one stretch (48
+# blocks) at a time through the works runner (life/works.js kind `charter`), x1.25 faster with a Builder.
+[road_charter]
+per_block = { bronze = 2 }
+per_bridge_block = { bronze = 6 }
+max_length = 1200
+max_stake_gap = 48
+min_rank = "village"
+merit_per_block = 0.5          # merit to the confirming owner when it is laid (economy.toml [merit] weekly cap applies)
+cooldown_days = 3
+end_radius = 16
+market_end = 160
+anchor_clear = 40
+spawn_clear = 160
+max_grade = 0.5                # blocks of rise per block of road (the profile is smoothed to it)
+half = 2                       # half width: a 5-wide road
+lantern_every = 16
+gap_ticks = 20                 # between two stretches (divided by the Builder's charter_speed)
+
+# Surface blocks of a chartered road (weights) and its bridges (wet stretches: deck 2 above the water, railings, pillars).
+[road_charter.surface]
+"minecraft:dirt_path" = 6
+"minecraft:gravel" = 2
+"minecraft:coarse_dirt" = 1
+"minecraft:cobblestone" = 1
+
+[road_charter.bridge]
+deck = "minecraft:spruce_planks"
+railing = "minecraft:spruce_fence"
+pillar = "minecraft:spruce_log"
+
+# Road haste (market/road_haste.js): a Life 2 soul standing on a road surface block inside a road corridor (a world road or
+# a chartered one, within its half width + 2) gets Speed I for `seconds`, refreshed every `ticks`.
+[road_haste]
+enabled = true
+ticks = 40
+seconds = 3
+blocks = ["minecraft:dirt_path", "minecraft:gravel", "minecraft:coarse_dirt", "minecraft:cobblestone", "minecraft:stone",
+  "minecraft:andesite", "minecraft:tuff", "minecraft:spruce_planks", "minecraft:cobblestone_slab", "minecraft:andesite_slab",
+  "minecraft:stone_bricks", "minecraft:mud_bricks", "minecraft:packed_mud"]
+
 [[market]]
 id = "blumund"
 anchor = "blumund"

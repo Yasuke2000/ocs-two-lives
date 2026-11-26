@@ -12,7 +12,13 @@
 //   ttl:cracked_dam        a leaking dam stone (§4.5), no drop
 //   ttl:rubble             a collapsed mine (§4.12): slow to dig, no drop
 //   ttl:dragon_egg_cradle  a nest with an egg (§4.9), no drop (the egg is the scene's reward, not the block)
+//   ttl:build_desk         the Build Desk of a settlement (CL1, world/build/ECONOMY_POLITICS_DESIGN.md §6.4): right-click
+//                          opens the settlement menu (server_scripts/ttl/settle/settle.js); placed in the nation's claims
+//   ttl:survey_stake       a Road Charter stake (EP3, §6.2): a fence post with a flag; server_scripts/ttl/life/road_charter.js
+//                          records it per nation when placed (recipe there: paper and two sticks -> 4)
 // Block tags: ttl:sanctum (blocks a tomb tier may count), ttl:scene (blocks a choice scene places and cleans up).
+// Wave 3b (26/11/2026): the GRAND_DESIGN §5.3 row names startup_scripts/ttl/items.js for ttl:build_desk; a block with its
+// block item belongs in this registry, so both blocks live here (ttl:trade_crate, an item, is in items.js).
 StartupEvents.registry('block', event => {
   var make = (id, name, conf) => {
     var b = event.create(`ttl:${id}`)
@@ -51,4 +57,6 @@ StartupEvents.registry('block', event => {
   make('cracked_dam', 'Cracked Dam Stone', { hardness: 1, noDrops: true, tags: ['ttl:scene'] })
   make('rubble', 'Rubble', { hardness: 4, sound: 'gravel', tool: 'shovel', noDrops: true, tags: ['ttl:scene'] })
   make('dragon_egg_cradle', 'Dragon Egg Cradle', { hardness: 2, cutout: true, noDrops: true, tags: ['ttl:scene'] })
+  make('build_desk', 'Build Desk', { hardness: 2.5, sound: 'wood', tool: 'axe' })
+  make('survey_stake', 'Survey Stake', { hardness: 0.5, sound: 'wood', tool: 'axe', cutout: true })
 })

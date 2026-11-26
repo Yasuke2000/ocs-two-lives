@@ -1,0 +1,112 @@
+# Colony-lite, the settlement core (CL1: world/build/ECONOMY_POLITICS_DESIGN.md §6.4, world/build/COLONY_LITE.md §3;
+# pack/kubejs/server_scripts/ttl/settle/settle.js + settle/commands.js; the Build Desk block ttl:build_desk in
+# startup_scripts/ttl/blocks.js). Edit, then run `python tools/gen_data.py` (check_settle). Test: tests/ingame/settle.rcon.
+#
+# A nation founds a SETTLEMENT at a Build Desk it placed in its own claims: `/ttl settle found <name>` (the owner; the first
+# is the capital). A settlement = its Town Hall (the desk it was founded at) plus the nation's claimed chunks within
+# `radius`. INFRASTRUCTURE (Politics and War) is bought from the treasury 50 at a time: the next 50 cost
+# k x (infra / 50 + 1)^1.5 bronze (a sink that grows); every 50 opens one improvement SLOT and the infra sets the TIER.
+# BUILDINGS are players' own builds, registered at a Build Desk: `/ttl settle register <type> <x1 y1 z1> <x2 y2 z2>`; the box
+# must lie in the settlement, not overlap another building, fit [scan] max_size and find a free slot; it is scanned a slice
+# per tick and checked against the type's `needs`. HAPPINESS (0-100) is recomputed by the `settle` step of world_day.
+# Workers and output (CL3), construction sites (CL2), raids and war damage (CL4) come in later waves; their tables are not
+# here yet.
+
+[settle]
+radius = 64                      # a settlement covers the nation's claimed chunks within this many blocks of its Town Hall
+found_cost = { gold = 5 }        # the Town Hall charter, from the treasury (a sink)
+min_gap = 128                    # two Town Halls stand at least this far apart
+desk_reach = 6                   # a member works a settlement at a Build Desk within this many blocks
+name_min = 3
+name_max = 24
+value_per_infra = 0.1            # nation value + infra x this over every settlement (nations.js +line)
+
+# Settlements a nation may hold beyond its capital, by nation rank (nations.toml [[rank]]).
+[settle.by_rank]
+hamlet = 0
+village = 1
+town = 2
+city = 3
+kingdom = 4
+
+[infra]
+k = 100                          # bronze
+step = 50                        # infra bought at a time; one improvement slot per step
+max = 2000
+# The settlement's tier from its infra (kingdom: the capital only).
+tiers = { hamlet = 0, village = 200, town = 500, city = 900, kingdom = 1500 }
+
+[scan]
+max_size = [32, 24, 32]          # x, y, z of a registered building's box at most
+budget_ms = 20                   # scanning time per tick
+
+[happiness]
+base = 50
+amenity = 5                      # per building of an amenity type (inn, shrine, market_stall) ...
+amenity_cap = 20                 # ... at most this much
+guard = 10                       # a registered guard post
+road = 5                         # per chartered or world road that reaches the Town Hall (EP3: within the graph's link radius) ...
+road_cap = 15                    # ... at most this much
+war = -10                        # while the nation is at war
+
+# Building types (way (b) of §6.4.1: register your own build). `tier` = the settlement tier it needs; `needs` = blocks the box
+# must hold: `match` lists block ids or "*suffix" globs, `min` the count, `per` blocks counted as one (a bed is two blocks);
+# `height` = the box must reach this many blocks high with a solid block in its top layer (a tower). `housing` = beds it adds;
+# `amenity` = counts for happiness; `guard` = counts as a guard post.
+[[building]]
+id = "house"
+title = "House"
+tier = "hamlet"
+housing = 2
+needs = [{ what = "beds", match = ["*_bed"], min = 2, per = 2 }]
+
+[[building]]
+id = "farm"
+title = "Farm"
+tier = "hamlet"
+needs = [{ what = "farmland", match = ["minecraft:farmland"], min = 48 }]
+
+[[building]]
+id = "granary"
+title = "Granary"
+tier = "hamlet"
+needs = [{ what = "barrels or chests", match = ["minecraft:barrel", "minecraft:chest", "minecraft:trapped_chest"], min = 6 }]
+
+[[building]]
+id = "market_stall"
+title = "Market stall"
+tier = "hamlet"
+amenity = true
+needs = [{ what = "a chest or barrel", match = ["minecraft:barrel", "minecraft:chest"], min = 1 },
+  { what = "an awning (wool or carpet)", match = ["*_wool", "*_carpet"], min = 4 }]
+
+[[building]]
+id = "inn"
+title = "Inn"
+tier = "village"
+housing = 6
+amenity = true
+needs = [{ what = "beds", match = ["*_bed"], min = 4, per = 2 }]
+
+[[building]]
+id = "smithy"
+title = "Smithy"
+tier = "village"
+needs = [{ what = "an anvil", match = ["minecraft:anvil", "minecraft:chipped_anvil", "minecraft:damaged_anvil"], min = 1 },
+  { what = "a furnace", match = ["minecraft:furnace", "minecraft:blast_furnace"], min = 1 },
+  { what = "chests", match = ["minecraft:chest", "minecraft:barrel"], min = 2 }]
+
+[[building]]
+id = "guard_post"
+title = "Guard post"
+tier = "village"
+guard = true
+height = 6
+needs = []
+
+[[building]]
+id = "shrine"
+title = "Shrine"
+tier = "town"
+amenity = true
+needs = [{ what = "candles", match = ["*candle"], min = 4 }, { what = "a lectern", match = ["minecraft:lectern"], min = 1 }]

@@ -534,9 +534,43 @@ does = "One-time world works on Lerfing's map: the planted forests (Tempest, Tre
 subs = [
   ["list", "staff", "Every forest and road with its state (planted / laid, or the piece it resumes at)."],
   ["run", "staff", "Queue a forest or road (`<kind> <id>`); with force, again over what is there."],
-  ["expect", "test", "Assert a forest planted (at least n giants), a road laid, or the road surface at an arc length."],
+  ["expect", "test", "Assert a forest planted (at least n giants), a road laid, the road surface at an arc length, or a chartered road laid (`charter <id|last.<player>> laid`, EP3)."],
   ["where", "staff", "Position and tp command of a road at an arc length."],
   ["probe", "staff", "What the works read at a column x z (loads its chunk): ground, the blocks under and on it, soil, wet, a trunk."],
+]
+
+[road]
+group = "nations"
+who = "player"
+does = "The Road Charter (life/road_charter.js, EP3): a nation stakes a road with Survey Stakes, the owner pays from the treasury and a crew lays it stretch by stretch; it joins the market road graph."
+subs = [
+  ["charter", "player", "Your stakes and charters; `quote` (any member), `confirm` (the owner pays), `clear` (forget the stakes); ops `charter test` (stakes, test nodes, cooldown, finish, forget) and `charter expect` (quote, cost, length, links, haste, ...)."],
+]
+
+[settle]
+group = "nations"
+who = "player"
+does = "Settlements (settle/settle.js, CL1): found one at a Build Desk, buy infrastructure for improvement slots, register your own buildings; tier and happiness."
+subs = [
+  ["types", "player", "The building types and what each needs."],
+  ["found", "player", "The owner founds a settlement `<name>` at a Build Desk in the nation's claims (5 gold from the treasury)."],
+  ["infra", "player", "The owner buys `[steps]` x 50 infrastructure at a desk of the settlement (treasury; one slot per step)."],
+  ["register", "player", "Register your own build `<type> <x1 y1 z1> <x2 y2 z2>` at a desk: scanned, checked against the type's needs, one slot."],
+  ["unregister", "player", "The owner frees a building's slot `<n|type>`."],
+  ["test", "test", "A virtual desk at a player, no desk, the daily step, wipe, set infra."],
+  ["expect", "test", "Assert settlements, tier, infra, slots, buildings, happiness, value, the last scan, or try found/infra/register."],
+]
+
+[pvp]
+group = "nations"
+who = "player"
+does = "The PvP rules (pvp/pvp.js, WP-W4): in Life 2 only arenas, declared wars in war hours, quest windows and duel pacts allow PvP; Life 1 stays open."
+subs = [
+  ["why", "staff", "The verdict for a blow of `<a>` on `<b>` and why."],
+  ["simulate", "test", "The same verdict as a test step."],
+  ["test", "test", "War hours always on / never / back; a player's quest window stage."],
+  ["expect", "test", "Assert allowed or refused (and the reason word) for a blow of a on b."],
+  ["log", "staff", "The last cancelled blows."],
 ]
 
 [chunks]
@@ -656,8 +690,12 @@ subs = [
   ["withdraw", "player", "The owner takes coins out of the treasury."],
   ["ally", "player", "Offer an alliance (mutual once the other owner does the same)."],
   ["unally", "player", "End an alliance."],
-  ["war", "player", "Declare war on a nation (counts after diplomacy.war_notice_hours)."],
-  ["peace", "player", "End a war."],
+  ["war", "player", "Declare war on a nation (nations/war.js, SO-W1/P4: rank village+, a fresh muster, the value band unless a casus belli; starts after diplomacy.war_notice_hours or when the defender accepts); `war accept <nation>` the defender's owner starts it now; `war status` scores, rebuilding, the army; ops `war test` and `war expect`."],
+  ["peace", "player", "Offer peace; the war ends once both owners have offered it (a draw)."],
+  ["muster", "player", "Count your nation's army from the members' rosters (named subordinates and legionnaires; the General's owner x1.5); valid 24 h for a declaration."],
+  ["surrender", "player", "The owner surrenders a war: a quarter of the treasury to the winner, Rebuilding for 7 days."],
+  ["reparations", "player", "A winning defender's owner demands `<nation> <gold>` within 48 h (at most half their treasury, plus two weeks of their upkeep; the rest is owed)."],
+  ["duel", "player", "A champion duel (SO-W3): `<nation> score|surrender|honour [champion]` offers it, `accept <nation> [champion]` takes it; the champions fight in an arena."],
   ["sync", "staff", "Reconcile nations with FTB Teams now (stages, claim allowance, disbanded parties)."],
   ["test", "test", "Test hooks: Life 2 stage, charter stage, leave party, drop the record, make wars active, run upkeep, clear extra claims."],
   ["expect", "test", "Assert a nation field or try a real action (found, war, withdraw) and read what refused it."],
@@ -1078,6 +1116,21 @@ subs = [
   ["test", "test", "sold, safety, want, wants."],
   ["log", "staff", "P, coffer, spent, wants and events per market."],
   ["expect", "test", "prosperity (min/max), band, coffer, event, wants, city."],
+]
+
+[req]
+group = "world"
+who = "player"
+does = "Standing Requests (quests/requests.js, GD-T13a): city orders paid from a market's coffer (supply, parcel, cull, the weekly drive) and the guild board through one layer; your requests and caps."
+subs = [
+  ["status", "player", "Your requests, the day's and week's caps (the same as /ttl req)."],
+  ["board", "player", "A board: `guild [desk|fuze]` or `city <market|shop>` (at a shop also the chest menu \"Work for the city\")."],
+  ["take", "player", "Take city order `<n|rid> [shop]` at a keeper of its market, or `guild <slot|id> [giver]`."],
+  ["turnin", "player", "Hand in at a keeper `[shop]` (goods, parcels, drive units), or `guild [giver]`."],
+  ["drop", "player", "Drop a held city order (it cannot be taken again this period)."],
+  ["roll", "staff", "Roll today's city orders now; `week` also settles and rolls the drives."],
+  ["test", "test", "Reset a soul, pin a supply/parcel row or a drive, mark the faucet counter."],
+  ["expect", "test", "board daily/drive, drive got/met, faucet_delta, a soul's held, paid, coins, taken, stage, guild_lines_min, try_take."],
 ]
 
 [sub]

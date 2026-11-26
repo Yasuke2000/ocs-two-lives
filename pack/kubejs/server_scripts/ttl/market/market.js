@@ -334,6 +334,17 @@ const TtlMarket = {
     return take
   },
 
+  // GD-T13a (quests/requests.js): a city order is paid out of the coffer, never more than it holds. Returns what was taken.
+  cofferPay(server, marketId, bronze) {
+    var st = this.read(server)
+    var mid = String(this.market(marketId).id)
+    var take = Math.max(0, Math.min(Number(st.coffer[mid] || 0), Math.floor(Number(bronze))))
+    st.coffer[mid] = Number(st.coffer[mid] || 0) - take
+    st.paid[mid] = Number(st.paid[mid] || 0) + take
+    this.write(server, st)
+    return take
+  },
+
   // ---- Market Day ----------------------------------------------------------------------------------------------------
 
   title(id) {
@@ -546,7 +557,7 @@ try {
 //          /ttl market test sold <market> <bronze> | safety <faction> <n> | want <market> <good> <price> | wants <market>
 //          /ttl market log
 //          /ttl market expect <market> prosperity <n> | prosperity_min <n> | prosperity_max <n> | band <name> | coffer <n> |
-//                                       event <id> yes|no | wants <n> | city <bountyId|none>
+//                                       event <id> yes|no | wants <n> | city <bountyId|none> | links <n> (EP3: markets reachable by road)
 // Every expect answers "ttl: ..." when the value is wrong.
 ServerEvents.commandRegistry(event => {
   var { commands: Commands, arguments: Arguments } = event
@@ -622,6 +633,7 @@ ServerEvents.commandRegistry(event => {
     else if (a[1] === 'coffer') got = String(Number(st.coffer[m.id] || 0))
     else if (a[1] === 'event') got = TtlMarket.activeEvents(st, m.id).some(e => e.id === a[2]) ? 'yes' : 'no'
     else if (a[1] === 'wants') got = String((st.wants[m.id] || []).length)
+    else if (a[1] === 'links') got = String(typeof TtlRoadCharter !== 'undefined' ? TtlRoadCharter.links(s, `m:${m.id}`) : 0) // EP3: markets reachable by road
     else if (a[1] === 'city') {
       var ids = Object.keys(st.city).filter(k => st.city[k] === String(m.id))
       got = ids.length ? ids[0] : 'none'

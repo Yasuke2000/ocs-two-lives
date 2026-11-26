@@ -837,6 +837,14 @@ text = "{place}: {what}"
 kind = "news"
 text = "{what}"
 
+[[away.line]]
+kind = "request"
+text = "{place}: {what}"
+
+[[away.line]]
+kind = "site"
+text = "{place}: {what}"
+
 # Shopkeepers' greetings (EP1: tools/gen_npcs.py writes them into the shop presets; market/shop.js runs the screen).
 [shop.greeting]
 blumund_general = "Fresh bread, good rope, honest prices. Well, prices."

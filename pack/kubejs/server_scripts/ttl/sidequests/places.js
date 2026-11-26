@@ -107,6 +107,8 @@ const TtlSidePlaces = {
       var own = isInn ? (TtlOwnSpots.inn(server, p.id) || TtlOwnSpots.place(server, p.id)) : (offset ? null : TtlOwnSpots.place(server, p.id))
       if (own) return { dim: own.dim, x: own.x, y: own.y, z: own.z, surface: false }
     }
+    // anchor own (Laura, 26/11/2026): an own-world place only, its spots.toml spots are its only position.
+    if (String(p.anchor) === 'own') return null
     var dim = this.OVERWORLD
     var o = offset || [Number(p.x || 0), Number(p.y || 0), Number(p.z || 0)]
     var pd = server.persistentData

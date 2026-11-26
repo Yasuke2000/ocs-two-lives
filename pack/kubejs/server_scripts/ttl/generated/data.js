@@ -1201,6 +1201,7 @@ const TtlData = {
       "output": "realm",
       "pact": "nation",
       "raid": "nation",
+      "request": "realm",
       "site": "realm",
       "sub": "legion",
       "threat": "realm",
@@ -6954,6 +6955,15 @@ const TtlData = {
         "p_per_day": 1
       }
     ],
+    "graph": {
+      "hubs": [
+        "tempest"
+      ],
+      "junction": 24,
+      "link_bonus": 0,
+      "link_radius": 160,
+      "step": 8
+    },
     "market": [
       {
         "anchor": "blumund",
@@ -7021,6 +7031,58 @@ const TtlData = {
       "safety_step": 0.5,
       "trade_k": 3,
       "want_filled": 1
+    },
+    "road_charter": {
+      "anchor_clear": 40,
+      "bridge": {
+        "deck": "minecraft:spruce_planks",
+        "pillar": "minecraft:spruce_log",
+        "railing": "minecraft:spruce_fence"
+      },
+      "cooldown_days": 3,
+      "end_radius": 16,
+      "gap_ticks": 20,
+      "half": 2,
+      "lantern_every": 16,
+      "market_end": 160,
+      "max_grade": 0.5,
+      "max_length": 1200,
+      "max_stake_gap": 48,
+      "merit_per_block": 0.5,
+      "min_rank": "village",
+      "per_block": {
+        "bronze": 2
+      },
+      "per_bridge_block": {
+        "bronze": 6
+      },
+      "spawn_clear": 160,
+      "surface": {
+        "minecraft:coarse_dirt": 1,
+        "minecraft:cobblestone": 1,
+        "minecraft:dirt_path": 6,
+        "minecraft:gravel": 2
+      }
+    },
+    "road_haste": {
+      "blocks": [
+        "minecraft:dirt_path",
+        "minecraft:gravel",
+        "minecraft:coarse_dirt",
+        "minecraft:cobblestone",
+        "minecraft:stone",
+        "minecraft:andesite",
+        "minecraft:tuff",
+        "minecraft:spruce_planks",
+        "minecraft:cobblestone_slab",
+        "minecraft:andesite_slab",
+        "minecraft:stone_bricks",
+        "minecraft:mud_bricks",
+        "minecraft:packed_mud"
+      ],
+      "enabled": true,
+      "seconds": 3,
+      "ticks": 40
     },
     "settings": {
       "import": 1.3,
@@ -7267,6 +7329,34 @@ const TtlData = {
       "build_value": 10,
       "chunk_value": 1,
       "coins_per_value": 100
+    },
+    "war": {
+      "accept_or_active_days": 7,
+      "aggressor_days": 14,
+      "army_min": 5,
+      "champion_hours": 24,
+      "champion_renown": 5,
+      "declare_renown": 5,
+      "max_days": 7,
+      "min_rank": "village",
+      "muster_valid_hours": 24,
+      "rebuilding_days": 7,
+      "rebuilding_upkeep": 0.5,
+      "reparations_cap_pct": 50,
+      "reparations_hours": 48,
+      "score": {
+        "champion": 10,
+        "kill": 1,
+        "raid_objective": 5
+      },
+      "seen_days": 7,
+      "surrender_cost_pct": 25,
+      "tribute_weeks": 2,
+      "unprovoked_mult": 2,
+      "value_band": [
+        0.5,
+        2.0
+      ]
     }
   },
   "necro": {
@@ -9348,6 +9438,28 @@ const TtlData = {
             "y": 76,
             "yaw": 180,
             "z": 1383
+          },
+          {
+            "facing": "south",
+            "ground_y": 70,
+            "id": "plaza",
+            "ref": "laura_plaza",
+            "role": "place",
+            "x": 1321,
+            "y": 71,
+            "yaw": 0,
+            "z": 1303
+          },
+          {
+            "facing": "east",
+            "ground_y": 75,
+            "id": "inn",
+            "ref": "laura_plaza",
+            "role": "inn",
+            "x": 1326,
+            "y": 76,
+            "yaw": -90,
+            "z": 1380
           }
         ]
       },
@@ -9603,6 +9715,125 @@ const TtlData = {
             "z": 52
           }
         ]
+      }
+    ]
+  },
+  "pvp": {
+    "pvp": {
+      "allow": {
+        "arena_builds": [
+          "clayman_castle",
+          "spirit_dwelling"
+        ],
+        "arenas": [
+          "tensura:labyrinth"
+        ],
+        "duel_pact": "anywhere",
+        "event_sides": true,
+        "quest_flags": true,
+        "war": true,
+        "war_hours": [
+          19,
+          23
+        ]
+      },
+      "mode": "rules",
+      "warn_seconds": 10
+    }
+  },
+  "requests": {
+    "cadence": {
+      "grace_hours": {
+        "daily": 24,
+        "weekly": 48
+      },
+      "step_order": 55,
+      "weekly_on": "monday"
+    },
+    "city": {
+      "drive": {
+        "p": 3,
+        "pool_max": {
+          "gold": 5
+        },
+        "pool_pct": 0.1,
+        "quota": [
+          64,
+          256
+        ],
+        "share_cap": 0.25
+      },
+      "order_p": 1,
+      "order_rep": 1,
+      "orders_per_day": 2,
+      "parcel": {
+        "base": {
+          "bronze": 15
+        },
+        "hours": 24,
+        "per_100_blocks": {
+          "bronze": 1
+        }
+      },
+      "supply_bonus": 0.1,
+      "supply_divisor": 4,
+      "supply_n": [
+        8,
+        32
+      ]
+    },
+    "limits": {
+      "held": {
+        "city": 2,
+        "guild": 3
+      },
+      "late_order_mult": 0.5,
+      "market_orders_full_pay": 6,
+      "no_repeat_days": 1,
+      "paid_per_day": {
+        "city": 2
+      },
+      "rep_per_faction_per_day": 3,
+      "weekly_coin_cap": {
+        "gold": 15
+      }
+    },
+    "template": [
+      {
+        "cadence": "daily",
+        "delegable": true,
+        "id": "city_supply",
+        "kind": "supply",
+        "source": "city",
+        "text": "{market} is short of {good}. Bring {n}.",
+        "weight": 3
+      },
+      {
+        "cadence": "daily",
+        "delegable": true,
+        "id": "city_parcel",
+        "kind": "parcel",
+        "source": "city",
+        "text": "A sealed parcel from {market} for the market of {dest}.",
+        "weight": 2
+      },
+      {
+        "cadence": "daily",
+        "delegable": false,
+        "id": "city_cull",
+        "kind": "cull",
+        "source": "city",
+        "text": "{market} pays for the roads made safe: {good}.",
+        "weight": 2
+      },
+      {
+        "cadence": "weekly",
+        "delegable": false,
+        "id": "city_drive",
+        "kind": "drive",
+        "source": "city",
+        "text": "Market drive: {market} needs {n} {good} this week, from every soul together.",
+        "weight": 1
       }
     ]
   },
@@ -9914,6 +10145,206 @@ const TtlData = {
       ],
       "rich_bronze": 2000,
       "ring": 40
+    }
+  },
+  "settle": {
+    "building": [
+      {
+        "housing": 2,
+        "id": "house",
+        "needs": [
+          {
+            "match": [
+              "*_bed"
+            ],
+            "min": 2,
+            "per": 2,
+            "what": "beds"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "House"
+      },
+      {
+        "id": "farm",
+        "needs": [
+          {
+            "match": [
+              "minecraft:farmland"
+            ],
+            "min": 48,
+            "what": "farmland"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "Farm"
+      },
+      {
+        "id": "granary",
+        "needs": [
+          {
+            "match": [
+              "minecraft:barrel",
+              "minecraft:chest",
+              "minecraft:trapped_chest"
+            ],
+            "min": 6,
+            "what": "barrels or chests"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "Granary"
+      },
+      {
+        "amenity": true,
+        "id": "market_stall",
+        "needs": [
+          {
+            "match": [
+              "minecraft:barrel",
+              "minecraft:chest"
+            ],
+            "min": 1,
+            "what": "a chest or barrel"
+          },
+          {
+            "match": [
+              "*_wool",
+              "*_carpet"
+            ],
+            "min": 4,
+            "what": "an awning (wool or carpet)"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "Market stall"
+      },
+      {
+        "amenity": true,
+        "housing": 6,
+        "id": "inn",
+        "needs": [
+          {
+            "match": [
+              "*_bed"
+            ],
+            "min": 4,
+            "per": 2,
+            "what": "beds"
+          }
+        ],
+        "tier": "village",
+        "title": "Inn"
+      },
+      {
+        "id": "smithy",
+        "needs": [
+          {
+            "match": [
+              "minecraft:anvil",
+              "minecraft:chipped_anvil",
+              "minecraft:damaged_anvil"
+            ],
+            "min": 1,
+            "what": "an anvil"
+          },
+          {
+            "match": [
+              "minecraft:furnace",
+              "minecraft:blast_furnace"
+            ],
+            "min": 1,
+            "what": "a furnace"
+          },
+          {
+            "match": [
+              "minecraft:chest",
+              "minecraft:barrel"
+            ],
+            "min": 2,
+            "what": "chests"
+          }
+        ],
+        "tier": "village",
+        "title": "Smithy"
+      },
+      {
+        "guard": true,
+        "height": 6,
+        "id": "guard_post",
+        "needs": [],
+        "tier": "village",
+        "title": "Guard post"
+      },
+      {
+        "amenity": true,
+        "id": "shrine",
+        "needs": [
+          {
+            "match": [
+              "*candle"
+            ],
+            "min": 4,
+            "what": "candles"
+          },
+          {
+            "match": [
+              "minecraft:lectern"
+            ],
+            "min": 1,
+            "what": "a lectern"
+          }
+        ],
+        "tier": "town",
+        "title": "Shrine"
+      }
+    ],
+    "happiness": {
+      "amenity": 5,
+      "amenity_cap": 20,
+      "base": 50,
+      "guard": 10,
+      "road": 5,
+      "road_cap": 15,
+      "war": -10
+    },
+    "infra": {
+      "k": 100,
+      "max": 2000,
+      "step": 50,
+      "tiers": {
+        "city": 900,
+        "hamlet": 0,
+        "kingdom": 1500,
+        "town": 500,
+        "village": 200
+      }
+    },
+    "scan": {
+      "budget_ms": 20,
+      "max_size": [
+        32,
+        24,
+        32
+      ]
+    },
+    "settle": {
+      "by_rank": {
+        "city": 3,
+        "hamlet": 0,
+        "kingdom": 4,
+        "town": 2,
+        "village": 1
+      },
+      "desk_reach": 6,
+      "found_cost": {
+        "gold": 5
+      },
+      "min_gap": 128,
+      "name_max": 24,
+      "name_min": 3,
+      "radius": 64,
+      "value_per_infra": 0.1
     }
   },
   "shops": {
@@ -11245,6 +11676,25 @@ const TtlData = {
         "z": 41
       },
       {
+        "anchor": "own",
+        "cap": 3,
+        "discover": true,
+        "id": "laura_plaza",
+        "inn": [
+          0,
+          0,
+          0
+        ],
+        "kinds": [
+          "hunter",
+          "veteran_knight",
+          "merchant",
+          "bard",
+          "scout"
+        ],
+        "title": "the fountain plaza of Laura"
+      },
+      {
         "anchor": "world",
         "at": "wayfarers_camp",
         "cap": 2,
@@ -11618,6 +12068,37 @@ const TtlData = {
         "text": "The Free Guild's headquarters stands in Englassia, far to the west of Blumund.",
         "title": "The Road West",
         "to": "englassia_guild"
+      },
+      {
+        "giver": "",
+        "id": "road_to_laura",
+        "kind": "travel",
+        "radius": 32,
+        "text": "Laura, the capital of Eurazania, lies far to the south-east beneath the sacred massif. Its fountain plaza is where travellers meet.",
+        "title": "The Beast King's City",
+        "to": "laura_plaza"
+      },
+      {
+        "giver": "tempest_green",
+        "id": "mail_tempest_laura",
+        "kind": "deliver",
+        "parcel": "Sealed Letter of Tempest (to Laura)",
+        "repeat_hours": 168,
+        "text": "Tempest writes to the Beast Kingdom. Carry the letter to the fountain plaza of Laura; the city's clerks wait there.",
+        "title": "A Letter for the Beast Kingdom",
+        "to": "laura_plaza"
+      },
+      {
+        "at": "laura_plaza",
+        "giver": "laura_plaza",
+        "id": "laura_hides",
+        "items": {
+          "minecraft:leather": 16
+        },
+        "kind": "fetch",
+        "repeat_hours": 168,
+        "text": "The warriors of Laura wear out their training leathers faster than the tanners can make them. Bring sixteen hides to the plaza.",
+        "title": "Hides for the Warriors' Hall"
       },
       {
         "giver": "",
@@ -12085,6 +12566,14 @@ const TtlData = {
         {
           "kind": "news",
           "text": "{what}"
+        },
+        {
+          "kind": "request",
+          "text": "{place}: {what}"
+        },
+        {
+          "kind": "site",
+          "text": "{place}: {what}"
         }
       ]
     },

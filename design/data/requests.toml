@@ -1,0 +1,73 @@
+# Standing Requests (GD-T13a, world/build/GRAND_DESIGN.md §4b.2; script pack/kubejs/server_scripts/ttl/quests/requests.js,
+# commands quests/commands.js). One cadence, cap and payment layer (`TtlReq`) over request SOURCES:
+#   guild   the Free Guild's desk bounties and Fuze's contracts (economy.toml [[bounty]], economy/guild.js): listed, taken and
+#           handed in through TtlReq, numbers and rules UNCHANGED (their own pay, caps and points)
+#   city    shopkeepers' orders (this file): rolled each world_day from the market's wants and city bounties (EP2,
+#           market.toml), paid FROM THE MARKET COFFER, never more than it holds, booked as a transfer (no new faucet)
+#   nation  duties (Wave 5, GD-T13c) and standing orders (Wave 4, GD-T13b) register later through TtlReq.source()
+# Edit, then run `python tools/gen_data.py` (check_requests checks every key here).
+
+[cadence]
+step_order = 55                    # world_day step `requests` (after market_day 50, so today's wants are rolled)
+weekly_on = "monday"               # the weekly rows (market drives) roll on the first run of an ISO week (Monday, UTC)
+grace_hours = { daily = 24, weekly = 48 }   # Q10: a daily may be handed in until 24 h after its day, a weekly 48 h after its week
+
+[limits]
+held = { guild = 3, city = 2 }     # Q1: requests held at once (guild = economy.toml [guild] max_active, built)
+paid_per_day = { city = 2 }        # Q1: paid city completions a day across all markets; later ones pay reputation only
+weekly_coin_cap = { gold = 15 }    # Q2: coins one soul earns from TtlReq-paid requests a week; above it reputation only
+rep_per_faction_per_day = 3        # Q6: reputation from requests per faction per day
+no_repeat_days = 1                 # Q3/Q4: the same request (template + good, or template + destination) is not rolled on a
+                                   # board two days running (when the pool allows another)
+market_orders_full_pay = 6         # Q4: a soul's paid city orders per market per week at full pay; later ones pay x0.5
+late_order_mult = 0.5
+
+[city]
+orders_per_day = 2                 # daily orders per market (from the templates below, by weight)
+supply_bonus = 0.10                # supply: + this share of the order's value on completing the quota
+supply_divisor = 4                 # supply quota N = the want's daily cap / this, clamped to supply_n
+supply_n = [8, 32]
+parcel = { base = { bronze = 15 }, per_100_blocks = { bronze = 1 }, hours = 24 }   # straight-line distance (EP4's road graph later)
+drive = { quota = [64, 256], pool_pct = 0.10, pool_max = { gold = 5 }, share_cap = 0.25, p = 3 }
+order_p = 1                        # prosperity of the market + this per completed order (the drive gives drive.p)
+order_rep = 1                      # reputation with the market's faction per completed order (and drive share)
+
+# Templates. `kind`: supply (hand in N units of one of the market's wants of the day), parcel (carry a sealed parcel from
+# this market's keeper to a keeper of another market), cull (the market's city bounty while it is below [city_bounty] below:
+# taken and paid through the guild board, economy.toml funded_by), drive (weekly: one import good, a quota for all souls).
+# `cadence` daily | weekly, `weight` for the daily draw, `text` the board line ({market}, {good}, {n}, {dest}).
+[[template]]
+id = "city_supply"
+source = "city"
+kind = "supply"
+cadence = "daily"
+delegable = true
+weight = 3
+text = "{market} is short of {good}. Bring {n}."
+
+[[template]]
+id = "city_parcel"
+source = "city"
+kind = "parcel"
+cadence = "daily"
+delegable = true
+weight = 2
+text = "A sealed parcel from {market} for the market of {dest}."
+
+[[template]]
+id = "city_cull"
+source = "city"
+kind = "cull"
+cadence = "daily"
+delegable = false
+weight = 2
+text = "{market} pays for the roads made safe: {good}."
+
+[[template]]
+id = "city_drive"
+source = "city"
+kind = "drive"
+cadence = "weekly"
+delegable = false
+weight = 1
+text = "Market drive: {market} needs {n} {good} this week, from every soul together."

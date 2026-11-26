@@ -15,6 +15,15 @@ ttl spots mark place tempest_green
 ttl spots mark inn tempest_green
 ttl spots mark npc receptionist_tempest
 execute if entity @e[type=minecraft:marker,tag=ttl.spot.resident.goblin_3]
+# Laura (owner decision 26/11/2026): an own-world quest place (sidequests.toml anchor own), the fountain plaza and The Golden
+# Fang's taproom as its inn.
+execute in minecraft:overworld run forceload add 1321 1303 1326 1380
+@sleep 4
+ttl spots mark place laura_plaza
+ttl spots mark inn laura_plaza
+execute if entity @e[type=minecraft:marker,tag=ttl.spot.place.laura_plaza]
+execute if entity @e[type=minecraft:marker,tag=ttl.spot.inn.laura_plaza]
 ttl spots unmark
+execute in minecraft:overworld run forceload remove 1321 1303 1326 1380
 ttl spots unload
 execute in minecraft:overworld run forceload remove ${anchor:tempest.x-48} ${anchor:tempest.z-60} ${anchor:tempest.x+47} ${anchor:tempest.z+36}

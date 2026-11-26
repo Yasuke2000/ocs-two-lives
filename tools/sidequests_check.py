@@ -20,7 +20,7 @@ CANON_MAP = _OWN_WORLD_MAP if _OWN_WORLD_MAP.is_file() else ROOT / "pack" / "con
 ID = re.compile(r"^[a-z][a-z0-9_]*$")
 RES = re.compile(r"^[a-z0-9_.-]+:[a-z0-9_/.-]+$")
 STAGE = re.compile(r"^ttl(\.[a-z0-9_]+)+$")
-ANCHORS = ("tempest", "build", "build_at", "dwargon", "landmark", "world")
+ANCHORS = ("tempest", "build", "build_at", "dwargon", "landmark", "world", "own")
 KINDS = ("escort", "deliver", "travel", "fetch", "cull")
 ARMOR = ("", "leather", "chainmail", "iron")
 VARIANTS = {
@@ -183,8 +183,14 @@ def check_sidequests(sq: dict, data: dict) -> None:
         inn = p.get("inn")
         if inn is not None and not (isinstance(inn, list) and len(inn) == 3 and all(isinstance(v, int) for v in inn)):
             fail(f"{w}: inn is [x, y, z] in the place's own anchor")
-        if inn is not None and anchor not in ("tempest", "build", "dwargon"):
-            fail(f"{w}: an inn needs an anchor with blueprint offsets (tempest, build, dwargon)")
+        if inn is not None and anchor not in ("tempest", "build", "dwargon", "own"):
+            fail(f"{w}: an inn needs an anchor with blueprint offsets (tempest, build, dwargon) or anchor own")
+        if anchor == "own":
+            # Own world only: the spots are design/data/own/spots.toml's (gen_data check_own_spots checks they exist).
+            if any(k in p for k in ("x", "y", "z", "at", "build", "landmark", "radius")):
+                fail(f"{w}: anchor own takes no x/y/z, at, build, landmark or radius (the own-world spot is the position)")
+            if inn is not None and inn != [0, 0, 0]:
+                fail(f"{w}: anchor own marks its inn with inn = [0, 0, 0] (the spots.toml inn spot is the position)")
         if not isinstance(p.get("cap", 0), int) or not 0 <= p.get("cap", 0) <= 6:
             fail(f"{w}: cap must be 0-6")
         if p.get("cap", 0) > 0:
