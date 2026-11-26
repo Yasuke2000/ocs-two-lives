@@ -99,10 +99,13 @@ execute at TtlBotProbe run summon minecraft:husk ~-2 ~ ~ {Tags:["ttl.test.sub","
 @sleep 1
 ttl sub test TtlBotProbe baton entity ttl.test.target
 ttl sub expect TtlBotProbe behaviour first 3
+# The 5 s sweep loop waits meanwhile: it could hold the raw Aggressive to Protect before the read (seen in test all, 26/11).
+ttl sub test TtlBotProbe sweephold on
 ttl sub test TtlBotProbe raw first aggressive
 ttl sub expect TtlBotProbe behaviour first 2
 ttl sub test TtlBotProbe sweep
 ttl sub expect TtlBotProbe behaviour first 3
+ttl sub test TtlBotProbe sweephold off
 # The War Table opens (to the log).
 execute as TtlBotProbe run ttl sub table
 # Clean up.
@@ -112,6 +115,7 @@ kill @e[tag=ttl.test.sub]
 ttl naming test TtlBotProbe forget Testordo
 ttl sub test TtlBotProbe slots clear
 ttl sub test TtlBotProbe fast off
+ttl sub test TtlBotProbe sweephold off
 execute in minecraft:overworld run tp TtlBotProbe 0 151 -3000
 execute in minecraft:overworld run forceload remove ${anchor:tempest.x+200} ${anchor:tempest.z+200}
 ttl probe cleanup

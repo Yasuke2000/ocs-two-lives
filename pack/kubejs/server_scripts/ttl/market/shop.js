@@ -6,7 +6,7 @@
 // SINK, why `shop:<market>:<good>`), the item, and the menu reopens with fresh numbers. Chat commands cannot buy remotely.
 //
 // API: TtlShop.open(server, player, shopId) · TtlShop.buy(server, player, shopId, goodId) → {ok, error, price}
-//      TtlShop.price(server, player, shopId, goodId) → bronze · TtlShop.refusal(server, player, shopId, goodId) → reason | null
+//      TtlShop.price(server, player, shopId, goodId, arg) → bronze (arg: a service good's argument, for its priceMult) · TtlShop.refusal(server, player, shopId, goodId) → reason | null
 //      TtlShop.onClick(player, entity, hand) (story/cast.js: an entity tagged ttl.shop.<id> opens its shop)
 //      TtlShop.buy(server, player, shopId, goodId, arg): `arg` is a service good's argument (an intel report's nation key)
 // Extension points (EP1b Laplace, SO-I1 intel, EP2 markets), set at the top level of a later script:
@@ -262,7 +262,7 @@ const TtlShop = {
     return 1
   },
 
-  price(server, player, shopId, goodId) {
+  price(server, player, shopId, goodId, arg) {
     var shop = this.shop(shopId)
     var good = this.good(goodId)
     var market = this.market(shop.market)
@@ -290,6 +290,8 @@ const TtlShop = {
     }
     var mult = this.spec(market, good) * (1 + (0.4 * (100 - p)) / 100) * demand * band * tariff * event
     if (typeof TtlTribes !== 'undefined' && String(good.kind || '') === 'intel') mult *= TtlTribes.intelMult(server, player) // GD-T2: a tribe's scouts contract
+    var svc = good.kind && arg ? this.services[String(good.kind)] : null
+    if (svc && svc.priceMult) try { mult *= Number(svc.priceMult(server, player, good, arg)) || 1 } catch (e) { console.error(`[ttl] shop: service price of ${good.id} failed: ${e}`) } // GD-T12a: a report about a watched nation (intel_price)
     var clamp = s.clamp || [0.5, 3.0]
     mult = Math.max(Number(clamp[0]), Math.min(Number(clamp[1]), mult))
     return Math.max(1, Math.round(base * this.rareMult(shop, good) * mult))
@@ -353,7 +355,7 @@ const TtlShop = {
     var why = this.refusal(server, player, shopId, goodId, arg)
     if (why) return { ok: false, error: why }
     if (!this.near(server, player, shopId)) return { ok: false, error: `You must stand by the ${shop.title} to buy.` }
-    var price = this.price(server, player, shopId, goodId)
+    var price = this.price(server, player, shopId, goodId, arg)
     if (!TtlEcon.canPay(player, price)) return { ok: false, error: `You cannot pay ${TtlEcon.text(price)}.` }
     if (!TtlEcon.charge(server, player, price, `shop:${shop.market}:${good.id}`)) return { ok: false, error: `You cannot pay ${TtlEcon.text(price)}.` }
     if (good.kind) {

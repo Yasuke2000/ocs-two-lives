@@ -9,7 +9,8 @@
 #   when    the state that must hold (world/rumours.js computes it): nation_unrest (a nation owes upkeep) · nation_rich (a
 #           treasury of at least [settings] rich_bronze) · nation_new (a charter younger than 7 days) · war (a nation war
 #           is declared or active) · event (a world event is active) · tide_dark · tide_light · arrival (a soul was reborn
-#           this Hall of Souls week) · always
+#           this Hall of Souls week) · nation_watched (a nation on tier 2-3 of the World's Notice, GD-T12a) · nation_feared
+#           (tier 4+) · always
 #   weight  relative chance among the rumours whose `when` holds
 #   texts   one is picked; slots: {region} (a canon region name), {dir} (north, east, south or west of the forest),
 #           {event} (an active world event's label), {place} (one of [settings] places)
@@ -20,6 +21,24 @@ per_day_max = 3
 ring = 40                     # rumours kept (server persistentData ttl.rumours)
 rich_bronze = 2000            # nation_rich: a treasury of at least 20 gold
 places = ["Blumund", "Dwargo", "Englassia", "the Blumund road", "the Wayfarer's camp", "the dwarf village"]
+
+[[rumour]]
+id = "watched"
+when = "nation_watched"
+weight = 3
+texts = [
+  "The Free Guild has opened a file on a young nation near {region}. Its clerks ask travellers what they saw there.",
+  "Adventurers in {place} say a guild clerk pays for news of the banners to the {dir}.",
+]
+
+[[rumour]]
+id = "feared"
+when = "nation_feared"
+weight = 4
+texts = [
+  "In {place} they speak of the power near {region} as one would of a calamity.",
+  "Merchants in {place} talk of envoys riding toward {region}; some say kings are worried.",
+]
 
 [[rumour]]
 id = "unrest"

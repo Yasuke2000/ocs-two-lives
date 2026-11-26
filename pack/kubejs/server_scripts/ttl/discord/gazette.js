@@ -1,8 +1,8 @@
 // priority: 87
 // The Sunday gazette (SO-E2, SOCIETY_RESEARCH E2): once a week, with the Hall of Souls recap (discord.toml [timing]
 // recap_weekday/recap_hour, called from discord/hall.js checkRecap), one post on #world-news: per nation the treasury and
-// its change since the last gazette, upkeep owed and the unpaid stage, wars, new charters, and one line of mint and burn
-// (TtlEcon). Nations are named (they are public); souls are not. Discord is a news feed only (ER8).
+// its change since the last gazette, upkeep owed and the unpaid stage, wars, new charters, one line of mint and burn
+// (TtlEcon), and the nations on the World's Notice (GD-T12a: tier names only, G14). Nations are named (they are public); souls are not. Discord is a news feed only (ER8).
 // Server persistentData `ttl.gazette` (JSON {date, at, nations: {key: {t, v}}}): the last post and the snapshot it compared.
 // Ops: /ttl gazette preview (to the log and chat) · /ttl gazette now (post now, a new snapshot)
 const TtlGazette = {
@@ -69,6 +69,7 @@ const TtlGazette = {
       console.warn(`[ttl] gazette: coin line skipped: ${e}`)
     }
     if (typeof TtlMarket !== 'undefined') try { TtlMarket.gazetteLines(server).forEach(l => lines.push(l)) } catch (e) { console.warn(`[ttl] gazette: market section skipped: ${e}`) } // EP2
+    if (typeof TtlNotice !== 'undefined') try { var nt = TtlNotice.gazette(server); if (nt.length) lines.push(`**The World's Notice:** ${nt.map(t => t.replace(/([\\*_~|>`])/g, '\\$1')).join(' · ')}`) } catch (e) { console.warn(`[ttl] gazette: notice line skipped: ${e}`) } // GD-T12a (G14: tier names only)
     return lines.join('\n')
   },
 

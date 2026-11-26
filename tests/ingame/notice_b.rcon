@@ -1,0 +1,29 @@
+# The Notice ladder, restart pair part B (run after notice_a.rcon and a server restart, or a /reload): the record of
+# TtlBotNtcRNation survived (tier 2, heat 6, score 31, the Hazard pin, the west shifted warm for 30 days); one more step
+# lowers the heat by 2 (score 29) and keeps tier 2. Then everything is removed.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotNtcR
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotNtcR life2
+execute in minecraft:overworld run tp TtlBotNtcR 6 150 -2994
+ttl notice expect TtlBotNtcR tier 2
+ttl notice expect TtlBotNtcR heat 6
+ttl notice expect TtlBotNtcR score 31
+ttl notice expect TtlBotNtcR part cls 25
+ttl notice expect TtlBotNtcR stance west warm
+ttl notice expect TtlBotNtcR rule tariff_step west -1
+ttl notice test TtlBotNtcR step
+ttl notice expect TtlBotNtcR tier 2
+ttl notice expect TtlBotNtcR heat 4
+ttl notice expect TtlBotNtcR score 29
+ttl notice test TtlBotNtcR reset
+ttl rep set TtlBotNtcR blumund 0
+ttl rep set TtlBotNtcR falmuth 0
+ttl nation test TtlBotNtcR drop
+ttl nation test TtlBotProbe leaveparty
+ttl nation test TtlBotNtcR leaveparty
+ttl probe cleanup
+ttlbot remove TtlBotNtcR
+ttlbot remove TtlBotProbe

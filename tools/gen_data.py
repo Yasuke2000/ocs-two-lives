@@ -2598,7 +2598,7 @@ def check_away(away: dict, story: dict | None) -> None:
             raise SystemExit(f"story.toml: [report] groups must label {sorted(AWAY_GROUPS)}")
 
 
-RUMOUR_WHEN = {"nation_unrest", "nation_rich", "nation_new", "war", "event", "tide_dark", "tide_light", "arrival", "always", "market_dear", "market_golden", "famine"}
+RUMOUR_WHEN = {"nation_unrest", "nation_rich", "nation_new", "nation_watched", "nation_feared", "war", "event", "tide_dark", "tide_light", "arrival", "always", "market_dear", "market_golden", "famine"}
 RUMOUR_SLOTS = {"region", "dir", "event", "place", "market"}
 
 
@@ -4195,6 +4195,183 @@ def check_contract(mk: dict, st: dict, data: dict) -> None:
         raise SystemExit(f"{w}: away.toml [groups] needs the ledger kind pact")
 
 
+NOTICE_WATCHERS = {"guild", "west", "church", "dwargon", "lords"}
+NOTICE_HEAT = {"war_declared", "war_unprovoked", "war_won", "oathbreaker", "calamity_kill", "caravan_raided", "covert_exposed",
+               "rank_up", "endow", "festival"}
+NOTICE_RULES = {"intel_price", "rumour_weight", "survey_jobs", "envoys", "tariff_step", "church_mood", "raid_weight", "guild_desk",
+                "export_slots", "court_pact", "tribute", "examiner", "challenge", "fealty", "sanction", "summons", "hero_eye"}
+NOTICE_FUTURE_MARKETS = {"marris"}  # named by the design, not a market yet (EP7)
+
+
+def check_notice(nt: dict, data: dict) -> None:
+    """design/data/notice.toml (notice/notice.js, GD-T12a, GRAND_DESIGN §4b.1): every knob by name and every id known."""
+    w = "notice.toml"
+    sc = nt.get("score", {})
+    battle_cls = {str(c[1]).lower() for c in data.get("battle", {}).get("might", {}).get("classes", [])}
+    battle_cls.add(str(data.get("battle", {}).get("might", {}).get("class_top", "Calamity")).lower())
+    if set(sc.get("class", {})) != battle_cls or not all(is_int(v) and 0 <= v <= 100 for v in sc["class"].values()):
+        raise SystemExit(f"{w}: [score] class needs every battle.toml [might] class ({sorted(battle_cls)}) = 0-100")
+    ranks = {str(r["id"]) for r in data.get("nations", {}).get("rank", [])}
+    if set(sc.get("rank", {})) != ranks or not all(is_int(v) and v >= 0 for v in sc["rank"].values()):
+        raise SystemExit(f"{w}: [score] rank needs every nations.toml rank ({sorted(ranks)}) = an integer >= 0")
+    st = sc.get("standing", {})
+    if set(st) != {"recognised", "ruled", "ruled_max", "warden"} or not all(is_int(v) and v >= 0 for v in st.values()):
+        raise SystemExit(f"{w}: [score] standing = {{ recognised, ruled, ruled_max, warden }} (integers >= 0)")
+    for k in ("heat_max", "heat_decay", "heat_decay_envoy"):
+        if not is_int(sc.get(k)) or sc[k] < 0:
+            raise SystemExit(f"{w}: [score] {k} must be an integer >= 0")
+    milestones = {str(m.get("id")) for m in data.get("world", {}).get("milestone", [])}
+    tr = nt.get("tiers", {})
+    b = tr.get("bands", {})
+    order = ["rumoured", "watched", "reckoned", "calamity", "disaster"]
+    if set(b) != set(order) or not all(is_int(b[k]) for k in order) or [b[k] for k in order] != sorted(b[k] for k in order) or b["rumoured"] < 1:
+        raise SystemExit(f"{w}: [tiers] bands = {{ {', '.join(order)} }}, rising integers >= 1")
+    if not (isinstance(tr.get("names"), list) and len(tr["names"]) == 6 and all(str(n).strip() for n in tr["names"])):
+        raise SystemExit(f"{w}: [tiers] names: six tier names (0-5)")
+    if not (isinstance(tr.get("news"), list) and len(tr["news"]) == 6 and all("{nation}" in str(n) for n in tr["news"])):
+        raise SystemExit(f"{w}: [tiers] news: six lines, each with {{nation}}")
+    if "{nation}" not in str(tr.get("news_fall", "")):
+        raise SystemExit(f"{w}: [tiers] news_fall needs {{nation}}")
+    for k in ("fall_days", "grace_days"):
+        if not is_int(tr.get(k)) or tr[k] < 0:
+            raise SystemExit(f"{w}: [tiers] {k} must be an integer >= 0")
+    if not is_int(tr.get("max_tier")) or not 0 <= tr["max_tier"] <= 5:
+        raise SystemExit(f"{w}: [tiers] max_tier 0-5")
+    if tr.get("tier5_milestone") not in milestones:
+        raise SystemExit(f"{w}: [tiers] tier5_milestone must be a world.toml milestone")
+    lim = nt.get("limits", {})
+    for k in ("cooldown_days", "week_max", "queue_days", "answer_days", "dark_stance_days", "history"):
+        if not is_int(lim.get(k)) or lim[k] < 1:
+            raise SystemExit(f"{w}: [limits] {k} must be an integer >= 1")
+    lev = nt.get("levers", {})
+    if not (is_int(lev.get("calm_ward")) and lev["calm_ward"] <= 0 and is_int(lev.get("calm_days")) and lev["calm_days"] >= 1):
+        raise SystemExit(f"{w}: [levers] calm_ward <= 0 and calm_days >= 1")
+    factions = {str(f.get("id")) for f in data.get("factions", {}).get("faction", [])}
+    granks = {str(r.get("id")) for r in data.get("economy", {}).get("rank", [])}
+    seen = set()
+    for x in nt.get("watcher", []):
+        wid = x.get("id")
+        ww = f"{w}: [[watcher]] {wid!r}"
+        if wid not in NOTICE_WATCHERS or wid in seen:
+            raise SystemExit(f"{ww}: one row each for {sorted(NOTICE_WATCHERS)}")
+        seen.add(wid)
+        if not x.get("factions") or any(f not in factions for f in x["factions"]) or not str(x.get("title", "")).strip():
+            raise SystemExit(f"{ww}: factions are factions.toml ids; a title")
+        if not is_int(x.get("from_tier")) or not 0 <= x["from_tier"] <= 5:
+            raise SystemExit(f"{ww}: from_tier 0-5")
+        sp = x.get("special")
+        if sp not in (None, "guild_rank", "monsters", "neutral"):
+            raise SystemExit(f"{ww}: special is guild_rank, monsters or neutral")
+        if sp == "guild_rank" and x.get("guild_rank") not in granks:
+            raise SystemExit(f"{ww}: guild_rank is an economy.toml rank")
+        if sp == "monsters" and x.get("milestone", "") not in milestones | {""}:
+            raise SystemExit(f"{ww}: milestone is a world.toml milestone or \"\"")
+    if seen != NOTICE_WATCHERS:
+        raise SystemExit(f"{w}: [[watcher]] rows for {sorted(NOTICE_WATCHERS - seen)} are missing")
+    hk = set()
+    for h in nt.get("heat", []):
+        k = h.get("kind")
+        if k not in NOTICE_HEAT or k in hk:
+            raise SystemExit(f"{w}: [[heat]] kind {k!r} must be one of {sorted(NOTICE_HEAT)}, once")
+        hk.add(k)
+        if not is_int(h.get("n")) or not isinstance(h.get("dark"), bool) or ("week_max" in h and not (is_int(h["week_max"]) and h["week_max"] >= 1)):
+            raise SystemExit(f"{w}: [[heat]] {k}: n (integer), dark (bool), week_max (integer >= 1, optional)")
+    if hk != NOTICE_HEAT:
+        raise SystemExit(f"{w}: [[heat]] rows for {sorted(NOTICE_HEAT - hk)} are missing")
+    markets = {str(m["id"]) for m in data.get("market", {}).get("market", []) if not m.get("roving")}
+    pairs = set()
+    for r in nt.get("rule", []):
+        k = r.get("key")
+        rw = f"{w}: [[rule]] {k!r} ({r.get('watcher')})"
+        if k not in NOTICE_RULES or (k, r.get("watcher")) in pairs:
+            raise SystemExit(f"{rw}: key one of {sorted(NOTICE_RULES)}, once per watcher")
+        pairs.add((k, r.get("watcher")))
+        if r.get("watcher") not in NOTICE_WATCHERS | {"all"}:
+            raise SystemExit(f"{rw}: watcher is a [[watcher]] id or all")
+        if "stance_of" in r and (r["watcher"] != "all" or r["stance_of"] not in NOTICE_WATCHERS):
+            raise SystemExit(f"{rw}: stance_of (a watcher) only on watcher = all")
+        t = r.get("tier")
+        if not is_int(t) or not 1 <= t <= 5:
+            raise SystemExit(f"{rw}: tier 1-5")
+        if "wary" not in r and "wary" not in r.get("off", []):
+            raise SystemExit(f"{rw}: needs wary (the default column) unless off lists it")
+        for s in ("cold", "wary", "warm"):
+            if s in r and not (isinstance(r[s], list) and len(r[s]) == 6 - t and all(is_num(v) for v in r[s])):
+                raise SystemExit(f"{rw}: {s} must list {6 - t} numbers (tiers {t}-5)")
+        if any(s not in ("cold", "wary", "warm") for s in r.get("off", [])):
+            raise SystemExit(f"{rw}: off lists stances (cold, wary, warm)")
+        if not is_num(r.get("idle")):
+            raise SystemExit(f"{rw}: idle (the value that changes nothing) is a number")
+        if not str(r.get("text", "")).strip() or any(s not in ("cold", "wary", "warm") for s in r.get("texts", {})):
+            raise SystemExit(f"{rw}: a text; texts keys are stances")
+        if any(m not in markets | NOTICE_FUTURE_MARKETS for m in r.get("markets", [])):
+            raise SystemExit(f"{rw}: markets are market.toml canon markets")
+        for kk in ("embargo_from", "embargo_days"):
+            if kk in r and not (is_int(r[kk]) and r[kk] >= 1):
+                raise SystemExit(f"{rw}: {kk} must be an integer >= 1")
+        if "milestone" in r and r["milestone"] not in milestones:
+            raise SystemExit(f"{rw}: milestone is a world.toml milestone")
+        if "wave" in r and r["wave"] not in (5, 6):
+            raise SystemExit(f"{rw}: wave is 5 or 6")
+    for k in ("intel_price", "rumour_weight", "tariff_step", "church_mood", "export_slots"):
+        if not any(r.get("key") == k for r in nt.get("rule", [])):
+            raise SystemExit(f"{w}: [[rule]] {k} is read by the scripts and must exist")
+    tb = nt.get("tribute", {})
+    coins = data.get("economy", {}).get("coins", {}).get("chain", [])
+    if not isinstance(tb.get("enabled"), bool) or not (is_num(tb.get("treasury_pct")) and 0 <= tb["treasury_pct"] <= 1):
+        raise SystemExit(f"{w}: [tribute] enabled (bool) and treasury_pct 0-1")
+    for k in ("gold_per_tier", "weeks", "every_days"):
+        if not is_int(tb.get(k)) or tb[k] < 1:
+            raise SystemExit(f"{w}: [tribute] {k} must be an integer >= 1")
+    coin_table(f"{w} [tribute] floor", tb.get("floor"), coins)
+    if "notice" not in data.get("away", {}).get("groups", {}):
+        raise SystemExit(f"{w}: away.toml [groups] needs the ledger kind notice")
+
+
+DUTY_IDS = ["feed", "supply_site", "fill_need", "ward", "garrison", "bill", "tribe", "shipment", "envoy"]
+
+
+def check_duties(req: dict, data: dict) -> None:
+    """requests.toml [nation] [[duty]] (nations/duties.js, GD-T13c, GRAND_DESIGN §4b.2)."""
+    w = "requests.toml [nation]"
+    n = req.get("nation")
+    if not isinstance(n, dict):
+        raise SystemExit(f"{w} missing")
+    for k in ("duties_per_day", "seen_days", "step_order"):
+        if not is_int(n.get(k)) or n[k] < 1:
+            raise SystemExit(f"{w}: {k} must be an integer >= 1")
+    if not 0 < n["step_order"] < 100:
+        raise SystemExit(f"{w}: step_order 1-99")
+    if not (is_num(n.get("stipend_cap_pct")) and 0 < n["stipend_cap_pct"] <= 1):
+        raise SystemExit(f"{w}: stipend_cap_pct 0-1")
+    for k in ("feed_open_days", "feed_done_days"):
+        if not is_num(n.get(k)) or n[k] < 0:
+            raise SystemExit(f"{w}: {k} must be a number >= 0")
+    if n["feed_done_days"] < n["feed_open_days"]:
+        raise SystemExit(f"{w}: feed_done_days >= feed_open_days")
+    titles = n.get("titles", [])
+    if not titles or not all(isinstance(t, dict) and is_int(t.get("at")) and t["at"] >= 1 and re.fullmatch(r"[a-z0-9_]+", str(t.get("id", ""))) and str(t.get("title", "")).strip() for t in titles):
+        raise SystemExit(f"{w}: titles = [{{ at = n, id = \"..\", title = \"..\" }}, ...]")
+    if not is_int(n.get("bill_per")) or n["bill_per"] < 1 or not is_int(n.get("ward_weekday")) or not 0 <= n["ward_weekday"] <= 6:
+        raise SystemExit(f"{w}: bill_per >= 1 bronze, ward_weekday 0-6 (0 = Sunday, UTC)")
+    held = req.get("limits", {}).get("held", {})
+    if not is_int(held.get("nation")) or held["nation"] < 1:
+        raise SystemExit("requests.toml: [limits] held needs nation (duties held at once per soul)")
+    ids = [d.get("id") for d in req.get("duty", [])]
+    if ids != DUTY_IDS:
+        raise SystemExit(f"requests.toml: [[duty]] rows in urgency order {DUTY_IDS} (got {ids})")
+    for d in req.get("duty", []):
+        dw = f"requests.toml [[duty]] {d['id']}"
+        if not is_int(d.get("service")) or d["service"] < 1 or not isinstance(d.get("delegable"), bool):
+            raise SystemExit(f"{dw}: service (integer >= 1) and delegable (bool)")
+        if not str(d.get("title", "")).strip() or not str(d.get("text", "")).strip():
+            raise SystemExit(f"{dw}: title and text")
+        if "owner_only" in d and not isinstance(d["owner_only"], bool):
+            raise SystemExit(f"{dw}: owner_only is a bool")
+    if not any(o.get("type") == "duties" and o.get("enabled", True) is not False for o in data.get("nations", {}).get("objective", [])):
+        raise SystemExit("nations.toml: the [[objective]] of type duties must be enabled (GD-T13c)")
+
+
 def check_own_spots(own: dict, data: dict) -> dict:
     """design/data/own/spots.toml -> TtlData.own_spots {sites: [...]}: every spot checked, feet y and yaw written."""
     where = "own/spots.toml"
@@ -4401,6 +4578,11 @@ def render() -> dict[Path, str]:
         check_mandate(data["mandate"], data)
     if "market" in data and "settle" in data:
         check_contract(data["market"], data["settle"], data)
+    # Wave 5c
+    if "notice" in data:
+        check_notice(data["notice"], data)
+    if "requests" in data:
+        check_duties(data["requests"], data)
 
 
     if "arenas" in data:

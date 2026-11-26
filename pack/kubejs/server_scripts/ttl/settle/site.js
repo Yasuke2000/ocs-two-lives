@@ -579,6 +579,18 @@ const TtlSite = {
 
   // ---- display ---------------------------------------------------------------------------------------------------------
 
+  // GD-T13c duty `supply_site`: has the Site Chest of a stalled site the materials of its next layer now?
+  supplied(server, key, n) {
+    var loc = this.locate(server, key, n)
+    if (!loc || loc.site.done || loc.site.cancelled) return true
+    var site = loc.site
+    var civ = this.civic(this.tpl(site.tpl))
+    var be = this.chestOf(server.getLevel(TtlLife.OVERWORLD), site)
+    if (!civ || !be) return false
+    var idx = Number(site.layer) + Number(site.owed || 0)
+    return idx >= civ.need.length || this.missing(this.counts(be), civ.need[idx] || {}).length === 0
+  },
+
   lines(server, key) {
     var out = []
     var self = this
@@ -846,3 +858,16 @@ ServerEvents.commandRegistry(event => {
         .then(Commands.literal('test').requires(ops).then(Commands.argument('args', Arguments.GREEDY_STRING.create(event)).executes(logged(test))))
         .then(Commands.literal('expect').requires(ops).then(Commands.argument('args', Arguments.GREEDY_STRING.create(event)).executes(logged(expect)))))))
 })
+
+// GD-T13c (nations/duties.js): this package owns the duty `supply_site`: an open site stalled for materials, done when its Site
+// Chest holds the next layer's materials.
+if (typeof TtlDuties !== 'undefined') {
+  TtlDuties.trigger('supply_site', {
+    open: (server, key) => {
+      var out = []
+      TtlSettle.of(server, key).forEach(s => TtlSite.open(s).forEach(x => { if (/^needs /.test(String(x.stall || ''))) out.push({ ref: String(x.n), what: `site #${x.n} (${(TtlSite.tpl(x.tpl) || { title: x.tpl }).title}) ${x.stall}` }) }))
+      return out
+    },
+    done: (server, key, row) => TtlSite.supplied(server, key, Number(row.ref))
+  })
+}

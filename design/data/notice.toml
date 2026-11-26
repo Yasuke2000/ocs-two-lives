@@ -1,0 +1,344 @@
+# The Notice ladder (GD-T12a, world/build/GRAND_DESIGN.md §4b.1 T12; scripts pack/kubejs/server_scripts/ttl/notice/notice.js
+# and notice/commands.js). A player nation's NOTICE (0-100) puts it on one of six tiers; each tier switches rules on for
+# five canon WATCHERS, and each watcher's STANCE (cold / wary / warm) decides whether a rule helps or hurts.
+#   score   = clamp(class + rank + standing + heat, 0, 100), recomputed at once on every heat event and class change
+#   tier    rises on the next world_day (step `notice`, order 65, after `might` 62); falls only after [tiers] fall_days runs
+#           in a row under its band; a nation younger than grace_days is held at tier 1 or below (NG2); tier 5 waits for
+#           tier5_milestone (§6 G17). Solo souls have no Notice (G22)
+#   stance  by the nation OWNER's band with the watcher's factions (Friendly or better with all = warm, Unfriendly or worse
+#           with any = cold, else wary); one step colder for [limits] dark_stance_days after a dark heat event; one step
+#           warmer while an envoy answer's shift runs (GD-T12b, Wave 6)
+# Wave 5 builds the score, tiers, stances and the passive rules; envoys, pacts, tribute and forces are Wave 6 (GD-T12b).
+# Every number here is a knob. Edit, then run `python tools/gen_data.py` (check_notice checks every key).
+
+[score]
+class = { minor = 0, hazard = 25, calamity = 65 }          # T7's Might class (battle/might.js)
+rank = { hamlet = 0, village = 3, town = 6, city = 10, kingdom = 14 }
+standing = { recognised = 4, ruled = 4, ruled_max = 8, warden = 2 }   # SO-P2, a ruled canon throne each, a Forest Mandate ward
+heat_max = 30
+heat_decay = 2                    # heat lost per world_day
+heat_decay_envoy = 3              # ... while the nation's Envoy office counts (SO-S1)
+
+[tiers]
+bands = { rumoured = 10, watched = 25, reckoned = 45, calamity = 65, disaster = 85 }
+names = ["Unremarked", "Rumoured", "Watched", "Reckoned with", "Calamity-rated", "Disaster-rated"]
+fall_days = 3
+grace_days = 14
+max_tier = 4                       # 5 opens with the milestone below (§6 G17)
+tier5_milestone = "first_demon_lord"
+# #world-news when a tier rises ({nation} = the nation's name; G14: the tier name only), and when it falls.
+news = ["{nation} slips from the world's notice.", "Rumours begin to speak of {nation}.", "The Free Guild opens a file on {nation}.",
+  "The world now reckons with {nation}.", "{nation} is rated a calamity.", "{nation} is rated a disaster."]
+news_fall = "The world's notice of {nation} cools: {tier}."
+
+[limits]
+cooldown_days = 3                  # NG3 (Wave 6): one reaction event per nation per 3 days ...
+week_max = 2                       # ... and two a week; the rest queue
+queue_days = 14                    # a queued event expires after this
+answer_days = 7                    # an envoy's choice waits this long
+dark_stance_days = 14              # every watcher one step colder after a dark heat event
+history = 20                       # heat events and tier changes kept per nation
+
+# Ways down that need no envoy (§4b.1 "Ways down"): a ward of the Forest Mandate kept Calm `calm_days` (GD-T6) lowers heat once
+# a week. The credit, the feast host and the envoy answers come with GD-T12b.
+[levers]
+calm_ward = -3
+calm_days = 7
+
+# The watchers. `factions` are read for the stance (factions.toml ids); `from_tier` is the first tier at which the watcher acts;
+# `special`: guild_rank (warm also while a member holds guild rank `guild_rank` or better), monsters (at best wary while half or
+# more of the members are monster races or any member has the Church's Sense, until `milestone`), neutral (never moves a tariff
+# and never embargoes: Dwargon, NG6).
+[[watcher]]
+id = "guild"
+title = "the Free Guild"
+factions = ["blumund"]
+from_tier = 1
+special = "guild_rank"
+guild_rank = "C"
+
+[[watcher]]
+id = "west"
+title = "the western nations"
+factions = ["blumund", "falmuth"]
+from_tier = 2
+
+[[watcher]]
+id = "church"
+title = "the Western Holy Church"
+factions = ["holy_church"]
+from_tier = 2
+special = "monsters"
+milestone = ""                     # the C13 milestone (two Saints build a church in Tempest) does not exist yet: the cap holds
+
+[[watcher]]
+id = "dwargon"
+title = "the Armed Nation of Dwargon"
+factions = ["dwargon"]
+from_tier = 2
+special = "neutral"
+
+[[watcher]]
+id = "lords"
+title = "the Demon Lords"
+factions = ["eurazania"]
+from_tier = 3
+
+# Heat events: TtlNotice.heat(server, nationKey, kind). `dark` ones count for the embargo and the cold stance; `week_max` caps how
+# often a kind counts in one economy week.
+[[heat]]
+kind = "war_declared"              # with a casus belli (SO-P4, nations/war.js)
+n = 6
+dark = false
+
+[[heat]]
+kind = "war_unprovoked"            # no casus belli
+n = 12
+dark = true
+
+[[heat]]
+kind = "war_won"
+n = 6
+dark = false
+
+[[heat]]
+kind = "oathbreaker"               # a treaty broken (SO-P1, nations/treaties.js)
+n = 10
+dark = true
+
+[[heat]]
+kind = "calamity_kill"             # a Special A boss or a calamity ended with the nation's contribution (hook: bosses, SO-W4)
+n = 5
+dark = false
+
+[[heat]]
+kind = "caravan_raided"            # a member raided a caravan (hook: market/caravan.js)
+n = 5
+dark = true
+
+[[heat]]
+kind = "covert_exposed"            # SO-I4, only if built
+n = 8
+dark = true
+
+[[heat]]
+kind = "rank_up"                   # the nation grew a rank (seen by the notice step)
+n = 3
+dark = false
+
+[[heat]]
+kind = "endow"                     # an Endow naming (hook: subs/naming.js)
+n = 1
+dark = false
+week_max = 3
+
+[[heat]]
+kind = "festival"                  # a festival with guests (seen by the notice step in ttl.feasts)
+n = 2
+dark = false
+
+# The rule table (§4b.1). TtlNotice.rule(server, nationKey, key[, watcher]) gives the value for the nation's tier and that
+# watcher's stance, or null. Arrays run from `tier` up to tier 5 (index 0 = `tier`). A stance without an array uses `wary`
+# (the design's "="); `off` lists stances for which the rule does not exist (the design's "—"). `idle` = the value that
+# changes nothing (not listed among the rules in force). `watcher = "all"` rules read `stance_of` (or are the same for every
+# stance). `text` is the line in `/ttl notice` and the tier line ({v} = the value); `texts` overrides it per stance.
+# `wave = 6`: the rule is data now and acts once GD-T12b (watchers act) is built.
+[[rule]]
+key = "intel_price"
+watcher = "guild"
+tier = 1
+wary = [0.75, 0.5, 0.5, 0.5, 0.5]
+idle = 1
+text = "intelligence reports about you cost x{v}; the cheapest one lists your class, rank and members"
+
+[[rule]]
+key = "rumour_weight"
+watcher = "all"
+tier = 1
+wary = [1.5, 2, 3, 4, 4]
+idle = 1
+text = "the rumour mill talks of you x{v} as often"
+
+[[rule]]
+key = "survey_jobs"
+watcher = "guild"
+tier = 1
+cold = [2, 3, 3, 4, 4]
+wary = [1, 2, 2, 3, 3]
+warm = [1, 1, 1, 1, 1]
+idle = 0
+wave = 6
+text = "the guild posts {v} survey job(s) a week near your borders"
+
+[[rule]]
+key = "envoys"
+watcher = "all"
+tier = 2
+wary = [0.5, 1, 2, 2]
+idle = 0
+wave = 6
+text = "watchers send envoys ({v} a week)"
+
+[[rule]]
+key = "tariff_step"
+watcher = "west"
+tier = 2
+cold = [1, 1, 1, 1]
+wary = [0, 0, 1, 1]
+warm = [-1, -1, -9, -9]            # -9 = favoured trade (tariff 0)
+idle = 0
+markets = ["blumund", "marris"]
+embargo_from = 4                   # cold, from this tier: refused at `markets` for embargo_days after each dark heat event (G16)
+embargo_days = 7
+text = "tariffs at Blumund and Marris move {v} step(s)"
+texts = { warm = "tariffs at Blumund and Marris move {v} step(s) in your favour (-9: favoured trade)" }
+
+[[rule]]
+key = "church_mood"
+watcher = "church"
+tier = 2
+cold = [-1, -1, -2, -2]
+wary = [0, 0, -1, -1]
+warm = [0, 0, 0, 0]
+idle = 0
+mood = true                        # TtlNotice.mood: bands for the watcher's factions (rep/rep.js shopOpen, guardsHostile)
+text = "the Church treats your members {v} band(s) worse"
+
+[[rule]]
+key = "raid_weight"
+watcher = "all"
+stance_of = "guild"                # the guild's patrols keep the roads
+tier = 2
+cold = [1.1, 1.2, 1.35, 1.6]
+wary = [1.0, 1.1, 1.25, 1.5]
+warm = [0.9, 1.0, 1.15, 1.4]
+idle = 1
+wave = 6
+text = "raids find your settlements x{v} as often"
+
+[[rule]]
+key = "guild_desk"
+watcher = "guild"
+tier = 2
+warm = [1, 2, 3, 3]
+off = ["cold", "wary"]
+idle = 0
+wave = 6
+text = "a guild board may post {v} nation duty(ies) a day for other souls"
+
+[[rule]]
+key = "export_slots"
+watcher = "west"
+tier = 3
+cold = [-1, -1, -1]                # no new export contract with that watcher's markets; running ones stay
+warm = [1, 1, 1]                   # +1 contract slot, reliability +1 more a week
+off = ["wary"]
+idle = 0
+text = "export contracts with the western markets: {v}"
+texts = { cold = "no new export contracts with the western markets", warm = "+{v} export contract slot with the western markets" }
+
+[[rule]]
+key = "export_slots"
+watcher = "dwargon"
+tier = 3
+cold = [-1, -1, -1]
+warm = [1, 1, 1]
+off = ["wary"]
+idle = 0
+text = "export contracts with Dwargo: {v}"
+texts = { cold = "no new export contracts with Dwargo", warm = "+{v} export contract slot with Dwargo" }
+
+[[rule]]
+key = "court_pact"
+watcher = "all"
+tier = 3
+warm = [1, 1, 1]
+off = ["cold", "wary"]
+idle = 0
+wave = 6
+text = "a warm watcher's envoy may offer a court pact"
+
+[[rule]]
+key = "tribute"
+watcher = "west"
+tier = 3
+cold = [1, 1, 1]
+off = ["wary", "warm"]
+idle = 0
+wave = 6
+text = "Falmuth may demand tribute"
+
+[[rule]]
+key = "examiner"
+watcher = "church"
+tier = 3
+cold = [1, 1, 1]
+wary = [0, 1, 1]
+off = ["warm"]
+idle = 0
+wave = 6
+text = "a Temple Knight examiner may come"
+
+[[rule]]
+key = "challenge"
+watcher = "guild"
+tier = 3
+cold = [1, 2, 2]
+wary = [0, 1, 1]
+warm = [0, 0, 0]
+idle = 0
+wave = 6
+text = "the guild sends {v} challenger party(ies) a week against your garrison"
+
+[[rule]]
+key = "fealty"
+watcher = "lords"
+tier = 4
+cold = [14, 14]
+wary = [28, 28]
+warm = [0, 0]
+idle = 0
+wave = 6
+text = "a majin envoy may demand fealty (every {v} days at most)"
+
+[[rule]]
+key = "sanction"
+watcher = "west"
+tier = 4
+cold = [1, 1]
+warm = [1, 1]
+off = ["wary"]
+idle = 0
+wave = 6
+text = "the council may sanction you"
+texts = { warm = "you may ask the council for a hearing once a month" }
+
+[[rule]]
+key = "summons"
+watcher = "all"
+tier = 5
+wary = [1]
+idle = 0
+wave = 6
+text = "your owner is summoned to the council"
+
+[[rule]]
+key = "hero_eye"
+watcher = "church"
+tier = 5
+cold = [1]
+off = ["wary", "warm"]
+idle = 0
+wave = 6
+milestone = "first_true_hero"
+text = "a Church champion demands a duel"
+
+# Tribute (G15; GD-T12b, Wave 6 acts on it): a cold `west` asks a tier 3+ nation for coins into the Marris coffer.
+[tribute]
+enabled = true
+treasury_pct = 0.05
+gold_per_tier = 5
+weeks = 4
+floor = { gold = 2 }
+every_days = 28
+pay_into = "marris"

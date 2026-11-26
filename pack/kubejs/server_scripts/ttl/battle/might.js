@@ -4,7 +4,7 @@
 // (TtlSub.forceOf), counting only members seen recently (X13: TtlAway.factor > 0, i.e. within away.toml [decay]
 // half_days), x COH (battle.toml [cp] coh_step, coh_cap, over the units counted). Classes: below each [might] classes
 // bound, else class_top (Minor < 1,500 · Hazard < 6,000 · Calamity). The class is public (G11; the news line on a change is
-// GD-T7b, Wave 6, which calls TtlNotice.touch); the exact number is intelligence: `/ttl might` shows it to the nation's own
+// GD-T7b, Wave 6; a change calls TtlNotice.touch, GD-T12a); the exact number is intelligence: `/ttl might` shows it to the nation's own
 // members only. A solo soul has a Might of its own (`ofSoul`), shown to itself.
 // The rating letter of a single unit is TtlBattleFormula.rank (F .. S) and sits on the roster card.
 // The `might` step of world_day (order 62, after `nations`) refreshes every nation into server ttl.might
@@ -91,17 +91,20 @@ const TtlMight = {
     this.ensureObjective(server)
     var self = this
     var nations = TtlNations.all(server)
+    var changed = []
     Object.keys(nations).forEach(key => {
       var r = self.ofNation(server, key)
       var before = all[key] ? String(all[key].cls) : ''
       all[key] = { might: r.might, cls: r.cls, units: r.units, at: Date.now() }
       if (before && before !== r.cls) console.info(`[ttl] might: ${nations[key].name} is now ${r.cls} (was ${before})`)
+      if (before && before !== r.cls) changed.push(key) // GD-T12a: the Notice score follows (after the save below)
       TtlNations.membersOf(key).forEach(u => {
         var p = TtlSub.online(server, String(u))
         if (p) TtlCmd.run(server, `scoreboard players set ${p.username} ${self.OBJ} ${r.might}`)
       })
     })
     server.persistentData.putString(this.KEY, JSON.stringify(all))
+    if (typeof TtlNotice !== 'undefined') changed.forEach(k => { try { TtlNotice.touch(server, k) } catch (e) { console.error(`[ttl] might: notice touch failed: ${e}`) } }) // GD-T12a
     return all
   },
 

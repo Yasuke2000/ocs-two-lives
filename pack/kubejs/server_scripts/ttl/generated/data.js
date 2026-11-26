@@ -1199,6 +1199,7 @@ const TtlData = {
       "market": "realm",
       "name": "legion",
       "news": "world",
+      "notice": "nation",
       "office": "nation",
       "output": "realm",
       "pact": "nation",
@@ -8097,8 +8098,8 @@ const TtlData = {
         "weight": 1
       },
       {
-        "enabled": false,
         "id": "duties",
+        "needs": "settlement",
         "reward": {
           "bronze": 60
         },
@@ -8720,6 +8721,558 @@ const TtlData = {
         }
       ]
     }
+  },
+  "notice": {
+    "heat": [
+      {
+        "dark": false,
+        "kind": "war_declared",
+        "n": 6
+      },
+      {
+        "dark": true,
+        "kind": "war_unprovoked",
+        "n": 12
+      },
+      {
+        "dark": false,
+        "kind": "war_won",
+        "n": 6
+      },
+      {
+        "dark": true,
+        "kind": "oathbreaker",
+        "n": 10
+      },
+      {
+        "dark": false,
+        "kind": "calamity_kill",
+        "n": 5
+      },
+      {
+        "dark": true,
+        "kind": "caravan_raided",
+        "n": 5
+      },
+      {
+        "dark": true,
+        "kind": "covert_exposed",
+        "n": 8
+      },
+      {
+        "dark": false,
+        "kind": "rank_up",
+        "n": 3
+      },
+      {
+        "dark": false,
+        "kind": "endow",
+        "n": 1,
+        "week_max": 3
+      },
+      {
+        "dark": false,
+        "kind": "festival",
+        "n": 2
+      }
+    ],
+    "levers": {
+      "calm_days": 7,
+      "calm_ward": -3
+    },
+    "limits": {
+      "answer_days": 7,
+      "cooldown_days": 3,
+      "dark_stance_days": 14,
+      "history": 20,
+      "queue_days": 14,
+      "week_max": 2
+    },
+    "rule": [
+      {
+        "idle": 1,
+        "key": "intel_price",
+        "text": "intelligence reports about you cost x{v}; the cheapest one lists your class, rank and members",
+        "tier": 1,
+        "wary": [
+          0.75,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "watcher": "guild"
+      },
+      {
+        "idle": 1,
+        "key": "rumour_weight",
+        "text": "the rumour mill talks of you x{v} as often",
+        "tier": 1,
+        "wary": [
+          1.5,
+          2,
+          3,
+          4,
+          4
+        ],
+        "watcher": "all"
+      },
+      {
+        "cold": [
+          2,
+          3,
+          3,
+          4,
+          4
+        ],
+        "idle": 0,
+        "key": "survey_jobs",
+        "text": "the guild posts {v} survey job(s) a week near your borders",
+        "tier": 1,
+        "warm": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "wary": [
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "watcher": "guild",
+        "wave": 6
+      },
+      {
+        "idle": 0,
+        "key": "envoys",
+        "text": "watchers send envoys ({v} a week)",
+        "tier": 2,
+        "wary": [
+          0.5,
+          1,
+          2,
+          2
+        ],
+        "watcher": "all",
+        "wave": 6
+      },
+      {
+        "cold": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "embargo_days": 7,
+        "embargo_from": 4,
+        "idle": 0,
+        "key": "tariff_step",
+        "markets": [
+          "blumund",
+          "marris"
+        ],
+        "text": "tariffs at Blumund and Marris move {v} step(s)",
+        "texts": {
+          "warm": "tariffs at Blumund and Marris move {v} step(s) in your favour (-9: favoured trade)"
+        },
+        "tier": 2,
+        "warm": [
+          -1,
+          -1,
+          -9,
+          -9
+        ],
+        "wary": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "watcher": "west"
+      },
+      {
+        "cold": [
+          -1,
+          -1,
+          -2,
+          -2
+        ],
+        "idle": 0,
+        "key": "church_mood",
+        "mood": true,
+        "text": "the Church treats your members {v} band(s) worse",
+        "tier": 2,
+        "warm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wary": [
+          0,
+          0,
+          -1,
+          -1
+        ],
+        "watcher": "church"
+      },
+      {
+        "cold": [
+          1.1,
+          1.2,
+          1.35,
+          1.6
+        ],
+        "idle": 1,
+        "key": "raid_weight",
+        "stance_of": "guild",
+        "text": "raids find your settlements x{v} as often",
+        "tier": 2,
+        "warm": [
+          0.9,
+          1.0,
+          1.15,
+          1.4
+        ],
+        "wary": [
+          1.0,
+          1.1,
+          1.25,
+          1.5
+        ],
+        "watcher": "all",
+        "wave": 6
+      },
+      {
+        "idle": 0,
+        "key": "guild_desk",
+        "off": [
+          "cold",
+          "wary"
+        ],
+        "text": "a guild board may post {v} nation duty(ies) a day for other souls",
+        "tier": 2,
+        "warm": [
+          1,
+          2,
+          3,
+          3
+        ],
+        "watcher": "guild",
+        "wave": 6
+      },
+      {
+        "cold": [
+          -1,
+          -1,
+          -1
+        ],
+        "idle": 0,
+        "key": "export_slots",
+        "off": [
+          "wary"
+        ],
+        "text": "export contracts with the western markets: {v}",
+        "texts": {
+          "cold": "no new export contracts with the western markets",
+          "warm": "+{v} export contract slot with the western markets"
+        },
+        "tier": 3,
+        "warm": [
+          1,
+          1,
+          1
+        ],
+        "watcher": "west"
+      },
+      {
+        "cold": [
+          -1,
+          -1,
+          -1
+        ],
+        "idle": 0,
+        "key": "export_slots",
+        "off": [
+          "wary"
+        ],
+        "text": "export contracts with Dwargo: {v}",
+        "texts": {
+          "cold": "no new export contracts with Dwargo",
+          "warm": "+{v} export contract slot with Dwargo"
+        },
+        "tier": 3,
+        "warm": [
+          1,
+          1,
+          1
+        ],
+        "watcher": "dwargon"
+      },
+      {
+        "idle": 0,
+        "key": "court_pact",
+        "off": [
+          "cold",
+          "wary"
+        ],
+        "text": "a warm watcher's envoy may offer a court pact",
+        "tier": 3,
+        "warm": [
+          1,
+          1,
+          1
+        ],
+        "watcher": "all",
+        "wave": 6
+      },
+      {
+        "cold": [
+          1,
+          1,
+          1
+        ],
+        "idle": 0,
+        "key": "tribute",
+        "off": [
+          "wary",
+          "warm"
+        ],
+        "text": "Falmuth may demand tribute",
+        "tier": 3,
+        "watcher": "west",
+        "wave": 6
+      },
+      {
+        "cold": [
+          1,
+          1,
+          1
+        ],
+        "idle": 0,
+        "key": "examiner",
+        "off": [
+          "warm"
+        ],
+        "text": "a Temple Knight examiner may come",
+        "tier": 3,
+        "wary": [
+          0,
+          1,
+          1
+        ],
+        "watcher": "church",
+        "wave": 6
+      },
+      {
+        "cold": [
+          1,
+          2,
+          2
+        ],
+        "idle": 0,
+        "key": "challenge",
+        "text": "the guild sends {v} challenger party(ies) a week against your garrison",
+        "tier": 3,
+        "warm": [
+          0,
+          0,
+          0
+        ],
+        "wary": [
+          0,
+          1,
+          1
+        ],
+        "watcher": "guild",
+        "wave": 6
+      },
+      {
+        "cold": [
+          14,
+          14
+        ],
+        "idle": 0,
+        "key": "fealty",
+        "text": "a majin envoy may demand fealty (every {v} days at most)",
+        "tier": 4,
+        "warm": [
+          0,
+          0
+        ],
+        "wary": [
+          28,
+          28
+        ],
+        "watcher": "lords",
+        "wave": 6
+      },
+      {
+        "cold": [
+          1,
+          1
+        ],
+        "idle": 0,
+        "key": "sanction",
+        "off": [
+          "wary"
+        ],
+        "text": "the council may sanction you",
+        "texts": {
+          "warm": "you may ask the council for a hearing once a month"
+        },
+        "tier": 4,
+        "warm": [
+          1,
+          1
+        ],
+        "watcher": "west",
+        "wave": 6
+      },
+      {
+        "idle": 0,
+        "key": "summons",
+        "text": "your owner is summoned to the council",
+        "tier": 5,
+        "wary": [
+          1
+        ],
+        "watcher": "all",
+        "wave": 6
+      },
+      {
+        "cold": [
+          1
+        ],
+        "idle": 0,
+        "key": "hero_eye",
+        "milestone": "first_true_hero",
+        "off": [
+          "wary",
+          "warm"
+        ],
+        "text": "a Church champion demands a duel",
+        "tier": 5,
+        "watcher": "church",
+        "wave": 6
+      }
+    ],
+    "score": {
+      "class": {
+        "calamity": 65,
+        "hazard": 25,
+        "minor": 0
+      },
+      "heat_decay": 2,
+      "heat_decay_envoy": 3,
+      "heat_max": 30,
+      "rank": {
+        "city": 10,
+        "hamlet": 0,
+        "kingdom": 14,
+        "town": 6,
+        "village": 3
+      },
+      "standing": {
+        "recognised": 4,
+        "ruled": 4,
+        "ruled_max": 8,
+        "warden": 2
+      }
+    },
+    "tiers": {
+      "bands": {
+        "calamity": 65,
+        "disaster": 85,
+        "reckoned": 45,
+        "rumoured": 10,
+        "watched": 25
+      },
+      "fall_days": 3,
+      "grace_days": 14,
+      "max_tier": 4,
+      "names": [
+        "Unremarked",
+        "Rumoured",
+        "Watched",
+        "Reckoned with",
+        "Calamity-rated",
+        "Disaster-rated"
+      ],
+      "news": [
+        "{nation} slips from the world's notice.",
+        "Rumours begin to speak of {nation}.",
+        "The Free Guild opens a file on {nation}.",
+        "The world now reckons with {nation}.",
+        "{nation} is rated a calamity.",
+        "{nation} is rated a disaster."
+      ],
+      "news_fall": "The world's notice of {nation} cools: {tier}.",
+      "tier5_milestone": "first_demon_lord"
+    },
+    "tribute": {
+      "enabled": true,
+      "every_days": 28,
+      "floor": {
+        "gold": 2
+      },
+      "gold_per_tier": 5,
+      "pay_into": "marris",
+      "treasury_pct": 0.05,
+      "weeks": 4
+    },
+    "watcher": [
+      {
+        "factions": [
+          "blumund"
+        ],
+        "from_tier": 1,
+        "guild_rank": "C",
+        "id": "guild",
+        "special": "guild_rank",
+        "title": "the Free Guild"
+      },
+      {
+        "factions": [
+          "blumund",
+          "falmuth"
+        ],
+        "from_tier": 2,
+        "id": "west",
+        "title": "the western nations"
+      },
+      {
+        "factions": [
+          "holy_church"
+        ],
+        "from_tier": 2,
+        "id": "church",
+        "milestone": "",
+        "special": "monsters",
+        "title": "the Western Holy Church"
+      },
+      {
+        "factions": [
+          "dwargon"
+        ],
+        "from_tier": 2,
+        "id": "dwargon",
+        "special": "neutral",
+        "title": "the Armed Nation of Dwargon"
+      },
+      {
+        "factions": [
+          "eurazania"
+        ],
+        "from_tier": 3,
+        "id": "lords",
+        "title": "the Demon Lords"
+      }
+    ]
   },
   "npc_gear": {
     "ai": {
@@ -11006,10 +11559,77 @@ const TtlData = {
       "rep": 0.5,
       "runs_per_away": 3
     },
+    "duty": [
+      {
+        "delegable": true,
+        "id": "feed",
+        "service": 2,
+        "text": "The Granary holds under 2 days of meals: bring food until it holds 3.",
+        "title": "Feed the workers"
+      },
+      {
+        "delegable": true,
+        "id": "supply_site",
+        "service": 2,
+        "text": "A construction site waits for materials: put the next stage's materials in its Site Chest.",
+        "title": "Supply the site"
+      },
+      {
+        "delegable": true,
+        "id": "fill_need",
+        "service": 1,
+        "text": "A worker lacks something (the Needs board): put it in the building's chest.",
+        "title": "Fill a need"
+      },
+      {
+        "delegable": true,
+        "id": "ward",
+        "service": 3,
+        "text": "The forest ward's patrols for this week are not won yet: win one.",
+        "title": "Patrol the ward"
+      },
+      {
+        "delegable": false,
+        "id": "garrison",
+        "service": 2,
+        "text": "A settlement has fewer guards than its tier asks: fill a guard post.",
+        "title": "Man the garrison"
+      },
+      {
+        "delegable": false,
+        "id": "bill",
+        "service": 3,
+        "text": "The treasury holds less than next Monday's upkeep: pay in until it covers the bill.",
+        "title": "Cover the bill"
+      },
+      {
+        "delegable": false,
+        "id": "tribe",
+        "service": 2,
+        "text": "A sworn tribe was not fed for 7 days: bring it food.",
+        "title": "Feed the sworn tribe"
+      },
+      {
+        "delegable": true,
+        "id": "shipment",
+        "service": 2,
+        "text": "An export contract is short for this week: put the units in the Warehouse.",
+        "title": "Fill the shipment"
+      },
+      {
+        "delegable": false,
+        "id": "envoy",
+        "owner_only": true,
+        "service": 1,
+        "text": "An envoy has waited 3 days at the Town Hall: the owner answers.",
+        "title": "Answer the envoy"
+      }
+    ],
     "limits": {
       "held": {
         "city": 2,
-        "guild": 3
+        "guild": 3,
+        "nation": 2
       },
       "late_order_mult": 0.5,
       "market_orders_full_pay": 6,
@@ -11021,6 +11641,28 @@ const TtlData = {
       "weekly_coin_cap": {
         "gold": 15
       }
+    },
+    "nation": {
+      "bill_per": 50,
+      "duties_per_day": 3,
+      "feed_done_days": 3,
+      "feed_open_days": 2,
+      "seen_days": 7,
+      "step_order": 56,
+      "stipend_cap_pct": 0.2,
+      "titles": [
+        {
+          "at": 50,
+          "id": "pillar",
+          "title": "Pillar of {nation}"
+        },
+        {
+          "at": 200,
+          "id": "stewards_hand",
+          "title": "Steward's Hand"
+        }
+      ],
+      "ward_weekday": 4
     },
     "template": [
       {
@@ -11258,6 +11900,24 @@ const TtlData = {
   },
   "rumours": {
     "rumour": [
+      {
+        "id": "watched",
+        "texts": [
+          "The Free Guild has opened a file on a young nation near {region}. Its clerks ask travellers what they saw there.",
+          "Adventurers in {place} say a guild clerk pays for news of the banners to the {dir}."
+        ],
+        "weight": 3,
+        "when": "nation_watched"
+      },
+      {
+        "id": "feared",
+        "texts": [
+          "In {place} they speak of the power near {region} as one would of a calamity.",
+          "Merchants in {place} talk of envoys riding toward {region}; some say kings are worried."
+        ],
+        "weight": 4,
+        "when": "nation_feared"
+      },
       {
         "id": "unrest",
         "texts": [
@@ -14705,6 +15365,10 @@ const TtlData = {
         {
           "kind": "pact",
           "text": "{place}: {what}"
+        },
+        {
+          "kind": "notice",
+          "text": "{what}"
         }
       ]
     },

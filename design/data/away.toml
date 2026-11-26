@@ -56,5 +56,6 @@ tribe = "realm"
 threat = "realm"
 request = "realm"
 feast = "nation"
+notice = "nation"             # GD-T12a: the World's Notice (tier changes with the rules in force, an embargo starts)
 news = "world"
 

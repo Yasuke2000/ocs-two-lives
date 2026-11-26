@@ -615,6 +615,47 @@ const TtlBoss = {
     return this.exec(server, dim, `run ${cmd}`)
   },
 
+  // Removes every loaded entity carrying this tag without a death event. Returns the count, or null for an unknown level.
+  discardTag(server, dim, tag) {
+    var level = server.getLevel(dim)
+    if (!level) return null
+    var list = []
+    level.getEntities().forEach(e => {
+      if (e.getTags().contains(tag)) list.push(e)
+    })
+    list.forEach(e => e.discard())
+    return list.length
+  },
+
+  // Boss entities whose instance has no record (left by a crash, a failed cleanup or an older script) are discarded
+  // when their chunk is loaded. Pending summons are spared. Runs at most once per SWEEP_MS from the poll.
+  SWEEP_MS: 60000,
+  lastSweep: 0,
+  sweepOrphans(server) {
+    var active = this.load(server)
+    var self = this
+    var n = 0
+    server.getAllLevels().forEach(level => {
+      var list = []
+      level.getEntities().forEach(e => {
+        var tags = e.getTags()
+        if (!tags.contains(self.TAG)) return
+        var key = null
+        tags.forEach(t => {
+          var s = String(t)
+          if (/^ttl\.boss\.k\d+$/.test(s)) key = s.substring(9)
+        })
+        if (key && !active[key] && !self.pending[key]) list.push(e)
+      })
+      list.forEach(e => {
+        e.discard()
+        n++
+      })
+    })
+    if (n > 0) console.info(`[ttl] boss: discarded ${n} orphaned boss entit${n === 1 ? 'y' : 'ies'} (no active record)`)
+    return n
+  },
+
   // The entity carrying this instance's tag, or null.
   find(server, dim, key) {
     var level = server.getLevel(dim)
@@ -811,7 +852,7 @@ const TtlBoss = {
       var def = this.def(ctx.id)
       var nbt = this.nbt(def, ctx)
       // A retry after a try whose entity find() could not see must not leave a second boss behind.
-      if (ctx.tries > 0) this.run(server, ctx.dim, `kill @e[tag=ttl.boss.${ctx.key}]`)
+      if (ctx.tries > 0 && this.discardTag(server, ctx.dim, `ttl.boss.${ctx.key}`) === null) this.run(server, ctx.dim, `kill @e[tag=ttl.boss.${ctx.key}]`)
       if (ctx.y === undefined) {
         this.exec(server, ctx.dim, `positioned ${ctx.x} 0 ${ctx.z} positioned over motion_blocking_no_leaves run summon ${def.entity} ~ ~ ~ ${nbt}`)
       } else {
@@ -1078,6 +1119,14 @@ const TtlBoss = {
     } catch (e) {
       console.error(`[ttl] boss: queue poll failed: ${e}`)
     }
+    if (Date.now() - this.lastSweep >= this.SWEEP_MS) {
+      this.lastSweep = Date.now()
+      try {
+        this.sweepOrphans(server)
+      } catch (e) {
+        console.error(`[ttl] boss: orphan sweep failed: ${e}`)
+      }
+    }
     var active = this.load(server)
     var keys = Object.keys(active)
     if (keys.length === 0) return
@@ -1208,7 +1257,9 @@ const TtlBoss = {
   // Minions, bar and forceload of a finished or removed boss; `kill` also removes the boss entity itself.
   cleanup(server, key, rec, kill) {
     this.run(server, rec.dim, `kill @e[tag=ttl.boss.m${key}]`)
-    if (kill) this.run(server, rec.dim, `kill @e[tag=ttl.boss.${key}]`)
+    // A removed boss is discarded, not killed: /kill runs the mob's own death logic (Tensura's Shizu hangs at 0 hp
+    // switching between Shizu and Ifrit and never goes away; three such were left floating at y 374 by test runs).
+    if (kill && this.discardTag(server, rec.dim, `ttl.boss.${key}`) === null) this.run(server, rec.dim, `kill @e[tag=ttl.boss.${key}]`)
     server.runCommandSilent(`bossbar remove ${this.barId(key)}`)
     delete this.bars[key]
     delete this.hits[key]

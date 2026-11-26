@@ -280,6 +280,7 @@ const TtlWar = {
     all[other.key].ally_to = (all[other.key].ally_to || []).filter(k => k !== me.key)
     TtlNations.save(server, all)
     try { if (typeof TtlChronicle !== 'undefined') TtlChronicle.note(server, 'war_declared', player, { a: me.key, b: other.key }) } catch (e) { console.error(`[ttl] war: chronicle note failed: ${e}`) }
+    if (typeof TtlNotice !== 'undefined') try { TtlNotice.heat(server, me.key, ctx.casus ? 'war_declared' : 'war_unprovoked') } catch (e) { console.error(`[ttl] war: notice heat failed: ${e}`) } // GD-T12a
     var when = hours > 0 ? `in ${hours} hours, or when ${other.rec.name} accepts` : 'now'
     var cause = ctx.casus ? 'with a just cause' : 'without a cause'
     var line = `${me.rec.name} (${this.mightText(server, me.key)}) has declared war on ${other.rec.name} (${this.mightText(server, other.key)}) ${cause}. It begins ${when}.`
@@ -387,6 +388,7 @@ const TtlWar = {
     if (all[w.b]) all[w.b].wars = (all[w.b].wars || []).filter(x => x.with !== w.a)
     TtlNations.save(server, all)
     try { if (typeof TtlChronicle !== 'undefined') TtlChronicle.note(server, 'war_ended', null, { a: w.a, b: w.b, name: winner ? this.name(server, winner) : '' }) } catch (e) { console.error(`[ttl] war: chronicle note failed: ${e}`) }
+    if (winner && typeof TtlNotice !== 'undefined') try { TtlNotice.heat(server, winner, 'war_won') } catch (e) { console.error(`[ttl] war: notice heat failed: ${e}`) } // GD-T12a
     var an = this.name(server, w.a)
     var bn = this.name(server, w.b)
     var line = !winner ? `The war between ${an} and ${bn} ends (${how}): ${w.score.a} : ${w.score.b}.`

@@ -15,7 +15,8 @@
 //            the last seen_days days (online now, offline at their next login: an award stored, not computed at login), a
 //            `treaty` ledger line for every member and a nation message.
 //   T13      they are the weekly rows of the request source `nation` (`/ttl req board nation`, quests/commands.js +line);
-//            GD-T13c's duties register into the same source and count as type `duties`.
+//            GD-T13c's duties (nations/duties.js) are its daily rows: listed, taken and reported through the same source,
+//            counted as type `duties` (the row is enabled since Wave 5c).
 // API: TtlObjectives.count(server, key, type, n) · countPlayer(server, player, type, n) · countUuid(server, uuid, type, n) ·
 //      type(id, impl) · roll(server, key, force) · daily(server) · check(server, key) · of(server, key) · lines(server, key)
 // Server persistentData `ttl.objectives` (JSON {nations: {key: {wk, list: [{id, type, title, text, n, got, done, at, reward}],
@@ -323,12 +324,16 @@ if (typeof TtlReq !== 'undefined') {
       var n = TtlNations.of(server, player)
       if (!n) return ['You belong to no nation: nation objectives and duties are for its members.']
       TtlObjectives.check(server, n.key)
-      return [`Nation board of ${n.rec.name}:`].concat(TtlObjectives.lines(server, n.key))
+      var out = [`Nation board of ${n.rec.name}:`].concat(TtlObjectives.lines(server, n.key))
+      if (typeof TtlDuties !== 'undefined') try { out = out.concat(TtlDuties.lines(server, n.key, player)) } catch (e) { console.error(`[ttl] objectives: duty lines failed: ${e}`) } // GD-T13c: the daily rows
+      return out
     },
     take(server, player, ref) {
+      if (typeof TtlDuties !== 'undefined') return TtlDuties.take(server, player, ref) // GD-T13c: a duty
       throw 'Nation objectives need no taking: every member\'s deeds count toward them.'
     },
     turnin(server, player) {
+      if (typeof TtlDuties !== 'undefined') return TtlDuties.done(server, player) // GD-T13c: held duties
       throw 'Nation objectives complete by themselves when their target is reached.'
     }
   })

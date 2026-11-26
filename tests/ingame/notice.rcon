@@ -1,0 +1,170 @@
+# The Notice ladder, passive rules (GD-T12a: notice/notice.js, notice/commands.js; design/data/notice.toml; GRAND_DESIGN §4b.1).
+# A real nation of TtlBotNtcA (owner) and TtlBotNtcB on the Wave 0 probe platform; TtlBotNtcC is a solo soul who buys
+# intelligence about it. Nothing is placed in the world.
+#   A fresh hamlet: tier 0, score 0. Class Hazard (the test pin `class`) while 5 days old: score 25, held at tier 1 (NG2); one
+#   `notice` ledger line. 30 days old: tier 2 at the next step; west wary -> tariff_step 0, intel_price 0.5, rumour_weight 2.
+#   `heat oathbreaker`: score +10, heat 10, west cold (a dark deed) -> tariff_step +1, the Church one band worse.
+#   Friendly with Blumund and Falmuth: west warm -> tariff_step -1 -> A's tariff at Blumund 0 (friendly step 0.5 -> favoured).
+#   Intelligence about the watched nation costs x0.5 (C, solo, at P 100: 80 -> 40, a real purchase); the cheap report lists the
+#   guild's file. Class Calamity: tier 4; Unfriendly with Blumund (west cold) and a dark deed (war_unprovoked): the western
+#   embargo at Blumund (the shop refuses), Dwargo stays open (NG6); the gazette lists the tier.
+#   Class Minor, heat cleared: three world_days under the band, the tier falls on the third only.
+# Expect in the log: "[ttl] notice: TtlBotNtcNation tier 0 -> 1 (Rumoured)", "[ttl] notice: TtlBotNtcNation heat oathbreaker +10
+# (dark)", "[ttl] notice: TtlBotNtcNation tier 4 -> 0 (Unremarked)".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotNtcA
+ttlbot spawn TtlBotNtcB
+ttlbot spawn TtlBotNtcC
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl notice test TtlBotNtcA reset
+ttl nation test TtlBotNtcA drop
+ttl nation test TtlBotNtcB leaveparty
+ttl nation test TtlBotNtcA leaveparty
+ttl nation test TtlBotNtcC leaveparty
+ttl nation test TtlBotNtcA life2
+ttl nation test TtlBotNtcB life2
+ttl nation test TtlBotNtcC life2
+ttl away test TtlBotNtcA reset
+ttl away test TtlBotNtcB reset
+execute in minecraft:overworld run tp TtlBotNtcA 6 150 -2994
+execute in minecraft:overworld run tp TtlBotNtcB 5 150 -2994
+execute in minecraft:overworld run tp TtlBotNtcC -3 150 -2995
+effect give TtlBotNtcA minecraft:resistance 900 4 true
+effect give TtlBotNtcB minecraft:resistance 900 4 true
+effect give TtlBotNtcC minecraft:resistance 900 4 true
+ttl as TtlBotNtcA ftbteams party create TtlBotNtcParty
+ttl as TtlBotNtcA ftbteams party invite TtlBotNtcB
+ttl as TtlBotNtcB ftbteams party join TtlBotNtcA
+ttl nation test TtlBotNtcA boss1
+ttl econ give TtlBotNtcA 8000
+ttl nation expect TtlBotNtcA try_found_TtlBotNtcNation ok
+ttl notice test TtlBotNtcA reset
+ttl mandate test TtlBotNtcA reset
+ttl rep set TtlBotNtcA blumund 0
+ttl rep set TtlBotNtcA falmuth 0
+ttl rep set TtlBotNtcA holy_church 0
+ttl rep set TtlBotNtcA dwargon 0
+ttl rep set TtlBotNtcA eurazania 0
+# A fresh hamlet: unremarked.
+ttl notice test TtlBotNtcA step
+ttl notice expect TtlBotNtcA tier 0
+ttl notice expect TtlBotNtcA score 0
+ttl notice expect TtlBotNtcA rule intel_price null
+execute as TtlBotNtcA run ttl notice
+# Hazard while 5 days old: the score moves now, the tier at the next step, and only to tier 1 (the founding grace).
+ttl notice test TtlBotNtcA age 5
+ttl notice test TtlBotNtcA class hazard
+ttl notice expect TtlBotNtcA score 25
+ttl notice expect TtlBotNtcA part cls 25
+ttl notice expect TtlBotNtcA tier 0
+ttl away test TtlBotNtcA reset
+ttl notice test TtlBotNtcA step
+ttl notice expect TtlBotNtcA tier 1
+ttl away expect TtlBotNtcA count notice 1
+ttl notice expect TtlBotNtcA rule intel_price 0.75
+ttl notice expect TtlBotNtcA rule tariff_step west null
+# 30 days old: tier 2 (Watched).
+ttl notice test TtlBotNtcA age 30
+ttl notice test TtlBotNtcA step
+ttl notice expect TtlBotNtcA tier 2
+ttl notice expect TtlBotNtcA stance west wary
+ttl notice expect TtlBotNtcA rule tariff_step west 0
+ttl notice expect TtlBotNtcA rule intel_price 0.5
+ttl notice expect TtlBotNtcA rule rumour_weight 2
+ttl notice expect TtlBotNtcA rule church_mood church 0
+ttl notice expect TtlBotNtcA inforce intel_price yes
+ttl notice expect TtlBotNtcA inforce tariff_step no
+# A broken treaty: +10 heat, dark: the west turns cold (+1 tariff step), the Church one band worse.
+ttl notice test TtlBotNtcA heat oathbreaker
+ttl notice expect TtlBotNtcA score 35
+ttl notice expect TtlBotNtcA heat 10
+ttl notice expect TtlBotNtcA stance west cold
+ttl notice expect TtlBotNtcA rule tariff_step west 1
+ttl notice expect TtlBotNtcA rule church_mood church -1
+ttl notice expect TtlBotNtcA mood holy_church -1
+ttl notice expect TtlBotNtcA mood blumund 0
+ttl notice expect TtlBotNtcA embargo blumund no
+ttl notice test TtlBotNtcA heatclear
+ttl notice expect TtlBotNtcA stance west wary
+ttl notice expect TtlBotNtcA score 25
+# Friendly with Blumund and Falmuth: the west is warm, one step in A's favour: A's tariff at Blumund 0.025 -> 0.
+ttl politics expect TtlBotNtcA tariff blumund 0.05
+ttl rep set TtlBotNtcA blumund 30
+ttl rep set TtlBotNtcA falmuth 30
+ttl notice expect TtlBotNtcA stance west warm
+ttl notice expect TtlBotNtcA rule tariff_step west -1
+ttl politics expect TtlBotNtcA tariff blumund 0
+ttl rep set TtlBotNtcA falmuth 0
+ttl notice expect TtlBotNtcA stance west wary
+ttl politics expect TtlBotNtcA tariff blumund 0.025
+# Intelligence about the watched nation: x0.5 for a solo buyer at P 100 (80 -> 40); the cheap report adds the guild's file.
+ttl market set blumund prosperity 100
+ttl shop restock
+ttl shop restock
+ttl shop restock
+ttl shop reset TtlBotNtcC
+ttl intel test TtlBotNtcC reset
+ttl rep set TtlBotNtcC blumund 0
+ttl shop expect TtlBotNtcC price fuze_intel:intel_normal 80
+ttl shop expect TtlBotNtcC price fuze_intel:intel_normal TtlBotNtcNation 40
+ttl shop test TtlBotNtcC keeper fuze_intel
+clear TtlBotNtcC
+ttl econ give TtlBotNtcC 1000
+execute as TtlBotNtcC run ttl shop buy fuze_intel intel_normal TtlBotNtcNation
+ttl econ expect TtlBotNtcC balance 960
+ttl intel expect TtlBotNtcC last TtlBotNtcNation
+ttl intel test TtlBotNtcC reset
+execute as TtlBotNtcC run ttl shop buy fuze_intel intel_cheap TtlBotNtcNation
+ttl intel expect TtlBotNtcC has file:
+# Calamity-rated (tier 4); the west cold and a dark deed: the embargo at Blumund, never at Dwargo.
+ttl notice test TtlBotNtcA class calamity
+ttl notice test TtlBotNtcA step
+ttl notice expect TtlBotNtcA tier 4
+@expect 5 Notice:.*TtlBotNtcNation \(Calamity-rated\) :: ttl gazette preview
+ttl rep set TtlBotNtcA blumund -30
+ttl notice expect TtlBotNtcA stance west cold
+ttl notice expect TtlBotNtcA embargo blumund no
+ttl shop expect TtlBotNtcA refused blumund_general:bread4 no
+ttl notice test TtlBotNtcA heat war_unprovoked
+ttl notice expect TtlBotNtcA embargo blumund yes
+ttl notice expect TtlBotNtcA embargo dwargo no
+ttl shop expect TtlBotNtcA refused blumund_general:bread4 yes
+ttl shop expect TtlBotNtcA refused dwargo_smith:iron_sword no
+ttl notice expect TtlBotNtcA rule church_mood church -2
+execute as TtlBotNtcA run ttl notice
+execute as TtlBotNtcA run ttl politics
+# Quiet again (class Minor, no heat, the west wary): the tier falls only on the third world_day under its band.
+ttl rep set TtlBotNtcA blumund 0
+ttl notice test TtlBotNtcA heatclear
+ttl notice test TtlBotNtcA class minor
+ttl notice expect TtlBotNtcA score 0
+ttl events fire world_day
+ttl notice expect TtlBotNtcA tier 4
+ttl notice expect TtlBotNtcA below 1
+ttl events fire world_day
+ttl notice expect TtlBotNtcA tier 4
+ttl notice expect TtlBotNtcA below 2
+ttl events fire world_day
+ttl notice expect TtlBotNtcA tier 0
+ttl notice expect TtlBotNtcA embargo blumund no
+# Clean up.
+ttl notice test TtlBotNtcA reset
+ttl mandate test TtlBotNtcA reset
+ttl rep set TtlBotNtcA blumund 0
+ttl rep set TtlBotNtcA falmuth 0
+ttl rep set TtlBotNtcC blumund 0
+ttl away test TtlBotNtcA reset
+ttl away test TtlBotNtcB reset
+ttl intel test TtlBotNtcC reset
+ttl shop test TtlBotNtcC nokeeper
+ttl nation test TtlBotNtcA drop
+ttl nation test TtlBotNtcB leaveparty
+ttl nation test TtlBotNtcA leaveparty
+clear TtlBotNtcC
+ttl probe cleanup
+ttlbot remove TtlBotNtcA
+ttlbot remove TtlBotNtcB
+ttlbot remove TtlBotNtcC
+ttlbot remove TtlBotProbe

@@ -917,6 +917,10 @@ text = "The Forest Mandate, {place}: {what}"
 kind = "pact"
 text = "{place}: {what}"
 
+[[away.line]]
+kind = "notice"
+text = "{what}"
+
 # Shopkeepers' greetings (EP1: tools/gen_npcs.py writes them into the shop presets; market/shop.js runs the screen).
 [shop.greeting]
 blumund_general = "Fresh bread, good rope, honest prices. Well, prices."

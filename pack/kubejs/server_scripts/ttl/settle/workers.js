@@ -32,6 +32,7 @@
 //      · mult(fn(server, key, s, b, job) -> number)            a building output multiplier (GD-T8 specialists, GD-T9 signature)
 //      · count(server, key, item) · take(server, key, item, n) -> taken · put(server, key, item, n) -> put   the Warehouse
 //      · hasWarehouse(server, key) · granaryDays(server, key) -> days of meals · needs(server, key) -> [{s, b, type, what}]
+//      · needMet(server, key, ref) (GD-T13c: the duties feed and fill_need are registered at the end of this file)
 //      · foodHappiness(s) (settle.js +line) · workersOf(s) · natOf(server, uuid)
 // Record (inside `ttl.settle`, settle/settle.js): building b.worker = {kind: sub|hired, sid, owner, name, since, days},
 //   b.chests [[x, y, z]] (storage blocks found in the box, rescanned when stale), b.buf {item: n}, b.carry {item|batch: frac},
@@ -336,6 +337,25 @@ const TtlWorkers = {
       ;(b.lack || []).forEach(w => out.push({ s: s.name, n: s.n, b: b.b, type: String(b.type), what: String(w) }))
     }))
     return out
+  },
+
+  // GD-T13c duty `fill_need` done? ref = "<settlement n>.<building b>:<lack text>": a tool now lies in the building's chests, or
+  // (inputs) the line was cleared at the last run.
+  needMet(server, key, ref) {
+    var m = /^(\d+)\.(\d+):(.*)$/.exec(String(ref))
+    if (!m) return true
+    var all = TtlSettle.readAll(server)
+    var s = ((all[key] || {}).list || []).filter(x => Number(x.n) === Number(m[1]))[0]
+    var b = s ? (s.buildings || []).filter(x => Number(x.b) === Number(m[2]))[0] : null
+    if (!b) return true
+    if (m[3].indexOf('a tool') === 0) {
+      var job = this.jobFor(b.type)
+      this.loads = this.num(this.conf().chunk_loads, 64)
+      var bes = this.chests(server, b)
+      TtlSettle.saveAll(server, all)
+      return !job || !job.tool || !!(bes && this.findTool(bes, job.tool))
+    }
+    return (b.lack || []).map(String).indexOf(m[3]) < 0
   },
 
   // settle.js happiness (+line): the last run's meals.
@@ -1083,3 +1103,16 @@ ServerEvents.commandRegistry(event => {
       .then(Commands.literal('test').requires(ops).then(Commands.argument('args', Arguments.GREEDY_STRING.create(event)).executes(logged(test))))
       .then(Commands.literal('expect').requires(ops).then(Commands.argument('args', Arguments.GREEDY_STRING.create(event)).executes(logged(expect)))))))
 })
+
+// GD-T13c (nations/duties.js): this package owns the duties `feed` (the Granaries under [nation] feed_open_days of meals, done at
+// feed_done_days) and `fill_need` (a Needs board line for a tool or inputs: done when the tool is in the building's chests).
+if (typeof TtlDuties !== 'undefined') {
+  TtlDuties.trigger('feed', {
+    open: (server, key) => { var d = TtlWorkers.granaryDays(server, key); return d < TtlDuties.num(TtlDuties.conf().feed_open_days, 2) ? [{ ref: 'granary', what: `the Granary holds ${d} days of meals` }] : [] },
+    done: (server, key, row) => TtlWorkers.granaryDays(server, key) >= TtlDuties.num(TtlDuties.conf().feed_done_days, 3)
+  })
+  TtlDuties.trigger('fill_need', {
+    open: (server, key) => TtlWorkers.needs(server, key).filter(x => /^(a tool|inputs)/.test(x.what)).map(x => ({ ref: `${x.n}.${x.b}:${x.what}`, what: `${x.s}, ${x.type} #${x.b} lacks ${x.what}` })),
+    done: (server, key, row) => TtlWorkers.needMet(server, key, row.ref)
+  })
+}

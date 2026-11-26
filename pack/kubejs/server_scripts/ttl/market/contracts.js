@@ -17,7 +17,8 @@
 //   Not here a haul contract covering a shortfall (EP4 hauls stay player work), the embargo/war void (canon markets have no
 //            ruler until thrones), trade-pact volume (SO-E1 pacts are nation to nation).
 // Hooks for GD-T12a (the Notice ledger): TtlContracts.reliability(server, key) · of(server, key) · listen(fn(server, c, ev))
-//   with ev 'ship' | 'miss' | 'void' | 'done'.
+//   with ev 'ship' | 'miss' | 'void' | 'done'. The Notice's export_slots (tier 3+): a cold western watcher / Dwargon refuses new
+//   contracts at its markets (sign), a warm one gives +1 slot (capOf) and +1 reliability a week (notice/notice.js listener).
 // API: goods() · good(id) · sign(server, player, market, good, units) · cancel(server, player, ref) · daily(server)
 //      · ship(server, c) · capOf(server, key) · offers(market) · lines(server, key)
 // Server persistentData `ttl.contracts` (JSON {seq, open: {n: {n, key, market, good, item, units, price, weeks, shipped,
@@ -111,6 +112,7 @@ const TtlContracts = {
         console.warn(`[ttl] contracts: steward unreadable: ${e}`)
       }
     }
+    if (typeof TtlNotice !== 'undefined') try { if (['west', 'dwargon'].some(w => Number(TtlNotice.rule(server, key, 'export_slots', w)) > 0)) n += 1 } catch (e) { console.warn(`[ttl] contracts: notice slots unreadable: ${e}`) } // GD-T12a: a warm watcher, +1 slot
     return n
   },
 
@@ -138,6 +140,7 @@ const TtlContracts = {
     var n = Math.floor(Number(units))
     if (!(n >= this.num(c.units_min, 4) && n <= this.num(c.units_max, 64))) throw `units: ${this.num(c.units_min, 4)} to ${this.num(c.units_max, 64)} a week`
     if (!this.atMarket(server, player, m.id)) throw `market: sign at the ${TtlMarket.title(m.id)} market (by one of its shopkeepers)`
+    if (typeof TtlNotice !== 'undefined' && TtlNotice.watcherOfMarket(m.id) && Number(TtlNotice.rule(server, nat.key, 'export_slots', TtlNotice.watcherOfMarket(m.id))) < 0) throw `notice: ${TtlMarket.title(m.id)} signs no new contract with a nation its rulers watch coldly (the World's Notice)` // GD-T12a: export_slots
     if (typeof TtlWorkers === 'undefined' || !TtlWorkers.hasWarehouse(server, nat.key)) throw 'warehouse: a contract ships from your nation\'s Warehouse (register one)'
     var open = this.of(server, nat.key).length
     var cap = this.capOf(server, nat.key)

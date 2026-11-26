@@ -709,6 +709,8 @@ subs = [
   ["recognition", "player", "Recognition by the World (nations/recognition.js, SO-P2): checks and shows your nation's standing (rank village+ and 3 canon factions Friendly or with a received envoy); ops `check` (every nation now) and `expect <player> yes|no|factions <n>`."],
   ["market", "player", "Nation markets (market/market.js TtlNationMarket, EP6): your market's P, coffer, road links and dues; the owner's `found` (rank town+, at a Build Desk of a settlement with a registered Market Hall, 20 gold from the treasury), `close` and `fund <bronze>` (treasury to the market coffer); ops `test <player> link|unlink|p|coffer|volume|day|fixture|drop` and `expect <player> node|p|coffer|links|dues|value|upkeep|linked|tryfound`."],
   ["objectives", "player", "Nation weekly objectives (nations/objectives.js, SO-M3): this week's three shared goals and their progress (every member's deeds count; rewards to the treasury and renown); ops `test <player> roll [ids]|count <type> <n>|check|reset|renown|age` and `expect <player> count|has|got|done|target|paid|pending|pendingof`."],
+  ["duties", "player", "Nation duties (nations/duties.js, GD-T13c): today's duties of your nation (real shortages: an empty Granary, a stalled site, a worker's need, the ward's patrols, next Monday's bill, an unfed sworn tribe, a short export contract), `take <n|duty>` (at most 2 held), `done` (a held duty whose shortage is gone: service points and the owner's stipend), `drop`; ops `test <player> roll|daily|fake <duty> on|off|reset|svc <n>` and `expect <player> count|listed|state|held|svc|stipend|title|trytake|trydone|trystipend`."],
+  ["stipend", "player", "The treasury stipend per service point of a nation duty (nations/duties.js, GD-T13c): shows it; the owner sets `<bronze>` (0 = off; a rate above 20% of the treasury is refused; paid at most 20% of the treasury a week, a transfer)."],
   ["info", "player", "Your nation, or any nation by name: rank, value, members, land, treasury, allies, wars."],
   ["found", "player", "Found the nation of your party: the party owner, Life 2, in the overworld, with the boss stage and the charter fee."],
   ["dissolve", "player", "The owner ends the nation (the treasury is paid back; the party stays)."],
@@ -1188,7 +1190,7 @@ subs = [
   ["pair", "player", "Goblin Riders (subs/pair.js, GD-T3): `<rider> <mount>` (a named goblin, orc or lizardman and a saddled named mount) ride as one unit: one CP, one awake slot, expedition time x0.75."],
   ["unpair", "player", "Split `<id>`'s pair."],
   ["standing", "player", "Standing orders (subs/standing.js, GD-T13b): your orders; `<id> city <market>` or `guild [rank]` makes it work that board by itself once a day (also while you are away), `<id> clear`, `<id> menu`."],
-  ["test", "test", "`<player>` fast, slots, enlist, cycle, wipe, fake (a stowed fixture record), fall, fate, loy/lvl/post/stance/squad, baton, raw, nosaddle, sweep."],
+  ["test", "test", "`<player>` fast, slots, enlist, cycle, wipe, fake (a stowed fixture record), fall, fate, loy/lvl/post/stance/squad, baton, raw, nosaddle, sweep, sweephold (the sweep loop waits)."],
   ["expect", "test", "count, used, slots, unsustained, awake, fallen, injured, cp, cpmin, entities, st, name, tryrouse, behaviour, order, attack, armor, hp, maxhp, until, post, squad, stance, loy, lvl, xp, hpnow, sheet, tryattack, units, riding, paired."],
 ]
 
@@ -1274,6 +1276,15 @@ does = "Thought Link (subs/link.js, GD-T5): with an Envoy in office your nation'
 subs = [
   ["recall", "player", "Call expedition `<job|last>` back: home in a quarter of the time left, with no result or pay (the Link, else at a Build Desk)."],
   ["expect", "test", "Assert the Link, tryrecall reasons, a job's minutes until due."],
+]
+
+[notice]
+group = "nations"
+who = "player"
+does = "The World's Notice (notice/notice.js, GD-T12a): your nation's tier (Unremarked .. Calamity-rated), the four score parts (Might class, rank, standing, heat), each watcher's stance (the guild, the west, the Church, Dwargon, the Demon Lords), the rules in force (intel prices, rumours, tariffs, the Church's mood, export slots, the western embargo) and the cheapest way down. Solo souls have no Notice."
+subs = [
+  ["test", "test", "`class minor|hazard|calamity|off` (a pin), `age <days>|off`, `heat <kind>`, heatclear, step (the notice step for that nation now), `shift <watcher> <-1|0|1> [days]`, `tier <n>`, reset."],
+  ["expect", "test", "Assert tier, score, heat, below, a score part, a watcher's stance, a rule's value (or null), the mood with a faction, the embargo at a market, or whether a rule is in force."],
 ]
 
 [mandate]

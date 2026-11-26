@@ -161,16 +161,19 @@ const TtlRep = {
     return this.rank(this.band(player, f)) <= this.rank(band)
   },
 
-  // A world mood (TtlChronicle, design/data/world.toml) shifts the band by whole bands for guards and shops only.
+  // A world mood (TtlChronicle, design/data/world.toml) and the World's Notice of the soul's nation (TtlNotice.moodOf,
+  // church_mood) shift the band by whole bands for guards and shops only.
   guardsHostile(player, f) {
     var shift = 0
     try { if (typeof TtlChronicle !== 'undefined') shift = TtlChronicle.mood(f, player.getServer()) } catch (e) { console.error(`[ttl] rep: world mood failed: ${e}`) }
+    try { if (typeof TtlNotice !== 'undefined') shift += TtlNotice.moodOf(player, f) } catch (e) { console.error(`[ttl] rep: notice mood failed: ${e}`) } // GD-T12a: church_mood
     return this.rank(this.band(player, f)) + shift <= this.rank(this.rules().guard_attack_at)
   },
 
   shopOpen(player, f) {
     var shift = 0
     try { if (typeof TtlChronicle !== 'undefined') shift = TtlChronicle.mood(f, player.getServer()) } catch (e) { console.error(`[ttl] rep: world mood failed: ${e}`) }
+    try { if (typeof TtlNotice !== 'undefined') shift += TtlNotice.moodOf(player, f) } catch (e) { console.error(`[ttl] rep: notice mood failed: ${e}`) } // GD-T12a: church_mood
     return this.rank(this.band(player, f)) + shift > this.rank(this.rules().shop_refuse_at)
   },
 

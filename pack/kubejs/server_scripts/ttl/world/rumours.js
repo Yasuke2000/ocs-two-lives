@@ -32,6 +32,17 @@ const TtlRumours = {
     return list[Math.floor(Math.random() * list.length)]
   },
 
+  // A fact's vars by weight `w` (GD-T12a: a watched nation's facts are picked more often; default 1).
+  pickW(list) {
+    var total = list.reduce((s, v) => s + (Number(v.w) > 0 ? Number(v.w) : 1), 0)
+    var r = Math.random() * total
+    for (var i = 0; i < list.length; i++) {
+      r -= Number(list[i].w) > 0 ? Number(list[i].w) : 1
+      if (r <= 0) return list[i]
+    }
+    return list[list.length - 1]
+  },
+
   // The canon region name of a letter, or ''.
   regionName(letter) {
     try {
@@ -95,6 +106,7 @@ const TtlRumours = {
       Object.keys(all).forEach(k => {
         var r = all[k]
         var vars = { region: self.regionName(r.homeRegion) || 'the forest', dir: self.dirOf(null) }
+        if (typeof TtlNotice !== 'undefined') try { vars.w = Number(TtlNotice.rule(server, k, 'rumour_weight')) || 1; var nt = TtlNotice.tier(server, k); if (nt >= 2) add(nt >= 4 ? 'nation_feared' : 'nation_watched', vars) } catch (e) { console.warn(`[ttl] rumours: notice unread: ${e}`) } // GD-T12a: rumour_weight, the watched nations
         if (Number(r.owed || 0) > 0 || Number(r.debuff || 0) > 0) add('nation_unrest', vars)
         if (Number(r.treasury || 0) >= Number(self.conf().rich_bronze || 2000)) add('nation_rich', vars)
         if (now - Number(r.founded || 0) < 7 * 86400000) add('nation_new', vars)
@@ -155,7 +167,7 @@ const TtlRumours = {
         }
       }
       used[def.id] = true
-      var text = this.fill(this.pick(def.texts), this.pick(facts[String(def.when)]))
+      var text = this.fill(this.pick(def.texts), this.pickW(facts[String(def.when)]))
       if (this.named(text, names)) {
         console.warn(`[ttl] rumours: ${def.id} refused, it would name a soul`)
         continue

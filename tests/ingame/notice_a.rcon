@@ -1,0 +1,41 @@
+# The Notice ladder, restart pair part A (GD-T12a; GRAND_DESIGN §5.4 step 4): TtlBotNtcR's nation (with TtlBotProbe), 30 days
+# old by the test pin, class Hazard (pinned), heat from a declared war (6) and a festival (2), stepped to tier 2 (Watched); the
+# west's stance is shifted one step warmer for 30 days (an envoy answer's shift, GD-T12b's hook). Then the bots are removed and
+# the record stays: restart the server (tools/local.sh restart) and run notice_b.rcon, which checks the record survived (tier,
+# heat, score, the class pin, the shift) and steps it once more. Also passes with a /reload instead of the restart.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotNtcR
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl notice test TtlBotNtcR reset
+ttl nation test TtlBotNtcR drop
+ttl nation test TtlBotProbe leaveparty
+ttl nation test TtlBotNtcR leaveparty
+ttl nation test TtlBotNtcR life2
+ttl nation test TtlBotProbe life2
+execute in minecraft:overworld run tp TtlBotNtcR 6 150 -2994
+ttl as TtlBotNtcR ftbteams party create TtlBotNtcRParty
+ttl as TtlBotNtcR ftbteams party invite TtlBotProbe
+ttl as TtlBotProbe ftbteams party join TtlBotNtcR
+ttl nation test TtlBotNtcR boss1
+ttl econ give TtlBotNtcR 8000
+ttl nation expect TtlBotNtcR try_found_TtlBotNtcRNation ok
+ttl notice test TtlBotNtcR reset
+ttl rep set TtlBotNtcR blumund 0
+ttl rep set TtlBotNtcR falmuth 0
+ttl notice test TtlBotNtcR age 30
+ttl notice test TtlBotNtcR class hazard
+ttl notice test TtlBotNtcR heat war_declared
+ttl notice test TtlBotNtcR heat festival
+ttl notice test TtlBotNtcR step
+ttl notice expect TtlBotNtcR tier 2
+ttl notice expect TtlBotNtcR heat 6
+ttl notice expect TtlBotNtcR score 31
+ttl notice expect TtlBotNtcR stance west wary
+ttl notice test TtlBotNtcR shift west 1 30
+ttl notice expect TtlBotNtcR stance west warm
+ttl notice expect TtlBotNtcR rule tariff_step west -1
+ttl probe cleanup
+ttlbot remove TtlBotNtcR
+ttlbot remove TtlBotProbe

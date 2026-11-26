@@ -7,7 +7,8 @@
 //               FAVOURED: the faction is the nation's home faction and the owner is favoured_band (Honored) or better, or
 //               the nation is the vassal of a nation favoured there. The Envoy office moves one step toward favoured; a
 //               council trade_sanction multiplies it (TtlCouncil.effect 'tariff'); later rules (GD-T12a's tariff_step) add
-//               steps through TtlPolitics.stepFns. [politics.neutral] factions (Dwargon) always charge base x 1, nothing
+//               steps through TtlPolitics.stepFns (notice/notice.js registers tariff_step and the western embargo, GD-T12a).
+//               [politics.neutral] factions (Dwargon) always charge base x 1, nothing
 //               else. market/shop.js +line: price x (1 + tariff) x war demand.
 //   War demand  while any war between player nations is active: [politics.war] categories x mult at every market, and
 //               they join every market's wants (market/market.js +line).
@@ -392,6 +393,7 @@ const TtlPolitics = {
       if (rel.step < 0) return
       out.push(`  ${TtlMarket.title(m.id)}: tariff ${Math.round(self.tariff(server, player, m) * 1000) / 10}% (${rel.why.join(', ')})`)
     })
+    if (n && typeof TtlNotice !== 'undefined') try { TtlMarket.markets().forEach(m => { if (TtlNotice.embargo(server, n.key, m.id)) out.push(`  ${TtlMarket.title(m.id)}: EMBARGO after a dark deed (the World's Notice, /ttl notice).`) }) } catch (e) { console.warn(`[ttl] politics: notice lines failed: ${e}`) } // GD-T12a
     if (this.warActive(server)) out.push(`  War demand: ${this.warGoods().join(', ')} x${this.num(this.part('war').mult, 1.25)} at every market.`)
     if (n && typeof TtlTreaty !== 'undefined') {
       var v = this.read(server)

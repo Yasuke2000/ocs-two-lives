@@ -133,6 +133,7 @@ const TtlIntel = {
     })
     lines.push(`  treaties: ${shown.join(', ') || 'none known'}`)
     lines.push(`  members: ${this.seenLine(server, key).join(', ')}`)
+    if (safety === 'cheap' && typeof TtlNotice !== 'undefined' && TtlNotice.rule(server, key, 'intel_price', 'guild') !== null) try { lines.push(`  guild file: ${TtlNotice.view(server, key).clsName || 'minor'} class · ${TtlNations.rankOf(rec).title} · ${TtlNations.membersOf(key).length} members`) } catch (e) { console.warn(`[ttl] intel: guild file unread: ${e}`) } // GD-T12a: the cheapest level of a watched nation
     if (typeof TtlSub !== 'undefined') {
       try {
         lines.push(`  names given: ${TtlSub.namedOfNation(server, key)}`)
@@ -223,5 +224,7 @@ TtlShop.services.intel = {
     TtlIntel.report(server, player, TtlIntel.keyOf(server, arg), String(good.safety), {})
     return { ok: true }
   },
-  pick: (server, player, shop, good) => `ttl intel pick ${shop.id} ${good.id}`
+  pick: (server, player, shop, good) => `ttl intel pick ${shop.id} ${good.id}`,
+  // GD-T12a (the Notice, intel_price): a report ABOUT a watched nation costs x0.75 at tier 1 and x0.5 from tier 2.
+  priceMult: (server, player, good, arg) => (typeof TtlNotice !== 'undefined' ? Number(TtlNotice.rule(server, TtlIntel.keyOf(server, arg), 'intel_price', 'guild')) || 1 : 1)
 }

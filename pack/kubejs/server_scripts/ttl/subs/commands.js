@@ -14,7 +14,7 @@
 //                   /ttl sub test <player> wipe              the soul's record goes, its subordinate entities are discarded
 //                   /ttl sub test <player> fake <name> <type> <hp> <atk> <arm> <ep> [lvl] [loy] [role]   a stowed fixture record
 //                   /ttl sub test <player> fall <id> · fate fallen|injured|clear · loy|lvl|post|stance|squad <id> <v> ·
-//                                   baton entity <tag>|block <x> <y> <z>|table · raw <id> <behaviour> · sweep   (GD-B2)
+//                                   baton entity <tag>|block <x> <y> <z>|table · raw <id> <behaviour> · sweep · sweephold on|off (GD-B2)
 //                   /ttl sub test <player> nosaddle on|off   a pair's mount needs no saddle (GD-T3 test hook ttl.pair.testnosaddle)
 //                   /ttl sub expect <player> count <n> | used <n> | slots <n> | unsustained <n> | awake <n> |
 //                                   cp <id|first|last> <n> [tol] | cpmin <id|first|last> <n> | entities <id|first|last> <n> | st <id|first|last> <state> |
@@ -158,7 +158,8 @@ ServerEvents.commandRegistry(event => {
       TtlSubOrders.call(s, re, calls[a[2]], `{Behaviour:${['neutral', 'passive', 'aggressive', 'protect'].indexOf(a[2])}}`)
     } else if (a[0] === 'nosaddle') s.persistentData.putBoolean('ttl.pair.testnosaddle', a[1] !== 'off') // GD-T3: a saddle is not checked
     else if (a[0] === 'sweep') TtlSubGuard.sweep(s)
-    else throw 'sub test <player> fast on|off | slots <n>|clear | enlist [naming] | cycle <id> <n> | wipe | fake <name> <type> <hp> <atk> <arm> <ep> [lvl] [loy] [role] | fall <id> | fate fallen|injured|clear | loy|lvl|post|stance|squad <id> <v> | baton entity <tag>|block <x> <y> <z>|table | raw <id> <behaviour> | nosaddle on|off | sweep'
+    else if (a[0] === 'sweephold') s.persistentData.putBoolean('ttl.subs.sweephold', a[1] !== 'off') // the 5 s sweep loop waits (a test reads a raw state first)
+    else throw 'sub test <player> fast on|off | slots <n>|clear | enlist [naming] | cycle <id> <n> | wipe | fake <name> <type> <hp> <atk> <arm> <ep> [lvl] [loy] [role] | fall <id> | fate fallen|injured|clear | loy|lvl|post|stance|squad <id> <v> | baton entity <tag>|block <x> <y> <z>|table | raw <id> <behaviour> | nosaddle on|off | sweep | sweephold on|off'
     say(ctx, `subs ${p.username}: test ${a.join(' ')} done`)
     return 1
   }

@@ -80,7 +80,7 @@ ServerEvents.commandRegistry(event => {
       got = !TtlShop.shopRefusal(s, p, shop) && TtlShop.near(s, p, parts[1]) ? 'yes' : 'no'
     } else if (parts[0] === 'price') {
       var a = pair(parts[1])
-      got = String(TtlShop.price(s, p, a[0], a[1]))
+      got = String(TtlShop.price(s, p, a[0], a[1], parts.length > 3 ? parts[2] : undefined)) // price <shop>:<good> [arg] <n>
     } else if (parts[0] === 'refused') {
       var b = pair(parts[1])
       got = TtlShop.refusal(s, p, b[0], b[1]) ? 'yes' : 'no'
@@ -93,7 +93,7 @@ ServerEvents.commandRegistry(event => {
       var bad = TtlShop.unknownItems()
       got = bad.length ? bad.join(',') : 'ok'
     } else {
-      throw 'shop expect: open <shop> <yes|no> | price <shop>:<good> <n> | refused <shop>:<good> <yes|no> | stock <shop>:<good> <n> | bought <good> <n> | items ok'
+      throw 'shop expect: open <shop> <yes|no> | price <shop>:<good> [arg] <n> | refused <shop>:<good> <yes|no> | stock <shop>:<good> <n> | bought <good> <n> | items ok'
     }
     if (got !== want) throw `shop ${p.username}: expected ${parts.slice(0, -1).join(' ')} = ${want}, got ${got}`
     say(ctx, `shop ${p.username}: ${parts.join(' ')} as expected`)

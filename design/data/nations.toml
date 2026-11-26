@@ -356,7 +356,7 @@ gift = { silver = 5 }
 # quests/requests.js) · wants (city wants filled, market/market.js) · haul (haul contracts delivered, market/caravan.js) ·
 # envoy (envoys received at a court, nations/envoy.js) · produce (units made by workers, settle/workers.js) · treaty (a
 # treaty in force at the check: state) · road (the nation market reaches a canon market by road: state) · feast, contract,
-# duties, ward (Wave 5b/5c and later).
+# ward (Wave 5b) · duties (nation duties finished, nations/duties.js, GD-T13c).
 [objectives]
 per_week = 3
 reward_cap = { gold = 3 }
@@ -469,7 +469,7 @@ text = "Finish {n} nation duties"
 target = [3, 6]
 reward = { bronze = 60 }
 weight = 2
-enabled = false
+needs = "settlement"
 
 [[objective]]
 id = "ward"

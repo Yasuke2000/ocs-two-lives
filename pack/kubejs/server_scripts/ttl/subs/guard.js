@@ -223,7 +223,7 @@ ServerEvents.tick(event => {
   var loop = () => server.scheduleInTicks(TtlSub.num(TtlSub.part('orders').sweep_ticks, 100), () => {
     if (!alive()) return
     try {
-      TtlSubGuard.sweep(server)
+      if (!server.persistentData.getBoolean('ttl.subs.sweephold')) TtlSubGuard.sweep(server) // test hook: `ttl sub test <p> sweephold on`
     } catch (e) {
       console.error(`[ttl] subs: guard sweep failed: ${e}`)
     }

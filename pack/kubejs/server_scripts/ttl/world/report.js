@@ -133,6 +133,7 @@ const TtlReport = {
     var items = []
     items.push({ slot: 4, item: 'minecraft:clock', name: rep.awayMs > 0 ? `Away ${this.awayText(rep.awayMs)}` : 'The report', color: '#55FFFF',
       lore: [`${rep.unread} unread line${rep.unread === 1 ? '' : 's'}.`, 'Read by the Great Sage.'], command: 'ttl report' })
+    if (typeof TtlNotice !== 'undefined') try { var nk = TtlNotice.natKeyOf(server, player); if (nk) items.push({ slot: 6, item: 'minecraft:spyglass', name: `The World's Notice: ${TtlNotice.tierName(TtlNotice.tier(server, nk))}`, color: TtlNotice.tier(server, nk) >= 3 ? '#FF5555' : '#009FE3', lore: TtlNotice.rulesInForce(server, nk).slice(0, 6).reduce((a, t) => a.concat(this.wrap(t)), []).concat(['/ttl notice for the score and watchers']), command: 'ttl notice' }) } catch (e) { console.warn(`[ttl] report: notice icon failed: ${e}`) } // GD-T12a: the tier, the rules in force as lore
     var slot = 9
     var self = this
     this.ORDER.forEach(g => {

@@ -4,7 +4,9 @@
 #           handed in through TtlReq, numbers and rules UNCHANGED (their own pay, caps and points)
 #   city    shopkeepers' orders (this file): rolled each world_day from the market's wants and city bounties (EP2,
 #           market.toml), paid FROM THE MARKET COFFER, never more than it holds, booked as a transfer (no new faucet)
-#   nation  duties (Wave 5, GD-T13c) and standing orders (Wave 4, GD-T13b) register later through TtlReq.source()
+#   nation  the nation's weekly objectives (SO-M3, nations/objectives.js) and its DUTIES (GD-T13c, nations/duties.js, the
+#           [nation] and [[duty]] tables below): real shortages of the nation, done by its members for service points and the
+#           owner's treasury stipend (a transfer, no new money)
 # Edit, then run `python tools/gen_data.py` (check_requests checks every key here).
 
 [cadence]
@@ -13,7 +15,7 @@ weekly_on = "monday"               # the weekly rows (market drives) roll on the
 grace_hours = { daily = 24, weekly = 48 }   # Q10: a daily may be handed in until 24 h after its day, a weekly 48 h after its week
 
 [limits]
-held = { guild = 3, city = 2 }     # Q1: requests held at once (guild = economy.toml [guild] max_active, built)
+held = { guild = 3, city = 2, nation = 2 }   # Q1: requests held at once (guild = economy.toml [guild] max_active, built)
 paid_per_day = { city = 2 }        # Q1: paid city completions a day across all markets; later ones pay reputation only
 weekly_coin_cap = { gold = 15 }    # Q2: coins one soul earns from TtlReq-paid requests a week; above it reputation only
 rep_per_faction_per_day = 3        # Q6: reputation from requests per faction per day
@@ -89,3 +91,88 @@ cadence = "weekly"
 delegable = false
 weight = 1
 text = "Market drive: {market} needs {n} {good} this week, from every soul together."
+
+# Nation duties (GD-T13c, nations/duties.js; §4b.2 "Nation duty", Q1, Q7). The world_day step `duties` (step_order, after
+# `requests`) lists up to duties_per_day duties per nation, only for shortages that exist now, picked by urgency (the order of
+# the [[duty]] rows). A member takes one (`/ttl nation duties take <n>`, held at once: [limits] held.nation), fixes the shortage
+# and reports it (`/ttl nation duties done`): service points for that member (the nation record's `svc`) and the owner's
+# STIPEND (`/ttl nation stipend <bronze per service point>`, default 0): paid from the treasury, a transfer (no faucet), at most
+# stipend_cap_pct of the treasury a week (a stipend rate above it is refused). Only souls seen in the last seen_days days earn
+# service (Q7). Titles at service thresholds are titles only (GR6). A finished duty counts for the SO-M3 objective `duties` and
+# (for an online soul) as a paid request.
+[nation]
+step_order = 56
+duties_per_day = 3
+seen_days = 7
+stipend_cap_pct = 0.20
+feed_open_days = 2                 # duty `feed` appears under this many days of meals in the Granaries ...
+feed_done_days = 3                 # ... and is done at this many
+bill_per = 50                      # duty `bill`: 1 service per this many bronze paid into the treasury since it was taken (max: its service)
+ward_weekday = 4                   # duty `ward`: from this UTC weekday (4 = Thursday; 0 = Sunday) while the week's patrols are short
+titles = [{ at = 50, id = "pillar", title = "Pillar of {nation}" }, { at = 200, id = "stewards_hand", title = "Steward's Hand" }]
+
+# The duties, most urgent first. `service` points for the soul who does it; `delegable` (a standing order may take it: later,
+# GD-T13b's job kind `request` does not read duties yet); `owner_only` (only the owner may take it).
+[[duty]]
+id = "feed"
+title = "Feed the workers"
+text = "The Granary holds under 2 days of meals: bring food until it holds 3."
+service = 2
+delegable = true
+
+[[duty]]
+id = "supply_site"
+title = "Supply the site"
+text = "A construction site waits for materials: put the next stage's materials in its Site Chest."
+service = 2
+delegable = true
+
+[[duty]]
+id = "fill_need"
+title = "Fill a need"
+text = "A worker lacks something (the Needs board): put it in the building's chest."
+service = 1
+delegable = true
+
+[[duty]]
+id = "ward"
+title = "Patrol the ward"
+text = "The forest ward's patrols for this week are not won yet: win one."
+service = 3
+delegable = true
+
+[[duty]]
+id = "garrison"
+title = "Man the garrison"
+text = "A settlement has fewer guards than its tier asks: fill a guard post."
+service = 2
+delegable = false
+
+[[duty]]
+id = "bill"
+title = "Cover the bill"
+text = "The treasury holds less than next Monday's upkeep: pay in until it covers the bill."
+service = 3
+delegable = false
+
+[[duty]]
+id = "tribe"
+title = "Feed the sworn tribe"
+text = "A sworn tribe was not fed for 7 days: bring it food."
+service = 2
+delegable = false
+
+[[duty]]
+id = "shipment"
+title = "Fill the shipment"
+text = "An export contract is short for this week: put the units in the Warehouse."
+service = 2
+delegable = true
+
+[[duty]]
+id = "envoy"
+title = "Answer the envoy"
+text = "An envoy has waited 3 days at the Town Hall: the owner answers."
+service = 1
+delegable = false
+owner_only = true

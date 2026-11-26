@@ -596,3 +596,69 @@ neighbours away, expeditions, standing, objectives, workers, dojo, cast, own_spo
 guild_npcs, intel, politics_market, treaties and war were rerun green alone. `python tools/validate.py`: packwiz found
 pack/index.toml stale and refreshed it (commit it), and docs/configs.md was stale from the new Easy NPC preset
 (`python tools/config_index.py` regenerated it); `gen_data --check`, `gen_ttl_commands --check` and `gen_npcs --check` pass.
+
+## Wave 5c: the world takes notice, the nation asks for help (26/11/2026)
+
+Environment: as Wave 5b (own world, RCON 25576; changed files copied one by one into `server/` and local.sh's baseline `pack/`,
+then `/reload`; `tools/local.sh sync` not used). Test cell: the Wave 0 probe platform for every new test (nothing is placed for
+the Notice tests; duties.rcon builds a Granary and a Farm as contracts.rcon does and removes them).
+
+**No restart needed and no new startup registration**: every Wave 5c file is a server script, data or a test. **Restart pair
+for the coordinator:** `notice_a` -> restart -> `notice_b` (passes with a `/reload` in between). **No world build awaits
+approval.**
+
+| Pkg | Status | Files | Test |
+| --- | --- | --- | --- |
+| GD-T12a Notice ledger and passive rules | **done** (Wave 6 rows are data only) | `notice/notice.js`, `notice/commands.js` (new); +lines `battle/might.js` (touch on a class change, after the save), `nations/treaties.js` (oathbreaker), `nations/war.js` (war_declared / war_unprovoked, war_won), `intel/intel.js` (service `priceMult`, the cheap report's guild file), `market/shop.js` (`price(..., arg)` applies a service's `priceMult`; buy passes the arg), `market/commands.js` (`shop expect price <shop>:<good> [arg] <n>`), `world/rumours.js` (weighted facts, `nation_watched` / `nation_feared`), `market/politics.js` (embargo line in `/ttl politics`; the step and refusal hooks are registered from notice.js), `market/contracts.js` (export_slots: sign refusal, +1 slot; the +1 reliability is a `TtlContracts.listen` in notice.js), `rep/rep.js` (church_mood in shopOpen / guardsHostile), `discord/gazette.js` (the tier list), `world/report.js` (the menu icon); `design/data/notice.toml` (new), `away.toml [groups] notice`, `story.toml [[away.line]] notice`, `rumours.toml` 2 rumours; gen_data `check_notice`, RUMOUR_WHEN | `notice.rcon` ok; `notice_a` -> reload -> `notice_b` ok |
+| GD-T13c nation duties | **done** (standing orders on duties not built) | `nations/duties.js` (new); +lines `settle/workers.js` (triggers feed, fill_need; `needMet`), `settle/site.js` (trigger supply_site; `supplied`), `nations/objectives.js` (the nation source lists, takes and turns in duties), `nations/commands.js` (expect `svc`, `stipend`); `requests.toml [nation] [[duty]]`, `[limits] held.nation`, `nations.toml` objective `duties` enabled (`needs = "settlement"`); gen_data `check_duties` | `duties.rcon` ok |
+
+Wave 5 exit (whole wave): a settlement feeds its workers, ships a contract while its owner is away and reports it:
+`contracts.rcon` (5b) stays green with the 5c hooks in place (also inside the full run below).
+
+Player-facing changes worth knowing (rows in design/decisions.md 26/11/2026, one per package):
+- The Notice: a nation's tier is public (#world-news on a change, the gazette's list); score parts, heat and stances only through
+  `/ttl notice` for members. Tiers 1+ change real prices: reports ABOUT a watched nation cost x0.75 / x0.5; from tier 2 the western
+  stance moves the Blumund tariff one step (cold +1, warm -1; tier 4+ wary +1, warm favoured) and the Church's mood (cold -1/-2
+  bands, wary -1 from tier 4: shops and guards of holy_church); tier 4 cold + a dark deed (an unprovoked war, a broken treaty) = 7
+  days of embargo at Blumund (Dwargo and nation stalls never); tier 3+ export_slots (cold: no new contracts with Blumund/Dwargo,
+  warm: +1 slot and +1 reliability a week). Young nations (under 14 days) never pass tier 1. `market/shop.js price` now takes the
+  service argument (the intel nation) so a report's price depends on its target.
+- Heat comes from war declarations (6, unprovoked 12), won wars (6), broken treaties (10), rank-ups (3) and festivals with guests
+  (2); -2 a day (-3 with an Envoy), -3 once a week for a ward kept Calm 7 days.
+- Duties: members see at most 3 shortages a day on `/ttl nation duties` (and `/ttl req board nation`), take up to 2, report with
+  `done`; service points per member and the owner's optional stipend (a treasury transfer, capped at 20% of the treasury a week).
+  The weekly objective "Serve the nation" (finish N duties) can now be drawn (nations with a settlement).
+
+Hooks left for Wave 6 (GD-T12b, CL4): `TtlNotice.onTier(fn(server, key, from, to))`, `stance(server, key, watcher)`,
+`queue(server, key, ev)` / `waiting(server, key, days)` (the event queue `ev`; the duty `envoy` reads `waiting`), `shiftStance`
+(an envoy answer's shift), `rule(server, key, key[, watcher])` for the `wave = 6` rows (envoys, raid_weight, guild_desk,
+court_pact, tribute, examiner, challenge, fealty, sanction, summons, hero_eye, survey_jobs), `TtlNotice.heat` kinds
+`calamity_kill`, `caravan_raided`, `endow`, `covert_exposed` (not hooked: bosses, caravans, naming and covert are not on this wave's
++line list); `TtlDuties.trigger('garrison', ...)` for CL4's guard posts.
+
+Also fixed here (a test race, not a 5c feature): `subs_orders` read Tensura's raw Aggressive back as 3 in the 5b full run because the
+5 s domain sweep could hold it to Protect between the set and the read. New test hook `ttl sub test <p> sweephold on|off` (server
+persistentData `ttl.subs.sweephold`; subs/guard.js's loop skips while set, the explicit `sweep` hook still runs); subs_orders.rcon
+holds the loop around that read. `necro_legion` ("noaltar") passed in the full run below without a change: no cause was found in
+the code; it did not recur.
+
+Environment findings (Wave 5c):
+- An Ifrit (Tensura's summon, `IfritCloneEntity`, near x -30..6, y 70-78, z -1000 around the Life 2 arrival) killed fresh bots
+  four times during the full run (TtlBotNatE, TtlBotAbK, TtlBotDwB, TtlBotExped). Only `expeditions` failed from it (TtlBotExped
+  died mid-test, its coins went to a grave: "The supplies cost 8 bronze", balance 157 instead of 213); green alone right after.
+  Probably left over from bosses.rcon; worth a look by the coordinator (not touched here: it stands outside the test cell).
+- Notice records of test nations are pruned by the `notice` step once the nation is gone; the duty board likewise.
+
+gen_data checks added: `check_notice` (watchers, heat kinds, rule rows and array lengths, milestones, markets, away kind),
+`check_duties` (the [nation] knobs, the nine [[duty]] rows in urgency order, held.nation, the `duties` objective enabled);
+RUMOUR_WHEN `nation_watched`, `nation_feared`. docs/dev/ttl-commands.toml: `notice`, `nation duties`, `nation stipend`, the
+`sub test sweephold` hook; ttl-commands.md regenerated (113 commands). docs/dev/data-schema.md: `ttl.notice`, the duty board in
+`ttl.req.board`, nation fields `svc`, `stipend`, `stipWk`, the duty titles.
+
+After (`tools/local.sh test all`, own world, 26/11 ~19:35-20:20, 2513 s, 158 tests): **151 passed, 6 skipped, 1 failing**. Was
+146 passed, 6 skipped, 2 failing of 154 (Wave 5b). The 4 new tests (notice, notice_a, notice_b, duties) pass inside the full run
+(the restart pair back-to-back: the coordinator still runs it around a real restart), and so do necro_legion and subs_orders.
+Failing: `expeditions`, the Ifrit above (green alone). Skipped: the same 6. Before the full run intel, war, treaties, contracts,
+objectives, workers, construction, politics_market, discord_news, might, report, shops, market, nations and requests were rerun
+green alone. `python tools/validate.py`: packwiz found pack/index.toml stale (the new scripts) and refreshed it (commit it); the
+rerun passes. `gen_data --check` and `gen_ttl_commands --check` pass.

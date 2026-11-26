@@ -1,0 +1,136 @@
+# Nation duties (GD-T13c: nations/duties.js, +lines settle/workers.js (feed, fill_need), settle/site.js (supply_site),
+# nations/objectives.js, nations/commands.js; design/data/requests.toml [nation] [[duty]]; GRAND_DESIGN §4b.2).
+# A real nation on the Wave 0 probe platform (as contracts.rcon): TtlBotDtyA (owner) and TtlBotDtyB, chunk 0,-188 claimed, a
+# settlement with a Granary (#1, 6 barrels, EMPTY) and a Farm (#2) worked by a hired hand.
+#   Stipend: 20% of the treasury (2300) is 460: 500 refused, 10 bronze a service point set (B, not the owner: refused).
+#   The roll: the empty Granary lists the duty `feed`. B takes it; A cannot (taken); "done" is refused while the Granary is
+#   empty; 16 bread in: done, B +2 service, a stipend of 20 bronze from the treasury (2300 -> 2280) into B's purse with the
+#   faucet counter unchanged (a transfer), the objective `duties` 1.
+#   Three more shortages the same day (test fakes supply_site, fill_need, ward): the day holds 3 duties (feed done + 2), the
+#   fourth (ward) is not listed. B away 8 days (test offline 192 h): refused "unseen"; back: takes two. A fake fixed: done
+#   (+2, stipend 20). The other fixed and the world_day step's pass (`daily`): completes for the holder (+1, stipend 10).
+# Every block is removed at the end.
+# Expect in the log: "[ttl] duties: TtlBotDtyNation has 1 duty for day <d>: feed", "[ttl] duties: TtlBotDtyB finished feed (d1) of
+# TtlBotDtyNation: service +2 (2), stipend 20".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotDtyA
+ttlbot spawn TtlBotDtyB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl settle test TtlBotDtyA wipe
+ttl nation test TtlBotDtyA drop
+ttl nation test TtlBotDtyB leaveparty
+ttl nation test TtlBotDtyA leaveparty
+ttl nation test TtlBotDtyA life2
+ttl nation test TtlBotDtyB life2
+ttl away test TtlBotDtyA reset
+ttl away test TtlBotDtyB reset
+clear TtlBotDtyA
+clear TtlBotDtyB
+execute in minecraft:overworld run tp TtlBotDtyA 6 150 -2994
+execute in minecraft:overworld run tp TtlBotDtyB 5 150 -2994
+execute as TtlBotDtyA at TtlBotDtyA run ftbchunks unclaim
+ttl as TtlBotDtyA ftbteams party create TtlBotDtyParty
+ttl as TtlBotDtyA ftbteams party invite TtlBotDtyB
+ttl as TtlBotDtyB ftbteams party join TtlBotDtyA
+ttl nation test TtlBotDtyA boss1
+ttl econ give TtlBotDtyA 8000
+ttl nation expect TtlBotDtyA try_found_TtlBotDtyNation ok
+execute as TtlBotDtyA at TtlBotDtyA run ftbchunks claim
+ttl nation expect TtlBotDtyA claims 1
+execute as TtlBotDtyA run ttl nation deposit gold 30
+ttl settle test TtlBotDtyA desk
+ttl settle expect TtlBotDtyA tryfound TtlBotDtyTown ok
+ttl settle test TtlBotDtyA infra 200
+ttl nation duties test TtlBotDtyA reset
+# The Granary (#1) and the Farm (#2).
+execute in minecraft:overworld run fill 2 150 -3008 7 150 -3008 minecraft:barrel
+execute in minecraft:overworld run fill 2 150 -3006 9 150 -3001 minecraft:farmland[moisture=7]
+execute in minecraft:overworld run fill 2 151 -3006 9 151 -3001 minecraft:wheat
+execute in minecraft:overworld run setblock 2 150 -3007 minecraft:chest
+ttl settle expect TtlBotDtyA tryregister granary 2 150 -3008 7 150 -3008 scanning
+@until 10 ttl settle expect TtlBotDtyA building granary 1
+ttl settle expect TtlBotDtyA tryregister farm 2 150 -3007 9 151 -3001 scanning
+@until 10 ttl settle expect TtlBotDtyA building farm 1
+ttl settle worker expect TtlBotDtyA try hire 2 ok
+ttl nation expect TtlBotDtyA treasury 2300
+ttl nation objectives test TtlBotDtyA roll duties road haul
+# The stipend: at most 20% of the treasury.
+ttl nation duties expect TtlBotDtyA trystipend 500 cap
+ttl nation duties expect TtlBotDtyB trystipend 10 notowner
+ttl nation duties expect TtlBotDtyA trystipend 10 ok
+ttl nation expect TtlBotDtyA stipend 10
+execute as TtlBotDtyA run ttl nation stipend
+# The roll: the empty Granary asks for food.
+ttl nation duties test TtlBotDtyA roll
+ttl nation duties expect TtlBotDtyA count 1
+ttl nation duties expect TtlBotDtyA listed feed yes
+ttl nation duties expect TtlBotDtyA state feed open
+execute as TtlBotDtyA run ttl nation duties
+execute as TtlBotDtyA run ttl req board nation
+ttl nation duties expect TtlBotDtyB trytake feed ok
+ttl nation duties expect TtlBotDtyB held 1
+ttl nation duties expect TtlBotDtyA trytake feed taken
+ttl nation duties expect TtlBotDtyB trydone notyet
+# Food in: done. Service +2, a stipend of 20 bronze moved from the treasury (a transfer: the faucet counter does not move).
+execute in minecraft:overworld run item replace block 2 150 -3008 container.0 with minecraft:bread 16
+ttl req test faucetmark
+ttl nation duties expect TtlBotDtyB trydone ok
+ttl nation duties expect TtlBotDtyB svc 2
+ttl nation expect TtlBotDtyB svc 2
+ttl nation duties expect TtlBotDtyA state feed done
+ttl nation expect TtlBotDtyA treasury 2280
+ttl econ expect TtlBotDtyB balance 20
+ttl req expect faucet_delta 0
+ttl nation objectives expect TtlBotDtyA got duties 1
+ttl away expect TtlBotDtyB count request 1
+# Three more shortages the same day: the day holds three duties; the fourth is not listed.
+ttl nation duties test TtlBotDtyA fake supply_site on
+ttl nation duties test TtlBotDtyA fake fill_need on
+ttl nation duties test TtlBotDtyA fake ward on
+ttl nation duties test TtlBotDtyA roll
+ttl nation duties expect TtlBotDtyA count 3
+ttl nation duties expect TtlBotDtyA listed supply_site yes
+ttl nation duties expect TtlBotDtyA listed fill_need yes
+ttl nation duties expect TtlBotDtyA listed ward no
+# A member not seen for 8 days takes no duty (Q7).
+ttl away test TtlBotDtyB offline 192
+ttl nation duties expect TtlBotDtyB trytake supply_site unseen
+ttl away test TtlBotDtyB reset
+ttl nation duties expect TtlBotDtyB trytake supply_site ok
+ttl nation duties expect TtlBotDtyB trytake fill_need ok
+ttl nation duties expect TtlBotDtyB held 2
+# One shortage gone: done (+2). The other gone: the world_day pass completes it for the holder (+1).
+ttl nation duties test TtlBotDtyA fake supply_site off
+ttl nation duties expect TtlBotDtyB trydone ok
+ttl nation duties expect TtlBotDtyB svc 4
+ttl nation expect TtlBotDtyA treasury 2260
+ttl nation duties test TtlBotDtyA fake fill_need off
+ttl nation duties test TtlBotDtyA daily
+ttl nation duties expect TtlBotDtyB svc 5
+ttl nation duties expect TtlBotDtyA state fill_need done
+ttl nation expect TtlBotDtyA treasury 2250
+ttl econ expect TtlBotDtyB balance 50
+ttl nation duties expect TtlBotDtyB held 0
+ttl nation duties expect TtlBotDtyB title pillar no
+# Clean up.
+ttl nation duties test TtlBotDtyA reset
+ttl nation objectives test TtlBotDtyA reset
+ttl away test TtlBotDtyA reset
+ttl away test TtlBotDtyB reset
+execute in minecraft:overworld run fill 2 150 -3008 9 151 -2998 minecraft:air
+kill @e[type=minecraft:item,x=-11,y=148,z=-3011,dx=22,dy=8,dz=22]
+ttl settle test TtlBotDtyA wipe
+execute in minecraft:overworld run tp TtlBotDtyA 6 150 -2994
+execute as TtlBotDtyA at TtlBotDtyA run ftbchunks unclaim
+ttl nation test TtlBotDtyA drop
+ttl nation test TtlBotDtyB leaveparty
+ttl nation test TtlBotDtyA leaveparty
+execute as TtlBotDtyA at TtlBotDtyA run ftbchunks unclaim
+clear TtlBotDtyA
+clear TtlBotDtyB
+ttl probe cleanup
+ttlbot remove TtlBotDtyA
+ttlbot remove TtlBotDtyB
+ttlbot remove TtlBotProbe

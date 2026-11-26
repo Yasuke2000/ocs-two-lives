@@ -222,6 +222,7 @@ const TtlTreaty = {
     if (!v.casus[otherKey]) v.casus[otherKey] = {}
     v.casus[otherKey][breakerKey] = now + this.num(c.casus_days, 30) * this.D
     this.write(server, v)
+    if (typeof TtlNotice !== 'undefined') try { TtlNotice.heat(server, breakerKey, 'oathbreaker') } catch (e) { console.error(`[ttl] treaties: notice heat failed: ${e}`) } // GD-T12a: oathbreaker heat (dark)
     var all = TtlNations.all(server)
     if (player) {
       try {
