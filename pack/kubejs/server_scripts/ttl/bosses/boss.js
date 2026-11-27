@@ -1348,6 +1348,22 @@ const TtlBoss = {
     console.info(`[ttl] boss: ${def.id} defeated by ${names.join(', ')}${killers > 0 ? '' : ' (no kill credit: shared by everyone in the fight)'}${rec.wild ? ' (wild)' : ''}${rec.echo ? ' (an echo)' : ''}`)
     this.announce(server, def, names, rec.echo)
     try { if (typeof TtlChronicle !== 'undefined') TtlChronicle.bossKill(server, def.id, rec, names) } catch (e) { console.error(`[ttl] boss: chronicle note for ${def.id} failed: ${e}`) }
+    // GD-T12b: a calamity boss (notice.toml [levers] calamity_bosses) killed: calamity_kill heat for each killer's nation, once.
+    try {
+      if (typeof TtlNotice !== 'undefined' && !rec.echo && ((TtlNotice.part('levers').calamity_bosses || []).map(String).indexOf(String(def.id)) >= 0)) {
+        var hot = {}
+        names.forEach(n => {
+          var bp = server.getPlayerList().getPlayerByName(String(n))
+          var bn = bp ? TtlNations.of(server, bp) : null
+          if (bn && !hot[bn.key]) {
+            hot[bn.key] = true
+            TtlNotice.heat(server, bn.key, 'calamity_kill')
+          }
+        })
+      }
+    } catch (e) {
+      console.error(`[ttl] boss: notice heat for ${def.id} failed: ${e}`)
+    }
   },
 
   // Party members who share the kill without being contributors themselves: in the roster frozen when their party first

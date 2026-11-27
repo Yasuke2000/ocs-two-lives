@@ -1,9 +1,10 @@
 // priority: 57
 // /ttl req (GD-T13a, quests/requests.js; data design/data/requests.toml).
 // Players (Life 2): /ttl req                                   your requests and caps (also /ttl req status)
-//                   /ttl req board [guild [desk|fuze] | city <market|shop> | nation]   a board (city at a shop: the chest menu too; nation: SO-M3)
-//                   /ttl req take <n|rid> [shop] · take guild <slot|id> [desk|fuze]
-//                   /ttl req turnin [shop] · turnin guild [desk|fuze]
+//                   /ttl req board [guild [desk|fuze] | city <market|shop> | nation | survey | desk]   a board (city at a shop: the chest menu too; nation: SO-M3;
+//                                                             survey / desk: GD-T12b's survey jobs and public duties of other nations)
+//                   /ttl req take <n|rid> [shop] · take guild <slot|id> [desk|fuze] · take survey|desk <id>
+//                   /ttl req turnin [shop] · turnin guild [desk|fuze] · turnin survey|desk
 //                   /ttl req drop <n|rid>                     a dropped city order cannot be taken again this period
 // Ops:              /ttl req roll [week]                      roll today's city orders now (week: also new drives)
 //                   /ttl req test <player> reset | row <market> <i> supply <good> <n> <unit> | row <market> <i> parcel <dest> |
@@ -62,6 +63,10 @@ ServerEvents.commandRegistry(event => {
       TtlReq.sources.guild.lines(s, p, a[1]).forEach(l => say(ctx, l))
       return 1
     }
+    if (a[0] === 'survey' || a[0] === 'desk') { // GD-T12b: survey jobs, public duties
+      TtlReq.sources[a[0]].lines(s, p).forEach(l => say(ctx, l))
+      return 1
+    }
     var where = a[0] === 'city' ? a[1] : a[0]
     if (!where) {
       var here = p ? TtlReq.nearMarket(s, p, null) : null
@@ -89,6 +94,11 @@ ServerEvents.commandRegistry(event => {
       say(ctx, `Free Guild: you accepted "${e.b.title}".`)
       return 1
     }
+    if (a[0] === 'survey' || a[0] === 'desk') {
+      TtlReq.sources[a[0]].take(server(ctx), p, a[1])
+      say(ctx, a[0] === 'survey' ? `Survey job ${a[1]} taken: stand at its point, then /ttl req turnin survey.` : `Public duty ${a[1]} taken: fix the shortage, then /ttl req turnin desk.`)
+      return 1
+    }
     TtlReq.take(server(ctx), p, a[0], a[1] || null)
     return 1
   }
@@ -99,6 +109,11 @@ ServerEvents.commandRegistry(event => {
     if (a[0] === 'guild') {
       var n = TtlReq.sources.guild.turnin(server(ctx), p, a[1])
       say(ctx, `Free Guild: ${n} bounty${n === 1 ? '' : 'ies'} handed in.`)
+      return 1
+    }
+    if (a[0] === 'survey' || a[0] === 'desk') {
+      var paid = TtlReq.sources[a[0]].turnin(server(ctx), p)
+      say(ctx, `Handed in: ${TtlEcon.text(paid)}.`)
       return 1
     }
     var k = TtlReq.turnin(server(ctx), p, a[0] || null)

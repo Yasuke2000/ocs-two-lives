@@ -39,11 +39,23 @@ answer_days = 7                    # an envoy's choice waits this long
 dark_stance_days = 14              # every watcher one step colder after a dark heat event
 history = 20                       # heat events and tier changes kept per nation
 
-# Ways down that need no envoy (§4b.1 "Ways down"): a ward of the Forest Mandate kept Calm `calm_days` (GD-T6) lowers heat once
-# a week. The credit, the feast host and the envoy answers come with GD-T12b.
+# Ways down (§4b.1 "Ways down"): a ward of the Forest Mandate kept Calm `calm_days` (GD-T6) lowers heat once a week (GD-T12a).
+# GD-T12b: `/ttl notice credit` (Youm takes the credit, ep. 17) within credit_hours of a calamity_kill halves that event's heat,
+# once, for credit_cost from the treasury (a sink); a feast (T11) while an envoy waits hosts it: heat feast_heat and that
+# watcher +1 step for feast_shift_days, once per feast_every_days per watcher; members finishing guild_requests guild requests
+# in an economy week warm the guild one step for guild_requests_days. calamity_bosses: a credited kill of one of these
+# bosses.toml bosses books calamity_kill for the killers' nations (bosses/boss.js +line; SO-W4's alliance books its own).
 [levers]
 calm_ward = -3
 calm_days = 7
+credit_hours = 48
+credit_cost = { gold = 2 }
+feast_heat = -5
+feast_shift_days = 14
+feast_every_days = 14
+guild_requests = 10
+guild_requests_days = 7
+calamity_bosses = ["orc_lord", "orc_disaster", "charybdis"]
 
 # The watchers. `factions` are read for the stance (factions.toml ids); `from_tier` is the first tier at which the watcher acts;
 # `special`: guild_rank (warm also while a member holds guild rank `guild_rank` or better), monsters (at best wary while half or
@@ -330,10 +342,13 @@ cold = [1]
 off = ["wary", "warm"]
 idle = 0
 wave = 6
+soon = true                        # the Church champion's duel (SO-W3) is not built: listed "(soon)", acts on nothing
 milestone = "first_true_hero"
 text = "a Church champion demands a duel"
 
-# Tribute (G15; GD-T12b, Wave 6 acts on it): a cold `west` asks a tier 3+ nation for coins into the Marris coffer.
+# Tribute (G15; GD-T12b): a cold `west` asks a tier 3+ nation for min(treasury_pct of the treasury, gold_per_tier x tier) a
+# week for `weeks` weeks, paid into `pay_into`'s coffer (Marris: not a market.toml market yet (EP7): its coffer holds the coins
+# until it opens). Never below `floor` and never while an upkeep debuff holds (NG4): a week there is skipped, not owed.
 [tribute]
 enabled = true
 treasury_pct = 0.05
@@ -342,3 +357,217 @@ weeks = 4
 floor = { gold = 2 }
 every_days = 28
 pay_into = "marris"
+
+# ---- GD-T12b: the watchers act (notice/events.js, notice/pacts.js) --------------------------------------------------------
+# Reactions (envoys, guild challengers) obey [limits] cooldown_days and week_max (NG3); NG2 keeps tiers 0-1 and young nations
+# free of them. stay_days: an open envoy stands as an Easy NPC (npcs.toml notice_envoy_<watcher>) at the capital's Town Hall
+# (+ npc_offset) while a member is online; force_days: a patrol, sortie or duel named in an answer must happen within this,
+# else it lapses. poll_ticks: the poll (seen members, envoy NPCs, queued forces, the NG3 queue). check_*: the Counter check
+# (§3.5 example 3) with the Envoy office holder: p = clamp(check_base + check_per_lvl x (lvl - tier) + check_office +
+# check_loyalty x (loyalty - 50) / 50, 0.05, 0.95).
+[events]
+stay_days = 3
+force_days = 7
+npc_offset = [3, 0, 0]
+poll_ticks = 200
+check_base = 0.5
+check_per_lvl = 0.06
+check_office = 0.10
+check_loyalty = 0.05
+
+# Envoys (§4b.1 "Envoys"). The director (events.toml notice_envoy) sends the first row by `priority` that may come: `tier`+,
+# the watcher's stance in `stances` (all when absent), `rule` in force with a value > 0, not within every_days (or the rule
+# `every_rule`'s value) of the last one of its kind, none of its kind waiting, no court pact flag `block_pact`. watcher = "warm":
+# the first warm watcher whose court pact may be had (notice/pacts.js). `choices` are the answers; the choice `unanswered` applies when it
+# goes unanswered for [limits] answer_days while a member was seen (`unanswered`). Each choice is a table of effects:
+#   heat (+/-), shift (+/- step of the envoy's watcher for shift_days; with tribute: while it is paid), meals (from the
+#   capital's Granary), gold (from the treasury, a sink), mission (an SO-M1 success), file_days (the Might number joins the
+#   guild's file), survey_extra / survey_days, pact (the court pact, a gift from the treasury), tribute (pay `per` a week),
+#   counter (the Envoy office's check: halves it or adds a week), tariff / church_tariff (steps for tariff_days), force (a
+#   battle.toml [[force]] within [events] force_days; force_kind raid | challenge) with win / lose effects (shift, heat,
+#   renown, rep, loyalty, title), renown, rep = { faction = n } (the owner), loyalty (every subordinate of the members),
+#   title (a stage ttl.title.<title_id> for the owner), only (the answer needs that stance), feast (a feast answers it).
+# labels / results: the menu's buttons and what each one does (NG7: every result is shown before it bites).
+[[envoy]]
+id = "tribute"
+watcher = "west"
+tier = 3
+stances = ["cold"]
+rule = "tribute"
+every_days = 28
+block_pact = "no_tribute"
+priority = 1
+title = "An envoy of Falmuth"
+asks = "a tribute of {per} a week for {weeks} weeks, paid into the Marris coffer"
+choices = ["pay", "counter", "refuse"]
+unanswered = "refuse"
+pay = { heat = -4, shift = 1, tribute = true }
+counter = { heat = -4, shift = 1, tribute = true, counter = true }
+refuse = { heat = 4, tariff = 1, tariff_days = 14, force = "falmuth_patrol", force_kind = "raid" }
+labels = { pay = "Pay", counter = "Counter-offer (Envoy office)", refuse = "Refuse" }
+results = { pay = "Heat -4; the west warms one step while you pay", counter = "Your Envoy bargains: half the tribute, or a week more; then pay", refuse = "Heat +4; Blumund and Marris tariffs +1 step for 14 days; a Falmuth patrol raids within 7 days" }
+
+[[envoy]]
+id = "fealty"
+watcher = "lords"
+tier = 4
+stances = ["cold", "wary"]
+rule = "fealty"
+every_rule = "fealty"
+block_pact = "no_fealty"
+priority = 2
+title = "A majin envoy"
+asks = "fealty to a Demon Lord"
+choices = ["duel", "bow", "refuse"]
+unanswered = "refuse"
+duel = { force = "majin_envoy", force_kind = "challenge", win = { title = "Stood before a Demon Lord's envoy", title_id = "lords_envoy", shift = 1, shift_days = 30, renown = 2 }, lose = { loyalty = -3 } }
+bow = { heat = -6, renown = -2 }
+refuse = { rep = { eurazania = -3 } }
+labels = { duel = "Duel", bow = "Bow", refuse = "Refuse" }
+results = { duel = "Your garrison faces the envoy's retinue: win = a title, the lords +1 step for 30 days, renown +2; lose = loyalty -3 on every subordinate", bow = "Heat -6; renown -2", refuse = "Your owner -3 with Eurazania" }
+
+[[envoy]]
+id = "examiner"
+watcher = "church"
+tier = 3
+rule = "examiner"
+every_days = 28
+block_pact = "no_examiner"
+priority = 3
+double_dark = true                 # while he stays, every dark heat event counts double
+title = "A Temple Knight examiner"
+asks = "to stay three days and examine your nation"
+choices = ["host", "ignore", "expel"]
+unanswered = "ignore"
+host = { meals = 8, gold = 1, heat = -5, shift = 1, shift_days = 14, feast = true }
+ignore = { church_tariff = 1, tariff_days = 7 }
+expel = { only = "cold", heat = 6, force = "temple_sortie", force_kind = "challenge" }
+labels = { host = "Host (8 meals, 1 gold)", ignore = "Ignore", expel = "Expel (cold only)" }
+results = { host = "Heat -5; the Church +1 step for 14 days (a feast hosts him too)", ignore = "The Church's tariff doubled for members for 7 days", expel = "Heat +6; a Temple Knight sortie challenges your garrison within 7 days" }
+
+[[envoy]]
+id = "pact"
+watcher = "warm"
+tier = 3
+rule = "court_pact"
+every_days = 30
+priority = 4
+title = "A court envoy"
+asks = "a court pact with {court} for 30 days: {pact}"
+choices = ["accept", "decline"]
+unanswered = "decline"
+accept = { pact = true }
+decline = {}
+labels = { accept = "Accept (a gift)", decline = "Decline" }
+results = { accept = "A gift bought at that court's market seals a 30-day pact", decline = "Nothing" }
+
+[[envoy]]
+id = "clerk"
+watcher = "guild"
+tier = 2
+stances = ["cold", "wary"]
+every_days = 14
+priority = 5
+title = "A clerk of the Free Guild"
+asks = "to complete the guild's file on your nation"
+choices = ["cooperate", "decline"]
+unanswered = "decline"
+cooperate = { shift = 1, shift_days = 14, file_days = 30 }
+decline = { survey_extra = 1, survey_days = 14 }
+labels = { cooperate = "Cooperate", decline = "Decline" }
+results = { cooperate = "Your Might joins the guild's file; the guild +1 step for 14 days", decline = "+1 survey job a week near your borders for 14 days" }
+
+[[envoy]]
+id = "observer"
+watcher = "dwargon"
+tier = 2
+every_days = 14
+priority = 6
+title = "An observer from Dwargon"
+asks = "to stay three days and watch"
+choices = ["receive", "ignore"]
+unanswered = "ignore"
+receive = { meals = 4, shift = 1, shift_days = 14, mission = true }
+labels = { receive = "Receive (4 meals)", ignore = "Ignore" }
+results = { receive = "Dwargon +1 step for 14 days; counts as an envoy mission", ignore = "Nothing" }
+
+# Court pacts (notice/pacts.js; §4b.1 "Court pact with"). court = a nations.toml [[envoy.court]] (its gift, bought at its market;
+# else `gift` from the treasury); held at once: tier - 1. Effects: fee_mult and slots (T8 masters), no_challenge, survey (survey
+# jobs a week at most), desk_any, favoured (markets at favoured trade from favoured_tier), no_tribute, no_fealty, no_examiner,
+# tariff0 (markets at tariff 0). milestone: the pact waits for that world.toml milestone (church: the C13 one does not exist
+# yet, so it is refused).
+[[pact]]
+watcher = "dwargon"
+court = "dwargon"
+days = 30
+fee_mult = 0.5
+slots = 1
+text = "masters of Dwargon come for half the fee, one more per settlement"
+
+[[pact]]
+watcher = "guild"
+court = "blumund"
+days = 30
+no_challenge = true
+survey = 1
+desk_any = true
+text = "no challengers, one survey job a week at most, a guild board at any stance"
+
+[[pact]]
+watcher = "west"
+court = "blumund"
+days = 30
+favoured = ["blumund"]
+favoured_tier = 3
+no_tribute = true
+text = "favoured trade at Blumund, no tribute"
+
+[[pact]]
+watcher = "lords"
+days = 30
+gift = { silver = 5 }
+no_fealty = true
+tariff0 = []                       # Laura's market (Eurazania) is not a market.toml market yet
+text = "no fealty envoys"
+
+[[pact]]
+watcher = "church"
+days = 30
+gift = { silver = 5 }
+milestone = "church_in_tempest"    # C13: two Saints build a church in Tempest; not a world.toml milestone yet (refused)
+no_examiner = true
+text = "no examiner; monster races pay the plain Church tariff"
+
+# Guild challengers (rule `challenge`; director event notice_challenge): forces[0] at tier 3, [1] at 4, [2] at 5; cold from tier
+# 4 one row larger. Fought by CL4 against the capital's garrison (Easy NPC parties: by the numbers). Won: win_renown to the owner
+# (at most win_renown_week a week) and the archetypes' loot; lost: injuries only. Unmet within lapse_days: it lapses.
+[challenge]
+forces = ["guild_challengers_t3", "guild_challengers_t4", "guild_challengers_t5"]
+win_renown = 1
+win_renown_week = 2
+lapse_days = 7
+loot = true
+
+# Survey jobs (rule `survey_jobs`, T13 source `survey`): rolled each economy week per watched nation at a point min..max blocks
+# outside its claims and in nobody's claim (NG8); souls of other nations take one (`/ttl req take survey <id>`), stand within
+# radius and hand in: pay from `market`'s coffer (TtlReq's weekly coin cap), the nation hears of it.
+[survey]
+min = 48
+max = 96
+radius = 8
+pay = { silver = 3 }
+market = "blumund"
+
+# The guild desk (rule `guild_desk`, a guild pact's desk_any): `/ttl notice desk open` at a Build Desk registers the board;
+# `/ttl notice desk post <duty> <bronze>` puts a nation duty up for other souls: the bounty is escrowed from the treasury plus
+# fee_pct (a sink); unfinished by the day after, the escrow goes back.
+[desk]
+fee_pct = 0.1
+
+# The council (SO-P3, arena/council.js listen): `sanction` (cold, tier 4+): when a session opens, the motion sanction_motion
+# against the cold tier 4+ nation with the most dark heat this month; the warm column: one hearing a month (`/ttl notice
+# hearing <type> [target]`). `summons` (tier 5): an owner who casts no vote on a motion takes summons_heat.
+[council]
+sanction = true
+sanction_motion = "trade_sanction"
+summons_heat = 5

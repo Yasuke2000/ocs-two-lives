@@ -14,6 +14,7 @@
 //           more than it holds) and booked as a transfer: TtlEcon.pay counts a faucet, the same amount is booked back off
 //           the faucet and off the sink (the coffer's share was a sink when it was spent), so T13 adds no faucet (Q2).
 //   nation  duties (GD-T13c, Wave 5) and standing orders (GD-T13b, Wave 4) come later through TtlReq.source(id, impl).
+//   survey  GD-T12b's guild survey jobs near watched nations; desk: public duties on a nation's guild board (notice/events.js).
 // Limits ([limits]): held city 2 (guild: its own max_active 3); 2 PAID city completions a day across all markets (a third
 // completes for reputation and prosperity only); a soul's 7th+ paid order in one market in a week pays x0.5 (Q4); a weekly
 // coin cap of 15 gold from TtlReq-paid coins (above it reputation only, Q2); +3 reputation per faction per day (Q6); a
@@ -731,6 +732,7 @@ const TtlReq = {
       // keep daily
     }
     this.markBook(player, p, 'guild', period === 'weekly' ? 'weekly' : 'daily')
+    if (typeof TtlNoticeEvents !== 'undefined') try { TtlNoticeEvents.guildDone(server, player) } catch (e) { console.error(`[ttl] req: notice guild count failed: ${e}`) } // GD-T12b: ten a week warm the guild
     var self = this
     Object.keys(p.taken).forEach(rid => {
       var e = p.taken[rid]
@@ -803,6 +805,32 @@ TtlReq.source('city', {
   },
   turnin(server, player, shopId) {
     return TtlReq.turnin(server, player, shopId)
+  }
+})
+
+// GD-T12b (notice/events.js): the guild's SURVEY jobs near watched nations (survey_jobs) and PUBLIC DUTIES on a nation's guild
+// board (guild_desk), both for souls of other nations: `/ttl req board|take|turnin survey|desk`.
+TtlReq.source('survey', {
+  lines(server, player) {
+    return TtlNoticeEvents.surveyLines(server, player)
+  },
+  take(server, player, ref) {
+    return TtlNoticeEvents.surveyTake(server, player, ref)
+  },
+  turnin(server, player) {
+    return TtlNoticeEvents.surveyTurnin(server, player)
+  }
+})
+
+TtlReq.source('desk', {
+  lines(server, player) {
+    return TtlNoticeEvents.deskLines(server, player)
+  },
+  take(server, player, ref) {
+    return TtlNoticeEvents.deskTake(server, player, ref)
+  },
+  turnin(server, player) {
+    return TtlNoticeEvents.deskTurnin(server, player)
   }
 })
 

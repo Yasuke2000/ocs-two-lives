@@ -133,7 +133,7 @@ const TtlIntel = {
     })
     lines.push(`  treaties: ${shown.join(', ') || 'none known'}`)
     lines.push(`  members: ${this.seenLine(server, key).join(', ')}`)
-    if (safety === 'cheap' && typeof TtlNotice !== 'undefined' && TtlNotice.rule(server, key, 'intel_price', 'guild') !== null) try { lines.push(`  guild file: ${TtlNotice.view(server, key).clsName || 'minor'} class · ${TtlNations.rankOf(rec).title} · ${TtlNations.membersOf(key).length} members`) } catch (e) { console.warn(`[ttl] intel: guild file unread: ${e}`) } // GD-T12a: the cheapest level of a watched nation
+    if (safety === 'cheap' && typeof TtlNotice !== 'undefined' && TtlNotice.rule(server, key, 'intel_price', 'guild') !== null) try { lines.push(`  guild file: ${TtlNotice.view(server, key).clsName || 'minor'} class · ${TtlNations.rankOf(rec).title} · ${TtlNations.membersOf(key).length} members${Number(TtlNotice.view(server, key).file || 0) > Date.now() && typeof TtlMight !== 'undefined' ? ` · Might ${Math.round(Number((TtlMight.last(server, key) || {}).might || 0))} (the nation cooperated with the guild's clerk)` : ''}`) } catch (e) { console.warn(`[ttl] intel: guild file unread: ${e}`) } // GD-T12a: the cheapest level of a watched nation
     if (typeof TtlSub !== 'undefined') {
       try {
         lines.push(`  names given: ${TtlSub.namedOfNation(server, key)}`)

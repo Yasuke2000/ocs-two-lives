@@ -309,6 +309,54 @@ units = [{ npc = "rogue_adventurer", n = 2 }]
 hours = 1
 context = "normal"
 
+# The watchers act (GD-T12b, notice/events.js): forces named by the Notice ladder (§4b.1), fought by CL4 against the capital's
+# garrison. Easy NPC units (rogue adventurers, Temple Knights) go by the numbers at once (Wave 6a: their live AI collapses
+# against more than one attacker); `nolive = true` does the same for a Tensura type outside the calibrated fit set (the Falmuth
+# knight: one [samples] sheet, never sparred). Context normal: injured, never fallen (NG1).
+[[force]]
+id = "guild_challengers_t3"
+title = "guild challengers"
+units = [{ npc = "rogue_adventurer", n = 2 }]
+hours = 1
+context = "normal"
+
+[[force]]
+id = "guild_challengers_t4"
+title = "a strong guild challenger party"
+units = [{ npc = "rogue_adventurer", n = 3 }]
+hours = 1
+context = "normal"
+
+[[force]]
+id = "guild_challengers_t5"
+title = "a veteran guild challenger party"
+units = [{ npc = "rogue_adventurer", n = 4 }]
+hours = 1
+context = "normal"
+
+[[force]]
+id = "falmuth_patrol"
+title = "a Falmuth patrol"
+units = [{ type = "tensura:falmuth_knight", n = 2 }]
+nolive = true
+hours = 1
+context = "normal"
+
+[[force]]
+id = "temple_sortie"
+title = "a Temple Knight sortie"
+units = [{ npc = "temple_knight", n = 3 }]
+hours = 1
+context = "normal"
+
+# The majin envoy's retinue (the fealty duel): a knight spider, a calibrated Tensura type (live when a member stands near).
+[[force]]
+id = "majin_envoy"
+title = "a majin envoy's retinue"
+units = [{ type = "tensura:knight_spider", n = 1 }]
+hours = 1
+context = "normal"
+
 # ---- Threat ratings (GD-T7a battle/might.js, §4 T7) -------------------------------------------------------------------
 # Might of a nation = the sum of the `top` highest CP of its members' subordinates and legionnaires (members seen within the
 # away ledger's half_days, X13: TtlAway.factor > 0); formula v2 (26/11/2026): no numbers bonus. The class is public when it changes

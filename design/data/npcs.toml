@@ -365,6 +365,69 @@ description = "A dryad of the Jura who gives wardenships of the forest (the Fore
 [kind.dialog]
 text = "A dryad with bark-brown skin and moss at her shoulders watches the edge of the stone ring. She is not Treyni, and says so before you ask."
 
+# The World's Notice (GD-T12b, notice/events.js): an envoy of a watcher stands at a watched nation's Town Hall for 3 days. No
+# spot: notice/events.js spawns one from the preset when an envoy opens (tags ttl.npc, ttl.notice.envoy, ttl.notice.e.<event>)
+# and removes it when the envoy is answered or leaves. Generic names (rule R1). A right-click opens the answer menu.
+[[kind]]
+id = "notice_envoy_guild"
+name = "Guild Clerk"
+name_color = "#C9A34A"
+model = "humanoid"
+skin = "ttl:textures/entity/npc/look_guild_veteran_1.png"
+variant = "KNIGHT_01"
+talk = "notice_envoy_guild"
+description = "A clerk of the Free Guild who keeps the guild's file on a watched nation (the World's Notice)."
+[kind.dialog]
+text = "A clerk of the Free Guild leafs through a thick ledger with your nation's name on it. He wants a word with whoever rules here."
+
+[[kind]]
+id = "notice_envoy_west"
+name = "Western Envoy"
+name_color = "#B0B8C8"
+model = "humanoid"
+skin = "ttl:textures/entity/npc/look_scholar_1.png"
+variant = "PROFESSOR_01"
+talk = "notice_envoy_west"
+description = "An envoy of the western nations (Blumund and Falmuth) who brings their demands or their friendship (the World's Notice)."
+[kind.dialog]
+text = "An envoy in the colours of the western nations waits with a sealed letter. His smile does not reach his eyes."
+
+[[kind]]
+id = "notice_envoy_church"
+name = "Temple Knight"
+name_color = "#E8E8EA"
+model = "humanoid"
+skin = "ttl:textures/entity/npc/look_holy_knight_1.png"
+variant = "KNIGHT_02"
+talk = "notice_envoy_church"
+description = "A Temple Knight of the Western Holy Church sent to examine a watched nation (the World's Notice)."
+[kind.dialog]
+text = "A Temple Knight in white plate stands very still and watches everyone who passes. He is here to examine you."
+
+[[kind]]
+id = "notice_envoy_dwargon"
+name = "Dwarven Envoy"
+name_color = "#C0603A"
+model = "humanoid"
+skin = "ttl:textures/entity/npc/look_dwarf_warrior_1.png"
+variant = "KNIGHT_01"
+talk = "notice_envoy_dwargon"
+description = "An envoy of the Armed Nation of Dwargon: an observer or King Gazel's offer of a pact (the World's Notice)."
+[kind.dialog]
+text = "A dwarf in good mail looks over your walls with a builder's eye. King Gazel likes to know his neighbours."
+
+[[kind]]
+id = "notice_envoy_lords"
+name = "Majin Envoy"
+name_color = "#8A2BE2"
+model = "humanoid"
+skin = "ttl:textures/entity/npc/look_kijin_1.png"
+variant = "JAYJASONBO"
+talk = "notice_envoy_lords"
+description = "A majin envoy of a Demon Lord who demands fealty or offers a pact (the World's Notice)."
+[kind.dialog]
+text = "A majin with a heavy aura leans on your Town Hall as if he owned it. Perhaps his master thinks he does."
+
 [[kind]]
 id = "milim"
 name = "Milim Nava"

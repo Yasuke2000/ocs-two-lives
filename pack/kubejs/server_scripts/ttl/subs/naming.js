@@ -144,6 +144,7 @@ const TtlNaming = {
         console.warn(`[ttl] naming: news failed: ${e}`)
       }
     }
+    if (nation && key === 'high' && typeof TtlNotice !== 'undefined') try { TtlNotice.heat(server, nation.key, 'endow') } catch (e) { console.error(`[ttl] naming: notice heat failed: ${e}`) } // GD-T12b: an Endow naming (Tensura's HIGH type; heat max 3 a week)
     try {
       if (nation && typeof TtlAway !== 'undefined') TtlAway.noteNation(server, nation.key, 'name', { what: `${player.username} named the ${kind} ${name}` })
     } catch (e) {

@@ -1,0 +1,247 @@
+# The watchers act (GD-T12b: notice/events.js, notice/pacts.js, notice/commands.js; +lines settle/defence.js, settle/specialists.js,
+# events/feast.js, nations/envoy.js, quests/requests.js; design/data/notice.toml [events] [[envoy]] [[pact]] [challenge] [survey];
+# battle.toml falmuth_patrol; GRAND_DESIGN §4b.1). A real nation of TtlBotNevA (owner) and TtlBotNevB on the Wave 0 probe platform:
+# chunk 0,-188 claimed, the Town Hall at the test hook's desk (2 150 -3006), two fixture Gobtas posted as guards. 30 days old (the
+# test pin), tier 3 set by the hook, Unfriendly with Blumund (west and guild cold).
+#   1. `ttl events fire notice_envoy` -> the tribute envoy opens (min(5% of 10,000, 5 gold x 3) = 500 bronze a week); the envoy
+#      stands at the Town Hall as an Easy NPC. Pay: treasury -500, the Marris coffer +500, heat 6 -> 2, west one step warmer
+#      while paid (cold -> wary).
+#   2. NG3: a second envoy inside 3 days queues (the guild's clerk); 4 days later the queue opens it.
+#   3. Refuse (a fresh tribute envoy): heat +4, a tariff step for 14 days, `falmuth_patrol` queued; test bots never count (GR5):
+#      the poll does not start it. With the `bots` hook it starts, by the numbers (`nolive`: a Falmuth knight is no calibrated
+#      type), held at seed 0.01: the force is done.
+#   4. Tier 1: the director refuses ("beneath notice", NG2).
+#   5. `ttl notice credit`: a calamity_kill's 5 heat halved (5 -> 2), 2 gold from the treasury.
+#   6. Dwargon warm: the pact envoy (the first warm watcher with a pact to give) -> accept (gift 5 silver from the treasury) ->
+#      the master smith's hire fee 1,500 -> 750.
+#   7. Treasury at the 2 gold floor: no tribute (NG4); the director sends another envoy instead.
+#   8. Survey jobs: the guild (cold, tier 3) posts 3 a week.
+#   9. The examiner (the Church cold): a dark deed counts double while he stays; expelled: heat +6, a Temple Knight sortie.
+#  10. The guild's challengers via the director (notice_challenge), beaten. 11. Tier 4: the fealty envoy, the owner bows.
+# Expect in the log: "[ttl] notice: tribute envoy (west) opens for TtlBotNevNat", "[ttl] notice: TtlBotNevNat pays tribute 500 bronze
+# into the marris coffer", "[ttl] notice: falmuth_patrol queued against TtlBotNevNat (raid)", "[ttl] pacts: TtlBotNevNat holds a
+# court pact with dwargon".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotNevA
+ttlbot spawn TtlBotNevB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl notice test TtlBotNevA hold on
+ttl settle test TtlBotNevA wipe
+ttl settle defence test TtlBotNevA wipe
+ttl battle hybrid test wipe
+ttl battle test reset
+ttl might notice test hold on
+ttl notice test TtlBotNevA reset
+ttl nation test TtlBotNevA drop
+ttl nation test TtlBotNevB leaveparty
+ttl nation test TtlBotNevA leaveparty
+ttl nation test TtlBotNevA life2
+ttl nation test TtlBotNevB life2
+ttl away test TtlBotNevA reset
+ttl away test TtlBotNevB reset
+clear TtlBotNevA
+execute in minecraft:overworld run tp TtlBotNevA 2.5 150 -3005.5
+execute in minecraft:overworld run tp TtlBotNevB 5 150 -2994
+effect give TtlBotNevA minecraft:resistance 900 4 true
+effect give TtlBotNevB minecraft:resistance 900 4 true
+ttl as TtlBotNevA ftbteams party create TtlBotNevParty
+ttl as TtlBotNevA ftbteams party invite TtlBotNevB
+ttl as TtlBotNevB ftbteams party join TtlBotNevA
+ttl nation test TtlBotNevA boss1
+ttl econ give TtlBotNevA 5000
+ttl nation expect TtlBotNevA try_found_TtlBotNevNat ok
+execute as TtlBotNevA at TtlBotNevA run ftbchunks claim
+ttl settle test TtlBotNevA desk
+ttl econ give TtlBotNevA 1000
+execute as TtlBotNevA run ttl nation deposit gold 10
+ttl settle expect TtlBotNevA tryfound TtlBotNevTown ok
+ttl settle test TtlBotNevA infra 200
+ttl settle defence test TtlBotNevA age 30
+ttl sub test TtlBotNevA wipe
+ttl sub test TtlBotNevA fast on
+ttl sub test TtlBotNevA fake Gobtaone tensura:goblin 20 3 6 1750 3 60 infantry
+ttl sub test TtlBotNevA fake Gobtatwo tensura:goblin 20 3 6 1750 3 60 infantry
+ttl settle defence expect TtlBotNevA tryguard first ok
+ttl settle defence expect TtlBotNevA tryguard last ok
+ttl notice test TtlBotNevA reset
+ttl rep set TtlBotNevA blumund -30
+ttl rep set TtlBotNevA falmuth 0
+ttl rep set TtlBotNevA holy_church 0
+ttl rep set TtlBotNevA dwargon 0
+ttl rep set TtlBotNevA eurazania 0
+ttl notice test TtlBotNevA age 30
+ttl notice test TtlBotNevA tier 3
+ttl notice expect TtlBotNevA tier 3
+ttl notice expect TtlBotNevA stance west cold
+ttl notice expect TtlBotNevA stance guild cold
+ttl notice expect TtlBotNevA rule tribute west 1
+ttl notice expect TtlBotNevA inforce raid_weight yes
+ttl settle defence expect TtlBotNevA weight 1.8
+# 1. The tribute envoy: it opens, stands at the Town Hall, the owner pays.
+ttl notice test TtlBotNevA treasury 10000
+ttl notice test TtlBotNevA coffer marris 0
+ttl notice test TtlBotNevA heat war_declared
+ttl notice expect TtlBotNevA heat 6
+ttl notice expect TtlBotNevA can tribute ok
+ttl events fire notice_envoy
+ttl notice expect TtlBotNevA event tribute open
+@until 15 ttl notice expect TtlBotNevA npc 1
+execute as TtlBotNevA run ttl notice
+execute as TtlBotNevA run ttl notice answer pay
+ttl notice expect TtlBotNevA event tribute done
+ttl notice expect TtlBotNevA treasury 9500
+ttl notice expect TtlBotNevA coffer marris 500
+ttl notice expect TtlBotNevA heat 2
+ttl notice expect TtlBotNevA tribute 1
+ttl notice expect TtlBotNevA stance west wary
+@until 15 ttl notice expect TtlBotNevA npc 0
+# 2. NG3: a second envoy inside 3 days queues (the clerk); 4 days later the queue opens it.
+ttl notice expect TtlBotNevA fire notice_envoy queued
+ttl notice expect TtlBotNevA event clerk queued
+ttl notice test TtlBotNevA tend
+ttl notice expect TtlBotNevA event clerk queued
+ttl notice test TtlBotNevA age_ev 4
+ttl notice test TtlBotNevA tend
+ttl notice expect TtlBotNevA event clerk open
+execute as TtlBotNevA run ttl notice answer decline
+ttl notice expect TtlBotNevA event clerk done
+# 3. Refuse: heat +4, a tariff step, a Falmuth patrol queued; test bots do not count, the bots hook does.
+ttl notice test TtlBotNevA evclear
+ttl notice test TtlBotNevA heatclear
+ttl notice expect TtlBotNevA stance west cold
+ttl notice expect TtlBotNevA fire notice_envoy open
+ttl notice expect TtlBotNevA event tribute open
+execute as TtlBotNevA run ttl notice answer refuse
+ttl notice expect TtlBotNevA heat 4
+ttl notice expect TtlBotNevA tsteps 1
+ttl notice expect TtlBotNevA event force queued
+ttl notice test TtlBotNevA poll
+ttl notice expect TtlBotNevA event force queued
+ttl settle defence expect TtlBotNevA open 0
+ttl battle test seed 0.01 0.5
+ttl settle defence test TtlBotNevA bots on
+ttl notice test TtlBotNevA poll
+ttl settle defence test TtlBotNevA bots off
+ttl notice expect TtlBotNevA event force done
+ttl battle hybrid expect last mode auto
+ttl settle defence expect TtlBotNevA lastraid held
+ttl battle test reset
+# 4. Tier 1: beneath notice.
+ttl notice test TtlBotNevA evclear
+ttl notice test TtlBotNevA tier 1
+ttl notice expect TtlBotNevA fire notice_envoy beneath
+ttl notice expect TtlBotNevA events open 0
+ttl notice test TtlBotNevA tier 3
+# 5. The credit: a calamity kill's heat halved, 2 gold.
+ttl notice test TtlBotNevA heatclear
+ttl notice test TtlBotNevA heat calamity_kill
+ttl notice expect TtlBotNevA heat 5
+ttl notice test TtlBotNevA treasury 1000
+execute as TtlBotNevA run ttl notice credit
+ttl notice expect TtlBotNevA heat 2
+ttl notice expect TtlBotNevA treasury 800
+# 6. Dwargon warm: the pact envoy, accepted: the masters of Dwargon come for half the fee.
+ttl settle specialist expect TtlBotNevA fee master_smith 1500
+ttl rep set TtlBotNevA dwargon 30
+ttl notice expect TtlBotNevA stance dwargon warm
+ttl notice expect TtlBotNevA can pact ok
+ttl notice test TtlBotNevA envoy pact now
+ttl notice expect TtlBotNevA event pact open
+execute as TtlBotNevA run ttl notice answer accept
+ttl notice expect TtlBotNevA pact dwargon yes
+ttl notice expect TtlBotNevA treasury 750
+ttl settle specialist expect TtlBotNevA fee master_smith 750
+ttl rep set TtlBotNevA dwargon 0
+# 7. The treasury at the floor: no tribute.
+ttl notice test TtlBotNevA evclear
+ttl notice test TtlBotNevA treasury 200
+ttl notice expect TtlBotNevA can tribute floor
+ttl notice expect TtlBotNevA fire notice_envoy open
+ttl notice expect TtlBotNevA event tribute none
+ttl notice expect TtlBotNevA events open 1
+# 8. Survey jobs: the cold guild at tier 3 posts 3 a week.
+ttl notice expect TtlBotNevA rule survey_jobs guild 3
+ttl notice test TtlBotNevA survey
+ttl notice expect TtlBotNevA survey 3
+# 9. The Church cold: the examiner; while he stays a dark deed counts double (10 -> 20); expelled: heat +6, a Temple Knight sortie
+#    (Easy NPC knights: by the numbers) challenges the garrison.
+ttl notice test TtlBotNevA evclear
+ttl notice test TtlBotNevA heatclear
+ttl sub test TtlBotNevA wipe
+ttl sub test TtlBotNevA fake Gobtathree tensura:goblin 20 3 6 1750 3 60 infantry
+ttl sub test TtlBotNevA fake Gobtafour tensura:goblin 20 3 6 1750 3 60 infantry
+ttl settle defence expect TtlBotNevA tryguard first ok
+ttl settle defence expect TtlBotNevA tryguard last ok
+ttl rep set TtlBotNevA holy_church -30
+ttl notice expect TtlBotNevA stance church cold
+ttl notice test TtlBotNevA envoy examiner now
+ttl notice expect TtlBotNevA event examiner open
+ttl notice test TtlBotNevA heat oathbreaker
+ttl notice expect TtlBotNevA heat 20
+execute as TtlBotNevA run ttl notice answer expel
+ttl notice expect TtlBotNevA heat 26
+ttl notice expect TtlBotNevA event force queued
+ttl battle test seed 0.99 0.5
+ttl notice test TtlBotNevA runforce
+ttl notice expect TtlBotNevA event force done
+ttl battle hybrid expect last mode auto
+ttl settle defence expect TtlBotNevA lastkind challenge
+ttl settle defence expect TtlBotNevA lastraid lost
+ttl settle expect TtlBotNevA infra 200
+ttl battle test reset
+ttl rep set TtlBotNevA holy_church 0
+# 10. The guild's challengers (cold guild, tier 3: one a week): the director opens one; beaten at seed 0.01: renown for the owner.
+ttl notice test TtlBotNevA evclear
+ttl notice test TtlBotNevA heatclear
+ttl sub test TtlBotNevA wipe
+ttl sub test TtlBotNevA fake Gobtathree tensura:goblin 20 3 6 1750 3 60 infantry
+ttl sub test TtlBotNevA fake Gobtafour tensura:goblin 20 3 6 1750 3 60 infantry
+ttl settle defence expect TtlBotNevA tryguard first ok
+ttl settle defence expect TtlBotNevA tryguard last ok
+ttl notice expect TtlBotNevA rule challenge guild 1
+ttl notice expect TtlBotNevA fire notice_challenge open
+ttl notice expect TtlBotNevA event challenge open
+ttl battle test seed 0.01 0.5
+ttl notice test TtlBotNevA runforce
+ttl notice expect TtlBotNevA event challenge done
+ttl settle defence expect TtlBotNevA lastraid held
+ttl battle test reset
+# 11. Tier 4, the lords wary: the fealty envoy; bowing costs renown and cools heat by 6.
+ttl notice test TtlBotNevA evclear
+ttl notice test TtlBotNevA tier 4
+ttl notice test TtlBotNevA heat war_declared
+ttl notice test TtlBotNevA heat war_won
+ttl notice expect TtlBotNevA heat 12
+ttl notice expect TtlBotNevA can fealty ok
+ttl notice test TtlBotNevA envoy fealty now
+execute as TtlBotNevA run ttl notice answer bow
+ttl notice expect TtlBotNevA event fealty done
+ttl notice expect TtlBotNevA heat 6
+ttl notice test TtlBotNevA tier 3
+# Clean up.
+ttl notice test TtlBotNevA evclear
+ttl notice test TtlBotNevA reset
+ttl notice test TtlBotNevA hold off
+ttl might notice test wipe
+ttl settle defence test TtlBotNevA wipe
+ttl battle hybrid test wipe
+ttl battle test reset
+ttl sub test TtlBotNevA wipe
+ttl sub test TtlBotNevA fast off
+ttl settle test TtlBotNevA wipe
+execute in minecraft:overworld run tp TtlBotNevA 2.5 150 -3005.5
+execute as TtlBotNevA at TtlBotNevA run ftbchunks unclaim
+ttl rep set TtlBotNevA blumund 0
+ttl rep set TtlBotNevA dwargon 0
+ttl away test TtlBotNevA reset
+ttl away test TtlBotNevB reset
+ttl nation test TtlBotNevA drop
+ttl nation test TtlBotNevB leaveparty
+ttl nation test TtlBotNevA leaveparty
+clear TtlBotNevA
+ttl probe cleanup
+ttlbot remove TtlBotNevA
+ttlbot remove TtlBotNevB
+ttlbot remove TtlBotProbe

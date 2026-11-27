@@ -22,9 +22,11 @@
 //            (rumour_weight), market/politics.js through stepFns/refusalFns registered here (tariff_step and the western
 //            embargo: cold, tier embargo_from+, embargo_days after each dark heat event, never at a neutral market: NG6),
 //            rep/rep.js (church_mood through TtlNotice.moodOf), market/contracts.js (export_slots), the gazette and the report.
-//            Wave 6 (GD-T12b) acts on the rows marked `wave = 6` (envoys, pacts, tribute, challengers, ...).
+//            The rows marked `wave = 6` are acted on by GD-T12b (notice/events.js, notice/pacts.js: envoys, pacts, tribute,
+//            challengers, ...); a row with `soon = true` is listed "(soon)" and acts on nothing yet (hero_eye).
 // Hooks for GD-T12b: TtlNotice.onTier(fn(server, key, from, to)) · stance(server, key, watcher) · queue(server, key, ev) (the
-//   reaction queue, r.ev) · waiting(server, key, days) (open events older than `days`: the T13 duty `envoy`) · shiftStance.
+//   reaction queue, r.ev) · waiting(server, key, days) (open envoys older than `days`: the T13 duty `envoy`) · shiftStance ·
+//   heatFns.push(fn(server, key, kind, def) -> factor) (the examiner's double dark heat).
 // API: TtlNotice.tier(server, key) · score(server, key) · rule(server, key, ruleKey, watcher) · stance(server, key, watcher)
 //      · mood(server, key, faction) · moodOf(player, faction) · heat(server, key, kind) · touch(server, key) · step(server)
 //      · embargo(server, key, marketId) · lines(server, key) · rulesInForce(server, key) · tierName(t)
@@ -40,6 +42,7 @@ const TtlNotice = {
   WATCHERS: ['guild', 'west', 'church', 'dwargon', 'lords'],
   STANCES: ['cold', 'wary', 'warm'],
   listeners: [],
+  heatFns: [],
   cacheRaw: null,
   cacheObj: null,
 
@@ -475,7 +478,7 @@ const TtlNotice = {
       if (v === null || v === self.num(row.idle, null)) return
       var s = self.stanceName(self.rowStance(server, key, row, r))
       var tpl = String(((row.texts || {})[s]) || row.text || row.key)
-      out.push({ key: String(row.key), w: String(row.watcher), v: v, wave: self.num(row.wave, 5), text: tpl.replace(/\{v\}/g, String(v)) })
+      out.push({ key: String(row.key), w: String(row.watcher), v: v, wave: self.num(row.wave, 5), soon: !!row.soon, text: tpl.replace(/\{v\}/g, String(v)) })
     })
     return out
   },
@@ -502,7 +505,17 @@ const TtlNotice = {
       return 0
     }
     r.wk[kind] = Number(r.wk[kind] || 0) + 1
-    var n = Math.round(this.num((opts || {}).n, this.num(def.n, 0)))
+    var n = this.num((opts || {}).n, this.num(def.n, 0))
+    // GD-T12b: heatFns multiply a deed (an examiner who stays doubles dark heat).
+    this.heatFns.forEach(fn => {
+      try {
+        var m = Number(fn(server, key, kind, def))
+        if (isFinite(m) && m >= 0) n *= m
+      } catch (e) {
+        console.error(`[ttl] notice: a heat hook failed: ${e}`)
+      }
+    })
+    n = Math.round(n)
     var max = this.num(this.part('score').heat_max, 30)
     var before = r.h
     r.h = Math.max(0, Math.min(max, r.h + n))
@@ -558,10 +571,10 @@ const TtlNotice = {
     return e
   },
 
-  // Open events (state `open`) older than `days` (T13's duty `envoy`, nations/duties.js).
+  // Open envoys (state `open`, GD-T12b's `env` events) older than `days` (T13's duty `envoy`, nations/duties.js).
   waiting(server, key, days) {
     var cut = Date.now() - Number(days || 0) * this.D
-    return (this.view(server, key).ev || []).filter(e => e.state === 'open' && Number(e.at) <= cut)
+    return (this.view(server, key).ev || []).filter(e => e.state === 'open' && !!e.env && Number(e.op || e.at) <= cut)
   },
 
   // ---- the step --------------------------------------------------------------------------------------------------------
@@ -697,7 +710,7 @@ const TtlNotice = {
     } catch (e) {
       console.warn(`[ttl] notice: news failed: ${e}`)
     }
-    var rules = this.inForce(server, key).filter(x => x.wave <= 5).map(x => x.text)
+    var rules = this.inForce(server, key).filter(x => !x.soon).map(x => x.text)
     var what = `${rising ? 'The world' : 'The world\'s notice cools:'} ${rising ? `now rates ${name} ${this.tierName(to)}` : `${name} is ${this.tierName(to)}`} (tier ${to})${rules.length ? `: ${rules.join('; ')}` : ''}`
     try {
       TtlAway.noteNation(server, key, 'notice', { place: name, what: what }, { urgent: rising && to >= 3, key: `notice:tier:${key}` })
@@ -735,8 +748,9 @@ const TtlNotice = {
     out.push(`  watchers: ${this.WATCHERS.map(w => `${w} ${self.stanceName(self.stanceOf(server, key, w, r))}`).join(' · ')}`)
     var rules = this.inForce(server, key)
     if (!rules.length) out.push('  rules in force: none')
-    else rules.forEach(x => out.push(`  - ${x.text}${x.wave > 5 ? ' (soon)' : ''}`))
+    else rules.forEach(x => out.push(`  - ${x.text}${x.soon ? ' (soon)' : ''}`))
     if (this.embargoAny(server, key)) out.push('  EMBARGO: the western markets refuse your members after a dark deed')
+    if (typeof TtlNoticeEvents !== 'undefined') try { TtlNoticeEvents.lines(server, key).forEach(l => out.push(l)) } catch (e) { console.warn(`[ttl] notice: event lines failed: ${e}`) } // GD-T12b
     out.push(`  the cheapest way down: ${this.wayDown(server, key, r)}`)
     return out
   },

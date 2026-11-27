@@ -287,7 +287,7 @@ const TtlDefence = {
   // ---- the raid ---------------------------------------------------------------------------------------------------------
 
   npcForce(f0) {
-    return !!f0 && (!!f0.camp || (f0.units || []).some(u => !!u.npc))
+    return !!f0 && (!!f0.nolive || !!f0.camp || (f0.units || []).some(u => !!u.npc)) // GD-T12b: `nolive` rows (an uncalibrated type)
   },
 
   start(server, key, n, opts) {
@@ -552,6 +552,8 @@ const TtlDefence = {
 }
 
 TtlWorkers.mult((server, key, s, b, job) => (TtlDefence.idle(s, b) ? 0 : 1))
+// GD-T12b: the Notice's raid_weight (x1.0 / 1.1 / 1.25 / 1.5 from tier 2, the guild's stance +-0.1).
+if (typeof TtlNotice !== 'undefined') TtlDefence.weight((server, key, s) => TtlNotice.rule(server, key, 'raid_weight') || 1)
 TtlDay.step(23, 'defence', (server, day) => TtlDefence.daily(server))
 
 // GD-T13c: the duty `garrison` (nations/duties.js registered an empty trigger until CL4).

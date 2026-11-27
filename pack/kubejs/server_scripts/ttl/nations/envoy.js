@@ -18,7 +18,8 @@
 // The expedition job `envoy` (subs/expedition.js) is the subordinate's version; it gives reputation and standing, not
 // favoured trade.
 // API: TtlEnvoy.send(server, player, court) · present(server, player) · repTo(server, uuid, faction, n, why) ·
-//      favoured(server, player, marketId) -> 0|1 · court(id) · lines(server, key)
+//      favoured(server, player, marketId) -> 0|1 · court(id) · lines(server, key) · mission(server, key, faction, why) (GD-T12b:
+//      a watcher's envoy received at home counts as a success; court gifts also seal GD-T12b's court pacts, notice/pacts.js)
 // Server persistentData `ttl.envoy` (JSON {seq, open: {nationKey: {id, court, by, name, at, until, rid, item}}, last:
 //   {nationKey: {court: ms}}, pend: {uuid: [{f, n, why}]}, log: [{t, key, court, ok, p, u}]}); nation record field
 //   `favoured` {market: until ms}.
@@ -240,6 +241,14 @@ const TtlEnvoy = {
     var all = TtlNations.all(server)
     TtlNations.tell(server, key, `Your envoy was turned away from ${c.title} (${why}).`)
     if (typeof TtlAway !== 'undefined') try { TtlAway.noteNation(server, key, 'treaty', { what: `the envoy of ${all[key].name} was turned away from ${c.title}` }, {}) } catch (e) { console.error(`[ttl] envoy: ledger line failed: ${e}`) }
+  },
+
+  // GD-T12b (notice/events.js): an envoy of a watcher RECEIVED at home counts as one mission success with `faction`: the
+  // nation's envoy standing for SO-P2 Recognition and the SO-M3 objective `envoy` (no journey, so no favoured trade or rep).
+  mission(server, key, faction, why) {
+    if (faction && typeof TtlRecognition !== 'undefined') TtlRecognition.envoyStanding(server, key, String(faction), 'envoy')
+    if (typeof TtlObjectives !== 'undefined') TtlObjectives.count(server, key, 'envoy', 1)
+    console.info(`[ttl] envoy: ${TtlNations.nameOfKey(server, key)} counts a mission with ${faction || '-'} (${why || 'received an envoy'})`)
   },
 
   // market/shop.js +line: one band better at a market where the soul's nation enjoys favoured trade.

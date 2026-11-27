@@ -576,7 +576,7 @@ subs = [
   ["specialist", "player", "Craftsmen of Dwargon (settle/specialists.js, GD-T8): your nation's masters and the kinds to hire."],
   ["specialist hire", "player", "The owner, at the Dwargo market, hires a master `<specialist> <building>` (Friendly with Dwargon, a free bed; 15 gold, 2 gold a week): a dwarf arrives in 24 h and the building's job works x1.5."],
   ["specialist test", "test", "atmarket on|off (at the Dwargo market), arrive (finish the arrival timers), wages (bill the weekly wage now), keep (the keeper pass)."],
-  ["specialist expect", "test", "Assert masters (count, here), dwarf entities, unpaid weeks, the arrival timer, or tryhire reasons."],
+  ["specialist expect", "test", "Assert masters (count, here), dwarf entities, unpaid weeks, the arrival timer, tryhire reasons, or the hire fee now (`fee <kind> <bronze>`: a Dwargon pact halves it)."],
   ["signature", "player", "Signature industries (settle/signature.js, GD-T9): your settlements' signature and the kinds."],
   ["signature set", "player", "The owner, at a Build Desk of a village or larger, declares `<kind>`: its buildings work x1.25 (a change costs 10 gold and 7 days without the bonus)."],
   ["signature test", "test", "since `<days>`: the first settlement's bonus counts in that many days."],
@@ -1180,9 +1180,9 @@ who = "player"
 does = "Standing Requests (quests/requests.js, GD-T13a): city orders paid from a market's coffer (supply, parcel, cull, the weekly drive) and the guild board through one layer; your requests and caps."
 subs = [
   ["status", "player", "Your requests, the day's and week's caps (the same as /ttl req)."],
-  ["board", "player", "A board: `guild [desk|fuze]`, `city <market|shop>` (at a shop also the chest menu \"Work for the city\") or `nation` (your nation's weekly objectives, SO-M3; GD-T13c adds duties)."],
-  ["take", "player", "Take city order `<n|rid> [shop]` at a keeper of its market, or `guild <slot|id> [giver]`."],
-  ["turnin", "player", "Hand in at a keeper `[shop]` (goods, parcels, drive units), or `guild [giver]`."],
+  ["board", "player", "A board: `guild [desk|fuze]`, `city <market|shop>` (at a shop also the chest menu \"Work for the city\"), `nation` (your nation's weekly objectives, SO-M3; GD-T13c adds duties), `survey` (the guild's survey jobs near other watched nations, GD-T12b) or `desk` (public duties on other nations' guild boards)."],
+  ["take", "player", "Take city order `<n|rid> [shop]` at a keeper of its market, `guild <slot|id> [giver]`, `survey <id>` or `desk <id>`."],
+  ["turnin", "player", "Hand in at a keeper `[shop]` (goods, parcels, drive units), `guild [giver]`, `survey` (at the survey point) or `desk` (the duty's shortage is gone)."],
   ["drop", "player", "Drop a held city order (it cannot be taken again this period)."],
   ["roll", "staff", "Roll today's city orders now; `week` also settles and rolls the drives."],
   ["test", "test", "Reset a soul, pin a supply/parcel row or a drive, mark the faucet counter."],
@@ -1298,10 +1298,16 @@ subs = [
 [notice]
 group = "nations"
 who = "player"
-does = "The World's Notice (notice/notice.js, GD-T12a): your nation's tier (Unremarked .. Calamity-rated), the four score parts (Might class, rank, standing, heat), each watcher's stance (the guild, the west, the Church, Dwargon, the Demon Lords), the rules in force (intel prices, rumours, tariffs, the Church's mood, export slots, the western embargo) and the cheapest way down. Solo souls have no Notice."
+does = "The World's Notice (notice/notice.js, GD-T12a; notice/events.js, GD-T12b): your nation's tier (Unremarked .. Calamity-rated), the four score parts (Might class, rank, standing, heat), each watcher's stance (the guild, the west, the Church, Dwargon, the Demon Lords), the rules in force (intel prices, rumours, tariffs, the Church's mood, export slots, the western embargo, raid weight, envoys, tribute, challengers), waiting envoys, tribute, court pacts and the cheapest way down. Solo souls have no Notice."
 subs = [
-  ["test", "test", "`class minor|hazard|calamity|off` (a pin), `age <days>|off`, `heat <kind>`, heatclear, step (the notice step for that nation now), `shift <watcher> <-1|0|1> [days]`, `tier <n>`, reset."],
-  ["expect", "test", "Assert tier, score, heat, below, a score part, a watcher's stance, a rule's value (or null), the mood with a faction, the embargo at a market, or whether a rule is in force."],
+  ["envoy", "player", "The waiting envoy's menu (GD-T12b): what it asks, each answer with its result, the days left (also a right-click on the envoy at your Town Hall)."],
+  ["answer", "player", "The owner answers the waiting envoy: `<choice> [id]` (tribute: pay|counter|refuse; examiner: host|ignore|expel; fealty: duel|bow|refuse; pact: accept|decline; clerk: cooperate|decline; observer: receive|ignore)."],
+  ["credit", "player", "The owner lets a champion take the credit for the nation's last calamity kill (within 48 h, 2 gold from the treasury): that event's heat is halved."],
+  ["hearing", "player", "A warm tier 4+ owner tables one council motion of their own a month: `<type> [target]` (sanction rule, warm column)."],
+  ["desk open", "player", "The owner, at a Build Desk: the Free Guild registers a board in that settlement (guild_desk: a warm guild, or a guild pact)."],
+  ["desk post", "player", "The owner posts nation duty `<n|id> <bronze>` on the guild board for souls of other nations: the bounty escrowed from the treasury plus a 10% desk fee (a sink)."],
+  ["test", "test", "`class minor|hazard|calamity|off` (a pin), `age <days>|off`, `heat <kind>`, heatclear, step (the notice step for that nation now), `shift <watcher> <-1|0|1> [days]`, `tier <n>`, reset; GD-T12b: `envoy <kind> [now] [nolimit]`, challenge, `force <id> [raid|challenge]`, runforce, `treasury <bronze>`, `coffer <market> <bronze>`, `pact <watcher> on|off`, tend, day, poll, `hold on|off`, evclear, `age_ev <days>`, survey, seen."],
+  ["expect", "test", "Assert tier, score, heat, below, a score part, a watcher's stance, a rule's value (or null), the mood with a faction, the embargo at a market, or whether a rule is in force; GD-T12b: the newest event of a kind, events in a state, why an envoy may not come, a pact, a coffer, the treasury, envoy NPCs, tariff steps, tribute weeks paid, survey jobs, the counter check, a director fire's result."],
 ]
 
 [mandate]

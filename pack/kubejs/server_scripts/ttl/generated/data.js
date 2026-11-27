@@ -1632,6 +1632,79 @@ const TtlData = {
             "npc": "rogue_adventurer"
           }
         ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "guild_challengers_t3",
+        "title": "guild challengers",
+        "units": [
+          {
+            "n": 2,
+            "npc": "rogue_adventurer"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "guild_challengers_t4",
+        "title": "a strong guild challenger party",
+        "units": [
+          {
+            "n": 3,
+            "npc": "rogue_adventurer"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "guild_challengers_t5",
+        "title": "a veteran guild challenger party",
+        "units": [
+          {
+            "n": 4,
+            "npc": "rogue_adventurer"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "falmuth_patrol",
+        "nolive": true,
+        "title": "a Falmuth patrol",
+        "units": [
+          {
+            "n": 2,
+            "type": "tensura:falmuth_knight"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "temple_sortie",
+        "title": "a Temple Knight sortie",
+        "units": [
+          {
+            "n": 3,
+            "npc": "temple_knight"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "majin_envoy",
+        "title": "a majin envoy's retinue",
+        "units": [
+          {
+            "n": 1,
+            "type": "tensura:knight_spider"
+          }
+        ]
       }
     ],
     "hybrid": {
@@ -5273,6 +5346,38 @@ const TtlData = {
         "name": "Rogue Adventurer",
         "plural": "rogue adventurers",
         "speed": 0.31
+      },
+      {
+        "armor": 8,
+        "damage": 3,
+        "health": 34,
+        "id": "temple_knight",
+        "lines": [
+          "In the name of Luminus: stand aside.",
+          "Monsters have no nation.",
+          "The Church has examined you and found you wanting."
+        ],
+        "look": "holy_knight",
+        "loot": [
+          {
+            "chance": 0.6,
+            "item": "tensura:bronze_coin",
+            "max": 5,
+            "min": 2
+          },
+          {
+            "chance": 0.4,
+            "item": "minecraft:iron_nugget",
+            "max": 4,
+            "min": 1
+          }
+        ],
+        "main": "minecraft:iron_sword",
+        "model": "humanoid",
+        "name": "Temple Knight",
+        "off": "minecraft:shield",
+        "plural": "Temple Knights",
+        "speed": 0.27
       }
     ],
     "camp": [
@@ -5434,6 +5539,10 @@ const TtlData = {
       "rogue_adventurer": [
         "ttl_enemy_rogue_adventurer_1",
         "ttl_enemy_rogue_adventurer_2"
+      ],
+      "temple_knight": [
+        "ttl_enemy_temple_knight_1",
+        "ttl_enemy_temple_knight_2"
       ]
     },
     "settings": {
@@ -5671,6 +5780,40 @@ const TtlData = {
         },
         "id": "tribe_envoy",
         "label": "A tribe's envoy",
+        "scope": "player"
+      },
+      {
+        "announce": {
+          "chat": "{envoy} waits at the Town Hall of {region}. The owner answers with /ttl notice envoy.",
+          "story": "",
+          "subtitle": "{envoy}",
+          "title": "An envoy"
+        },
+        "audience": "life2",
+        "capped": false,
+        "duration_minutes": 0,
+        "every": {
+          "hours": 6
+        },
+        "id": "notice_envoy",
+        "label": "A watcher's envoy",
+        "scope": "player"
+      },
+      {
+        "announce": {
+          "chat": "The Free Guild sends challengers to test the garrison of {region}.",
+          "story": "",
+          "subtitle": "{region}",
+          "title": "Challengers"
+        },
+        "audience": "life2",
+        "capped": false,
+        "duration_minutes": 0,
+        "every": {
+          "hours": 12
+        },
+        "id": "notice_challenge",
+        "label": "Guild challengers",
         "scope": "player"
       }
     ],
@@ -8855,6 +8998,279 @@ const TtlData = {
     }
   },
   "notice": {
+    "challenge": {
+      "forces": [
+        "guild_challengers_t3",
+        "guild_challengers_t4",
+        "guild_challengers_t5"
+      ],
+      "lapse_days": 7,
+      "loot": true,
+      "win_renown": 1,
+      "win_renown_week": 2
+    },
+    "council": {
+      "sanction": true,
+      "sanction_motion": "trade_sanction",
+      "summons_heat": 5
+    },
+    "desk": {
+      "fee_pct": 0.1
+    },
+    "envoy": [
+      {
+        "asks": "a tribute of {per} a week for {weeks} weeks, paid into the Marris coffer",
+        "block_pact": "no_tribute",
+        "choices": [
+          "pay",
+          "counter",
+          "refuse"
+        ],
+        "counter": {
+          "counter": true,
+          "heat": -4,
+          "shift": 1,
+          "tribute": true
+        },
+        "every_days": 28,
+        "id": "tribute",
+        "labels": {
+          "counter": "Counter-offer (Envoy office)",
+          "pay": "Pay",
+          "refuse": "Refuse"
+        },
+        "pay": {
+          "heat": -4,
+          "shift": 1,
+          "tribute": true
+        },
+        "priority": 1,
+        "refuse": {
+          "force": "falmuth_patrol",
+          "force_kind": "raid",
+          "heat": 4,
+          "tariff": 1,
+          "tariff_days": 14
+        },
+        "results": {
+          "counter": "Your Envoy bargains: half the tribute, or a week more; then pay",
+          "pay": "Heat -4; the west warms one step while you pay",
+          "refuse": "Heat +4; Blumund and Marris tariffs +1 step for 14 days; a Falmuth patrol raids within 7 days"
+        },
+        "rule": "tribute",
+        "stances": [
+          "cold"
+        ],
+        "tier": 3,
+        "title": "An envoy of Falmuth",
+        "unanswered": "refuse",
+        "watcher": "west"
+      },
+      {
+        "asks": "fealty to a Demon Lord",
+        "block_pact": "no_fealty",
+        "bow": {
+          "heat": -6,
+          "renown": -2
+        },
+        "choices": [
+          "duel",
+          "bow",
+          "refuse"
+        ],
+        "duel": {
+          "force": "majin_envoy",
+          "force_kind": "challenge",
+          "lose": {
+            "loyalty": -3
+          },
+          "win": {
+            "renown": 2,
+            "shift": 1,
+            "shift_days": 30,
+            "title": "Stood before a Demon Lord's envoy",
+            "title_id": "lords_envoy"
+          }
+        },
+        "every_rule": "fealty",
+        "id": "fealty",
+        "labels": {
+          "bow": "Bow",
+          "duel": "Duel",
+          "refuse": "Refuse"
+        },
+        "priority": 2,
+        "refuse": {
+          "rep": {
+            "eurazania": -3
+          }
+        },
+        "results": {
+          "bow": "Heat -6; renown -2",
+          "duel": "Your garrison faces the envoy's retinue: win = a title, the lords +1 step for 30 days, renown +2; lose = loyalty -3 on every subordinate",
+          "refuse": "Your owner -3 with Eurazania"
+        },
+        "rule": "fealty",
+        "stances": [
+          "cold",
+          "wary"
+        ],
+        "tier": 4,
+        "title": "A majin envoy",
+        "unanswered": "refuse",
+        "watcher": "lords"
+      },
+      {
+        "asks": "to stay three days and examine your nation",
+        "block_pact": "no_examiner",
+        "choices": [
+          "host",
+          "ignore",
+          "expel"
+        ],
+        "double_dark": true,
+        "every_days": 28,
+        "expel": {
+          "force": "temple_sortie",
+          "force_kind": "challenge",
+          "heat": 6,
+          "only": "cold"
+        },
+        "host": {
+          "feast": true,
+          "gold": 1,
+          "heat": -5,
+          "meals": 8,
+          "shift": 1,
+          "shift_days": 14
+        },
+        "id": "examiner",
+        "ignore": {
+          "church_tariff": 1,
+          "tariff_days": 7
+        },
+        "labels": {
+          "expel": "Expel (cold only)",
+          "host": "Host (8 meals, 1 gold)",
+          "ignore": "Ignore"
+        },
+        "priority": 3,
+        "results": {
+          "expel": "Heat +6; a Temple Knight sortie challenges your garrison within 7 days",
+          "host": "Heat -5; the Church +1 step for 14 days (a feast hosts him too)",
+          "ignore": "The Church's tariff doubled for members for 7 days"
+        },
+        "rule": "examiner",
+        "tier": 3,
+        "title": "A Temple Knight examiner",
+        "unanswered": "ignore",
+        "watcher": "church"
+      },
+      {
+        "accept": {
+          "pact": true
+        },
+        "asks": "a court pact with {court} for 30 days: {pact}",
+        "choices": [
+          "accept",
+          "decline"
+        ],
+        "decline": {},
+        "every_days": 30,
+        "id": "pact",
+        "labels": {
+          "accept": "Accept (a gift)",
+          "decline": "Decline"
+        },
+        "priority": 4,
+        "results": {
+          "accept": "A gift bought at that court's market seals a 30-day pact",
+          "decline": "Nothing"
+        },
+        "rule": "court_pact",
+        "tier": 3,
+        "title": "A court envoy",
+        "unanswered": "decline",
+        "watcher": "warm"
+      },
+      {
+        "asks": "to complete the guild's file on your nation",
+        "choices": [
+          "cooperate",
+          "decline"
+        ],
+        "cooperate": {
+          "file_days": 30,
+          "shift": 1,
+          "shift_days": 14
+        },
+        "decline": {
+          "survey_days": 14,
+          "survey_extra": 1
+        },
+        "every_days": 14,
+        "id": "clerk",
+        "labels": {
+          "cooperate": "Cooperate",
+          "decline": "Decline"
+        },
+        "priority": 5,
+        "results": {
+          "cooperate": "Your Might joins the guild's file; the guild +1 step for 14 days",
+          "decline": "+1 survey job a week near your borders for 14 days"
+        },
+        "stances": [
+          "cold",
+          "wary"
+        ],
+        "tier": 2,
+        "title": "A clerk of the Free Guild",
+        "unanswered": "decline",
+        "watcher": "guild"
+      },
+      {
+        "asks": "to stay three days and watch",
+        "choices": [
+          "receive",
+          "ignore"
+        ],
+        "every_days": 14,
+        "id": "observer",
+        "labels": {
+          "ignore": "Ignore",
+          "receive": "Receive (4 meals)"
+        },
+        "priority": 6,
+        "receive": {
+          "meals": 4,
+          "mission": true,
+          "shift": 1,
+          "shift_days": 14
+        },
+        "results": {
+          "ignore": "Nothing",
+          "receive": "Dwargon +1 step for 14 days; counts as an envoy mission"
+        },
+        "tier": 2,
+        "title": "An observer from Dwargon",
+        "unanswered": "ignore",
+        "watcher": "dwargon"
+      }
+    ],
+    "events": {
+      "check_base": 0.5,
+      "check_loyalty": 0.05,
+      "check_office": 0.1,
+      "check_per_lvl": 0.06,
+      "force_days": 7,
+      "npc_offset": [
+        3,
+        0,
+        0
+      ],
+      "poll_ticks": 200,
+      "stay_days": 3
+    },
     "heat": [
       {
         "dark": false,
@@ -8909,8 +9325,22 @@ const TtlData = {
       }
     ],
     "levers": {
+      "calamity_bosses": [
+        "orc_lord",
+        "orc_disaster",
+        "charybdis"
+      ],
       "calm_days": 7,
-      "calm_ward": -3
+      "calm_ward": -3,
+      "credit_cost": {
+        "gold": 2
+      },
+      "credit_hours": 48,
+      "feast_every_days": 14,
+      "feast_heat": -5,
+      "feast_shift_days": 14,
+      "guild_requests": 10,
+      "guild_requests_days": 7
     },
     "limits": {
       "answer_days": 7,
@@ -8920,6 +9350,56 @@ const TtlData = {
       "queue_days": 14,
       "week_max": 2
     },
+    "pact": [
+      {
+        "court": "dwargon",
+        "days": 30,
+        "fee_mult": 0.5,
+        "slots": 1,
+        "text": "masters of Dwargon come for half the fee, one more per settlement",
+        "watcher": "dwargon"
+      },
+      {
+        "court": "blumund",
+        "days": 30,
+        "desk_any": true,
+        "no_challenge": true,
+        "survey": 1,
+        "text": "no challengers, one survey job a week at most, a guild board at any stance",
+        "watcher": "guild"
+      },
+      {
+        "court": "blumund",
+        "days": 30,
+        "favoured": [
+          "blumund"
+        ],
+        "favoured_tier": 3,
+        "no_tribute": true,
+        "text": "favoured trade at Blumund, no tribute",
+        "watcher": "west"
+      },
+      {
+        "days": 30,
+        "gift": {
+          "silver": 5
+        },
+        "no_fealty": true,
+        "tariff0": [],
+        "text": "no fealty envoys",
+        "watcher": "lords"
+      },
+      {
+        "days": 30,
+        "gift": {
+          "silver": 5
+        },
+        "milestone": "church_in_tempest",
+        "no_examiner": true,
+        "text": "no examiner; monster races pay the plain Church tariff",
+        "watcher": "church"
+      }
+    ],
     "rule": [
       {
         "idle": 1,
@@ -9287,6 +9767,7 @@ const TtlData = {
           "wary",
           "warm"
         ],
+        "soon": true,
         "text": "a Church champion demands a duel",
         "tier": 5,
         "watcher": "church",
@@ -9315,6 +9796,15 @@ const TtlData = {
         "ruled_max": 8,
         "warden": 2
       }
+    },
+    "survey": {
+      "market": "blumund",
+      "max": 96,
+      "min": 48,
+      "pay": {
+        "silver": 3
+      },
+      "radius": 8
     },
     "tiers": {
       "bands": {
@@ -9793,6 +10283,76 @@ const TtlData = {
         "skin": "ZURI",
         "talk": "dryad_warden",
         "texture": ""
+      },
+      {
+        "description": "A clerk of the Free Guild who keeps the guild's file on a watched nation (the World's Notice).",
+        "dialog": {
+          "text": "A clerk of the Free Guild leafs through a thick ledger with your nation's name on it. He wants a word with whoever rules here."
+        },
+        "id": "notice_envoy_guild",
+        "model": "humanoid",
+        "name": "Guild Clerk",
+        "name_color": "#C9A34A",
+        "skin": "ttl:textures/entity/npc/look_guild_veteran_1.png",
+        "talk": "notice_envoy_guild",
+        "texture": "ttl:textures/entity/npc/look_guild_veteran_1.png",
+        "variant": "KNIGHT_01"
+      },
+      {
+        "description": "An envoy of the western nations (Blumund and Falmuth) who brings their demands or their friendship (the World's Notice).",
+        "dialog": {
+          "text": "An envoy in the colours of the western nations waits with a sealed letter. His smile does not reach his eyes."
+        },
+        "id": "notice_envoy_west",
+        "model": "humanoid",
+        "name": "Western Envoy",
+        "name_color": "#B0B8C8",
+        "skin": "ttl:textures/entity/npc/look_scholar_1.png",
+        "talk": "notice_envoy_west",
+        "texture": "ttl:textures/entity/npc/look_scholar_1.png",
+        "variant": "PROFESSOR_01"
+      },
+      {
+        "description": "A Temple Knight of the Western Holy Church sent to examine a watched nation (the World's Notice).",
+        "dialog": {
+          "text": "A Temple Knight in white plate stands very still and watches everyone who passes. He is here to examine you."
+        },
+        "id": "notice_envoy_church",
+        "model": "humanoid",
+        "name": "Temple Knight",
+        "name_color": "#E8E8EA",
+        "skin": "ttl:textures/entity/npc/look_holy_knight_1.png",
+        "talk": "notice_envoy_church",
+        "texture": "ttl:textures/entity/npc/look_holy_knight_1.png",
+        "variant": "KNIGHT_02"
+      },
+      {
+        "description": "An envoy of the Armed Nation of Dwargon: an observer or King Gazel's offer of a pact (the World's Notice).",
+        "dialog": {
+          "text": "A dwarf in good mail looks over your walls with a builder's eye. King Gazel likes to know his neighbours."
+        },
+        "id": "notice_envoy_dwargon",
+        "model": "humanoid",
+        "name": "Dwarven Envoy",
+        "name_color": "#C0603A",
+        "skin": "ttl:textures/entity/npc/look_dwarf_warrior_1.png",
+        "talk": "notice_envoy_dwargon",
+        "texture": "ttl:textures/entity/npc/look_dwarf_warrior_1.png",
+        "variant": "KNIGHT_01"
+      },
+      {
+        "description": "A majin envoy of a Demon Lord who demands fealty or offers a pact (the World's Notice).",
+        "dialog": {
+          "text": "A majin with a heavy aura leans on your Town Hall as if he owned it. Perhaps his master thinks he does."
+        },
+        "id": "notice_envoy_lords",
+        "model": "humanoid",
+        "name": "Majin Envoy",
+        "name_color": "#8A2BE2",
+        "skin": "ttl:textures/entity/npc/look_kijin_1.png",
+        "talk": "notice_envoy_lords",
+        "texture": "ttl:textures/entity/npc/look_kijin_1.png",
+        "variant": "JAYJASONBO"
       },
       {
         "description": "Milim Nava, the Dragonoid Demon Lord (story NPC; never a fight).",
@@ -15947,6 +16507,61 @@ const TtlData = {
           {
             "act": 2,
             "text": "The forest grows restless where nobody walks it. A warden's patrols quiet it; an empty ward runs wild."
+          }
+        ]
+      },
+      {
+        "color": "gold",
+        "id": "notice_envoy_guild",
+        "name": "Guild clerk",
+        "talk": [
+          {
+            "act": 1,
+            "text": "The guild keeps a file on every nation that grows teeth. Yours is getting thick. Answer me at your Town Hall, and the file may say kinder things."
+          }
+        ]
+      },
+      {
+        "color": "gray",
+        "id": "notice_envoy_west",
+        "name": "Western envoy",
+        "talk": [
+          {
+            "act": 1,
+            "text": "Blumund and Falmuth watch their roads and their neighbours. What I bring, your ruler should hear: there is a menu for that."
+          }
+        ]
+      },
+      {
+        "color": "white",
+        "id": "notice_envoy_church",
+        "name": "Temple Knight",
+        "talk": [
+          {
+            "act": 1,
+            "text": "The Church has questions about what you are and whom you shelter. I will stay, and I will watch."
+          }
+        ]
+      },
+      {
+        "color": "gold",
+        "id": "notice_envoy_dwargon",
+        "name": "Dwarven envoy",
+        "talk": [
+          {
+            "act": 1,
+            "text": "His Majesty sends his regards and his eyes. Good walls, these. Who built them?"
+          }
+        ]
+      },
+      {
+        "color": "dark_purple",
+        "id": "notice_envoy_lords",
+        "name": "Majin envoy",
+        "talk": [
+          {
+            "act": 1,
+            "text": "My master has heard your name. That is rarely good news for anyone. Your ruler will answer me."
           }
         ]
       },

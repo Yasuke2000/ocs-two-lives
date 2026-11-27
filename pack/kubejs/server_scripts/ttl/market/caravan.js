@@ -334,6 +334,7 @@ const TtlCaravan = {
       console.warn(`[ttl] caravan: guards could not turn: ${e}`)
     }
     c.raider = String(player.username)
+    if (typeof TtlNotice !== 'undefined') try { var rn = TtlNations.of(server, player); if (rn) TtlNotice.heat(server, rn.key, 'caravan_raided') } catch (e) { console.error(`[ttl] caravan: notice heat failed: ${e}`) } // GD-T12b: caravan_raided (dark)
     this.finishRecord(v, c, 'raided')
     this.write(server, v)
     // The master and the cargo are gone at once; the guards fight on for guard_linger_seconds.

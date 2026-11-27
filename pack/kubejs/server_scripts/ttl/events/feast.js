@@ -26,6 +26,7 @@
 // API: TtlFeast.hold(server, player, mode) · active(server, key) · rite(server, player, ref) · honour(server, player, ref, id)
 //      · enter(server, player, ref) · end(server, key, why) · guest(server, key, player) · happiness(s) (settle.js +line)
 //      · namingBonus(server, uuid, e) (subs.js +line) · lines(server, player)
+// GD-T12b: a World's Notice envoy waiting at the hall is a guest (its meals count) and the feast hosts it (TtlNoticeEvents.feast).
 // Server persistentData `ttl.feasts` (JSON {open: {nationKey: {n, s (settlement name), mode, at, until, tid, by, hall [x, z],
 //   guests: {uuid: name}, renown, entrants: {uuid: {sid, name, cp, oname}}, prize, meals}}, last: {"<key>:<n>": ms},
 //   hist: [{key, mode, at, guests, winner}], test: {pot: on|off|force}}); settlement field `feast` {until} (happiness).
@@ -204,7 +205,8 @@ const TtlFeast = {
     var hall = [Number(ven.s.at[0]), Number(ven.s.at[2])]
     var visitors = this.visitorsNear(server, key, hall)
     var h = this.heads(server, key, ven.s)
-    var meals = this.num(c.meals_per_head, 2) * (h.subs + h.residents + visitors.length)
+    var envoys = typeof TtlNoticeEvents !== 'undefined' ? TtlNoticeEvents.guests(server, key) : 0 // GD-T12b: a waiting envoy is a guest
+    var meals = this.num(c.meals_per_head, 2) * (h.subs + h.residents + visitors.length + envoys)
     var cost = TtlEcon.amount(c.cost || { gold: 2 })
     var fee = mode === 'festival' ? TtlEcon.amount(fc.fee || { gold: 10 }) : 0
     var prize = mode === 'festival' ? Math.min(fee, TtlEcon.amount(fc.prize || { gold: 5 })) : 0
@@ -237,6 +239,7 @@ const TtlFeast = {
     console.info(`[ttl] feast: ${owner.rec.name} holds a ${mode} at ${ven.s.name} (${ven.where}): ${meals} meals (${h.subs} subordinates, ${h.residents} residents, ${visitors.length} guests), ${cost + fee} bronze, ${loyal} subordinates +${this.num(c.loyalty, 8)} loyalty`)
     var self = this
     visitors.forEach(p => self.guest(server, key, p))
+    if (envoys > 0) try { TtlNoticeEvents.feast(server, key) } catch (e) { console.error(`[ttl] feast: hosting the envoys failed: ${e}`) } // GD-T12b
     if (typeof TtlObjectives !== 'undefined') try { TtlObjectives.count(server, key, 'feast', 1) } catch (e) { console.error(`[ttl] feast: objective count failed: ${e}`) }
     var line = mode === 'festival' ? `${owner.rec.name} holds a festival at ${ven.s.name}: every nation is invited, and its tournament wants champions.` : `${owner.rec.name} holds a feast at ${ven.s.name}.`
     try {

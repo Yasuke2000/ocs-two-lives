@@ -222,3 +222,29 @@ audience = "life2"
 capped = true
 announce = { title = "An envoy", subtitle = "demands fealty", chat = "The champion of {tribe} stands before your Town Hall and demands fealty: /ttl tribe envoy accept [subordinate] or /ttl tribe envoy refuse.", story = "" }
 
+# The World's Notice (GD-T12b, notice/events.js): a watcher's envoy comes to a watched nation (tier 2+, past its 14-day grace)
+# with a member online who is not a test bot, when the `envoys` rule says one is due (one per 14 days at tier 2, 7 at tier 3,
+# two per 7 at tiers 4-5). NG3: inside 3 days of the last reaction (or the second of a week) it queues instead. Only that
+# nation's online members see the line when it opens. Not capped: the cadence is the Notice's own.
+[[event]]
+id = "notice_envoy"
+label = "A watcher's envoy"
+every = { hours = 6 }
+duration_minutes = 0
+scope = "player"
+audience = "life2"
+capped = false
+announce = { title = "An envoy", subtitle = "{envoy}", chat = "{envoy} waits at the Town Hall of {region}. The owner answers with /ttl notice envoy.", story = "" }
+
+# The guild's challengers (GD-T12b): the `challenge` rule's parties a week (counting GD-T7b's weekly rogue party) against the
+# capital's garrison; fought once a member who is not a test bot is online.
+[[event]]
+id = "notice_challenge"
+label = "Guild challengers"
+every = { hours = 12 }
+duration_minutes = 0
+scope = "player"
+audience = "life2"
+capped = false
+announce = { title = "Challengers", subtitle = "{region}", chat = "The Free Guild sends challengers to test the garrison of {region}.", story = "" }
+

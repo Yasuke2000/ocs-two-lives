@@ -786,3 +786,74 @@ notice_b, standing, feast, festival, tribes, market, workers, contracts, special
 failed once in that ad-hoc sequence on a claim count, right after construction: green alone and in the full run; not a Wave 6a
 file). `gen_data --check`, `gen_ttl_commands --check`, `node tests/battle_formula.js` and `python tests/test_battle_formula.py` pass;
 `python tools/validate.py` refreshed pack/index.toml and pack.toml (commit them) and passes on the rerun.
+
+## Wave 6b: the watchers act (27/11/2026)
+
+Environment: as Wave 6a (own world, RCON 25576; changed files copied one by one into `server/` and local.sh's baseline `pack/`,
+then `/reload`; `tools/local.sh sync`, `restart`, `up`/`down` not used). Test cell: the Wave 0 probe platform (chunk 0,-188 claimed
+by the test nation, the Town Hall at the test desk 2 150 -3006). Out of scope (owner): SO-I4 covert (`covert_exposed` stays
+unhooked), Wave 7.
+
+**No restart needed and no new startup registration**: every Wave 6b file is a server script, data, a doc, a test, a generated Easy
+NPC preset (`pack/config/easy_npc/preset/ttl_cast_notice_envoy_*.npc.snbt`, `ttl_enemy_temple_knight_1/2.npc.snbt`) or a loot table
+(`pack/kubejs/data/ttl/loot_table/entities/enemy_temple_knight.json`). Easy NPC reads a preset file when `preset import_new` runs:
+the envoys were imported on the running server right after the copy (no respawn bump: no spot changed, npcs.toml `rev` untouched).
+local.sh's sync would classify the new `config/easy_npc/preset` files as "restart" (other config); they do not need one.
+**Restart pair for the coordinator:** `notice_events_a` -> restart -> `notice_events_b` (passes with a `/reload` in between). **No
+world build and no new placed NPC spot awaits approval:** the envoys have no spot; they stand 3 blocks east of a nation's own Town
+Hall point while an envoy is open.
+
+| Pkg | Status | Files | Test |
+| --- | --- | --- | --- |
+| GD-T12b watchers act | **done** (hero_eye not built: `soon`; see the deviations row in design/decisions.md) | `notice/events.js`, `notice/pacts.js` (new); `notice/commands.js` (player `envoy`, `answer`, `credit`, `hearing`, `desk open|post`; ops test/expect hooks); +lines `notice/notice.js` (heatFns, `waiting` = envoys only, rule flag `soon`, the event lines), `settle/defence.js` (raid_weight through `TtlDefence.weight`; a force's `nolive`), `events/feast.js` (the envoy as guest, `TtlNoticeEvents.feast`), `nations/envoy.js` (`TtlEnvoy.mission`), `settle/specialists.js` (+`TtlPacts.slots`; expect `fee`), `quests/requests.js` (sources `survey`, `desk`; the guild-request count), `quests/commands.js` (board/take/turnin survey|desk), `intel/intel.js` (the clerk's file: the Might number), `bosses/boss.js`, `market/caravan.js`, `subs/naming.js` (heat calamity_kill, caravan_raided, endow); data `notice.toml [events] [[envoy]] [[pact]] [challenge] [survey] [desk] [council]` + `[levers]` keys + hero_eye `soon`, `battle.toml` forces `guild_challengers_t3..t5`, `falmuth_patrol` (`nolive`), `temple_sortie`, `majin_envoy`, `enemies.toml` archetype `temple_knight`, `npcs.toml` kinds `notice_envoy_<watcher>`, `story.toml` their [[npc]], `events.toml` `notice_envoy`, `notice_challenge`; gen_data `check_notice_events` (+ `nolive` in check_battle) | `notice_events.rcon` ok; `notice_events_a` -> reload -> `notice_events_b` ok |
+
+How it works (details in the file headers and design/decisions.md 27/11/2026):
+- Envoys come from the director (`notice_envoy`, every 6 h, uncapped) to a nation with a non-bot member online, tier 2+, past its
+  grace, when the `envoys` rule says one is due; the first row by priority that may come (tribute, fealty, examiner, pact, clerk,
+  observer). NG3 queues a second reaction inside 3 days (or a third in a week) for 14 days. The envoy is an Easy NPC at the capital's
+  Town Hall for 3 days while any member is online; the owner answers within 7 days (`/ttl notice envoy` menu, right-click, or
+  `/ttl notice answer <choice>`). Every answer's result is on its button (NG7).
+- Tribute: min(5% of the treasury, 5 gold x tier) a week for 4 weeks into the `marris` coffer key (no Marris market yet), the first
+  week at once; a week at the 2-gold floor or in an upkeep debuff is skipped (NG4). Refuse: heat +4, Blumund/Marris +1 tariff step
+  for 14 days, a Falmuth patrol raid within 7 days under CL4's rules.
+- Forces named in answers (falmuth_patrol, temple_sortie, majin_envoy) and guild challengers wait in the queue and start through
+  `TtlDefence.start` once CL4 allows; Easy NPC and `nolive` forces go by the numbers at once.
+- Court pacts (dwargon: half fee, +1 master; guild: no challengers, 1 survey a week, a desk at any stance; west: favoured Blumund,
+  no tribute; lords: no fealty; church: waits for a milestone that does not exist yet).
+- Levers: `/ttl notice credit`, a feast while an envoy waits, 10 guild requests a week.
+
+Hooks for later: `TtlNoticeEvents.offer(server, key, kind, opts)`, `queueForce(server, key, {force, fk, w, win, lose})`,
+`cool(server, key, n, why)`; `TtlPacts.has / flag / effect`; `TtlNotice.heatFns`; a battle.toml force's `nolive = true`.
+
+gen_data checks added: `check_notice_events` ([levers] credit/feast/guild knobs and calamity_bosses, [events], every [[envoy]] row:
+watcher, tier 2+ (NG2), stances, rule keys, choices with labels and results (NG7), known effect keys, forces normal context (NG1);
+[[pact]] keys, courts, markets; [challenge] forces; [survey]; [desk]; [council]); check_battle `nolive` is a bool.
+docs/dev/ttl-commands.toml: `notice envoy|answer|credit|hearing|desk open|desk post`, the new test/expect hooks, `req board|take|turnin
+survey|desk`, `settle specialist expect fee`; ttl-commands.md regenerated (113 commands). docs/dev/data-schema.md: the new `ttl.notice`
+fields, `ttl.notice.loop`, `ttl.notice.hold`, player `ttl.notice.survey`, tags `ttl.notice.envoy`, `ttl.notice.e.<id>`, the force
+flag `nolive` on the hybrid row.
+
+Tests: `notice_events.rcon` (the §5.3 spec: tribute opens at tier 3 with the west cold, pay -> treasury -500 / Marris coffer +500 /
+heat -4, refuse -> falmuth_patrol queued and not started for test bots (then started by the numbers with the `bots` hook), tier 1
+refused "beneath notice", a second envoy inside 3 days queued and opened 4 days later, `ttl notice credit` halves a calamity_kill
+(5 -> 2), a Dwargon pact through the pact envoy halves the master's fee (1,500 -> 750), the 2-gold floor stops the tribute; plus
+survey jobs, the examiner's double dark heat and expel -> temple_sortie, a guild challenge through notice_challenge, the fealty
+envoy). Restart pair `notice_events_a/_b` (an open tribute envoy with its NPC, a queued clerk, the cooldown, a Dwargon pact, a queued
+patrol; part B pays the tribute).
+
+Results (own world, 27/11): run alone, in order: notice_events, notice, notice_a, notice_b, settle_war, banners, might, density,
+duties, feast, envoys, nations, specialists, council, requests, standing, war, battle_hybrid, expeditions, intel, caravans, naming,
+politics_market all **ok**; `notice_events_a` -> /reload -> `notice_events_b` **ok**. `market` failed once in that sequence (the
+first bread4 price 5 instead of 3, before the test's own famine: a market event left by an earlier test) and passed alone right
+after; `bosses` fails alone with QUIET (summon timing: "expected active orc_lord = yes, got no", shizu and ttl_gazel not found in
+time) **also with the original HEAD boss.js** (checked by swapping the file), and is counted passed in the full run.
+`tools/local.sh test all` (2,772 s, 168 tests): **162 passed, 6 skipped, 0 failing** (Wave 6a: 159 passed, 6 skipped of 165; the 3
+new tests pass inside it, the restart pair back-to-back). Skipped: lerfing, lerfing_sea, spirit_gate, tempest_pass2, works,
+world_landmarks (as before). `python tools/validate.py`: the first run refreshed pack/index.toml and pack.toml and found
+docs/configs.md stale (the new presets): `python tools/config_index.py` rewrote it; the rerun passes. `gen_data --check`,
+`gen_ttl_commands --check`, `node tests/battle_formula.js` and `python tests/test_battle_formula.py` pass.
+
+Environment findings (Wave 6b):
+- Python text-mode writes on Windows turn LF files into CRLF; the touched files were normalised back to LF before the hand-off.
+- A manual `ttl events fire notice_envoy` that is refused (beneath notice) logs an ERROR line from the director ("failed to
+  start"): the director only reports a refusal's reason through a thrown start; scheduled tries are filtered by canStart first.

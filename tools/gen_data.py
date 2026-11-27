@@ -2960,6 +2960,8 @@ def check_battle(battle: dict, data: dict | None = None) -> None:
                 raise SystemExit(f"{w}: type {u['type']!r} needs a [samples] fallback sheet")
         if "stock" in f and (not is_int(f["stock"]) or f["stock"] < 1):
             raise SystemExit(f"{w}: stock must be an integer >= 1")
+        if "nolive" in f and not isinstance(f["nolive"], bool):
+            raise SystemExit(f"{w}: nolive is a bool (true: fought by the numbers only, settle/defence.js)")
     # [hybrid] (GD-B4 battle/hybrid.js).
     hy = battle.get("hybrid", {})
     for k in ("live_radius", "horn_seconds", "banner_radius", "garrison_live", "leave_radius", "leave_seconds", "max_seconds",
@@ -4326,6 +4328,145 @@ def check_notice(nt: dict, data: dict) -> None:
     coin_table(f"{w} [tribute] floor", tb.get("floor"), coins)
     if "notice" not in data.get("away", {}).get("groups", {}):
         raise SystemExit(f"{w}: away.toml [groups] needs the ledger kind notice")
+    check_notice_events(nt, data)
+
+
+NOTICE_EFFECTS = {"heat", "shift", "shift_days", "meals", "gold", "mission", "file_days", "survey_extra", "survey_days", "pact", "tribute",
+                  "counter", "tariff", "church_tariff", "tariff_days", "force", "force_kind", "win", "lose", "renown", "rep", "loyalty",
+                  "title", "title_id", "only", "feast", "icon"}
+NOTICE_PACT_KEYS = {"watcher", "court", "days", "gift", "milestone", "text", "fee_mult", "slots", "no_challenge", "survey", "desk_any",
+                    "favoured", "favoured_tier", "no_tribute", "no_fealty", "no_examiner", "tariff0"}
+
+
+def check_notice_events(nt: dict, data: dict) -> None:
+    """notice.toml GD-T12b keys (notice/events.js, notice/pacts.js): [levers] credit/feast/guild, [events], [[envoy]], [[pact]],
+    [challenge], [survey], [desk], [council], the rule flag `soon`."""
+    w = "notice.toml"
+    coins = data.get("economy", {}).get("coins", {}).get("chain", [])
+    factions = {str(f.get("id")) for f in data.get("factions", {}).get("faction", [])}
+    milestones = {str(m.get("id")) for m in data.get("world", {}).get("milestone", [])}
+    markets = {str(m["id"]) for m in data.get("market", {}).get("market", []) if not m.get("roving")}
+    forces = {f["id"]: f for f in data.get("battle", {}).get("force", [])}
+    bosses = {str(b.get("id")) for b in data.get("bosses", {}).get("boss", [])}
+    courts = {str(c.get("id")) for c in data.get("nations", {}).get("envoy", {}).get("court", [])}
+    rules = {str(r.get("key")) for r in nt.get("rule", [])}
+    for r in nt.get("rule", []):
+        if "soon" in r and not isinstance(r["soon"], bool):
+            raise SystemExit(f"{w}: [[rule]] {r.get('key')!r}: soon is a bool")
+    lev = nt.get("levers", {})
+    for k in ("credit_hours", "feast_shift_days", "feast_every_days", "guild_requests", "guild_requests_days"):
+        if not is_int(lev.get(k)) or lev[k] < 1:
+            raise SystemExit(f"{w}: [levers] {k} must be an integer >= 1")
+    if not is_int(lev.get("feast_heat")) or lev["feast_heat"] > 0:
+        raise SystemExit(f"{w}: [levers] feast_heat must be an integer <= 0")
+    coin_table(f"{w} [levers] credit_cost", lev.get("credit_cost"), coins)
+    if bosses and any(b not in bosses for b in lev.get("calamity_bosses", [])):
+        raise SystemExit(f"{w}: [levers] calamity_bosses are bosses.toml ids")
+    ev = nt.get("events", {})
+    for k in ("stay_days", "force_days", "poll_ticks"):
+        if not is_int(ev.get(k)) or ev[k] < 1:
+            raise SystemExit(f"{w}: [events] {k} must be an integer >= 1")
+    off = ev.get("npc_offset")
+    if not (isinstance(off, list) and len(off) == 3 and all(is_int(v) for v in off)):
+        raise SystemExit(f"{w}: [events] npc_offset = [dx, dy, dz] (integers)")
+    for k in ("check_base", "check_per_lvl", "check_office", "check_loyalty"):
+        if not is_num(ev.get(k)) or not 0 <= ev[k] <= 1:
+            raise SystemExit(f"{w}: [events] {k} must be a number 0-1")
+    kinds = {"raid", "challenge"}
+    ids = set()
+    for e in nt.get("envoy", []):
+        eid = e.get("id")
+        ew = f"{w}: [[envoy]] {eid!r}"
+        if not isinstance(eid, str) or not eid.isidentifier() or eid in ids:
+            raise SystemExit(f"{ew}: a unique [a-z_] id")
+        ids.add(eid)
+        if e.get("watcher") not in NOTICE_WATCHERS | {"warm"}:
+            raise SystemExit(f"{ew}: watcher is a [[watcher]] id or warm")
+        if not is_int(e.get("tier")) or not 2 <= e["tier"] <= 5:
+            raise SystemExit(f"{ew}: tier 2-5 (NG2: never below tier 2)")
+        if any(st not in ("cold", "wary", "warm") for st in e.get("stances", [])):
+            raise SystemExit(f"{ew}: stances are cold, wary, warm")
+        for k in ("rule", "every_rule"):
+            if k in e and e[k] not in rules:
+                raise SystemExit(f"{ew}: {k} is a [[rule]] key")
+        if "every_days" in e and (not is_int(e["every_days"]) or e["every_days"] < 1):
+            raise SystemExit(f"{ew}: every_days must be an integer >= 1")
+        if "every_days" not in e and "every_rule" not in e:
+            raise SystemExit(f"{ew}: every_days or every_rule")
+        if not is_int(e.get("priority")) or not str(e.get("title", "")).strip() or not str(e.get("asks", "")).strip():
+            raise SystemExit(f"{ew}: priority (integer), title and asks are required")
+        ch = e.get("choices", [])
+        row_keys = {"id", "watcher", "tier", "stances", "rule", "every_rule", "every_days", "block_pact", "priority", "double_dark", "title",
+                    "asks", "choices", "unanswered", "labels", "results"}
+        if any(c in row_keys for c in ch) or set(e) - row_keys - set(ch):
+            raise SystemExit(f"{ew}: a choice may not be named like a row key, and every other key must be a choice ({sorted(set(e) - row_keys - set(ch))})")
+        if not ch or len(set(ch)) != len(ch) or e.get("unanswered") not in ch:
+            raise SystemExit(f"{ew}: choices (unique) and unanswered = one of them")
+        for c in ch:
+            if not str(e.get("labels", {}).get(c, "")).strip() or not str(e.get("results", {}).get(c, "")).strip():
+                raise SystemExit(f"{ew}: labels.{c} and results.{c} (NG7: every result is shown)")
+            eff = e.get(c, {})
+            if not isinstance(eff, dict):
+                raise SystemExit(f"{ew}: {c} is a table of effects")
+            for sub in [eff] + [eff[x] for x in ("win", "lose") if isinstance(eff.get(x), dict)]:
+                bad = set(sub) - NOTICE_EFFECTS
+                if bad:
+                    raise SystemExit(f"{ew}: {c}: unknown effect(s) {sorted(bad)} (one of {sorted(NOTICE_EFFECTS)})")
+                if any(f not in factions for f in sub.get("rep", {})):
+                    raise SystemExit(f"{ew}: {c}: rep keys are factions.toml ids")
+            if "force" in eff:
+                f = forces.get(eff["force"])
+                if not f or f.get("boss") or f.get("context", "normal") != "normal" or eff.get("force_kind", "raid") not in kinds:
+                    raise SystemExit(f"{ew}: {c}: force is a normal battle.toml [[force]] (NG1: nobody dies), force_kind raid|challenge")
+            if eff.get("only") not in (None, "cold", "wary", "warm"):
+                raise SystemExit(f"{ew}: {c}: only is a stance")
+            if "gold" in eff and (not is_int(eff["gold"]) or eff["gold"] < 1):
+                raise SystemExit(f"{ew}: {c}: gold is an integer >= 1")
+    for need in ("tribute", "examiner", "fealty", "pact", "observer", "clerk"):
+        if need not in ids:
+            raise SystemExit(f"{w}: [[envoy]] {need} is read by notice/events.js and must exist")
+    seen = set()
+    for pc in nt.get("pact", []):
+        pw = f"{w}: [[pact]] {pc.get('watcher')!r}"
+        if pc.get("watcher") not in NOTICE_WATCHERS or pc["watcher"] in seen:
+            raise SystemExit(f"{pw}: one row per watcher")
+        seen.add(pc["watcher"])
+        bad = set(pc) - NOTICE_PACT_KEYS
+        if bad:
+            raise SystemExit(f"{pw}: unknown key(s) {sorted(bad)}")
+        if not is_int(pc.get("days")) or pc["days"] < 1 or not str(pc.get("text", "")).strip():
+            raise SystemExit(f"{pw}: days (integer >= 1) and text")
+        if "court" in pc and pc["court"] not in courts:
+            raise SystemExit(f"{pw}: court is a nations.toml [[envoy.court]] id")
+        if "court" not in pc:
+            coin_table(f"{pw} gift", pc.get("gift"), coins)
+        if any(m not in markets for m in pc.get("favoured", []) + pc.get("tariff0", [])):
+            raise SystemExit(f"{pw}: favoured / tariff0 are market.toml canon markets")
+        if "fee_mult" in pc and (not is_num(pc["fee_mult"]) or not 0 <= pc["fee_mult"] <= 1):
+            raise SystemExit(f"{pw}: fee_mult 0-1")
+        if "milestone" in pc and not str(pc["milestone"]).strip():
+            raise SystemExit(f"{pw}: milestone names a milestone (a missing one keeps the pact refused)")
+        if pc.get("milestone") and pc["milestone"] not in milestones:
+            print(f"gen_data: note: {pw}: milestone {pc['milestone']!r} is not a world.toml milestone yet: the pact stays refused")
+    ch = nt.get("challenge", {})
+    if not ch.get("forces") or any(f not in forces or forces[f].get("context", "normal") != "normal" for f in ch["forces"]):
+        raise SystemExit(f"{w}: [challenge] forces are normal battle.toml [[force]] rows (tier 3, 4, 5)")
+    for k in ("win_renown", "win_renown_week", "lapse_days"):
+        if not is_int(ch.get(k)) or ch[k] < 0:
+            raise SystemExit(f"{w}: [challenge] {k} must be an integer >= 0")
+    sv = nt.get("survey", {})
+    if not (is_int(sv.get("min")) and is_int(sv.get("max")) and 16 <= sv["min"] < sv["max"] and is_int(sv.get("radius")) and sv["radius"] >= 1):
+        raise SystemExit(f"{w}: [survey] 16 <= min < max (blocks outside the claims), radius >= 1")
+    coin_table(f"{w} [survey] pay", sv.get("pay"), coins)
+    if sv.get("market") not in markets:
+        raise SystemExit(f"{w}: [survey] market is a market.toml canon market (its coffer pays)")
+    dk = nt.get("desk", {})
+    if not is_num(dk.get("fee_pct")) or not 0 <= dk["fee_pct"] <= 1:
+        raise SystemExit(f"{w}: [desk] fee_pct 0-1")
+    cc = nt.get("council", {})
+    motions = data.get("world", {}).get("council", {}).get("motion", {})
+    if not isinstance(cc.get("sanction"), bool) or (motions and cc.get("sanction_motion") not in motions) or not is_int(cc.get("summons_heat")) or cc["summons_heat"] < 0:
+        raise SystemExit(f"{w}: [council] sanction (bool), sanction_motion (a world.toml council motion), summons_heat (integer >= 0)")
 
 
 DUTY_IDS = ["feed", "supply_site", "fill_need", "ward", "garrison", "bill", "tribe", "shipment", "envoy"]

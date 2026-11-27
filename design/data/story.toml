@@ -382,6 +382,52 @@ text = "Treyni keeps the heart of the forest. We keep its edges, and we cannot k
 act = 2
 text = "The forest grows restless where nobody walks it. A warden's patrols quiet it; an empty ward runs wild."
 
+# The World's Notice envoys (GD-T12b, notice/events.js; npcs.toml kinds notice_envoy_<watcher>). Generic, no canon names (R1).
+[[npc]]
+id = "notice_envoy_guild"
+name = "Guild clerk"
+color = "gold"
+
+[[npc.talk]]
+act = 1
+text = "The guild keeps a file on every nation that grows teeth. Yours is getting thick. Answer me at your Town Hall, and the file may say kinder things."
+
+[[npc]]
+id = "notice_envoy_west"
+name = "Western envoy"
+color = "gray"
+
+[[npc.talk]]
+act = 1
+text = "Blumund and Falmuth watch their roads and their neighbours. What I bring, your ruler should hear: there is a menu for that."
+
+[[npc]]
+id = "notice_envoy_church"
+name = "Temple Knight"
+color = "white"
+
+[[npc.talk]]
+act = 1
+text = "The Church has questions about what you are and whom you shelter. I will stay, and I will watch."
+
+[[npc]]
+id = "notice_envoy_dwargon"
+name = "Dwarven envoy"
+color = "gold"
+
+[[npc.talk]]
+act = 1
+text = "His Majesty sends his regards and his eyes. Good walls, these. Who built them?"
+
+[[npc]]
+id = "notice_envoy_lords"
+name = "Majin envoy"
+color = "dark_purple"
+
+[[npc.talk]]
+act = 1
+text = "My master has heard your name. That is rarely good news for anyone. Your ruler will answer me."
+
 [[npc]]
 id = "gazel"
 name = "Gazel Dwargo"

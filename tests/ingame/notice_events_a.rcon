@@ -1,0 +1,75 @@
+# The watchers act, restart pair part A (GD-T12b; GRAND_DESIGN §5.4 step 4): TtlBotNeRA's nation (with TtlBotNeRB) on the probe
+# platform as notice_events.rcon sets it up (a settlement with two guards, 30 days old, tier 3, the west cold). Then: the tribute
+# envoy OPEN (500 bronze a week, standing at the Town Hall), a second envoy (the clerk) QUEUED by the 3-day cooldown (NG3), a court
+# pact with Dwargon, a Falmuth patrol QUEUED (test bots never start it). The bots are removed and everything stays: restart the
+# server (tools/local.sh restart) and run notice_events_b.rcon. Also passes with a /reload instead of the restart.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotNeRA
+ttlbot spawn TtlBotNeRB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl settle test TtlBotNeRA wipe
+ttl settle defence test TtlBotNeRA wipe
+ttl battle hybrid test wipe
+ttl battle test reset
+ttl notice test TtlBotNeRA reset
+ttl nation test TtlBotNeRA drop
+ttl nation test TtlBotNeRB leaveparty
+ttl nation test TtlBotNeRA leaveparty
+ttl nation test TtlBotNeRA life2
+ttl nation test TtlBotNeRB life2
+ttl away test TtlBotNeRA reset
+ttl away test TtlBotNeRB reset
+clear TtlBotNeRA
+execute in minecraft:overworld run tp TtlBotNeRA 2.5 150 -3005.5
+execute in minecraft:overworld run tp TtlBotNeRB 5 150 -2994
+effect give TtlBotNeRA minecraft:resistance 900 4 true
+effect give TtlBotNeRB minecraft:resistance 900 4 true
+ttl as TtlBotNeRA ftbteams party create TtlBotNeRParty
+ttl as TtlBotNeRA ftbteams party invite TtlBotNeRB
+ttl as TtlBotNeRB ftbteams party join TtlBotNeRA
+ttl nation test TtlBotNeRA boss1
+ttl econ give TtlBotNeRA 5000
+ttl nation expect TtlBotNeRA try_found_TtlBotNeRNat ok
+execute as TtlBotNeRA at TtlBotNeRA run ftbchunks claim
+ttl settle test TtlBotNeRA desk
+ttl econ give TtlBotNeRA 1000
+execute as TtlBotNeRA run ttl nation deposit gold 10
+ttl settle expect TtlBotNeRA tryfound TtlBotNeRTown ok
+ttl settle test TtlBotNeRA infra 200
+ttl settle defence test TtlBotNeRA age 30
+ttl sub test TtlBotNeRA wipe
+ttl sub test TtlBotNeRA fast on
+ttl sub test TtlBotNeRA fake Gobtaone tensura:goblin 20 3 6 1750 3 60 infantry
+ttl sub test TtlBotNeRA fake Gobtatwo tensura:goblin 20 3 6 1750 3 60 infantry
+ttl settle defence expect TtlBotNeRA tryguard first ok
+ttl settle defence expect TtlBotNeRA tryguard last ok
+ttl notice test TtlBotNeRA reset
+ttl rep set TtlBotNeRA blumund -30
+ttl rep set TtlBotNeRA falmuth 0
+ttl rep set TtlBotNeRA holy_church 0
+ttl rep set TtlBotNeRA dwargon 0
+ttl rep set TtlBotNeRA eurazania 0
+ttl notice test TtlBotNeRA age 30
+ttl notice test TtlBotNeRA tier 3
+ttl notice expect TtlBotNeRA tier 3
+ttl notice expect TtlBotNeRA stance west cold
+ttl notice expect TtlBotNeRA stance guild cold
+ttl notice expect TtlBotNeRA rule tribute west 1
+ttl notice test TtlBotNeRA treasury 10000
+ttl notice test TtlBotNeRA coffer marris 0
+ttl events fire notice_envoy
+ttl notice expect TtlBotNeRA event tribute open
+@until 15 ttl notice expect TtlBotNeRA npc 1
+ttl notice expect TtlBotNeRA fire notice_envoy queued
+ttl notice expect TtlBotNeRA event clerk queued
+ttl notice test TtlBotNeRA pact dwargon on
+ttl notice expect TtlBotNeRA pact dwargon yes
+ttl notice test TtlBotNeRA force falmuth_patrol raid
+ttl notice expect TtlBotNeRA event force queued
+ttl settle specialist expect TtlBotNeRA fee master_smith 750
+ttl probe cleanup
+ttlbot remove TtlBotNeRA
+ttlbot remove TtlBotNeRB
+ttlbot remove TtlBotProbe

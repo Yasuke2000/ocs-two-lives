@@ -14,8 +14,8 @@
 //   Wage     the `specialists` step of world_day (order 19): on the first run of an economy week every master's wage from the
 //            treasury (a sink); unpaid_weeks unpaid weeks in a row, or the owner Hostile with the faction, and it goes home
 //            (entity removed, an urgent `output` ledger line). Battlewill and magic trainers are never specialists (G10).
-// Hooks: TtlSpecialists.feeFns.push(fn(server, key, def) -> multiplier) (GD-T12b: a pact with Dwargon halves the fee; SO-M1
-//        "request craftsmen").
+// Hooks: TtlSpecialists.feeFns.push(fn(server, key, def) -> multiplier) (GD-T12b: a pact with Dwargon halves the fee, notice/pacts.js;
+//        SO-M1 "request craftsmen"); the cap per settlement + TtlPacts.slots (the same pact: one more master).
 // API: TtlSpecialists.defs() · def(id) · hire(server, player, id, bref) · arrive(server, key, sn, n) · daily(server)
 //      · wages(server, key, force) · here(s) · count(server, key) · lines(server, key) · keep(server)
 // Record (inside `ttl.settle`): settlement s.specialists [{n, id, b, st (coming|here), at, due, tid, by, unpaid, paidWk,
@@ -131,7 +131,7 @@ const TtlSpecialists = {
     if (String(at.b.type) !== String(d.building)) throw `building: a ${d.title} works in a ${(TtlSettle.type(d.building) || { title: d.building }).title}`
     at.s.specialists = at.s.specialists || []
     if (at.s.specialists.some(x => Number(x.b) === Number(at.b.b))) throw `taken: a master already works the ${(TtlSettle.type(at.b.type) || { title: at.b.type }).title} #${at.b.b}`
-    var cap = this.num((c.per_tier || {})[TtlSettle.tierOf(at.s)], 1)
+    var cap = this.num((c.per_tier || {})[TtlSettle.tierOf(at.s)], 1) + (typeof TtlPacts !== 'undefined' ? TtlPacts.slots(server, nat.key) : 0) // GD-T12b: a pact with Dwargon
     if (at.s.specialists.length >= cap) throw `cap: a ${TtlSettle.tierOf(at.s)} houses at most ${cap} master${cap === 1 ? '' : 's'}`
     var beds = typeof TtlTribes !== 'undefined' ? TtlTribes.freeHousing(server, nat.key) : 1
     if (beds < 1) throw 'housing: no free bed for a master (register a house or an inn)'
@@ -391,7 +391,7 @@ TtlWorkers.mult((server, key, s, b, job) => {
 //   /ttl settle specialist hire <specialist> <building>     the owner, at the Dwargo market
 // Ops: /ttl settle specialist test <player> atmarket on|off | arrive | wages | keep
 //      /ttl settle specialist expect <player> count <n> | here <n> | entity <n> | unpaid <n> | timer yes|no |
-//                                       tryhire <kind> <building> ok|<reason>
+//                                       tryhire <kind> <building> ok|<reason> | fee <kind> <bronze> (the hire fee now)
 ServerEvents.commandRegistry(event => {
   var { commands: Commands, arguments: Arguments } = event
   var server = ctx => ctx.source.getServer()
@@ -467,6 +467,7 @@ ServerEvents.commandRegistry(event => {
       var t = TtlDay.timers(s)
       got = list.some(x => x.sp.st === 'coming' && t[x.sp.tid] && t[x.sp.tid].k === 'specialist') ? 'yes' : 'no'
     } else if (a[1] === 'unpaid') got = String(list.reduce((m, x) => Math.max(m, Number(x.sp.unpaid || 0)), 0))
+    else if (a[1] === 'fee') got = String(TtlSpecialists.fee(s, TtlNations.require(s, p).key, TtlSpecialists.def(a[2]))) // GD-T12b: the pact's half fee
     else if (a[1] === 'tryhire') {
       try {
         TtlSpecialists.hire(s, p, a[2], a[3])
@@ -475,7 +476,7 @@ ServerEvents.commandRegistry(event => {
         console.info(`[ttl] specialists: refused: ${e}`)
         got = reason(e)
       }
-    } else throw 'settle specialist expect <player> count|here|entity|unpaid <n> | timer yes|no | tryhire <kind> <building> ok|<reason>'
+    } else throw 'settle specialist expect <player> count|here|entity|unpaid <n> | timer yes|no | tryhire <kind> <building> ok|<reason> | fee <kind> <bronze>'
     if (got !== want) throw `specialists ${a.join(' ')}: expected ${want}, got ${got}`
     say(ctx, `specialists ${a.join(' ')} as expected`)
     return 1

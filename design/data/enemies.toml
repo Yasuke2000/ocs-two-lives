@@ -167,6 +167,32 @@ min = 1
 max = 2
 chance = 0.5
 
+# The Western Holy Church's Temple Knights (GD-T12b, notice/events.js: the `temple_sortie` force after an expelled examiner).
+# No camp: they come only as that force and are fought by the numbers (battle.toml), so the preset waits for a live use.
+[[archetype]]
+id = "temple_knight"
+name = "Temple Knight"
+plural = "Temple Knights"
+look = "holy_knight"
+model = "humanoid"
+main = "minecraft:iron_sword"
+off = "minecraft:shield"
+lines = ["In the name of Luminus: stand aside.", "Monsters have no nation.", "The Church has examined you and found you wanting."]
+health = 34
+damage = 3
+armor = 8
+speed = 0.27
+[[archetype.loot]]
+item = "tensura:bronze_coin"
+min = 2
+max = 5
+chance = 0.6
+[[archetype.loot]]
+item = "minecraft:iron_nugget"
+min = 1
+max = 4
+chance = 0.4
+
 # Groups: a bounty target ttl:<group> counts every enemy of the camps of that group.
 [group.dwarven_road]
 title = "outlaws on the Dwarven Road"
