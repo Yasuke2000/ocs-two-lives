@@ -632,7 +632,7 @@ const TtlHybrid = {
       var sh = u ? TtlBattle.unitSheet(server, u) : null
       if (!sh) return
       var full = TtlBattleFormula.sheet({ hp: sh.hp, atk: sh.atk, arm: sh.arm, ep: sh.ep, role: sh.role, hpNow: s.hp }, cfg)
-      b.push({ key: String(u.npc || u.type), cp: full.cp, hp: full.hpNow, arm: full.arm, atk: full.atk })
+      b.push({ key: String(u.npc || u.type), cp: full.cp, hp: full.hpNow, arm: full.arm, atk: full.atk, rate: full.rate, aura: full.aura })
     })
     if (!a.length || !b.length) {
       var won = !b.length && a.length > 0
@@ -645,9 +645,10 @@ const TtlHybrid = {
       this.log(f, `mode convert (${why}): nothing left to fight (${a.length} garrison, ${b.length} enemies) -> ${won ? 'win' : 'loss'}`)
       return null
     }
-    var sA = TtlBattleFormula.strength(a.map(u => u.cp), { ground: f.ground, supply: 'logout' }, cfg)
-    var sB = TtlBattleFormula.strength(b.map(u => u.cp), { ground: TtlBattle.num(f0.ground, 1) }, cfg)
-    var p = TtlBattleFormula.chance(sA, sB, cfg)
+    var fight = TtlBattleFormula.battle(a, b, { ground: f.ground, supply: 'logout' }, { ground: TtlBattle.num(f0.ground, 1) }, cfg) // formula v2
+    var sA = fight.sA
+    var sB = fight.sB
+    var p = fight.p
     var plan = { ok: true, force: String(f0.id), title: String(f0.title), ctx: String(f0.context || 'normal'), a: a, b: b, sA: sA, sB: sB, p: p, cost: 0, groundA: f.ground,
       supply: 'logout', lead: false, hours: 0, stock: b.length, owner: f.o, cpA: a.reduce((s, u) => s + u.cp, 0), cpB: b.reduce((s, u) => s + u.cp, 0) }
     var liveKilled = Number(f.live && f.live.killed || 0)

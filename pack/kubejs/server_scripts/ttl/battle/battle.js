@@ -3,10 +3,12 @@
 // [fate] [samples] [[force]]). Built on battle/formula.js (GD-B3a: the same CP the live fight has, GR4) and the roster
 // (subs/subs.js: a soul's subordinates, their base sheet, level, loyalty, stance).
 //
-//   S      = sum CP x COH x LEAD x GROUND x SUPPLY      (formula.strength; LEAD 1.10 when the force holds the General office
-//                                                        holder, SO-S1; GROUND the defending force's row; SUPPLY paid 1.00,
-//                                                        unpaid 0.80, after a combat logout 0.90)
-//   p_A    = clamp(S_A^2 / (S_A^2 + S_B^2), 0.05, 0.95)
+//   S_A    = scale x sqrt(HP_A x D_A) x LEAD x GROUND x SUPPLY   (formula v2 26/11/2026, formula.battle: HP_A the side's current
+//                                                        hp x AURA, D_A its damage per swing window on THIS enemy with
+//                                                        vanilla armour and the i-frame crowd rule; LEAD 1.10 when the force
+//                                                        holds the General office holder, SO-S1; GROUND the defending
+//                                                        force's row; SUPPLY paid 1.00, unpaid 0.80, after a combat logout 0.90)
+//   p_A    = clamp(S_A^p_exp / (S_A^p_exp + S_B^p_exp), p_min, p_max)        ([cp] knobs, calibrated by live spars)
 //   win    = u1 < p_A; u1, u2, u3.. from seed = hash(battle id, ttl.battle.salt) (GR8, X3: no cancel, no reroll)
 //   q      = S_loser / S_winner; L_win = clamp(0.30 q^2, 0.03, 0.60) x (0.85 + 0.30 u2); L_los = clamp(0.80 - 0.30 q, 0.45, 0.80)
 // Lost hp is handed out in stance order (Line and Guard: highest armour first; Wedge: highest attack first; Skirmish: each
@@ -162,7 +164,7 @@ const TtlBattle = {
       var sh = self.unitSheet(server, u)
       if (!sh) throw `force ${f.id}: no sheet for ${u.npc || u.type}`
       var full = TtlBattleFormula.sheet({ hp: sh.hp, atk: sh.atk, arm: sh.arm, ep: sh.ep, role: sh.role }, cfg)
-      return { key: String(u.npc || u.type), cp: full.cp, hp: full.hp, arm: full.arm, atk: full.atk }
+      return { key: String(u.npc || u.type), cp: full.cp, hp: full.hp, arm: full.arm, atk: full.atk, rate: full.rate, aura: full.aura }
     })
   },
 
@@ -178,7 +180,7 @@ const TtlBattle = {
     var cfg = this.cfg()
     var u = TtlSub.unitSheet(x) // GD-T3: a pair's sheet on its mount
     var sh = TtlBattleFormula.sheet({ hp: u.hp, atk: u.atk, arm: u.arm, ep: u.ep, lvl: u.lvl, loy: u.loy, role: u.role, stance: x.stance, hpNow: u.hpNow }, cfg)
-    return { id: Number(x.id), name: String(x.tname), cp: TtlSub.cpOf(x), hp: sh.hpNow, max: sh.hp, arm: sh.arm, atk: sh.atk, stance: String(x.stance || 'line') }
+    return { id: Number(x.id), name: String(x.tname), cp: TtlSub.cpOf(x), hp: sh.hpNow, max: sh.hp, arm: sh.arm, atk: sh.atk, rate: sh.rate, aura: sh.aura, stance: String(x.stance || 'line') }
   },
 
   side(server, uuid, opts) {
@@ -228,9 +230,11 @@ const TtlBattle = {
     var cost = Math.round(this.num(this.res().supply_per_unit_hour, 2) * a.length * hours)
     var supply = opts.supply || (opts.nosupply ? 'unpaid' : 'paid')
     var lead = !!opts.lead || this.lead(server, entries)
-    var sA = TtlBattleFormula.strength(a.map(u => u.cp), { lead: lead, ground: this.num(opts.ground, 1), supply: supply }, cfg) // GD-B4: a garrison's ground
-    var sB = TtlBattleFormula.strength(b.map(u => u.cp), { ground: this.num(f.ground, 1) }, cfg)
-    var p = TtlBattleFormula.chance(sA, sB, cfg)
+    // Formula v2: each side's S is against THIS enemy (armour against the other side's blows, the i-frame crowd rule).
+    var fight = TtlBattleFormula.battle(a, b, { lead: lead, ground: this.num(opts.ground, 1), supply: supply }, { ground: this.num(f.ground, 1) }, cfg) // GD-B4: a garrison's ground
+    var sA = fight.sA
+    var sB = fight.sB
+    var p = fight.p
     return { ok: true, force: String(f.id), title: String(f.title), ctx: String(f.context || 'normal'), a: a, b: b, sA: sA, sB: sB, p: p, cost: cost,
       groundA: this.num(opts.ground, 1), supply: supply, lead: lead, hours: hours, stock: st.stock, owner: uuid, cpA: a.reduce((s, u) => s + u.cp, 0), cpB: b.reduce((s, u) => s + u.cp, 0) }
   },

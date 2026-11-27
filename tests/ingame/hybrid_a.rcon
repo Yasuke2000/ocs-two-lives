@@ -1,6 +1,6 @@
 # Hybrid fights, restart pair part A (GD-B4; GRAND_DESIGN §5.4 tier 4). TtlBotHyb's two fixture Gobtas fight a live fight
 # against the spider pair at the probe post (`still`), and the bot leaves the server: the fight is converted and logged. Then
-# a horn fight against the orc band (Guard post ground 1.20: 43%, a horn of 900 s) is left open with the bot gone. Restart
+# a horn fight of two Gobtas with clubs against the orc band (Guard post ground 1.20: 65% by formula v2, a horn of 900 s) is left open with the bot gone. Restart
 # the server (tools/local.sh restart), then run hybrid_b.rcon: the converted fight (ttl.hybrid, its battle in ttl.battle.log)
 # and the open horn (its stamp hornEnd) must survive, and the horn must resolve in auto after the restart.
 ttlbot spawn TtlBotProbe
@@ -34,11 +34,11 @@ execute in minecraft:overworld run forceload add 0 -2800
 execute in minecraft:overworld run setblock 0 149 -2800 minecraft:barrier
 execute in minecraft:overworld run tp TtlBotHyb 0.5 150 -2799.5
 ttl sub test TtlBotHyb wipe
-ttl sub test TtlBotHyb fake Gobtaone tensura:goblin 20 7 11 1750 3 60 infantry
-ttl sub test TtlBotHyb fake Gobtatwo tensura:goblin 20 7 11 1750 3 60 infantry
+ttl sub test TtlBotHyb fake Gobtaone tensura:goblin 20 3 6 1750 3 60 infantry
+ttl sub test TtlBotHyb fake Gobtatwo tensura:goblin 20 3 6 1750 3 60 infantry
 ttl battle hybrid start TtlBotHyb orc_band 0 150 -3005 ground 1.2 horn 900 place the_probe
 ttl battle hybrid expect last mode horn
-ttl battle hybrid expect last p 43
+ttl battle hybrid expect last p 65
 ttlbot remove TtlBotHyb
 execute in minecraft:overworld run setblock 0 149 -2800 minecraft:air
 execute in minecraft:overworld run forceload remove 0 -2800

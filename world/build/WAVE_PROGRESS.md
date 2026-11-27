@@ -662,3 +662,50 @@ Failing: `expeditions`, the Ifrit above (green alone). Skipped: the same 6. Befo
 objectives, workers, construction, politics_market, discord_news, might, report, shops, market, nations and requests were rerun
 green alone. `python tools/validate.py`: packwiz found pack/index.toml stale (the new scripts) and refreshed it (commit it); the
 rerun passes. `gen_data --check` and `gen_ttl_commands --check` pass.
+
+## Formula v2: the battle numbers, measured (26-27/11/2026)
+
+Owner decision (26/11/2026): fix the battle formula before Wave 6. v1 (`S = ΣCP × COH`, `p = S²` share) predicted GD-B5's
+spars with a mean error of 35.6 points; the best refit of its knobs still missed by 22.6, so the form was wrong.
+
+- **Why fights go the way they do** (read from the Tensura jar and probed live): goblins, orcs and lizardmen swing every 5
+  ticks, direwolves every 10, the knight spider's leap every 30; a target is immune for 10 ticks after a hit (vanilla
+  i-frames). One attacker already lands every blow a target can take: three goblins on one orc deal what one goblin deals.
+  Armour is vanilla and depends on the blow (`damage` on a lizardman, armour 6: 22% of a 1, 12% of a 6, 4.8% of a 10).
+  Tensura already turns EP into hp, attack and armour, so EP on top counts little.
+- **Formula v2** (`battle/formula.js`, `battle.toml [cp]`): `S_A = 10 × sqrt(HP_A × D_A) × LEAD × GROUND × SUPPLY` against
+  the enemy actually fought; D_A = the best blow per engaged target (e = min(nA, nB)), each blow less vanilla armour of the
+  target; `p = S^32` share in [2%, 98%]; COH gone; beast rate 0.6, AURA ^0.05, CP's EHP against a reference blow of 4.
+  New API `TtlBattleFormula.battle/force/throughput/cut/fighter`; `strength` stays as a rating (Might, musters). Callers moved:
+  battle.js plan, hybrid.js convert, spar.js predict, dojo.js and tribes.js duels (sheet against sheet). The festival
+  tournament keeps CP against CP (entrants only store CP).
+- **Two harness bugs found and fixed** (`battle/spar.js`, `tools/calibrate_cp.py`): Tensura's orcs do not fight at night (a
+  lone orc let two goblins kill it untouched at daytime 16,672; won 3 of 3 at noon), so the calibration holds noon and
+  restores the daylight cycle; and the side summoned first ticks first, which decided every even fight (three goblins
+  against three: 30-0, then 8-0 from either end even with the ends swapped), so ends, spawn order and targeting order now
+  alternate every fight (15-15 after). GD-B5's 190-fight partial run had both biases (its matchups ran across day and night,
+  side A always first) and is superseded.
+- **Calibration** (740 fights, `world/build/receipts/cp_calibration.json`, ~4 h on the own-world server under the test lock):
+  20 fit matchups × 30, 7 validation matchups × 20. Knobs chosen on the fit set only. Fit MAE 3.1, worst 17.3 (two direwolves
+  beat four lizardmen 30-0 at 83%), leave-one-out 3.1 / 17.3; validation MAE 22.1, worst 98: one Easy NPC bandit lost 20 of 20
+  to two orcs, mostly without landing a blow, while two bandits beat a direwolf 18-2 (the Easy NPC AI does not take orcs on);
+  without that row 9.5, worst 22.3. v1 on the same fights: 39.4 / 47.9. The worst-case target (15) is not met.
+- **Rescaled to keep meanings**: ranks (F < 40, E < 75, D < 110, C < 200, B < 400, A < 800, Special A < 1,600) so goblin F,
+  orc E, lizardman D, direwolf C, knight spider A, Orc Lord Special A still hold; Might classes Minor < 800, Hazard < 3,300
+  (the might.rcon nation 1,236 Hazard, the soul 685 Minor, as before). The `[samples]` lizardman row now has its armour 6.
+- **Player-facing**: CP of beasts roughly halves (direwolf 214 → 120, Ranga 388 → 181, knight spider 1,006 → 444, Orc Lord
+  2,352 → 967); armoured units gain against weak blows (two Gobtas behind a Guard post beat an orc band 98%, v1 43%); odds
+  are steep (5% more S = 83%, 10% = 95%), so previews read 2-15% or 85-98% far more often; xp is 0 above 90% (X4) more often.
+- **Tests**: `tests/battle_formula.js` (v2 golden vectors, the armour probe, the crowd rule, properties incl. p rising with
+  armour), `tests/test_battle_formula.py` (+ the Python port of tools/calibrate_cp.py equals the JS). In-game fixtures moved
+  where v2's steep odds would have pinned everything at 2/98% and lost the test's point: battle and expeditions use three
+  veteran Gobtas (attack 10, CP 200: 34 / 92 lead / 2 unpaid), battle_hybrid and hybrid_a/b club Gobtas against the orc band
+  (65%) and great-sword Gobtas against the spider pair (14% fresh, 49% after the hp cut), offices a stronger Shadowfang
+  (14% -> 77% with the General); dojo 98, riders 366, might 1,236/685, spar 98, subs 34±2, tribes comments. Run green alone:
+  battle, expeditions, offices, might, riders, spar, battle_hybrid, dojo, subs, tribes, festival, mandate, hybrid_a + reload +
+  hybrid_b.
+- **Runs**: `test all` on the own-world server (2,536 s): 150 ok, 6 skipped, 2 failing (companions: a fixture companion found
+  dead; market: Englassia prosperity 98 after earlier tests' world_days), both green rerun alone and untouched by v2.
+  `tools/check.sh`: unit tests green except `test_dwargon_carve` (dwargon_ground.png sample does not cover the box; no file
+  of this change involved). `validate.py` passes (it refreshed pack/index.toml and pack.toml: commit them);
+  `gen_data --check` and `gen_ttl_commands --check` pass. No restart needed: the scripts are live after `/reload`.

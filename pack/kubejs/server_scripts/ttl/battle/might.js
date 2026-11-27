@@ -2,8 +2,8 @@
 // Threat ratings (GD-T7a, world/build/GRAND_DESIGN.md §3.2 rating letters, §4 T7; data design/data/battle.toml [might]).
 // MIGHT of a nation = the sum of the [might] top highest CP among its members' subordinates and legionnaires
 // (TtlSub.forceOf), counting only members seen recently (X13: TtlAway.factor > 0, i.e. within away.toml [decay]
-// half_days), x COH (battle.toml [cp] coh_step, coh_cap, over the units counted). Classes: below each [might] classes
-// bound, else class_top (Minor < 1,500 · Hazard < 6,000 · Calamity). The class is public (G11; the news line on a change is
+// half_days). Formula v2 (26/11/2026): no numbers bonus (v1's COH is gone; an army against an army of its size fights by
+// the sum of its CP). Classes: below each [might] classes bound, else class_top. The class is public (G11; the news line on a change is
 // GD-T7b, Wave 6; a change calls TtlNotice.touch, GD-T12a); the exact number is intelligence: `/ttl might` shows it to the nation's own
 // members only. A solo soul has a Might of its own (`ofSoul`), shown to itself.
 // The rating letter of a single unit is TtlBattleFormula.rank (F .. S) and sits on the roster card.

@@ -1,18 +1,19 @@
 # Hybrid fights (GD-B4: battle/hybrid.js; design/data/battle.toml [hybrid], the force spider_pair). TtlBotHyb's garrison is
-# stowed fixture records (`ttl sub test <bot> fake`: the "Gobta" sheet of battle.rcon, CP 200 each); the post is the Wave 0
-# probe platform (0 150 -3005, TtlBotProbe keeps it loaded). "200 blocks away" is a barrier block over the sea at 0 149 -2800.
-# 1. HORN -> AUTO (§3.5 example 2): two Gobtas behind a Guard post (ground 1.20: 400 x 1.05 x 1.20 = 504) against an orc band
-#    (6 x 77 x 1.25 = 578): the horn says 43%; the bot stays 200 blocks away, the horn (shortened to 5 s, a test hook in
-#    place of the 180 s of [hybrid] horn_seconds) runs out and the fight resolves in auto at the same 43% (draw 0.3: a win).
-# 2. HORN -> LIVE -> CONVERT: seven Gobtas (ground 1.10: 1,400 x 1.30 x 1.10 = 2,002) against two knight spiders (2,012 x 1.05
-#    = 2,113): the horn says 47%; the bot is teleported in -> live, 6 garrison entities at the post, 1 in reserve, 2 spiders
-#    (`still`: NoAI on both sides, so the hp hooks decide). One Gobta is cut to 9 hp (CP 129), one spider to 30 hp (CP 581);
-#    `ttlbot remove` -> convert: hpNow written back, supplies x0.90: S 1,329 x 1.30 x 1.10 x 0.90 = 1,710 vs 1,587 x 1.05 = 1,666
-#    -> 51% (not the 47% of fresh hp), resolved in auto (draw 0.1: a win); garrison stowed, spiders gone.
-# Expect in the log: "[ttl] hybrid: #<n> mode horn: TtlBotHyb's garrison (2, S 504) vs orc_band (S 578) at the probe, p 43%, 5 s",
-# "[ttl] hybrid: #<n> mode auto (the horn ran out): battle #<b>, p 43% (horn said 43%) -> win", "[ttl] hybrid: #<n> mode live (a
-# member answered the horn): 6 garrison units at the probe, 1 in reserve, 2 of spider_pair spawned, p 47%", "[ttl] hybrid: #<n>
-# mode convert (every member logged out): 7 garrison (S 1710, supplies x0.9) vs 2 left (S 1666), p 51% from hpNow".
+# stowed fixture records (`ttl sub test <bot> fake`); the post is the Wave 0 probe platform (0 150 -3005, TtlBotProbe keeps
+# it loaded). "200 blocks away" is a barrier block over the sea at 0 149 -2800. Numbers: formula v2 (26/11/2026).
+# 1. HORN -> AUTO (§3.5 example 2): two Gobtas with clubs (hp 20, attack 3, armour 6, EP 1,750, level 3, loyalty 60: CP 96)
+#    behind a Guard post (ground 1.20: S 211) against an orc band (6 orcs of the [samples] row: S 207): the horn says 65%;
+#    the bot stays 200 blocks away, the horn (shortened to 5 s, a test hook in place of the 180 s of [hybrid] horn_seconds)
+#    runs out and the fight resolves in auto at the same 65% (draw 0.3: a win).
+# 2. HORN -> LIVE -> CONVERT: seven Gobtas with great swords (hp 20, attack 12, armour 11: CP 219; ground 1.10: S 699)
+#    against two knight spiders (CP 444 each: S 739): the horn says 14%; the bot is teleported in -> live, 6 garrison
+#    entities at the post, 1 in reserve, 2 spiders (`still`: NoAI on both sides, so the hp hooks decide). One Gobta is cut
+#    to 9 hp (CP 142), one spider to 30 hp (CP 256); `ttlbot remove` -> convert: hpNow written back, supplies x0.90:
+#    S 602 vs 603 -> 49% (not the 14% of fresh hp), resolved in auto (draw 0.1: a win); garrison stowed, spiders gone.
+# Expect in the log: "[ttl] hybrid: #<n> mode horn: TtlBotHyb's garrison (2, S 211) vs orc_band (S 207) at the probe, p 65%, 5 s",
+# "[ttl] hybrid: #<n> mode auto (the horn ran out): battle #<b>, p 65% (horn said 65%) -> win", "[ttl] hybrid: #<n> mode live (a
+# member answered the horn): 6 garrison units at the probe, 1 in reserve, 2 of spider_pair spawned, p 14%", "[ttl] hybrid: #<n>
+# mode convert (every member logged out): 7 garrison (S 602, supplies x0.9) vs 2 left (S 603), p 49% from hpNow".
 ttlbot spawn TtlBotProbe
 ttlbot spawn TtlBotHyb
 @sleep 3
@@ -27,31 +28,31 @@ execute in minecraft:overworld run forceload add 0 -2800
 execute in minecraft:overworld run setblock 0 149 -2800 minecraft:barrier
 execute in minecraft:overworld run tp TtlBotHyb 0.5 150 -2799.5
 # 1. The horn, nobody comes: auto with the predicted odds.
-ttl sub test TtlBotHyb fake Gobtaone tensura:goblin 20 7 11 1750 3 60 infantry
-ttl sub test TtlBotHyb fake Gobtatwo tensura:goblin 20 7 11 1750 3 60 infantry
+ttl sub test TtlBotHyb fake Gobtaone tensura:goblin 20 3 6 1750 3 60 infantry
+ttl sub test TtlBotHyb fake Gobtatwo tensura:goblin 20 3 6 1750 3 60 infantry
 ttl battle hybrid start TtlBotHyb orc_band 0 150 -3005 ground 1.2 horn 5 place the_probe
 ttl battle hybrid expect last mode horn
-ttl battle hybrid expect last p 43
+ttl battle hybrid expect last p 65
 ttl battle hybrid expect open TtlBotHyb 1
 execute as TtlBotHyb run ttl battle horn
 ttl battle test seed 0.3 0.5
 @until 20 ttl battle hybrid expect last mode auto
-ttl battle hybrid expect last battle p 43
+ttl battle hybrid expect last battle p 65
 ttl battle hybrid expect last battle win yes
 ttl battle hybrid expect last result auto_win
 ttl battle hybrid expect open TtlBotHyb 0
 # 2. The horn, the bot arrives: live with 6 at the post and 1 in reserve; the bot leaves the server: converted from hpNow.
 ttl sub test TtlBotHyb wipe
-ttl sub test TtlBotHyb fake Gobone tensura:goblin 20 7 11 1750 3 60 infantry
-ttl sub test TtlBotHyb fake Gobtwo tensura:goblin 20 7 11 1750 3 60 infantry
-ttl sub test TtlBotHyb fake Gobthree tensura:goblin 20 7 11 1750 3 60 infantry
-ttl sub test TtlBotHyb fake Gobfour tensura:goblin 20 7 11 1750 3 60 infantry
-ttl sub test TtlBotHyb fake Gobfive tensura:goblin 20 7 11 1750 3 60 infantry
-ttl sub test TtlBotHyb fake Gobsix tensura:goblin 20 7 11 1750 3 60 infantry
-ttl sub test TtlBotHyb fake Gobseven tensura:goblin 20 7 11 1750 3 60 infantry
+ttl sub test TtlBotHyb fake Gobone tensura:goblin 20 12 11 1750 3 60 infantry
+ttl sub test TtlBotHyb fake Gobtwo tensura:goblin 20 12 11 1750 3 60 infantry
+ttl sub test TtlBotHyb fake Gobthree tensura:goblin 20 12 11 1750 3 60 infantry
+ttl sub test TtlBotHyb fake Gobfour tensura:goblin 20 12 11 1750 3 60 infantry
+ttl sub test TtlBotHyb fake Gobfive tensura:goblin 20 12 11 1750 3 60 infantry
+ttl sub test TtlBotHyb fake Gobsix tensura:goblin 20 12 11 1750 3 60 infantry
+ttl sub test TtlBotHyb fake Gobseven tensura:goblin 20 12 11 1750 3 60 infantry
 ttl battle hybrid start TtlBotHyb spider_pair 0 150 -3005 still horn 600 place the_probe
 ttl battle hybrid expect last mode horn
-ttl battle hybrid expect last p 47
+ttl battle hybrid expect last p 14
 execute in minecraft:overworld run tp TtlBotHyb 6.5 150 -2994.5
 @until 10 ttl battle hybrid expect last mode live
 @sleep 1
@@ -65,9 +66,9 @@ ttl battle hybrid test hp last b 1 30
 ttl battle test seed 0.1 0.5
 ttlbot remove TtlBotHyb
 @until 10 ttl battle hybrid expect last mode convert
-ttl battle hybrid expect last pconv 51
+ttl battle hybrid expect last pconv 49
 ttl battle hybrid expect last battle supply logout
-ttl battle hybrid expect last battle p 51
+ttl battle hybrid expect last battle p 49
 ttl battle hybrid expect last battle win yes
 ttl battle hybrid expect last garrison 0
 ttl battle hybrid expect last enemies 0

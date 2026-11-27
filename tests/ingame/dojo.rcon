@@ -5,14 +5,14 @@
 # (a box narrower than 9 is refused at once): 2 trainee slots. The roster is fixture records (`ttl sub test <bot> fake`).
 #   Training: 2 trainees; a third is refused (no slot); world_day -> +6 xp each; a level 1 instructor is refused, the level 5
 #   Sensei instructs -> world_day +9 (6 x 1.5): Traineeone 15 xp.
-#   Bouts: Traineeone (CP 185) vs Traineetwo (CP 32): 95%; the killing blow (`strike`, a real `damage ... by` of one fighter on
+#   Bouts: Traineeone (CP 155) vs Traineetwo (CP 34): 98% (formula v2); the killing blow (`strike`, a real `damage ... by` of one fighter on
 #   the other) is the downed rule with context safe: Traineetwo injured 1 h, a dojo row in ttl.battle.calib. Sensei (level 5,
-#   CP 38) beats Traineeone (CP 185, equal or higher): ready for the Promotion rite; Traineeone is not. A last bout (Sensei vs
+#   CP 40) beats Traineeone (CP 155, equal or higher): ready for the Promotion rite; Traineeone is not. A last bout (Sensei vs
 #   Extra) runs live without a hook until one of them is downed.
 # Every block and entity is removed at the end.
 # Expect in the log: "[ttl] dojo: 2 trainees of <uuid> +6 xp", "[ttl] dojo: 2 trainees of <uuid> +9 xp (instructor Sensei)",
 # "[ttl] subs: #<n> Traineetwo downed by a blow (safe): injured 1 h", "[ttl] dojo: bout #<n> Traineeone vs Traineetwo ->
-# Traineeone wins (p 95%, <s> s, safe)", "[ttl] dojo: #<n> Sensei won a promotion bout: ready for the rite".
+# Traineeone wins (p 98%, <s> s, safe)", "[ttl] dojo: #<n> Sensei won a promotion bout: ready for the rite".
 ttlbot spawn TtlBotProbe
 ttlbot spawn TtlBotDojA
 ttlbot spawn TtlBotDojB
@@ -84,7 +84,7 @@ execute as TtlBotDojA run ttl dojo
 # A bout: live, safe; the loser is injured 1 h; a calibration row.
 execute as TtlBotDojA run ttl dojo spar @1 @2
 ttl dojo expect bout last state on
-ttl dojo expect bout last p 95
+ttl dojo expect bout last p 98
 ttl sub expect TtlBotDojA awake 2
 ttl dojo test TtlBotDojA strike @1 @2
 @until 5 ttl dojo expect bout last state done

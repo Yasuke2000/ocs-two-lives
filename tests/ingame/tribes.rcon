@@ -2,7 +2,7 @@
 # probe platform (x 0, y 150, z -3000, open sea) with the test tribe `test_goblins` (no own-world spot: the test hook opens it
 # and puts its chief on the platform). TtlBotTribe (owner) and TtlBotProbe found a nation with a capital (Build Desk test
 # hook, 1 step of infra = 1 slot). Gifts: 6 cooked beef = 18, the second the same day half (9); dirt is refused. A duel of
-# the fixture "Duelgob" (CP 200) with the goblin champion (CP 36, draw 0.01) wins +15 = 42; a second duel today is refused.
+# the fixture "Duelgob" (CP 168) with the goblin champion (CP 38, draw 0.01) wins +15 = 42; a second duel today is refused.
 # The Boastful Envoy: refused = -10 (32); accepted and lost (draw 0.99) = Duelgob injured 1 h (safe) and loyalty -3 on every
 # subordinate (60 -5 -3 = 52). Protection: refused below 50 (attitude), then without free housing (housing); a registered
 # house (2 beds) gives 2 free beds -> sworn. Contracts: scouts = intel x0.90, guards = 1 garrison unit. Seven world_day runs

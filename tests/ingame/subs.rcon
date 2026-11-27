@@ -1,7 +1,7 @@
 # The roster core (GD-B1: subs/subs.js, subs/menu.js, subs/commands.js; design/data/subs.toml, battle.toml [cp]). On the
 # Wave 0 probe platform (x 0, y 150, z -3000, open sea, far from every build). A goblin gets a Tensura name and a permanent
 # owner by command (no naming screen): the poll enlists it (every [stow] poll_ticks), CP from its own sheet: a wild goblin
-# (12 hp, 1 attack, EP 500-1,000, loyalty 50 when found by the poll) is CP 29-35 (§3.3 row: 32). 50 stow/rouse cycles leave
+# (12 hp, 1 attack, EP 500-1,000, loyalty 50 when found by the poll) is CP 33-35 (formula v2; §3.3 row: 34). 50 stow/rouse cycles leave
 # exactly one entity (X1); a stranger within 48 blocks blocks a rouse (X6); over the name slots a new one is UNSUSTAINED.
 # Test hooks: `ttl sub test <bot> fast on` (no cooldown/combat lock), `slots <n>` (fixed name slots), `wipe`.
 # Expect in the log: "[ttl] subs: TtlBotProbe enlisted #<n> Testgrub (tensura:goblin, found), CP 3x", "... stowed (test
@@ -26,7 +26,7 @@ tensura edit owner @e[tag=ttl.test.sub1,limit=1] name set Testgrub
 @until 25 ttl sub expect TtlBotProbe count 1
 ttl sub expect TtlBotProbe name first Testgrub
 ttl sub expect TtlBotProbe st first awake
-ttl sub expect TtlBotProbe cp first 32 3
+ttl sub expect TtlBotProbe cp first 34 2
 ttl sub expect TtlBotProbe entities first 1
 ttl naming expect TtlBotProbe ledger Testgrub yes
 # X1: 50 stow/rouse cycles, still exactly one entity, the name kept.
@@ -34,7 +34,7 @@ ttl sub test TtlBotProbe cycle first 50
 ttl sub expect TtlBotProbe entities first 1
 ttl sub expect TtlBotProbe st first awake
 ttl sub expect TtlBotProbe name first Testgrub
-ttl sub expect TtlBotProbe cp first 32 3
+ttl sub expect TtlBotProbe cp first 34 2
 # Stow by the owner's own command; then a stranger 6 blocks away blocks the rouse (X6), and it works once he is gone.
 execute as TtlBotProbe run ttl sub stow all
 ttl sub expect TtlBotProbe st first stowed

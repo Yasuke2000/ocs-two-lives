@@ -279,11 +279,16 @@ const TtlTribes = {
 
   // ---- duels ----------------------------------------------------------------------------------------------------------
 
-  championCp(server, d) {
+  // The champion's full sheet (formula.sheet: cp, and the fighter fields of the duel).
+  championSheet(server, d) {
     var du = this.part('duel')
     var sh = TtlBattle.typeSheet(server, String(d.type))
     if (!sh) throw `no sheet for ${d.type}`
-    return TtlBattleFormula.cp({ hp: sh.hp, atk: sh.atk, arm: sh.arm, ep: sh.ep, role: sh.role, lvl: this.num(du.champion_lvl, 3), loy: this.num(du.champion_loy, 60) }, TtlSub.cfg())
+    return TtlBattleFormula.sheet({ hp: sh.hp, atk: sh.atk, arm: sh.arm, ep: sh.ep, role: sh.role, lvl: this.num(du.champion_lvl, 3), loy: this.num(du.champion_loy, 60) }, TtlSub.cfg())
+  },
+
+  championCp(server, d) {
+    return this.championSheet(server, d).cp
   },
 
   subRef(server, player, ref) {
@@ -302,8 +307,9 @@ const TtlTribes = {
     if (!TtlBattle.eligible(x, Date.now()) || (x.pair && x.pair.as === 'rider')) throw `${x.tname} cannot fight now.`
     var cfg = TtlSub.cfg()
     var cpA = TtlSub.cpOf(x)
-    var cpB = this.championCp(server, d)
-    var p = TtlBattleFormula.chance(cpA, cpB, cfg)
+    var champ = this.championSheet(server, d)
+    var cpB = champ.cp
+    var p = TtlBattleFormula.battle([TtlBattle.unitOf(x)], [TtlBattleFormula.fighter(champ)], {}, {}, cfg).p // formula v2: the duel of the two sheets
     var forced = TtlBattle.testDraws(server)
     var u = forced ? Number(forced[0]) : TtlBattle.draws(server, `tribe:${d.id}:${TtlSub.uid(player)}:${why}:${Date.now()}`, 1)[0]
     var win = u < p

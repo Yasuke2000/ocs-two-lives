@@ -1249,12 +1249,14 @@ const TtlData = {
   "battle": {
     "cp": {
       "armour_cap": 20,
+      "armour_floor": 0.2,
       "armour_per": 0.04,
-      "aura_exp": 0.25,
+      "armour_pierce": 2,
+      "aura_exp": 0.05,
       "aura_max": 4.0,
       "aura_min": 0.8,
-      "coh_cap": 6,
-      "coh_step": 0.05,
+      "cp_ref_atk": 4,
+      "crowd_extra": 0.0,
       "default_ep": 1000,
       "ex_base": 0.5,
       "ex_level": 0.06,
@@ -1275,9 +1277,9 @@ const TtlData = {
       "lw_span": 0.3,
       "morale_base": 0.8,
       "morale_step": 0.004,
-      "p_exp": 2,
-      "p_max": 0.95,
-      "p_min": 0.05,
+      "p_exp": 32,
+      "p_max": 0.98,
+      "p_min": 0.02,
       "rank_top": "S",
       "ranks": [
         [
@@ -1285,32 +1287,32 @@ const TtlData = {
           "F"
         ],
         [
-          80,
+          75,
           "E"
         ],
         [
-          150,
+          110,
           "D"
         ],
         [
-          300,
+          200,
           "C"
         ],
         [
-          600,
+          400,
           "B"
         ],
         [
-          1200,
+          800,
           "A"
         ],
         [
-          2400,
+          1600,
           "Special A"
         ]
       ],
       "rates": {
-        "beast": 1.1,
+        "beast": 0.6,
         "cavalry": 1.0,
         "infantry": 1.0,
         "ranged": 0.8
@@ -1566,11 +1568,11 @@ const TtlData = {
       "class_top": "Calamity",
       "classes": [
         [
-          1500,
+          800,
           "Minor"
         ],
         [
-          6000,
+          3300,
           "Hazard"
         ]
       ],
@@ -1627,7 +1629,7 @@ const TtlData = {
         "hp": 90
       },
       "tensura:lizardman": {
-        "arm": 0,
+        "arm": 6,
         "atk": 2,
         "ep": 6500,
         "hp": 24

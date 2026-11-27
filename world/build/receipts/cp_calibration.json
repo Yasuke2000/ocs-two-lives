@@ -1,64 +1,104 @@
 {
-  "what": "GD-B5 CP calibration (GRAND_DESIGN \u00a73.8): live spars in the probe cell vs the formula's p",
-  "date": "2026-11-26T12:44:40Z",
+  "what": "GD-B5 CP calibration (GRAND_DESIGN \u00a73.8), formula v2 (26/11/2026): live spars in the probe cell vs the formula's p",
+  "date": "2026-11-27T10:29:02Z",
   "tool": "tools/calibrate_cp.py",
+  "formula": "v2",
   "target": {
     "mae": 8,
     "max_err": 15,
     "matchups": 20,
-    "fights_each": 30
+    "fights_each": 30,
+    "validation": 7
   },
-  "partial": true,
-  "fights": 190,
+  "partial": false,
+  "fights": 740,
   "knobs_now": {
-    "aura_exp": 0.25,
-    "coh_step": 0.05,
-    "coh_cap": 6,
-    "p_exp": 2,
+    "crowd_extra": 0.0,
+    "p_exp": 32,
+    "aura_exp": 0.05,
+    "beast": 0.6,
+    "p_min": 0.02,
+    "p_max": 0.98,
     "rates": {
       "infantry": 1.0,
       "cavalry": 1.0,
       "ranged": 0.8,
-      "beast": 1.1
-    }
-  },
-  "mae": 35.57,
-  "max_err": 69.61,
-  "within_target": false,
-  "proposal": {
-    "aura_exp": 0.4,
-    "coh_step": 0.0,
-    "p_exp": 4.0,
-    "rates": {
-      "beast": 1.4,
-      "infantry": 0.9
+      "beast": 0.6
     },
-    "mae": 22.6,
-    "max_err": 68.22
+    "cp_ref_atk": 4
+  },
+  "fit": {
+    "mae": 3.1,
+    "max_err": 17.33,
+    "matchups": 20
+  },
+  "validation": {
+    "mae": 22.14,
+    "max_err": 98.0,
+    "matchups": 7
+  },
+  "all": {
+    "mae": 8.04,
+    "max_err": 98.0,
+    "matchups": 27
+  },
+  "within_target": false,
+  "v1_fit": {
+    "mae": 39.41,
+    "max_err": 69.78,
+    "matchups": 20
+  },
+  "v1_validation": {
+    "mae": 47.86,
+    "max_err": 61.04,
+    "matchups": 7
+  },
+  "refit": {
+    "knobs": {
+      "crowd_extra": 0.0,
+      "p_exp": 32,
+      "aura_exp": 0.05,
+      "beast": 0.6,
+      "p_min": 0.02,
+      "p_max": 0.98
+    },
+    "fit": {
+      "mae": 3.1,
+      "max_err": 17.33,
+      "matchups": 20
+    },
+    "validation": {
+      "mae": 22.14,
+      "max_err": 98.0,
+      "matchups": 7
+    },
+    "loo_fit": {
+      "mae": 3.1,
+      "max_err": 17.33,
+      "matchups": 20
+    }
   },
   "matchups": [
     {
       "i": 1,
+      "set": "fit",
       "a": "tensura:goblin*1",
       "b": "tensura:goblin*1",
-      "n": 10,
-      "wins_a": 5,
-      "wins_b": 5,
+      "n": 30,
+      "want": 30,
+      "wins_a": 16,
+      "wins_b": 14,
       "draws": 0,
-      "observed": 0.5,
-      "predicted": 0.5,
-      "err": 0.0,
-      "sA": 31.0,
-      "sB": 31.0,
+      "observed": 0.5333,
       "sa": [
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         }
       ],
       "sb": [
@@ -67,53 +107,239 @@
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         }
       ],
-      "state": "done"
+      "state": "done",
+      "fights": [
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.25,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.25,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.25,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.25,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.25,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.25,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.25,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.25,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.25,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.25,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.25,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.25,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.25,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.25,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.25,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.25,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        }
+      ],
+      "predicted_server": 0.5,
+      "predicted_v1": 0.5,
+      "predicted": 0.5,
+      "sA": 34.1,
+      "sB": 34.1,
+      "err": 3.3
     },
     {
       "i": 2,
+      "set": "fit",
       "a": "tensura:goblin*3",
       "b": "tensura:goblin*3",
-      "n": 10,
-      "wins_a": 6,
-      "wins_b": 4,
+      "n": 30,
+      "want": 30,
+      "wins_a": 15,
+      "wins_b": 15,
       "draws": 0,
-      "observed": 0.6,
-      "predicted": 0.5,
-      "err": 10.0,
-      "sA": 102.3,
-      "sB": 102.3,
+      "observed": 0.5,
       "sa": [
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         }
       ],
       "sb": [
@@ -122,53 +348,239 @@
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         }
       ],
-      "state": "done"
+      "state": "done",
+      "fights": [
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.833,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 17.0,
+          "hpA": 0.0,
+          "hpB": 0.833
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.806,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 18.0,
+          "hpA": 0.0,
+          "hpB": 0.778
+        },
+        {
+          "win": 1.0,
+          "secs": 18.0,
+          "hpA": 0.806,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 17.0,
+          "hpA": 0.0,
+          "hpB": 0.722
+        },
+        {
+          "win": 1.0,
+          "secs": 19.0,
+          "hpA": 0.722,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 17.0,
+          "hpA": 0.0,
+          "hpB": 0.778
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.806,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 18.0,
+          "hpA": 0.0,
+          "hpB": 0.75
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.75,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 16.0,
+          "hpA": 0.0,
+          "hpB": 0.722
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.806,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 18.0,
+          "hpA": 0.0,
+          "hpB": 0.722
+        },
+        {
+          "win": 1.0,
+          "secs": 18.0,
+          "hpA": 0.667,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 16.0,
+          "hpA": 0.0,
+          "hpB": 0.778
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.667,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 15.0,
+          "hpA": 0.0,
+          "hpB": 0.917
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.778,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 17.0,
+          "hpA": 0.0,
+          "hpB": 0.75
+        },
+        {
+          "win": 1.0,
+          "secs": 18.0,
+          "hpA": 0.75,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 23.0,
+          "hpA": 0.0,
+          "hpB": 0.333
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.75,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 19.0,
+          "hpA": 0.0,
+          "hpB": 0.611
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.861,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 16.0,
+          "hpA": 0.0,
+          "hpB": 0.833
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.778,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 18.0,
+          "hpA": 0.0,
+          "hpB": 0.694
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.778,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 17.0,
+          "hpA": 0.0,
+          "hpB": 0.806
+        }
+      ],
+      "predicted_server": 0.5,
+      "predicted_v1": 0.5,
+      "predicted": 0.5,
+      "sA": 102.4,
+      "sB": 102.4,
+      "err": 0.0
     },
     {
       "i": 3,
+      "set": "fit",
       "a": "tensura:orc*1",
       "b": "tensura:goblin*2",
-      "n": 10,
-      "wins_a": 10,
+      "n": 30,
+      "want": 30,
+      "wins_a": 30,
       "wins_b": 0,
       "draws": 0,
       "observed": 1.0,
-      "predicted": 0.5703,
-      "err": 43.0,
-      "sA": 75.0,
-      "sB": 65.1,
       "sa": [
         {
           "key": "tensura:orc",
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         }
       ],
       "sb": [
@@ -177,44 +589,230 @@
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         }
       ],
-      "state": "done"
+      "state": "done",
+      "fights": [
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.643,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.607,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.536,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.571,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.643,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.536,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.643,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.571,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.643,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.536,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.571,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.571,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.643,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.607,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.643,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.571,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.643,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.643,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.643,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.607,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.643,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.571,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.643,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.571,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.643,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.571,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.643,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.571,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.643,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.571,
+          "hpB": 0.0
+        }
+      ],
+      "predicted_server": 0.7301,
+      "predicted_v1": 0.574,
+      "predicted": 0.98,
+      "sA": 67.3,
+      "sB": 48.3,
+      "err": 2.0
     },
     {
       "i": 4,
+      "set": "fit",
       "a": "tensura:orc*1",
       "b": "tensura:goblin*3",
-      "n": 10,
-      "wins_a": 10,
+      "n": 30,
+      "want": 30,
+      "wins_a": 30,
       "wins_b": 0,
       "draws": 0,
       "observed": 1.0,
-      "predicted": 0.3496,
-      "err": 65.0,
-      "sA": 75.0,
-      "sB": 102.3,
       "sa": [
         {
           "key": "tensura:orc",
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         }
       ],
       "sb": [
@@ -223,62 +821,248 @@
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         }
       ],
-      "state": "done"
+      "state": "done",
+      "fights": [
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.357,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.321,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.286,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.357,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.286,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.321,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.286,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.321,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.393,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.357,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.357,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.357,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.357,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.393,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.286,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.357,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.357,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.286,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.286,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.286,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.357,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.321,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.357,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.429,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.321,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.357,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.357,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.321,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.321,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.286,
+          "hpB": 0.0
+        }
+      ],
+      "predicted_server": 0.6231,
+      "predicted_v1": 0.353,
+      "predicted": 0.98,
+      "sA": 67.3,
+      "sB": 59.1,
+      "err": 2.0
     },
     {
       "i": 5,
+      "set": "fit",
       "a": "tensura:orc*2",
       "b": "tensura:goblin*5",
-      "n": 10,
-      "wins_a": 10,
+      "n": 30,
+      "want": 30,
+      "wins_a": 30,
       "wins_b": 0,
       "draws": 0,
       "observed": 1.0,
-      "predicted": 0.4176,
-      "err": 58.2,
-      "sA": 157.5,
-      "sB": 186.0,
       "sa": [
         {
           "key": "tensura:orc",
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         },
         {
           "key": "tensura:orc",
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         }
       ],
       "sb": [
@@ -287,71 +1071,257 @@
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         }
       ],
-      "state": "done"
+      "state": "done",
+      "fights": [
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 0.339,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 25.0,
+          "hpA": 0.375,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 0.375,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 0.393,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 0.393,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 25.0,
+          "hpA": 0.375,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 27.0,
+          "hpA": 0.339,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 24.0,
+          "hpA": 0.375,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 27.0,
+          "hpA": 0.286,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 27.0,
+          "hpA": 0.339,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 0.393,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 25.0,
+          "hpA": 0.375,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 0.429,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 25.0,
+          "hpA": 0.375,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 27.0,
+          "hpA": 0.375,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 0.304,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 27.0,
+          "hpA": 0.321,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 0.393,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 27.0,
+          "hpA": 0.339,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 25.0,
+          "hpA": 0.411,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 0.393,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 0.393,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 25.0,
+          "hpA": 0.375,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 27.0,
+          "hpA": 0.286,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 0.357,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 27.0,
+          "hpA": 0.304,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 27.0,
+          "hpA": 0.321,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 0.268,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 0.339,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 25.0,
+          "hpA": 0.393,
+          "hpB": 0.0
+        }
+      ],
+      "predicted_server": 0.6743,
+      "predicted_v1": 0.4212,
+      "predicted": 0.98,
+      "sA": 134.6,
+      "sB": 107.9,
+      "err": 2.0
     },
     {
       "i": 6,
+      "set": "fit",
       "a": "tensura:lizardman*1",
       "b": "tensura:orc*1",
-      "n": 10,
-      "wins_a": 10,
+      "n": 30,
+      "want": 30,
+      "wins_a": 30,
       "wins_b": 0,
       "draws": 0,
       "observed": 1.0,
-      "predicted": 0.7414,
-      "err": 25.9,
-      "sA": 127.0,
-      "sB": 75.0,
       "sa": [
         {
           "key": "tensura:lizardman",
           "hp": 24.0,
           "atk": 2.0,
           "arm": 6.0,
-          "ep": 6445.0,
+          "ep": 6800.2,
           "role": "infantry",
-          "cp": 127.0
+          "cp": 122.0
         }
       ],
       "sb": [
@@ -360,35 +1330,221 @@
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         }
       ],
-      "state": "done"
+      "state": "done",
+      "fights": [
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.392,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.392,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.441,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.392,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.441,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 0.392,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.441,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 0.441,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 0.441,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.392,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 0.392,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.441,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 0.441,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.441,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.441,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.392,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.392,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 10.0,
+          "hpA": 0.392,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.441,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.392,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.441,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.441,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.392,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.392,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 0.392,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.441,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 0.392,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.441,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 0.441,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.392,
+          "hpB": 0.0
+        }
+      ],
+      "predicted_server": 0.7206,
+      "predicted_v1": 0.7292,
+      "predicted": 0.98,
+      "sA": 76.3,
+      "sB": 59.8,
+      "err": 2.0
     },
     {
       "i": 7,
+      "set": "fit",
       "a": "tensura:lizardman*1",
       "b": "tensura:orc*2",
-      "n": 10,
+      "n": 30,
+      "want": 30,
       "wins_a": 0,
-      "wins_b": 10,
+      "wins_b": 30,
       "draws": 0,
       "observed": 0.0,
-      "predicted": 0.394,
-      "err": 39.4,
-      "sA": 127.0,
-      "sB": 157.5,
       "sa": [
         {
           "key": "tensura:lizardman",
           "hp": 24.0,
           "atk": 2.0,
           "arm": 6.0,
-          "ep": 6445.0,
+          "ep": 6800.2,
           "role": "infantry",
-          "cp": 127.0
+          "cp": 122.0
         }
       ],
       "sb": [
@@ -397,53 +1553,239 @@
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         },
         {
           "key": "tensura:orc",
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         }
       ],
-      "state": "done"
+      "state": "done",
+      "fights": [
+        {
+          "win": 0.0,
+          "secs": 15.0,
+          "hpA": 0.0,
+          "hpB": 0.286
+        },
+        {
+          "win": 0.0,
+          "secs": 15.0,
+          "hpA": 0.0,
+          "hpB": 0.214
+        },
+        {
+          "win": 0.0,
+          "secs": 13.0,
+          "hpA": 0.0,
+          "hpB": 0.286
+        },
+        {
+          "win": 0.0,
+          "secs": 12.0,
+          "hpA": 0.0,
+          "hpB": 0.286
+        },
+        {
+          "win": 0.0,
+          "secs": 14.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 14.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 14.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 14.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 13.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 12.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 13.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 12.0,
+          "hpA": 0.0,
+          "hpB": 0.214
+        },
+        {
+          "win": 0.0,
+          "secs": 14.0,
+          "hpA": 0.0,
+          "hpB": 0.214
+        },
+        {
+          "win": 0.0,
+          "secs": 13.0,
+          "hpA": 0.0,
+          "hpB": 0.214
+        },
+        {
+          "win": 0.0,
+          "secs": 13.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 14.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 13.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 15.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 14.0,
+          "hpA": 0.0,
+          "hpB": 0.286
+        },
+        {
+          "win": 0.0,
+          "secs": 12.0,
+          "hpA": 0.0,
+          "hpB": 0.286
+        },
+        {
+          "win": 0.0,
+          "secs": 15.0,
+          "hpA": 0.0,
+          "hpB": 0.286
+        },
+        {
+          "win": 0.0,
+          "secs": 15.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 13.0,
+          "hpA": 0.0,
+          "hpB": 0.357
+        },
+        {
+          "win": 0.0,
+          "secs": 14.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 13.0,
+          "hpA": 0.0,
+          "hpB": 0.286
+        },
+        {
+          "win": 0.0,
+          "secs": 14.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 14.0,
+          "hpA": 0.0,
+          "hpB": 0.286
+        },
+        {
+          "win": 0.0,
+          "secs": 14.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        },
+        {
+          "win": 0.0,
+          "secs": 13.0,
+          "hpA": 0.0,
+          "hpB": 0.357
+        },
+        {
+          "win": 0.0,
+          "secs": 13.0,
+          "hpA": 0.0,
+          "hpB": 0.25
+        }
+      ],
+      "predicted_server": 0.5397,
+      "predicted_v1": 0.3791,
+      "predicted": 0.0345,
+      "sA": 76.3,
+      "sB": 84.6,
+      "err": 3.5
     },
     {
       "i": 8,
+      "set": "fit",
       "a": "tensura:lizardman*2",
       "b": "tensura:orc*3",
-      "n": 10,
-      "wins_a": 1,
-      "wins_b": 9,
+      "n": 30,
+      "want": 30,
+      "wins_a": 23,
+      "wins_b": 7,
       "draws": 0,
-      "observed": 0.1,
-      "predicted": 0.5373,
-      "err": 43.7,
-      "sA": 266.7,
-      "sB": 247.5,
+      "observed": 0.7667,
       "sa": [
         {
           "key": "tensura:lizardman",
           "hp": 24.0,
           "atk": 2.0,
           "arm": 6.0,
-          "ep": 6445.0,
+          "ep": 6800.2,
           "role": "infantry",
-          "cp": 127.0
+          "cp": 122.0
         },
         {
           "key": "tensura:lizardman",
           "hp": 24.0,
           "atk": 2.0,
           "arm": 6.0,
-          "ep": 6445.0,
+          "ep": 6800.2,
           "role": "infantry",
-          "cp": 127.0
+          "cp": 122.0
         }
       ],
       "sb": [
@@ -452,53 +1794,239 @@
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         },
         {
           "key": "tensura:orc",
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         },
         {
           "key": "tensura:orc",
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         }
       ],
-      "state": "done"
+      "state": "done",
+      "fights": [
+        {
+          "win": 1.0,
+          "secs": 24.0,
+          "hpA": 0.065,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 25.0,
+          "hpA": 0.0,
+          "hpB": 0.048
+        },
+        {
+          "win": 1.0,
+          "secs": 24.0,
+          "hpA": 0.065,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 0.065,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 25.0,
+          "hpA": 0.114,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 27.0,
+          "hpA": 0.09,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 0.114,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 25.0,
+          "hpA": 0.065,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 23.0,
+          "hpA": 0.09,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 24.0,
+          "hpA": 0.065,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 25.0,
+          "hpA": 0.09,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 25.0,
+          "hpA": 0.0,
+          "hpB": 0.048
+        },
+        {
+          "win": 0.0,
+          "secs": 25.0,
+          "hpA": 0.0,
+          "hpB": 0.048
+        },
+        {
+          "win": 1.0,
+          "secs": 24.0,
+          "hpA": 0.09,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 25.0,
+          "hpA": 0.0,
+          "hpB": 0.071
+        },
+        {
+          "win": 1.0,
+          "secs": 25.0,
+          "hpA": 0.114,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 0.09,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 23.0,
+          "hpA": 0.0,
+          "hpB": 0.071
+        },
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 0.114,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 28.0,
+          "hpA": 0.0,
+          "hpB": 0.071
+        },
+        {
+          "win": 1.0,
+          "secs": 25.0,
+          "hpA": 0.065,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 23.0,
+          "hpA": 0.114,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 23.0,
+          "hpA": 0.09,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 0.09,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 25.0,
+          "hpA": 0.065,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 27.0,
+          "hpA": 0.09,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 24.0,
+          "hpA": 0.0,
+          "hpB": 0.048
+        },
+        {
+          "win": 1.0,
+          "secs": 24.0,
+          "hpA": 0.065,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 25.0,
+          "hpA": 0.09,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 25.0,
+          "hpA": 0.065,
+          "hpB": 0.0
+        }
+      ],
+      "predicted_server": 0.6209,
+      "predicted_v1": 0.5217,
+      "predicted": 0.781,
+      "sA": 152.5,
+      "sB": 146.6,
+      "err": 1.4
     },
     {
       "i": 9,
+      "set": "fit",
       "a": "tensura:direwolf*1",
       "b": "tensura:lizardman*1",
-      "n": 10,
-      "wins_a": 10,
+      "n": 30,
+      "want": 30,
+      "wins_a": 30,
       "wins_b": 0,
       "draws": 0,
       "observed": 1.0,
-      "predicted": 0.7377,
-      "err": 26.2,
-      "sA": 213.0,
-      "sB": 127.0,
       "sa": [
         {
           "key": "tensura:direwolf",
           "hp": 35.0,
           "atk": 6.0,
           "arm": 0.0,
-          "ep": 3892.8,
+          "ep": 4274.0,
           "role": "beast",
-          "cp": 213.0
+          "cp": 219.0
         }
       ],
       "sb": [
@@ -507,35 +2035,221 @@
           "hp": 24.0,
           "atk": 2.0,
           "arm": 6.0,
-          "ep": 6445.0,
+          "ep": 6800.2,
           "role": "infantry",
-          "cp": 127.0
+          "cp": 122.0
         }
       ],
-      "state": "done"
+      "state": "done",
+      "fights": [
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.743,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.629,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.571,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.743,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.571,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.629,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 7.0,
+          "hpA": 0.571,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.629,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 7.0,
+          "hpA": 0.514,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.571,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.743,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.686,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.571,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.743,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 7.0,
+          "hpA": 0.514,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.629,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.743,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.571,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.686,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.686,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 7.0,
+          "hpA": 0.571,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.629,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 7.0,
+          "hpA": 0.571,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.686,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 7.0,
+          "hpA": 0.571,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 4.0,
+          "hpA": 0.8,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.686,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.743,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.571,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.629,
+          "hpB": 0.0
+        }
+      ],
+      "predicted_server": 0.7705,
+      "predicted_v1": 0.7454,
+      "predicted": 0.98,
+      "sA": 113.2,
+      "sB": 76.3,
+      "err": 2.0
     },
     {
       "i": 10,
+      "set": "fit",
       "a": "tensura:direwolf*1",
       "b": "tensura:lizardman*2",
-      "n": 10,
-      "wins_a": 6,
-      "wins_b": 4,
+      "n": 30,
+      "want": 30,
+      "wins_a": 24,
+      "wins_b": 6,
       "draws": 0,
-      "observed": 0.6,
-      "predicted": 0.3894,
-      "err": 21.1,
-      "sA": 213.0,
-      "sB": 266.7,
+      "observed": 0.8,
       "sa": [
         {
           "key": "tensura:direwolf",
           "hp": 35.0,
           "atk": 6.0,
           "arm": 0.0,
-          "ep": 3892.8,
+          "ep": 4274.0,
           "role": "beast",
-          "cp": 213.0
+          "cp": 219.0
         }
       ],
       "sb": [
@@ -544,44 +2258,230 @@
           "hp": 24.0,
           "atk": 2.0,
           "arm": 6.0,
-          "ep": 6445.0,
+          "ep": 6800.2,
           "role": "infantry",
-          "cp": 127.0
+          "cp": 122.0
         },
         {
           "key": "tensura:lizardman",
           "hp": 24.0,
           "atk": 2.0,
           "arm": 6.0,
-          "ep": 6445.0,
+          "ep": 6800.2,
           "role": "infantry",
-          "cp": 127.0
+          "cp": 122.0
         }
       ],
-      "state": "done"
+      "state": "done",
+      "fights": [
+        {
+          "win": 1.0,
+          "secs": 10.0,
+          "hpA": 0.286,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 14.0,
+          "hpA": 0.0,
+          "hpB": 0.149
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.171,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 10.0,
+          "hpA": 0.229,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 0.4,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.229,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.229,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 12.0,
+          "hpA": 0.0,
+          "hpB": 0.18
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.286,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.171,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.29
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.212
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.07
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 0.343,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.114,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 10.0,
+          "hpA": 0.229,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 10.0,
+          "hpA": 0.343,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.171,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.229,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 13.0,
+          "hpA": 0.0,
+          "hpB": 0.07
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 0.4,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 10.0,
+          "hpA": 0.229,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.171,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.171,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.114,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.286,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.171,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.171,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.114,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.171,
+          "hpB": 0.0
+        }
+      ],
+      "predicted_server": 0.6041,
+      "predicted_v1": 0.399,
+      "predicted": 0.8267,
+      "sA": 113.2,
+      "sB": 107.8,
+      "err": 2.7
     },
     {
       "i": 11,
+      "set": "fit",
       "a": "tensura:direwolf*1",
       "b": "tensura:orc*3",
-      "n": 10,
-      "wins_a": 7,
-      "wins_b": 3,
+      "n": 30,
+      "want": 30,
+      "wins_a": 21,
+      "wins_b": 9,
       "draws": 0,
       "observed": 0.7,
-      "predicted": 0.4255,
-      "err": 27.5,
-      "sA": 213.0,
-      "sB": 247.5,
       "sa": [
         {
           "key": "tensura:direwolf",
           "hp": 35.0,
           "atk": 6.0,
           "arm": 0.0,
-          "ep": 3892.8,
+          "ep": 4274.0,
           "role": "beast",
-          "cp": 213.0
+          "cp": 219.0
         }
       ],
       "sb": [
@@ -590,62 +2490,248 @@
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         },
         {
           "key": "tensura:orc",
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         },
         {
           "key": "tensura:orc",
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         }
       ],
-      "state": "done"
+      "state": "done",
+      "fights": [
+        {
+          "win": 1.0,
+          "secs": 14.0,
+          "hpA": 0.843,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 15.0,
+          "hpA": 0.757,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.814,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.329,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 16.0,
+          "hpA": 0.0,
+          "hpB": 0.125
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.243,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 16.0,
+          "hpA": 0.0,
+          "hpB": 0.054
+        },
+        {
+          "win": 0.0,
+          "secs": 16.0,
+          "hpA": 0.0,
+          "hpB": 0.071
+        },
+        {
+          "win": 1.0,
+          "secs": 15.0,
+          "hpA": 0.757,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.071,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 17.0,
+          "hpA": 0.0,
+          "hpB": 0.071
+        },
+        {
+          "win": 1.0,
+          "secs": 15.0,
+          "hpA": 0.2,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 17.0,
+          "hpA": 0.0,
+          "hpB": 0.054
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.229,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 14.0,
+          "hpA": 0.543,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.414,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 17.0,
+          "hpA": 0.0,
+          "hpB": 0.054
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.414,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 15.0,
+          "hpA": 0.0,
+          "hpB": 0.286
+        },
+        {
+          "win": 0.0,
+          "secs": 17.0,
+          "hpA": 0.0,
+          "hpB": 0.054
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.5,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.414,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 14.0,
+          "hpA": 0.243,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.414,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 17.0,
+          "hpA": 0.0,
+          "hpB": 0.054
+        },
+        {
+          "win": 1.0,
+          "secs": 14.0,
+          "hpA": 0.843,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 14.0,
+          "hpA": 0.286,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.157,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 14.0,
+          "hpA": 0.286,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 14.0,
+          "hpA": 0.243,
+          "hpB": 0.0
+        }
+      ],
+      "predicted_server": 0.6835,
+      "predicted_v1": 0.4199,
+      "predicted": 0.7517,
+      "sA": 120.7,
+      "sB": 116.6,
+      "err": 5.2
     },
     {
       "i": 12,
+      "set": "fit",
       "a": "tensura:direwolf*2",
       "b": "tensura:lizardman*4",
-      "n": 10,
-      "wins_a": 10,
+      "n": 30,
+      "want": 30,
+      "wins_a": 30,
       "wins_b": 0,
       "draws": 0,
       "observed": 1.0,
-      "predicted": 0.3696,
-      "err": 63.0,
-      "sA": 447.3,
-      "sB": 584.2,
       "sa": [
         {
           "key": "tensura:direwolf",
           "hp": 35.0,
           "atk": 6.0,
           "arm": 0.0,
-          "ep": 3892.8,
+          "ep": 4274.0,
           "role": "beast",
-          "cp": 213.0
+          "cp": 219.0
         },
         {
           "key": "tensura:direwolf",
           "hp": 35.0,
           "atk": 6.0,
           "arm": 0.0,
-          "ep": 3892.8,
+          "ep": 4274.0,
           "role": "beast",
-          "cp": 213.0
+          "cp": 219.0
         }
       ],
       "sb": [
@@ -654,62 +2740,248 @@
           "hp": 24.0,
           "atk": 2.0,
           "arm": 6.0,
-          "ep": 6445.0,
+          "ep": 6800.2,
           "role": "infantry",
-          "cp": 127.0
+          "cp": 122.0
         },
         {
           "key": "tensura:lizardman",
           "hp": 24.0,
           "atk": 2.0,
           "arm": 6.0,
-          "ep": 6445.0,
+          "ep": 6800.2,
           "role": "infantry",
-          "cp": 127.0
+          "cp": 122.0
         },
         {
           "key": "tensura:lizardman",
           "hp": 24.0,
           "atk": 2.0,
           "arm": 6.0,
-          "ep": 6445.0,
+          "ep": 6800.2,
           "role": "infantry",
-          "cp": 127.0
+          "cp": 122.0
         },
         {
           "key": "tensura:lizardman",
           "hp": 24.0,
           "atk": 2.0,
           "arm": 6.0,
-          "ep": 6445.0,
+          "ep": 6800.2,
           "role": "infantry",
-          "cp": 127.0
+          "cp": 122.0
         }
       ],
-      "state": "done"
+      "state": "done",
+      "fights": [
+        {
+          "win": 1.0,
+          "secs": 14.0,
+          "hpA": 0.386,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.514,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.5,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.5,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.471,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.571,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 10.0,
+          "hpA": 0.6,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.5,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 14.0,
+          "hpA": 0.386,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.5,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.5,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.443,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.514,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.5,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.514,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.443,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.471,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.471,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.514,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.471,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.443,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.514,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.471,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.5,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.586,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.5,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.471,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 14.0,
+          "hpA": 0.443,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.5,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.443,
+          "hpB": 0.0
+        }
+      ],
+      "predicted_server": 0.6041,
+      "predicted_v1": 0.3789,
+      "predicted": 0.8267,
+      "sA": 226.5,
+      "sB": 215.7,
+      "err": 17.3
     },
     {
       "i": 13,
+      "set": "fit",
       "a": "tensura:knight_spider*1",
       "b": "tensura:direwolf*3",
-      "n": 10,
-      "wins_a": 10,
+      "n": 30,
+      "want": 30,
+      "wins_a": 30,
       "wins_b": 0,
       "draws": 0,
       "observed": 1.0,
-      "predicted": 0.6733,
-      "err": 32.7,
-      "sA": 1009.0,
-      "sB": 702.9,
       "sa": [
         {
           "key": "tensura:knight_spider",
           "hp": 90.0,
           "atk": 22.0,
           "arm": 8.0,
-          "ep": 10119.6,
+          "ep": 10178.6,
           "role": "beast",
-          "cp": 1009.0
+          "cp": 956.0
         }
       ],
       "sb": [
@@ -718,53 +2990,239 @@
           "hp": 35.0,
           "atk": 6.0,
           "arm": 0.0,
-          "ep": 3892.8,
+          "ep": 4274.0,
           "role": "beast",
-          "cp": 213.0
+          "cp": 219.0
         },
         {
           "key": "tensura:direwolf",
           "hp": 35.0,
           "atk": 6.0,
           "arm": 0.0,
-          "ep": 3892.8,
+          "ep": 4274.0,
           "role": "beast",
-          "cp": 213.0
+          "cp": 219.0
         },
         {
           "key": "tensura:direwolf",
           "hp": 35.0,
           "atk": 6.0,
           "arm": 0.0,
-          "ep": 3892.8,
+          "ep": 4274.0,
           "role": "beast",
-          "cp": 213.0
+          "cp": 219.0
         }
       ],
-      "state": "done"
+      "state": "done",
+      "fights": [
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.769,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 3.0,
+          "hpA": 0.984,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.743,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.743,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 7.0,
+          "hpA": 0.726,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 0.461,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.796,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.587,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 14.0,
+          "hpA": 0.353,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.783,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 7.0,
+          "hpA": 0.798,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.673,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.747,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 3.0,
+          "hpA": 0.995,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.425,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 4.0,
+          "hpA": 0.943,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 7.0,
+          "hpA": 0.833,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.907,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 10.0,
+          "hpA": 0.475,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.267,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 0.41,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.421,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 0.463,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.531,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.478,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.675,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.781,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.798,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 10.0,
+          "hpA": 0.463,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 3.0,
+          "hpA": 0.997,
+          "hpB": 0.0
+        }
+      ],
+      "predicted_server": 0.8348,
+      "predicted_v1": 0.6618,
+      "predicted": 0.98,
+      "sA": 387.1,
+      "sB": 187.0,
+      "err": 2.0
     },
     {
       "i": 14,
+      "set": "fit",
       "a": "tensura:knight_spider*1",
       "b": "tensura:direwolf*5",
-      "n": 10,
-      "wins_a": 8,
+      "n": 30,
+      "want": 30,
+      "wins_a": 27,
       "wins_b": 2,
-      "draws": 0,
-      "observed": 0.8,
-      "predicted": 0.384,
-      "err": 41.6,
-      "sA": 1009.0,
-      "sB": 1278.0,
+      "draws": 1,
+      "observed": 0.9167,
       "sa": [
         {
           "key": "tensura:knight_spider",
           "hp": 90.0,
           "atk": 22.0,
           "arm": 8.0,
-          "ep": 10119.6,
+          "ep": 10178.6,
           "role": "beast",
-          "cp": 1009.0
+          "cp": 956.0
         }
       ],
       "sb": [
@@ -773,71 +3231,257 @@
           "hp": 35.0,
           "atk": 6.0,
           "arm": 0.0,
-          "ep": 3892.8,
+          "ep": 4274.0,
           "role": "beast",
-          "cp": 213.0
+          "cp": 219.0
         },
         {
           "key": "tensura:direwolf",
           "hp": 35.0,
           "atk": 6.0,
           "arm": 0.0,
-          "ep": 3892.8,
+          "ep": 4274.0,
           "role": "beast",
-          "cp": 213.0
+          "cp": 219.0
         },
         {
           "key": "tensura:direwolf",
           "hp": 35.0,
           "atk": 6.0,
           "arm": 0.0,
-          "ep": 3892.8,
+          "ep": 4274.0,
           "role": "beast",
-          "cp": 213.0
+          "cp": 219.0
         },
         {
           "key": "tensura:direwolf",
           "hp": 35.0,
           "atk": 6.0,
           "arm": 0.0,
-          "ep": 3892.8,
+          "ep": 4274.0,
           "role": "beast",
-          "cp": 213.0
+          "cp": 219.0
         },
         {
           "key": "tensura:direwolf",
           "hp": 35.0,
           "atk": 6.0,
           "arm": 0.0,
-          "ep": 3892.8,
+          "ep": 4274.0,
           "role": "beast",
-          "cp": 213.0
+          "cp": 219.0
         }
       ],
-      "state": "done"
+      "state": "done",
+      "fights": [
+        {
+          "win": 0.5,
+          "secs": 61.0,
+          "hpA": 0.382,
+          "hpB": 0.8
+        },
+        {
+          "win": 1.0,
+          "secs": 4.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 15.0,
+          "hpA": 0.133,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 15.0,
+          "hpA": 0.432,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 21.0,
+          "hpA": 0.0,
+          "hpB": 0.6
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.399,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 3.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 17.0,
+          "hpA": 0.0,
+          "hpB": 0.095
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.559,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 7.0,
+          "hpA": 0.844,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.881,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.894,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 4.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 0.559,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 4.0,
+          "hpA": 0.986,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 0.649,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.611,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 15.0,
+          "hpA": 0.524,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 4.0,
+          "hpA": 0.988,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 0.611,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 7.0,
+          "hpA": 0.773,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 15.0,
+          "hpA": 0.234,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.881,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 7.0,
+          "hpA": 0.877,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 0.822,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.526,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.881,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 15.0,
+          "hpA": 0.061,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 7.0,
+          "hpA": 0.789,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.841,
+          "hpB": 0.0
+        }
+      ],
+      "predicted_server": 0.7221,
+      "predicted_v1": 0.3719,
+      "predicted": 0.98,
+      "sA": 387.1,
+      "sB": 241.4,
+      "err": 6.3
     },
     {
       "i": 15,
+      "set": "fit",
       "a": "tensura:knight_spider*1",
       "b": "tensura:lizardman*6",
-      "n": 10,
-      "wins_a": 10,
+      "n": 30,
+      "want": 30,
+      "wins_a": 28,
       "wins_b": 0,
-      "draws": 0,
-      "observed": 1.0,
-      "predicted": 0.5288,
-      "err": 47.1,
-      "sA": 1009.0,
-      "sB": 952.5,
+      "draws": 2,
+      "observed": 0.9667,
       "sa": [
         {
           "key": "tensura:knight_spider",
           "hp": 90.0,
           "atk": 22.0,
           "arm": 8.0,
-          "ep": 10119.6,
+          "ep": 10178.6,
           "role": "beast",
-          "cp": 1009.0
+          "cp": 956.0
         }
       ],
       "sb": [
@@ -846,98 +3490,284 @@
           "hp": 24.0,
           "atk": 2.0,
           "arm": 6.0,
-          "ep": 6445.0,
+          "ep": 6800.2,
           "role": "infantry",
-          "cp": 127.0
+          "cp": 122.0
         },
         {
           "key": "tensura:lizardman",
           "hp": 24.0,
           "atk": 2.0,
           "arm": 6.0,
-          "ep": 6445.0,
+          "ep": 6800.2,
           "role": "infantry",
-          "cp": 127.0
+          "cp": 122.0
         },
         {
           "key": "tensura:lizardman",
           "hp": 24.0,
           "atk": 2.0,
           "arm": 6.0,
-          "ep": 6445.0,
+          "ep": 6800.2,
           "role": "infantry",
-          "cp": 127.0
+          "cp": 122.0
         },
         {
           "key": "tensura:lizardman",
           "hp": 24.0,
           "atk": 2.0,
           "arm": 6.0,
-          "ep": 6445.0,
+          "ep": 6800.2,
           "role": "infantry",
-          "cp": 127.0
+          "cp": 122.0
         },
         {
           "key": "tensura:lizardman",
           "hp": 24.0,
           "atk": 2.0,
           "arm": 6.0,
-          "ep": 6445.0,
+          "ep": 6800.2,
           "role": "infantry",
-          "cp": 127.0
+          "cp": 122.0
         },
         {
           "key": "tensura:lizardman",
           "hp": 24.0,
           "atk": 2.0,
           "arm": 6.0,
-          "ep": 6445.0,
+          "ep": 6800.2,
           "role": "infantry",
-          "cp": 127.0
+          "cp": 122.0
         }
       ],
-      "state": "done"
+      "state": "done",
+      "fights": [
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 15.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.989,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.973,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 10.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 10.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 10.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 8.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 18.0,
+          "hpA": 0.909,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 31.0,
+          "hpA": 0.829,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 22.0,
+          "hpA": 0.845,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 15.0,
+          "hpA": 0.957,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 21.0,
+          "hpA": 0.877,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.957,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.957,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 7.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.5,
+          "secs": 60.0,
+          "hpA": 0.824,
+          "hpB": 0.855
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.989,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.5,
+          "secs": 60.0,
+          "hpA": 0.699,
+          "hpB": 0.355
+        },
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 0.797,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 15.0,
+          "hpA": 0.957,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 21.0,
+          "hpA": 0.877,
+          "hpB": 0.0
+        }
+      ],
+      "predicted_server": 0.8908,
+      "predicted_v1": 0.5259,
+      "predicted": 0.98,
+      "sA": 377.7,
+      "sB": 158.5,
+      "err": 1.3
     },
     {
       "i": 16,
+      "set": "fit",
       "a": "tensura:orc*3",
       "b": "tensura:goblin*8",
-      "n": 10,
-      "wins_a": 4,
-      "wins_b": 6,
+      "n": 30,
+      "want": 30,
+      "wins_a": 30,
+      "wins_b": 0,
       "draws": 0,
-      "observed": 0.4,
-      "predicted": 0.3708,
-      "err": 2.9,
-      "sA": 247.5,
-      "sB": 322.4,
+      "observed": 1.0,
       "sa": [
         {
           "key": "tensura:orc",
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         },
         {
           "key": "tensura:orc",
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         },
         {
           "key": "tensura:orc",
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         }
       ],
       "sb": [
@@ -946,116 +3776,302 @@
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         }
       ],
-      "state": "done"
+      "state": "done",
+      "fights": [
+        {
+          "win": 1.0,
+          "secs": 38.0,
+          "hpA": 0.345,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 41.0,
+          "hpA": 0.321,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 43.0,
+          "hpA": 0.238,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 39.0,
+          "hpA": 0.238,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 40.0,
+          "hpA": 0.274,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 40.0,
+          "hpA": 0.262,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 39.0,
+          "hpA": 0.321,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 41.0,
+          "hpA": 0.298,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 36.0,
+          "hpA": 0.464,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 40.0,
+          "hpA": 0.25,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 40.0,
+          "hpA": 0.262,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 39.0,
+          "hpA": 0.274,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 39.0,
+          "hpA": 0.262,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 40.0,
+          "hpA": 0.31,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 40.0,
+          "hpA": 0.31,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 40.0,
+          "hpA": 0.31,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 39.0,
+          "hpA": 0.286,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 39.0,
+          "hpA": 0.31,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 39.0,
+          "hpA": 0.274,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 38.0,
+          "hpA": 0.345,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 39.0,
+          "hpA": 0.262,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 40.0,
+          "hpA": 0.274,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 39.0,
+          "hpA": 0.274,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 42.0,
+          "hpA": 0.226,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 40.0,
+          "hpA": 0.31,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 40.0,
+          "hpA": 0.31,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 41.0,
+          "hpA": 0.25,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 40.0,
+          "hpA": 0.274,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 42.0,
+          "hpA": 0.298,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 38.0,
+          "hpA": 0.333,
+          "hpB": 0.0
+        }
+      ],
+      "predicted_server": 0.6567,
+      "predicted_v1": 0.3743,
+      "predicted": 0.98,
+      "sA": 202.0,
+      "sB": 167.2,
+      "err": 2.0
     },
     {
       "i": 17,
+      "set": "fit",
       "a": "tensura:lizardman*3",
       "b": "tensura:direwolf*1",
-      "n": 10,
-      "wins_a": 9,
-      "wins_b": 1,
+      "n": 30,
+      "want": 30,
+      "wins_a": 30,
+      "wins_b": 0,
       "draws": 0,
-      "observed": 0.9,
-      "predicted": 0.7947,
-      "err": 10.5,
-      "sA": 419.1,
-      "sB": 213.0,
+      "observed": 1.0,
       "sa": [
         {
           "key": "tensura:lizardman",
           "hp": 24.0,
           "atk": 2.0,
           "arm": 6.0,
-          "ep": 6445.0,
+          "ep": 6800.2,
           "role": "infantry",
-          "cp": 127.0
+          "cp": 122.0
         },
         {
           "key": "tensura:lizardman",
           "hp": 24.0,
           "atk": 2.0,
           "arm": 6.0,
-          "ep": 6445.0,
+          "ep": 6800.2,
           "role": "infantry",
-          "cp": 127.0
+          "cp": 122.0
         },
         {
           "key": "tensura:lizardman",
           "hp": 24.0,
           "atk": 2.0,
           "arm": 6.0,
-          "ep": 6445.0,
+          "ep": 6800.2,
           "role": "infantry",
-          "cp": 127.0
+          "cp": 122.0
         }
       ],
       "sb": [
@@ -1064,35 +4080,221 @@
           "hp": 35.0,
           "atk": 6.0,
           "arm": 0.0,
-          "ep": 3892.8,
+          "ep": 4274.0,
           "role": "beast",
-          "cp": 213.0
+          "cp": 219.0
         }
       ],
-      "state": "done"
+      "state": "done",
+      "fights": [
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.499,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 14.0,
+          "hpA": 0.194,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.333,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 10.0,
+          "hpA": 0.579,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 10.0,
+          "hpA": 0.548,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.433,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.506,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.288,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.474,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.433,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.433,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.401,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.214,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.579,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 10.0,
+          "hpA": 0.573,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.474,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.12,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.426,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.401,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 10.0,
+          "hpA": 0.672,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.267,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 10.0,
+          "hpA": 0.573,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.267,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.333,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.194,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.288,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.12,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.267,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.401,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.288,
+          "hpB": 0.0
+        }
+      ],
+      "predicted_server": 0.5174,
+      "predicted_v1": 0.7881,
+      "predicted": 0.98,
+      "sA": 132.1,
+      "sB": 113.2,
+      "err": 2.0
     },
     {
       "i": 18,
+      "set": "fit",
       "a": "tensura:direwolf*1",
       "b": "tensura:goblin*8",
-      "n": 10,
-      "wins_a": 10,
+      "n": 30,
+      "want": 30,
+      "wins_a": 30,
       "wins_b": 0,
       "draws": 0,
       "observed": 1.0,
-      "predicted": 0.3039,
-      "err": 69.6,
-      "sA": 213.0,
-      "sB": 322.4,
       "sa": [
         {
           "key": "tensura:direwolf",
           "hp": 35.0,
           "atk": 6.0,
           "arm": 0.0,
-          "ep": 3892.8,
+          "ep": 4274.0,
           "role": "beast",
-          "cp": 213.0
+          "cp": 219.0
         }
       ],
       "sb": [
@@ -1101,98 +4303,284 @@
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         },
         {
           "key": "tensura:goblin",
           "hp": 12.0,
           "atk": 1.0,
           "arm": 0.0,
-          "ep": 676.2,
+          "ep": 739.8,
           "role": "infantry",
-          "cp": 31.0
+          "cp": 32.0
         }
       ],
-      "state": "done"
+      "state": "done",
+      "fights": [
+        {
+          "win": 1.0,
+          "secs": 24.0,
+          "hpA": 0.743,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 21.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 22.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 19.0,
+          "hpA": 0.571,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 23.0,
+          "hpA": 0.514,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 21.0,
+          "hpA": 0.743,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 21.0,
+          "hpA": 0.743,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 20.0,
+          "hpA": 0.857,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 20.0,
+          "hpA": 0.8,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 19.0,
+          "hpA": 0.971,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 19.0,
+          "hpA": 0.857,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 21.0,
+          "hpA": 0.371,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 0.143,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 23.0,
+          "hpA": 0.857,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 21.0,
+          "hpA": 0.857,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 23.0,
+          "hpA": 0.686,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 28.0,
+          "hpA": 0.457,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 19.0,
+          "hpA": 0.486,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 21.0,
+          "hpA": 0.971,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 23.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 18.0,
+          "hpA": 0.6,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 24.0,
+          "hpA": 0.629,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 20.0,
+          "hpA": 0.8,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 24.0,
+          "hpA": 0.771,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 25.0,
+          "hpA": 0.971,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 22.0,
+          "hpA": 0.829,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 18.0,
+          "hpA": 0.857,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.686,
+          "hpB": 0.0
+        }
+      ],
+      "predicted_server": 0.7728,
+      "predicted_v1": 0.3022,
+      "predicted": 0.98,
+      "sA": 120.7,
+      "sB": 96.5,
+      "err": 2.0
     },
     {
       "i": 19,
+      "set": "fit",
       "a": "tensura:knight_spider*1",
       "b": "tensura:orc*10",
-      "n": 10,
-      "wins_a": 10,
+      "n": 30,
+      "want": 30,
+      "wins_a": 29,
       "wins_b": 0,
-      "draws": 0,
-      "observed": 1.0,
-      "predicted": 0.5171,
-      "err": 48.3,
-      "sA": 1009.0,
-      "sB": 975.0,
+      "draws": 1,
+      "observed": 0.9833,
       "sa": [
         {
           "key": "tensura:knight_spider",
           "hp": 90.0,
           "atk": 22.0,
           "arm": 8.0,
-          "ep": 10119.6,
+          "ep": 10178.6,
           "role": "beast",
-          "cp": 1009.0
+          "cp": 956.0
         }
       ],
       "sb": [
@@ -1201,95 +4589,1907 @@
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         },
         {
           "key": "tensura:orc",
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         },
         {
           "key": "tensura:orc",
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         },
         {
           "key": "tensura:orc",
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         },
         {
           "key": "tensura:orc",
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         },
         {
           "key": "tensura:orc",
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         },
         {
           "key": "tensura:orc",
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         },
         {
           "key": "tensura:orc",
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         },
         {
           "key": "tensura:orc",
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         },
         {
           "key": "tensura:orc",
           "hp": 28.0,
           "atk": 1.5,
           "arm": 0.0,
-          "ep": 1754.8,
+          "ep": 2138.8,
           "role": "infantry",
-          "cp": 75.0
+          "cp": 78.0
         }
       ],
-      "state": "done"
+      "state": "done",
+      "fights": [
+        {
+          "win": 1.0,
+          "secs": 15.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 14.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 23.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 19.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.5,
+          "secs": 60.0,
+          "hpA": 0.593,
+          "hpB": 0.621
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 25.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 45.0,
+          "hpA": 0.938,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 14.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 31.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 10.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 4.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 43.0,
+          "hpA": 0.915,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 26.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 4.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 34.0,
+          "hpA": 0.986,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 18.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 44.0,
+          "hpA": 0.796,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 10.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 19.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 19.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 3.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 28.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        }
+      ],
+      "predicted_server": 0.8935,
+      "predicted_v1": 0.4985,
+      "predicted": 0.98,
+      "sA": 387.1,
+      "sB": 179.4,
+      "err": 0.3
+    },
+    {
+      "i": 20,
+      "set": "fit",
+      "a": "tensura:lizardman*2",
+      "b": "tensura:direwolf*1",
+      "n": 30,
+      "want": 30,
+      "wins_a": 6,
+      "wins_b": 24,
+      "draws": 0,
+      "observed": 0.2,
+      "sa": [
+        {
+          "key": "tensura:lizardman",
+          "hp": 24.0,
+          "atk": 2.0,
+          "arm": 6.0,
+          "ep": 6800.2,
+          "role": "infantry",
+          "cp": 122.0
+        },
+        {
+          "key": "tensura:lizardman",
+          "hp": 24.0,
+          "atk": 2.0,
+          "arm": 6.0,
+          "ep": 6800.2,
+          "role": "infantry",
+          "cp": 122.0
+        }
+      ],
+      "sb": [
+        {
+          "key": "tensura:direwolf",
+          "hp": 35.0,
+          "atk": 6.0,
+          "arm": 0.0,
+          "ep": 4274.0,
+          "role": "beast",
+          "cp": 219.0
+        }
+      ],
+      "state": "done",
+      "fights": [
+        {
+          "win": 0.0,
+          "secs": 9.0,
+          "hpA": 0.0,
+          "hpB": 0.343
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.171
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.07,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 10.0,
+          "hpA": 0.0,
+          "hpB": 0.4
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.229
+        },
+        {
+          "win": 0.0,
+          "secs": 10.0,
+          "hpA": 0.0,
+          "hpB": 0.286
+        },
+        {
+          "win": 0.0,
+          "secs": 10.0,
+          "hpA": 0.0,
+          "hpB": 0.343
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.07,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 9.0,
+          "hpA": 0.0,
+          "hpB": 0.4
+        },
+        {
+          "win": 0.0,
+          "secs": 9.0,
+          "hpA": 0.0,
+          "hpB": 0.4
+        },
+        {
+          "win": 0.0,
+          "secs": 10.0,
+          "hpA": 0.0,
+          "hpB": 0.343
+        },
+        {
+          "win": 0.0,
+          "secs": 10.0,
+          "hpA": 0.0,
+          "hpB": 0.286
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.114
+        },
+        {
+          "win": 0.0,
+          "secs": 10.0,
+          "hpA": 0.0,
+          "hpB": 0.229
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.171
+        },
+        {
+          "win": 0.0,
+          "secs": 10.0,
+          "hpA": 0.0,
+          "hpB": 0.343
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.286
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.229
+        },
+        {
+          "win": 0.0,
+          "secs": 9.0,
+          "hpA": 0.0,
+          "hpB": 0.343
+        },
+        {
+          "win": 0.0,
+          "secs": 10.0,
+          "hpA": 0.0,
+          "hpB": 0.286
+        },
+        {
+          "win": 1.0,
+          "secs": 11.0,
+          "hpA": 0.07,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 10.0,
+          "hpA": 0.0,
+          "hpB": 0.343
+        },
+        {
+          "win": 1.0,
+          "secs": 13.0,
+          "hpA": 0.07,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.07,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 10.0,
+          "hpA": 0.0,
+          "hpB": 0.229
+        },
+        {
+          "win": 1.0,
+          "secs": 12.0,
+          "hpA": 0.07,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 10.0,
+          "hpA": 0.0,
+          "hpB": 0.286
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.171
+        },
+        {
+          "win": 0.0,
+          "secs": 8.0,
+          "hpA": 0.0,
+          "hpB": 0.4
+        },
+        {
+          "win": 0.0,
+          "secs": 10.0,
+          "hpA": 0.0,
+          "hpB": 0.343
+        }
+      ],
+      "predicted_server": 0.3959,
+      "predicted_v1": 0.601,
+      "predicted": 0.1733,
+      "sA": 107.8,
+      "sB": 113.2,
+      "err": 2.7
+    },
+    {
+      "i": 21,
+      "set": "validation",
+      "a": "tensura:goblin*4",
+      "b": "tensura:orc*2",
+      "n": 20,
+      "want": 20,
+      "wins_a": 0,
+      "wins_b": 20,
+      "draws": 0,
+      "observed": 0.0,
+      "sa": [
+        {
+          "key": "tensura:goblin",
+          "hp": 12.0,
+          "atk": 1.0,
+          "arm": 0.0,
+          "ep": 739.8,
+          "role": "infantry",
+          "cp": 32.0
+        },
+        {
+          "key": "tensura:goblin",
+          "hp": 12.0,
+          "atk": 1.0,
+          "arm": 0.0,
+          "ep": 739.8,
+          "role": "infantry",
+          "cp": 32.0
+        },
+        {
+          "key": "tensura:goblin",
+          "hp": 12.0,
+          "atk": 1.0,
+          "arm": 0.0,
+          "ep": 739.8,
+          "role": "infantry",
+          "cp": 32.0
+        },
+        {
+          "key": "tensura:goblin",
+          "hp": 12.0,
+          "atk": 1.0,
+          "arm": 0.0,
+          "ep": 739.8,
+          "role": "infantry",
+          "cp": 32.0
+        }
+      ],
+      "sb": [
+        {
+          "key": "tensura:orc",
+          "hp": 28.0,
+          "atk": 1.5,
+          "arm": 0.0,
+          "ep": 2138.8,
+          "role": "infantry",
+          "cp": 78.0
+        },
+        {
+          "key": "tensura:orc",
+          "hp": 28.0,
+          "atk": 1.5,
+          "arm": 0.0,
+          "ep": 2138.8,
+          "role": "infantry",
+          "cp": 78.0
+        }
+      ],
+      "state": "done",
+      "fights": [
+        {
+          "win": 0.0,
+          "secs": 20.0,
+          "hpA": 0.0,
+          "hpB": 0.464
+        },
+        {
+          "win": 0.0,
+          "secs": 19.0,
+          "hpA": 0.0,
+          "hpB": 0.625
+        },
+        {
+          "win": 0.0,
+          "secs": 22.0,
+          "hpA": 0.0,
+          "hpB": 0.482
+        },
+        {
+          "win": 0.0,
+          "secs": 20.0,
+          "hpA": 0.0,
+          "hpB": 0.589
+        },
+        {
+          "win": 0.0,
+          "secs": 19.0,
+          "hpA": 0.0,
+          "hpB": 0.607
+        },
+        {
+          "win": 0.0,
+          "secs": 21.0,
+          "hpA": 0.0,
+          "hpB": 0.5
+        },
+        {
+          "win": 0.0,
+          "secs": 21.0,
+          "hpA": 0.0,
+          "hpB": 0.5
+        },
+        {
+          "win": 0.0,
+          "secs": 19.0,
+          "hpA": 0.0,
+          "hpB": 0.571
+        },
+        {
+          "win": 0.0,
+          "secs": 22.0,
+          "hpA": 0.0,
+          "hpB": 0.411
+        },
+        {
+          "win": 0.0,
+          "secs": 22.0,
+          "hpA": 0.0,
+          "hpB": 0.482
+        },
+        {
+          "win": 0.0,
+          "secs": 20.0,
+          "hpA": 0.0,
+          "hpB": 0.536
+        },
+        {
+          "win": 0.0,
+          "secs": 20.0,
+          "hpA": 0.0,
+          "hpB": 0.518
+        },
+        {
+          "win": 0.0,
+          "secs": 19.0,
+          "hpA": 0.0,
+          "hpB": 0.607
+        },
+        {
+          "win": 0.0,
+          "secs": 22.0,
+          "hpA": 0.0,
+          "hpB": 0.446
+        },
+        {
+          "win": 0.0,
+          "secs": 19.0,
+          "hpA": 0.0,
+          "hpB": 0.679
+        },
+        {
+          "win": 0.0,
+          "secs": 19.0,
+          "hpA": 0.0,
+          "hpB": 0.589
+        },
+        {
+          "win": 0.0,
+          "secs": 20.0,
+          "hpA": 0.0,
+          "hpB": 0.625
+        },
+        {
+          "win": 0.0,
+          "secs": 20.0,
+          "hpA": 0.0,
+          "hpB": 0.518
+        },
+        {
+          "win": 0.0,
+          "secs": 19.0,
+          "hpA": 0.0,
+          "hpB": 0.554
+        },
+        {
+          "win": 0.0,
+          "secs": 21.0,
+          "hpA": 0.0,
+          "hpB": 0.5
+        }
+      ],
+      "predicted_server": 0.2699,
+      "predicted_v1": 0.4468,
+      "predicted": 0.02,
+      "sA": 96.5,
+      "sB": 134.6,
+      "err": 2.0
+    },
+    {
+      "i": 22,
+      "set": "validation",
+      "a": "tensura:direwolf*1+tensura:goblin*4",
+      "b": "tensura:lizardman*3",
+      "n": 20,
+      "want": 20,
+      "wins_a": 1,
+      "wins_b": 19,
+      "draws": 0,
+      "observed": 0.05,
+      "sa": [
+        {
+          "key": "tensura:direwolf",
+          "hp": 35.0,
+          "atk": 6.0,
+          "arm": 0.0,
+          "ep": 4274.0,
+          "role": "beast",
+          "cp": 219.0
+        },
+        {
+          "key": "tensura:goblin",
+          "hp": 12.0,
+          "atk": 1.0,
+          "arm": 0.0,
+          "ep": 739.8,
+          "role": "infantry",
+          "cp": 32.0
+        },
+        {
+          "key": "tensura:goblin",
+          "hp": 12.0,
+          "atk": 1.0,
+          "arm": 0.0,
+          "ep": 739.8,
+          "role": "infantry",
+          "cp": 32.0
+        },
+        {
+          "key": "tensura:goblin",
+          "hp": 12.0,
+          "atk": 1.0,
+          "arm": 0.0,
+          "ep": 739.8,
+          "role": "infantry",
+          "cp": 32.0
+        },
+        {
+          "key": "tensura:goblin",
+          "hp": 12.0,
+          "atk": 1.0,
+          "arm": 0.0,
+          "ep": 739.8,
+          "role": "infantry",
+          "cp": 32.0
+        }
+      ],
+      "sb": [
+        {
+          "key": "tensura:lizardman",
+          "hp": 24.0,
+          "atk": 2.0,
+          "arm": 6.0,
+          "ep": 6800.2,
+          "role": "infantry",
+          "cp": 122.0
+        },
+        {
+          "key": "tensura:lizardman",
+          "hp": 24.0,
+          "atk": 2.0,
+          "arm": 6.0,
+          "ep": 6800.2,
+          "role": "infantry",
+          "cp": 122.0
+        },
+        {
+          "key": "tensura:lizardman",
+          "hp": 24.0,
+          "atk": 2.0,
+          "arm": 6.0,
+          "ep": 6800.2,
+          "role": "infantry",
+          "cp": 122.0
+        }
+      ],
+      "state": "done",
+      "fights": [
+        {
+          "win": 0.0,
+          "secs": 20.0,
+          "hpA": 0.0,
+          "hpB": 0.112
+        },
+        {
+          "win": 0.0,
+          "secs": 21.0,
+          "hpA": 0.0,
+          "hpB": 0.307
+        },
+        {
+          "win": 0.0,
+          "secs": 25.0,
+          "hpA": 0.0,
+          "hpB": 0.383
+        },
+        {
+          "win": 0.0,
+          "secs": 21.0,
+          "hpA": 0.0,
+          "hpB": 0.532
+        },
+        {
+          "win": 0.0,
+          "secs": 21.0,
+          "hpA": 0.0,
+          "hpB": 0.333
+        },
+        {
+          "win": 0.0,
+          "secs": 27.0,
+          "hpA": 0.0,
+          "hpB": 0.296
+        },
+        {
+          "win": 0.0,
+          "secs": 20.0,
+          "hpA": 0.0,
+          "hpB": 0.337
+        },
+        {
+          "win": 0.0,
+          "secs": 17.0,
+          "hpA": 0.0,
+          "hpB": 0.447
+        },
+        {
+          "win": 0.0,
+          "secs": 20.0,
+          "hpA": 0.0,
+          "hpB": 0.266
+        },
+        {
+          "win": 0.0,
+          "secs": 21.0,
+          "hpA": 0.0,
+          "hpB": 0.533
+        },
+        {
+          "win": 0.0,
+          "secs": 22.0,
+          "hpA": 0.0,
+          "hpB": 0.496
+        },
+        {
+          "win": 0.0,
+          "secs": 25.0,
+          "hpA": 0.0,
+          "hpB": 0.52
+        },
+        {
+          "win": 0.0,
+          "secs": 18.0,
+          "hpA": 0.0,
+          "hpB": 0.564
+        },
+        {
+          "win": 0.0,
+          "secs": 18.0,
+          "hpA": 0.0,
+          "hpB": 0.432
+        },
+        {
+          "win": 0.0,
+          "secs": 15.0,
+          "hpA": 0.0,
+          "hpB": 0.288
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.108,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 21.0,
+          "hpA": 0.0,
+          "hpB": 0.626
+        },
+        {
+          "win": 0.0,
+          "secs": 20.0,
+          "hpA": 0.0,
+          "hpB": 0.366
+        },
+        {
+          "win": 0.0,
+          "secs": 25.0,
+          "hpA": 0.0,
+          "hpB": 0.333
+        },
+        {
+          "win": 0.0,
+          "secs": 19.0,
+          "hpA": 0.0,
+          "hpB": 0.631
+        }
+      ],
+      "predicted_server": 0.4556,
+      "predicted_v1": 0.4928,
+      "predicted": 0.0286,
+      "sA": 204.9,
+      "sB": 228.8,
+      "err": 2.1
+    },
+    {
+      "i": 23,
+      "set": "validation",
+      "a": "tensura:orc*6",
+      "b": "tensura:direwolf*2",
+      "n": 20,
+      "want": 20,
+      "wins_a": 0,
+      "wins_b": 19,
+      "draws": 1,
+      "observed": 0.025,
+      "sa": [
+        {
+          "key": "tensura:orc",
+          "hp": 28.0,
+          "atk": 1.5,
+          "arm": 0.0,
+          "ep": 2138.8,
+          "role": "infantry",
+          "cp": 78.0
+        },
+        {
+          "key": "tensura:orc",
+          "hp": 28.0,
+          "atk": 1.5,
+          "arm": 0.0,
+          "ep": 2138.8,
+          "role": "infantry",
+          "cp": 78.0
+        },
+        {
+          "key": "tensura:orc",
+          "hp": 28.0,
+          "atk": 1.5,
+          "arm": 0.0,
+          "ep": 2138.8,
+          "role": "infantry",
+          "cp": 78.0
+        },
+        {
+          "key": "tensura:orc",
+          "hp": 28.0,
+          "atk": 1.5,
+          "arm": 0.0,
+          "ep": 2138.8,
+          "role": "infantry",
+          "cp": 78.0
+        },
+        {
+          "key": "tensura:orc",
+          "hp": 28.0,
+          "atk": 1.5,
+          "arm": 0.0,
+          "ep": 2138.8,
+          "role": "infantry",
+          "cp": 78.0
+        },
+        {
+          "key": "tensura:orc",
+          "hp": 28.0,
+          "atk": 1.5,
+          "arm": 0.0,
+          "ep": 2138.8,
+          "role": "infantry",
+          "cp": 78.0
+        }
+      ],
+      "sb": [
+        {
+          "key": "tensura:direwolf",
+          "hp": 35.0,
+          "atk": 6.0,
+          "arm": 0.0,
+          "ep": 4274.0,
+          "role": "beast",
+          "cp": 219.0
+        },
+        {
+          "key": "tensura:direwolf",
+          "hp": 35.0,
+          "atk": 6.0,
+          "arm": 0.0,
+          "ep": 4274.0,
+          "role": "beast",
+          "cp": 219.0
+        }
+      ],
+      "state": "done",
+      "fights": [
+        {
+          "win": 0.0,
+          "secs": 20.0,
+          "hpA": 0.0,
+          "hpB": 0.364
+        },
+        {
+          "win": 0.0,
+          "secs": 19.0,
+          "hpA": 0.0,
+          "hpB": 0.4
+        },
+        {
+          "win": 0.0,
+          "secs": 17.0,
+          "hpA": 0.0,
+          "hpB": 0.593
+        },
+        {
+          "win": 0.0,
+          "secs": 20.0,
+          "hpA": 0.0,
+          "hpB": 0.629
+        },
+        {
+          "win": 0.5,
+          "secs": 38489.0,
+          "hpA": 0.839,
+          "hpB": 0.936
+        },
+        {
+          "win": 0.0,
+          "secs": 18.0,
+          "hpA": 0.0,
+          "hpB": 0.4
+        },
+        {
+          "win": 0.0,
+          "secs": 18.0,
+          "hpA": 0.0,
+          "hpB": 0.421
+        },
+        {
+          "win": 0.0,
+          "secs": 20.0,
+          "hpA": 0.0,
+          "hpB": 0.379
+        },
+        {
+          "win": 0.0,
+          "secs": 21.0,
+          "hpA": 0.0,
+          "hpB": 0.343
+        },
+        {
+          "win": 0.0,
+          "secs": 19.0,
+          "hpA": 0.0,
+          "hpB": 0.386
+        },
+        {
+          "win": 0.0,
+          "secs": 20.0,
+          "hpA": 0.0,
+          "hpB": 0.364
+        },
+        {
+          "win": 0.0,
+          "secs": 20.0,
+          "hpA": 0.0,
+          "hpB": 0.343
+        },
+        {
+          "win": 0.0,
+          "secs": 19.0,
+          "hpA": 0.0,
+          "hpB": 0.407
+        },
+        {
+          "win": 0.0,
+          "secs": 20.0,
+          "hpA": 0.0,
+          "hpB": 0.386
+        },
+        {
+          "win": 0.0,
+          "secs": 19.0,
+          "hpA": 0.0,
+          "hpB": 0.379
+        },
+        {
+          "win": 0.0,
+          "secs": 19.0,
+          "hpA": 0.0,
+          "hpB": 0.4
+        },
+        {
+          "win": 0.0,
+          "secs": 21.0,
+          "hpA": 0.0,
+          "hpB": 0.386
+        },
+        {
+          "win": 0.0,
+          "secs": 22.0,
+          "hpA": 0.0,
+          "hpB": 0.343
+        },
+        {
+          "win": 0.0,
+          "secs": 19.0,
+          "hpA": 0.0,
+          "hpB": 0.4
+        },
+        {
+          "win": 0.0,
+          "secs": 17.0,
+          "hpA": 0.0,
+          "hpB": 0.507
+        }
+      ],
+      "predicted_server": 0.3165,
+      "predicted_v1": 0.618,
+      "predicted": 0.2483,
+      "sA": 233.2,
+      "sB": 241.4,
+      "err": 22.3
+    },
+    {
+      "i": 24,
+      "set": "validation",
+      "a": "npc:bandit*1",
+      "b": "tensura:orc*2",
+      "n": 20,
+      "want": 20,
+      "wins_a": 0,
+      "wins_b": 20,
+      "draws": 0,
+      "observed": 0.0,
+      "sa": [
+        {
+          "key": "bandit",
+          "hp": 24.0,
+          "atk": 10.0,
+          "arm": 2.0,
+          "ep": 1000.0,
+          "role": "infantry",
+          "cp": 156.0
+        }
+      ],
+      "sb": [
+        {
+          "key": "tensura:orc",
+          "hp": 28.0,
+          "atk": 1.5,
+          "arm": 0.0,
+          "ep": 2138.8,
+          "role": "infantry",
+          "cp": 78.0
+        },
+        {
+          "key": "tensura:orc",
+          "hp": 28.0,
+          "atk": 1.5,
+          "arm": 0.0,
+          "ep": 2138.8,
+          "role": "infantry",
+          "cp": 78.0
+        }
+      ],
+      "state": "done",
+      "fights": [
+        {
+          "win": 0.0,
+          "secs": 12.0,
+          "hpA": 0.0,
+          "hpB": 1.0
+        },
+        {
+          "win": 0.0,
+          "secs": 12.0,
+          "hpA": 0.0,
+          "hpB": 0.857
+        },
+        {
+          "win": 0.0,
+          "secs": 12.0,
+          "hpA": 0.0,
+          "hpB": 0.821
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.821
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.679
+        },
+        {
+          "win": 0.0,
+          "secs": 12.0,
+          "hpA": 0.0,
+          "hpB": 0.679
+        },
+        {
+          "win": 0.0,
+          "secs": 12.0,
+          "hpA": 0.0,
+          "hpB": 0.857
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 1.0
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.821
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.821
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 1.0
+        },
+        {
+          "win": 0.0,
+          "secs": 12.0,
+          "hpA": 0.0,
+          "hpB": 0.679
+        },
+        {
+          "win": 0.0,
+          "secs": 14.0,
+          "hpA": 0.0,
+          "hpB": 0.5
+        },
+        {
+          "win": 0.0,
+          "secs": 13.0,
+          "hpA": 0.0,
+          "hpB": 0.5
+        },
+        {
+          "win": 0.0,
+          "secs": 12.0,
+          "hpA": 0.0,
+          "hpB": 1.0
+        },
+        {
+          "win": 0.0,
+          "secs": 13.0,
+          "hpA": 0.0,
+          "hpB": 0.5
+        },
+        {
+          "win": 0.0,
+          "secs": 12.0,
+          "hpA": 0.0,
+          "hpB": 0.857
+        },
+        {
+          "win": 0.0,
+          "secs": 10.0,
+          "hpA": 0.0,
+          "hpB": 0.821
+        },
+        {
+          "win": 0.0,
+          "secs": 11.0,
+          "hpA": 0.0,
+          "hpB": 0.821
+        },
+        {
+          "win": 0.0,
+          "secs": 10.0,
+          "hpA": 0.0,
+          "hpB": 1.0
+        }
+      ],
+      "predicted_server": 0.6515,
+      "predicted_v1": 0.4945,
+      "predicted": 0.98,
+      "sA": 154.9,
+      "sB": 92.8,
+      "err": 98.0
+    },
+    {
+      "i": 25,
+      "set": "validation",
+      "a": "npc:bandit*2",
+      "b": "tensura:direwolf*1",
+      "n": 20,
+      "want": 20,
+      "wins_a": 18,
+      "wins_b": 2,
+      "draws": 0,
+      "observed": 0.9,
+      "sa": [
+        {
+          "key": "bandit",
+          "hp": 24.0,
+          "atk": 10.0,
+          "arm": 2.0,
+          "ep": 1000.0,
+          "role": "infantry",
+          "cp": 156.0
+        },
+        {
+          "key": "bandit",
+          "hp": 24.0,
+          "atk": 10.0,
+          "arm": 2.0,
+          "ep": 1000.0,
+          "role": "infantry",
+          "cp": 156.0
+        }
+      ],
+      "sb": [
+        {
+          "key": "tensura:direwolf",
+          "hp": 35.0,
+          "atk": 6.0,
+          "arm": 0.0,
+          "ep": 4274.0,
+          "role": "beast",
+          "cp": 219.0
+        }
+      ],
+      "state": "done",
+      "fights": [
+        {
+          "win": 0.0,
+          "secs": 6.0,
+          "hpA": 0.0,
+          "hpB": 0.4
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.141,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 7.0,
+          "hpA": 0.264,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.141,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 3.0,
+          "hpA": 0.723,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 4.0,
+          "hpA": 0.5,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 7.0,
+          "hpA": 0.141,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.419,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.387,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 7.0,
+          "hpA": 0.0,
+          "hpB": 0.229
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.5,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.264,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 4.0,
+          "hpA": 0.61,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 4.0,
+          "hpA": 0.55,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.387,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 7.0,
+          "hpA": 0.11,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 7.0,
+          "hpA": 0.141,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.5,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 7.0,
+          "hpA": 0.264,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.5,
+          "hpB": 0.0
+        }
+      ],
+      "predicted_server": 0.5291,
+      "predicted_v1": 0.707,
+      "predicted": 0.98,
+      "sA": 219.1,
+      "sB": 119.7,
+      "err": 8.0
+    },
+    {
+      "i": 26,
+      "set": "validation",
+      "a": "tensura:lizardman*1",
+      "b": "tensura:goblin*4",
+      "n": 20,
+      "want": 20,
+      "wins_a": 20,
+      "wins_b": 0,
+      "draws": 0,
+      "observed": 1.0,
+      "sa": [
+        {
+          "key": "tensura:lizardman",
+          "hp": 24.0,
+          "atk": 2.0,
+          "arm": 6.0,
+          "ep": 6800.2,
+          "role": "infantry",
+          "cp": 122.0
+        }
+      ],
+      "sb": [
+        {
+          "key": "tensura:goblin",
+          "hp": 12.0,
+          "atk": 1.0,
+          "arm": 0.0,
+          "ep": 739.8,
+          "role": "infantry",
+          "cp": 32.0
+        },
+        {
+          "key": "tensura:goblin",
+          "hp": 12.0,
+          "atk": 1.0,
+          "arm": 0.0,
+          "ep": 739.8,
+          "role": "infantry",
+          "cp": 32.0
+        },
+        {
+          "key": "tensura:goblin",
+          "hp": 12.0,
+          "atk": 1.0,
+          "arm": 0.0,
+          "ep": 739.8,
+          "role": "infantry",
+          "cp": 32.0
+        },
+        {
+          "key": "tensura:goblin",
+          "hp": 12.0,
+          "atk": 1.0,
+          "arm": 0.0,
+          "ep": 739.8,
+          "role": "infantry",
+          "cp": 32.0
+        }
+      ],
+      "state": "done",
+      "fights": [
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.488,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.423,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.456,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.553,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.488,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.488,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 18.0,
+          "hpA": 0.456,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.553,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 18.0,
+          "hpA": 0.456,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.521,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.488,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.423,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.488,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.521,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.521,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.423,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.423,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.521,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.521,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 18.0,
+          "hpA": 0.391,
+          "hpB": 0.0
+        }
+      ],
+      "predicted_server": 0.7494,
+      "predicted_v1": 0.4306,
+      "predicted": 0.98,
+      "sA": 76.3,
+      "sB": 60.3,
+      "err": 2.0
+    },
+    {
+      "i": 27,
+      "set": "validation",
+      "a": "tensura:knight_spider*1",
+      "b": "tensura:direwolf*8",
+      "n": 20,
+      "want": 20,
+      "wins_a": 15,
+      "wins_b": 4,
+      "draws": 1,
+      "observed": 0.775,
+      "sa": [
+        {
+          "key": "tensura:knight_spider",
+          "hp": 90.0,
+          "atk": 22.0,
+          "arm": 8.0,
+          "ep": 10178.6,
+          "role": "beast",
+          "cp": 956.0
+        }
+      ],
+      "sb": [
+        {
+          "key": "tensura:direwolf",
+          "hp": 35.0,
+          "atk": 6.0,
+          "arm": 0.0,
+          "ep": 4274.0,
+          "role": "beast",
+          "cp": 219.0
+        },
+        {
+          "key": "tensura:direwolf",
+          "hp": 35.0,
+          "atk": 6.0,
+          "arm": 0.0,
+          "ep": 4274.0,
+          "role": "beast",
+          "cp": 219.0
+        },
+        {
+          "key": "tensura:direwolf",
+          "hp": 35.0,
+          "atk": 6.0,
+          "arm": 0.0,
+          "ep": 4274.0,
+          "role": "beast",
+          "cp": 219.0
+        },
+        {
+          "key": "tensura:direwolf",
+          "hp": 35.0,
+          "atk": 6.0,
+          "arm": 0.0,
+          "ep": 4274.0,
+          "role": "beast",
+          "cp": 219.0
+        },
+        {
+          "key": "tensura:direwolf",
+          "hp": 35.0,
+          "atk": 6.0,
+          "arm": 0.0,
+          "ep": 4274.0,
+          "role": "beast",
+          "cp": 219.0
+        },
+        {
+          "key": "tensura:direwolf",
+          "hp": 35.0,
+          "atk": 6.0,
+          "arm": 0.0,
+          "ep": 4274.0,
+          "role": "beast",
+          "cp": 219.0
+        },
+        {
+          "key": "tensura:direwolf",
+          "hp": 35.0,
+          "atk": 6.0,
+          "arm": 0.0,
+          "ep": 4274.0,
+          "role": "beast",
+          "cp": 219.0
+        },
+        {
+          "key": "tensura:direwolf",
+          "hp": 35.0,
+          "atk": 6.0,
+          "arm": 0.0,
+          "ep": 4274.0,
+          "role": "beast",
+          "cp": 219.0
+        }
+      ],
+      "state": "done",
+      "fights": [
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.946,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 14.0,
+          "hpA": 0.674,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 22.0,
+          "hpA": 0.0,
+          "hpB": 0.925
+        },
+        {
+          "win": 1.0,
+          "secs": 14.0,
+          "hpA": 0.712,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 26.0,
+          "hpA": 0.0,
+          "hpB": 0.052
+        },
+        {
+          "win": 0.0,
+          "secs": 17.0,
+          "hpA": 0.0,
+          "hpB": 0.925
+        },
+        {
+          "win": 1.0,
+          "secs": 25.0,
+          "hpA": 0.157,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 16.0,
+          "hpA": 0.41,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 1.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.5,
+          "secs": 23.0,
+          "hpA": 0.0,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.352,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.799,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 9.0,
+          "hpA": 0.823,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 14.0,
+          "hpA": 0.797,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 7.0,
+          "hpA": 0.997,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 6.0,
+          "hpA": 0.891,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 5.0,
+          "hpA": 0.999,
+          "hpB": 0.0
+        },
+        {
+          "win": 0.0,
+          "secs": 16.0,
+          "hpA": 0.0,
+          "hpB": 0.75
+        },
+        {
+          "win": 1.0,
+          "secs": 15.0,
+          "hpA": 0.514,
+          "hpB": 0.0
+        },
+        {
+          "win": 1.0,
+          "secs": 17.0,
+          "hpA": 0.694,
+          "hpB": 0.0
+        }
+      ],
+      "predicted_server": 0.5722,
+      "predicted_v1": 0.1646,
+      "predicted": 0.98,
+      "sA": 387.1,
+      "sB": 305.4,
+      "err": 20.5
     }
   ],
-  "note": "Partial run (26/11/2026, local own-world server): 19 of 20 matchups (the 55-minute limit stopped before #20), 10 fights each instead of 30 (a live fight takes 10-60 s here, about 25 s on average). NOT within target: MAE 35.6 points (max 69.6); the best grid refit still has MAE 22.6 (max 68.2), so battle.toml was NOT changed. What the spars show: live outcomes are almost deterministic (16 of 19 matchups went 10-0 or 0-10 or 9-1), and one stronger unit beats a crowd of weaker ones far more often than the square law predicts (1 orc beats 3 goblins 10/10 at p 35%; 1 direwolf beats 8 goblins 10/10 at p 30%; 1 knight spider beats 10 orcs 10/10 at p 52%). The refit pushes COH to 0 and p_exp to 4, i.e. numbers do not help in a Minecraft melee where only a few attackers reach one target and armour/attack thresholds decide. Fixing this is a formula change (e.g. a crowd penalty instead of COH, an attack-vs-armour term), not a knob change: an owner/design decision for the Wave 7 rerun. Lizardman live armour is 6 (the [samples] fallback says 0).",
-  "knobs_changed": false
+  "note": "Formula v2 full run (26-27/11/2026, local own-world server): 20 fit matchups x 30 fights + 7 validation matchups x 20 = 740 live spars, all at noon (Tensura orcs do not fight at night) with the spar harness alternating ends, spawn order and targeting order every fight (before that the side summoned first won every even fight: 3 goblins vs 3 went 30-0; the 190-fight partial run of GD-B5 had both biases and is superseded). Knobs chosen on the fit set only (grid in tools/calibrate_cp.py): crowd_extra 0, p_exp 32, aura_exp 0.05, beast rate 0.6, p 0.02-0.98. Fit MAE 3.1 (max 17.3: 2 direwolves beat 4 lizardmen 30-0 at p 83%), leave-one-out 3.1 / 17.3. Validation (never used for knobs) MAE 22.1, max 98: one Easy NPC bandit lost 20 of 20 to two orcs, mostly without landing a blow (it beat a direwolf in pairs 18-2: the Easy NPC AI does not take orcs on; not a formula error but a live behaviour to check before bandit camps meet subordinates in Wave 6); without that row validation MAE 9.5, max 22.3 (6 orcs vs 2 direwolves: 1 of 20 at p 25%; 1 knight spider vs 8 direwolves: 78% at p 98%). Target (MAE <= 8, worst <= 15) met on the fit set's mean, not on its worst or on the validation set. v1 on the same fights: fit MAE 39.4, validation 47.9. One fight of matchup 23 is a 0.5 draw logged with 38,489 s (a stale fight clock after a script reload; 1 of 740)."
 }

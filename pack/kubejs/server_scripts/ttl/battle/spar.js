@@ -2,11 +2,13 @@
 // Calibration spars (GD-B5, world/build/GRAND_DESIGN.md §3.8; data design/data/battle.toml [spar]; driven by
 // tools/calibrate_cp.py over RCON). `/ttl battle spar <A> <B> <n>` (ops) runs n real fights with AI on in the closed probe
 // cell (the glass-walled Wave 0 platform at [spar] cell, open sea, off the continent: `ttl probe setup` first, with
-// TtlBotProbe online): side A spawns gap/2 north of the centre, side B gap/2 south; every 10 ticks a unit without a
+// TtlBotProbe online): one side spawns gap/2 north of the centre, the other gap/2 south (the ends, the spawn order and the
+// targeting order swap every fight; every unit turned to face the centre); every 10 ticks a unit without a
 // living target is set on the nearest unit of the other side (mobs of one faction do not fight on their own). A fight ends
 // when one side has no unit left (a win) or after max_seconds (a draw, scored 0.5). Every fight writes a row into
 // ttl.battle.calib with the predicted p (the same sheets and formula as the auto resolver: ground 1, supplies paid) and the
-// result; the dojo (subs/dojo.js) writes its bouts there too.
+// result; the dojo (subs/dojo.js) writes its bouts there too. Fight by day: Tensura's orcs do not fight at night (probed
+// 26/11/2026), so tools/calibrate_cp.py holds the time at noon for a calibration run; a spar at night measures sleepers.
 // A side is a [[force]] id or an inline list "tensura:orc*2+tensura:goblin*3" (npc:<archetype>*n for an Easy NPC enemy).
 // API: TtlSpar.start(server, a, b, n, opts) -> {ok, why, id} · status(server) · stop(server) · calib(server) · addCalib(server, row)
 // Server persistentData: ttl.battle.spar (JSON session {id, a, b, n, i, wins {a, b, draw}, p, sa, sb, state, t0, fight {t0}, setup}),
@@ -81,11 +83,11 @@ const TtlSpar = {
     })
   },
 
+  // The auto resolver's own numbers (formula v2: ground 1, supplies paid) over the frozen sheets.
   predict(sa, sb) {
     var cfg = TtlBattle.cfg()
-    var A = TtlBattleFormula.strength(sa.map(s => s.cp), { ground: 1, supply: 'paid' }, cfg)
-    var B = TtlBattleFormula.strength(sb.map(s => s.cp), { ground: 1, supply: 'paid' }, cfg)
-    return { sA: A, sB: B, p: TtlBattleFormula.chance(A, B, cfg) }
+    var fighters = list => list.map(s => TtlBattleFormula.fighter(TtlBattleFormula.sheet({ hp: s.hp, atk: s.atk, arm: s.arm, ep: s.ep, role: s.role }, cfg)))
+    return TtlBattleFormula.battle(fighters(sa), fighters(sb), { ground: 1, supply: 'paid' }, { ground: 1, supply: 'paid' }, cfg)
   },
 
   // ---- the session ----------------------------------------------------------------------------------------------------
@@ -125,14 +127,17 @@ const TtlSpar = {
     TtlCmd.run(server, `execute in ${this.DIM} run kill @e[type=minecraft:experience_orb,x=${c.x - 12},y=${c.y - 3},z=${c.z - 12},dx=24,dy=10,dz=24]`)
   },
 
-  spawnSide(server, units, side) {
+  // north: the side spawns north of the centre (else south); every unit is turned to face the centre (a mob spawns facing
+  // south). tick() alternates the ends and the spawn order every fight (GD-B5 spars of 26/11/2026: three goblins against
+  // three won 30 of 30 for side A, the side always summoned first, before this).
+  spawnSide(server, units, side, north) {
     var c = this.cell()
     var gap = this.k('gap', 8)
     var self = this
     var n = 0
     units.forEach((u, i) => {
       var x = c.x + ((i % 4) - 1.5) * 2 + 0.5
-      var z = c.z + (side === 'a' ? -1 : 1) * (gap / 2 + Math.floor(i / 4) * 2) + 0.5
+      var z = c.z + (north ? -1 : 1) * (gap / 2 + Math.floor(i / 4) * 2) + 0.5
       var tags = [self.TAG, `${self.TAG}.${side}`]
       if (u.npc && typeof TtlEnemies !== 'undefined') {
         var e = TtlEnemies.spawnOne(server, { dim: self.DIM, x: x, y: c.y, z: z }, u.npc, null)
@@ -146,6 +151,7 @@ const TtlSpar = {
         else console.warn(`[ttl] spar: could not summon ${u.type}: ${r.error}`)
       }
     })
+    TtlCmd.run(server, `execute in ${this.DIM} as @e[tag=${this.TAG}.${side}] at @s run tp @s ~ ~ ~ facing ${c.x + 0.5} ${c.y} ${c.z + 0.5}`)
     return n
   },
 
@@ -184,8 +190,18 @@ const TtlSpar = {
     if (!s || s.state !== 'running') return
     if (!s.fight) {
       this.clearCell(server)
-      var na = this.spawnSide(server, s.ua, 'a')
-      var nb = this.spawnSide(server, s.ub, 'b')
+      // The ends AND the spawn order alternate: the side summoned first ticks first, and in an even fight that alone
+      // decided it (three goblins against three: 8 of 8 for whichever side was summoned first, from either end).
+      var aFirst = s.i % 2 === 0
+      var na = 0
+      var nb = 0
+      if (aFirst) {
+        na = this.spawnSide(server, s.ua, 'a', true)
+        nb = this.spawnSide(server, s.ub, 'b', false)
+      } else {
+        nb = this.spawnSide(server, s.ub, 'b', true)
+        na = this.spawnSide(server, s.ua, 'a', false)
+      }
       if (!na || !nb) {
         s.state = 'failed'
         s.why = 'the sides could not be summoned'
@@ -206,7 +222,7 @@ const TtlSpar = {
     else if (secs >= this.k('max_seconds', 60)) res = 'draw'
     if (res) {
       var row = { src: s.src, a: s.a, b: s.b, p: Math.round(s.p * 10000) / 10000, win: res === 'a' ? 1 : res === 'b' ? 0 : 0.5, secs: Math.round(secs),
-        hpA: this.hpShare(sides.a, s.sa), hpB: this.hpShare(sides.b, s.sb), at: Date.now() }
+        hpA: this.hpShare(sides.a, s.sa), hpB: this.hpShare(sides.b, s.sb), first: s.i % 2 === 0 ? 'a' : 'b', at: Date.now() }
       this.addCalib(server, row)
       s.wins[res === 'a' ? 'a' : res === 'b' ? 'b' : 'draw']++
       s.i++
@@ -235,8 +251,13 @@ const TtlSpar = {
         // an entity that takes no target
       }
     })
-    aim(sides.a, sides.b)
-    aim(sides.b, sides.a)
+    if (s.i % 2 === 0) {
+      aim(sides.a, sides.b)
+      aim(sides.b, sides.a)
+    } else {
+      aim(sides.b, sides.a)
+      aim(sides.a, sides.b)
+    }
   },
 
   finish(server, s) {

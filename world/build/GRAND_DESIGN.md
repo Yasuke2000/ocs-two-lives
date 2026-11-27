@@ -236,50 +236,59 @@ It is refreshed at enlist, at every stow, after a fight and when gear changes.
 
 ### 3.2 The unit sheet and CP
 
-Effective values (the same modifiers sit on the live entity as `add_multiplied_total` attribute modifiers):
+Effective values (the same modifiers sit on the live entity as `add_multiplied_total` attribute modifiers). **Formula v2
+(26/11/2026)**, calibrated against 740 live spars (§3.8); v1 (the square-law sum below) predicted them with a mean error of
+39 points.
 
 ```
 hp_eff  = sheet.hp  × (1 + 0.04 × (lvl − 1))                              modifier ttl:sub_level on max_health
 atk_eff = sheet.atk × (1 + 0.04 × (lvl − 1)) × (0.80 + 0.004 × loy) × stance.atk     ttl:sub_level, ttl:sub_morale, ttl:sub_stance
 arm_eff = sheet.arm + stance.arm                                           ttl:sub_stance on armor
-EHP  = hp_now_eff / (1 − 0.04 × min(arm_eff, 20))                          vanilla armour, toughness ignored
-DPS  = atk_eff × rate(role)                                                infantry 1.0 · cavalry 1.0 · ranged 0.8 · beast 1.1
-AURA = clamp((ep / 1000) ^ 0.25, 0.8, 4.0)                                 Tensura EP: what skills and evolution add
+cut(arm, dmg) = clamp(arm − dmg / 2, arm / 5, 20) × 0.04                  vanilla armour (toughness 0): weak blows lose more
+EHP  = hp_now_eff / (1 − cut(arm_eff, 4))                                 armour against a reference blow of 4
+DPS  = atk_eff × rate(role)                                                infantry 1.0 · cavalry 1.0 · ranged 0.8 · beast 0.6
+AURA = clamp((ep / 1000) ^ 0.05, 0.8, 4.0)                                 Tensura EP beyond what it already put into the attributes
 CP   = round(10 × sqrt(EHP × DPS) × AURA)
 ```
 
-Why this shape: `sqrt(EHP × DPS)` is the per-unit strength under Lanchester's square law (INSPIRATION §3.1), so two units
-that trade evenly in a duel have equal CP. EP enters as a fourth root: 85× the EP is 3× the strength, which keeps Endow
-(×9 EP [jar]) from running away. INSPIRATION §3.2 proposed rating → attributes; this design goes attributes → rating,
-because Tensura already changes attributes on naming, evolution and gear, and one direction cannot drift. Its guessed
-numbers are not used; every constant above is a knob in `battle.toml [cp]`.
+Why this shape: `sqrt(EHP × DPS)` is a unit's duel strength, so two units that trade evenly in a duel have equal CP.
+INSPIRATION §3.2 proposed rating → attributes; this design goes attributes → rating, because Tensura already changes
+attributes on naming, evolution and gear, and one direction cannot drift. Its guessed numbers are not used; every constant
+above is a knob in `battle.toml [cp]`. What the spars changed (v2): armour is the real vanilla rule, so it depends on the
+blow (probed live: a lizardman's 6 armour takes 22% of a 1-damage blow, 12% of a 6, 5% of a 10); beasts (direwolf, knight
+spider) land fewer of their blows than their attack attribute says (rate 0.6: they swing every 10-30 ticks, goblins, orcs and
+lizardmen every 5); and EP counts little on top of the attributes (0.05, was 0.25), because Tensura itself turns EP into hp,
+attack and armour (`attribute_config`: per 10,000 EP). AURA stays a root with a cap, so Endow (×9 EP [jar]) cannot run away.
 
-**Rating letters** (the Free Guild's danger ranks; letters as in GUILD_DESIGN [code], the class names **(memory)**):
+**Rating letters** (the Free Guild's danger ranks; letters as in GUILD_DESIGN [code], the class names **(memory)**). The
+upper bounds were rescaled with v2 (26/11/2026) so every canonical type keeps its rank:
 
-| CP | < 40 | < 80 | < 150 | < 300 | < 600 | < 1,200 | < 2,400 | ≥ 2,400 |
+| CP | < 40 | < 75 | < 110 | < 200 | < 400 | < 800 | < 1,600 | ≥ 1,600 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Rank | F | E | D | C | B | A | Special A | S (boss only in this era) |
 
 ### 3.3 Worked sheets
 
 Base attributes and EP ranges are [jar]; EP is the midpoint. Rows marked *illustrative* use assumed gear and evolved
-values: the runtime reads the real entity. These rows are the golden vectors of `tests/battle_formula.js`.
+values: the runtime reads the real entity. These rows are the golden vectors of `tests/battle_formula.js` (formula v2,
+26/11/2026; the lizardman's armour 6 is its scales, read live).
 
 | Unit | hp | atk | arm | EP | lvl / loy | EHP | DPS | AURA | **CP** | Rank |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Goblin, wild | 12 | 1 | 0 | 700 | 1 / 50 | 12.0 | 1.0 | 0.915 | **32** | F |
-| Orc, wild | 28 | 1.5 | 0 | 2,000 | 1 / 50 | 28.0 | 1.5 | 1.189 | **77** | E |
-| Lizardman, wild | 24 | 2 | 0 | 6,500 | 1 / 50 | 24.0 | 2.0 | 1.597 | **111** | D |
-| Direwolf, wild | 35 | 6 | 0 | 3,950 | 1 / 50 | 35.0 | 6.6 | 1.410 | **214** | C |
-| Bandit (`enemies.toml`: 24 hp, 2 + iron axe 8, armour 2; `default_ep` 1,000) | 24 | 10 | 2 | 1,000 | — | 26.1 | 10.0 | 1.000 | **162** | C |
-| "Gobta": named hobgoblin, iron sword, iron chest and legs, Evolve naming (EP 700 × 2.5) *illustrative* | 20 | 7 | 11 | 1,750 | 3 / 60 | 38.6 | 7.86 | 1.150 | **200** | C |
-| "Ranga": named direwolf, Evolve naming *illustrative* | 45 | 8 | 0 | 9,875 | 2 / 80 | 46.8 | 10.25 | 1.773 | **388** | B |
-| Falmuth knight | 50 | 10 | 20 | 2,650 | — | 250.0 | 10.0 | 1.276 | **638** | A |
-| Knight spider | 90 | 22 | 8 | 10,000 | — | 132.4 | 24.2 | 1.778 | **1,006** | A |
-| Orc Lord (boss: reference only, never auto-resolved) | 200 | 30 | 0 | 85,000 | — | 200.0 | 30.0 | 3.036 | **2,352** | Special A |
+| Goblin, wild | 12 | 1 | 0 | 700 | 1 / 50 | 12.0 | 1.0 | 0.982 | **34** | F |
+| Orc, wild | 28 | 1.5 | 0 | 2,000 | 1 / 50 | 28.0 | 1.5 | 1.035 | **67** | E |
+| Lizardman, wild | 24 | 2 | 6 | 6,500 | 1 / 50 | 28.6 | 2.0 | 1.098 | **83** | D |
+| Direwolf, wild | 35 | 6 | 0 | 3,950 | 1 / 50 | 35.0 | 3.6 | 1.071 | **120** | C |
+| Bandit (`enemies.toml`: 24 hp, 2 + iron axe 8, armour 2; `default_ep` 1,000) | 24 | 10 | 2 | 1,000 | — | 24.4 | 10.0 | 1.000 | **156** | C |
+| "Gobta": named hobgoblin, iron sword, iron chest and legs, Evolve naming (EP 700 × 2.5) *illustrative* | 20 | 7 | 11 | 1,750 | 3 / 60 | 33.8 | 7.86 | 1.028 | **168** | C |
+| "Ranga": named direwolf, Evolve naming *illustrative* | 45 | 8 | 0 | 9,875 | 2 / 80 | 46.8 | 5.59 | 1.121 | **181** | C |
+| Falmuth knight | 50 | 10 | 20 | 2,650 | — | 178.6 | 10.0 | 1.050 | **444** | A |
+| Knight spider | 90 | 22 | 8 | 10,000 | — | 118.4 | 13.2 | 1.122 | **444** | A |
+| Orc Lord (boss: reference only, never auto-resolved) | 200 | 30 | 0 | 85,000 | — | 200.0 | 30.0 | 1.249 | **967** | Special A |
 
-Gobta's row in full: level 3 → hp 20 × 1.08 = 21.6, atk 7 × 1.08 × (0.80 + 0.24) = 7.862; EHP = 21.6 / (1 − 0.44) = 38.57;
-`sqrt(38.57 × 7.862) = 17.41`; × 1.150 × 10 = **200**.
+Gobta's row in full: level 3 → hp 20 × 1.08 = 21.6, atk 7 × 1.08 × (0.80 + 0.24) = 7.862; cut(11, 4) = (11 − 2) × 0.04 =
+0.36, EHP = 21.6 / 0.64 = 33.75; `sqrt(33.75 × 7.862) = 16.29`; × 1.028 × 10 = **168**. (v1 had 200: the flat 4% a point
+of armour counted his 11 armour as 44% against every blow.)
 
 ### 3.4 Live mode (real entities)
 
@@ -368,17 +377,28 @@ first time a kind is needed, 5 are summoned in the forceloaded test cell, read a
 version, so an update resamples. Easy NPC enemies have no EP and use `[cp] default_ep = 1000`.
 
 ```
-S     = ΣCP × COH × LEAD × GROUND × SUPPLY
-COH   = 1 + 0.05 × min(n − 1, 6)                     numbers help, capped at +30%
+blow(i→j) = atk_eff_i × rate_i × AURA_i × (1 − cut(arm_j, atk_eff_i))   one unit's damage per swing window on one target
+HP_A  = Σ hp_now_eff × AURA                                     the side's bodies
+D_A   = A's damage per window on B: e = min(nA, nB) of B's units are engaged; A's units (strongest blow first) are dealt
+        over them round-robin; per target the best blow counts in full, every further attacker adds 0 × its blow
+        (crowd_extra); each blow is taken against B's units weighted by their share of B's hp
+S_A   = 10 × sqrt(HP_A × D_A) × LEAD × GROUND × SUPPLY          against THIS enemy; a lone unarmoured unit has S = CP
 LEAD  = 1.10 with a General in the force or a player leading, else 1.00
 GROUND= the force's `ground`; a garrison gets 1.10, +0.10 with a Guard post, +0.20 with Walls and gate
 SUPPLY= 1.00 when supplies were paid (2 bronze × units × hours, a sink), 0.80 when not, 0.90 after a combat logout
-p_A   = clamp(S_A² / (S_A² + S_B²), 0.05, 0.95)
+p_A   = clamp(S_A^32 / (S_A^32 + S_B^32), 0.02, 0.98)
 win   = u1 < p_A                                      u1, u2, u3.. from seed = hash(battle id, ttl.battle.salt)
 q     = S_loser / S_winner
 L_win = clamp(0.30 × q², 0.03, 0.60) × (0.85 + 0.30 × u2)       share of the winner's total hp lost
 L_los = clamp(0.80 − 0.30 × q, 0.45, 0.80)                       share of the loser's total hp lost
 ```
+
+Why this shape (formula v2, 26/11/2026; v1 was `S = ΣCP × COH` with `COH = 1 + 0.05 × min(n − 1, 6)` and `p = S²` share):
+Tensura's melee mobs swing every 5-10 ticks and a target is immune for 10 ticks after a hit (vanilla i-frames), so one
+attacker already lands nearly every blow a target can take. Three goblins on one orc deal what one goblin deals; a crowd adds
+bodies (HP), and engages more targets only if the enemy has them. Live, one orc beat three goblins 30 of 30 (v1 said 62%),
+one direwolf beat eight goblins 30 of 30 (v1: 60%), three goblins against three went 15-15. Fights are close to
+deterministic, hence the steep curve: 5% more S is 83%, 10% more is 95%. The clamp keeps 2% for the underdog.
 
 Lost hp is handed out in stance order (Line and Guard: highest armour first; Wedge: highest attack first). A unit at 0
 is **downed** and rolls the fate table. Enemy losses change the same world state a live fight would: a camp's `stock`
@@ -388,16 +408,21 @@ logged in `ttl.battle.log` (ring of 200: forces, S, p, the draws, losses) and re
 **Preview** (before any commit): the win chance in %, the expected downed count as a range from `u2` = 0 and 1, the
 supply cost and the fate context ("may die" in red for dangerous). Closed form, no sampling.
 
-**Example 1: a patrol against a bandit camp.** Three "Gobtas" (200 each) and "Ranga" (388): ΣCP 988, COH 1.15 →
-S_A = 1,136. Camp: 5 × 162 = 810, COH 1.20, ground 1.10 → S_B = 1,069. `p = 1,136² / (1,136² + 1,069²)` = **53%**.
-With a General leading: S_A = 1,250 → **58%**. Without supplies: S_A = 909 → **42%**.
-A win at 53%: q = 0.941, L_win = 0.266 (u2 = 0.5) of 111.6 hp = 29.6: the first Gobta (21.6) is downed → injured 24 h,
-the second keeps 13.6. L_los = 0.518 → the camp loses 3 of 5 (`stock −3`) and is routed for 12 h. Preview shown: "53% ·
-0 to 1 down · 16 bronze supplies · normal".
+**Example 1: a patrol against a bandit camp** (formula v2). Three veteran "Gobtas" (Gobta's sheet with a steel sword,
+attack 10: CP 200 each) and "Ranga" (181) against a camp of 5 bandits (ground 1.10). The patrol's four blows land on four of
+the five bandits (armour 2 takes 1.6% of a Gobta's 11.2 and of Ranga's 9.3): D_A = 40.27, HP_A = 3 × 21.6 × 1.028 + 46.8 ×
+1.121 = 119.1 → S_A = 693. The bandits' 10-damage axes lose 24% to a Gobta's armour 11 and nothing to Ranga: D_B = 34.43 over
+HP_B = 120 → S_B = 643 × 1.10 = 707. `p = 693^32 / (693^32 + 707^32)` = **34%**. With a General leading: S_A = 762 →
+**92%**. Without supplies: S_A = 554 → **2%**.
+A win at 34%: q = 1.021, L_win = 0.313 (u2 = 0.5) of 111.6 hp = 34.9: the first Gobta (21.6) is downed → injured 24 h, the
+second keeps 8.3. L_los = 0.494 → the camp loses 2 of 5 (`stock −2`) and is routed for 12 h. Preview shown: "34% · 1 to 1
+down · 16 bronze supplies · normal".
 
-**Example 2: a garrison against an orc band, nobody home.** Garrison of two Gobtas with a Guard post: 400 × 1.05 ×
-1.20 = 504. Orc band: 6 × 77 = 462 × 1.25 = 578. p = **43%**. Decided rule: settlement raids only happen while a member is
-online (ECONOMY §9 #18), so this only resolves in auto when the online member stays more than 64 blocks away after the horn.
+**Example 2: a garrison against an orc band, nobody home.** Garrison of two Gobtas with clubs (attack 3, armour 6: CP 96)
+with a Guard post: S 175.5 × 1.20 = 211. Orc band: 6 orcs, whose 1.5-damage blows lose 21% to armour 6: S 207. p = **65%**.
+The same two in Gobta's iron armour (11) are untouchable for orcs (41% of every blow lost): **98%**. Decided rule:
+settlement raids only happen while a member is online (ECONOMY §9 #18), so this only resolves in auto when the online
+member stays more than 64 blocks away after the horn.
 
 **Example 3: expeditions that are not fights** use a check on the same record:
 `p = clamp(0.50 + 0.06 × (lvl − job.lvl) + 0.10 × office_match + 0.05 × (loy − 50) / 50, 0.05, 0.95)`.
@@ -408,15 +433,17 @@ A level 4 Envoy-office holder with loyalty 70 on a level 3 envoy job: 0.50 + 0.0
 | Situation | Mode | Detail |
 | --- | --- | --- |
 | A member of the side is within 64 blocks when the fight starts | **live** | The enemy force spawns from its `[[force]]`; up to 6 garrison units are roused at their posts; the rest are the **reserve** and step in one by one as live units go down |
-| A member is online but farther away | **horn** | "The horn sounds at Ironhold: an orc band (578) against your garrison (504), 43%. Arrive within 3 minutes to fight in person." Arrive → live; else → auto |
+| A member is online but farther away | **horn** | "The horn sounds at Ironhold: an orc band (207) against your garrison (211), 65%. Arrive within 3 minutes to fight in person." Arrive → live; else → auto |
 | No member online | **auto**, or nothing | Raids do not start (decided). Patrols, expeditions and escorts resolve in auto on their timer |
 | The owner is online in the region of their own patrol or escort | **live encounter** | The job's force spawns near the owner once ("your patrol has found the camp"), the outcome replaces the roll (INSPIRATION O2) |
 | All members leave or log out during a live fight | **convert** | Current hp of every loaded unit on both sides is written back (`hpNow`), enemies despawn, the rest resolves in auto with SUPPLY 0.90 |
 | War banner (SO-W2) in war hours | **live** if both sides have a member within 64 blocks; a side without one is represented by its banner garrison, roused when an enemy enters 48 blocks | §6 G5 for the fully-offline defender |
 
-**Conversion example.** Three orcs are left at 28, 14 and 9 hp: CP 77 + 54 + 44 = 175, COH 1.10 → 193. The owner logs out
-with Gobta at 9 of 21.6 hp (CP 129) and two fresh Gobtas (400): 529 × 1.10 × 0.90 = 524. p = **88%**. Logging out never
-improves the odds: the hp carries over and SUPPLY drops.
+**Conversion example** (formula v2, the `battle_hybrid` test). Seven Gobtas with great swords (attack 12: CP 219) hold a
+post (ground 1.10, S 699) against two knight spiders (CP 444 each, S 739): **14%**. Live, one Gobta is cut to 9 hp (CP 142)
+and one spider to 30 hp (CP 256); the owner logs out: S 608 × 1.10 × 0.90 = 602 against 603 → p = **49%**. Logging out
+never improves the odds by itself: the hp carries over and SUPPLY drops; what changed here is the spider the garrison had
+already cut down.
 
 ### 3.7 Anti-exploit rules
 
@@ -429,7 +456,7 @@ improves the odds: the hp carries over and SUPPLY drops.
 | X5 | Swapping gear after the preview | The sheet is frozen at dispatch; gear is inside the stowed NBT | `battle.rcon` |
 | X6 | A pocket army dropped on a player | Rouse refused within 48 blocks of a non-allied player outside war hours, in foreign claims and in domains; retinue cap 4 | `subs.rcon` |
 | X7 | Trading or selling subordinates | The permanent owner never changes; `/tensura edit owner` is op-only; release frees the slot after 24 h | — |
-| X8 | Endow stacking | AURA is a fourth root with a cap of 4.0; name slots; Tensura's own magicule loss on Endow (50% chance) [jar] | formula vectors |
+| X8 | Endow stacking | AURA is a 20th root (v2: Tensura already turns EP into attributes) with a cap of 4.0; name slots; Tensura's own magicule loss on Endow (50% chance) [jar] | formula vectors |
 | X9 | AFK training | Training xp per day, yard slots, level cap 5 without the rite; no xp from spawner mobs (the legion's `fromSpawner` check [code]) | `dojo.rcon` |
 | X10 | Griefing a town with Aggressive pets | Aggressive becomes Protect in domains and safe squares; `ttl.npc` cannot be targeted | `subs_orders.rcon` |
 | X11 | Killing another player's subordinates | Player damage is cancelled unless PvP is allowed between the owners | `subs_downed.rcon` |
@@ -440,11 +467,23 @@ improves the odds: the hp carries over and SUPPLY drops.
 ### 3.8 Calibration: making "same numbers" true
 
 `/ttl battle spar <forceA> <forceB> <n>` (ops) runs n real fights with AI on in a closed, forceloaded test cell off the
-continent and logs the winner. `tools/calibrate_cp.py` drives 20 matchups × 30 fights over rcon on the local server,
-compares the win rate with `p`, writes `world/build/receipts/cp_calibration.json` and proposes new values for
-`aura_exp`, the role rates, COH and the exponent in `p`. Target: mean absolute error ≤ 8 points; no matchup off by more
-than 15. Re-run after any Tensura update (the sample cache `ver` changes) and at Wave 7. Player sparring in the Dojo
-(T4) keeps feeding `ttl.battle.calib` from real play.
+continent and logs the winner. The ends, the spawn order and the targeting order alternate every fight (the side summoned
+first ticks first, and in an even fight that alone decided it: three goblins against three went 30-0 before the fix).
+`tools/calibrate_cp.py` holds the time at noon (Tensura's orcs do not fight at night), drives 20 FIT matchups × 30 fights and
+7 VALIDATION matchups × 20 over rcon on the local server, compares the win rates with `p`, writes
+`world/build/receipts/cp_calibration.json` and refits the v2 knobs (`crowd_extra`, `p_exp`, `aura_exp`, the beast rate,
+`p_min`/`p_max`) on the fit set only, with the leave-one-out error and the validation error beside it. Target: mean
+absolute error ≤ 8 points; no matchup off by more than 15. Re-run after any Tensura update (the sample cache `ver` changes)
+and at Wave 7. Player sparring in the Dojo (T4) keeps feeding `ttl.battle.calib` from real play.
+
+**Result, formula v2 (26-27/11/2026, 740 fights).** Fit: mean error **3.1** points, worst 17.3 (two direwolves beat four
+lizardmen 30-0 where v2 says 83%; one beats two 24-6, as v2 says); leave-one-out 3.1 / 17.3. Validation, never used for the
+knobs: mean **22.1**, worst 98: one Easy NPC bandit lost 20 of 20 to two orcs, mostly without landing a blow, though two
+bandits beat a direwolf 18-2 (the Easy NPC AI does not take orcs on: a live behaviour to check before bandit camps meet
+subordinates, not a number the formula can fix); without that row 9.5, worst 22.3 (six orcs against two direwolves won 1 of
+20 at 25%; a knight spider against eight direwolves won 78% at 98%). v1 on the same fights: 39.4 (fit) and 47.9
+(validation). The mean target holds on the fit set; the worst-case target does not, and the validation set says the model
+is right about crowds, armour and duels but too sure in big mixed beast fights.
 
 ### 3.9 Data file
 
@@ -576,7 +615,7 @@ Each system: canon basis, mod content reused, the player loop, hooks into the ec
 | | |
 | --- | --- |
 | Canon | Gazel has Rimuru followed (ep. 5 [src]); Milim comes once the Orc Disaster has fallen (ep. 16 [src]); Fuze works for Blumund's intelligence (SOCIETY C14). The Free Guild's danger classes **(memory)** |
-| Rule (ours) | **Might** of a nation = the sum of its 8 highest CP (members seen in 7 days, X13) × COH. Classes: Minor < 1,500 · **Hazard** < 6,000 · **Calamity** ≥ 6,000 (knobs per era). The exact number is intel (SO-I1); the class is posted when it changes (§6 G11) |
+| Rule (ours) | **Might** of a nation = the sum of its 8 highest CP (members seen in 7 days, X13; formula v2 26/11/2026: no numbers bonus). Classes: Minor < 800 · **Hazard** < 3,300 · **Calamity** ≥ 3,300 (knobs per era). The exact number is intel (SO-I1); the class is posted when it changes (§6 G11) |
 | The world reacts | Hazard: Fuze opens a file: intel reports on that nation cost half, the guild posts "observe" jobs near it. Calamity: the Church's mood toward its members is one band worse, tariffs at Blumund and Marris one step worse, an observer from Dwargon visits (an envoy opportunity, SO-M1), and once a week while a member is online a rogue adventurer party (`rogue_adventurer` archetype [code]) challenges the nation's garrison (live, normal context) |
 | Why | A soft brake on snowballing and a reason for the world to talk about a strong nation. No stat is taken away |
 | Hooks | The war declaration line shows both Mights; the weekly gazette lists classes; council motions (SO-P3) may cite the class |

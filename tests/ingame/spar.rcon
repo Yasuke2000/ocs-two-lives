@@ -1,9 +1,10 @@
 # Calibration spars (GD-B5: battle/spar.js, design/data/battle.toml [spar]; tools/calibrate_cp.py drives the full run).
-# One 3-fight matchup in the closed probe cell: one orc (fallback sheet 28 hp, 1.5 attack, EP 2,000: CP 77) against two
-# goblins (12 hp, 1 attack, EP 750: CP 32 each, x1.05 for two = 67): predicted 57%. The fights are real (AI on, every unit set
+# One 3-fight matchup in the closed probe cell: one orc (fallback sheet 28 hp, 1.5 attack, EP 2,000: CP 67) against two
+# goblins (12 hp, 1 attack, EP 750: CP 34 each); formula v2: the orc's S 67 against the pair's 48 (two bodies, one blow at a
+# time on the orc) -> 98%. The fights are real (AI on, every unit set
 # on the nearest enemy); each one logs a row into ttl.battle.calib under the source `test`, which is cleared at the end.
-# Expect in the log: "[ttl] spar: #<n> tensura:orc*1 (S 77) vs tensura:goblin*2 (S 67): 3 fights, predicted p 0.568",
-# "[ttl] spar: #<n> fight 3/3: ...", "[ttl] spar: #<n> done: tensura:orc*1 <w>, tensura:goblin*2 <l>, draws <d> of 3; predicted 57%".
+# Expect in the log: "[ttl] spar: #<n> tensura:orc*1 (S 67) vs tensura:goblin*2 (S 48): 3 fights, predicted p 0.98",
+# "[ttl] spar: #<n> fight 3/3: ...", "[ttl] spar: #<n> done: tensura:orc*1 <w>, tensura:goblin*2 <l>, draws <d> of 3; predicted 98%".
 ttlbot spawn TtlBotProbe
 @sleep 3
 ttl probe setup
@@ -12,7 +13,7 @@ ttl battle test reset
 ttl battle spar stop
 ttl battle spar clear test
 ttl battle spar tensura:orc*1 tensura:goblin*2 3 test
-ttl battle spar expect last p 57
+ttl battle spar expect last p 98
 ttl battle spar expect last state running
 @until 200 ttl battle spar expect last state done
 ttl battle spar expect last done 3
