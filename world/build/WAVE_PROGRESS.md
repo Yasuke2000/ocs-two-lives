@@ -857,3 +857,69 @@ Environment findings (Wave 6b):
 - Python text-mode writes on Windows turn LF files into CRLF; the touched files were normalised back to LF before the hand-off.
 - A manual `ttl events fire notice_envoy` that is refused (beneath notice) logs an ERROR line from the director ("failed to
   start"): the director only reports a refusal's reason through a thrown start; scheduled tries are filtered by canStart first.
+
+## Wave 7a: depth and proof (27/11/2026)
+
+Environment: as Wave 6b (own world, RCON 25576; changed files copied one by one into `server/` and local.sh's baseline `pack/`,
+then `/reload`; `tools/local.sh sync`, `restart`, `up`/`down` not used). Test cell: the Wave 0 probe platform. Out of scope (owner /
+coordinator): the GD-B5 calibration rerun (Wave 7b), SO-I4 covert (deferred).
+
+**No restart needed and no new startup registration**: every Wave 7a file is a server script, data, a doc, a test, two civic
+blueprints and their generated structures (`pack/kubejs/data/ttl/structure/civic/library_tempest.nbt`, `house_tempest_3.nbt`, loaded
+by `/reload`). **Restart pair for the coordinator:** `studies_a` -> restart -> `studies_b` (passes with a `/reload` in between).
+**No world build awaits approval:** nothing was placed in the world; the Library is a register-your-own building type and a template
+a nation builds itself through a construction site.
+
+| Pkg | Status | Files | Test |
+| --- | --- | --- | --- |
+| CL5 studies, petitions, regional food, coach rides | **done** (no resident Easy NPC, no build petitions, no Waystation: see the deviations row in design/decisions.md) | `settle/studies.js` (new: `TtlStudies`, TtlDay timer kind `study`, step `petitions` order 25, TtlSide listener `petition` + a 10 s reconcile poll, regional output, food kinds, coach rides; `/ttl settle study|petition|coach`, ops `study finish|test|expect`, `petition|food|coach test|expect`); +lines `settle/settle.js` (happiness parts `variety`, `petition`; desk buttons Studies, Petitions, Coaches), `settle/workers.js` (regional job output in `work()`, `s.food.kinds`), `settle/defence.js` (study raid warning), `settle/site.js` (template gate, reason `study`; templates list shows the study); data `settle.toml [studies] [studies.families] [[study]] (15) [petitions] [[petition]] (6) [food] [food.region.J/W/D/R/F] [coach]`, building `library`, templates `library_tempest`, `house_tempest_3`, `house_dwarven` gated by `masonry`, 3 tier-1 foods; `blueprints/civic/library_tempest.py`, `house_tempest_3.py` -> `generated/civic.js` + 2 `.nbt`; gen_data `check_studies` | `studies.rcon` ok; `studies_a` -> reload -> `studies_b` ok |
+| GD-Q1 soak and audit | **done** (the §5.1 `notice` and `req` audit parts not built) | `ops/audit.js` (new: `TtlAudit`; `/ttl audit [subs|entities|econ|keys|errors]`, `/ttl audit mark [clear]`); fix `subs/commands.js` (`ttl sub test <player> wipe` discards bodies) | `soak_week.rcon` ok |
+
+How it works: the file headers and design/decisions.md 27/11/2026 (four Wave 7a rows).
+
+**The soak week's audit** (soak_week.rcon, own world 27/11, the mark set after the setup):
+
+| Part | Result |
+| --- | --- |
+| subs | ok: 12 records of 5 souls, 2 awake (cap 40), 2 loaded entities, orphans 0, duplicates 0 |
+| entities | ok: 15 ttl-tagged loaded entities: subordinates 2/40, legion 0/60, enemies 0/24, hybrid units 0/0 (no open fight), envoys 0/2, specialists 0/0; other: ttl.faction 4, ttl.life1 3, ttl.adv 2, ttl.boss 2, ttl.life2 1, ttl.voice_npc 1 |
+| econ | ok: faucets 90 bronze (expedition purses claimed), sinks 436 bronze (study 200, feast 200, expedition supplies 36): 484% (target >= 80%); staff tools left out (none after the mark) |
+| keys | ok: 361 ttl.* keys, 360.9 kB in all; largest ttl.away 61.9 kB, ttl.ops.cmdlog 33.7 kB, ttl.reg.history 30.6 kB, ttl.might 18.7 kB, ttl.rep.log 18.6 kB (limit 256 kB each) |
+| errors | ok: 173 log lines since the mark, 0 [ttl] errors, 0 other KubeJS errors |
+
+Honest limits of that number: a soak week moves little money (the faucets are four expedition purses; the contract pays Dwargo's coffer
+into the treasury, which economy/sinks.js does not count as a faucet; requests are booked as transfers; there is no weekly upkeep or
+wage bill unless the economy week rolls during the run). The live weekly counter on this test server (`ttl audit econ` without a mark)
+says faucets 24,229 vs sinks 3,444,843 this week, but that is test-hook noise (nation charters: 3.16 million). The design's real check
+is a month of play data (ECONOMY §8.1a puts CL5 "after a month of play data").
+
+**What the audit found:** the first soak failed `audit subs` with 5 orphan subordinate bodies (7 loaded ttl.sub entities, 2 awake
+records): bodies left on the probe platform by naming.rcon, riders.rcon, dojo.rcon and the soak's own cleanup. Cause and fix: the
+decisions row "`ttl sub test <player> wipe` leaked bodies". The leftovers were removed by hand.
+
+Environment findings (Wave 7a):
+- A bot that dies on the probe platform leaves a Tombstone grave that blocks `ttl probe setup` ("test volume is not empty") for every
+  later test; `/setblock air` does not remove it, the owner bot's right-click (`ttl useon`) does. A phantom killed a soak bot at night:
+  soak_week.rcon sets the time to day.
+- After a `/reload`, TtlSide's poll loop (started on ServerEvents.loaded) keeps the listeners of the older script load: a new
+  `TtlSide.listen` only hears jobs the new code completes (petitions reconcile on their own).
+- The KubeJS class filter blocks java.io and java.nio but allows commons-io `FileUtils` (the audit reads logs/latest.log with it);
+  `MinecraftServer.getServerDirectory().resolve('logs/latest.log').toFile()` gives the File.
+- `level.dimension` is already the id string in KubeJS (no `.location()`).
+
+gen_data checks added: `check_studies` (studies: 1-20 rows, families of real jobs, one family per job, tiers, coin costs, items,
+days (0, 14], requires without cycles, level3 building types, mult (1, 1.5], warning 1-300 s, open 1-2, coach [0.25, 1), every study has
+an effect, every template `study` names a study, every level 3 template has a level3 study; petitions: fetch/cull, rewards happiness,
+merit, guild only (0-20); food: variety rising, canon letters, producer jobs, a farmer row yields food; coach knobs).
+docs/dev/ttl-commands.toml: `settle study|petition|food|coach ...`, `[audit]`; ttl-commands.md regenerated (114 commands).
+docs/dev/data-schema.md: `ttl.studies`, the CL5 settlement fields, petition TtlSide keys, the coach test road, `ttl.audit.mark`.
+
+Results (own world, 27/11): run alone, in order: studies, soak_week, studies_a -> /reload -> studies_b, then settle, settle_war,
+density, banners, construction, workers, specialists, contracts (it covers GD-T9 signature: there is no signature.rcon), road_charter,
+notice_events, feast, expeditions, market, subs, naming, riders, dojo, battle_hybrid, tribes, duties: all **ok**. `tools/local.sh test
+all` (2,810 s, 172 tests): **164 passed, 6 skipped, 2 failing** (Wave 6b: 162 passed, 6 skipped of 168; the 4 new tests pass inside it,
+the restart pair back-to-back). The 2 failures, both green when rerun alone right after: `market` (the first bread4 price 5 instead of 3:
+a market event left by an earlier test, the flake Wave 6b saw) and `duties` (treasury 2,310 instead of 2,250: the weekly objective
+"Serve the nation" rolled on and paid 6 silver into the treasury in that run's order). Skipped: the same 6 as before.
+`python tools/validate.py`: the first run refreshed pack/index.toml and pack.toml (commit them); the rerun passes. `gen_data --check`,
+`gen_ttl_commands --check`, `civic_bom --check`, `node tests/battle_formula.js` and `python tests/test_battle_formula.py` pass.

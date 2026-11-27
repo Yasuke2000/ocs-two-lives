@@ -2605,8 +2605,16 @@ file = "kubejs/data/ttl/structure/civic/house_tempest_2.nbt"
 hash = "02a93fb7f08e48e947ca6487073bd7c9e54e31a020b49b869cf4d8fa1f92bd42"
 
 [[files]]
+file = "kubejs/data/ttl/structure/civic/house_tempest_3.nbt"
+hash = "791e860e46a42e99fd7bce17abf37c0c810fc8dbad55d8cd5d56a2ef48146729"
+
+[[files]]
 file = "kubejs/data/ttl/structure/civic/inn_tempest.nbt"
 hash = "1bfbabd1a3bde6676106b6011b4414e24b6625baad27c78e84971c92001c2502"
+
+[[files]]
+file = "kubejs/data/ttl/structure/civic/library_tempest.nbt"
+hash = "7d9be5b493216f684a70caad74699f9eee32ce0dcb1d9b2c7c5faeae020d7aa5"
 
 [[files]]
 file = "kubejs/data/ttl/structure/clayman_castle_0.nbt"
@@ -3370,11 +3378,11 @@ hash = "a2ba76e68960b9399db67e75b829f585b5e250474ae617b8d16ed6014f0360a8"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/civic.js"
-hash = "5fda1c90b28aafbe527cf23ce1db277a9940a4d1bbea6cb568a8b7b1c93877c5"
+hash = "a5784336ddf8d0889ec4a90fef55943a3bc85c3e1f57a384d422748175540255"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/data.js"
-hash = "3748624feddb12471c5c3818d85777e609a351a9f877131af3cef2ab2355b844"
+hash = "ab85780e8bbc4c03bd1b002be3e823d80ae7de5cba58165520e52b0f3337e1fc"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/dwargon_footprint.js"
@@ -3737,6 +3745,10 @@ file = "kubejs/server_scripts/ttl/notice/pacts.js"
 hash = "d32af37cbf0b05fa8e1270caba6c0eb154b0b57d492ea2e35d76c1dfc8078371"
 
 [[files]]
+file = "kubejs/server_scripts/ttl/ops/audit.js"
+hash = "4041077d0319dac813728270adef1049881dc95fc2052eab4bd8102d24254166"
+
+[[files]]
 file = "kubejs/server_scripts/ttl/ops/cmdlog.js"
 hash = "6ea2736ed76de0648119e25a785d9d93ba1b5e83f4310047f030938199e8ef2f"
 
@@ -3814,7 +3826,7 @@ hash = "e44166b58227643700a9ae081b3878fffd79710fe82a9343aa097e3fd7327133"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/settle/defence.js"
-hash = "9ce19427860fc5f2298628f0a61c28101aa3fcbe15e2e8a838817a819b5f8c90"
+hash = "b012d7b218e08e7cf719dd2b546f53d1e5ba3377d8c6bfbbfba73e9ff293b38a"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/settle/density.js"
@@ -3822,7 +3834,7 @@ hash = "44583717ffdd1d9e8192b0ba0ce15dcef5e9c1aa386e7c066eb9fc3a368eba9e"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/settle/settle.js"
-hash = "ebe015ee07d9a0d9f2f9b1aff1aef959006c2ba9f87b4e1778c682aea064a783"
+hash = "258b849744836b3b15dbf26ba24ffa0a6fbec0b82f2e0519fda11707f5a090ec"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/settle/signature.js"
@@ -3830,15 +3842,19 @@ hash = "a585e865997ef33570d5f25bfcfdd3c7ee05334d64fd0d991490a6e9ae4dd8d2"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/settle/site.js"
-hash = "729be02c866b9bed7c934816874f4c105193991773fcd0cbcf89f5432073dbe6"
+hash = "fe91a87e81fc9b6175c78b2da5497a6df1bef383b958c0e318da83a73de8c308"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/settle/specialists.js"
 hash = "21614422a5eadd7d228ceba6982cd2096806bf460cba947eef8e1baf443fe75a"
 
 [[files]]
+file = "kubejs/server_scripts/ttl/settle/studies.js"
+hash = "3054139491d99e5093dd56d08b7a386281a855161ef617f873c83e1c4d08d238"
+
+[[files]]
 file = "kubejs/server_scripts/ttl/settle/workers.js"
-hash = "1c17219c3804ff3490d5f6bcd85d026f036b8c42b8581233bcba4367737918c7"
+hash = "682b2d7169bd878d8be42d9ecc2155b07178d1eb991023b4cd1188d601efc8bb"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/sidequests/adventurers.js"
@@ -3874,7 +3890,7 @@ hash = "7ccba9a500d6dec5c269a9ebefdae245599533f69547a0ee1c747f3e7d3f920e"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/subs/commands.js"
-hash = "a8aabc154595a779b40a01c6f31d27c1526353c7694933f8b52c10b97513b4b6"
+hash = "e555493ccf68d642f69638f617a5700bed5073ff28a71a91d2d3bbb49e793a0a"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/subs/dojo.js"

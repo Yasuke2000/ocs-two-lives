@@ -590,6 +590,23 @@ subs = [
   ["density", "player", "Your settlements' magicule bands and what they change (Apothecary x1.25/x1.5 when rich/saturated, Farm x1.1 when thin, the raid weight)."],
   ["density test", "test", "Pin (or unpin) the first settlement's band, or re-read its chunks now."],
   ["density expect", "test", "Assert the band, a building type's multiplier, the raid factor, the band read where the player stands, or try a survey."],
+  ["study", "player", "Studies (settle/studies.js, CL5): your nation's finished studies, the ones under way and what can start (cost, effect)."],
+  ["study start", "player", "The owner starts study `<id>` at a Build Desk of a settlement with a Library: coins from the treasury, items from the Library's chests then the Warehouse, real days on a timer."],
+  ["study cancel", "player", "The owner gives study `<id>` up (nothing is refunded)."],
+  ["study finish", "test", "Finish a player's nation's study now (`<player> [id]`, through its timer)."],
+  ["study test", "test", "wipe a nation's studies, mark one done, undo one."],
+  ["study expect", "test", "Assert a study done, studies under way, a job's multiplier, the raid warning, a template's gate, the coach factor, or try start."],
+  ["petition", "player", "Petitions (CL5): the board of the desk's settlement: what the residents ask for and the rewards (happiness, merit, guild points)."],
+  ["petition take", "player", "Take petition `<n>` at a desk of the settlement: a side job (fetch or cull), one taker at a time."],
+  ["petition turnin", "player", "Hand in the items of every petition you carry them for, at a desk of your nation."],
+  ["petition test", "test", "Post a petition row, roll the day's board for a nation, clear the board."],
+  ["petition expect", "test", "Assert open petitions, a taker, the petition happiness, or try take."],
+  ["food test", "test", "Pin the first settlement's canon region (regional crops, CL5)."],
+  ["food expect", "test", "Assert the settlement's region, the Granary's food kinds, the variety happiness, or a job's regional output."],
+  ["coach", "player", "Coach rides (CL5): from a Build Desk, where the coach runs (your nation's and allied settlements along a road), the road distance and the fare."],
+  ["coach <args>", "player", "Book a ride to the settlement `<args>` (its name): only along a road, both settlements villages or larger; leaves after 20 s if you stay close, the fare paid on arrival."],
+  ["coach test", "test", "A fixture settlement record, a test road between two points, no road, set every rider down now, wipe."],
+  ["coach expect", "test", "Assert a road link, a fare, a ride waiting, or try a ride."],
   ["test", "test", "A virtual desk at a player, no desk, the daily step, wipe, set infra."],
   ["expect", "test", "Assert settlements, tier, infra, slots, buildings, happiness, value, the last scan, or try found/infra/register."],
 ]
@@ -1045,6 +1062,19 @@ newer_note = "`/ttl where` and `/locate place` came to main after that check and
 # ---------------------------------------------------------------------------------------------------------------
 # Wave 1 (GRAND_DESIGN §5.3): the clock, the away ledger and report, news and rumours, shops, the guild jar
 # ---------------------------------------------------------------------------------------------------------------
+
+[audit]
+group = "ops"
+who = "staff"
+does = "The audit (ops/audit.js, GD-Q1, the wave gate): one ok/FAIL line per part (subordinates, ttl-tagged entities against their caps, sinks at least 80% of faucets, every ttl.* key under 256 kB, no [ttl] error in the log). Every part by default."
+subs = [
+  ["subs", "staff", "The roster: awake records against the retinue and server caps, orphan bodies, duplicate bodies, awake records of souls long offline."],
+  ["entities", "staff", "Loaded ttl-tagged entities per kind against its cap (subordinates, legion, enemies, hybrid units, envoys, specialists)."],
+  ["econ", "staff", "Faucets and sinks since the mark (else this economy week), staff tools left out: sinks must be at least 80% of faucets."],
+  ["keys", "staff", "Every server and online player ttl.* key: each at most 256 kB; the largest."],
+  ["errors", "staff", "logs/latest.log since the mark (else since start): no [ttl] error and no other KubeJS script error."],
+  ["mark", "staff", "Start the window econ and errors count from (`clear` drops it)."],
+]
 
 [day]
 group = "ops"

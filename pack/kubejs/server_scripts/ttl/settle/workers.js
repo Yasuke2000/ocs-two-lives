@@ -628,6 +628,7 @@ const TtlWorkers = {
 
   // One fed worker's day: {out {item: n}, lack [text], units}.
   work(server, key, s, b, job, nf, ctx) {
+    if (typeof TtlStudies !== 'undefined') job = TtlStudies.regional(server, s, job) // CL5: the region's crops ([food.region])
     var res = { out: {}, lack: [], units: 0 }
     var f = nf.f * (0.5 + Number(s.happiness || 0) / 100)
     f *= 1 + this.num(this.conf().level_step, 0.1) * (this.levelOf(server, b) - 1)
@@ -769,6 +770,7 @@ const TtlWorkers = {
     s.food = s.food || {}
     s.food.bank = Number(s.food.bank || 0)
     s.food.btier = 0
+    if (typeof TtlStudies !== 'undefined') s.food.kinds = TtlStudies.foodKinds(granary) // CL5: food diversity (settle.js part `variety`)
     var fed = 0
     var unfed = 0
     var tier = 0

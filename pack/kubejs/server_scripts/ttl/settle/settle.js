@@ -16,7 +16,8 @@
 //               against the type's needs; the result is a building or a refusal ("needs a furnace").
 //   Happiness   0-100, the `settle` step of world_day (order 20): base + amenities + a guard post + roads that reach the Town
 //               Hall (EP3 graph) + war (nations at war) + food (CL3 settle/workers.js: the last day's meals) + feast (GD-T11 events/feast.js).
-//               + safety (CL4 settle/defence.js: a garrison, the last raid's buffer).
+//               + safety (CL4 settle/defence.js: a garrison, the last raid's buffer) + variety and petition (CL5 settle/studies.js:
+//               the distinct foods in the Granary, answered petitions).
 //   Value       nations.js +line: + infra x value_per_infra over the nation's settlements.
 // API: TtlSettle.of(server, key) -> [settlement] · find(server, key, ref) · deskAt(server, player) · found(server, player, name)
 //      · buyInfra(server, player, steps) · register(server, player, type, box, done) · happiness(server, key, s) · daily(server)
@@ -459,7 +460,7 @@ const TtlSettle = {
 
   happiness(server, key, s) {
     var h = this.conf().happiness || {}
-    var parts = { base: this.num(h.base, 50), amenity: 0, guard: 0, road: 0, war: 0, food: 0, feast: 0, safety: 0 }
+    var parts = { base: this.num(h.base, 50), amenity: 0, guard: 0, road: 0, war: 0, food: 0, feast: 0, safety: 0, variety: 0, petition: 0 }
     var self = this
     var amen = 0
     var guard = false
@@ -489,7 +490,8 @@ const TtlSettle = {
     if (typeof TtlWorkers !== 'undefined') parts.food = TtlWorkers.foodHappiness(s) // CL3: the last day's meals (unfed, meal quality)
     if (typeof TtlFeast !== 'undefined') parts.feast = TtlFeast.happiness(s) // GD-T11: + happiness for happiness_days after a feast
     if (typeof TtlDefence !== 'undefined') parts.safety = TtlDefence.happiness(server, key, s) // CL4: a garrison, the last raid held or lost
-    var total = parts.base + parts.amenity + parts.guard + parts.road + parts.war + parts.food + parts.feast + parts.safety
+    if (typeof TtlStudies !== 'undefined') { parts.variety = TtlStudies.varietyHappiness(s); parts.petition = TtlStudies.petitionHappiness(s) } // CL5: food diversity, answered petitions
+    var total = parts.base + parts.amenity + parts.guard + parts.road + parts.war + parts.food + parts.feast + parts.safety + parts.variety + parts.petition
     return { value: Math.max(0, Math.min(100, Math.round(total))), parts: parts }
   },
 
@@ -555,6 +557,7 @@ const TtlSettle = {
       items.push({ slot: 24, item: 'minecraft:writable_book', name: 'Settlement report', color: '#FFFFFF', lore: [], command: 'ttl settle' })
       if (typeof TtlWorkers !== 'undefined') items.push({ slot: 13, item: 'minecraft:iron_hoe', name: 'Workers and the Needs board', color: '#009FE3', lore: ['/ttl settle worker assign|hire <building> ...', 'What each worker lacks'], command: 'ttl settle needs' }) // CL3
       if (typeof TtlDefence !== 'undefined') items.push({ slot: 15, item: 'minecraft:shield', name: 'Defence', color: '#009FE3', lore: ['Guards, raids, ground and raid weight', '/ttl settle guard assign <id>'], command: 'ttl settle defence' }) // CL4
+      if (typeof TtlStudies !== 'undefined') { items.push({ slot: 11, item: 'minecraft:bookshelf', name: 'Studies', color: '#009FE3', lore: ['Research-lite at a Library', '/ttl settle study start <id>'], command: 'ttl settle study' }); items.push({ slot: 9, item: 'minecraft:paper', name: 'Petitions', color: '#009FE3', lore: ['What the residents ask for', '/ttl settle petition take <n>'], command: 'ttl settle petition' }); items.push({ slot: 17, item: 'minecraft:saddle', name: 'Coaches', color: '#009FE3', lore: ['Ride along a road to a settlement', '/ttl settle coach <settlement>'], command: 'ttl settle coach' }) } // CL5
       items.push({ slot: 26, item: 'minecraft:scaffolding', name: 'Construction sites', color: '#009FE3', lore: ['/ttl settle templates: what can be built', '/ttl settle site start <template> <x> <y> <z>'], command: 'ttl settle site' }) // CL2
     }
     server.runCommandSilent(`ttlmenu ${player.username} ${JSON.stringify({ title: 'Build Desk', rows: 3, items: items })}`)

@@ -195,6 +195,7 @@ const TtlSite = {
     var s = at.s
     var tier = TtlSettle.tierOf(s)
     if (TtlSettle.tierIndex(tier) < TtlSettle.tierIndex(this.tierOfTemplate(t))) throw `tier: a ${t.title} needs a ${this.tierOfTemplate(t)} (${s.name} is a ${tier})`
+    if (typeof TtlStudies !== 'undefined') { var gate = TtlStudies.templateRefusal(server, nat.key, t); if (gate) throw gate } // CL5: a template's `study`, level 3
     var max = this.num((this.conf().max_sites || {})[tier], 1)
     if (this.open(s).length >= max) throw `sites: a ${tier} runs ${max} construction site${max === 1 ? '' : 's'} at once`
     return { at: at, nat: nat, s: s, civ: civ }
@@ -652,7 +653,7 @@ const TtlSite = {
     return this.templates().map(t => {
       var civ = self.civic(t)
       var bom = civ ? Object.keys(civ.bom).sort().map(k => `${civ.bom[k]} ${k.replace(/^minecraft:/, '')}`).join(', ') : '?'
-      return `${t.id}: ${t.title} · ${self.title(t)} level ${t.level}, ${t.style} · needs a ${self.tierOfTemplate(t)} · ${TtlEcon.text(TtlEcon.amount(t.cost || {}))} · box ${civ ? civ.size.join('x') : '?'} · ${bom}`
+      return `${t.id}: ${t.title} · ${self.title(t)} level ${t.level}, ${t.style} · needs a ${self.tierOfTemplate(t)}${t.study ? ` and the study ${t.study}` : ''} · ${TtlEcon.text(TtlEcon.amount(t.cost || {}))} · box ${civ ? civ.size.join('x') : '?'} · ${bom}`
     })
   }
 }
@@ -698,7 +699,7 @@ ServerEvents.tick(event => {
 //                                       frame <n|last> <posts> | level <type> <lvl> | block <x> <y> <z> <id> |
 //                                       trystart <template> <x> <y> <z> ok|<reason> | tryupgrade <ref> <template> ok|<reason>
 //      (<reason> = the first word of the refusal: template, life2, desk, none, notowner, tier, sites, slots, size, claims,
-//      radius, overlap, clear, chest, funds, upgrade, busy)
+//      radius, overlap, clear, chest, funds, upgrade, busy, study)
 ServerEvents.commandRegistry(event => {
   var { commands: Commands, arguments: Arguments } = event
   var server = ctx => ctx.source.getServer()

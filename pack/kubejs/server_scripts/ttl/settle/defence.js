@@ -308,6 +308,7 @@ const TtlDefence = {
     if (!f0) return { ok: false, why: 'force', text: `No force ${forceId}.` }
     var horn = opts.horn !== undefined ? Number(opts.horn) : TtlHybrid.k('horn_seconds', 180)
     if (opts.horn === undefined && typeof TtlLink !== 'undefined') try { horn += Number(TtlLink.raidWarning(server, key)) } catch (e) { /* no Link */ }
+    if (opts.horn === undefined && typeof TtlStudies !== 'undefined') try { horn += Number(TtlStudies.raidWarning(server, key)) } catch (e) { console.error(`[ttl] defence: study warning failed: ${e}`) } // CL5: Watch fires, Signal horns, Road scouts
     var r = TtlHybrid.start(server, {
       owner: gar.owner, nation: key, force: forceId, name: TtlNations.nameOfId(server, gar.owner),
       at: { dim: String(s.dim || TtlLife.OVERWORLD), x: Number(s.at[0]), y: Number(s.at[1]), z: Number(s.at[2]) + 2 },

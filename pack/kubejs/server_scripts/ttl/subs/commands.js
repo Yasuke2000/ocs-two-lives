@@ -112,7 +112,19 @@ ServerEvents.commandRegistry(event => {
         if (!ro.ok) throw `cycle ${i + 1}: rouse refused: ${ro.why}`
       }
     } else if (a[0] === 'wipe') {
-      TtlSub.list(s, uuid).forEach(x => TtlCmd.run(s, `kill @e[tag=ttl.sid.${x.id}]`))
+      // Discarded, not killed: a /kill of an awake one is a killing blow the downed rule (subs/guard.js) cancels, and the
+      // record went right after, so the body stayed as an orphan (GD-Q1 audit, Wave 7a). Bodies tagged with the soul's
+      // owner tag but no record (left by an older wipe) go too.
+      var sids = TtlSub.list(s, uuid).map(x => `ttl.sid.${x.id}`)
+      var otag = `ttl.sub.o.${uuid}`
+      var bodies = []
+      var lit = s.getAllLevels().iterator()
+      while (lit.hasNext()) lit.next().getEntities().forEach(e => {
+        var tg = e.getTags()
+        if (tg.contains(otag) || sids.some(t => tg.contains(t))) bodies.push(e)
+      })
+      bodies.forEach(e => e.discard())
+      if (bodies.length) console.info(`[ttl] subs: test wipe of ${p.username} discarded ${bodies.length} bodies`)
       var c = s.persistentData.getCompound(TtlSub.KEY)
       c.remove(uuid)
       s.persistentData.put(TtlSub.KEY, c)

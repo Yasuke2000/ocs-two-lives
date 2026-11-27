@@ -4553,6 +4553,162 @@ def check_density(st: dict, data: dict) -> None:
                 raise SystemExit(f"{w}.effects.{band}.mult: {t!r} must be a settle.toml building type = (0, 3]")
 
 
+def check_studies(st: dict, data: dict) -> None:
+    """settle.toml [studies] [[study]] [petitions] [[petition]] [food] [coach], the templates' `study` (CL5: settle/studies.js)."""
+    w = "settle.toml"
+    coins = data.get("economy", {}).get("coins", {}).get("chain", [])
+    item_re = r"[a-z0-9_]+:[a-z0-9_/]+"
+    tiers = st.get("infra", {}).get("tiers", {})
+    btypes = {b["id"] for b in st.get("building", [])}
+    jobs = {j["id"]: j for j in st.get("job", [])}
+    sc = st.get("studies")
+    if not isinstance(sc, dict):
+        raise SystemExit(f"{w}: [studies] missing")
+    if sc.get("building") not in btypes:
+        raise SystemExit(f"{w}: [studies] building must be a [[building]] type")
+    for k in ("max_open", "log_size"):
+        if not is_int(sc.get(k)) or sc[k] < 1:
+            raise SystemExit(f"{w}: [studies] {k} must be an integer >= 1")
+    fams = sc.get("families", {})
+    if not isinstance(fams, dict) or not fams:
+        raise SystemExit(f"{w}: [studies.families] = {{ family = [job ids] }}")
+    in_fam = {}
+    for f, js in fams.items():
+        if not re.fullmatch(r"[a-z0-9_]+", f) or not isinstance(js, list) or not js:
+            raise SystemExit(f"{w}: [studies.families] {f!r} = a non-empty list of [[job]] ids")
+        for j in js:
+            if j not in jobs:
+                raise SystemExit(f"{w}: [studies.families] {f}: {j!r} is not a [[job]]")
+            if j in in_fam:
+                raise SystemExit(f"{w}: [studies.families]: job {j!r} is in {in_fam[j]} and {f} (one family per job)")
+            in_fam[j] = f
+    rows = st.get("study", [])
+    if not 1 <= len(rows) <= 20:
+        raise SystemExit(f"{w}: 1 to 20 [[study]] rows (research-lite: never a second tech tree beside Create), got {len(rows)}")
+    ids = [str(r.get("id", "")) for r in rows]
+    seen = set()
+    effects = ("templates_via_study", "level3", "mult", "warning", "open", "coach")
+    for r in rows:
+        rw = f"{w}: study {r.get('id', '?')!r}"
+        if not re.fullmatch(r"[a-z0-9_]+", str(r.get("id", ""))) or r["id"] in seen or not str(r.get("title", "")).strip():
+            raise SystemExit(f"{rw}: a unique [a-z0-9_] id and a title")
+        seen.add(r["id"])
+        if r.get("family") not in ("civic", "craft", "defence"):
+            raise SystemExit(f"{rw}: family must be civic, craft or defence")
+        if r.get("tier") not in tiers:
+            raise SystemExit(f"{rw}: tier must be one of [infra] tiers ({', '.join(tiers)})")
+        coin_table(f"{rw}: cost", r.get("cost"), coins)
+        items = r.get("items")
+        if not isinstance(items, dict) or not items or not all(re.fullmatch(item_re, str(k)) and is_int(v) and 1 <= v <= 64 * 27 for k, v in items.items()):
+            raise SystemExit(f"{rw}: items = {{\"ns:item\" = count 1..1728}}")
+        if not is_num(r.get("days")) or not 0 < r["days"] <= 14:
+            raise SystemExit(f"{rw}: days must be a number in (0, 14]")
+        for q in r.get("requires", []):
+            if q not in ids or q == r["id"]:
+                raise SystemExit(f"{rw}: requires {q!r} is not another [[study]]")
+        for t in r.get("level3", []):
+            if t not in btypes and t != "*":
+                raise SystemExit(f"{rw}: level3 {t!r} is not a [[building]] type")
+        for f, m in r.get("mult", {}).items():
+            if f not in fams or not is_num(m) or not 1 < m <= 1.5:
+                raise SystemExit(f"{rw}: mult.{f}: a [studies.families] family = (1, 1.5] (studies only help, and only a little)")
+        if "warning" in r and (not is_int(r["warning"]) or not 1 <= r["warning"] <= 300):
+            raise SystemExit(f"{rw}: warning = seconds 1-300")
+        if "open" in r and (not is_int(r["open"]) or not 1 <= r["open"] <= 2):
+            raise SystemExit(f"{rw}: open = 1 or 2")
+        if "coach" in r and (not is_num(r["coach"]) or not 0.25 <= r["coach"] < 1):
+            raise SystemExit(f"{rw}: coach = a fare factor in [0.25, 1)")
+    # requires form no cycle
+    deps = {r["id"]: list(r.get("requires", [])) for r in rows}
+    state = {}
+
+    def visit(n, path):
+        if state.get(n) == 1:
+            raise SystemExit(f"{w}: [[study]] requires form a cycle: {' -> '.join(path + [n])}")
+        if state.get(n) == 2:
+            return
+        state[n] = 1
+        for d in deps.get(n, []):
+            visit(d, path + [n])
+        state[n] = 2
+    for n in deps:
+        visit(n, [])
+    gated = set()
+    for t in st.get("template", []):
+        if "study" in t:
+            if t["study"] not in seen:
+                raise SystemExit(f"{w}: template {t.get('id')!r}: study {t['study']!r} is not a [[study]]")
+            gated.add(t["study"])
+        if t.get("level") == 3 and not any(t.get("building") in r.get("level3", []) or "*" in r.get("level3", []) for r in rows):
+            raise SystemExit(f"{w}: template {t.get('id')!r} is level 3: some [[study]] must list {t.get('building')!r} in level3")
+    for r in rows:
+        if not (r["id"] in gated or any(k in r for k in effects[1:])):
+            raise SystemExit(f"{w}: study {r['id']!r} has no effect (a template's study, level3, mult, warning, open or coach)")
+    # petitions
+    pc = st.get("petitions")
+    if not isinstance(pc, dict):
+        raise SystemExit(f"{w}: [petitions] missing")
+    for k in ("per_day", "max_open", "expire_days", "happiness_days", "happiness_cap"):
+        if not is_int(pc.get(k)) or pc[k] < 1:
+            raise SystemExit(f"{w}: [petitions] {k} must be an integer >= 1")
+    pseen = set()
+    for p in st.get("petition", []):
+        pw = f"{w}: petition {p.get('id', '?')!r}"
+        if not re.fullmatch(r"[a-z0-9_]+", str(p.get("id", ""))) or p["id"] in pseen or not str(p.get("title", "")).strip() or not str(p.get("text", "")).strip():
+            raise SystemExit(f"{pw}: a unique [a-z0-9_] id, a title and a text")
+        pseen.add(p["id"])
+        if "tier" in p and p["tier"] not in tiers:
+            raise SystemExit(f"{pw}: tier must be one of [infra] tiers")
+        if p.get("kind") == "fetch":
+            it = p.get("items")
+            if not isinstance(it, dict) or not it or not all(re.fullmatch(item_re, str(k)) and is_int(v) and 1 <= v <= 64 for k, v in it.items()):
+                raise SystemExit(f"{pw}: a fetch has items = {{\"ns:item\" = 1..64}}")
+        elif p.get("kind") == "cull":
+            if not re.fullmatch(item_re, str(p.get("entity", ""))) or not is_int(p.get("count")) or not 1 <= p["count"] <= 32:
+                raise SystemExit(f"{pw}: a cull has entity (an entity id) and count 1-32")
+        else:
+            raise SystemExit(f"{pw}: kind must be fetch or cull (TtlSide kinds)")
+        rw = p.get("reward", {})
+        if not isinstance(rw, dict) or set(rw) - {"happiness", "merit", "guild"} or not rw or not all(is_int(v) and 0 <= v <= 20 for v in rw.values()):
+            raise SystemExit(f"{pw}: reward = {{happiness, merit, guild}} integers 0-20 (never coins or power)")
+    if len(pseen) < pc["max_open"]:
+        raise SystemExit(f"{w}: [petitions] max_open {pc['max_open']} needs at least as many [[petition]] rows")
+    # food
+    fd = st.get("food")
+    if not isinstance(fd, dict):
+        raise SystemExit(f"{w}: [food] missing")
+    var = fd.get("variety")
+    if not (isinstance(var, list) and len(var) >= 2 and all(is_int(v) and 0 <= v <= 20 for v in var) and var == sorted(var)):
+        raise SystemExit(f"{w}: [food] variety = rising integers 0-20 (by distinct foods 0, 1, 2, ...)")
+    letters = set(json.loads((ROOT / "pack" / "config" / "ttl" / "canon_regions.json").read_text(encoding="utf-8")).get("regions", {}))
+    foods = {str(f.get("item")) for f in st.get("upkeep", {}).get("food", [])}
+    for letter, reg in fd.get("region", {}).items():
+        rgw = f"{w}: [food.region.{letter}]"
+        if letter not in letters:
+            raise SystemExit(f"{rgw}: not a canon region letter ({', '.join(sorted(letters))})")
+        if not str(reg.get("title", "")).strip():
+            raise SystemExit(f"{rgw}: title is required")
+        for jid, out in reg.items():
+            if jid == "title":
+                continue
+            if jid not in jobs or "output" not in jobs[jid]:
+                raise SystemExit(f"{rgw}: {jid!r} is not a producer [[job]]")
+            if not isinstance(out, dict) or not out or not all(re.fullmatch(item_re, str(k)) and is_num(v) and v > 0 for k, v in out.items()):
+                raise SystemExit(f"{rgw}.{jid}: output = {{\"ns:item\" = per day > 0}}")
+            if jid == "farmer" and not any(k in foods for k in out):
+                raise SystemExit(f"{rgw}.farmer: yields no [[upkeep.food]] item (regional food is food)")
+    # coach
+    co = st.get("coach")
+    if not isinstance(co, dict):
+        raise SystemExit(f"{w}: [coach] missing")
+    if co.get("min_tier") not in tiers:
+        raise SystemExit(f"{w}: [coach] min_tier must be one of [infra] tiers")
+    coin_table(f"{w}: [coach] base", co.get("base"), coins)
+    coin_table(f"{w}: [coach] per_100", co.get("per_100"), coins)
+    if not is_int(co.get("delay_seconds")) or not 5 <= co["delay_seconds"] <= 120 or not is_int(co.get("max_move")) or not 1 <= co["max_move"] <= 16:
+        raise SystemExit(f"{w}: [coach] delay_seconds 5-120, max_move 1-16")
+
+
 def check_banner(nat: dict, data: dict) -> None:
     """nations.toml [banner] and [alliance] (SO-W2 + SO-W4: nations/banners.js)."""
     b = nat.get("banner")
@@ -4857,6 +5013,9 @@ def render() -> dict[Path, str]:
         check_might_notice(data["battle"], data)
     if "nations" in data:
         check_banner(data["nations"], data)
+    # Wave 7a
+    if "settle" in data:
+        check_studies(data["settle"], data)
 
 
     if "arenas" in data:

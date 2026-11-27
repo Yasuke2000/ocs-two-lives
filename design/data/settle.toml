@@ -194,6 +194,15 @@ tier = "town"
 amenity = true
 needs = [{ what = "candles", match = ["*candle"], min = 4 }, { what = "a lectern", match = ["minecraft:lectern"], min = 1 }]
 
+# CL5 (settle/studies.js): the Library, where a nation's Studies run ([studies] below). Register your own (a reading room of
+# bookshelves and a lectern) or build the `library_tempest` template.
+[[building]]
+id = "library"
+title = "Library"
+tier = "hamlet"
+needs = [{ what = "bookshelves", match = ["minecraft:bookshelf", "minecraft:chiseled_bookshelf"], min = 12 },
+  { what = "a lectern", match = ["minecraft:lectern"], min = 1 }]
+
 # CL4 (settle/defence.js): Walls and gate (ECONOMY §6.4.3 "raid defence"): a garrison behind them fights on ground +0.20
 # ([raid] ground). The box holds a stretch of wall and its gate.
 [[building]]
@@ -357,6 +366,7 @@ building = "house"
 level = 1
 style = "dwarven"
 cost = { gold = 1 }
+study = "masonry"               # CL5: needs the study Dwarven stonework (settle/studies.js)
 
 [[template]]
 id = "house_tempest_2"
@@ -366,6 +376,16 @@ building = "house"
 level = 2
 style = "tempest"
 cost = { gold = 1 }
+
+# Level 3 (CL5): every level 3 template needs a finished study whose `level3` lists its building type (Storeyed halls).
+[[template]]
+id = "house_tempest_3"
+title = "Hall house (Tempest timber)"
+blueprint = "house_tempest_3"
+building = "house"
+level = 3
+style = "tempest"
+cost = { gold = 2 }
 
 [[template]]
 id = "granary_tempest"
@@ -384,6 +404,15 @@ building = "inn"
 level = 1
 style = "tempest"
 cost = { gold = 8 }
+
+[[template]]
+id = "library_tempest"
+title = "Library (Tempest timber)"
+blueprint = "library_tempest"
+building = "library"
+level = 1
+style = "tempest"
+cost = { gold = 3 }
 
 # ---- Workers and production (CL3: settle/workers.js; GRAND_DESIGN §2.2, §2.3 A1/A2/A8, §2.6) ----------------------------
 # Nothing walks around: a production building has ONE worker, a named subordinate posted to it (`/ttl settle worker assign
@@ -432,6 +461,18 @@ value = 0.5
 tier = 1
 [[upkeep.food]]
 item = "minecraft:cod"
+value = 0.5
+tier = 1
+[[upkeep.food]]
+item = "minecraft:sweet_berries"
+value = 0.5
+tier = 1
+[[upkeep.food]]
+item = "minecraft:beetroot"
+value = 0.5
+tier = 1
+[[upkeep.food]]
+item = "minecraft:potato"
 value = 0.5
 tier = 1
 [[upkeep.food]]
@@ -706,3 +747,291 @@ mult = { apothecary = 1.25 }
 [density.effects.saturated]
 raid = 1.5
 mult = { apothecary = 1.5 }
+
+# ---- Studies, petitions, regional food, coach rides (CL5: settle/studies.js; COLONY_LITE §1.1-1.4 and CL5, ECONOMY §8.1a) ----
+# STUDIES are research-lite, kept small on purpose (15 rows, never a second tech tree beside Create): the owner starts one at
+# a Build Desk of a settlement with a registered Library (`/ttl settle study start <id>`). It costs `cost` from the treasury
+# (a sink) and `items`, taken from that settlement's Library chests first, then the nation's Warehouse (all or nothing), and
+# runs for `days` real days (a TtlDay timer: it survives a restart and runs while everyone is offline). At most max_open
+# studies run at once per nation (+ every finished study's `open`). `tier` = the desk's settlement tier at least;
+# `requires` = studies finished first. Finished, its effects hold for the nation for good:
+#   a template whose `study` names it can be built (CL2 site.js);  `level3` = building types whose level 3 templates open;
+#   `mult` = { family = x } on the output of every job of that family ([studies.families], the workers.js mult hook);
+#   `warning` = seconds added to a raid's horn (CL4 defence.js, after the Thought Link's);  `open` = one more study at once;
+#   `coach` = the coach fare x this.
+# A cancelled study refunds nothing.
+[studies]
+building = "library"
+max_open = 1
+log_size = 20                    # finished and cancelled studies kept per nation (for the report)
+
+# Job families (settle.toml [[job]] ids) a study's `mult` names.
+[studies.families]
+fields = ["farmer", "fisher", "rancher"]
+timber = ["woodcutter", "sawyer"]
+stone = ["miner", "mason"]
+metal = ["smelter", "smith"]
+kitchen = ["cook"]
+herbs = ["apothecary"]
+
+[[study]]
+id = "masonry"
+title = "Dwarven stonework"
+family = "civic"
+tier = "hamlet"
+cost = { gold = 3 }
+items = { "minecraft:stone_bricks" = 32, "minecraft:book" = 2 }
+days = 1
+
+[[study]]
+id = "storeys"
+title = "Storeyed halls"
+family = "civic"
+tier = "town"
+requires = ["masonry"]
+cost = { gold = 8 }
+items = { "minecraft:oak_log" = 32, "minecraft:book" = 4 }
+days = 3
+level3 = ["house", "inn", "granary"]
+
+[[study]]
+id = "archives"
+title = "Town archives"
+family = "civic"
+tier = "village"
+cost = { gold = 5 }
+items = { "minecraft:book" = 8, "minecraft:ink_sac" = 4 }
+days = 2
+open = 1
+
+[[study]]
+id = "coaching_inns"
+title = "Coaching inns"
+family = "civic"
+tier = "village"
+cost = { gold = 4 }
+items = { "minecraft:saddle" = 1, "minecraft:lead" = 2 }
+days = 2
+coach = 0.75
+
+[[study]]
+id = "crop_rotation"
+title = "Crop rotation"
+family = "craft"
+tier = "hamlet"
+cost = { gold = 2 }
+items = { "minecraft:wheat_seeds" = 32, "minecraft:book" = 1 }
+days = 1
+mult = { fields = 1.10 }
+
+[[study]]
+id = "three_fields"
+title = "The three-field system"
+family = "craft"
+tier = "town"
+requires = ["crop_rotation"]
+cost = { gold = 6 }
+items = { "minecraft:bone_meal" = 32, "minecraft:book" = 2 }
+days = 3
+mult = { fields = 1.10 }
+
+[[study]]
+id = "forestry"
+title = "Forestry"
+family = "craft"
+tier = "hamlet"
+cost = { gold = 2 }
+items = { "minecraft:oak_sapling" = 16, "minecraft:book" = 1 }
+days = 1
+mult = { timber = 1.10 }
+
+[[study]]
+id = "quarrying"
+title = "Quarrying"
+family = "craft"
+tier = "village"
+requires = ["masonry"]
+cost = { gold = 3 }
+items = { "minecraft:iron_pickaxe" = 1, "minecraft:book" = 2 }
+days = 2
+mult = { stone = 1.10 }
+
+[[study]]
+id = "bloomery"
+title = "The bloomery"
+family = "craft"
+tier = "village"
+cost = { gold = 4 }
+items = { "minecraft:iron_ingot" = 8, "minecraft:book" = 2 }
+days = 2
+mult = { metal = 1.10 }
+
+[[study]]
+id = "cookery"
+title = "Cookery"
+family = "craft"
+tier = "village"
+cost = { gold = 3 }
+items = { "minecraft:bowl" = 8, "minecraft:book" = 2 }
+days = 2
+mult = { kitchen = 1.10 }
+
+[[study]]
+id = "herb_lore"
+title = "Herb lore"
+family = "craft"
+tier = "village"
+cost = { gold = 4 }
+items = { "tensura:hipokute_grass" = 8, "minecraft:book" = 2 }
+days = 2
+mult = { herbs = 1.10 }
+
+[[study]]
+id = "guild_methods"
+title = "Guild methods"
+family = "craft"
+tier = "city"
+requires = ["forestry", "bloomery", "cookery"]
+cost = { gold = 10 }
+items = { "minecraft:book" = 8, "minecraft:emerald" = 4 }
+days = 4
+mult = { fields = 1.05, timber = 1.05, stone = 1.05, metal = 1.05, kitchen = 1.05, herbs = 1.05 }
+
+[[study]]
+id = "watch_fires"
+title = "Watch fires"
+family = "defence"
+tier = "hamlet"
+cost = { gold = 2 }
+items = { "minecraft:coal" = 16, "minecraft:torch" = 16 }
+days = 1
+warning = 30
+
+[[study]]
+id = "signal_horns"
+title = "Signal horns"
+family = "defence"
+tier = "village"
+requires = ["watch_fires"]
+cost = { gold = 4 }
+items = { "minecraft:bell" = 1, "minecraft:copper_ingot" = 8 }
+days = 2
+warning = 60
+
+[[study]]
+id = "road_scouts"
+title = "Road scouts"
+family = "defence"
+tier = "town"
+requires = ["signal_horns"]
+cost = { gold = 6 }
+items = { "minecraft:compass" = 2, "minecraft:paper" = 16 }
+days = 3
+warning = 60
+
+# PETITIONS (COLONY_LITE §1.1 "colony quests"; rule R12: a system, not a chapter): the residents post jobs on the Build Desk's
+# board. The `petitions` step of world_day (order 25) drops petitions nobody took within expire_days and posts per_day new ones
+# (at most max_open open per settlement, only in a settlement with at least one registered building; a row's `tier` = the
+# settlement tier at least). A member takes one at a desk of the settlement (`/ttl settle petition take <n>`): it runs as a
+# TtlSide job (sidequests/side.js; kind fetch: hand the items in with `/ttl settle petition turnin` or `/ttl sidequest
+# turnin`; kind cull: kill `count` of `entity`), one taker at a time. Done: the settlement + happiness for happiness_days (all
+# petitions together at most happiness_cap), the taker + merit (economy.toml [merit] weekly cap) and + guild points. Never
+# coins, never power. A failed or abandoned petition goes back on the board.
+[petitions]
+per_day = 1
+max_open = 3
+expire_days = 3
+happiness_days = 3
+happiness_cap = 10
+
+[[petition]]
+id = "firewood"
+kind = "fetch"
+title = "Firewood for the hearths"
+text = "The nights are cold. Bring 16 oak logs to the Town Hall."
+items = { "minecraft:oak_log" = 16 }
+reward = { happiness = 3, merit = 5, guild = 3 }
+
+[[petition]]
+id = "bread"
+kind = "fetch"
+title = "Bread for the sick"
+text = "The healer asks for 8 loaves of bread."
+items = { "minecraft:bread" = 8 }
+reward = { happiness = 3, merit = 5, guild = 3 }
+
+[[petition]]
+id = "wool"
+kind = "fetch"
+title = "Wool for blankets"
+text = "The children need blankets: 8 white wool."
+items = { "minecraft:white_wool" = 8 }
+reward = { happiness = 3, merit = 5, guild = 3 }
+
+[[petition]]
+id = "lanterns"
+kind = "fetch"
+title = "Lanterns for the lanes"
+text = "The lanes are dark at night. Six lanterns, please."
+items = { "minecraft:lantern" = 6 }
+tier = "village"
+reward = { happiness = 4, merit = 8, guild = 4 }
+
+[[petition]]
+id = "zombies"
+kind = "cull"
+title = "The dead walk at night"
+text = "Zombies prowl the fields. Put six of them down."
+entity = "minecraft:zombie"
+count = 6
+reward = { happiness = 4, merit = 5, guild = 5 }
+
+[[petition]]
+id = "spiders"
+kind = "cull"
+title = "Spiders in the barns"
+text = "Clear out four spiders."
+entity = "minecraft:spider"
+count = 4
+reward = { happiness = 3, merit = 5, guild = 4 }
+
+# REGIONAL FOOD (COLONY_LITE §1.2 "regional crops"): a settlement's canon region (the letter at its Town Hall, pack/config/
+# ttl/canon_regions.json) sets what some jobs yield there: [food.region.<letter>] <job id> = { item = per day } replaces that
+# job's `output` (other regions keep the [[job]] row's). FOOD DIVERSITY: at the `workers` step the distinct [[upkeep.food]]
+# items in the settlement's Granary are counted; happiness + variety[kinds] (the last value for more kinds), so settlements
+# trade food by road.
+[food]
+variety = [0, 0, 2, 4, 6, 8, 10]
+
+[food.region.J]
+title = "the Jura forest"
+farmer = { "minecraft:wheat" = 5, "minecraft:sweet_berries" = 4 }
+
+[food.region.W]
+title = "the Lake Siss marsh"
+farmer = { "minecraft:beetroot" = 6 }
+fisher = { "minecraft:cod" = 6, "minecraft:salmon" = 3 }
+
+[food.region.D]
+title = "the Dwargon foothills"
+farmer = { "minecraft:potato" = 8 }
+
+[food.region.R]
+title = "the Blumund plain"
+farmer = { "minecraft:wheat" = 6, "minecraft:carrot" = 4 }
+
+[food.region.F]
+title = "the Falmuth fields"
+farmer = { "minecraft:wheat" = 8, "minecraft:beetroot" = 2 }
+
+# COACH RIDES (COLONY_LITE §1.1 Colony Connections, adapted): from a Build Desk of one of your nation's settlements to a
+# settlement of your nation or an allied one (`/ttl settle coach <settlement>`), only along a real road: both Town Halls lie
+# within the road graph's link radius of roads that join (EP3, life/road_charter.js: the static roads and laid charters).
+# Both settlements are at least min_tier. Fare = base + per_100 for every 100 blocks of road (x a study's `coach`), paid from
+# the purse on arrival (a sink); the coach leaves after delay_seconds if the rider stays within max_move blocks.
+[coach]
+min_tier = "village"
+base = { silver = 5 }
+per_100 = { bronze = 5 }
+delay_seconds = 20
+max_move = 3

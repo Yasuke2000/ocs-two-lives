@@ -33,8 +33,13 @@ ttl guild test TtlBotProbe points_140
 ttl shop expect TtlBotProbe refused englassia_books:full_potion no
 ttl market set englassia prosperity 40
 ttl shop expect TtlBotProbe refused englassia_books:full_potion yes
-# flush trade/safety/merit counters other tests left behind (e.g. shops.rcon sales at Englassia), then pin P
+# flush trade/safety/merit counters other tests left behind (e.g. shops.rcon sales at Englassia), then pin P. P goes back
+# to 100 BEFORE the flush: a Struggling market (P 40 above) rolls famine on Market Day (chance 0.10, p_per_day -2, bread x1.5),
+# which made this test flaky; any famine that still started is ended.
+ttl market set englassia prosperity 100
+ttl market set blumund prosperity 100
 ttl events fire market_day
+ttl market event end famine
 ttl market set englassia prosperity 100
 ttl market set blumund prosperity 100
 # Trade raises P on Market Day.

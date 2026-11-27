@@ -13180,6 +13180,28 @@ const TtlData = {
         "title": "Shrine"
       },
       {
+        "id": "library",
+        "needs": [
+          {
+            "match": [
+              "minecraft:bookshelf",
+              "minecraft:chiseled_bookshelf"
+            ],
+            "min": 12,
+            "what": "bookshelves"
+          },
+          {
+            "match": [
+              "minecraft:lectern"
+            ],
+            "min": 1,
+            "what": "a lectern"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "Library"
+      },
+      {
         "id": "walls",
         "needs": [
           {
@@ -13202,6 +13224,17 @@ const TtlData = {
         "title": "Walls and gate"
       }
     ],
+    "coach": {
+      "base": {
+        "silver": 5
+      },
+      "delay_seconds": 20,
+      "max_move": 3,
+      "min_tier": "village",
+      "per_100": {
+        "bronze": 5
+      }
+    },
     "density": {
       "band_top": "saturated",
       "bands": [
@@ -13281,6 +13314,56 @@ const TtlData = {
       "petitioner_loyalty": 10,
       "pot_chance": 0.05,
       "pot_seconds": 5
+    },
+    "food": {
+      "region": {
+        "D": {
+          "farmer": {
+            "minecraft:potato": 8
+          },
+          "title": "the Dwargon foothills"
+        },
+        "F": {
+          "farmer": {
+            "minecraft:beetroot": 2,
+            "minecraft:wheat": 8
+          },
+          "title": "the Falmuth fields"
+        },
+        "J": {
+          "farmer": {
+            "minecraft:sweet_berries": 4,
+            "minecraft:wheat": 5
+          },
+          "title": "the Jura forest"
+        },
+        "R": {
+          "farmer": {
+            "minecraft:carrot": 4,
+            "minecraft:wheat": 6
+          },
+          "title": "the Blumund plain"
+        },
+        "W": {
+          "farmer": {
+            "minecraft:beetroot": 6
+          },
+          "fisher": {
+            "minecraft:cod": 6,
+            "minecraft:salmon": 3
+          },
+          "title": "the Lake Siss marsh"
+        }
+      },
+      "variety": [
+        0,
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ]
     },
     "happiness": {
       "amenity": 5,
@@ -13435,6 +13518,98 @@ const TtlData = {
         "title": "Apothecary"
       }
     ],
+    "petition": [
+      {
+        "id": "firewood",
+        "items": {
+          "minecraft:oak_log": 16
+        },
+        "kind": "fetch",
+        "reward": {
+          "guild": 3,
+          "happiness": 3,
+          "merit": 5
+        },
+        "text": "The nights are cold. Bring 16 oak logs to the Town Hall.",
+        "title": "Firewood for the hearths"
+      },
+      {
+        "id": "bread",
+        "items": {
+          "minecraft:bread": 8
+        },
+        "kind": "fetch",
+        "reward": {
+          "guild": 3,
+          "happiness": 3,
+          "merit": 5
+        },
+        "text": "The healer asks for 8 loaves of bread.",
+        "title": "Bread for the sick"
+      },
+      {
+        "id": "wool",
+        "items": {
+          "minecraft:white_wool": 8
+        },
+        "kind": "fetch",
+        "reward": {
+          "guild": 3,
+          "happiness": 3,
+          "merit": 5
+        },
+        "text": "The children need blankets: 8 white wool.",
+        "title": "Wool for blankets"
+      },
+      {
+        "id": "lanterns",
+        "items": {
+          "minecraft:lantern": 6
+        },
+        "kind": "fetch",
+        "reward": {
+          "guild": 4,
+          "happiness": 4,
+          "merit": 8
+        },
+        "text": "The lanes are dark at night. Six lanterns, please.",
+        "tier": "village",
+        "title": "Lanterns for the lanes"
+      },
+      {
+        "count": 6,
+        "entity": "minecraft:zombie",
+        "id": "zombies",
+        "kind": "cull",
+        "reward": {
+          "guild": 5,
+          "happiness": 4,
+          "merit": 5
+        },
+        "text": "Zombies prowl the fields. Put six of them down.",
+        "title": "The dead walk at night"
+      },
+      {
+        "count": 4,
+        "entity": "minecraft:spider",
+        "id": "spiders",
+        "kind": "cull",
+        "reward": {
+          "guild": 4,
+          "happiness": 3,
+          "merit": 5
+        },
+        "text": "Clear out four spiders.",
+        "title": "Spiders in the barns"
+      }
+    ],
+    "petitions": {
+      "expire_days": 3,
+      "happiness_cap": 10,
+      "happiness_days": 3,
+      "max_open": 3,
+      "per_day": 1
+    },
     "raid": {
       "cooldown_hours": 48,
       "enabled": true,
@@ -13767,6 +13942,307 @@ const TtlData = {
         "gold": 2
       }
     },
+    "studies": {
+      "building": "library",
+      "families": {
+        "fields": [
+          "farmer",
+          "fisher",
+          "rancher"
+        ],
+        "herbs": [
+          "apothecary"
+        ],
+        "kitchen": [
+          "cook"
+        ],
+        "metal": [
+          "smelter",
+          "smith"
+        ],
+        "stone": [
+          "miner",
+          "mason"
+        ],
+        "timber": [
+          "woodcutter",
+          "sawyer"
+        ]
+      },
+      "log_size": 20,
+      "max_open": 1
+    },
+    "study": [
+      {
+        "cost": {
+          "gold": 3
+        },
+        "days": 1,
+        "family": "civic",
+        "id": "masonry",
+        "items": {
+          "minecraft:book": 2,
+          "minecraft:stone_bricks": 32
+        },
+        "tier": "hamlet",
+        "title": "Dwarven stonework"
+      },
+      {
+        "cost": {
+          "gold": 8
+        },
+        "days": 3,
+        "family": "civic",
+        "id": "storeys",
+        "items": {
+          "minecraft:book": 4,
+          "minecraft:oak_log": 32
+        },
+        "level3": [
+          "house",
+          "inn",
+          "granary"
+        ],
+        "requires": [
+          "masonry"
+        ],
+        "tier": "town",
+        "title": "Storeyed halls"
+      },
+      {
+        "cost": {
+          "gold": 5
+        },
+        "days": 2,
+        "family": "civic",
+        "id": "archives",
+        "items": {
+          "minecraft:book": 8,
+          "minecraft:ink_sac": 4
+        },
+        "open": 1,
+        "tier": "village",
+        "title": "Town archives"
+      },
+      {
+        "coach": 0.75,
+        "cost": {
+          "gold": 4
+        },
+        "days": 2,
+        "family": "civic",
+        "id": "coaching_inns",
+        "items": {
+          "minecraft:lead": 2,
+          "minecraft:saddle": 1
+        },
+        "tier": "village",
+        "title": "Coaching inns"
+      },
+      {
+        "cost": {
+          "gold": 2
+        },
+        "days": 1,
+        "family": "craft",
+        "id": "crop_rotation",
+        "items": {
+          "minecraft:book": 1,
+          "minecraft:wheat_seeds": 32
+        },
+        "mult": {
+          "fields": 1.1
+        },
+        "tier": "hamlet",
+        "title": "Crop rotation"
+      },
+      {
+        "cost": {
+          "gold": 6
+        },
+        "days": 3,
+        "family": "craft",
+        "id": "three_fields",
+        "items": {
+          "minecraft:bone_meal": 32,
+          "minecraft:book": 2
+        },
+        "mult": {
+          "fields": 1.1
+        },
+        "requires": [
+          "crop_rotation"
+        ],
+        "tier": "town",
+        "title": "The three-field system"
+      },
+      {
+        "cost": {
+          "gold": 2
+        },
+        "days": 1,
+        "family": "craft",
+        "id": "forestry",
+        "items": {
+          "minecraft:book": 1,
+          "minecraft:oak_sapling": 16
+        },
+        "mult": {
+          "timber": 1.1
+        },
+        "tier": "hamlet",
+        "title": "Forestry"
+      },
+      {
+        "cost": {
+          "gold": 3
+        },
+        "days": 2,
+        "family": "craft",
+        "id": "quarrying",
+        "items": {
+          "minecraft:book": 2,
+          "minecraft:iron_pickaxe": 1
+        },
+        "mult": {
+          "stone": 1.1
+        },
+        "requires": [
+          "masonry"
+        ],
+        "tier": "village",
+        "title": "Quarrying"
+      },
+      {
+        "cost": {
+          "gold": 4
+        },
+        "days": 2,
+        "family": "craft",
+        "id": "bloomery",
+        "items": {
+          "minecraft:book": 2,
+          "minecraft:iron_ingot": 8
+        },
+        "mult": {
+          "metal": 1.1
+        },
+        "tier": "village",
+        "title": "The bloomery"
+      },
+      {
+        "cost": {
+          "gold": 3
+        },
+        "days": 2,
+        "family": "craft",
+        "id": "cookery",
+        "items": {
+          "minecraft:book": 2,
+          "minecraft:bowl": 8
+        },
+        "mult": {
+          "kitchen": 1.1
+        },
+        "tier": "village",
+        "title": "Cookery"
+      },
+      {
+        "cost": {
+          "gold": 4
+        },
+        "days": 2,
+        "family": "craft",
+        "id": "herb_lore",
+        "items": {
+          "minecraft:book": 2,
+          "tensura:hipokute_grass": 8
+        },
+        "mult": {
+          "herbs": 1.1
+        },
+        "tier": "village",
+        "title": "Herb lore"
+      },
+      {
+        "cost": {
+          "gold": 10
+        },
+        "days": 4,
+        "family": "craft",
+        "id": "guild_methods",
+        "items": {
+          "minecraft:book": 8,
+          "minecraft:emerald": 4
+        },
+        "mult": {
+          "fields": 1.05,
+          "herbs": 1.05,
+          "kitchen": 1.05,
+          "metal": 1.05,
+          "stone": 1.05,
+          "timber": 1.05
+        },
+        "requires": [
+          "forestry",
+          "bloomery",
+          "cookery"
+        ],
+        "tier": "city",
+        "title": "Guild methods"
+      },
+      {
+        "cost": {
+          "gold": 2
+        },
+        "days": 1,
+        "family": "defence",
+        "id": "watch_fires",
+        "items": {
+          "minecraft:coal": 16,
+          "minecraft:torch": 16
+        },
+        "tier": "hamlet",
+        "title": "Watch fires",
+        "warning": 30
+      },
+      {
+        "cost": {
+          "gold": 4
+        },
+        "days": 2,
+        "family": "defence",
+        "id": "signal_horns",
+        "items": {
+          "minecraft:bell": 1,
+          "minecraft:copper_ingot": 8
+        },
+        "requires": [
+          "watch_fires"
+        ],
+        "tier": "village",
+        "title": "Signal horns",
+        "warning": 60
+      },
+      {
+        "cost": {
+          "gold": 6
+        },
+        "days": 3,
+        "family": "defence",
+        "id": "road_scouts",
+        "items": {
+          "minecraft:compass": 2,
+          "minecraft:paper": 16
+        },
+        "requires": [
+          "signal_horns"
+        ],
+        "tier": "town",
+        "title": "Road scouts",
+        "warning": 60
+      }
+    ],
     "template": [
       {
         "blueprint": "house_tempest",
@@ -13787,6 +14263,7 @@ const TtlData = {
         },
         "id": "house_dwarven",
         "level": 1,
+        "study": "masonry",
         "style": "dwarven",
         "title": "House (dwarven stone)"
       },
@@ -13800,6 +14277,17 @@ const TtlData = {
         "level": 2,
         "style": "tempest",
         "title": "House with a loft (Tempest timber)"
+      },
+      {
+        "blueprint": "house_tempest_3",
+        "building": "house",
+        "cost": {
+          "gold": 2
+        },
+        "id": "house_tempest_3",
+        "level": 3,
+        "style": "tempest",
+        "title": "Hall house (Tempest timber)"
       },
       {
         "blueprint": "granary_tempest",
@@ -13822,6 +14310,17 @@ const TtlData = {
         "level": 1,
         "style": "tempest",
         "title": "Inn (Tempest timber)"
+      },
+      {
+        "blueprint": "library_tempest",
+        "building": "library",
+        "cost": {
+          "gold": 3
+        },
+        "id": "library_tempest",
+        "level": 1,
+        "style": "tempest",
+        "title": "Library (Tempest timber)"
       }
     ],
     "upkeep": {
@@ -13843,6 +14342,21 @@ const TtlData = {
         },
         {
           "item": "minecraft:cod",
+          "tier": 1,
+          "value": 0.5
+        },
+        {
+          "item": "minecraft:sweet_berries",
+          "tier": 1,
+          "value": 0.5
+        },
+        {
+          "item": "minecraft:beetroot",
+          "tier": 1,
+          "value": 0.5
+        },
+        {
+          "item": "minecraft:potato",
           "tier": 1,
           "value": 0.5
         },
