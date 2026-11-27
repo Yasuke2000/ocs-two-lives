@@ -260,6 +260,55 @@ units = [{ type = "tensura:direwolf", n = 3 }]
 hours = 4
 context = "normal"
 
+# Settlement raids (CL4, settle/defence.js; settle.toml [raid] forces): one row per settlement tier, Tensura raiders only.
+# Wave 6a spars (world/build/WAVE_PROGRESS.md "Wave 6a"): Easy NPC enemies land few blows on Tensura mobs (one bandit
+# beat one goblin 6-0 but lost 0-6 to three goblins and to one direwolf; one deserter lost 0-6 to one orc; the formula
+# said 98% each time), so a live raid by bandits would not match the horn's odds (GR4). Goblins, orcs and direwolves are
+# the calibrated fit set (formula v2: MAE 3.1). Context normal: injured, never fallen.
+[[force]]
+id = "raid_hamlet"
+title = "goblin raiders"
+units = [{ type = "tensura:goblin", n = 3 }]
+hours = 1
+context = "normal"
+
+[[force]]
+id = "raid_village"
+title = "goblin raiders with a wolf"
+units = [{ type = "tensura:goblin", n = 4 }, { type = "tensura:direwolf", n = 1 }]
+hours = 1
+context = "normal"
+
+[[force]]
+id = "raid_town"
+title = "an orc war party"
+units = [{ type = "tensura:orc", n = 6 }]
+hours = 1
+context = "normal"
+
+[[force]]
+id = "raid_city"
+title = "an orc war band with wolves"
+units = [{ type = "tensura:orc", n = 6 }, { type = "tensura:direwolf", n = 2 }]
+hours = 1
+context = "normal"
+
+[[force]]
+id = "raid_kingdom"
+title = "a horde at the gates"
+units = [{ type = "tensura:orc", n = 8 }, { type = "tensura:direwolf", n = 3 }]
+hours = 1
+context = "normal"
+
+# The World's Notice (GD-T7b, world/notice.js): a Calamity nation's weekly challengers. Easy NPC adventurers: CL4 resolves
+# every force with an `npc` unit by the numbers (the formula, no live AI: see the raid rows above).
+[[force]]
+id = "rogue_party"
+title = "a rogue adventurer party"
+units = [{ npc = "rogue_adventurer", n = 2 }]
+hours = 1
+context = "normal"
+
 # ---- Threat ratings (GD-T7a battle/might.js, §4 T7) -------------------------------------------------------------------
 # Might of a nation = the sum of the `top` highest CP of its members' subordinates and legionnaires (members seen within the
 # away ledger's half_days, X13: TtlAway.factor > 0); formula v2 (26/11/2026): no numbers bonus. The class is public when it changes
@@ -268,3 +317,17 @@ context = "normal"
 top = 8
 classes = [[800, "Minor"], [3300, "Hazard"]]   # Might below -> class (v2 26/11/2026: x0.55 with the new CP, same classes)
 class_top = "Calamity"
+
+# The World's Notice (GD-T7b, world/notice.js; §4 T7, §5.1: the bridge from Might to the Notice ladder of GD-T12a). A class
+# change is public: a #world-news line with the class only (G11) and a `threat` ledger line for every member. Calamity: the
+# Church's band shift is GD-T12a's `church_mood` row (wary column, tier 4+); a challenger party is registered in the Notice
+# queue at once and then every challenge_days while the nation stays Calamity, and fought (CL4, settle/defence.js) against the
+# capital's garrison once a member is online. Win: renown + win_renown to the owner, at most win_renown_week a week.
+[might.notice]
+news_up = "{nation} is now rated {class}."
+news_down = "{nation} is no longer rated {old}: {class} now."
+challenge_days = 7
+challenge_force = "rogue_party"
+challenge_lapse_days = 7     # a registered challenge nobody could meet (no member online, no garrison) lapses after this
+win_renown = 1
+win_renown_week = 2

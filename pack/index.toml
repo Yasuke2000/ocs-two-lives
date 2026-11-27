@@ -3182,11 +3182,11 @@ hash = "026bea236e06a4939ebbf841833847013d5a562468221e19992bacd81f95d65e"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/battle/hybrid.js"
-hash = "ce324295b44b26024795857a68b67d2d2be0d8983ce3e16b363c3b1cc8a83b25"
+hash = "8fac0c9e7620c85ae024e5feb3bf63919f200fd76c273acd3ff8f8084f4183e3"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/battle/might.js"
-hash = "96a931a74e5568906de5ecf88e181bb8b1ffd14260ea91af3cbe7bfbaa437951"
+hash = "32aecc2b7cab012c1f962cec450b66b2c87cd05dc450d834002cbef61b4bf457"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/battle/spar.js"
@@ -3302,7 +3302,7 @@ hash = "d2351421e076322172c9567b23cb8edce348f70a682bd8abf73a095ff7537078"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/events/calamity.js"
-hash = "e95d7a28e857f9cf8f813315039dfcd81c3d7d99c26dfdaaff0d902ed84edfaf"
+hash = "1b9cb2ad7d2835f2eb1ef79b9fc8b975f1646d747ddab5488bc395e11ef94cd5"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/events/commands.js"
@@ -3342,7 +3342,7 @@ hash = "5fda1c90b28aafbe527cf23ce1db277a9940a4d1bbea6cb568a8b7b1c93877c5"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/data.js"
-hash = "a214849c64d050cf87e7654b7c4ee4ad6328a0f4e8cbdfdb5dc3e800a505ca73"
+hash = "1e9dddd6132d6c3482f9ef34cb45e503bbb2ba955b8f103ecdb4332b37aebdf8"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/dwargon_footprint.js"
@@ -3617,6 +3617,10 @@ file = "kubejs/server_scripts/ttl/market/shop.js"
 hash = "7ff1f843a040d7375319cf5026997ed84741465baca6cce37e41acaad27323e6"
 
 [[files]]
+file = "kubejs/server_scripts/ttl/nations/banners.js"
+hash = "8d5d6cb9cefbdaeb629f1777d039f01be5a70a8bdcc6aa6ea7a64edefdf6e089"
+
+[[files]]
 file = "kubejs/server_scripts/ttl/nations/claims.js"
 hash = "b6c8496ec7e19e530b859496d300df019f9658617092d89a59a55ac3ee832d96"
 
@@ -3769,8 +3773,16 @@ file = "kubejs/server_scripts/ttl/settle/commands.js"
 hash = "e44166b58227643700a9ae081b3878fffd79710fe82a9343aa097e3fd7327133"
 
 [[files]]
+file = "kubejs/server_scripts/ttl/settle/defence.js"
+hash = "6b9db78d984d273d1064f8dd3621bd79cf90cbc9f7419b94a152924816d98cfd"
+
+[[files]]
+file = "kubejs/server_scripts/ttl/settle/density.js"
+hash = "44583717ffdd1d9e8192b0ba0ce15dcef5e9c1aa386e7c066eb9fc3a368eba9e"
+
+[[files]]
 file = "kubejs/server_scripts/ttl/settle/settle.js"
-hash = "0ce2191f7421169323ad6d94389a6d1246d54753a923f028c1950b067f6eb0aa"
+hash = "ebe015ee07d9a0d9f2f9b1aff1aef959006c2ba9f87b4e1778c682aea064a783"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/settle/signature.js"
@@ -3907,6 +3919,10 @@ hash = "5360cf64d204248611f0a8219541926c06c70bf817920f80b0ff09cb7490561c"
 [[files]]
 file = "kubejs/server_scripts/ttl/world/mandate.js"
 hash = "0aec391ba5bbc87b1a274bb9c151997d109c5f0d4e43dfb8e267c6be7ce81005"
+
+[[files]]
+file = "kubejs/server_scripts/ttl/world/notice.js"
+hash = "5813e087ccc92a1fd355dfa763e9612ea80cf5ea1e36e66a5cf777b05013d0cc"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/world/npc_gear.js"

@@ -858,6 +858,10 @@ kind = "war"
 text = "War: {what}"
 
 [[away.line]]
+kind = "raid"
+text = "Raid at {place}: {what}"
+
+[[away.line]]
 kind = "intel"
 text = "{who} bought intelligence on {place}"
 

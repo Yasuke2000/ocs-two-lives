@@ -4,7 +4,7 @@
 // (TtlSub.forceOf), counting only members seen recently (X13: TtlAway.factor > 0, i.e. within away.toml [decay]
 // half_days). Formula v2 (26/11/2026): no numbers bonus (v1's COH is gone; an army against an army of its size fights by
 // the sum of its CP). Classes: below each [might] classes bound, else class_top. The class is public (G11; the news line on a change is
-// GD-T7b, Wave 6; a change calls TtlNotice.touch, GD-T12a); the exact number is intelligence: `/ttl might` shows it to the nation's own
+// GD-T7b world/notice.js; a change calls TtlNotice.touch, GD-T12a); the exact number is intelligence: `/ttl might` shows it to the nation's own
 // members only. A solo soul has a Might of its own (`ofSoul`), shown to itself.
 // The rating letter of a single unit is TtlBattleFormula.rank (F .. S) and sits on the roster card.
 // The `might` step of world_day (order 62, after `nations`) refreshes every nation into server ttl.might
@@ -92,12 +92,14 @@ const TtlMight = {
     var self = this
     var nations = TtlNations.all(server)
     var changed = []
+    var moves = []
     Object.keys(nations).forEach(key => {
       var r = self.ofNation(server, key)
       var before = all[key] ? String(all[key].cls) : ''
       all[key] = { might: r.might, cls: r.cls, units: r.units, at: Date.now() }
       if (before && before !== r.cls) console.info(`[ttl] might: ${nations[key].name} is now ${r.cls} (was ${before})`)
       if (before && before !== r.cls) changed.push(key) // GD-T12a: the Notice score follows (after the save below)
+      if (before && before !== r.cls) moves.push({ key: key, from: before, to: r.cls }) // GD-T7b: the class-change line (after the save)
       TtlNations.membersOf(key).forEach(u => {
         var p = TtlSub.online(server, String(u))
         if (p) TtlCmd.run(server, `scoreboard players set ${p.username} ${self.OBJ} ${r.might}`)
@@ -105,6 +107,7 @@ const TtlMight = {
     })
     server.persistentData.putString(this.KEY, JSON.stringify(all))
     if (typeof TtlNotice !== 'undefined') changed.forEach(k => { try { TtlNotice.touch(server, k) } catch (e) { console.error(`[ttl] might: notice touch failed: ${e}`) } }) // GD-T12a
+    if (typeof TtlWorldNotice !== 'undefined') moves.forEach(m => { try { TtlWorldNotice.onClass(server, m.key, m.from, m.to) } catch (e) { console.error(`[ttl] might: world notice failed: ${e}`) } }) // GD-T7b
     return all
   },
 

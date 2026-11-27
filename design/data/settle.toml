@@ -194,6 +194,15 @@ tier = "town"
 amenity = true
 needs = [{ what = "candles", match = ["*candle"], min = 4 }, { what = "a lectern", match = ["minecraft:lectern"], min = 1 }]
 
+# CL4 (settle/defence.js): Walls and gate (ECONOMY §6.4.3 "raid defence"): a garrison behind them fights on ground +0.20
+# ([raid] ground). The box holds a stretch of wall and its gate.
+[[building]]
+id = "walls"
+title = "Walls and gate"
+tier = "town"
+needs = [{ what = "wall blocks", match = ["*_wall"], min = 48 },
+  { what = "a gate (fence gate or door)", match = ["*_fence_gate", "*_door"], min = 1 }]
+
 # ---- Feasts, Promotion rites and Honours; the festival (SO-E3 + GD-T11: events/feast.js) ---------------------------------
 # `/ttl feast hold` (the owner, at a Build Desk of a settlement or inside one of its Inns): meals_per_head meal units x
 # (subordinates + residents + guests) from the settlement's Granary ([upkeep] foods) and `cost` from the treasury (a sink).
@@ -586,3 +595,114 @@ output = { "minecraft:rabbit_stew" = 1 }
 id = "low_potion"
 input = { "tensura:hipokute_grass" = 4, "minecraft:glass_bottle" = 1 }
 output = { "tensura:low_potion" = 1 }
+
+# ---- Defence, raids and war damage (CL4: settle/defence.js; ECONOMY §6.4.4, COLONY_LITE CL4, GRAND_DESIGN §2.2, §3.6) -----
+# GUARDS are named subordinates posted to a settlement (`/ttl settle guard assign <id>` at a Build Desk of it, the post
+# `guard:<n>`; stowed: the garrison is a record, GR1). A RAID is the director event `settle_raid` (events.toml): it picks one
+# settlement by its raid WEIGHT (weights[tier] x the magicule density's raid factor, GD-T10, x every factor registered with
+# TtlDefence.weight: GD-T12b's raid_weight) among settlements that keep a garrison (at least one guard who can fight), are
+# older than grace_days, were not raided within cooldown_hours, whose nation is not Rebuilding and has a member online who is
+# not a test bot (GR5: no raid while the nation is offline). The raid is the force forces[tier] (battle.toml [[force]],
+# Tensura raiders) against the strongest guard roster of the settlement, run by GD-B4 (battle/hybrid.js): live when a member
+# is within 64 blocks of the Town Hall, else a horn (arrive within 3 minutes, + the Thought Link's raid warning), else auto at
+# the predicted odds; GROUND = [hybrid] garrison_ground + ground[type] for each registered building of that type. A force
+# with an Easy NPC unit is always resolved by the numbers (no live AI: the Wave 6a spars). Blocks are never touched.
+# Held: happiness + happiness_won for happiness_days. Lost: happiness + happiness_lost for happiness_days and infra -
+# infra_damage_pct % (never below 0; buildings above the new slot count stand IDLE: no output until infra is bought back).
+# A settlement with a garrison has + garrison_happiness. War (SO-W2, nations/banners.js): a war banner that falls in a
+# settlement takes the same infra damage, unless the nation is Rebuilding.
+[raid]
+enabled = true
+grace_days = 7
+cooldown_hours = 48
+weights = { hamlet = 1.0, village = 1.5, town = 2.0, city = 2.5, kingdom = 3.0 }
+forces = { hamlet = "raid_hamlet", village = "raid_village", town = "raid_town", city = "raid_city", kingdom = "raid_kingdom" }
+guards = { hamlet = 1, village = 2, town = 3, city = 4, kingdom = 5 }   # guards a settlement asks for (the GD-T13c duty `garrison`)
+ground = { guard_post = 0.10, walls = 0.20 }
+infra_damage_pct = 10
+happiness_won = 5
+happiness_lost = -10
+happiness_days = 7
+garrison_happiness = 5
+log_size = 30                    # raids kept in ttl.defence
+
+# Capturable neutral sites (ECONOMY §6.4.4; `[[war_site]]` because CL2 already owns `[site]` in this file). A site is a canon
+# landmark, never a claim. It changes hands only through a war banner (SO-W2, nations/banners.js): a banner planted within
+# `radius` of an unheld site, or one that captures an enemy's banner there, makes its nation the holder. The holder's
+# capital receives `output` every world_day (the `defence` step) into its Warehouse (CL3; nothing without one), x the away
+# factor (A1).
+[[war_site]]
+id = "ameld_ferry"
+title = "the Ameld river ferry"
+at = "ameld_source"
+radius = 32
+output = { "minecraft:cod" = 4 }
+
+[[war_site]]
+id = "ameld_mouth"
+title = "the mouth of the Great Ameld"
+at = "ameld_mouth"
+radius = 32
+output = { "minecraft:salmon" = 4 }
+
+[[war_site]]
+id = "siss_landing"
+title = "the Lake Siss landing"
+at = "lake_siss"
+radius = 32
+output = { "minecraft:cod" = 3, "minecraft:clay_ball" = 4 }
+
+[[war_site]]
+id = "orc_field"
+title = "the Orc War battlefield"
+at = "orc_camp"
+radius = 48
+output = { "minecraft:iron_ingot" = 1 }
+
+[[war_site]]
+id = "rookie_camp"
+title = "the abandoned rookie camp"
+at = "rookie_camp"
+radius = 32
+output = { "minecraft:leather" = 2 }
+
+[[war_site]]
+id = "old_well"
+title = "the old well on the Blumund road"
+at = "old_well"
+radius = 32
+output = { "minecraft:wheat" = 6 }
+
+# ---- Magicule geography (GD-T10: settle/density.js; GRAND_DESIGN §4 T10) ------------------------------------------------
+# A settlement's DENSITY = the mean Tensura chunk max magicule (ChunkStorage.getMaxMagicule) of the (2 radius + 1)^2 chunks
+# around its Town Hall, read while they are loaded and cached on the settlement (re-read after cache_days, by the world_day
+# step `density` or `/ttl settle survey` at the desk). BANDS: the Wave 0 survey (world/build/receipts/magicule_survey.json,
+# 58 anchors) found only Tensura's biome levels: 500 everywhere (its base), 2,000 in dark forest and deep dark (+1,500),
+# 20,000 in the ancient forest core (+19,500); its quartiles all fall on 500 and cannot cut four bands, so the bounds sit
+# between the biome levels: below 500 thin (no overworld biome is: kept for area configs that lower it), 500-1,499 normal,
+# 1,500-9,999 rich (Jura's dark middle), 10,000+ saturated (the core). A running magicule_storm in the settlement's canon
+# region lifts it one band. `/ttl settle survey` (any Life 2 soul, anywhere; survey_cost from the purse, a sink) reads the
+# chunks around the soul: where you found matters. Effects (`mult` per building type, settle/workers.js mult hook; `raid` =
+# the raid weight factor, settle/defence.js).
+[density]
+radius_chunks = 2
+cache_days = 7
+bands = [[500, "thin"], [1500, "normal"], [10000, "rich"]]   # mean below -> band
+band_top = "saturated"
+survey_cost = { silver = 5 }
+
+[density.effects.thin]
+raid = 0.8
+mult = { farm = 1.1 }
+
+[density.effects.normal]
+raid = 1.0
+mult = {}
+
+[density.effects.rich]
+raid = 1.25
+mult = { apothecary = 1.25 }
+
+[density.effects.saturated]
+raid = 1.5
+mult = { apothecary = 1.5 }

@@ -709,3 +709,80 @@ spars with a mean error of 35.6 points; the best refit of its knobs still missed
   `tools/check.sh`: unit tests green except `test_dwargon_carve` (dwargon_ground.png sample does not cover the box; no file
   of this change involved). `validate.py` passes (it refreshed pack/index.toml and pack.toml: commit them);
   `gen_data --check` and `gen_ttl_commands --check` pass. No restart needed: the scripts are live after `/reload`.
+
+## Wave 6a: cities defend themselves, the world takes notice (27/11/2026)
+
+Environment: as Wave 5c (own world, RCON 25576; changed files copied one by one into `server/` and local.sh's baseline `pack/`,
+then `/reload`; `tools/local.sh sync` and `restart` not used). Test cell: the Wave 0 probe platform for every new test ("far" =
+barriers over the sea at z -2800, as battle_hybrid). Out of scope (owner): SO-I4 covert (not approved), GD-T12b (Wave 6b), Wave 7.
+
+**No restart needed and no new startup registration**: every Wave 6a file is a server script, data, a doc or a test. **Restart
+pairs for the coordinator:** `settle_war_a` -> restart -> `settle_war_b` and `banners_a` -> restart -> `banners_b` (both pass with a
+`/reload` in between). **No world build awaits approval:** banners are records with an armour-stand marker; the neutral sites are
+existing anchors.
+
+| Pkg | Status | Files | Test |
+| --- | --- | --- | --- |
+| CL4 defence | **done** (peace-term hooks, site block guards, raid P effects, the "watch" office not built) | `settle/defence.js` (new: TtlDefence guards, candidates, weight hook, start through TtlHybrid, the result poll, infra damage, idle buildings, sites, step `defence` order 23, director event `settle_raid`, the T13c duty `garrison`, `/ttl settle defence`, `/ttl settle guard assign|clear`); +lines `settle/settle.js` (happiness part `safety`, a Defence button on the desk), `battle/hybrid.js` (start option `nolive`); `settle.toml [raid] [[war_site]]` + building `walls`, `battle.toml` forces `raid_hamlet..raid_kingdom`, `events.toml settle_raid`, `story.toml [[away.line]] raid`; gen_data `check_defence` | `settle_war.rcon` ok; `settle_war_a` -> reload -> `settle_war_b` ok |
+| GD-T10 Magicule Geography | **done** (training xp, the Mine's ore share, Mandate drift, canon-site pins not built) | `settle/density.js` (new: TtlDensity read of Tensura's ChunkStorage, bands, storm lift, `TtlWorkers.mult`, step `density` order 18, `/ttl settle survey`, `/ttl settle density`); `settle.toml [density]`; gen_data `check_density`; survey receipt = `world/build/receipts/magicule_survey.json` (Wave 0, read for the bands) | `density.rcon` ok |
+| SO-W2 + SO-W4 banners, a shared enemy | **done** (G5 auto defence for a fully offline defender not built: see decisions) | `nations/banners.js` (new: TtlBanners plant/guard/unguard/lower, the tick and the fast poll, fall, sites; TtlAlliance tally/poll/close; `/ttl nation banner ...`); +line `events/calamity.js` (a `poll` for TtlAlliance); `nations.toml [banner] [alliance]`; gen_data `check_banner` | `banners.rcon` ok; `banners_a` -> reload -> `banners_b` ok |
+| GD-T7b World's Notice | **done** | `world/notice.js` (new: TtlWorldNotice class line, challenge register/run/lapse, step `notice_t7` order 63, ops `/ttl might notice test|expect`); +line `battle/might.js` (onClass after the refresh); `battle.toml [might.notice]`, force `rogue_party`; gen_data `check_might_notice` | `might.rcon` (extended) ok; the challenger fight in `settle_war.rcon` |
+
+**The bandit-engagement check (the Formula v2 caveat), 48 live spars** (`ttl battle spar`, tools/calibrate_cp.py's harness: noon
+held, daylight cycle restored, ends / spawn order / targeting order alternating; 6 fights each; the Tensura types sampled live):
+
+| Matchup | Formula v2 | Live | Easy NPC side landed blows? |
+| --- | --- | --- | --- |
+| 1 bandit vs 1 goblin | 98% | 6-0 | yes (the goblin always died; the bandit kept 69-89% hp) |
+| 1 bandit vs 3 goblins | 98% | 0-6 | barely (the goblins kept 72-100% hp) |
+| 1 bandit vs 1 orc | 98% | 5-1 | yes |
+| 1 bandit vs 1 direwolf | 98% | 0-6 | some (the wolf kept 17-74%) |
+| 1 deserter vs 1 orc | 98% | 0-6 | some (the orc kept 57-100%) |
+| 1 rogue adventurer vs 1 orc | 98% | 3-3 | yes |
+| 1 rogue adventurer vs 3 goblins | 98% | 0-6 | some (33-89% left) |
+| 1 deserter vs 3 goblins | 98% | 0-6 | some (33-100% left) |
+
+Finding: Easy NPC enemies **do engage** goblins, orcs and direwolves (the calibration's "hardly attacks orcs" was the 1-vs-2 case:
+a bandit wins 1-vs-1 against an orc 5-1), but they fall apart against more than one attacker or a beast, and the formula
+overrates them badly (98% predicted where they lost 0-6). **Choice:** CL4's raid forces are Tensura raiders (goblins, orcs,
+direwolves: the calibrated fit set); every force with an Easy NPC unit (GD-T7b's `rogue_party`, GD-T12b's challengers later) is
+resolved by the formula at once (`TtlHybrid.start(... nolive)`, still refused with nobody of the side online). A GD-B5 rerun
+(Wave 7) should add Easy NPC matchups to the fit set or a crowd penalty for `npc` sheets.
+
+Player-facing changes worth knowing (rows in design/decisions.md 27/11/2026):
+- Raids: about every 12 h the director may send raiders at one settlement of a nation with a (human) member online: only a
+  settlement that keeps guards, is older than 7 days and was not raided in 48 h. Held: happiness +5 for 7 days. Lost: happiness
+  -10 and 10% of the infrastructure (a village at 200 drops to a hamlet; buildings above the slot count stand idle). A garrison
+  gives happiness +5; Walls and gate (new building type, town) give the garrison ground +0.20, a Guard post +0.10.
+- Nation duties: a settlement with fewer guards than its tier asks (1/2/3/4/5) now lists the duty "Man the garrison".
+- Magicule survey: `/ttl settle survey`, 5 silver. Jura's dark forest is rich (Apothecary x1.25, raids x1.25), the core saturated.
+- War banners in war hours: points per minute, a roused garrison, +5 and 10% infra for a taken banner, neutral sites with daily
+  goods for the capital's Warehouse.
+- A Might class change is announced on #world-news (class only). A Calamity nation meets a rogue adventurer party every week.
+
+Hooks left for Wave 6b (GD-T12b): `TtlDefence.weight(fn(server, key, s) -> factor)` (raid_weight), `TtlDefence.start(server, key, n,
+{force, kind, horn, auto, ev, check})` and `TtlDefence.listen(fn(server, raid, held, fought))` for challengers, patrols and sorties
+(an Easy NPC force goes `nolive` by itself); `TtlWorldNotice` queues kind `challenge` (watcher guild) in TtlNotice's reaction queue
+and keeps its state in step, so notice_challenge can take the queue over; `TtlAlliance.close` already books calamity_kill heat
+(GD-T12b's `ttl notice credit` can halve it there).
+
+Environment findings (Wave 6a):
+- `tools/local.sh test` exits 0 even when a line fails: read the output for `ttl: ` lines (the scratch wrapper did).
+- A lost raid can change the settlement's tier (infra 200 -> 180: village -> hamlet), so the next raid force is the smaller one.
+- The bash tool still refuses some heredocs: patches were written as Python files.
+
+gen_data checks added: `check_defence`, `check_density`, `check_banner`, `check_might_notice`. docs/dev/ttl-commands.toml: `settle
+defence|guard|survey|density ...`, `nation banner ...`, `might notice ...`; ttl-commands.md regenerated (113 commands, sub rows
+only). docs/dev/data-schema.md: `ttl.defence`, the settlement fields `raidAt`, `rbuf`, `density`, `ttl.banners`, `ttl.alliance`,
+`ttl.worldnotice`, posts `guard:<n>`, `banner:<id>`, tags `ttl.banner.*`, hybrid `nolive`.
+
+After (`tools/local.sh test all`, own world, 27/11 2,652 s, 165 tests): **159 passed, 6 skipped, 0 failing**. Was 151 passed,
+6 skipped, 1 failing of 158 (Wave 5c; the Formula v2 run: 150 ok, 2 failing). The 7 new tests (settle_war, settle_war_a, settle_war_b,
+density, banners, banners_a, banners_b) and the extended might pass inside the full run (the restart pairs back-to-back: the
+coordinator still runs each pair around a real restart); skipped are the same 6. Before the full run, run alone: density,
+settle_war, banners, might, both pairs with a /reload between their parts, then settle, duties (adapted: two posted guards keep
+the new `garrison` duty off its board), war, battle, battle_hybrid, hybrid_a, hybrid_b, expeditions, riders, subs, notice, notice_a,
+notice_b, standing, feast, festival, tribes, market, workers, contracts, specialists, construction (all green) and offices (it
+failed once in that ad-hoc sequence on a claim count, right after construction: green alone and in the full run; not a Wave 6a
+file). `gen_data --check`, `gen_ttl_commands --check`, `node tests/battle_formula.js` and `python tests/test_battle_formula.py` pass;
+`python tools/validate.py` refreshed pack/index.toml and pack.toml (commit them) and passes on the rerun.

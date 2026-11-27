@@ -1,0 +1,50 @@
+# Defence (CL4), restart pair part B (after settle_war_a.rcon and a restart): the guard posts, the held site and the open raid
+# survived (ttl.defence, the roster records, the hybrid horn's stored stamp); the horn runs out now (`hornnow`) and the raid
+# is settled by the defence poll: held (draw 0.01). Also passes with a /reload instead of the restart.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotDefA
+ttlbot spawn TtlBotDefB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotDefA life2
+ttl nation test TtlBotDefB life2
+execute in minecraft:overworld run forceload add 0 -2800
+execute in minecraft:overworld run setblock 0 149 -2800 minecraft:barrier
+execute in minecraft:overworld run setblock 2 149 -2800 minecraft:barrier
+execute in minecraft:overworld run tp TtlBotDefA 0.5 150 -2799.5
+execute in minecraft:overworld run tp TtlBotDefB 2.5 150 -2799.5
+ttl settle defence expect TtlBotDefA guards 2
+ttl settle defence expect TtlBotDefA site old_well TtlBotDefNat
+ttl settle defence expect TtlBotDefA open 1
+ttl battle hybrid expect last mode horn
+ttl battle hybrid expect last state open
+ttl battle test seed 0.01 0.5
+ttl battle hybrid test hornnow last
+ttl battle hybrid expect last mode auto
+@until 10 ttl settle defence expect TtlBotDefA lastraid held
+ttl settle defence expect TtlBotDefA open 0
+ttl settle defence expect TtlBotDefA why cooldown
+# Clean up.
+ttl settle defence test TtlBotDefA site old_well free
+ttl settle defence test TtlBotDefA wipe
+ttl battle hybrid test wipe
+ttl battle test reset
+ttl sub test TtlBotDefA wipe
+ttl sub test TtlBotDefA fast off
+ttl settle test TtlBotDefA wipe
+execute in minecraft:overworld run tp TtlBotDefA 2.5 150 -3005.5
+execute as TtlBotDefA at TtlBotDefA run ftbchunks unclaim
+execute in minecraft:overworld run setblock 0 149 -2800 minecraft:air
+execute in minecraft:overworld run setblock 2 149 -2800 minecraft:air
+execute in minecraft:overworld run forceload remove 0 -2800
+ttl away test TtlBotDefA reset
+ttl away test TtlBotDefB reset
+ttl nation test TtlBotDefA drop
+ttl nation test TtlBotDefB leaveparty
+ttl nation test TtlBotDefA leaveparty
+clear TtlBotDefA
+ttl probe cleanup
+ttlbot remove TtlBotDefA
+ttlbot remove TtlBotDefB
+ttlbot remove TtlBotProbe

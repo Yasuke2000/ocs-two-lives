@@ -19,8 +19,9 @@
 //            the rest resolves in auto with SUPPLY [cp] supply_logout (0.90). Logging out never improves the odds (§3.6).
 // Every fight is a record in ttl.hybrid (a ring of [hybrid] log_size) with its mode, odds, units and the battle id of its
 // auto part; console lines "[ttl] hybrid: #<n> mode <horn|live|auto|convert> ...".
-// API: TtlHybrid.start(server, {owner, force, at {dim, x, y, z}, place, ground, ids, horn (s), auto, still}) -> {ok, id, mode,
-//      why} · fights(server) · fight(server, ref) · poll(server) · openOf(server, uuid) · lines(f)
+// API: TtlHybrid.start(server, {owner, force, at {dim, x, y, z}, place, ground, ids, horn (s), auto, still, nolive}) -> {ok, id,
+//      mode, why} · fights(server) · fight(server, ref) · poll(server) · openOf(server, uuid) · lines(f)
+//      (`nolive`, CL4: auto at once, no horn and no live entities; still refused when nobody of the side is online)
 // Test hooks (ops): start option `still` (NoAI on both sides: nothing moves or strikes, the hp hooks decide), `horn <s>`,
 // `/ttl battle hybrid test hornnow <ref>` (the horn runs out now), `hp <ref> a <n> <hp>` / `hp <ref> b <n> <hp>` (health of
 // the n-th live garrison unit / enemy), `wipe` (every fight record; the entities of open fights discarded).
@@ -166,6 +167,16 @@ const TtlHybrid = {
     }
     var near = this.present(server, f)
     var r = this.k('live_radius', 64)
+    // CL4 (Wave 6a): `nolive` = fought by the numbers at once (a force of Easy NPC enemies: their live AI does not match the
+    // formula, settle/defence.js); a member of the side must still be online (GR5) unless the caller allows auto.
+    if (o.nolive) {
+      if (!near.length && !o.auto) return { ok: false, why: 'nobody', text: 'Nobody of that side is online: a raid does not start (GR5).' }
+      f.nolive = true
+      v.list.push(f)
+      this.save(server, v)
+      this.goAuto(server, f.id, 'fought by the numbers')
+      return { ok: true, id: id, mode: 'auto' }
+    }
     if (near.some(m => m.d <= r)) {
       v.list.push(f)
       this.save(server, v)

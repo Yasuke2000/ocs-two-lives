@@ -1,0 +1,189 @@
+# War banners and a shared enemy (SO-W2 + SO-W4: nations/banners.js, +line events/calamity.js; design/data/nations.toml
+# [banner] [alliance], battle.toml [hybrid] banner_radius 48). Two real nations on the Wave 0 probe platform: TtlBotBanNatX
+# (TtlBotBanA owner, TtlBotBanB; a settlement at the test hook's desk 2 150 -3006, infra 200) and TtlBotBanNatY (TtlBotBanC
+# owner, TtlBotBanD), at war (A's checks waived, activated at once), war hours on. The banner loop is held: ticks come from
+# `ttl nation banner test tick`. "Far" = barriers over the sea at z -2800 (200 blocks). C wears Resistance V (the roused
+# garrison may strike it: war hours).
+# 1. No war: planting refused; far from any settlement or site: refused ("place"); in the settlement: planted.
+# 2. A banner held by a garrison record (a stowed fixture goblin posted to it): an enemy member (C) within 48 blocks -> the
+#    garrison is roused (1 entity), no capture while it stands.
+# 3. Points per tick: C away -> +1 for X each tick (2 ticks: 2 : 0); calm -> the garrison stands down; out of war hours a
+#    tick does nothing.
+# 4. The banner falls: no guard, X's members away, C at the banner for 3 ticks -> Y +5 (raid_objective), the settlement loses
+#    10% of its infra (200 -> 180), #world-news.
+# 5. A banner at a neutral site (the test hook plants it there) held for 3 calm ticks takes the site (and scores 3 more).
+# 6. SO-W4: A and C both took part against a calamity: both nations earn the Alliance of the Jura and the Notice heat
+#    calamity_kill (+5); #world-news names them.
+# Expect in the log: "[ttl] banners: #<n> garrison roused: 1 unit at 2 150 -3006", "[ttl] banners: #<n> falls: TtlBotBanNatY
+# takes TtlBotBanNatX's war banner at TtlBotBanTown (20 infrastructure lost).", "[ttl] alliance: The Alliance of the Jura:
+# TtlBotBanNatX and TtlBotBanNatY stood together against the Test Calamity."
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotBanA
+ttlbot spawn TtlBotBanB
+ttlbot spawn TtlBotBanC
+ttlbot spawn TtlBotBanD
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl council test reset
+ttl nation banner test wipe
+ttl nation banner test hold on
+ttl settle test TtlBotBanA wipe
+ttl nation test TtlBotBanA drop
+ttl nation test TtlBotBanC drop
+ttl nation test TtlBotBanB leaveparty
+ttl nation test TtlBotBanD leaveparty
+ttl nation test TtlBotBanA leaveparty
+ttl nation test TtlBotBanC leaveparty
+ttl nation test TtlBotBanA life2
+ttl nation test TtlBotBanB life2
+ttl nation test TtlBotBanC life2
+ttl nation test TtlBotBanD life2
+ttl away test TtlBotBanA reset
+ttl away test TtlBotBanC reset
+ttl pvp test hours off
+clear TtlBotBanA
+clear TtlBotBanC
+execute in minecraft:overworld run forceload add 0 -2800
+execute in minecraft:overworld run setblock 0 149 -2800 minecraft:barrier
+execute in minecraft:overworld run setblock 2 149 -2800 minecraft:barrier
+execute in minecraft:overworld run setblock 4 149 -2800 minecraft:barrier
+execute in minecraft:overworld run setblock 6 149 -2800 minecraft:barrier
+execute in minecraft:overworld run tp TtlBotBanA 2.5 150 -3005.5
+execute in minecraft:overworld run tp TtlBotBanB 3.5 150 -3005.5
+execute in minecraft:overworld run tp TtlBotBanC 4.5 150 -2799.5
+execute in minecraft:overworld run tp TtlBotBanD 6.5 150 -2799.5
+ttl as TtlBotBanA ftbteams party create TtlBotBanParty1
+ttl as TtlBotBanA ftbteams party invite TtlBotBanB
+ttl as TtlBotBanB ftbteams party join TtlBotBanA
+ttl nation test TtlBotBanA boss1
+ttl econ give TtlBotBanA 5000
+ttl nation expect TtlBotBanA try_found_TtlBotBanNatX ok
+ttl as TtlBotBanC ftbteams party create TtlBotBanParty2
+ttl as TtlBotBanC ftbteams party invite TtlBotBanD
+ttl as TtlBotBanD ftbteams party join TtlBotBanC
+ttl nation test TtlBotBanC boss1
+ttl econ give TtlBotBanC 5000
+ttl nation expect TtlBotBanC try_found_TtlBotBanNatY ok
+execute as TtlBotBanA at TtlBotBanA run ftbchunks claim
+ttl settle test TtlBotBanA desk
+ttl econ give TtlBotBanA 1000
+execute as TtlBotBanA run ttl nation deposit gold 10
+ttl settle expect TtlBotBanA tryfound TtlBotBanTown ok
+ttl settle test TtlBotBanA infra 200
+ttl nation war test TtlBotBanA reset
+ttl nation war test TtlBotBanC reset
+ttl sub test TtlBotBanA wipe
+ttl sub test TtlBotBanA fast on
+effect give TtlBotBanC minecraft:resistance 600 4 true
+# 1. No war: refused. At war: far from a settlement or site refused, in the settlement planted.
+ttl nation banner expect TtlBotBanA tryplant war
+ttl nation war test TtlBotBanA waive on
+ttl nation war expect TtlBotBanA trydeclare TtlBotBanNatY ok
+ttl nation war test TtlBotBanA activate
+ttl nation war expect TtlBotBanA state TtlBotBanNatY active
+execute in minecraft:overworld run tp TtlBotBanA 0.5 150 -2799.5
+ttl nation banner expect TtlBotBanA tryplant place
+execute in minecraft:overworld run tp TtlBotBanA 2.5 150 -3005.5
+execute as TtlBotBanA run ttl nation banner plant
+ttl nation banner expect TtlBotBanA banners 1
+ttl nation banner expect TtlBotBanA last state standing
+# 2. The garrison record; an enemy within 48 blocks rouses it.
+ttl sub test TtlBotBanA fake Bangob tensura:goblin 20 3 6 1750 3 60 infantry
+execute as TtlBotBanA run ttl nation banner guard last first
+ttl pvp test hours on
+ttl nation banner expect TtlBotBanA last garrison 0
+execute in minecraft:overworld run tp TtlBotBanC 2.5 150 -2995.5
+ttl nation banner test tick
+ttl nation banner expect TtlBotBanA last roused yes
+ttl nation banner expect TtlBotBanA last garrison 1
+ttl nation banner expect TtlBotBanA last cap 0
+ttl sub expect TtlBotBanA awake 1
+ttl nation war expect TtlBotBanA score TtlBotBanNatY 0 0
+# 3. Points per tick while no enemy is near; calm stands the garrison down; nothing outside war hours.
+execute in minecraft:overworld run tp TtlBotBanC 4.5 150 -2799.5
+ttl nation banner test tick
+ttl nation war expect TtlBotBanA score TtlBotBanNatY 1 0
+ttl nation banner test tick
+ttl nation war expect TtlBotBanA score TtlBotBanNatY 2 0
+ttl nation banner expect TtlBotBanA last pts 2
+ttl nation banner test calm last
+ttl nation banner expect TtlBotBanA last roused no
+ttl nation banner expect TtlBotBanA last garrison 0
+ttl sub expect TtlBotBanA awake 0
+ttl pvp test hours never
+ttl nation banner test tick
+ttl nation war expect TtlBotBanA score TtlBotBanNatY 2 0
+ttl pvp test hours on
+# 4. No guard, X away, C at the banner for 3 ticks: the banner falls; Y +5; the settlement's infra -10%.
+execute as TtlBotBanA run ttl nation banner unguard first
+execute in minecraft:overworld run tp TtlBotBanA 0.5 150 -2799.5
+execute in minecraft:overworld run tp TtlBotBanB 2.5 150 -2799.5
+execute in minecraft:overworld run tp TtlBotBanC 2.5 150 -2995.5
+ttl nation banner test tick
+ttl nation banner expect TtlBotBanA last cap 1
+ttl nation banner test tick
+ttl nation banner expect TtlBotBanA last cap 2
+ttl nation banner test tick
+ttl nation banner expect TtlBotBanA last state fallen
+ttl nation banner expect TtlBotBanA banners 0
+ttl nation war expect TtlBotBanC score TtlBotBanNatX 5 2
+ttl settle expect TtlBotBanA infra 180
+ttl news expect world_news takes TtlBotBanNatX's war banner
+# 5. A neutral site: a banner held for 3 calm ticks takes it.
+execute in minecraft:overworld run tp TtlBotBanC 4.5 150 -2799.5
+ttl nation banner test TtlBotBanA plant 0 150 -3000 site old_well
+ttl nation banner test tick
+ttl nation banner test tick
+ttl settle defence expect TtlBotBanA site old_well none
+ttl nation banner test tick
+ttl settle defence expect TtlBotBanA site old_well TtlBotBanNatX
+ttl nation war expect TtlBotBanA score TtlBotBanNatY 5 5
+execute as TtlBotBanA run ttl nation banner
+# 6. SO-W4: a shared enemy.
+ttl notice test TtlBotBanA heatclear
+ttl notice test TtlBotBanC heatclear
+ttl nation banner expect TtlBotBanA alliance no
+ttl nation banner test alliance TtlBotBanA TtlBotBanC
+ttl nation banner test alliance close
+ttl nation banner expect TtlBotBanA alliance yes
+ttl nation banner expect TtlBotBanC alliance yes
+ttl notice expect TtlBotBanA heat 5
+ttl notice expect TtlBotBanC heat 5
+ttl news expect world_news Alliance of the Jura
+# Clean up.
+ttl nation banner test wipe
+ttl settle defence test TtlBotBanA site old_well free
+ttl settle defence test TtlBotBanA wipe
+ttl pvp test hours off
+ttl sub test TtlBotBanA wipe
+ttl sub test TtlBotBanA fast off
+ttl nation war test TtlBotBanA reset
+ttl nation war test TtlBotBanC reset
+ttl notice test TtlBotBanA reset
+ttl notice test TtlBotBanC reset
+ttl settle test TtlBotBanA wipe
+execute in minecraft:overworld run tp TtlBotBanA 2.5 150 -3005.5
+execute as TtlBotBanA at TtlBotBanA run ftbchunks unclaim
+effect clear TtlBotBanC
+execute in minecraft:overworld run setblock 0 149 -2800 minecraft:air
+execute in minecraft:overworld run setblock 2 149 -2800 minecraft:air
+execute in minecraft:overworld run setblock 4 149 -2800 minecraft:air
+execute in minecraft:overworld run setblock 6 149 -2800 minecraft:air
+execute in minecraft:overworld run forceload remove 0 -2800
+ttl away test TtlBotBanA reset
+ttl away test TtlBotBanC reset
+ttl nation test TtlBotBanA drop
+ttl nation test TtlBotBanC drop
+ttl nation test TtlBotBanB leaveparty
+ttl nation test TtlBotBanD leaveparty
+ttl nation test TtlBotBanA leaveparty
+ttl nation test TtlBotBanC leaveparty
+clear TtlBotBanA
+clear TtlBotBanC
+ttl probe cleanup
+ttlbot remove TtlBotBanA
+ttlbot remove TtlBotBanB
+ttlbot remove TtlBotBanC
+ttlbot remove TtlBotBanD
+ttlbot remove TtlBotProbe

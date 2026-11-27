@@ -1548,6 +1548,90 @@ const TtlData = {
             "type": "tensura:direwolf"
           }
         ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "raid_hamlet",
+        "title": "goblin raiders",
+        "units": [
+          {
+            "n": 3,
+            "type": "tensura:goblin"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "raid_village",
+        "title": "goblin raiders with a wolf",
+        "units": [
+          {
+            "n": 4,
+            "type": "tensura:goblin"
+          },
+          {
+            "n": 1,
+            "type": "tensura:direwolf"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "raid_town",
+        "title": "an orc war party",
+        "units": [
+          {
+            "n": 6,
+            "type": "tensura:orc"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "raid_city",
+        "title": "an orc war band with wolves",
+        "units": [
+          {
+            "n": 6,
+            "type": "tensura:orc"
+          },
+          {
+            "n": 2,
+            "type": "tensura:direwolf"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "raid_kingdom",
+        "title": "a horde at the gates",
+        "units": [
+          {
+            "n": 8,
+            "type": "tensura:orc"
+          },
+          {
+            "n": 3,
+            "type": "tensura:direwolf"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "rogue_party",
+        "title": "a rogue adventurer party",
+        "units": [
+          {
+            "n": 2,
+            "npc": "rogue_adventurer"
+          }
+        ]
       }
     ],
     "hybrid": {
@@ -1576,6 +1660,15 @@ const TtlData = {
           "Hazard"
         ]
       ],
+      "notice": {
+        "challenge_days": 7,
+        "challenge_force": "rogue_party",
+        "challenge_lapse_days": 7,
+        "news_down": "{nation} is no longer rated {old}: {class} now.",
+        "news_up": "{nation} is now rated {class}.",
+        "win_renown": 1,
+        "win_renown_week": 2
+      },
       "top": 8
     },
     "resolve": {
@@ -5546,6 +5639,25 @@ const TtlData = {
       },
       {
         "announce": {
+          "chat": "Raiders strike at {settlement}: {force}. Your garrison stands.",
+          "color": "red",
+          "sound": "minecraft:event.raid.horn",
+          "story": "",
+          "subtitle": "{settlement}",
+          "title": "Raiders"
+        },
+        "audience": "life2",
+        "capped": true,
+        "duration_minutes": 0,
+        "every": {
+          "hours": 12
+        },
+        "id": "settle_raid",
+        "label": "A settlement raid",
+        "scope": "player"
+      },
+      {
+        "announce": {
           "chat": "The champion of {tribe} stands before your Town Hall and demands fealty: /ttl tribe envoy accept [subordinate] or /ttl tribe envoy refuse.",
           "story": "",
           "subtitle": "demands fealty",
@@ -7907,6 +8019,24 @@ const TtlData = {
     ]
   },
   "nations": {
+    "alliance": {
+      "events": [
+        "calamity_rising"
+      ],
+      "id": "jura_alliance",
+      "min_nations": 2,
+      "near_polls": 3,
+      "title": "Alliance of the Jura",
+      "wardens": true
+    },
+    "banner": {
+      "calm_seconds": 30,
+      "capture_ticks": 3,
+      "offline_losses_per_day": 1,
+      "per_war": 2,
+      "points": 1,
+      "tick_seconds": 60
+    },
     "diplomacy": {
       "war_notice_hours": 24
     },
@@ -12488,8 +12618,76 @@ const TtlData = {
         ],
         "tier": "town",
         "title": "Shrine"
+      },
+      {
+        "id": "walls",
+        "needs": [
+          {
+            "match": [
+              "*_wall"
+            ],
+            "min": 48,
+            "what": "wall blocks"
+          },
+          {
+            "match": [
+              "*_fence_gate",
+              "*_door"
+            ],
+            "min": 1,
+            "what": "a gate (fence gate or door)"
+          }
+        ],
+        "tier": "town",
+        "title": "Walls and gate"
       }
     ],
+    "density": {
+      "band_top": "saturated",
+      "bands": [
+        [
+          500,
+          "thin"
+        ],
+        [
+          1500,
+          "normal"
+        ],
+        [
+          10000,
+          "rich"
+        ]
+      ],
+      "cache_days": 7,
+      "effects": {
+        "normal": {
+          "mult": {},
+          "raid": 1.0
+        },
+        "rich": {
+          "mult": {
+            "apothecary": 1.25
+          },
+          "raid": 1.25
+        },
+        "saturated": {
+          "mult": {
+            "apothecary": 1.5
+          },
+          "raid": 1.5
+        },
+        "thin": {
+          "mult": {
+            "farm": 1.1
+          },
+          "raid": 0.8
+        }
+      },
+      "radius_chunks": 2,
+      "survey_cost": {
+        "silver": 5
+      }
+    },
     "feast": {
       "cooldown_hours": 24,
       "cost": {
@@ -12677,6 +12875,42 @@ const TtlData = {
         "title": "Apothecary"
       }
     ],
+    "raid": {
+      "cooldown_hours": 48,
+      "enabled": true,
+      "forces": {
+        "city": "raid_city",
+        "hamlet": "raid_hamlet",
+        "kingdom": "raid_kingdom",
+        "town": "raid_town",
+        "village": "raid_village"
+      },
+      "garrison_happiness": 5,
+      "grace_days": 7,
+      "ground": {
+        "guard_post": 0.1,
+        "walls": 0.2
+      },
+      "guards": {
+        "city": 4,
+        "hamlet": 1,
+        "kingdom": 5,
+        "town": 3,
+        "village": 2
+      },
+      "happiness_days": 7,
+      "happiness_lost": -10,
+      "happiness_won": 5,
+      "infra_damage_pct": 10,
+      "log_size": 30,
+      "weights": {
+        "city": 2.5,
+        "hamlet": 1.0,
+        "kingdom": 3.0,
+        "town": 2.0,
+        "village": 1.5
+      }
+    },
     "recipe": [
       {
         "id": "planks_oak",
@@ -13080,6 +13314,75 @@ const TtlData = {
       ],
       "food_per_day": 1
     },
+    "war_site": [
+      {
+        "at": "ameld_source",
+        "id": "ameld_ferry",
+        "output": {
+          "minecraft:cod": 4
+        },
+        "radius": 32,
+        "title": "the Ameld river ferry",
+        "x": 200,
+        "z": -1240
+      },
+      {
+        "at": "ameld_mouth",
+        "id": "ameld_mouth",
+        "output": {
+          "minecraft:salmon": 4
+        },
+        "radius": 32,
+        "title": "the mouth of the Great Ameld",
+        "x": 2161,
+        "z": 1205
+      },
+      {
+        "at": "lake_siss",
+        "id": "siss_landing",
+        "output": {
+          "minecraft:clay_ball": 4,
+          "minecraft:cod": 3
+        },
+        "radius": 32,
+        "title": "the Lake Siss landing",
+        "x": 1100,
+        "z": -100
+      },
+      {
+        "at": "orc_camp",
+        "id": "orc_field",
+        "output": {
+          "minecraft:iron_ingot": 1
+        },
+        "radius": 48,
+        "title": "the Orc War battlefield",
+        "x": 1750,
+        "z": 550
+      },
+      {
+        "at": "rookie_camp",
+        "id": "rookie_camp",
+        "output": {
+          "minecraft:leather": 2
+        },
+        "radius": 32,
+        "title": "the abandoned rookie camp",
+        "x": -120,
+        "z": -560
+      },
+      {
+        "at": "old_well",
+        "id": "old_well",
+        "output": {
+          "minecraft:wheat": 6
+        },
+        "radius": 32,
+        "title": "the old well on the Blumund road",
+        "x": -1000,
+        "z": -340
+      }
+    ],
     "workers": {
       "buffer_days": 3,
       "chunk_loads": 64,
@@ -15307,6 +15610,10 @@ const TtlData = {
         {
           "kind": "war",
           "text": "War: {what}"
+        },
+        {
+          "kind": "raid",
+          "text": "Raid at {place}: {what}"
         },
         {
           "kind": "intel",

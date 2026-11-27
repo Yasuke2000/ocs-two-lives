@@ -195,6 +195,20 @@ audience = "life2"
 boss_id = "charybdis"
 announce = { title = "Calamity Rising", subtitle = "{boss}", chat = "{boss} has begun roaming {region} from x {x}, z {z}.", sound = "minecraft:entity.ender_dragon.growl", color = "red", story = "{boss} is roaming {region} from x {x}, z {z}." }
 
+# Settlement raids (CL4, settle/defence.js; settle.toml [raid]): raiders strike one settlement picked by its raid weight
+# among those that keep a garrison, are older than the grace and out of cooldown, and whose nation has a member online who
+# is not a test bot (GR5). The fight itself is GD-B4's horn / live / auto. canStart refuses while no settlement qualifies.
+# Only that nation's online members see the line.
+[[event]]
+id = "settle_raid"
+label = "A settlement raid"
+every = { hours = 12 }
+duration_minutes = 0
+scope = "player"
+audience = "life2"
+capped = true
+announce = { title = "Raiders", subtitle = "{settlement}", chat = "Raiders strike at {settlement}: {force}. Your garrison stands.", sound = "minecraft:event.raid.horn", color = "red", story = "" }
+
 # The Boastful Envoy (GD-T2, tribes/tribes.js): a tribe's champion visits the nation of an online Life 2 soul (test bots do
 # not count) that has a Town Hall and demands fealty. Only that nation's online members see it; the answer is
 # `/ttl tribe envoy accept [subordinate]` (a duel) or `refuse`. canStart refuses while no soul qualifies.

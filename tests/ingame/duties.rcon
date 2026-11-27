@@ -43,6 +43,14 @@ execute as TtlBotDtyA run ttl nation deposit gold 30
 ttl settle test TtlBotDtyA desk
 ttl settle expect TtlBotDtyA tryfound TtlBotDtyTown ok
 ttl settle test TtlBotDtyA infra 200
+# CL4 (Wave 6a): a village asks for 2 guards (the duty `garrison`); two posted fixture guards keep that shortage off the board.
+ttl sub test TtlBotDtyA wipe
+ttl sub test TtlBotDtyA fast on
+ttl sub test TtlBotDtyA fake Dtyguardone tensura:goblin 20 3 6 1750 3 60 infantry
+ttl sub test TtlBotDtyA fake Dtyguardtwo tensura:goblin 20 3 6 1750 3 60 infantry
+ttl settle defence expect TtlBotDtyA tryguard first ok
+ttl settle defence expect TtlBotDtyA tryguard last ok
+ttl settle defence expect TtlBotDtyA duty 0
 ttl nation duties test TtlBotDtyA reset
 # The Granary (#1) and the Farm (#2).
 execute in minecraft:overworld run fill 2 150 -3008 7 150 -3008 minecraft:barrel
@@ -116,6 +124,8 @@ ttl nation duties expect TtlBotDtyB held 0
 ttl nation duties expect TtlBotDtyB title pillar no
 # Clean up.
 ttl nation duties test TtlBotDtyA reset
+ttl sub test TtlBotDtyA wipe
+ttl sub test TtlBotDtyA fast off
 ttl nation objectives test TtlBotDtyA reset
 ttl away test TtlBotDtyA reset
 ttl away test TtlBotDtyB reset

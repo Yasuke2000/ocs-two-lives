@@ -1,0 +1,84 @@
+# Magicule geography (GD-T10: settle/density.js; design/data/settle.toml [density]; the raid weight is CL4's settle/defence.js).
+# A real nation on the Wave 0 probe platform (x 0, y 150, z -3000, open sea: Tensura's base 500 magicules, the band
+# `normal`): TtlBotDenA (owner) and TtlBotDenB, chunk 0,-188 under A claimed, a settlement founded at the test hook's desk and
+# set to infra 200 (a village: raid weight 1.5). Unsurveyed: normal. Read from the chunks: normal (mean 500). Pinned rich:
+# Apothecary x1.25, raid weight x1.25 (1.5 -> 1.875); saturated x1.5 (2.25); thin: Farm x1.1, raid x0.8 (1.2). The survey
+# costs 5 silver from the purse (100 -> 50 bronze) and, at the desk, records the band for the settlement; with 20 bronze it
+# is refused ("funds") and nothing is taken.
+# Expect in the log: "[ttl] density: TtlBotDenA surveyed minecraft:overworld <x> <z>: normal (mean 500 of 25 chunks, 50 bronze)".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotDenA
+ttlbot spawn TtlBotDenB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl settle test TtlBotDenA wipe
+ttl nation test TtlBotDenA drop
+ttl nation test TtlBotDenB leaveparty
+ttl nation test TtlBotDenA leaveparty
+ttl nation test TtlBotDenA life2
+ttl nation test TtlBotDenB life2
+clear TtlBotDenA
+execute in minecraft:overworld run tp TtlBotDenA 6 150 -2994
+execute in minecraft:overworld run tp TtlBotDenB 5 150 -2994
+ttl as TtlBotDenA ftbteams party create TtlBotDenParty
+ttl as TtlBotDenA ftbteams party invite TtlBotDenB
+ttl as TtlBotDenB ftbteams party join TtlBotDenA
+ttl nation test TtlBotDenA boss1
+ttl econ give TtlBotDenA 5000
+ttl nation expect TtlBotDenA try_found_TtlBotDensity ok
+execute as TtlBotDenA at TtlBotDenA run ftbchunks claim
+ttl settle test TtlBotDenA desk
+ttl econ give TtlBotDenA 1000
+execute as TtlBotDenA run ttl nation deposit gold 10
+ttl settle expect TtlBotDenA tryfound TtlBotDenTown ok
+ttl settle test TtlBotDenA infra 200
+ttl settle expect TtlBotDenA tier village
+# Unsurveyed: normal; read from the loaded chunks around the Town Hall: normal (the sea: 500).
+ttl settle density expect TtlBotDenA band normal
+ttl settle defence expect TtlBotDenA weight 1.5
+ttl settle density test TtlBotDenA read
+ttl settle density expect TtlBotDenA band normal
+ttl settle density expect TtlBotDenA read normal
+# Rich: Apothecary x1.25 and the raid weight x1.25.
+ttl settle density test TtlBotDenA band rich
+ttl settle density expect TtlBotDenA band rich
+ttl settle density expect TtlBotDenA mult apothecary 1.25
+ttl settle density expect TtlBotDenA mult farm 1
+ttl settle density expect TtlBotDenA raid 1.25
+ttl settle defence expect TtlBotDenA weight 1.875
+# Saturated x1.5; thin: farms x1.1, raid weight x0.8.
+ttl settle density test TtlBotDenA band saturated
+ttl settle density expect TtlBotDenA mult apothecary 1.5
+ttl settle defence expect TtlBotDenA weight 2.25
+ttl settle density test TtlBotDenA band thin
+ttl settle density expect TtlBotDenA mult farm 1.1
+ttl settle density expect TtlBotDenA mult apothecary 1
+ttl settle defence expect TtlBotDenA weight 1.2
+ttl settle density test TtlBotDenA band off
+# The survey: 5 silver from the purse; at the desk it records the band for the settlement.
+ttl settle density test TtlBotDenA band rich
+clear TtlBotDenA
+ttl econ give TtlBotDenA 100
+ttl settle density expect TtlBotDenA trysurvey ok
+ttl econ expect TtlBotDenA balance 50
+ttl settle density expect TtlBotDenA band normal
+execute as TtlBotDenA run ttl settle survey
+ttl econ expect TtlBotDenA balance 0
+clear TtlBotDenA
+ttl econ give TtlBotDenA 20
+ttl settle density expect TtlBotDenA trysurvey funds
+ttl econ expect TtlBotDenA balance 20
+execute as TtlBotDenA run ttl settle density
+# Clean up.
+clear TtlBotDenA
+ttl settle test TtlBotDenA wipe
+execute in minecraft:overworld run tp TtlBotDenA 6 150 -2994
+execute as TtlBotDenA at TtlBotDenA run ftbchunks unclaim
+ttl nation test TtlBotDenA drop
+ttl nation test TtlBotDenB leaveparty
+ttl nation test TtlBotDenA leaveparty
+ttl probe cleanup
+ttlbot remove TtlBotDenA
+ttlbot remove TtlBotDenB
+ttlbot remove TtlBotProbe

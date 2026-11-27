@@ -1,0 +1,176 @@
+# Defence and settlement raids (CL4: settle/defence.js, +lines settle/settle.js (happiness `safety`, the desk menu),
+# battle/hybrid.js (`nolive`); design/data/settle.toml [raid] [[war_site]], battle.toml raid_* / rogue_party forces). A real
+# nation on the Wave 0 probe platform: TtlBotDefA (owner) and TtlBotDefB, chunk 0,-188 claimed, the Town Hall at the test
+# hook's desk (2 150 -3006: the garrison stands 2 south of it, raiders 8 further), infra 200 (a village: 4 slots, raid force
+# raid_village = 4 goblins + a direwolf, weight 1.5, 2 guards asked). "200 blocks away" = barriers over the sea at z -2800.
+# 1. A new settlement is in its grace; without guards it keeps no garrison (and the duty `garrison` opens); two fixture Gobtas
+#    posted as guards (the second post refused for the first: it already guards). Test bots never draw the director's raid
+#    (GR5: a human member online) until the `bots` hook. Happiness 50 + 5 (a garrison).
+# 2. HORN -> AUTO, held (seed 0.01): both members 200 blocks away; the horn (5 s) runs out, the garrison holds by the
+#    numbers: happiness + 5 for 7 days (60), a `raid` ledger line, the settlement in cooldown.
+# 3. Lost (seed 0.99): infra 200 -> 180 (10%: the village drops back to a hamlet), slots 4 -> 3, the 4th of four buildings
+#    stands idle; happiness 50 + 5 - 10 = 45.
+# 4. LIVE: the owner at the post (now a hamlet after the lost infra: raid_hamlet, 3 goblins): 2 fresh garrison entities and 3
+#    raiders stand (`still`), the raiders die -> held, garrison stowed.
+# 5. GD-T7b challengers (rogue_party, Easy NPC adventurers: fought by the numbers at once, mode auto): lost (seed 0.99), no
+#    infra damage (injuries only); the challenge is done.
+# 6. A neutral site held: the holder is named on #world-news.
+# Expect in the log: "[ttl] defence: raid #<n> on TtlBotDefTown (TtlBotDefNat): goblin raiders with a wolf vs TtlBotDefA's
+# garrison (2, ground 1.1), hybrid #<h> mode horn", "[ttl] defence: raid #<n> at TtlBotDefTown -> lost (auto loss), infra -20",
+# "[ttl] defence: challenge #<n> at TtlBotDefTown -> lost (auto loss)".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotDefA
+ttlbot spawn TtlBotDefB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl settle test TtlBotDefA wipe
+ttl settle defence test TtlBotDefA wipe
+ttl battle hybrid test wipe
+ttl battle test reset
+ttl might notice test wipe
+ttl might notice test hold on
+ttl nation test TtlBotDefA drop
+ttl nation test TtlBotDefB leaveparty
+ttl nation test TtlBotDefA leaveparty
+ttl nation test TtlBotDefA life2
+ttl nation test TtlBotDefB life2
+ttl away test TtlBotDefA reset
+ttl away test TtlBotDefB reset
+clear TtlBotDefA
+execute in minecraft:overworld run tp TtlBotDefA 2.5 150 -3005.5
+execute in minecraft:overworld run tp TtlBotDefB 5 150 -2994
+ttl as TtlBotDefA ftbteams party create TtlBotDefParty
+ttl as TtlBotDefA ftbteams party invite TtlBotDefB
+ttl as TtlBotDefB ftbteams party join TtlBotDefA
+ttl nation test TtlBotDefA boss1
+ttl econ give TtlBotDefA 5000
+ttl nation expect TtlBotDefA try_found_TtlBotDefNat ok
+execute as TtlBotDefA at TtlBotDefA run ftbchunks claim
+ttl settle test TtlBotDefA desk
+ttl econ give TtlBotDefA 1000
+execute as TtlBotDefA run ttl nation deposit gold 10
+ttl settle expect TtlBotDefA tryfound TtlBotDefTown ok
+ttl settle test TtlBotDefA infra 200
+ttl settle expect TtlBotDefA slots 4
+ttl sub test TtlBotDefA wipe
+ttl sub test TtlBotDefB wipe
+ttl sub test TtlBotDefA fast on
+# 1. Grace, then no garrison; two guards; bots and the director.
+ttl settle defence expect TtlBotDefA why grace
+ttl settle defence test TtlBotDefA age 30
+ttl settle defence expect TtlBotDefA why garrison
+ttl settle defence expect TtlBotDefA duty 1
+ttl sub test TtlBotDefA fake Gobtaone tensura:goblin 20 3 6 1750 3 60 infantry
+ttl sub test TtlBotDefA fake Gobtatwo tensura:goblin 20 3 6 1750 3 60 infantry
+ttl settle defence expect TtlBotDefA tryguard first ok
+ttl settle defence expect TtlBotDefA tryguard first post
+execute as TtlBotDefA run ttl settle guard assign last
+ttl settle defence expect TtlBotDefA guards 2
+ttl settle defence expect TtlBotDefA garrison 2
+ttl settle defence expect TtlBotDefA duty 0
+ttl settle defence expect TtlBotDefA ground 1.1
+ttl settle defence expect TtlBotDefA weight 1.5
+ttl settle defence expect TtlBotDefA why nobody
+ttl settle defence expect TtlBotDefA candidate no
+ttl settle defence test TtlBotDefA bots on
+ttl settle defence expect TtlBotDefA candidate yes
+ttl settle defence expect TtlBotDefA why none
+ttl settle defence test TtlBotDefA bots off
+ttl settle test TtlBotDefA daily
+ttl settle expect TtlBotDefA happiness 55
+execute as TtlBotDefA run ttl settle defence
+# 2. The horn, nobody comes: held by the numbers.
+execute in minecraft:overworld run forceload add 0 -2800
+execute in minecraft:overworld run setblock 0 149 -2800 minecraft:barrier
+execute in minecraft:overworld run setblock 2 149 -2800 minecraft:barrier
+execute in minecraft:overworld run tp TtlBotDefA 0.5 150 -2799.5
+execute in minecraft:overworld run tp TtlBotDefB 2.5 150 -2799.5
+ttl battle test seed 0.01 0.5
+ttl settle defence test TtlBotDefA raid horn 5
+ttl battle hybrid expect last mode horn
+ttl settle defence expect TtlBotDefA open 1
+@until 20 ttl settle defence expect TtlBotDefA lastraid held
+ttl battle hybrid expect last result auto_win
+ttl settle defence expect TtlBotDefA open 0
+ttl settle defence expect TtlBotDefA lastinfra 0
+ttl away expect TtlBotDefB lines raid 1
+ttl settle test TtlBotDefA daily
+ttl settle expect TtlBotDefA happiness 60
+ttl settle defence expect TtlBotDefA why cooldown
+ttl settle defence expect TtlBotDefA tryraid cooldown
+# 3. Lost: 10% of the infra, a building idle.
+ttl settle defence test TtlBotDefA cooldown off
+ttl settle defence test TtlBotDefA fakebuilding farm
+ttl settle defence test TtlBotDefA fakebuilding farm
+ttl settle defence test TtlBotDefA fakebuilding farm
+ttl settle defence test TtlBotDefA fakebuilding farm
+ttl settle defence expect TtlBotDefA idle 0
+ttl battle test seed 0.99 0.5
+ttl settle defence test TtlBotDefA raid horn 5
+@until 20 ttl settle defence expect TtlBotDefA lastraid lost
+ttl battle hybrid expect last result auto_loss
+ttl settle expect TtlBotDefA infra 180
+ttl settle expect TtlBotDefA slots 3
+ttl settle defence expect TtlBotDefA idle 1
+ttl settle defence expect TtlBotDefA lastinfra 20
+ttl settle test TtlBotDefA daily
+ttl settle expect TtlBotDefA happiness 45
+# 4. Live: the owner at the post; the raiders die, the garrison holds and is stowed.
+ttl settle defence test TtlBotDefA cooldown off
+execute in minecraft:overworld run tp TtlBotDefA 2.5 150 -3005.5
+# The lost raid left the Gobtas injured (downed, 24 h): two fresh guards.
+ttl sub test TtlBotDefA wipe
+ttl sub test TtlBotDefA fake Gobtathree tensura:goblin 20 3 6 1750 3 60 infantry
+ttl sub test TtlBotDefA fake Gobtafour tensura:goblin 20 3 6 1750 3 60 infantry
+ttl settle defence expect TtlBotDefA tryguard first ok
+ttl settle defence expect TtlBotDefA tryguard last ok
+ttl settle defence test TtlBotDefA raid still
+ttl battle hybrid expect last mode live
+@sleep 1
+ttl battle hybrid expect last garrison 2
+ttl battle hybrid expect last enemies 3
+ttl sub expect TtlBotDefA awake 2
+execute in minecraft:overworld run kill @e[tag=ttl.hybrid.enemy]
+@until 10 ttl settle defence expect TtlBotDefA lastraid held
+ttl battle hybrid expect last result won
+ttl sub expect TtlBotDefA awake 0
+# 5. GD-T7b: a challenger party, fought by the numbers; no infra damage.
+ttl might notice test TtlBotDefNat challenge
+ttl might notice expect TtlBotDefNat challenge queued
+ttl battle test seed 0.99 0.5
+ttl might notice test TtlBotDefNat run
+ttl battle hybrid expect last mode auto
+ttl settle defence expect TtlBotDefA lastkind challenge
+ttl settle defence expect TtlBotDefA lastraid lost
+ttl might notice expect TtlBotDefNat challenge done
+ttl settle expect TtlBotDefA infra 180
+# 6. A neutral site.
+ttl settle defence test TtlBotDefA site old_well hold
+ttl settle defence expect TtlBotDefA site old_well TtlBotDefNat
+ttl news expect world_news holds the old well
+ttl settle defence test TtlBotDefA site old_well free
+ttl settle defence expect TtlBotDefA site old_well none
+# Clean up.
+ttl settle defence test TtlBotDefA wipe
+ttl might notice test wipe
+ttl battle hybrid test wipe
+ttl battle test reset
+ttl sub test TtlBotDefA wipe
+ttl sub test TtlBotDefA fast off
+ttl settle test TtlBotDefA wipe
+execute in minecraft:overworld run tp TtlBotDefA 2.5 150 -3005.5
+execute as TtlBotDefA at TtlBotDefA run ftbchunks unclaim
+execute in minecraft:overworld run setblock 0 149 -2800 minecraft:air
+execute in minecraft:overworld run setblock 2 149 -2800 minecraft:air
+execute in minecraft:overworld run forceload remove 0 -2800
+ttl away test TtlBotDefA reset
+ttl away test TtlBotDefB reset
+ttl nation test TtlBotDefA drop
+ttl nation test TtlBotDefB leaveparty
+ttl nation test TtlBotDefA leaveparty
+clear TtlBotDefA
+ttl probe cleanup
+ttlbot remove TtlBotDefA
+ttlbot remove TtlBotDefB
+ttlbot remove TtlBotProbe

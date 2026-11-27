@@ -1,0 +1,58 @@
+# Defence (CL4), restart pair part A (then a restart, then settle_war_b.rcon): a settlement with two posted guards, a neutral
+# site held, and a raid whose horn (900 s) is still sounding when the bots leave. Part B checks that the guard posts, the
+# site, the open raid and its hybrid horn survived, then lets the horn run out. Also passes with a /reload between them.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotDefA
+ttlbot spawn TtlBotDefB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl settle test TtlBotDefA wipe
+ttl settle defence test TtlBotDefA wipe
+ttl battle hybrid test wipe
+ttl battle test reset
+ttl nation test TtlBotDefA drop
+ttl nation test TtlBotDefB leaveparty
+ttl nation test TtlBotDefA leaveparty
+ttl nation test TtlBotDefA life2
+ttl nation test TtlBotDefB life2
+clear TtlBotDefA
+execute in minecraft:overworld run tp TtlBotDefA 2.5 150 -3005.5
+execute in minecraft:overworld run tp TtlBotDefB 5 150 -2994
+ttl as TtlBotDefA ftbteams party create TtlBotDefParty
+ttl as TtlBotDefA ftbteams party invite TtlBotDefB
+ttl as TtlBotDefB ftbteams party join TtlBotDefA
+ttl nation test TtlBotDefA boss1
+ttl econ give TtlBotDefA 5000
+ttl nation expect TtlBotDefA try_found_TtlBotDefNat ok
+execute as TtlBotDefA at TtlBotDefA run ftbchunks claim
+ttl settle test TtlBotDefA desk
+ttl econ give TtlBotDefA 1000
+execute as TtlBotDefA run ttl nation deposit gold 10
+ttl settle expect TtlBotDefA tryfound TtlBotDefTown ok
+ttl settle test TtlBotDefA infra 200
+ttl settle defence test TtlBotDefA age 30
+ttl sub test TtlBotDefA wipe
+ttl sub test TtlBotDefA fast on
+ttl sub test TtlBotDefA fake Gobtaone tensura:goblin 20 3 6 1750 3 60 infantry
+ttl sub test TtlBotDefA fake Gobtatwo tensura:goblin 20 3 6 1750 3 60 infantry
+ttl settle defence expect TtlBotDefA tryguard first ok
+ttl settle defence expect TtlBotDefA tryguard last ok
+ttl settle defence test TtlBotDefA site old_well hold
+execute in minecraft:overworld run forceload add 0 -2800
+execute in minecraft:overworld run setblock 0 149 -2800 minecraft:barrier
+execute in minecraft:overworld run setblock 2 149 -2800 minecraft:barrier
+execute in minecraft:overworld run tp TtlBotDefA 0.5 150 -2799.5
+execute in minecraft:overworld run tp TtlBotDefB 2.5 150 -2799.5
+ttl settle defence test TtlBotDefA raid horn 900
+ttl battle hybrid expect last mode horn
+ttl settle defence expect TtlBotDefA open 1
+ttl settle defence expect TtlBotDefA guards 2
+ttlbot remove TtlBotDefA
+ttlbot remove TtlBotDefB
+execute in minecraft:overworld run setblock 0 149 -2800 minecraft:air
+execute in minecraft:overworld run setblock 2 149 -2800 minecraft:air
+execute in minecraft:overworld run forceload remove 0 -2800
+ttl battle hybrid expect last state open
+ttl probe cleanup
+ttlbot remove TtlBotProbe

@@ -480,3 +480,37 @@ target = [1, 1]
 reward = { bronze = 80 }
 weight = 1
 needs = "ward"
+
+# ---- War banners (SO-W2: nations/banners.js; SOCIETY W2, GRAND_DESIGN §3.6 row "War banner", §6 G5) ------------------------
+# Objectives that are not blocks. In an ACTIVE war a member plants a banner where they stand (`/ttl nation banner plant`):
+# inside one of the nation's own settlements ([settle] radius of its Town Hall) or within a neutral site's radius (settle.toml
+# [[war_site]]); at most per_war banners per war. Members post subordinates to it as its GARRISON (`/ttl nation banner guard
+# <banner> <id>`, the post `banner:<id>`, stowed). Every tick_seconds IN WAR HOURS (pvp.toml): a member of the enemy nation
+# online within battle.toml [hybrid] banner_radius rouses the garrison (up to [hybrid] garrison_live units at the banner,
+# Aggressive, set on the nearest enemy; the downed rule and the war-hour PvP rules hold); calm_seconds without an enemy
+# near stows it again. A tick with no enemy near scores `points` for the holder (TtlWar.score, kind banner). An enemy near
+# with no standing garrison unit and no member of the holder's side near advances the capture; after capture_ticks the
+# banner FALLS: the enemy scores [war] score.raid_objective, a banner in a settlement takes settle.toml [raid]
+# infra_damage_pct of its infra (not while Rebuilding), a banner at a site hands the site to the enemy (who now holds it with
+# a banner of its own). G5: a nation with no member online loses at most offline_losses_per_day banners a day. The banners of a
+# war come down when it ends.
+[banner]
+per_war = 2
+tick_seconds = 60
+points = 1
+capture_ticks = 3
+calm_seconds = 30
+offline_losses_per_day = 1
+
+# ---- A shared enemy (SO-W4: nations/banners.js TtlAlliance, +line events/calamity.js; SOCIETY W4) ----------------------------
+# While a boss of one of `events` roams (calamity_rising), every member who hit it or stood near it for near_polls boss polls
+# counts for their nation. When it is gone (beaten or lost), every nation that took part earns the joint title (when at
+# least min_nations took part; the Forest Mandate's wardens share it, GD-T6) and the Notice heat `calamity_kill` (GD-T12a);
+# online members get the title stage ttl.title.<id>. A #world-news line names them.
+[alliance]
+id = "jura_alliance"
+title = "Alliance of the Jura"
+events = ["calamity_rising"]
+near_polls = 3
+min_nations = 2
+wardens = true

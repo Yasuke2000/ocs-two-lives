@@ -4331,6 +4331,132 @@ def check_notice(nt: dict, data: dict) -> None:
 DUTY_IDS = ["feed", "supply_site", "fill_need", "ward", "garrison", "bill", "tribe", "shipment", "envoy"]
 
 
+def check_defence(st: dict, data: dict) -> None:
+    """settle.toml [raid] and [[war_site]] (CL4: settle/defence.js)."""
+    w = "settle.toml [raid]"
+    r = st.get("raid")
+    if not isinstance(r, dict):
+        raise SystemExit(f"{w} missing")
+    tiers = st.get("infra", {}).get("tiers", {})
+    forces = {f["id"]: f for f in data.get("battle", {}).get("force", [])}
+    if not isinstance(r.get("enabled"), bool):
+        raise SystemExit(f"{w}: enabled = true|false")
+    for k in ("grace_days", "cooldown_hours", "infra_damage_pct", "happiness_days", "log_size"):
+        if not is_int(r.get(k)) or r[k] < 0:
+            raise SystemExit(f"{w}: {k} must be an integer >= 0")
+    if not 0 <= r["infra_damage_pct"] <= 100 or r["log_size"] < 1:
+        raise SystemExit(f"{w}: infra_damage_pct 0-100, log_size >= 1")
+    for k in ("happiness_won", "happiness_lost", "garrison_happiness"):
+        if not is_int(r.get(k)):
+            raise SystemExit(f"{w}: {k} must be an integer")
+    for k in ("weights", "forces", "guards"):
+        if sorted(r.get(k, {})) != sorted(tiers):
+            raise SystemExit(f"{w}: {k} needs every [infra] tier ({', '.join(tiers)})")
+    if not all(is_num(v) and v >= 0 for v in r["weights"].values()):
+        raise SystemExit(f"{w}: weights are numbers >= 0")
+    if not all(is_int(v) and v >= 0 for v in r["guards"].values()):
+        raise SystemExit(f"{w}: guards are integers >= 0")
+    for tier, fid in r["forces"].items():
+        f = forces.get(fid)
+        if not f:
+            raise SystemExit(f"{w}: forces.{tier} = {fid!r} is not a battle.toml [[force]]")
+        if f.get("boss"):
+            raise SystemExit(f"{w}: forces.{tier} = {fid!r} is a boss (X14: never auto-resolved)")
+        if f.get("context", "normal") == "dangerous":
+            raise SystemExit(f"{w}: forces.{tier} = {fid!r} is dangerous: raids are context normal (NG1)")
+    btypes = {b["id"] for b in st.get("building", [])}
+    for t, g in r.get("ground", {}).items():
+        if t not in btypes or not is_num(g) or not 0 <= g <= 1:
+            raise SystemExit(f"{w}: ground.{t} must be a settle.toml building type = 0-1")
+    seen = set()
+    item = re.compile(r"[a-z0-9_]+:[a-z0-9_/]+")
+    for s in st.get("war_site", []):
+        sw = f"settle.toml [[war_site]] {s.get('id', '?')!r}"
+        if not re.fullmatch(r"[a-z0-9_]+", str(s.get("id", ""))) or s["id"] in seen or not str(s.get("title", "")).strip():
+            raise SystemExit(f"{sw}: a unique [a-z0-9_] id and a title")
+        seen.add(s["id"])
+        anchor_refs.resolve_at(sw, s)
+        if not is_int(s.get("radius")) or not 8 <= s["radius"] <= 128:
+            raise SystemExit(f"{sw}: radius 8-128")
+        out = s.get("output")
+        if not isinstance(out, dict) or not out or not all(item.fullmatch(k) and is_int(v) and v >= 1 for k, v in out.items()):
+            raise SystemExit(f"{sw}: output = {{ <item id> = n >= 1 }}")
+    if not seen:
+        raise SystemExit("settle.toml: at least one [[war_site]]")
+
+
+def check_density(st: dict, data: dict) -> None:
+    """settle.toml [density] (GD-T10: settle/density.js)."""
+    w = "settle.toml [density]"
+    coins = data.get("economy", {}).get("coins", {}).get("chain", [])
+    d = st.get("density")
+    if not isinstance(d, dict):
+        raise SystemExit(f"{w} missing")
+    if not is_int(d.get("radius_chunks")) or not 0 <= d["radius_chunks"] <= 4 or not is_int(d.get("cache_days")) or d["cache_days"] < 1:
+        raise SystemExit(f"{w}: radius_chunks 0-4, cache_days >= 1")
+    bands = d.get("bands", [])
+    lows = [b[0] for b in bands]
+    names = [str(b[1]) for b in bands] + [str(d.get("band_top", ""))]
+    if names != ["thin", "normal", "rich", "saturated"] or lows != sorted(lows) or not all(is_num(x) and x >= 0 for x in lows):
+        raise SystemExit(f"{w}: bands = rising [[bound, thin|normal|rich]] and band_top = saturated")
+    coin_table(f"{w} survey_cost", d.get("survey_cost"), coins)
+    btypes = {b["id"] for b in st.get("building", [])}
+    eff = d.get("effects", {})
+    if sorted(eff) != sorted(names):
+        raise SystemExit(f"{w}.effects needs every band ({', '.join(names)})")
+    for band, e in eff.items():
+        if not is_num(e.get("raid")) or not 0 <= e["raid"] <= 3:
+            raise SystemExit(f"{w}.effects.{band}: raid 0-3")
+        for t, m in e.get("mult", {}).items():
+            if t not in btypes or not is_num(m) or not 0 < m <= 3:
+                raise SystemExit(f"{w}.effects.{band}.mult: {t!r} must be a settle.toml building type = (0, 3]")
+
+
+def check_banner(nat: dict, data: dict) -> None:
+    """nations.toml [banner] and [alliance] (SO-W2 + SO-W4: nations/banners.js)."""
+    b = nat.get("banner")
+    if not isinstance(b, dict):
+        raise SystemExit("nations.toml [banner] missing")
+    for k in ("per_war", "tick_seconds", "points", "capture_ticks", "calm_seconds"):
+        if not is_int(b.get(k)) or b[k] < 1:
+            raise SystemExit(f"nations.toml [banner] {k} must be an integer >= 1")
+    if not is_int(b.get("offline_losses_per_day")) or b["offline_losses_per_day"] < 0:
+        raise SystemExit("nations.toml [banner] offline_losses_per_day must be an integer >= 0")
+    if not is_int(nat.get("war", {}).get("score", {}).get("raid_objective")):
+        raise SystemExit("nations.toml [war] score.raid_objective is the points of a taken banner")
+    a = nat.get("alliance")
+    if not isinstance(a, dict):
+        raise SystemExit("nations.toml [alliance] missing")
+    if not re.fullmatch(r"[a-z0-9_]+", str(a.get("id", ""))) or not str(a.get("title", "")).strip():
+        raise SystemExit("nations.toml [alliance]: an [a-z0-9_] id and a title")
+    events = {e.get("id") for e in data.get("events", {}).get("event", [])}
+    if not a.get("events") or any(e not in events for e in a["events"]):
+        raise SystemExit("nations.toml [alliance] events must be events.toml events")
+    if not is_int(a.get("near_polls")) or a["near_polls"] < 1 or not is_int(a.get("min_nations")) or a["min_nations"] < 1 or not isinstance(a.get("wardens"), bool):
+        raise SystemExit("nations.toml [alliance]: near_polls >= 1, min_nations >= 1, wardens true|false")
+    heat = {h.get("kind") for h in data.get("notice", {}).get("heat", [])}
+    if heat and "calamity_kill" not in heat:
+        raise SystemExit("notice.toml [[heat]] needs calamity_kill (SO-W4)")
+
+
+def check_might_notice(battle: dict, data: dict) -> None:
+    """battle.toml [might.notice] (GD-T7b: world/notice.js)."""
+    w = "battle.toml [might.notice]"
+    m = battle.get("might", {}).get("notice")
+    if not isinstance(m, dict):
+        raise SystemExit(f"{w} missing")
+    for k in ("news_up", "news_down"):
+        if "{nation}" not in str(m.get(k, "")) or "{class}" not in str(m.get(k, "")):
+            raise SystemExit(f"{w}: {k} needs {{nation}} and {{class}} (G11: the class, never the number)")
+    for k in ("challenge_days", "challenge_lapse_days", "win_renown", "win_renown_week"):
+        if not is_int(m.get(k)) or m[k] < 0:
+            raise SystemExit(f"{w}: {k} must be an integer >= 0")
+    forces = {f["id"]: f for f in battle.get("force", [])}
+    f = forces.get(m.get("challenge_force"))
+    if not f or f.get("boss") or f.get("context", "normal") != "normal":
+        raise SystemExit(f"{w}: challenge_force must be a battle.toml [[force]] of context normal (not a boss)")
+
+
 def check_duties(req: dict, data: dict) -> None:
     """requests.toml [nation] [[duty]] (nations/duties.js, GD-T13c, GRAND_DESIGN §4b.2)."""
     w = "requests.toml [nation]"
@@ -4583,6 +4709,13 @@ def render() -> dict[Path, str]:
         check_notice(data["notice"], data)
     if "requests" in data:
         check_duties(data["requests"], data)
+    # Wave 6a
+    if "settle" in data and "battle" in data:
+        check_defence(data["settle"], data)
+        check_density(data["settle"], data)
+        check_might_notice(data["battle"], data)
+    if "nations" in data:
+        check_banner(data["nations"], data)
 
 
     if "arenas" in data:
