@@ -1,5 +1,5 @@
 # The one stat model (GD-B3a, battle/formula.js -> TtlBattleFormula; world/build/GRAND_DESIGN.md §3.2 + §3.5; formula v2
-# 26/11/2026, calibrated against live spars: world/build/receipts/cp_calibration.json). CP is computed from a unit's own
+# 26/11/2026, v2.1 27/11/2026 (Easy NPC knobs), calibrated against live spars: world/build/receipts/cp_calibration.json). CP is computed from a unit's own
 # attributes and Tensura EP; the live fight and the auto-resolve read the same sheet (GR4).
 # battle/formula.js DEFAULTS mirror [cp] (tests/test_battle_formula.py checks it); the golden vectors are §3.3 and the
 # examples of §3.5-3.6 (tests/battle_formula.js). [fate] is GD-B2's downed rule (subs/guard.js); [resolve], [samples] and
@@ -25,14 +25,21 @@ aura_min = 0.8
 aura_max = 4.0
 scale = 10                # CP = round(scale x sqrt(EHP x DPS) x AURA); a force's S = scale x sqrt(HP x D) (v2, below)
 default_ep = 1000         # Easy NPC enemies have no EP
-rates = { infantry = 1.0, cavalry = 1.0, ranged = 0.8, beast = 0.6 }   # v2 spars: beasts (direwolf, knight spider) land fewer
-                          # of their blows than their attack says (slower swings: 10-30 ticks against the 5 of goblin, orc, lizardman)
+rates = { infantry = 1.0, cavalry = 1.0, ranged = 0.8, beast = 0.6, npc = 0.3 }   # v2 spars: beasts (direwolf, knight spider)
+                          # land fewer of their blows than their attack says (slower swings: 10-30 ticks against the 5 of goblin,
+                          # orc, lizardman). v2.1 (Wave 7b spars, 27/11/2026): a melee Easy NPC enemy (battle.js npcSheet role
+                          # `npc`: bandit, deserter, rogue adventurer, temple knight) swings every 2-4 s: 0.3
+# v2.1: a unit's blow x (enemies per unit of its side, at least 1) ^ -focus[role]. An Easy NPC turns on whoever hit it last and
+# loses its swing: one bandit beats one goblin 19-1 and loses to three 0-20 (Wave 7b). Tensura types: 0 (one orc beats three
+# goblins 30-0).
+focus = { npc = 1.5 }
 # Stances (GD-B2, subs/stance.js): the modifier ttl:sub_stance on the live entity, the same numbers in CP. Line is the
 # baseline (no modifier, GD-B2 decision 26/11: the worked sheets of §3.3 and the examples of §3.5 carry no Line bonus).
 stances = { line = { atk = 1.0, arm = 0 }, wedge = { atk = 1.15, arm = -2 }, guard = { atk = 0.9, arm = 4 }, skirmish = { atk = 0.85, arm = 0 } }
 # CP below -> letter. Formula v2 (26/11/2026) rescaled the upper bounds so each canonical type keeps its Guild danger rank
-# under the new CP (goblin F 34, orc E 67, lizardman D 83, direwolf C 120, bandit C 156, knight spider A 444, Orc Lord
-# Special A 967).
+# under the new CP (goblin F 34, orc E 67, lizardman D 83, direwolf C 120, knight spider A 444, Orc Lord Special A 967).
+# v2.1 (27/11/2026): the bandit is D 86 (was C 156: its npc rate 0.3), a fair letter for an enemy that beats one orc 15 of 20
+# and loses to one direwolf 17 of 20; the Tensura types keep theirs.
 ranks = [[40, "F"], [75, "E"], [110, "D"], [200, "C"], [400, "B"], [800, "A"], [1600, "Special A"]]
 rank_top = "S"            # boss only in this era
 # Formula v2: S_A = scale x sqrt(HP_A x D_A) x LEAD x GROUND x SUPPLY against a given enemy B. HP_A = sum of current hp x
@@ -47,6 +54,12 @@ supply_unpaid = 0.8
 supply_logout = 0.9       # after a combat logout (§3.6)
 p_exp = 32                # p_A = S_A^p_exp / (S_A^p_exp + S_B^p_exp), clamped to [p_min, p_max]. v2: live fights are close to
                           # deterministic (16 of 20 matchups went 29-1 or better): 5% more S is 83%, 10% more is 95%
+# v2.1: a fight with a unit of a role listed here uses the softer exponent p_exp_role x (units in the fight / 2) ^
+# p_exp_role_size, never above p_exp. Easy NPC duels are erratic (a rogue adventurer beats an orc 5 of 20, a bandit 15 of 20,
+# a temple knight a direwolf 13 of 20), their group fights are not (three bandits beat three orcs 20-0, four beat six goblins
+# 20-0). Tensura-only fights keep p_exp.
+p_exp_role = { npc = 3 }
+p_exp_role_size = 2
 p_min = 0.02
 p_max = 0.98
 lw_k = 0.3                # winner's hp lost: clamp(lw_k x q^2, lw_min, lw_max) x (lw_base + lw_span x u2), q = S_loser / S_winner

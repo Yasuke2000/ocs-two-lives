@@ -246,7 +246,7 @@ atk_eff = sheet.atk × (1 + 0.04 × (lvl − 1)) × (0.80 + 0.004 × loy) × sta
 arm_eff = sheet.arm + stance.arm                                           ttl:sub_stance on armor
 cut(arm, dmg) = clamp(arm − dmg / 2, arm / 5, 20) × 0.04                  vanilla armour (toughness 0): weak blows lose more
 EHP  = hp_now_eff / (1 − cut(arm_eff, 4))                                 armour against a reference blow of 4
-DPS  = atk_eff × rate(role)                                                infantry 1.0 · cavalry 1.0 · ranged 0.8 · beast 0.6
+DPS  = atk_eff × rate(role)                                                infantry 1.0 · cavalry 1.0 · ranged 0.8 · beast 0.6 · npc 0.3
 AURA = clamp((ep / 1000) ^ 0.05, 0.8, 4.0)                                 Tensura EP beyond what it already put into the attributes
 CP   = round(10 × sqrt(EHP × DPS) × AURA)
 ```
@@ -260,8 +260,17 @@ spider) land fewer of their blows than their attack attribute says (rate 0.6: th
 lizardmen every 5); and EP counts little on top of the attributes (0.05, was 0.25), because Tensura itself turns EP into hp,
 attack and armour (`attribute_config`: per 10,000 EP). AURA stays a root with a cap, so Endow (×9 EP [jar]) cannot run away.
 
+**Formula v2.1 (27/11/2026, Wave 7b: the GD-B5 rerun, 1,240 live spars).** v2 rated Easy NPC enemies as infantry and said
+98% for fights they lost 0-20. A melee Easy NPC (bandit, deserter, rogue adventurer, temple knight: `battle.js npcSheet`) is
+now role `npc`: rate 0.3 (it swings every 2-4 s), `focus.npc = 1.5` (its blow × (enemies per unit of its side)^-1.5: it turns
+on whoever hit it last and loses its swing, so one bandit beats one goblin 19-1 and loses to three 0-20), and a softer curve
+(§3.5: `p_exp_role.npc = 3`, × (units / 2)^2, never above 32: their duels are erratic, their group fights are not). Tensura
+types and every v2 knob are unchanged: the refit found no change worth its keep on them (§3.8). Ranged Easy NPCs (highwayman)
+keep `ranged` 0.8: not measured.
+
 **Rating letters** (the Free Guild's danger ranks; letters as in GUILD_DESIGN [code], the class names **(memory)**). The
-upper bounds were rescaled with v2 (26/11/2026) so every canonical type keeps its rank:
+upper bounds were rescaled with v2 (26/11/2026) so every canonical type keeps its rank; v2.1 keeps them (Tensura CP did not
+move; the Easy NPC archetypes drop from C to D: bandit 86, deserter 87, rogue adventurer 85, temple knight 104):
 
 | CP | < 40 | < 75 | < 110 | < 200 | < 400 | < 800 | < 1,600 | ≥ 1,600 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -271,7 +280,7 @@ upper bounds were rescaled with v2 (26/11/2026) so every canonical type keeps it
 
 Base attributes and EP ranges are [jar]; EP is the midpoint. Rows marked *illustrative* use assumed gear and evolved
 values: the runtime reads the real entity. These rows are the golden vectors of `tests/battle_formula.js` (formula v2,
-26/11/2026; the lizardman's armour 6 is its scales, read live).
+26/11/2026, v2.1 27/11/2026 for the bandit; the lizardman's armour 6 is its scales, read live).
 
 | Unit | hp | atk | arm | EP | lvl / loy | EHP | DPS | AURA | **CP** | Rank |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -279,7 +288,7 @@ values: the runtime reads the real entity. These rows are the golden vectors of 
 | Orc, wild | 28 | 1.5 | 0 | 2,000 | 1 / 50 | 28.0 | 1.5 | 1.035 | **67** | E |
 | Lizardman, wild | 24 | 2 | 6 | 6,500 | 1 / 50 | 28.6 | 2.0 | 1.098 | **83** | D |
 | Direwolf, wild | 35 | 6 | 0 | 3,950 | 1 / 50 | 35.0 | 3.6 | 1.071 | **120** | C |
-| Bandit (`enemies.toml`: 24 hp, 2 + iron axe 8, armour 2; `default_ep` 1,000) | 24 | 10 | 2 | 1,000 | — | 24.4 | 10.0 | 1.000 | **156** | C |
+| Bandit (`enemies.toml`: 24 hp, 2 + iron axe 8, armour 2; `default_ep` 1,000; role npc, v2.1) | 24 | 10 | 2 | 1,000 | — | 24.4 | 3.0 | 1.000 | **86** | D |
 | "Gobta": named hobgoblin, iron sword, iron chest and legs, Evolve naming (EP 700 × 2.5) *illustrative* | 20 | 7 | 11 | 1,750 | 3 / 60 | 33.8 | 7.86 | 1.028 | **168** | C |
 | "Ranga": named direwolf, Evolve naming *illustrative* | 45 | 8 | 0 | 9,875 | 2 / 80 | 46.8 | 5.59 | 1.121 | **181** | C |
 | Falmuth knight | 50 | 10 | 20 | 2,650 | — | 178.6 | 10.0 | 1.050 | **444** | A |
@@ -377,7 +386,8 @@ first time a kind is needed, 5 are summoned in the forceloaded test cell, read a
 version, so an update resamples. Easy NPC enemies have no EP and use `[cp] default_ep = 1000`.
 
 ```
-blow(i→j) = atk_eff_i × rate_i × AURA_i × (1 − cut(arm_j, atk_eff_i))   one unit's damage per swing window on one target
+blow(i→j) = atk_eff_i × rate_i × AURA_i × (1 − cut(arm_j, atk_eff_i)) × m^−focus_i   one unit's damage per swing window on
+            one target; m = max(1, units of the enemy side / units of i's side); focus: npc 1.5, else 0 (v2.1)
 HP_A  = Σ hp_now_eff × AURA                                     the side's bodies
 D_A   = A's damage per window on B: e = min(nA, nB) of B's units are engaged; A's units (strongest blow first) are dealt
         over them round-robin; per target the best blow counts in full, every further attacker adds 0 × its blow
@@ -386,7 +396,8 @@ S_A   = 10 × sqrt(HP_A × D_A) × LEAD × GROUND × SUPPLY          against THI
 LEAD  = 1.10 with a General in the force or a player leading, else 1.00
 GROUND= the force's `ground`; a garrison gets 1.10, +0.10 with a Guard post, +0.20 with Walls and gate
 SUPPLY= 1.00 when supplies were paid (2 bronze × units × hours, a sink), 0.80 when not, 0.90 after a combat logout
-p_A   = clamp(S_A^32 / (S_A^32 + S_B^32), 0.02, 0.98)
+p_A   = clamp(S_A^e / (S_A^e + S_B^e), 0.02, 0.98)       e = 32; with an Easy NPC unit in the fight (v2.1)
+        e = min(32, 3 × (units in the fight / 2)^2): 3 for a duel, 12 for four units, 32 from six on
 win   = u1 < p_A                                      u1, u2, u3.. from seed = hash(battle id, ttl.battle.salt)
 q     = S_loser / S_winner
 L_win = clamp(0.30 × q², 0.03, 0.60) × (0.85 + 0.30 × u2)       share of the winner's total hp lost
@@ -408,15 +419,16 @@ logged in `ttl.battle.log` (ring of 200: forces, S, p, the draws, losses) and re
 **Preview** (before any commit): the win chance in %, the expected downed count as a range from `u2` = 0 and 1, the
 supply cost and the fate context ("may die" in red for dangerous). Closed form, no sampling.
 
-**Example 1: a patrol against a bandit camp** (formula v2). Three veteran "Gobtas" (Gobta's sheet with a steel sword,
-attack 10: CP 200 each) and "Ranga" (181) against a camp of 5 bandits (ground 1.10). The patrol's four blows land on four of
-the five bandits (armour 2 takes 1.6% of a Gobta's 11.2 and of Ranga's 9.3): D_A = 40.27, HP_A = 3 × 21.6 × 1.028 + 46.8 ×
-1.121 = 119.1 → S_A = 693. The bandits' 10-damage axes lose 24% to a Gobta's armour 11 and nothing to Ranga: D_B = 34.43 over
-HP_B = 120 → S_B = 643 × 1.10 = 707. `p = 693^32 / (693^32 + 707^32)` = **34%**. With a General leading: S_A = 762 →
-**92%**. Without supplies: S_A = 554 → **2%**.
-A win at 34%: q = 1.021, L_win = 0.313 (u2 = 0.5) of 111.6 hp = 34.9: the first Gobta (21.6) is downed → injured 24 h, the
-second keeps 8.3. L_los = 0.494 → the camp loses 2 of 5 (`stock −2`) and is routed for 12 h. Preview shown: "34% · 1 to 1
-down · 16 bronze supplies · normal".
+**Example 1: a patrol against a bandit camp** (formula v2.1, 27/11/2026). Two "Gobtas" with clubs (attack 3, armour 6:
+CP 96, the garrison of example 2) and "Ranga" (181) against a camp of 5 bandits (CP 86 each, ground 1.10). The patrol's three
+blows land on three of the five bandits (armour 2 takes 1.6% of a club's 3.4 and of Ranga's 9.3): D_A = 12.99, HP_A = 2 ×
+21.6 × 1.028 + 46.8 × 1.121 = 96.9 → S_A = 355. The bandits swing seldom (npc rate 0.3); three of them reach the patrol and
+their 10-damage axes lose 4.8% to armour 6 and nothing to Ranga: D_B = 8.79 over HP_B = 120 → S_B = 325 × 1.10 = 357. Eight units with Easy NPCs:
+e = min(32, 3 × 4²) = 32. `p = 355^32 / (355^32 + 357^32)` = **44%**. With a General leading: S_A = 390 → **94%**. Without
+supplies: S_A = 284 → **2%**. (v2 rated these bandits CP 156 and needed three veteran Gobtas and Ranga, S 693, for 34%.)
+A win at 44%: q = 1.007, L_win = 0.304 (u2 = 0.5) of 90 hp = 27.4: the first Gobta (21.6) is downed → injured 24 h, the
+second keeps 15.8. L_los = 0.498 → the camp loses 2 of 5 (`stock −2`) and is routed for 12 h. Preview shown: "44% · 1 to 1
+down · 12 bronze supplies · normal".
 
 **Example 2: a garrison against an orc band, nobody home.** Garrison of two Gobtas with clubs (attack 3, armour 6: CP 96)
 with a Guard post: S 175.5 × 1.20 = 211. Orc band: 6 orcs, whose 1.5-damage blows lose 21% to armour 6: S 207. p = **65%**.
@@ -469,21 +481,43 @@ already cut down.
 `/ttl battle spar <forceA> <forceB> <n>` (ops) runs n real fights with AI on in a closed, forceloaded test cell off the
 continent and logs the winner. The ends, the spawn order and the targeting order alternate every fight (the side summoned
 first ticks first, and in an even fight that alone decided it: three goblins against three went 30-0 before the fix).
-`tools/calibrate_cp.py` holds the time at noon (Tensura's orcs do not fight at night), drives 20 FIT matchups × 30 fights and
-7 VALIDATION matchups × 20 over rcon on the local server, compares the win rates with `p`, writes
-`world/build/receipts/cp_calibration.json` and refits the v2 knobs (`crowd_extra`, `p_exp`, `aura_exp`, the beast rate,
-`p_min`/`p_max`) on the fit set only, with the leave-one-out error and the validation error beside it. Target: mean
+`tools/calibrate_cp.py` holds the time at noon (Tensura's orcs do not fight at night), drives 34 FIT matchups (1-20 × 30
+fights, 28-41 Easy NPC × 20) and 18 VALIDATION matchups × 20 (21-27, 42-52) over rcon on the local server, compares the win
+rates with `p`, writes `world/build/receipts/cp_calibration.json` and refits the knobs on the fit set only (the Tensura block
+`crowd_extra`, `p_exp`, `aura_exp`, the beast rate, `p_min`/`p_max` on the Tensura rows; the Easy NPC block `rates.npc`,
+`focus.npc`, `p_exp_role.npc`, `p_exp_role_size` on the Easy NPC rows; in each block the smallest change from v2 within 0.5
+points of the block's best), with the leave-one-out error and the validation error beside it. Target: mean
 absolute error ≤ 8 points; no matchup off by more than 15. Re-run after any Tensura update (the sample cache `ver` changes)
 and at Wave 7. Player sparring in the Dojo (T4) keeps feeding `ttl.battle.calib` from real play.
 
-**Result, formula v2 (26-27/11/2026, 740 fights).** Fit: mean error **3.1** points, worst 17.3 (two direwolves beat four
-lizardmen 30-0 where v2 says 83%; one beats two 24-6, as v2 says); leave-one-out 3.1 / 17.3. Validation, never used for the
-knobs: mean **22.1**, worst 98: one Easy NPC bandit lost 20 of 20 to two orcs, mostly without landing a blow, though two
-bandits beat a direwolf 18-2 (the Easy NPC AI does not take orcs on: a live behaviour to check before bandit camps meet
-subordinates, not a number the formula can fix); without that row 9.5, worst 22.3 (six orcs against two direwolves won 1 of
-20 at 25%; a knight spider against eight direwolves won 78% at 98%). v1 on the same fights: 39.4 (fit) and 47.9
-(validation). The mean target holds on the fit set; the worst-case target does not, and the validation set says the model
-is right about crowds, armour and duels but too sure in big mixed beast fights.
+**Result, formula v2.1 (27-28/11/2026, 1,240 fights, every v2 matchup fought again).** Mean / worst absolute error in
+points; v2 on the same fights beside it:
+
+| Set | Matchups | v2.1 | v2 |
+| --- | --- | --- | --- |
+| Fit, Tensura | 20 | 3.9 / 17.6 | 3.9 / 17.6 |
+| Fit, Easy NPC | 14 | 24.9 / 70.4 | 58.9 / 98 |
+| Leave-one-out, Tensura | 20 | 5.6 / 17.6 | 5.6 / 17.6 |
+| Leave-one-out, Easy NPC | 14 | 40.3 / 98 | 58.9 / 98 |
+| Validation, Tensura | 8 | 13.2 / 30.5 | 13.2 / 30.5 |
+| Validation, Easy NPC | 10 | 27.6 / 84.8 | 55.3 / 98 |
+
+The Tensura numbers did not move: the refit's best Tensura grid point (crowd_extra 0.05-0.1, p_exp 24, beast 0.7, or a fight-size
+term on the exponent) bought 0.2 points of fit error and made the held-out worst cases worse (validation worst 62), so v2's
+knobs stay. The "overconfident in big beast fights" reading of v2 is not systematic: a knight spider against eight direwolves
+won 68% at 98% again, but direwolf packs against infantry crowds won more than v2 says (three against six lizardmen and four
+against twelve orcs 20-0 at 82% and 77%; six orcs against two direwolves 0-20 at 25%): a pack effect (Tensura's direwolves
+form packs, `DirewolfEntity$DirewolfPackData` [jar]) that a pack knob fitted (worst 17 → 6) but that broke the held-out
+mixed row (a knight spider with three orcs against six direwolves: 4% predicted, 88% live), so it was left out. The Easy NPC
+rows went from absurd to rough: the knobs capture "weak alone against several, strong in groups, erratic in duels", but not
+the archetype split: sword and shield users (deserter, temple knight, rogue adventurer) hardly fight Tensura's goblins and orcs
+(a deserter lost to one goblin 2-18 and to one orc 0-20 with the orc unhurt in 11 of 20 fights) while the axe bandit beats one
+orc 15-5 and two deserters beat a direwolf 13-7. That split is live AI behaviour, not a number on the sheet, and a
+per-archetype knob would be a per-matchup fit; the misses stay in the receipt (worst: deserter against one goblin, 95% at 10%
+live). Target (MAE ≤ 8, worst ≤ 15): met on the Tensura fit set's mean only; not met on any Easy NPC set.
+
+v2's result (26-27/11/2026, 740 fights, superseded): fit 3.1 / 17.3, leave-one-out 3.1 / 17.3, validation 22.1 / 98 (one Easy
+NPC bandit lost 20 of 20 to two orcs at 98%); v1 on the same fights 39.4 / 47.9.
 
 ### 3.9 Data file
 

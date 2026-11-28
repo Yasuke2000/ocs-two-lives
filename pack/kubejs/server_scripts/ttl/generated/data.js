@@ -1264,6 +1264,9 @@ const TtlData = {
       "ex_max": 0.95,
       "ex_min": 0.05,
       "ex_office": 0.1,
+      "focus": {
+        "npc": 1.5
+      },
       "lead": 1.1,
       "level_step": 0.04,
       "ll_base": 0.8,
@@ -1278,6 +1281,10 @@ const TtlData = {
       "morale_base": 0.8,
       "morale_step": 0.004,
       "p_exp": 32,
+      "p_exp_role": {
+        "npc": 3
+      },
+      "p_exp_role_size": 2,
       "p_max": 0.98,
       "p_min": 0.02,
       "rank_top": "S",
@@ -1315,6 +1322,7 @@ const TtlData = {
         "beast": 0.6,
         "cavalry": 1.0,
         "infantry": 1.0,
+        "npc": 0.3,
         "ranged": 0.8
       },
       "scale": 10,

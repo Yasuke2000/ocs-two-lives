@@ -3210,7 +3210,7 @@ hash = "5f00ee97c9f6aa9d7f76c42102e9405923f91c3d7d62d6d1b9b849e510f18134"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/battle/battle.js"
-hash = "7fcda7cb616c8e6bad19d5629e470293b50d91734812b5a25c29905370634f63"
+hash = "95aa5c80f505fbc408a617c6ebaf7d0c1ca01f3c7cd11b4ad6bb1984bfbfc1bc"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/battle/commands.js"
@@ -3218,11 +3218,11 @@ hash = "c3a1859ff3dc72b7d2156b9628ab9aa66bb530eb1377f2ee2fe868fe3fb4d4c1"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/battle/formula.js"
-hash = "026bea236e06a4939ebbf841833847013d5a562468221e19992bacd81f95d65e"
+hash = "96d9c020a93bcda0a38fc9c3ea2f1a1f789668b98a4f6c6af3a85afd9b2ce815"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/battle/hybrid.js"
-hash = "8fac0c9e7620c85ae024e5feb3bf63919f200fd76c273acd3ff8f8084f4183e3"
+hash = "38f4a6fa451f515679ccdfbe0bd3604ad5ad920286bdbcc560b321bbccc016c2"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/battle/might.js"
@@ -3382,7 +3382,7 @@ hash = "a5784336ddf8d0889ec4a90fef55943a3bc85c3e1f57a384d422748175540255"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/data.js"
-hash = "ab85780e8bbc4c03bd1b002be3e823d80ae7de5cba58165520e52b0f3337e1fc"
+hash = "886733dea67b52b8ab79e76917dd5bd31ac672ffba1d7dce97b676986ff0547e"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/dwargon_footprint.js"

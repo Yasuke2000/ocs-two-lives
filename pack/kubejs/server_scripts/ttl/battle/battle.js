@@ -89,11 +89,13 @@ const TtlBattle = {
     return out
   },
 
+  // An Easy NPC archetype's sheet. Formula v2.1 (Wave 7b): a melee Easy NPC fights as role npc ([cp] rates.npc, focus.npc,
+  // p_exp_role.npc: it swings seldom, turns on whoever hit it last and its fights are less certain).
   npcSheet(id) {
     var a = this.archetype(id)
     if (!a) return null
     var bonus = this.num((this.res().weapons || {})[String(a.main || '')], 0)
-    return { hp: this.num(a.health, 20), atk: this.num(a.damage, 1) + bonus, arm: this.num(a.armor, 0), ep: this.num(this.cfg().default_ep, 1000), role: a.ranged ? 'ranged' : 'infantry' }
+    return { hp: this.num(a.health, 20), atk: this.num(a.damage, 1) + bonus, arm: this.num(a.armor, 0), ep: this.num(this.cfg().default_ep, 1000), role: a.ranged ? 'ranged' : 'npc' }
   },
 
   typeSheet(server, type) {
@@ -164,7 +166,7 @@ const TtlBattle = {
       var sh = self.unitSheet(server, u)
       if (!sh) throw `force ${f.id}: no sheet for ${u.npc || u.type}`
       var full = TtlBattleFormula.sheet({ hp: sh.hp, atk: sh.atk, arm: sh.arm, ep: sh.ep, role: sh.role }, cfg)
-      return { key: String(u.npc || u.type), cp: full.cp, hp: full.hp, arm: full.arm, atk: full.atk, rate: full.rate, aura: full.aura }
+      return { key: String(u.npc || u.type), cp: full.cp, hp: full.hp, arm: full.arm, atk: full.atk, rate: full.rate, aura: full.aura, role: full.role }
     })
   },
 
@@ -180,7 +182,7 @@ const TtlBattle = {
     var cfg = this.cfg()
     var u = TtlSub.unitSheet(x) // GD-T3: a pair's sheet on its mount
     var sh = TtlBattleFormula.sheet({ hp: u.hp, atk: u.atk, arm: u.arm, ep: u.ep, lvl: u.lvl, loy: u.loy, role: u.role, stance: x.stance, hpNow: u.hpNow }, cfg)
-    return { id: Number(x.id), name: String(x.tname), cp: TtlSub.cpOf(x), hp: sh.hpNow, max: sh.hp, arm: sh.arm, atk: sh.atk, rate: sh.rate, aura: sh.aura, stance: String(x.stance || 'line') }
+    return { id: Number(x.id), name: String(x.tname), cp: TtlSub.cpOf(x), hp: sh.hpNow, max: sh.hp, arm: sh.arm, atk: sh.atk, rate: sh.rate, aura: sh.aura, role: sh.role, stance: String(x.stance || 'line') }
   },
 
   side(server, uuid, opts) {

@@ -2874,12 +2874,19 @@ def check_battle(battle: dict, data: dict | None = None) -> None:
     # battle/formula.js (GD-B3a): tests/test_battle_formula.py pins [cp] to the formula's DEFAULTS; here only shape and range.
     cp = battle.get("cp", {})
     for k, v in cp.items():
-        if k in ("rates", "stances", "ranks", "rank_top"):
+        if k in ("rates", "stances", "ranks", "rank_top", "focus", "p_exp_role"):
             continue
         if not is_num(v) or v < 0:
             raise SystemExit(f"battle.toml: [cp] {k} must be a number >= 0")
     if not cp.get("rates") or not all(is_num(v) and v > 0 for v in cp["rates"].values()):
         raise SystemExit("battle.toml: [cp] rates = { role = factor > 0 }")
+    # formula v2.1 (Wave 7b): per-role focus (>= 0) and p_exp_role (> 0, at most p_exp), for roles that have a rate.
+    for k, lo in (("focus", 0), ("p_exp_role", 0)):
+        t = cp.get(k, {})
+        if not isinstance(t, dict) or not all(r in cp["rates"] and is_num(v) and (v > lo if k == "p_exp_role" else v >= lo) for r, v in t.items()):
+            raise SystemExit(f"battle.toml: [cp] {k} = {{ role with a rate = number {'> 0' if k == 'p_exp_role' else '>= 0'} }}")
+    if any(v > cp.get("p_exp", 0) for v in cp.get("p_exp_role", {}).values()):
+        raise SystemExit("battle.toml: [cp] p_exp_role values must not exceed p_exp (they soften the curve)")
     lows = [r[0] for r in cp.get("ranks", [])]
     if not lows or lows != sorted(lows):
         raise SystemExit("battle.toml: [cp] ranks must rise ([[cp, letter], ...])")

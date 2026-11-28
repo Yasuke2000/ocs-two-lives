@@ -1,5 +1,5 @@
 // priority: 90
-// The one stat model (GD-B3a, world/build/GRAND_DESIGN.md §3.2 + §3.5; formula v2 26/11/2026): pure functions, no KubeJS
+// The one stat model (GD-B3a, world/build/GRAND_DESIGN.md §3.2 + §3.5; formula v2.1 27/11/2026): pure functions, no KubeJS
 // globals, so the same file runs in KubeJS (TtlBattleFormula) and in node (tests/battle_formula.js, golden vectors of §3.3
 // and the examples of §3.5-3.6). Every constant is a knob in design/data/battle.toml [cp] (TtlData.battle.cp); DEFAULTS
 // mirror that table (tests/test_battle_formula.py checks they agree) and stand in when a knob is missing.
@@ -9,29 +9,34 @@
 // 5-10 ticks and a target is immune for 10 ticks after a hit (vanilla i-frames), so ONE attacker already lands about all
 // the blows a target can take: a second attacker on the same target adds little, a crowd adds bodies (hp), not damage.
 // Armour is vanilla and depends on the blow (a weak blow loses more of itself to armour than a strong one).
+// v2.1 (27/11/2026, Wave 7b spars): Easy NPC enemies (role npc) swing every 2-4 s (rates.npc), turn on whoever hit them last
+// and lose their swing when outnumbered (focus), and fight erratic duels but decisive group fights (p_exp_role,
+// p_exp_role_size). Tensura types are untouched by these knobs.
 //
 //   cut(arm, dmg) = clamp(arm - dmg / armour_pierce, arm x armour_floor, armour_cap) x armour_per    (vanilla, toughness 0)
 //   hp_eff  = hp x (1 + level_step x (lvl - 1))
 //   atk_eff = atk x (1 + level_step x (lvl - 1)) x (morale_base + morale_step x loy) x stance.atk
 //   arm_eff = arm + stance.arm
 //   AURA    = clamp((ep / 1000) ^ aura_exp, aura_min, aura_max)
-//   blow    = atk_eff x rates[role] x AURA x (1 - cut(arm_target, atk_eff))       one unit's damage per swing window
+//   blow    = atk_eff x rates[role] x AURA x (1 - cut(arm_target, atk_eff)) x m ^ -focus[role]   one unit's damage per
+//             swing window; m = max(1, units of the enemy side / units of its own side)
 //   CP      = round(scale x AURA x sqrt(EHP x DPS)),  EHP = hp_now_eff / (1 - cut(arm_eff, cp_ref_atk)), DPS = atk_eff x rate
 //             (the unit's rating: its duel strength against a reference blow; ranks, Might, the roster card)
 //   S_A     = scale x sqrt(HP_A x D_A) x LEAD x GROUND x SUPPLY                  (a force against a given enemy force B)
 //             HP_A = sum hp_now x AURA;  D_A = A's damage per window on B: e = min(nA, nB) targets are engaged, A's units
 //             (strongest first) are dealt over them round-robin; per target the best blow counts in full and every further
 //             attacker adds crowd_extra x its blow; blows are taken against B's units weighted by their share of B's hp
-//   p_A     = clamp(S_A^p_exp / (S_A^p_exp + S_B^p_exp), p_min, p_max)
+//   p_A     = clamp(S_A^e / (S_A^e + S_B^e), p_min, p_max), e = p_exp; with a unit of a role in p_exp_role (npc):
+//             e = min(p_exp, p_exp_role x (units in the fight / 2) ^ p_exp_role_size). Both sides share e.
 //   L_win   = clamp(lw_k x q^2, lw_min, lw_max) x (lw_base + lw_span x u2),  L_los = clamp(ll_base - ll_k x q, ll_min, ll_max)
 // A single unit against a single unarmoured unit has S = its CP: one scale for ratings and fights.
-// API (all pure): sheet(unit, cfg) -> {hp, hpNow, atk, arm, rate, aura, ehp, dps, cp} · cp(unit, cfg) · rank(cp, cfg)
-//                 cut(arm, dmg, cfg) · fighter(sheet) · force(A, B, mods, cfg) -> S · battle(A, B, modsA, modsB, cfg) -> {sA, sB, p}
-//                 strength(cps, mods, cfg) (a rating: sum CP x LEAD x GROUND x SUPPLY; Might) · chance(sA, sB, cfg)
+// API (all pure): sheet(unit, cfg) -> {hp, hpNow, atk, arm, rate, aura, ehp, dps, cp, role} · cp(unit, cfg) · rank(cp, cfg)
+//                 cut(arm, dmg, cfg) · fighter(sheet) · force(A, B, mods, cfg) -> S · battle(A, B, modsA, modsB, cfg) -> {sA, sB, p, pexp}
+//                 strength(cps, mods, cfg) (a rating: sum CP x LEAD x GROUND x SUPPLY; Might) · chance(sA, sB, cfg[, e]) · pexp(A, B, cfg)
 //                 losses(sWin, sLose, u2, cfg) · expedition(o, cfg) · cfgOf(table) -> DEFAULTS with the table's values over them
 // unit = {hp, atk, arm, ep, lvl (1), loy (50), role ('infantry'), stance (null = none), hpNow (effective current hp)}
-// fighter (force/battle) = {hp (effective CURRENT hp), atk, arm, rate, aura}: fighter(sheet) makes one; the auto
-// resolver's plan units carry exactly these fields.
+// fighter (force/battle) = {hp (effective CURRENT hp), atk, arm, rate, aura, role}: fighter(sheet) makes one; the auto
+// resolver's plan units carry these fields (a plan frozen before v2.1 has no role: it fights as infantry).
 const TtlBattleFormula = {
   DEFAULTS: {
     level_step: 0.04,
@@ -47,7 +52,8 @@ const TtlBattleFormula = {
     aura_max: 4.0,
     scale: 10,
     default_ep: 1000,
-    rates: { infantry: 1.0, cavalry: 1.0, ranged: 0.8, beast: 0.6 },
+    rates: { infantry: 1.0, cavalry: 1.0, ranged: 0.8, beast: 0.6, npc: 0.3 },
+    focus: { npc: 1.5 },
     stances: { line: { atk: 1.0, arm: 0 }, wedge: { atk: 1.15, arm: -2 }, guard: { atk: 0.9, arm: 4 }, skirmish: { atk: 0.85, arm: 0 } },
     ranks: [[40, 'F'], [75, 'E'], [110, 'D'], [200, 'C'], [400, 'B'], [800, 'A'], [1600, 'Special A']],
     rank_top: 'S',
@@ -57,6 +63,8 @@ const TtlBattleFormula = {
     supply_unpaid: 0.8,
     supply_logout: 0.9,
     p_exp: 32,
+    p_exp_role: { npc: 3 },
+    p_exp_role_size: 2,
     p_min: 0.02,
     p_max: 0.98,
     lw_k: 0.3,
@@ -119,12 +127,37 @@ const TtlBattleFormula = {
     var ep = this.num(unit.ep, this.num(cfg.default_ep, 1000))
     var aura = this.clamp(Math.pow(Math.max(0, ep) / 1000, this.num(cfg.aura_exp, 0.25)), this.num(cfg.aura_min, 0.8), this.num(cfg.aura_max, 4))
     var cp = Math.round(this.num(cfg.scale, 10) * Math.sqrt(Math.max(0, ehp * dps)) * aura)
-    return { hp: hp, hpNow: hpNow, atk: atk, arm: arm, rate: rate, aura: aura, ehp: ehp, dps: dps, cp: cp }
+    return { hp: hp, hpNow: hpNow, atk: atk, arm: arm, rate: rate, aura: aura, ehp: ehp, dps: dps, cp: cp, role: String(unit.role || 'infantry') }
   },
 
-  // The fighter of a sheet (force/battle): current hp, attack, armour, rate, AURA.
+  // The fighter of a sheet (force/battle): current hp, attack, armour, rate, AURA, role (v2.1: focus and p_exp_role).
   fighter(sh) {
-    return { hp: sh.hpNow === undefined ? sh.hp : sh.hpNow, atk: sh.atk, arm: sh.arm, rate: sh.rate, aura: sh.aura }
+    return { hp: sh.hpNow === undefined ? sh.hp : sh.hpNow, atk: sh.atk, arm: sh.arm, rate: sh.rate, aura: sh.aura, role: String(sh.role || 'infantry') }
+  },
+
+  // v2.1: a unit's blow x (enemies per unit of its side, at least 1) ^ -focus[role]. Easy NPC units (role npc) turn on
+  // whoever hit them last and lose their swing (Wave 7b spars: one bandit beats one goblin 19-1 and loses to three 0-20).
+  focusOf(u, m, cfg) {
+    var f = this.num(((cfg || this.DEFAULTS).focus || {})[String((u && u.role) || 'infantry')], 0)
+    return f > 0 && m > 1 ? Math.pow(m, -f) : 1
+  },
+
+  // v2.1: the exponent of p for a fight of A against B. Only Tensura-style units: p_exp. A unit of a role with a softer
+  // curve (p_exp_role: Easy NPC fights are erratic one against one) makes it soft x (units / 2) ^ p_exp_role_size, never
+  // above p_exp (a crowd of them averages out). The same for both sides, so p(A, B) + p(B, A) = 1 still holds.
+  pexp(A, B, cfg) {
+    cfg = cfg || this.DEFAULTS
+    var e = this.num(cfg.p_exp, 2)
+    var byRole = cfg.p_exp_role || {}
+    var soft = null
+    var self = this
+    ;(A || []).concat(B || []).forEach(u => {
+      var r = byRole[String((u && u.role) || 'infantry')]
+      if (r !== undefined && r !== null && (soft === null || self.num(r, e) < soft)) soft = self.num(r, e)
+    })
+    if (soft === null) return e
+    var n = (A || []).length + (B || []).length
+    return Math.min(e, soft * Math.pow(Math.max(2, n) / 2, this.num(cfg.p_exp_role_size, 0)))
   },
 
   cp(unit, cfg) {
@@ -169,7 +202,8 @@ const TtlBattleFormula = {
     var foes = B && B.length ? B : [{ hp: 1, arm: 0 }]
     var e = Math.min(A.length, foes.length)
     if (!e) return 0
-    var raw = u => self.num(u.atk, 0) * self.num(u.rate, 1) * self.num(u.aura, 1)
+    var m = B && B.length ? B.length / A.length : 1
+    var raw = u => self.num(u.atk, 0) * self.num(u.rate, 1) * self.num(u.aura, 1) * self.focusOf(u, m, cfg)
     var att = A.map((u, i) => ({ u: u, i: i })).sort((p, q) => raw(q.u) - raw(p.u) || p.i - q.i).map(x => x.u)
     var w = foes.reduce((s, d) => s + Math.max(0, self.num(d.hp, 0)), 0)
     var extra = this.num(cfg.crowd_extra, 0.1)
@@ -179,7 +213,7 @@ const TtlBattleFormula = {
       for (var i = k; i < att.length; i += e) g.push(att[i])
       foes.forEach(d => {
         var share = w > 0 ? Math.max(0, self.num(d.hp, 0)) / w : 1 / foes.length
-        var bl = g.map(a => self.blow(a, d, cfg)).sort((p, q) => q - p)
+        var bl = g.map(a => self.blow(a, d, cfg) * self.focusOf(a, m, cfg)).sort((p, q) => q - p)
         var sum = bl[0]
         for (var j = 1; j < bl.length; j++) sum += extra * bl[j]
         D += share * sum
@@ -202,16 +236,22 @@ const TtlBattleFormula = {
     cfg = cfg || this.DEFAULTS
     var sA = this.force(A, B, modsA, cfg)
     var sB = this.force(B, A, modsB, cfg)
-    return { sA: sA, sB: sB, p: this.chance(sA, sB, cfg) }
+    var e = this.pexp(A, B, cfg)
+    return { sA: sA, sB: sB, p: this.chance(sA, sB, cfg, e), pexp: e }
   },
 
-  chance(sA, sB, cfg) {
+  // S_A^e / (S_A^e + S_B^e), clamped; e = p_exp unless given (battle passes pexp(A, B)). Log form: no overflow at big e.
+  chance(sA, sB, cfg, e) {
     cfg = cfg || this.DEFAULTS
-    var e = this.num(cfg.p_exp, 2)
-    var a = Math.pow(Math.max(0, sA), e)
-    var b = Math.pow(Math.max(0, sB), e)
-    if (a + b <= 0) return 0.5
-    return this.clamp(a / (a + b), this.num(cfg.p_min, 0.05), this.num(cfg.p_max, 0.95))
+    e = e === undefined ? this.num(cfg.p_exp, 2) : e
+    var a = Math.max(0, this.num(sA, 0))
+    var b = Math.max(0, this.num(sB, 0))
+    var p
+    if (a <= 0 && b <= 0) p = 0.5
+    else if (b <= 0) p = 1
+    else if (a <= 0) p = 0
+    else p = 1 / (1 + Math.exp(this.clamp(e * (Math.log(b) - Math.log(a)), -700, 700)))
+    return this.clamp(p, this.num(cfg.p_min, 0.05), this.num(cfg.p_max, 0.95))
   },
 
   // Shares of each side's total hp lost: {win, lose}.

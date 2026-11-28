@@ -923,3 +923,80 @@ a market event left by an earlier test, the flake Wave 6b saw) and `duties` (tre
 "Serve the nation" rolled on and paid 6 silver into the treasury in that run's order). Skipped: the same 6 as before.
 `python tools/validate.py`: the first run refreshed pack/index.toml and pack.toml (commit them); the rerun passes. `gen_data --check`,
 `gen_ttl_commands --check`, `civic_bom --check`, `node tests/battle_formula.js` and `python tests/test_battle_formula.py` pass.
+
+## Wave 7b: the GD-B5 calibration rerun, formula v2.1 (27-28/11/2026)
+
+Environment: as Wave 7a (own world, RCON 25576; changed files copied one by one into `server/` and local.sh's baseline `pack/`,
+then `/reload`; `tools/local.sh sync`, `restart`, `up`/`down` not used). The calibration held the own-world test lock for its
+whole run (a wrapper took `state/lock` the way local.sh does, restored the daylight cycle and released the lock on exit);
+nothing else ran on the server meanwhile. **No restart needed, no world build, no new command or storage key.**
+
+**The run** (`tools/calibrate_cp.py`, ~6.5 h, 1,240 live spars at noon, ends / spawn order / targeting order alternating):
+every v2 matchup again (1-20 fit x 30, 21-27 validation x 20), 14 new Easy NPC fit matchups (28-41 x 20: bandit, deserter,
+rogue adventurer, temple knight against goblins, orcs and direwolves, 1v1, 1vN, NvN) and 11 new validation matchups (42-49
+Easy NPC, 50-52 large mixed beast fights, x 20). The temple knight's Wave 6b preset spawns. The v2 rows replicated closely
+(e.g. 2 direwolves vs 4 lizardmen 30-0 again, knight spider vs 8 direwolves 13-6-1).
+
+| Set (mean / worst error, points) | Matchups | v2.1 | v2 on the same fights |
+| --- | --- | --- | --- |
+| Fit, all | 34 | 12.5 / 70.4 | 26.6 / 98 |
+| Fit, Tensura | 20 | 3.9 / 17.6 | 3.9 / 17.6 |
+| Fit, Easy NPC | 14 | 24.9 / 70.4 | 58.9 / 98 |
+| Leave-one-out, all | 34 | 19.9 / 98 | 27.6 / 98 |
+| Leave-one-out, Tensura | 20 | 5.6 / 17.6 | 5.6 / 17.6 |
+| Leave-one-out, Easy NPC | 14 | 40.3 / 98 | 58.9 / 98 |
+| Validation, all | 18 | 21.2 / 84.8 | 36.6 / 98 |
+| Validation, Tensura | 8 | 13.2 / 30.5 | 13.2 / 30.5 |
+| Validation, Easy NPC | 10 | 27.6 / 84.8 | 55.3 / 98 |
+
+**Formula v2.1** (design/decisions.md 28/11/2026, GRAND_DESIGN §3.2/§3.5/§3.8): a melee Easy NPC is role `npc` (battle.js
+npcSheet); `[cp] rates.npc = 0.3`, `focus = { npc = 1.5 }` (blow x (enemies per unit of its side)^-focus), `p_exp_role = { npc
+= 3 }`, `p_exp_role_size = 2` (exponent min(32, 3 x (units / 2)^2) when an Easy NPC fights). Every v2 knob unchanged: the
+refit (per block, smallest change from v2 within 0.5 points of the block's best) kept them, because the best Tensura change
+(crowd_extra 0.05-0.1, p_exp 24, beast 0.7, or a fight-size exponent) bought 0.2 points and worsened the held-out worst cases.
+The §3.8 target (MAE <= 8, worst <= 15) is met on the Tensura fit mean only; not on any Easy NPC set.
+
+Worst misses and why:
+- Deserter vs one goblin (validation): 95% predicted, 10% live; deserter vs one orc 70% vs 0%, temple knight vs one orc 80% vs
+  15%, rogue adventurer vs one orc 69% vs 25%. Sword users hardly fight Tensura goblins and orcs (the orc was unhurt in 11 of 20
+  deserter fights) while the axe bandit beats an orc 15-5 and the same deserters and knights fight direwolves well (2 deserters
+  beat one 13-7, a temple knight beats one 13-7). Live AI behaviour, not a sheet number; a per-archetype knob would be a
+  per-matchup fit. hp deltas also hint that an Easy NPC hits for about its weapon's bonus only (deserter ~5, rogue ~4, bandit ~8).
+- Two temple knights vs four orcs: 2% predicted, 55% live; two rogues vs three orcs 2% vs 45%: focus is too harsh for small
+  outnumbered groups (it was fitted on the 1vN rows, where one NPC against three collapses: 0-20).
+- Knight spider vs eight direwolves: 98% vs 68% (as in v2), while direwolf packs beat infantry crowds more often than v2 says
+  (3 vs 6 lizardmen and 4 vs 12 orcs 20-0 at 82% / 77%). A pack knob fitted the fit set (worst 17.6 -> 6) and broke validation
+  row 52 (knight spider + 3 orcs vs 6 direwolves: 4% vs 88%): not adopted. Not a systematic overconfidence, so no temperature.
+
+What players will notice: Easy NPC enemies stop being walls. Bandits, deserters, rogue adventurers and temple knights rate D
+(CP 85-104) instead of C (156-189). Against `nolive` forces the odds flip from "always 2%" to the live picture: two direwolves
+against the four bandits of caravan_raiders 2% -> 46%, against two rogues (rogue_party) 2% -> 98%; three orcs against two rogues
+2% -> 98% (live 11-9 for the orcs: v2.1 overshoots there); a crowd of goblins still loses to them (4 goblins vs 3 rogue
+challengers 2%). Easy NPC fights one-on-one read
+mid-range (a softer curve), group fights stay decisive. Two club Gobtas and Ranga take a 5-bandit camp at 44% (94% with a
+General). Odds of fights without Easy NPCs, CP of subordinates, ranks, Might classes and the festival are unchanged.
+
+Tests changed (recomputed, not loosened): `tests/battle_formula.js` (bandit CP 86 D; §3.5 example 1 = two club Gobtas + Ranga,
+44 / 94 / 2, losses; Easy NPC vectors: focus, exponent, one bandit vs 1 / 3 goblins 94 / 2, vs 2 orcs 2, 3 vs 3 orcs 98;
+monotonicity for npc units; chance symmetric at any exponent and no overflow); `tests/test_battle_formula.py` (four Easy NPC
+rows in the port check, p and exponent); `battle.rcon` and `expeditions.rcon` (the new example 1 squad: preview 44, lead 94,
+unpaid 2, second Gobta keeps 15.8, supplies 12, balances 88/80/72/221); `offices.rcon` (Shadowfang hp 55, attack 8: 21% -> 78%
+with the General).
+
+Results (own world, 28/11), run alone in order: battle, expeditions, offices, battle_hybrid, hybrid_a -> /reload -> hybrid_b,
+riders, subs, might, spar, war, dojo, feast, festival, standing, notice, notice_events, settle_war, banners, tribes, soak_week:
+all **ok**. `tools/local.sh test all` (2,803 s, 172 tests): **164 passed, 6 skipped,
+2 failing** (Wave 7a: 164 passed, 6 skipped, 2 failing). The 2 failures, both green when rerun alone right after and in no
+file of this wave: `caravans_b` ("expected last entities 4, got 5": one caravan entity more on the road; green after
+caravans_a -> /reload -> caravans_b) and `subs` ("expected tryrouse first foreign, got ok": the 48-block foreign-player rouse
+refusal depends on which other bots are online in that run's order; green alone, as earlier in this wave). Skipped: the same 6.
+
+Checks: `gen_data --check`, `gen_ttl_commands --check` (114 commands), `node tests/battle_formula.js`, `python
+tests/test_battle_formula.py` pass; `python tools/validate.py` refreshed pack/index.toml and pack.toml on the first run (commit them) and passes on the rerun. gen_data `check_battle` now checks `focus` and `p_exp_role` (roles with a rate,
+p_exp_role <= p_exp).
+
+Open: probe an Easy NPC's real attack damage (`attribute ... attack_damage get` on a spawned bandit / deserter) and the
+sword-vs-Tensura-humanoid behaviour (shield, reach, hurt-by-target) before Easy NPC forces meet equipped subordinates; no spar
+had Easy NPCs against named, armoured subordinates (Gobtas), so v2.1 odds there are extrapolation; ranged Easy NPCs (highwayman,
+in four camps) keep `ranged` 0.8, not measured; a frozen plan from before v2.1 has no unit roles and fights as v2 until it
+resolves.

@@ -643,7 +643,7 @@ const TtlHybrid = {
       var sh = u ? TtlBattle.unitSheet(server, u) : null
       if (!sh) return
       var full = TtlBattleFormula.sheet({ hp: sh.hp, atk: sh.atk, arm: sh.arm, ep: sh.ep, role: sh.role, hpNow: s.hp }, cfg)
-      b.push({ key: String(u.npc || u.type), cp: full.cp, hp: full.hpNow, arm: full.arm, atk: full.atk, rate: full.rate, aura: full.aura })
+      b.push({ key: String(u.npc || u.type), cp: full.cp, hp: full.hpNow, arm: full.arm, atk: full.atk, rate: full.rate, aura: full.aura, role: full.role })
     })
     if (!a.length || !b.length) {
       var won = !b.length && a.length > 0
