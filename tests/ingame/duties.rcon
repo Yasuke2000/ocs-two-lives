@@ -92,6 +92,8 @@ ttl nation expect TtlBotDtyA treasury 2280
 ttl econ expect TtlBotDtyB balance 20
 ttl req expect faucet_delta 0
 ttl nation objectives expect TtlBotDtyA got duties 1
+# The objective is checked: clear it, so a rolled target the next duties reach cannot pay the treasury mid-test (flake: 2310).
+ttl nation objectives test TtlBotDtyA reset
 ttl away expect TtlBotDtyB count request 1
 # Three more shortages the same day: the day holds three duties; the fourth is not listed.
 ttl nation duties test TtlBotDtyA fake supply_site on
