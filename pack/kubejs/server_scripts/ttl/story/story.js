@@ -590,6 +590,7 @@ const TtlStory = {
       return null
     }
     server.runCommandSilent(`tellraw ${name} ${JSON.stringify([{ text: `<${npc.name}> `, color: npc.color || 'gold' }, { text: entry.text, color: 'white' }])}`)
+    TtlCmd.hear(player, `<${npc.name}> ${entry.text}`) // a test bot's record (tests/ingame/npc_dialogs.rcon)
     if (entry.buttons && entry.buttons.length) {
       var line = []
       entry.buttons.forEach(b => line.push({

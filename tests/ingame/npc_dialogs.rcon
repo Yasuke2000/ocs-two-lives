@@ -1,0 +1,125 @@
+# NPC dialog buttons pressed the way a player's click runs them (29/11/2026). Every other test calls the `/ttl` commands
+# straight over RCON (op level, output to RCON); a dialog button runs the PLAYER's command through Easy NPC instead: the
+# player's own permission level, the execute-as-user allowlist of config/easy_npc/security.cfg, the command's output
+# suppressed, then CLOSE_DIALOG closes the player's screen. That hid every answer of the guild desk, the adventurers and the
+# shops (the players saw nothing) and shut the shop screen again at once.
+#   `ttl guild npc press <bot> <tag> <dialog> <button>`  runs (on the next tick: hence the @sleep 1 after it) that button of the nearest Easy NPC with the tag through
+#                                                         Easy NPC's own action handler, with the bot (not op) as the player
+#   `ttl guild npc heard <bot> <text>`                   a line with that text reached the bot (TtlCmd.reply / hear)
+#   `ttl guild npc screen <bot> open|closed`             a menu is (not) open
+# Bot A is a Life 2 soul (test hook), bot B is not (no life stage, so it may stand in the overworld). NPCs: the receptionist and Benimaru in Tempest, Fuze and the
+# general store in Blumund (own-world spots, design/data/own/spots.toml), an adventurer of the rim camp, a granted companion.
+# Expect in the log: "[ttl] guild: TtlBotDlgA completed iron_order", "[ttl] guild: TtlBotDlgA refused: ..." (info, not an
+# error), and no "Blocked execute-as-player command" / "is unavailable for" lines from Easy NPC.
+ttlbot spawn TtlBotDlgA
+ttlbot spawn TtlBotDlgB
+@sleep 2
+ttl guild test TtlBotDlgA life2
+kubejs stages remove TtlBotDlgB ttl.life2
+# No life stage at all, so the Life 1 confinement does not send B back to the Mortal Realm before it presses a button.
+kubejs stages remove TtlBotDlgB ttl.life1
+ttl guild reset TtlBotDlgA
+ttl companion clear TtlBotDlgA
+clear TtlBotDlgA
+effect give TtlBotDlgA minecraft:resistance 900 4 true
+effect give TtlBotDlgB minecraft:resistance 900 4 true
+ttl guild npc heard TtlBotDlgA clear
+ttl guild npc heard TtlBotDlgB clear
+# ---- the guild desk (Tempest's receptionist) ----
+ttl cast load
+ttl guild npc goto TtlBotDlgA receptionist_tempest
+ttl guild npc goto TtlBotDlgB receptionist_tempest
+@sleep 4
+ttl guild npc ensure receptionist_tempest
+ttl guild npc expect count_receptionist_tempest 1
+ttl guild roll
+ttl guild post iron_order
+# "See the board": the board reaches the player (it was suppressed before), the posted bounty with it.
+ttl guild npc press TtlBotDlgA ttl.npc.receptionist.1 default button_board
+@sleep 1
+ttl guild npc heard TtlBotDlgA Free_Guild_desk_board
+ttl guild npc heard TtlBotDlgA Iron_for_the_Smiths
+# "Take a bounty" shows the board and opens the slot dialog; "Bounty 1" takes the posted iron order.
+ttl guild npc press TtlBotDlgA ttl.npc.receptionist.1 default button_take
+@sleep 1
+ttl guild npc press TtlBotDlgA ttl.npc.receptionist.1 take button_slot_1
+@sleep 1
+ttl guild expect TtlBotDlgA accepted_iron_order true
+ttl guild npc heard TtlBotDlgA "you accepted"
+# Taking it twice: the refusal reaches the player.
+ttl guild npc press TtlBotDlgA ttl.npc.receptionist.1 take button_slot_1
+@sleep 1
+ttl guild npc heard TtlBotDlgA you_already_accepted
+# "Hand in my work" before the iron is there, then with it: paid, rank F.
+ttl guild npc press TtlBotDlgA ttl.npc.receptionist.1 default button_turnin
+@sleep 1
+ttl guild npc heard TtlBotDlgA ready_to_hand_in
+give TtlBotDlgA minecraft:iron_ingot 16
+ttl guild npc press TtlBotDlgA ttl.npc.receptionist.1 default button_turnin
+@sleep 1
+ttl guild expect TtlBotDlgA done 1
+ttl guild expect TtlBotDlgA stage F
+ttl guild npc heard TtlBotDlgA "Smiths\" complete."
+ttl guild npc heard TtlBotDlgA 1_bounty_handed_in
+# "What is my rank?" and a hand-in with nothing accepted (the live log of 29/11 had only this refusal, as an error).
+ttl guild npc press TtlBotDlgA ttl.npc.receptionist.1 default button_rank
+@sleep 1
+ttl guild npc heard TtlBotDlgA "Free Guild: rank F"
+ttl guild npc press TtlBotDlgA ttl.npc.receptionist.1 default button_turnin
+@sleep 1
+ttl guild npc heard TtlBotDlgA you_have_no_accepted_bounties
+# A soul that is not in Life 2 is told why the guild will not serve it.
+ttl guild npc press TtlBotDlgB ttl.npc.receptionist.1 default button_board
+@sleep 1
+ttl guild npc heard TtlBotDlgB only_takes_on_souls_reborn
+# ---- a story NPC (Benimaru, a few blocks from the desk): Talk prints his line ----
+ttl guild npc press TtlBotDlgA ttl.npc.benimaru default button_talk
+@sleep 1
+ttl guild npc heard TtlBotDlgA "<Benimaru>"
+# ---- Fuze (Blumund's guild hall, upper floor): his board, and a contract above the soul's rank ----
+ttl guild npc goto TtlBotDlgA fuze_blumund
+@sleep 4
+ttl guild npc ensure fuze_blumund
+ttl guild npc expect count_fuze_blumund 1
+ttl guild post fz_ender_watch
+ttl guild npc press TtlBotDlgA ttl.npc.fuze default button_board
+@sleep 1
+ttl guild npc heard TtlBotDlgA "Fuze's contracts"
+ttl guild npc press TtlBotDlgA ttl.npc.fuze take button_slot_1
+@sleep 1
+ttl guild npc heard TtlBotDlgA needs_guild_rank
+ttl guild expect TtlBotDlgA accepted_fz_ender_watch false
+# ---- a shopkeeper (Blumund's general store): "Browse wares" opens the shop and it stays open ----
+ttl guild npc goto TtlBotDlgA shop_blumund_general
+@sleep 4
+ttl guild npc ensure shop_blumund_general
+ttl guild npc screen TtlBotDlgA closed
+ttl guild npc press TtlBotDlgA ttl.npc.shop_blumund_general default button_browse
+@sleep 1
+ttl guild npc screen TtlBotDlgA open
+# ---- an adventurer of the rim camp: "Heard of any work?" answers ----
+ttl sidequest goto TtlBotDlgA rim_camp
+@sleep 3
+ttl adventurers populate rim_camp
+@sleep 1
+ttl guild npc press TtlBotDlgA ttl.adv default button_work
+@sleep 1
+ttl guild npc heard TtlBotDlgA "Work offered here|Nobody here has work"
+# ---- a companion (granted, no fee): "How are you holding up?" and "Let us part ways" ----
+ttl companion grant TtlBotDlgA rookie_swordsman 30
+ttl companion expect TtlBotDlgA count 1
+@sleep 1
+ttl guild npc press TtlBotDlgA ttl.comp default button_status
+@sleep 1
+ttl guild npc heard TtlBotDlgA minutes_of_contract_left
+ttl guild npc press TtlBotDlgA ttl.comp default button_dismiss
+@sleep 1
+ttl companion expect TtlBotDlgA count 0
+# Clean up: the NPCs stay (they are the real ones); only the bots and their records go.
+ttl companion clear TtlBotDlgA
+ttl guild reset TtlBotDlgA
+ttl guild npc heard TtlBotDlgA clear
+ttl guild npc heard TtlBotDlgB clear
+ttl cast unload
+ttlbot remove TtlBotDlgA
+ttlbot remove TtlBotDlgB

@@ -27,6 +27,8 @@
 // Server persistentData `ttl.npc.state` = {<spot id>: {sig}}.
 //
 // Staff: /ttl guild npc list | ensure [spot] | spawn <spot> | remove <spot> | goto <player> <spot> | expect <field> <value>
+//        press <player> <tag> <dialog> <button> | heard <player> <text|clear|none> | screen <player> <open|closed>
+//        (test hooks: a dialog button as a click runs it, what the player was shown, a menu left open)
 const TtlGuildNpc = {
   STATE: 'ttl.npc.state',
   ANY: 'ttl.npc',
@@ -501,6 +503,81 @@ ServerEvents.commandRegistry(event => {
     return 1
   }
 
+  // Test hook: press a dialog button the way a player's click does, through Easy NPC's own action handler (the player's
+  // permission level, the execute-as-user allowlist of security.cfg, the command's output suppressed, CLOSE_DIALOG): the
+  // button `button` (its label, e.g. button_board) of the dialog `dialog` (default, take, ...) of the Easy NPC carrying `tag`
+  // that stands nearest the player, within 16 blocks. What reached the player through TtlCmd.reply: `heard` below.
+  var press = ctx => {
+    var p = Arguments.PLAYER.getResult(ctx, 'target')
+    var s = server(ctx)
+    var tag = str(ctx, 'tag')
+    var best = null
+    var bestD = 16 * 16
+    TtlGuildNpc.find(s, TtlLife.dimensionOf(p), tag).forEach(e => {
+      if (!String(e.type).startsWith('easy_npc:')) return
+      var d = e.distanceToSqr(p)
+      if (d < bestD) {
+        best = e
+        bestD = d
+      }
+    })
+    if (!best) throw `no Easy NPC tagged ${tag} within 16 blocks of ${p.username}`
+    var set = best.getEasyNPCDialogData().getDialogDataSet()
+    var dialog = set['getDialog(java.lang.String)'](str(ctx, 'dialog'))
+    if (!dialog) throw `${tag} has no dialog ${str(ctx, 'dialog')}`
+    var button = dialog['getDialogButton(java.lang.String)'](str(ctx, 'button'))
+    if (!button) throw `${tag}: dialog ${str(ctx, 'dialog')} has no button ${str(ctx, 'button')}`
+    var ActionContext = Java.loadClass('de.markusbordihn.easynpc.data.action.ActionContext')
+    var npc = best
+    var label = str(ctx, 'button')
+    // On the next tick, outside this command: a command run from inside another one is only queued until that one ends
+    // (1.21 Commands.performCommand), so the button's command would run after its CLOSE_DIALOG instead of before it, as it
+    // does for a real click (a network packet, no command running). Tests wait a second after a press.
+    s.scheduleInTicks(1, () => {
+      try {
+        npc.getEasyNPCActionHandler().executeActions(button.actionDataSet(), ActionContext.of(p))
+      } catch (e) {
+        console.error(`[ttl] guild npc: pressing ${label} of ${tag} for ${p.username} failed: ${e}`)
+      }
+    })
+    say(ctx, `guild npc: ${p.username} presses ${label} of ${tag} (next tick)`)
+    return 1
+  }
+
+  // Test hook: did a line containing `text` reach the bot through TtlCmd.reply since the last `heard <bot> clear`?
+  // ("none" asserts that nothing did.) Underscores in `text` stand for spaces, `a|b` matches either (quote it: "a|b").
+  var heard = ctx => {
+    var p = Arguments.PLAYER.getResult(ctx, 'target')
+    var name = String(p.username)
+    var text = str(ctx, 'text').replace(/_/g, ' ')
+    var lines = TtlCmd.heard[name] || []
+    if (text === 'clear') {
+      TtlCmd.heard[name] = []
+      say(ctx, `guild npc: ${name} heard nothing yet`)
+      return 1
+    }
+    if (text === 'none') {
+      if (lines.length) throw `${name} heard ${lines.length} line(s), the last: ${lines[lines.length - 1]}`
+      say(ctx, `guild npc: ${name} heard nothing, as expected`)
+      return 1
+    }
+    var alts = text.split('|')
+    var hit = lines.filter(l => alts.some(a => l.indexOf(a) >= 0))
+    if (!hit.length) throw `${name} never heard "${text}" (${lines.length} line(s)${lines.length ? `, the last: ${lines[lines.length - 1]}` : ''})`
+    say(ctx, `guild npc: ${name} heard "${hit[hit.length - 1]}"`)
+    return 1
+  }
+
+  // Test hook: has the player a screen (a container menu: a shop, a chest) open, or only the inventory? `open` | `closed`.
+  var screen = ctx => {
+    var p = Arguments.PLAYER.getResult(ctx, 'target')
+    var want = str(ctx, 'state')
+    var got = p.containerMenu !== p.inventoryMenu ? 'open' : 'closed'
+    if (got !== want) throw `${p.username}: expected the screen ${want}, it is ${got}`
+    say(ctx, `guild npc: ${p.username}'s screen is ${got}`)
+    return 1
+  }
+
   var expect = ctx => {
     var field = str(ctx, 'field')
     var want = str(ctx, 'value')
@@ -520,6 +597,14 @@ ServerEvents.commandRegistry(event => {
         .then(Commands.literal('remove').then(Commands.argument('spot', Arguments.STRING.create(event)).executes(logged(remove))))
         .then(Commands.literal('goto').then(Commands.argument('target', Arguments.PLAYER.create(event))
           .then(Commands.argument('spot', Arguments.STRING.create(event)).executes(logged(gotoSpot)))))
+        .then(Commands.literal('press').then(Commands.argument('target', Arguments.PLAYER.create(event))
+          .then(Commands.argument('tag', Arguments.STRING.create(event))
+            .then(Commands.argument('dialog', Arguments.STRING.create(event))
+              .then(Commands.argument('button', Arguments.STRING.create(event)).executes(logged(press)))))))
+        .then(Commands.literal('screen').then(Commands.argument('target', Arguments.PLAYER.create(event))
+          .then(Commands.argument('state', Arguments.STRING.create(event)).executes(logged(screen)))))
+        .then(Commands.literal('heard').then(Commands.argument('target', Arguments.PLAYER.create(event))
+          .then(Commands.argument('text', Arguments.STRING.create(event)).executes(logged(heard)))))
         .then(Commands.literal('expect').then(Commands.argument('field', Arguments.STRING.create(event))
           .then(Commands.argument('value', Arguments.STRING.create(event)).executes(logged(expect))))))))
 })

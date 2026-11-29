@@ -887,7 +887,7 @@
 	quest.1F70B3D16096430C.quest_subtitle: "Potions for the line"
 	quest.1F70B3D16096430C.title: "The Shore Camp"
 	quest.1F7212F6209FDAB3.quest_desc: [
-		"Gobta is the hobgoblin who volunteers first, rides a wolf badly and boasts well. Find him at the goblins' campfire, south of Rigurd's hut."
+		"Gobta is the hobgoblin who volunteers first, rides a wolf badly and boasts well. Find him by the goblins' west cabin, south-west of Rigurd's hut."
 	]
 	quest.1F7212F6209FDAB3.title: "Gobta, Wolf Rider"
 	quest.1F86F858807089A6.quest_desc: [
@@ -1552,7 +1552,7 @@
 	]
 	quest.3F5B0360B52B7445.title: "Thick Skin"
 	quest.3FAB106A60C8B299.quest_desc: [
-		"Kaijin was exiled from Dwargon and now leads production in Tempest, with Kurobe at the next anvil. They forge the first proper tools and katana. Bring 16 iron ingots and 16 coal to his open forge on the west road."
+		"Kaijin was exiled from Dwargon and now leads production in Tempest, with Kurobe at the next anvil. They forge the first proper tools and katana. Bring 16 iron ingots and 16 coal to his open smithy, south-west of the meeting pavilion."
 	]
 	quest.3FAB106A60C8B299.title: "Tools for Kaijin"
 	quest.40A33D79BFA6EAAC.quest_desc: [
@@ -1634,7 +1634,7 @@
 	]
 	quest.443CA0DC588BEC52.title: "The Scribe's Table"
 	quest.4498A01D17D3F657.quest_desc: [
-		"Rigurd leads the goblins and still lives in the old chief's hut in the goblins' quarter, north-east of the green. He served the tribe through the direwolf years and is the first to say what the town needs."
+		"Rigurd leads the goblins and still lives in the old chief's cabin, just north of the meeting pavilion. He served the tribe through the direwolf years and is the first to say what the town needs."
 	]
 	quest.4498A01D17D3F657.title: "Rigurd the Goblin Lord"
 	quest.44C48A307109F375.quest_desc: [
@@ -2855,9 +2855,9 @@
 	]
 	quest.7C0600E97AB2B3FD.title: "Monsters of Jura"
 	quest.7C37E329D60483D7.quest_desc: [
-		"The goblins' campfire is where the old quarter eats and decides things. To sit there you bring something for the pot; nobody asks what you have done, only whether you came with hands full."
+		"The goblins' west cabin is where the old quarter eats and decides things. To sit there you bring something for the pot; nobody asks what you have done, only whether you came with hands full."
 		""
-		"Stand at the campfire and hand in eight cooked beef."
+		"Stand by the west cabin, where Gobta keeps watch, and hand in eight cooked beef."
 	]
 	quest.7C37E329D60483D7.quest_subtitle: "Rigurd's table"
 	quest.7C37E329D60483D7.title: "A Seat at the Fire"
@@ -2896,7 +2896,7 @@
 	]
 	quest.7D36EB729E2C654D.title: "Two by Two"
 	quest.7D48E319627565BE.quest_desc: [
-		"Rigurd led the goblins through the direwolf years and still lives in the old chief's hut, north-east of the green. In the story he is the one who says what Tempest needs and keeps his word to the end. A goblin's trust is a seat at his fire."
+		"Rigurd led the goblins through the direwolf years and still lives in the old chief's cabin, north of the pavilion. In the story he is the one who says what Tempest needs and keeps his word to the end. A goblin's trust is a seat at his fire."
 		""
 		"Stand at his door: the Oath is only words until someone sees you keep it."
 	]
@@ -2994,7 +2994,7 @@
 	task.1759663838EF5C18.title: "Kaijin's forge"
 	task.17D592EE573097E0.title: "Ring a bell"
 	task.1879B97090F0AE42.title: "Use a cartography table"
-	task.1941063E33D88146.title: "The goblins' campfire"
+	task.1941063E33D88146.title: "The goblins' west cabin"
 	task.1AF1B3941AB0C2A6.title: "Complete Veldora’s trial"
 	task.1B39AC2E365FAE6E.title: "Act II is behind you"
 	task.1BEAD6EF3993D579.title: "Accept the job"
@@ -3134,7 +3134,7 @@
 	task.61256BB52698DB58.title: "Accept the job"
 	task.614C1CED895C7F1F.title: "Accept the job"
 	task.62FF97235E921D08.title: "Catch 10 fish"
-	task.6353F26519B81BE6.title: "The goblins' campfire"
+	task.6353F26519B81BE6.title: "The goblins' west cabin"
 	task.637DD0E85E911435.title: "Hire a companion"
 	task.63A16DEBE36C0D68.title: "Survive 2 days"
 	task.63B04FCBF569A58C.title: "The Orc War battlefield"

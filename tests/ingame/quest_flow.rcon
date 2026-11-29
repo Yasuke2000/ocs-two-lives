@@ -1,0 +1,46 @@
+# The quest book walked as a player walks it (29/11/2026): a soul goes where a quest says and FTB Quests completes it by
+# itself (location tasks are checked on the player's own ticks), not `ftbquests change_progress` like quests.rcon.
+# Tempest Rises, lane 0: the village green -> Rigurd's hut -> Gobta -> the council. On the R2 own world Tempest is hand-built
+# and Rigurd and Gobta live elsewhere than in the Lerfing blueprint the boxes were made for (Rigurd's box stood on empty
+# ground at tempest + (22, -39), so the whole lane stalled at its second quest); the boxes now follow the live-surveyed spots
+# of design/data/own/spots.toml (site tempest: rigurd -7 -31, gobta -21 -23, ground y 69).
+# `ttl quests expect <bot> done.<chapter>.<quest> yes|no` reads FTB's own record of the bot's team.
+# ids (generated/quests.js): reborn/tempest 27035168A6DEED93, tempest_rises/join_town 63A48763F37F8D6C,
+# meet_rigurd 4498A01D17D3F657, meet_gobta 1F7212F6209FDAB3, council 24A79CFC701B4EB8.
+ttlbot spawn TtlBotQflow
+@sleep 2
+ttl reset TtlBotQflow
+@sleep 2
+kubejs stages add TtlBotQflow ttl.life2
+effect give TtlBotQflow minecraft:resistance 900 4 true
+ftbquests change_progress TtlBotQflow reset 63A48763F37F8D6C
+ftbquests change_progress TtlBotQflow reset 4498A01D17D3F657
+ftbquests change_progress TtlBotQflow reset 1F7212F6209FDAB3
+ftbquests change_progress TtlBotQflow reset 24A79CFC701B4EB8
+ttl quests expect TtlBotQflow done.tempest_rises.meet_rigurd no
+# The chapter's entry needs reborn/tempest (arriving in Tempest): done through FTB, as the earlier chapters would.
+ftbquests change_progress TtlBotQflow complete 27035168A6DEED93
+ttl quests expect TtlBotQflow done.reborn.tempest yes
+execute in minecraft:overworld run forceload add ${anchor:tempest.x-32} ${anchor:tempest.z-48} ${anchor:tempest.x+16} ${anchor:tempest.z+16}
+# The village green (tempest + (0, -7), radius 10).
+execute in minecraft:overworld run tp TtlBotQflow ${anchor:tempest.x+2} 70 ${anchor:tempest.z-4}
+@until 15 ttl quests expect TtlBotQflow done.tempest_rises.join_town yes
+# Rigurd, standing before the chief's cabin north of the pavilion.
+ttl quests expect TtlBotQflow done.tempest_rises.meet_rigurd no
+execute in minecraft:overworld run tp TtlBotQflow ${anchor:tempest.x-7} 70 ${anchor:tempest.z-31}
+@until 15 ttl quests expect TtlBotQflow done.tempest_rises.meet_rigurd yes
+# Gobta, by the goblins' west cabin.
+execute in minecraft:overworld run tp TtlBotQflow ${anchor:tempest.x-21} 70 ${anchor:tempest.z-23}
+@until 15 ttl quests expect TtlBotQflow done.tempest_rises.meet_gobta yes
+# The council: the meeting pavilion (x -4..12, z -19..-9).
+execute in minecraft:overworld run tp TtlBotQflow ${anchor:tempest.x+4} 70 ${anchor:tempest.z-14}
+@until 15 ttl quests expect TtlBotQflow done.tempest_rises.council yes
+# Clean up.
+ftbquests change_progress TtlBotQflow reset 27035168A6DEED93
+ftbquests change_progress TtlBotQflow reset 63A48763F37F8D6C
+ftbquests change_progress TtlBotQflow reset 4498A01D17D3F657
+ftbquests change_progress TtlBotQflow reset 1F7212F6209FDAB3
+ftbquests change_progress TtlBotQflow reset 24A79CFC701B4EB8
+execute in minecraft:overworld run forceload remove ${anchor:tempest.x-32} ${anchor:tempest.z-48} ${anchor:tempest.x+16} ${anchor:tempest.z+16}
+ttl reset TtlBotQflow
+ttlbot remove TtlBotQflow

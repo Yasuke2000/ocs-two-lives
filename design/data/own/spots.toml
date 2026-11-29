@@ -316,103 +316,99 @@ note = "guard post on the road north to Dwargon (the old blueprint's watchtower 
 id = "blumund"
 anchor = "blumund"
 radius = 96
-road = [-1452, 64, -572]
-source = "program blumund/gen.py + live survey 26/11"
+road = [-1515, 64, -565]
+source = "batch 1 (29/11): the old canon structure blueprints/blumund.py placed at corner -1577 60 -673 (receipts/live_builds/batch1.md); positions from its guild points"
 
 [[site.spot]]
 id = "guild"
 role = "place"
 ref = "blumund_guild"
-x = -1500
+x = -1479
 ground_y = 64
-z = -641
-facing = "north"
-note = "the guild hall, between the tables and the counter"
+z = -605
+facing = "east"
+note = "the Free Guild hall on the east side of the market square, in front of the counter"
 
 [[site.spot]]
 id = "guild_inn"
 role = "inn"
 ref = "blumund_guild"
-x = -1502
-ground_y = 69
-z = -641
-facing = "south"
-note = "the guild's upper floor (the old blueprint's tavern nook was in the hall too)"
+x = -1478
+ground_y = 64
+z = -601
+facing = "north"
+note = "the guild hall, by the tavern tables (the night home of its adventurers)"
 
 [[site.spot]]
 id = "receptionist_1"
 role = "npc"
 ref = "receptionist_blumund_1"
-x = -1503
+x = -1474
 ground_y = 64
-z = -646
-facing = "south"
-note = "behind the counter (reached through the gap at its east end)"
+z = -610
+facing = "west"
+note = "behind the reception counter (x 102), north half"
 
 [[site.spot]]
 id = "receptionist_2"
 role = "npc"
 ref = "receptionist_blumund_2"
-x = -1499
+x = -1474
 ground_y = 64
-z = -646
-facing = "south"
-note = "behind the counter"
+z = -600
+facing = "west"
+note = "behind the reception counter, south half"
 
 [[site.spot]]
 id = "fuze"
 role = "npc"
 ref = "fuze_blumund"
-x = -1500
-ground_y = 69
-z = -646
-facing = "south"
-note = "upper floor, above the counter (the guild master's floor)"
+x = -1467
+ground_y = 70
+z = -612
+facing = "west"
+note = "the branch master's desk on the mezzanine (stairs at the hall's north end)"
 
 [[site.spot]]
 id = "kabal"
 role = "npc"
 ref = "kabal_blumund"
-x = -1503
+x = -1480
 ground_y = 64
-z = -641
+z = -613
 facing = "west"
-note = "at the west table"
+note = "by the main quest board (west wall, z 58-64)"
 
 [[site.spot]]
 id = "elen"
 role = "npc"
 ref = "elen_blumund"
-x = -1505
+x = -1481
 ground_y = 64
-z = -641
-facing = "east"
-note = "at the west table"
+z = -615
+facing = "west"
+note = "by the main quest board"
 
 [[site.spot]]
 id = "gido"
 role = "npc"
 ref = "gido_blumund"
-x = -1504
+x = -1479
 ground_y = 64
-z = -640
-facing = "north"
-note = "at the west table"
+z = -614
+facing = "west"
+note = "by the main quest board"
 
 [[site.spot]]
 id = "shop_general"
 role = "npc"
 ref = "shop_blumund_general"
-x = -1494
+x = -1538
 ground_y = 64
-z = -622
-facing = "west"
-note = "east side of the market square (well at -1496, -616)"
+z = -613
+facing = "north"
+note = "in front of the north-west market stall row of the square"
 
-# --- Englassia (receipt englassia.json, program englassia/gen_englassia.py) ----------------------------------------------
-# The handover Free Guild HQ (x -2876..-2841, z -577..-544): great hall x -2871..-2843, z -567..-553, floor feet y 76, open
-# west entrance, a polished blackstone counter along x -2864, a carpet aisle on z -560 to the east end. The Freedom Academy's
-# west wing (library) at x -2871..-2865, z -633..-597.
 [[site]]
 id = "englassia"
 anchor = "englassia"
@@ -650,18 +646,18 @@ note = "the dryad warden of the Forest Mandate (GD-T6), inside the stone ring ea
 id = "forgotten_dragon_city"
 anchor = "forgotten_dragon_city"
 radius = 48
-road = [2642, 71, 792]
-source = "receipt forgotten_dragon_city.json + live survey 26/11"
+road = [2600, 68, 800]
+source = "batch 1 (29/11): the old canon structure placed (receipts/live_builds/batch1.md), avenue facing west to milim_river_road"
 
 [[site.spot]]
 id = "temple"
 role = "place"
 ref = "dragon_city"
 x = 2650
-ground_y = 72
+ground_y = 68
 z = 800
-facing = "south"
-note = "inside the temple colonnade (a quest target, no NPC)"
+facing = "east"
+note = "the bone-fire plaza before the dragon-skull temple gate (a quest target, no NPC)"
 
 [[site]]
 id = "wayfarers_camp"

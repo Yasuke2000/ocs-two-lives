@@ -92,8 +92,8 @@
 					dimension: "minecraft:overworld"
 					id: "77817FCE9220F991"
 					ignore_dimension: false
-					position: [I; 10, -64, -51]
-					size: [I; 25, 384, 25]
+					position: [I; -17, -64, -46]
+					size: [I; 21, 384, 21]
 					type: "location"
 				}
 			]
@@ -131,7 +131,7 @@
 					dimension: "minecraft:overworld"
 					id: "6353F26519B81BE6"
 					ignore_dimension: false
-					position: [I; 12, -64, -40]
+					position: [I; -31, -64, -33]
 					size: [I; 21, 384, 21]
 					type: "location"
 				}
@@ -297,7 +297,7 @@
 					dimension: "minecraft:overworld"
 					id: "59617B8F0E397AEB"
 					ignore_dimension: false
-					position: [I; -36, -64, -10]
+					position: [I; -46, -64, 5]
 					size: [I; 29, 384, 29]
 					type: "location"
 				}
@@ -469,7 +469,7 @@
 					dimension: "minecraft:overworld"
 					id: "1759663838EF5C18"
 					ignore_dimension: false
-					position: [I; -36, -64, -22]
+					position: [I; -27, -64, -20]
 					size: [I; 21, 384, 21]
 					type: "location"
 				}
