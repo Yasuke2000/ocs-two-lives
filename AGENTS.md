@@ -68,14 +68,15 @@ Every agent tested its own branch, nobody tested `main` after several PRs landed
   touches (and `bash tools/check.sh`). Say in the PR which tests ran.
 - **Never merge a PR that was only tested offline** (validate + unit tests) unless it changes no in-game behaviour:
   docs, tools, unit tests, design notes. Scripts, data, configs, mods, structures and `tests/ingame/` need a local run.
-- **After merging to `main`, run `bash tools/local.sh verify`** on the local Lerfing server. It checks out `main`'s
+- **After merging to `main`, run `bash tools/local.sh verify`** on the local R2 own-world server. It checks out `main`'s
   exact commit in its own worktree, restarts the server on it, runs `test all` and posts the commit status
   `local-test-all` (success, or failure with the failing tests). ttl-ops deploys only a commit with
   `local-test-all = success`; until then it posts once to Discord "<sha> waiting for local test-all". When `main`
   moved on during your run, verify the new head too (only the newest commit is deployed).
 - **One user on the local server at a time.** `local.sh` holds a lock while it syncs, tests or verifies; check
   `bash tools/local.sh status` first ("free" or who holds it) and wait instead of running a second sync or test on top.
-  Local Lerfing server: `TTL_LOCAL_DIR=/c/Users/david/AppData/Local/ocs-two-lives/local-lerfing`.
+  Local R2 own-world server (the verify slot since the R2 cutover, 29/11/2026; staging runs the same world):
+  `TTL_LOCAL_DIR=/c/ttl/own-world TTL_LOCAL_PORT=25566 TTL_LOCAL_RCON_PORT=25576`.
 - **Tests never depend on real players' data or change it.** Test bots (`TtlBot*`) and real players count in separate
   pools (unique caps, Legendary ceiling, pacts, boss cooldowns, choice scenes); use the test-scoped hooks
   (`ttl boss cooldown clear <id> tests`, `ttl choice testonly on`, `ttl world testmark`, `ttl era testmark`) and
