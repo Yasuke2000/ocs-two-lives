@@ -1,3 +1,5 @@
+> **Owner review scope,29November:** Yasuke requested finalization of the map/research handoff and approved the displayed version as-is. [Open review page](../../../world/review.html). Technical integration below is retained as separate follow-up and is outside the accepted delivery scope;it is not declared fixed. The historical full-world audit below remains unchanged.
+
 # Current map-deliverable readiness
 
 27 November 2026. Source `36c77b45ee33edb37d737e062327ae936eeae68eeb6904d5054b4325196a8627`;authoring base `ce784f8b`. This audit covers the original goal and own-world section8. **Completion is not proven.** The selected beneath-castle Amrita relationship is still absent from the active geometry,and technical integration remains on an older source.

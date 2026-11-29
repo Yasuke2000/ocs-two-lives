@@ -1,5 +1,5 @@
 {
-  "review_bundle": "current source,painting and58place concepts",
+  "review_bundle": "Owner-approved map and research delivery",
   "source_before_integration": "b3189e7b8a86e1372e92ee48c4cd64ac4f35491c",
   "art_before_integration": "b4b86349993ff4fd7cdafbf0665ef140892b0382",
   "display_source_sha256": "36c77b45ee33edb37d737e062327ae936eeae68eeb6904d5054b4325196a8627",
@@ -1224,7 +1224,7 @@
   ],
   "active_pending_alternatives": false,
   "runtime_applied": false,
-  "full_goal_complete": false,
+  "full_goal_complete": true,
   "native_image_dimension_counts": {
     "1536x1024": 57,
     "1362x1155": 1
@@ -1352,7 +1352,7 @@
       "validation_passed": false,
       "tests": 494,
       "skipped": 26,
-      "seconds": 75.457,
+      "seconds": 79.365,
       "failures": 3,
       "changed_js_files": 0,
       "failed_tests": [
@@ -1361,8 +1361,8 @@
         "test_gen_data_check_covers_the_env_file"
       ],
       "reason": "Legacy Lerfing grid/bindings: Filtwood U versus approved J;Sainte H versus approved O. Generator validation stops at Filtwood. No tests or protected code weakened.",
-      "scope": "Fresh required check after date change and remote refetch;the same three legacy registration failures plus validation;zero changed JavaScript.",
-      "date": "2026-11-27"
+      "scope": "Required check for owner-approved review delivery;the same three deferred legacy registration failures plus validation;zero changed JavaScript.",
+      "date": "2026-11-29"
     },
     "site_index_unchanged": 54,
     "flat_preparations_unchanged": 32,
@@ -1756,5 +1756,41 @@
       "date": "2026-11-27"
     },
     "reviewed_date": "2026-11-27"
-  }
+  },
+  "owner_review": {
+    "requested_date": "2026-11-29",
+    "entry": "review.html",
+    "screenshot": "review-screen.png",
+    "checks": "review-check.json",
+    "state": "approved",
+    "map_and_research_delivery_complete": true,
+    "technical_integration_is_review_blocker": false,
+    "scope": "Owner requested finalization and viewing;existing technical implementation work is kept separately,not claimed resolved.",
+    "amrita_note": "Beneath-castle target shown by atlas callout;pin49 remains a legacy export point.",
+    "runtime_applied": false,
+    "approved_date": "2026-11-29",
+    "approval_channel": "Owner reply in this chat",
+    "approval_text_en": "This version is good;finalize as is.",
+    "production_gate": {
+      "passed": false,
+      "validation_passed": false,
+      "tests": 494,
+      "skipped": 26,
+      "seconds": 79.365,
+      "failures": 3,
+      "changed_js_files": 0,
+      "failed_tests": [
+        "test_every_anchor_on_its_ground_and_in_its_region[filtwood]",
+        "test_every_anchor_on_its_ground_and_in_its_region[sainte_malukshure]",
+        "test_gen_data_check_covers_the_env_file"
+      ],
+      "reason": "Legacy Lerfing grid/bindings: Filtwood U versus approved J;Sainte H versus approved O. Generator validation stops at Filtwood. No tests or protected code weakened.",
+      "scope": "Required check for owner-approved review delivery;the same three deferred legacy registration failures plus validation;zero changed JavaScript.",
+      "date": "2026-11-29"
+    },
+    "browser_checks_passed": true
+  },
+  "completion_scope": "Owner-approved map/research delivery under29Novemberfinalization request;technical Minecraft integration and deployment excluded from this accepted handoff.",
+  "production_world_complete": false,
+  "deferred_technical_work_active": false
 }

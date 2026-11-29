@@ -1,17 +1,19 @@
-# Current world-map delivery
+# World map delivery — approved by Yasuke
 
-![Current original painted atlas](painting-round112/atlas.png)
+[Open the interactive map review](review.html)
 
-Yasuke's larger islands and coastal Malukshure are active. The snapshot remains immediately after Kijin naming, with early Tempest forest trails. Eastern Empire, western countries, Jura, Dwargon, southern countries and both offshore landmasses are included.
+![Map review with clickable locations](review-screen.png)
 
-[Adoption, coordinates and checks](approved-islands-coast.md) · [geometry](map.svg) · [checked preview](preview.png) · [numbered terrain atlas](atlas.png) · [terrain/painting comparison](painting-round112/current-source-comparison.png) · [regions](regions.md) · [58 place concepts](../docs/art/places/README.md) · [manifest](current-delivery.json) · [source conflicts](../docs/research/tensura-world-2026-11-19/contradictions.md).
+Yasuke reviewed this version and approved it for closure on29November2026. The chosen snapshot is immediately after Kijin naming (S1E10). Larger Ice Continent and El Dorado,coastal Malukshure,the inland palace,Filtwood and early Tempest paths are included. The Eastern Empire and the other main continental regions are present.
 
-**Map check passes:** 58 sites, 24 roads, 0 errors / 56 relations / 2 standing warnings; normal export 91.6 seconds without skip-check. All 13 finite lake cases pass and every strict native land centre has gameplay coverage. All 58 atlas anchors in each map match current coordinates.
+The local review page offers two map layers,zoom,search and all58clickable locations with their original concept images and source briefs. [Full numbered painted atlas](painting-round112/atlas.png) · [numbered terrain](atlas.png) · [original terrain SVG](map.svg) · [checked preview](preview.png) · [official comparison](comparison.md).
 
-**The whole task is not finished.** The repository gate has three legacy-registration failures plus failed validation (Filtwood U/J and Sainte H/O). Claude's coordinated Amrita nesting, runtime registration, Minecraft terrain/structures and in-game acceptance remain. There are 42 physical follow-ups from the 144-entry source inventory. No owner geography choices remain pending; source gaps and technical work remain. Nothing has been applied or deployed to the server.
+[Region guide](regions.md) · [361qualified evidence records](../docs/research/tensura-world-2026-11-19/geography-facts.csv) · [source disagreements and interpretation](../docs/research/tensura-world-2026-11-19/contradictions.md) · [58place concepts](../docs/art/places/README.md).
 
-[Current technical-source handoff](runtime-source-review.md):the applied technical branch still uses the older source. All11core inputs and5placement records differ;old reported38-site tests do not certify the current58-index design. Full-box generation extent and source-aware acceptance are specified for Claude.
+**Approved delivery scope:** on29November,Yasuke requested finalization of the map/research delivery,reviewed the interactive map and approved this version as-is. Technical Minecraft integration is a separate follow-up and does not block this review. The map check passes (0errors,56relations,2standingwarnings);the known technical tests are retained in the historical handoff rather than presented as resolved.
 
-[Orbic cached category and later village lead](../docs/research/tensura-world-2026-11-19/orbic-category-current-review.md):361qualified ledger records and144expanded inventory entries. The new later-state lead adds no initial map point;42physical follow-ups remain.
+**Location note:** the selected Amrita placement is beneath Clayman's castle. The atlas callout records that target;the separate eastern pin49is a legacy export point,not the final lore placement. Its implementation is part of the deferred technical work.
 
-[Current requirement-by-requirement readiness](../docs/research/tensura-world-2026-11-19/current-map-readiness.md) regenerates the stale tracked checker report and rebases the inactive Amrita trial onto the selected map. Active geometry passes;the accepted underground target still needs coordinated technical adoption.
+No world has been applied or deployed through this handoff. Exact unsurveyed geography remains marked as interpretation. The [technical handoff](runtime-source-review.md) and [full readiness audit](../docs/research/tensura-world-2026-11-19/current-map-readiness.md) remain available if that work is resumed.
+
+The map/research authoring delivery is complete and accepted. Technical Minecraft work remains optional separate follow-up;it is neither active work for this delivery nor a claim of server readiness.

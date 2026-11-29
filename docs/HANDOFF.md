@@ -1,3 +1,9 @@
+## 29 November 2026 — owner-approved map/research delivery closed
+
+Yasuke requested finalization and a viewable map;technical integration is no longer a prerequisite for this review. [Local interactive page](../world/review.html):painted/terrain layers,zoom,search,all58locations and linked original concept images/briefs. [Screenshot](../world/review-screen.png);[browser checks](../world/review-check.json). Opened visibly in Chrome at the owner's request. Yasuke reviewed the page and explicitly approved this version for closure. Map/research authoring delivery is complete. Do not restart technical-blocker polling or new research under this completed handoff.
+
+The [delivery page](../world/DELIVERY.md) now leads with the artifact. All geography,original atlas/continent/concept files,361source records and14normal outputs are retained. The selected Amrita beneath-castle target is still a callout;its separate pin49is explicitly legacy export data. Review UI tests passed:58markers per layer,search,selection,concept loading,layer switching,zoom,mobile overflow and0pageerrors. Required repository gate494tests79.365s/26skips retains the same3deferred legacy-registration failures plus validation;0changedJavaScript. No technical test is declared fixed,no protected/runtime implementation changed,no world applied or deployed. Existing technical/readiness records remain as deferred follow-up.
+
 ## 27 November 2026 — current report and unmet Amrita adoption
 
 [Current readiness audit](research/tensura-world-2026-11-19/current-map-readiness.md): the tracked world/map_check.json was stale (12288x10752 box and 9653-block mainland width). Regenerated from actual source36c77b45: 0errors/56relations/2warnings,13824x11264 box,9983x6250 mainland,58sites/24roads. Active source/preview and all14normal hashes are retained.
