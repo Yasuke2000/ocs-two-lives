@@ -1654,7 +1654,7 @@ hash = "59c7ed0f184ed070c93b31a64bf18a1a0d7f634f74854f1576c044bd6cec9cf0"
 
 [[files]]
 file = "config/ttl/canon_regions.json"
-hash = "6ac94ccccb5dcd31d5d8e334e915157bb9efa47c8d544426f263d6d0e6724fa4"
+hash = "c33fd9ad195aa2e01596a36862ebb883e673b220290e6227b2a63c89434d047d"
 
 [[files]]
 file = "config/ttl/world/biome.png"
@@ -1662,7 +1662,7 @@ hash = "ccc5419db846e3e8cc7d8cf208be96ac3f3f869d9c4b30b08653fd4ae72ff78a"
 
 [[files]]
 file = "config/ttl/world/canon_map.txt"
-hash = "ddb965797c45973db87ee3c72ec9b2b07bff10e53b15d8d1514ae62cfa273661"
+hash = "8f5fe60ba6fb72eb26ce1628ad4f75a595715831c459e49b6ba573391aad32e1"
 
 [[files]]
 file = "config/ttl/world/exclude.png"
@@ -1674,7 +1674,7 @@ hash = "b6d28d267f777eb36ef87ce6cefc0b830273618b5c9060b55b5087b9983ffab8"
 
 [[files]]
 file = "config/ttl/world/index.json"
-hash = "e6d49c16e62e2eac1f4529727ec1cb302fa4662aad4c67da8aad81953576efd9"
+hash = "5cb4e900eb3c7dbf6b123b6830ce509b9261d2fcb34bc4f22fb621be6b851192"
 
 [[files]]
 file = "config/ttl/world/road.png"
@@ -1682,7 +1682,7 @@ hash = "0a3fa2ba0ed20f7e21048794ecc4ef7bb45f3a78c3a22ef3750bf321acda95f2"
 
 [[files]]
 file = "config/ttl/world/roads.json"
-hash = "7b402ae3c500fe6c323c14c2ef0ef845e7998862bdbe7b1663c5b6faf761466e"
+hash = "84da3bf25a234357297a51958f0bee803bd4bae9e0f47add434b1f394ce21685"
 
 [[files]]
 file = "config/ttl/world/rugged.png"
@@ -1690,7 +1690,7 @@ hash = "eb17fcfda4d5c05a9230cae6f8661f8795742c0c019170a75ffb286a041babe5"
 
 [[files]]
 file = "config/ttl/world/sites.json"
-hash = "2e375b52e67291514af897801267bba82c4cba9b388c5083c8b8f57c2af24d2b"
+hash = "0f0406a12ec9c4b2e5e5ea4a0bdea0d9602d549e302e5213742c639d87b2d455"
 
 [[files]]
 file = "config/ttl/world/sites.png"
@@ -3686,7 +3686,7 @@ hash = "9eae3acd910d9a97c1e9c53294cdfad6bf988f55b71242e2ca4104da35f67701"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/nations/offices.js"
-hash = "6d03a8c461c2141b05364441b02d35a685044ec55853b3e657941500d450ae29"
+hash = "0f666b98cbdd97baa810c6778d18b778f511b0e1b1a35ca7ac5c0642f30de57f"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/nations/recognition.js"
