@@ -1,0 +1,33 @@
+{
+  "places": 58,
+  "markers_per_layer": 58,
+  "search": true,
+  "layer_switch": true,
+  "zoom": true,
+  "place_selection": true,
+  "concept_image": true,
+  "amrita_note": true,
+  "mobile_no_horizontal_overflow": true,
+  "page_errors": [],
+  "owner_approved": true,
+  "approval_date": "2026-11-29",
+  "geometry_changed": false,
+  "production_ready": false,
+  "production_gate": {
+    "passed": false,
+    "validation_passed": false,
+    "tests": 494,
+    "skipped": 26,
+    "seconds": 79.365,
+    "failures": 3,
+    "changed_js_files": 0,
+    "failed_tests": [
+      "test_every_anchor_on_its_ground_and_in_its_region[filtwood]",
+      "test_every_anchor_on_its_ground_and_in_its_region[sainte_malukshure]",
+      "test_gen_data_check_covers_the_env_file"
+    ],
+    "reason": "Legacy Lerfing grid/bindings: Filtwood U versus approved J;Sainte H versus approved O. Generator validation stops at Filtwood. No tests or protected code weakened.",
+    "scope": "Required check for owner-approved review delivery;the same three deferred legacy registration failures plus validation;zero changed JavaScript.",
+    "date": "2026-11-29"
+  }
+}
