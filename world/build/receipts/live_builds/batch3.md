@@ -221,3 +221,17 @@ the hook table above.
 matching `pack/config/ttl/canon_regions.json` landmark `at`; `python tools/gen_data.py` run, `--check` clean
 (commit a52a38ab). Both layers stay: the visible gallery at the anchor, the sealed R2 vault under Clayman's castle as a
 hidden layer. No spot referred to Amrita.
+
+### The three extras skipped earlier
+
+| Extra | What is there | Verdict | Change |
+| --- | --- | --- | --- |
+| Harpy perch (251 235 2421) | a 1 x 2 polished-tuff stick with a ladder, 23 high, a copper-slab platform with hay on top, on a bare (snow-free) grass square in the Jia snowfield, 14 blocks east of Frey's landing court (placed in batch 2, which already has the great harpy-roof pavilion) | **removed**: purposeless next to the court | 192 build cells to air (foundation cells to grass / dirt), the bare square snowed over (grass `snowy=true` plus a snow layer, 94 layers); 324 cells `b3harpy_*`, read back 324/324 (`harpy_perch/before|after`); no spot or anchor refers to it |
+| Tengu lookout (-1025 204 937, Khusha) | three timber pavilions with railings and lanterns stepped down a rocky peak, linked by stairs and walkways, pink trees | keep (purposeful lookout, fits the peak) | - |
+| Laura farm village (1500 65 1600) | the old Laura town reduced to an unnamed farm village: from above mostly open grass with two pale plates, two small huts and a pond over ~96 x 110 blocks | **weak, not fixed**: reads as empty; needs a look on the ground and either a proper hamlet (houses, fields, lanes) or a clean-up of the leftover plates | - (Laura area: concept rule; left for a next pass) |
+
+### Redesign of the eight weak adventure sites: NOT DONE yet
+sandglass_foundry, cairn_of_crosswinds, root_culvert, silt_gate_chamber, trembling_bridge_house, night_ferry_signal,
+under_ice_cache and lantern_coast_station are unchanged (models complete, see the verdict table). Each needs its own
+design (and for the coast / bridge / gate / ferry sites first a spot by water nearby, then a new junction-sign / trail
+note and hook centre); not started in this pass for lack of time.
