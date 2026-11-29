@@ -3382,7 +3382,7 @@ hash = "a5784336ddf8d0889ec4a90fef55943a3bc85c3e1f57a384d422748175540255"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/data.js"
-hash = "886733dea67b52b8ab79e76917dd5bd31ac672ffba1d7dce97b676986ff0547e"
+hash = "2b2104fcfc0596b0bc568dc3fa6a058bb6d22d82d0a42b2481adc82625a3403b"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/dwargon_footprint.js"
