@@ -1,0 +1,30 @@
+# Companions walk (world/npc_walk.js TtlWalk.tuneFollow, sidequests.toml [companions] follow_speed / teleport_distance; fix
+# 29/11/2026: Easy NPC's FOLLOW_OWNER teleports at 12 blocks by default, so a companion hopped after every player who walked
+# off). On the probe platform: a companion is granted to the bot at its south end, then the bot is moved 16 blocks north.
+# The companion must WALK after it: sampled every 10 ticks, no step longer than 4 blocks (the old hop was 12 or more), at
+# least 10 blocks moved, and it ends within 4 blocks of the bot. Every assertion prints "ttl: ..." when it does not hold.
+# The escort clients of side quests follow the same way (FOLLOW_PLAYER, client_speed, teleport at leash - 8); not run here.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotWalkC
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl as TtlBotWalkC ftbteams party leave
+kubejs stages add TtlBotWalkC ttl.life2
+ttl companion clear TtlBotWalkC
+execute in minecraft:overworld run tp TtlBotWalkC 0.5 150 -3007.5
+@sleep 1
+ttl companion grant TtlBotWalkC rookie_swordsman 30
+ttl companion expect TtlBotWalkC alive yes
+@sleep 3
+ttl walk track ttl.comp 10
+execute in minecraft:overworld run tp TtlBotWalkC 0.5 150 -2992.5
+@sleep 10
+ttl walk expect ttl.comp gait 4 10
+ttl walk expect ttl.comp near 0.5 -2992.5 4
+# Clean up.
+ttl companion clear TtlBotWalkC
+kubejs stages remove TtlBotWalkC ttl.life2
+ttl probe cleanup
+ttlbot remove TtlBotWalkC
+ttlbot remove TtlBotProbe

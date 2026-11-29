@@ -43,6 +43,15 @@
 // A `spawn.kind = "statue"` boss with `spawn.statue = "<tag>"`: the seated statue (an entity with that tag) steps aside
 // while a story instance is live (discarded at the summon; its keeper asks TtlBoss.statueAside before re-seating it).
 // Never bindable as a Tombstone familiar: compat/tombstone_bosses.js refuses any entity with the ttl.boss tag.
+// What the boss's own mod spawns (bosses.toml `spawns`, `leftovers`): Tensura's Shizu becomes an Ifrit at 0 hp (a new,
+// untagged entity), the Ifrit splits into clones and calls salamanders, the Orc Lord evolves into an Orc Disaster. Those
+// carry none of our tags, so they outlived every fight (29/11: 20 Ifrits and 9 clones from local tests burned the forest
+// at the R2 spawn). While a fight is live, a `spawns` entity that joins the world inside the fight's area (the boss's last
+// position within its range, and a bound arena's leash circle) and carries no ttl tag yet gets the fight's minion tags
+// (ttl.boss.minion, ttl.boss.m<key>): the cleanup removes it with the minions. Fallback: when a fight ends (finish, abort,
+// idle), untagged `leftovers` in its area are discarded too, and the orphan sweep keeps clearing that area for
+// framework.leftover_minutes (server `ttl.boss.ended`). Nothing outside a fight's area is touched: a wild Tensura Shizu
+// outside this framework keeps its Ifrit.
 const TtlBoss = {
   POLL: 20,
   TAG: 'ttl.boss',
@@ -64,6 +73,9 @@ const TtlBoss = {
   worldWarned: false,
   contCache: {},
   contN: 0,
+  // Live fights whose boss spawns things of its own: [{key, dim, areas: [{x, z, r}], types: {entityId: true}}], rebuilt every
+  // poll (watchFights) and read by the spawn hook at the bottom of this file.
+  watch: [],
 
   // ---- data -------------------------------------------------------------------------------------------------
 
@@ -93,7 +105,8 @@ const TtlBoss = {
       queueTtlMs: this.num(f.queue_ttl_minutes, 20) * 60000,
       fightMin: this.num(f.fight_estimate_minutes, 15),
       echoPrefix: f.echo_prefix === undefined ? 'Echo · ' : String(f.echo_prefix),
-      echoHp: this.num(f.echo_hp_mult, 0.85)
+      echoHp: this.num(f.echo_hp_mult, 0.85),
+      leftoverMs: this.num(f.leftover_minutes, 30) * 60000
     }
   },
 
@@ -627,33 +640,177 @@ const TtlBoss = {
     return list.length
   },
 
-  // Boss entities whose instance has no record (left by a crash, a failed cleanup or an older script) are discarded
-  // when their chunk is loaded. Pending summons are spared. Runs at most once per SWEEP_MS from the poll.
+  // Boss entities and minions whose instance has no record (left by a crash, a failed cleanup or an older script) are
+  // discarded when their chunk is loaded. Pending summons are spared. Untagged `leftovers` inside the area of a fight that
+  // ended less than leftover_minutes ago are discarded too (an Ifrit in a chunk that was unloaded at the cleanup). Runs at
+  // most once per SWEEP_MS from the poll; `/ttl boss sweep` runs it now. Returns {orphans, leftovers}.
   SWEEP_MS: 60000,
   lastSweep: 0,
   sweepOrphans(server) {
     var active = this.load(server)
+    var ended = this.endedAreas(server)
     var self = this
     var n = 0
+    var left = 0
     server.getAllLevels().forEach(level => {
+      var dim = String(level.dimension)
+      var here = ended.filter(a => a.dim === dim)
       var list = []
+      var gone = []
       level.getEntities().forEach(e => {
         var tags = e.getTags()
-        if (!tags.contains(self.TAG)) return
-        var key = null
-        tags.forEach(t => {
-          var s = String(t)
-          if (/^ttl\.boss\.k\d+$/.test(s)) key = s.substring(9)
-        })
-        if (key && !active[key] && !self.pending[key]) list.push(e)
+        if (tags.contains(self.TAG) || tags.contains(self.MINION)) {
+          var key = self.keyOf(e) || self.minionKeyOf(e)
+          if (key && !active[key] && !self.pending[key]) list.push(e)
+          return
+        }
+        if (here.length && self.isLeftover(e, here, active)) gone.push(e)
       })
       list.forEach(e => {
         e.discard()
         n++
       })
+      gone.forEach(e => {
+        e.discard()
+        left++
+      })
     })
     if (n > 0) console.info(`[ttl] boss: discarded ${n} orphaned boss entit${n === 1 ? 'y' : 'ies'} (no active record)`)
-    return n
+    if (left > 0) console.info(`[ttl] boss: discarded ${left} leftover${left === 1 ? '' : 's'} in the area of an ended fight`)
+    return { orphans: n, leftovers: left }
+  },
+
+  // ---- what the boss's mod spawns (bosses.toml spawns / leftovers) -------------------------------------------------
+
+  // The instance key of a minion ('k3' from ttl.boss.mk3), or null.
+  minionKeyOf(e) {
+    var key = null
+    e.getTags().forEach(t => {
+      var s = String(t)
+      if (/^ttl\.boss\.mk\d+$/.test(s)) key = s.substring(10)
+    })
+    return key
+  },
+
+  hasTtlTag(e) {
+    var found = false
+    e.getTags().forEach(t => { if (String(t).indexOf('ttl') === 0) found = true })
+    return found
+  },
+
+  // The area of a fight: its range round the boss's last position, and a bound arena's leash circle (2 x radius, the
+  // distance fight() lets the boss stray). [{x, z, r}]
+  areasOf(rec, def) {
+    var out = [{ x: Number(rec.x), z: Number(rec.z), r: def ? Number(def.range) : 48 }]
+    if (rec.rad !== undefined && rec.ax !== undefined) out.push({ x: Number(rec.ax), z: Number(rec.az), r: Number(rec.rad) * 2 })
+    return out
+  },
+
+  inAreas(areas, x, z) {
+    for (var i = 0; i < areas.length; i++) {
+      var dx = x - areas[i].x
+      var dz = z - areas[i].z
+      if (dx * dx + dz * dz <= areas[i].r * areas[i].r) return true
+    }
+    return false
+  },
+
+  typeSet(list) {
+    var out = {}
+    ;(list || []).forEach(t => { out[String(t)] = true })
+    return out
+  },
+
+  // Rebuilt every poll from the live records: the fights whose boss spawns things of its own.
+  watchFights(active) {
+    var out = []
+    for (var key in active) {
+      var rec = active[key]
+      var def = this.def(rec.id)
+      if (!def || !def.spawns || def.spawns.length === 0) continue
+      out.push({ key: key, dim: rec.dim, areas: this.areasOf(rec, def), types: this.typeSet(def.spawns) })
+    }
+    this.watch = out
+  },
+
+  // Spawn hook: a `spawns` entity joining inside a live fight's area becomes that fight's minion. Entities that already
+  // carry a ttl tag belong to someone else (a battle unit, a scene, a resident) and are left alone.
+  adopt(e) {
+    if (this.watch.length === 0 || e.isPlayer()) return
+    var type = String(e.type)
+    var dim = String(e.level.dimension)
+    var x = e.getX()
+    var z = e.getZ()
+    for (var i = 0; i < this.watch.length; i++) {
+      var w = this.watch[i]
+      if (!w.types[type] || w.dim !== dim || !this.inAreas(w.areas, x, z)) continue
+      if (this.hasTtlTag(e)) return
+      e.addTag(this.MINION)
+      e.addTag(`ttl.boss.m${w.key}`)
+      console.info(`[ttl] boss: ${type} spawned by the fight ${w.key} at ${Math.floor(x)} ${Math.floor(e.getY())} ${Math.floor(z)}: tagged as its minion`)
+      return
+    }
+  },
+
+  // An untagged leftover inside one of these areas: a `leftovers` type, no boss tag, not a minion of a live fight.
+  isLeftover(e, areas, active) {
+    var type = String(e.type)
+    var x = e.getX()
+    var z = e.getZ()
+    for (var i = 0; i < areas.length; i++) {
+      var a = areas[i]
+      if (!a.types[type]) continue
+      var dx = x - a.x
+      var dz = z - a.z
+      if (dx * dx + dz * dz > a.r * a.r) continue
+      var tags = e.getTags()
+      if (tags.contains(this.TAG)) return false
+      var mk = this.minionKeyOf(e)
+      if (mk && active[mk]) return false
+      return true
+    }
+    return false
+  },
+
+  // Fallback at the end of a fight: untagged `leftovers` in its area are discarded. Returns the count.
+  clearLeftovers(server, key, rec, def) {
+    if (!def || !def.leftovers || def.leftovers.length === 0) return 0
+    var level = server.getLevel(rec.dim)
+    if (!level) return 0
+    var types = this.typeSet(def.leftovers)
+    var areas = this.areasOf(rec, def).map(a => ({ x: a.x, z: a.z, r: a.r, types: types }))
+    var active = this.load(server)
+    delete active[key]
+    var self = this
+    var list = []
+    level.getEntities().forEach(e => { if (self.isLeftover(e, areas, active)) list.push(e) })
+    list.forEach(e => e.discard())
+    if (list.length > 0) console.info(`[ttl] boss: ${def.id} (${key}) left ${list.length} untagged ${def.leftovers.join('/')} behind: discarded`)
+    return list.length
+  },
+
+  // The areas of fights that ended less than leftover_minutes ago: [{dim, x, z, r, types: {id: true}}].
+  endedAreas(server) {
+    var list = this.readJson(server, 'ttl.boss.ended', [])
+    if (!Array.isArray(list)) return []
+    var now = Date.now()
+    var out = []
+    var self = this
+    list.forEach(a => {
+      if (Number(a.until) > now) (a.areas || []).forEach(c => out.push({ dim: a.dim, x: c.x, z: c.z, r: c.r, types: self.typeSet(a.types) }))
+    })
+    return out
+  },
+
+  noteEnded(server, rec, def) {
+    if (!def || !def.leftovers || def.leftovers.length === 0) return
+    var now = Date.now()
+    var list = this.readJson(server, 'ttl.boss.ended', [])
+    if (!Array.isArray(list)) list = []
+    list = list.filter(a => Number(a.until) > now)
+    list.push({ id: def.id, dim: rec.dim, areas: this.areasOf(rec, def), types: def.leftovers.map(String), until: now + this.conf().leftoverMs })
+    if (list.length > 16) list = list.slice(-16)
+    this.writeJson(server, 'ttl.boss.ended', list)
   },
 
   // The entity carrying this instance's tag, or null.
@@ -707,7 +864,8 @@ const TtlBoss = {
     }
     if (opts.x !== undefined) {
       var want = { dim: opts.dim, x: Math.floor(opts.x), y: opts.y === undefined ? undefined : Math.floor(opts.y), z: Math.floor(opts.z) }
-      if (opts.wild) return want
+      // opts.unbound (ops/tests: `summon <id> x y z unbound`): no arena binding, like a wild summon, and no leash.
+      if (opts.wild || opts.unbound) return want
       // A bound arena (radius) only accepts a summon inside it: the encounter happens there, nowhere else.
       if (a && a.radius !== undefined) {
         var dx = want.x - centre.x
@@ -911,6 +1069,7 @@ const TtlBoss = {
     var active = this.load(server)
     active[ctx.key] = rec
     this.save(server, active)
+    this.watchFights(active)
     delete this.pending[ctx.key]
     this.ensureBar(server, ctx.key, rec, def)
     try {
@@ -1129,7 +1288,10 @@ const TtlBoss = {
     }
     var active = this.load(server)
     var keys = Object.keys(active)
-    if (keys.length === 0) return
+    if (keys.length === 0) {
+      this.watch = []
+      return
+    }
     var players = this.players(server)
     var now = Date.now()
     var done = []
@@ -1143,6 +1305,7 @@ const TtlBoss = {
     })
     done.forEach(k => delete active[k])
     this.save(server, active)
+    this.watchFights(active)
   },
 
   // One poll of one boss. Returns 'done' when the record is finished (defeated, lost or removed).
@@ -1256,10 +1419,20 @@ const TtlBoss = {
 
   // Minions, bar and forceload of a finished or removed boss; `kill` also removes the boss entity itself.
   cleanup(server, key, rec, kill) {
-    this.run(server, rec.dim, `kill @e[tag=ttl.boss.m${key}]`)
+    // Minions (phase minions and what the boss's mod spawned, see the header) are discarded like the boss: a /kill runs
+    // their death logic, and an Ifrit that dies brings its Shizu back (GreaterSpiritEntity.die re-adds the host).
+    if (this.discardTag(server, rec.dim, `ttl.boss.m${key}`) === null) this.run(server, rec.dim, `kill @e[tag=ttl.boss.m${key}]`)
     // A removed boss is discarded, not killed: /kill runs the mob's own death logic (Tensura's Shizu hangs at 0 hp
     // switching between Shizu and Ifrit and never goes away; three such were left floating at y 374 by test runs).
     if (kill && this.discardTag(server, rec.dim, `ttl.boss.${key}`) === null) this.run(server, rec.dim, `kill @e[tag=ttl.boss.${key}]`)
+    this.watch = this.watch.filter(w => w.key !== key)
+    var def = this.def(rec.id)
+    try {
+      this.clearLeftovers(server, key, rec, def)
+      this.noteEnded(server, rec, def)
+    } catch (e) {
+      console.error(`[ttl] boss: clearing what ${rec.id} left behind failed: ${e}`)
+    }
     server.runCommandSilent(`bossbar remove ${this.barId(key)}`)
     delete this.bars[key]
     delete this.hits[key]
@@ -1618,6 +1791,24 @@ EntityEvents.afterHurt(event => {
     console.error(`[ttl] boss: hit tracking failed: ${err}`)
   }
 })
+
+// What a boss's mod spawns during a live fight (bosses.toml `spawns`, see the header): one listener per entity id, so the
+// hook costs nothing for every other entity that joins the world.
+try {
+  var TtlBossSpawnTypes = {}
+  TtlBoss.defs().forEach(d => (d.spawns || []).forEach(t => { TtlBossSpawnTypes[String(t)] = true }))
+  Object.keys(TtlBossSpawnTypes).forEach(t => {
+    EntityEvents.spawned(t, event => {
+      try {
+        TtlBoss.adopt(event.entity)
+      } catch (err) {
+        console.error(`[ttl] boss: tagging a ${t} of a fight failed: ${err}`)
+      }
+    })
+  })
+} catch (e) {
+  console.error(`[ttl] boss: the spawn hook for what bosses spawn could not be registered; the end-of-fight sweep still clears leftovers (${e})`)
+}
 
 // Never natural ON THE CONTINENT: a boss entity that Minecraft spawns by itself there is cancelled. Summons carry the
 // ttl.boss tag and come from a command (spawn type "command"), so they pass. Outside the continent (the Overworld beyond

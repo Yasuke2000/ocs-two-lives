@@ -1009,7 +1009,7 @@ def check_bosses(bosses: dict, landmarks: dict | None, factions: dict | None = N
     if fw.get("cooldown_scope", "party") not in ("party", "server"):
         raise SystemExit("bosses.toml: [framework] cooldown_scope must be party or server")
     for key, lo in (("arena_gap_minutes", 0), ("max_instances", 1), ("max_per_party", 1), ("queue_ttl_minutes", 1),
-                    ("fight_estimate_minutes", 1)):
+                    ("fight_estimate_minutes", 1), ("leftover_minutes", 0)):
         v = fw.get(key)
         if v is not None and (not isinstance(v, int) or isinstance(v, bool) or v < lo):
             raise SystemExit(f"bosses.toml: [framework] {key} must be an integer {lo} or more")
@@ -1106,6 +1106,13 @@ def check_bosses(bosses: dict, landmarks: dict | None, factions: dict | None = N
                 raise SystemExit(f"{where}: minions must be a namespaced id (not a boss), count 1..12")
             if "enrage" in ph and (not isinstance(ph["enrage"], int) or not 0 <= ph["enrage"] <= 5):
                 raise SystemExit(f"{where}: enrage must be a strength amplifier 0..5")
+        # What the boss's own mod spawns (boss.js tags them as the fight's minions; leftovers are also swept untagged).
+        spawned = b.get("spawns", [])
+        if not isinstance(spawned, list) or not all(isinstance(x, str) and re.fullmatch(ident, x) for x in spawned)                 or len(set(spawned)) != len(spawned) or b["entity"] in spawned:
+            raise SystemExit(f"{where}: spawns must be a list of distinct namespaced entity ids (not the boss itself)")
+        left = b.get("leftovers", [])
+        if not isinstance(left, list) or not all(x in spawned for x in left) or len(set(left)) != len(left):
+            raise SystemExit(f"{where}: leftovers must be distinct ids that are also in spawns")
         rw = b.get("rewards", {})
         for f, n in rw.get("rep", {}).items():
             if not re.fullmatch(r"[a-z0-9_]+", f) or not isinstance(n, int):
@@ -3530,6 +3537,14 @@ def check_caravan(market: dict, data: dict) -> None:
             raise SystemExit(f"{w}: {key} must be a positive integer")
     if c["escort_deciles"] > 10:
         raise SystemExit(f"{w}: escort_deciles is at most 10")
+    # [caravan.walk] (world/npc_walk.js reads repath_ms .. retarget, caravan.js the rest).
+    wk = c.get("walk", {})
+    if not isinstance(wk, dict) or not isinstance(wk.get("enabled", True), bool):
+        raise SystemExit(f"{w}.walk: enabled must be true or false")
+    for key, lo, hi in (("lead", 0, 32), ("step", 2, 32), ("slow", 0.5, 10), ("speed", 0.5, 10), ("fast", 0.5, 10), ("catchup", 8, 128),
+                        ("repath_ms", 250, 20000), ("stuck_ms", 1000, 60000), ("hops", 0, 10), ("arrive", 0.5, 8), ("retarget", 0.5, 16)):
+        if key in wk and (not is_num(wk[key]) or not lo <= wk[key] <= hi):
+            raise SystemExit(f"{w}.walk: {key} must be a number {lo}..{hi}")
     if not is_int(c.get("arrive_p")) or not is_int(c.get("raid_p")) or c["raid_p"] > 0:
         raise SystemExit(f"{w}: arrive_p and raid_p (<= 0) are integers")
     coin_table(f"{w} escort_pay", c.get("escort_pay"), coins)

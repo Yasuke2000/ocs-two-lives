@@ -1,5 +1,15 @@
 # Handoff — current state of the work (update this when you stop)
 
+## 29/11 — leftover Ifrits and walking NPCs (branch `fix-ifrit-npc-walk`, Claude, for Yasuke)
+
+**Ifrits**: Shizu becomes an untagged `tensura:ifrit` at 0 hp, so fights and tests left Ifrits behind. bosses.toml `spawns` /
+`leftovers` + bosses/boss.js: what a boss's mod spawns inside a live fight gets the fight's minion tags; untagged leftovers
+are discarded at the end and by the sweep (`ttl.boss.ended`). **Open for Yasuke (live world)**: the 20 Ifrits and 9 clones
+already near spawn are outside any fight: after the deploy run `/execute in minecraft:overworld positioned <spawn> run ttl
+boss sweep near 200`. **Walking**: world/npc_walk.js; caravans walk the road (market.toml [caravan.walk]), companions and
+escort clients follow with Easy NPC's teleport distance raised (48 / leash - 8). Tests `bosses_ifrit`, `caravans_walk`,
+`companions_walk`. Not tested in game: an escort client on a real side quest, a caravan on a real road (terrain, water).
+
 ## 23/11 — own world: map adopted, paint layers, first real generation, `own-world-switch` (Claude, for Yasuke)
 
 **Map**: ChatGPT's `chatgpt/world-map` continent is `world/map.svg` (0 errors, 56/56 relations). **Paint**:

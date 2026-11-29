@@ -673,8 +673,9 @@ group = "bosses"
 who = "staff"
 does = "The boss framework (bosses/boss.js, design/data/bosses.toml): summon, watch and clean up bosses."
 subs = [
-  ["summon", "staff", "Summon a boss at x y z, else at its arena, else where you stand. Skips the cooldown and requires."],
+  ["summon", "staff", "Summon a boss at x y z, else at its arena, else where you stand. Skips the cooldown and requires; `x y z unbound` holds it to neither its arena nor the continent (tests on the probe platform)."],
   ["list", "staff", "Every boss: tier, fixed spawn, wild chance, state while one is out."],
+  ["sweep", "staff", "Run the orphan sweep now (boss entities and minions without a fight, untagged leftovers such as Ifrits in the area of a fight that just ended); `near <r>` discards every untagged leftover within r blocks of where it runs (the one-off for Ifrits left from before the fix)."],
   ["wild", "staff", "The wild roll: knobs, today's starts, what roams; `roll <id> [player]` starts a wild boss near a player now."],
   ["abort", "staff", "Remove a summoned boss (or all) without rewards; a freed arena goes to the head of its queue."],
   ["reset", "staff", "Forget a player's boss stages, kill counts and cooldown stamps."],
@@ -683,7 +684,7 @@ subs = [
   ["queue", "staff", "Who waits for which boss arena; `clear [id]` empties it."],
   ["testparty", "test", "Make these players one party for boss credit (`set a b [c]`, `clear`)."],
   ["testecho", "test", "Make a boss count as already fallen, so its fights are echoes (`set <id>`, `clear`)."],
-  ["expect", "test", "Assert a boss field for a player (stage, defeated, kills, active, cooldown, queue, gate, wild chance, cores ...)."],
+  ["expect", "test", "Assert a boss field for a player (stage, defeated, kills, active, cooldown, queue, gate, wild chance, cores, adopted, leftovers ...)."],
 ]
 
 [arena]
@@ -1266,6 +1267,15 @@ subs = [
   ["start", "staff", "Send a caravan `<from> <to>` along the road now."],
   ["test", "test", "start `<from> <to> probe` (a test route on the probe platform), `<id|last>` at/raid/arrive, poll, clear, haulreset."],
   ["expect", "test", "`<id|last>` state, escorts, entities; count; haul `<player>`; quote `<from> <to>`."],
+]
+
+[walk]
+group = "ops"
+who = "test"
+does = "NPC walking (world/npc_walk.js): test hooks that sample how tagged NPCs move, to check they walk instead of teleporting."
+subs = [
+  ["track", "test", "`<tag> <seconds>`: sample the position of every entity with the tag every 10 ticks."],
+  ["expect", "test", "`<tag> gait <maxStep> <minMoved>` | `near <x> <z> <r>` | `teleports <n>` | `dump`: assert on the samples."],
 ]
 
 [standing]
