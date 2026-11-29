@@ -3314,15 +3314,15 @@ hash = "dce03b32ffae353c36390b04c7f87459418fe6beed9045e0b57df7396c356196"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/economy/commands.js"
-hash = "359aa6a9755a6f12b835ef82a75911de1cecf93e5824c56dfbf53c2765c79d15"
+hash = "f6d167d858415d570c93795bd8b8e81594d4af2e90fe7832e40893097487f49e"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/economy/guild.js"
-hash = "091bfeba3bb4270f6521f102f0aa18758097a3912629e7a6c8200c76fcd181a7"
+hash = "a4dc41076023c16951bef4127c03b9bbdf17e0cb073f8aaed1f38d1cdd01b4f7"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/economy/guild_npcs.js"
-hash = "eee44fb4675aa8fef92dff08d10a95f0b25449eb7875cc364cd285e841441f26"
+hash = "f3269edf83f5763e35ba978bd0ab4b63244376fe2883fb8a586d830d2a8a7db7"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/economy/merit.js"
@@ -3574,7 +3574,7 @@ hash = "c8c74608bf38c6664b0c937edd67c94c37756cef0668c949838c4af138c11167"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/life/state.js"
-hash = "3d4bee05dea3d5c8b8acac08391f54078f610205aa1aedb2e81b8a6d3d1d84b1"
+hash = "32cd14342eac716acc0b9587f9d49d10058cfc8976e5668603869cc2cb223e3c"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/life/tempest.js"
@@ -3638,7 +3638,7 @@ hash = "40b47e0e826d724e19662e1b43e4a4f66bf15d4d44092f04de85006313743e17"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/market/lightman.js"
-hash = "529668ebf54dcb11efcc0a9e09e1ccab3dfbca416cc701bd8c31a60baa6a1d96"
+hash = "62ce8564e31f196f09cfc8f8e6996f06d10674890d39e37a1717a0fb996d45ff"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/market/market.js"
@@ -3782,7 +3782,7 @@ hash = "7eb489b0d0f9dedf8061dad721a1d5b659a19c1a39d4d42d0c346ae8535da2f9"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/quests/check.js"
-hash = "6ac571be885caa81c01dbc3c26c6c1cd54762f74c514b1dbaf67f3be27754c05"
+hash = "a34fd9e23da18ec102246530bf333a60cf7aeeae11e74b9e90a893287819ec0a"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/quests/commands.js"
@@ -3866,7 +3866,7 @@ hash = "92c913f3e6c1990c1bbb5237b79673206428c2e7a3635b89ded17b6fecb2849e"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/sidequests/commands.js"
-hash = "9e2e5a9896763b5a1478c09cc11d87f7c72845187da95006ccd5b6f7803278ae"
+hash = "ace3841395061ad5631297cfaf5490ed989ae020318f34be33bd53855acb8799"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/sidequests/companions.js"
