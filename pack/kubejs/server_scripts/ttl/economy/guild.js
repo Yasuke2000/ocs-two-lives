@@ -453,6 +453,7 @@ const TtlGuild = {
         changed = true
         player.tell(Text.gold(b.lore ? `Free Guild: "${b.title}" is done. Report to Fuze himself (/ttl guild turnin fuze).`
           : `Free Guild: "${b.title}" is done. Report to the guild desk (/ttl guild turnin).`))
+        TtlCmd.hear(player, `Free Guild: "${b.title}" is done.`)
       }
     })
     if (changed) this.write(player, g)
@@ -514,6 +515,7 @@ const TtlGuild = {
     this.sync(server, player, g)
     console.info(`[ttl] guild: ${player.username} completed ${b.id}: ${coins} bronze, +${b.points} points (${g.points}, rank ${this.rankOf(g).id})`)
     player.tell(Text.green(`Free Guild: "${b.title}" complete. Paid ${TtlEcon.text(rw.coins)}.`))
+    TtlCmd.hear(player, `Free Guild: "${b.title}" complete.`)
     if (after > before) this.rankUp(server, player, after)
     if (typeof TtlReq !== 'undefined') try { TtlReq.guildDone(server, player, b) } catch (e) { console.error(`[ttl] guild: request hook failed: ${e}`) } // GD-T13a
   },
@@ -521,6 +523,7 @@ const TtlGuild = {
   rankUp(server, player, index) {
     var rank = this.ranks()[index]
     player.tell(Text.gold(`Free Guild: you are now rank ${rank.id}, ${rank.title}.`))
+    TtlCmd.hear(player, `Free Guild: you are now rank ${rank.id}`)
     try {
       var announce = this.rankIndexOf(this.conf().guild.announce_rank)
       if (index >= announce && typeof TtlDiscord !== 'undefined' && !TtlDiscord.isBot(player.username)) {

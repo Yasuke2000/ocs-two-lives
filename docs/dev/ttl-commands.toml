@@ -942,7 +942,7 @@ subs = [
   ["reset", "test", "Forget a player's guild record."],
   ["desk", "staff", "`add x y z`, `remove x y z` or `list` the interim guild desks."],
   ["expect", "test", "Assert a guild field (points, rank, board slots, accepted/ready bounty, take answers ...)."],
-  ["npc", "staff", "The guild's Easy NPCs: `list`, `ensure`, `spawn`, `remove`, `goto`, `expect`."],
+  ["npc", "staff", "The guild's Easy NPCs: `list`, `ensure`, `spawn`, `remove`, `goto`, `expect`; test hooks `press` (a dialog button as a player's click runs it), `heard`, `screen`."],
 ]
 
 [guide]

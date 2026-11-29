@@ -462,7 +462,11 @@ const TtlShop = {
     }
     if (typeof TtlMarket !== 'undefined' && shop.buys) items.push({ slot: 50, item: 'minecraft:hopper', name: 'Sell to the city', color: '#2ECC71', lore: ['What this market wants today'], command: `ttl shop wants ${shop.id}` })
     if (typeof TtlReq !== 'undefined' && !market.roving) items.push({ slot: 51, item: 'minecraft:writable_book', name: 'Work for the city', color: '#FDC300', lore: ['City orders paid from the coffer'], command: `ttl req board city ${shop.id}` }) // GD-T13a
-    server.runCommandSilent(`ttlmenu ${player.username} ${JSON.stringify({ title: shop.title, rows: 6, items: items })}`)
+    // One tick later: an Easy NPC button ("Browse wares") runs its CLOSE_DIALOG after the command, and that closes whatever
+    // screen the player has open by then (Easy NPC 7.19 ActionHandler: serverPlayer.closeContainer()), so a menu opened at
+    // once was shut again in the same tick (29/11/2026).
+    var menu = `ttlmenu ${player.username} ${JSON.stringify({ title: shop.title, rows: 6, items: items })}`
+    server.scheduleInTicks(1, () => server.runCommandSilent(menu))
     return items.length - 1
   },
 

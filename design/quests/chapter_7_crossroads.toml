@@ -77,12 +77,12 @@ path = "light"
 lane = -1
 col = 1
 text = """
-Rigurd led the goblins through the direwolf years and still lives in the old chief's hut, north-east of the green. In the
+Rigurd led the goblins through the direwolf years and still lives in the old chief's cabin, north of the pavilion. In the
 story he is the one who says what Tempest needs and keeps his word to the end. A goblin's trust is a seat at his fire.
 
 Stand at his door: the Oath is only words until someone sees you keep it.
 """
-tasks = [{ type = "location", dimension = "minecraft:overworld", at = { anchor = "tempest", dx = 22, dz = -39 }, radius = 8, title = "Rigurd's chief hut" }]
+tasks = [{ type = "location", dimension = "minecraft:overworld", at = { anchor = "tempest", dx = -7, dz = -36 }, radius = 8, title = "Rigurd's chief hut" }]
 rewards = [{ type = "item", item = "minecraft:bread", count = 6 }, { type = "item", item = "tensura:bronze_coin", count = 3 }, { type = "xp", xp = 50 }]
 
 [[quests]]
@@ -133,13 +133,13 @@ path = "light"
 lane = -1
 col = 4
 text = """
-The goblins' campfire is where the old quarter eats and decides things. To sit there you bring something for the
+The goblins' west cabin is where the old quarter eats and decides things. To sit there you bring something for the
 pot; nobody asks what you have done, only whether you came with hands full.
 
-Stand at the campfire and hand in eight cooked beef.
+Stand by the west cabin, where Gobta keeps watch, and hand in eight cooked beef.
 """
 tasks = [
-  { type = "location", dimension = "minecraft:overworld", at = { anchor = "tempest", dx = 22, dz = -30 }, radius = 6, title = "The goblins' campfire" },
+  { type = "location", dimension = "minecraft:overworld", at = { anchor = "tempest", dx = -21, dz = -23 }, radius = 6, title = "The goblins' west cabin" },
   { type = "item", item = "minecraft:cooked_beef", count = 8, consume = true },
 ]
 rewards = [{ type = "item", item = "tensura:silver_coin", count = 1 }, { type = "item", item = "minecraft:golden_carrot", count = 4 }, { type = "xp", xp = 80 }]
