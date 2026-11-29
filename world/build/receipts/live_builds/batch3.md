@@ -140,3 +140,59 @@ rendered from fresh region files (iso + top) and, where it matters, walked with 
 | Falmuth watchtower, ruined wizard tower, wayside chapel, Outcast road shelter | keep | - |
 | Road inn (-3422 68 -656) | keep: it stands in natural desert (sand all round, x -3500..-3340), not on a leftover patch | - |
 | Harpy perch, Tengu lookout, Laura farm village | not looked at in this pass (Jia / Laura area) | - |
+
+## Adventure sites: structure verdicts (32)
+
+**What they are.** Every site stamps one handover concept model
+(`r2-handover/04-avonturen/modellen-niet-geplaatst/<id>/<id>-<rot>.nbt`, ChatGPT/Codex-era, 21-25 x 5-12 x 21-25)
+with its corner at the receipt anchor (not centred on it), plus the lectern book, signs and a small extra (unlit
+campfire, hay bale, lantern post). There is no Lerfing or builds-branch version of any of them, so the candidates are
+"the model as placed" against "a bespoke rebuild" or "removal".
+
+**Completeness (objective check).** Each model was aligned cell by cell against the fresh live region files (origin
+searched +-2 around the anchor): all 32 sit exactly at the anchor and are **complete** (100 % of the model's
+non-terrain cells; in four sites one cell is the lectern that replaced a model block, by design). No site is damaged,
+buried or floating (the receipts' floating / wet / entrance-diff checks agree).
+
+**Look and purpose** (iso renders of every site, from fresh region files):
+
+| Site | Reads as its title? | Verdict |
+| --- | --- | --- |
+| brine_furnace | yes: furnace stack and work shelter on a brick yard | keep |
+| echo_ash_kiln | yes: brick kiln with vents; but it stood on a **square sand pad** (~30 x 28) cut into grass | **improved**: pad sand to a trampled kiln yard (coarse dirt, gravel, a little packed mud round the kiln, grass towards the edge, sand under the top to dirt, dead bushes gone); 2,969 cells `b3kiln_*`, read back 2,969/2,969 (`echo_ash_kiln/before|after`); paths and the model untouched |
+| empty_posting_house | yes: open timber posting hall | keep |
+| hail_granary | yes: timber granary in the snow | keep |
+| oxbow_ferry_barn | yes: dark-oak barn by the water | keep |
+| sailmakers_loft | yes: two-storey dark-oak loft | keep |
+| seam_market_court | yes: striped market stalls on a patterned court | keep |
+| three_weights_yard | yes: tiled yard, roofed weighing stand, three stone weights | keep |
+| warm_stone_bath | yes: sandstone bath pavilion | keep |
+| white_chalk_toll | yes: toll canopy over a chalk-white floor | keep |
+| quartz_adit | yes: adit portal in the badlands bank | keep |
+| tide_mark_cellar, missing_bread_cellar | yes: stone cellars dug into a bank | keep |
+| shutters_watch | yes: slate-roofed watch hut on the rocky slope | keep |
+| caravan_parley_yard | yes: awning, carts and tally floor in the desert | keep |
+| bell_slate_crevice | yes: slate-roofed pavilion at the badlands step | keep |
+| pressed_leaf_shelter | yes: drying pergola with racks under birches | keep |
+| mirror_catchment | yes: gauge pool and shelter (sand round it already turned to forest in part 1) | keep |
+| lantern_coast_station | partly: lantern hut in birch forest, no coast in sight | keep; weak habitat fit |
+| reedpipe_house | yes: bamboo reed house (the pit beside it is a natural 12-deep grass sinkhole) | keep |
+| rooffall_quarry | yes: crane terrace and cart grooves in a stone quarry | keep |
+| sandglass_foundry | weak: a few sandstone posts and a chute in open desert | owner decision (rebuild) |
+| cairn_of_crosswinds | weak: low tuff/stone ring with a 5-high stepped cairn in the middle; reads as rubble from the trail | owner decision (rebuild bigger) |
+| breaker_steps | weak: low stone walls and a hut on inland grass; its rumour is about waves (habitat compromise: plains) | owner decision (move to a coast or remove) |
+| root_culvert | weak: rubble round a dark culvert mouth | owner decision |
+| six_waymark_walk | weak: bench and scattered stones under trees | owner decision |
+| split_oak_nursery | weak: fenced dirt beds under trees | owner decision |
+| silt_gate_chamber | weak: small gate ruin on grass, no water | owner decision |
+| trembling_bridge_house | weak: no bridge and no water in view | owner decision |
+| night_ferry_signal | weak: small hut under trees, shore not visible | owner decision |
+| broken_cable_platform | weak: shelter on the ravine rim; its "far tower" reads as the Falmuth watchtower extra next to it | keep (the pairing works), could be tied in with a sign |
+| under_ice_cache | weak: small stone cache on the snow | owner decision |
+
+**Not removed.** No site was removed in this pass: each one carries the lectern clue book, its junction sign and the
+`adv_<id>` side-quest hook prepared in part 1, so removing one also means dropping the sign, the trail end and the hook.
+The eleven "weak" sites are listed for Yasuke: rebuild bespoke (each needs its own design: a coast for the coast
+sites, water for the bridge / gate / ferry sites) or remove cleanly (model cells to terrain, sign and lectern out,
+hook dropped). Recommendation: remove breaker_steps, six_waymark_walk and split_oak_nursery (nothing to see, clue
+works without them only as text) and rebuild the other eight when there is time for proper designs.
