@@ -453,6 +453,17 @@ sync_design() {
   done
 }
 
+# FTB Quests writes its in-memory quests back to config/ftbquests on every stop, so a server that ran an older
+# chapter overwrote the freshly copied files at the next restart while the baseline already held the new ones (verify of
+# 3aa78c7, 29/11/2026: meet_rigurd kept the Lerfing box). The server is stopped here: copy the pack's quest files in.
+sync_quests() {
+  [ -d "$PACK/config/ftbquests/quests" ] || return 0
+  rm -rf "${SRV:?}/config/ftbquests/quests"
+  mkdir -p "$SRV/config/ftbquests" "$D/pack/config/ftbquests"
+  cp -r "$PACK/config/ftbquests/quests" "$SRV/config/ftbquests/"
+  rm -rf "${D:?}/pack/config/ftbquests/quests" && cp -r "$PACK/config/ftbquests/quests" "$D/pack/config/ftbquests/"
+}
+
 # The mod's line for the rasters this start loaded (dimensions, layers, sites), so a stale copy is seen at once.
 say_design() {
   local line
@@ -524,6 +535,7 @@ do_up() {
     say "pack: $N changed file(s) copied (mods unchanged, packwiz-installer skipped)"
   fi
   if [ -n "${TTL_LOCAL_FULL:-}" ] || mods_changed; then install_mod; fi
+  sync_quests
   configure
   start_server
   wait_ready
