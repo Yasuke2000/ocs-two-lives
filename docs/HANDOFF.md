@@ -9,6 +9,38 @@ already near spawn are outside any fight: after the deploy run `/execute in mine
 boss sweep near 200`. **Walking**: world/npc_walk.js; caravans walk the road (market.toml [caravan.walk]), companions and
 escort clients follow with Easy NPC's teleport distance raised (48 / leash - 8). Tests `bosses_ifrit`, `caravans_walk`,
 `companions_walk`. Not tested in game: an escort client on a real side quest, a caravan on a real road (terrain, water).
+## 29/11 — terrain phases 0 and 1, region borders, biome repaints (branches `terrain-phase01`, `region-borders-coleus`, Claude, for Yasuke)
+
+Plan: `world/build/TERRAIN_STUDY.md`; owner decisions 29/11 (mountains and lowland; Coleus = region C; Heaven Tower in
+Damargania; Laura's needles thickened and backed in phase 2).
+
+- **Phase 0 tools** (`tools/terrain/`, tests `tests/test_terrain_tools.py`): `tlib.py` (region reader, fetch from the pod
+  by copying first, batched RCON), `scan.py` (report + hillshade/step renders), `mask.py` (the one protection mask,
+  `world/build/terrain/protect_mask.png` + `.json`), `reskin.py` (phase 1 planner, local bridge and live structure
+  appliers with undo pieces), `phase1_live.py` (driver), `biomes.py` / `biome_areas.py` (captures + fillbiome),
+  `view.py`, `compare.py`, `receipt.py`. Baseline: `world/build/terrain/baseline/` (48 live regions, 17:45) and
+  `baseline_study/` (the study's 23 regions; steep grass 52.8 %, the study had 51.1 %).
+- **Phase 1** live: see `world/build/receipts/terrain_phase1.md` (pieces, before/after, undo). Local pilot on the Canaat
+  box (513..721, -2019..-1773): face grass 55.7 % -> 14.1 %, face rock 42.4 % -> 84.1 % (`world/build/terrain/pilot/`).
+- **Region borders**: branch `region-borders-coleus` (pushed, not merged; needs a local in-game look at the banners
+  before merging, deploy gate).
+- **Biomes** (7.2): areas 1-7 under `world/build/terrain/biomes/` (captures `*_before.npz`, commands, logs). The "snow"
+  at (-3792, 87, -237) was `tensura:desert_of_death`'s ambient particle (falling sand dust, probability 0.1), not
+  weather; area 1 is plains now.
+
+**Next (phase 2, not started).** Same pieces/undo/mask flow as phase 1, a new `sculpt` op set in `reskin.py` (skirt:
+new height = max(old, neighbour - slope x distance) with ridged noise for spurs and gullies; relax to slope 1.2 outside
+keep-cliff boxes; plug cave mouths). Order: (1) cave mouths and ravines within 24 blocks of the roads round arrival and
+Tempest ((98,-542), (213,-892), (208,312), (498,-27)); (2) Dwargon gate ravine (718..749, -1535..-1420) and forecourt;
+(3) Canaat and the Dragon's Nest shoulder (314..721, -2019..-1773), keep a few cliffs; (4) Great Holy Mountain lake
+bank (3320..3582, -1236..-1104) and plate edge; (5) Jia ring: skirts with broken terraces, bench the road trench;
+(6) El Dorado, Ulgr, Khusha; (7) Laura (owner D4: keep the idea, thicken and back): a continuous rock mass 30-60 blocks
+behind the needle row rising to about 70 % of the needle height, spires under 5 x 5 merged into thicker ones, coarser
+strata from the same bed palette so the LOD reads as one massif; palace, waterfall cleft and quarter untouched; show
+the owner a render before placing. Gates per area: walls (12+) outside keep boxes -80 %, steep grass under 5 %.
+Sacred Mountain east ridge: when the builds agent is done, re-capture height.png/rugged.png over its boxes with a
+20-block feather and add the check_sync border-step assertion (study section 6). Phase 3: owner picks ONE pilot
+lowland region first.
 
 ## 23/11 — own world: map adopted, paint layers, first real generation, `own-world-switch` (Claude, for Yasuke)
 

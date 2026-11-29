@@ -1,0 +1,16 @@
+{
+ "box": [
+  -3808,
+  -64,
+  -256,
+  -3769,
+  319,
+  -213
+ ],
+ "cells_4x4x4": {
+  "tensura:desert_of_death": 8610,
+  "minecraft:plains": 975,
+  "minecraft:forest": 975
+ },
+ "missing": 0
+}

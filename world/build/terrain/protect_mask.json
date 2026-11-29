@@ -1,0 +1,7570 @@
+{
+ "what": "protection mask for terrain jobs (tools/terrain/mask.py, TERRAIN_STUDY.md section 8)",
+ "grid": {
+  "x0": -7680,
+  "z0": -6144,
+  "px": 4,
+  "shape": [
+   2816,
+   3200
+  ]
+ },
+ "bits": {
+  "1": "receipt",
+  "2": "site",
+  "4": "road",
+  "8": "water",
+  "16": "claim",
+  "32": "build",
+  "64": "carve",
+  "128": "keep"
+ },
+ "margin_receipts": 12,
+ "keep_boxes": [
+  {
+   "box": [
+    -4600,
+    -1100,
+    -4190,
+    -680
+   ],
+   "why": "Sacred Mountain v2 (builds agent owns the east ridge faces and the old-mesa strip)"
+  },
+  {
+   "box": [
+    -4380,
+    -360,
+    -4020,
+    -40
+   ],
+   "why": "Heaven Tower and its surroundings (never touch the structure)"
+  },
+  {
+   "box": [
+    1150,
+    880,
+    1540,
+    1180
+   ],
+   "why": "Laura's needle massif: intended hand build, phase 2 thickens and backs it (owner D4)"
+  }
+ ],
+ "sources": {
+  "receipt_boxes": 262,
+  "receipt_extent_boxes_not_masked": [
+   [
+    -1450,
+    -1340,
+    780,
+    -60,
+    "tempest_roads_early"
+   ]
+  ],
+  "live_build_boxes": 110,
+  "bridge_protect_boxes": 9,
+  "roads": 36,
+  "scanned_regions": 48,
+  "claimed_chunks": 0
+ },
+ "pixels_per_bit": {
+  "receipt": 141294,
+  "site": 143706,
+  "road": 83763,
+  "water": 203534,
+  "claim": 0,
+  "build": 24192,
+  "carve": 5211,
+  "keep": 25813
+ },
+ "pixels_any": 477789,
+ "land_pixels_protected_pct": 15.52,
+ "per_scanned_region_protected_pct": {
+  "r.-1.-1": 67.7,
+  "r.-1.0": 52.8,
+  "r.-10.6": 33.5,
+  "r.-2.1": 30.5,
+  "r.-2.2": 30.6,
+  "r.-2.4": 69.9,
+  "r.-3.1": 9.5,
+  "r.-3.2": 26.4,
+  "r.-4.-8": 12.0,
+  "r.-4.-9": 17.5,
+  "r.-4.2": 17.0,
+  "r.-4.3": 37.7,
+  "r.-5.-8": 34.1,
+  "r.-5.-9": 78.1,
+  "r.-6.-8": 52.4,
+  "r.-6.-9": 89.9,
+  "r.-7.-8": 38.7,
+  "r.-7.-9": 89.0,
+  "r.-8.-8": 13.6,
+  "r.-8.-9": 76.3,
+  "r.-9.-2": 63.6,
+  "r.-9.-8": 7.1,
+  "r.-9.-9": 60.1,
+  "r.-9.6": 12.8,
+  "r.0.-1": 27.7,
+  "r.0.-2": 17.2,
+  "r.0.-3": 23.3,
+  "r.0.-4": 48.7,
+  "r.0.0": 51.1,
+  "r.0.1": 10.1,
+  "r.0.2": 7.8,
+  "r.0.4": 33.7,
+  "r.0.5": 49.6,
+  "r.1.-3": 53.6,
+  "r.1.-4": 40.8,
+  "r.1.0": 29.9,
+  "r.2.-3": 20.3,
+  "r.2.0": 56.4,
+  "r.2.1": 38.9,
+  "r.2.2": 64.1,
+  "r.3.-3": 3.7,
+  "r.3.-4": 5.4,
+  "r.3.1": 33.9,
+  "r.5.-3": 7.7,
+  "r.6.-2": 47.2,
+  "r.6.-3": 37.8,
+  "r.6.-4": 33.7,
+  "r.7.-3": 85.5
+ },
+ "player_build_chunks": [
+  {
+   "chunk": [
+    0,
+    -58
+   ],
+   "x": 0,
+   "z": -928,
+   "built_blocks": 4,
+   "inhabited_ticks": 242591
+  },
+  {
+   "chunk": [
+    3,
+    -68
+   ],
+   "x": 48,
+   "z": -1088,
+   "built_blocks": 1,
+   "inhabited_ticks": 142518
+  },
+  {
+   "chunk": [
+    3,
+    -70
+   ],
+   "x": 48,
+   "z": -1120,
+   "built_blocks": 1,
+   "inhabited_ticks": 139557
+  },
+  {
+   "chunk": [
+    4,
+    -68
+   ],
+   "x": 64,
+   "z": -1088,
+   "built_blocks": 5,
+   "inhabited_ticks": 138500
+  },
+  {
+   "chunk": [
+    4,
+    -69
+   ],
+   "x": 64,
+   "z": -1104,
+   "built_blocks": 5,
+   "inhabited_ticks": 74183
+  },
+  {
+   "chunk": [
+    3,
+    -69
+   ],
+   "x": 48,
+   "z": -1104,
+   "built_blocks": 9,
+   "inhabited_ticks": 43846
+  },
+  {
+   "chunk": [
+    6,
+    -68
+   ],
+   "x": 96,
+   "z": -1088,
+   "built_blocks": 9,
+   "inhabited_ticks": 26847
+  },
+  {
+   "chunk": [
+    89,
+    87
+   ],
+   "x": 1424,
+   "z": 1392,
+   "built_blocks": 22,
+   "inhabited_ticks": 4840
+  },
+  {
+   "chunk": [
+    90,
+    88
+   ],
+   "x": 1440,
+   "z": 1408,
+   "built_blocks": 1,
+   "inhabited_ticks": 4699
+  },
+  {
+   "chunk": [
+    8,
+    -69
+   ],
+   "x": 128,
+   "z": -1104,
+   "built_blocks": 17,
+   "inhabited_ticks": 3641
+  },
+  {
+   "chunk": [
+    8,
+    -70
+   ],
+   "x": 128,
+   "z": -1120,
+   "built_blocks": 21,
+   "inhabited_ticks": 3624
+  },
+  {
+   "chunk": [
+    9,
+    -70
+   ],
+   "x": 144,
+   "z": -1120,
+   "built_blocks": 87,
+   "inhabited_ticks": 3595
+  },
+  {
+   "chunk": [
+    92,
+    91
+   ],
+   "x": 1472,
+   "z": 1456,
+   "built_blocks": 9,
+   "inhabited_ticks": 3284
+  },
+  {
+   "chunk": [
+    10,
+    -71
+   ],
+   "x": 160,
+   "z": -1136,
+   "built_blocks": 52,
+   "inhabited_ticks": 2941
+  },
+  {
+   "chunk": [
+    10,
+    -70
+   ],
+   "x": 160,
+   "z": -1120,
+   "built_blocks": 52,
+   "inhabited_ticks": 2841
+  },
+  {
+   "chunk": [
+    44,
+    -82
+   ],
+   "x": 704,
+   "z": -1312,
+   "built_blocks": 35,
+   "inhabited_ticks": 2675
+  },
+  {
+   "chunk": [
+    11,
+    -71
+   ],
+   "x": 176,
+   "z": -1136,
+   "built_blocks": 44,
+   "inhabited_ticks": 2622
+  },
+  {
+   "chunk": [
+    43,
+    -82
+   ],
+   "x": 688,
+   "z": -1312,
+   "built_blocks": 53,
+   "inhabited_ticks": 2563
+  },
+  {
+   "chunk": [
+    0,
+    -53
+   ],
+   "x": 0,
+   "z": -848,
+   "built_blocks": 1,
+   "inhabited_ticks": 2460
+  },
+  {
+   "chunk": [
+    11,
+    -70
+   ],
+   "x": 176,
+   "z": -1120,
+   "built_blocks": 43,
+   "inhabited_ticks": 2405
+  },
+  {
+   "chunk": [
+    0,
+    -54
+   ],
+   "x": 0,
+   "z": -864,
+   "built_blocks": 9,
+   "inhabited_ticks": 2332
+  },
+  {
+   "chunk": [
+    9,
+    -71
+   ],
+   "x": 144,
+   "z": -1136,
+   "built_blocks": 12,
+   "inhabited_ticks": 2299
+  },
+  {
+   "chunk": [
+    12,
+    -70
+   ],
+   "x": 192,
+   "z": -1120,
+   "built_blocks": 24,
+   "inhabited_ticks": 2267
+  },
+  {
+   "chunk": [
+    12,
+    -71
+   ],
+   "x": 192,
+   "z": -1136,
+   "built_blocks": 24,
+   "inhabited_ticks": 2261
+  },
+  {
+   "chunk": [
+    48,
+    -83
+   ],
+   "x": 768,
+   "z": -1328,
+   "built_blocks": 110,
+   "inhabited_ticks": 2253
+  },
+  {
+   "chunk": [
+    47,
+    -82
+   ],
+   "x": 752,
+   "z": -1312,
+   "built_blocks": 41,
+   "inhabited_ticks": 2219
+  },
+  {
+   "chunk": [
+    46,
+    -82
+   ],
+   "x": 736,
+   "z": -1312,
+   "built_blocks": 26,
+   "inhabited_ticks": 2217
+  },
+  {
+   "chunk": [
+    48,
+    -82
+   ],
+   "x": 768,
+   "z": -1312,
+   "built_blocks": 113,
+   "inhabited_ticks": 2211
+  },
+  {
+   "chunk": [
+    91,
+    90
+   ],
+   "x": 1456,
+   "z": 1440,
+   "built_blocks": 5,
+   "inhabited_ticks": 2160
+  },
+  {
+   "chunk": [
+    90,
+    87
+   ],
+   "x": 1440,
+   "z": 1392,
+   "built_blocks": 4,
+   "inhabited_ticks": 2150
+  },
+  {
+   "chunk": [
+    42,
+    -82
+   ],
+   "x": 672,
+   "z": -1312,
+   "built_blocks": 98,
+   "inhabited_ticks": 2129
+  },
+  {
+   "chunk": [
+    45,
+    -82
+   ],
+   "x": 720,
+   "z": -1312,
+   "built_blocks": 34,
+   "inhabited_ticks": 2125
+  },
+  {
+   "chunk": [
+    13,
+    -70
+   ],
+   "x": 208,
+   "z": -1120,
+   "built_blocks": 1,
+   "inhabited_ticks": 2112
+  },
+  {
+   "chunk": [
+    0,
+    -47
+   ],
+   "x": 0,
+   "z": -752,
+   "built_blocks": 1,
+   "inhabited_ticks": 1886
+  },
+  {
+   "chunk": [
+    53,
+    -80
+   ],
+   "x": 848,
+   "z": -1280,
+   "built_blocks": 3,
+   "inhabited_ticks": 1857
+  },
+  {
+   "chunk": [
+    0,
+    -51
+   ],
+   "x": 0,
+   "z": -816,
+   "built_blocks": 8,
+   "inhabited_ticks": 1809
+  },
+  {
+   "chunk": [
+    51,
+    -83
+   ],
+   "x": 816,
+   "z": -1328,
+   "built_blocks": 1,
+   "inhabited_ticks": 1799
+  },
+  {
+   "chunk": [
+    41,
+    -82
+   ],
+   "x": 656,
+   "z": -1312,
+   "built_blocks": 52,
+   "inhabited_ticks": 1767
+  },
+  {
+   "chunk": [
+    0,
+    -49
+   ],
+   "x": 0,
+   "z": -784,
+   "built_blocks": 9,
+   "inhabited_ticks": 1762
+  },
+  {
+   "chunk": [
+    2,
+    -79
+   ],
+   "x": 32,
+   "z": -1264,
+   "built_blocks": 49,
+   "inhabited_ticks": 1739
+  },
+  {
+   "chunk": [
+    26,
+    -120
+   ],
+   "x": 416,
+   "z": -1920,
+   "built_blocks": 21,
+   "inhabited_ticks": 1699
+  },
+  {
+   "chunk": [
+    19,
+    8
+   ],
+   "x": 304,
+   "z": 128,
+   "built_blocks": 12,
+   "inhabited_ticks": 1699
+  },
+  {
+   "chunk": [
+    17,
+    7
+   ],
+   "x": 272,
+   "z": 112,
+   "built_blocks": 1,
+   "inhabited_ticks": 1660
+  },
+  {
+   "chunk": [
+    17,
+    8
+   ],
+   "x": 272,
+   "z": 128,
+   "built_blocks": 5,
+   "inhabited_ticks": 1651
+  },
+  {
+   "chunk": [
+    54,
+    -81
+   ],
+   "x": 864,
+   "z": -1296,
+   "built_blocks": 3,
+   "inhabited_ticks": 1573
+  },
+  {
+   "chunk": [
+    54,
+    -80
+   ],
+   "x": 864,
+   "z": -1280,
+   "built_blocks": 32,
+   "inhabited_ticks": 1476
+  },
+  {
+   "chunk": [
+    52,
+    -83
+   ],
+   "x": 832,
+   "z": -1328,
+   "built_blocks": 20,
+   "inhabited_ticks": 1466
+  },
+  {
+   "chunk": [
+    0,
+    -46
+   ],
+   "x": 0,
+   "z": -736,
+   "built_blocks": 8,
+   "inhabited_ticks": 1428
+  },
+  {
+   "chunk": [
+    0,
+    -44
+   ],
+   "x": 0,
+   "z": -704,
+   "built_blocks": 1,
+   "inhabited_ticks": 1386
+  },
+  {
+   "chunk": [
+    15,
+    -70
+   ],
+   "x": 240,
+   "z": -1120,
+   "built_blocks": 4,
+   "inhabited_ticks": 1340
+  },
+  {
+   "chunk": [
+    0,
+    -42
+   ],
+   "x": 0,
+   "z": -672,
+   "built_blocks": 1,
+   "inhabited_ticks": 1302
+  },
+  {
+   "chunk": [
+    53,
+    -81
+   ],
+   "x": 848,
+   "z": -1296,
+   "built_blocks": 30,
+   "inhabited_ticks": 1268
+  },
+  {
+   "chunk": [
+    54,
+    -79
+   ],
+   "x": 864,
+   "z": -1264,
+   "built_blocks": 12,
+   "inhabited_ticks": 1248
+  },
+  {
+   "chunk": [
+    21,
+    10
+   ],
+   "x": 336,
+   "z": 160,
+   "built_blocks": 7,
+   "inhabited_ticks": 1234
+  },
+  {
+   "chunk": [
+    27,
+    -121
+   ],
+   "x": 432,
+   "z": -1936,
+   "built_blocks": 47,
+   "inhabited_ticks": 1222
+  },
+  {
+   "chunk": [
+    15,
+    -71
+   ],
+   "x": 240,
+   "z": -1136,
+   "built_blocks": 4,
+   "inhabited_ticks": 1199
+  },
+  {
+   "chunk": [
+    15,
+    9
+   ],
+   "x": 240,
+   "z": 144,
+   "built_blocks": 8,
+   "inhabited_ticks": 1167
+  },
+  {
+   "chunk": [
+    16,
+    8
+   ],
+   "x": 256,
+   "z": 128,
+   "built_blocks": 2,
+   "inhabited_ticks": 1093
+  },
+  {
+   "chunk": [
+    18,
+    -70
+   ],
+   "x": 288,
+   "z": -1120,
+   "built_blocks": 1,
+   "inhabited_ticks": 1023
+  },
+  {
+   "chunk": [
+    42,
+    -90
+   ],
+   "x": 672,
+   "z": -1440,
+   "built_blocks": 18,
+   "inhabited_ticks": 1021
+  },
+  {
+   "chunk": [
+    92,
+    90
+   ],
+   "x": 1472,
+   "z": 1440,
+   "built_blocks": 1,
+   "inhabited_ticks": 1019
+  },
+  {
+   "chunk": [
+    51,
+    3
+   ],
+   "x": 816,
+   "z": 48,
+   "built_blocks": 104,
+   "inhabited_ticks": 914
+  },
+  {
+   "chunk": [
+    52,
+    3
+   ],
+   "x": 832,
+   "z": 48,
+   "built_blocks": 182,
+   "inhabited_ticks": 914
+  },
+  {
+   "chunk": [
+    22,
+    11
+   ],
+   "x": 352,
+   "z": 176,
+   "built_blocks": 29,
+   "inhabited_ticks": 899
+  },
+  {
+   "chunk": [
+    52,
+    -82
+   ],
+   "x": 832,
+   "z": -1312,
+   "built_blocks": 25,
+   "inhabited_ticks": 866
+  },
+  {
+   "chunk": [
+    22,
+    10
+   ],
+   "x": 352,
+   "z": 160,
+   "built_blocks": 1,
+   "inhabited_ticks": 776
+  },
+  {
+   "chunk": [
+    31,
+    -75
+   ],
+   "x": 496,
+   "z": -1200,
+   "built_blocks": 15,
+   "inhabited_ticks": 763
+  },
+  {
+   "chunk": [
+    36,
+    -79
+   ],
+   "x": 576,
+   "z": -1264,
+   "built_blocks": 24,
+   "inhabited_ticks": 745
+  },
+  {
+   "chunk": [
+    39,
+    -81
+   ],
+   "x": 624,
+   "z": -1296,
+   "built_blocks": 29,
+   "inhabited_ticks": 741
+  },
+  {
+   "chunk": [
+    35,
+    -79
+   ],
+   "x": 560,
+   "z": -1264,
+   "built_blocks": 9,
+   "inhabited_ticks": 739
+  },
+  {
+   "chunk": [
+    35,
+    -78
+   ],
+   "x": 560,
+   "z": -1248,
+   "built_blocks": 17,
+   "inhabited_ticks": 738
+  },
+  {
+   "chunk": [
+    38,
+    -81
+   ],
+   "x": 608,
+   "z": -1296,
+   "built_blocks": 27,
+   "inhabited_ticks": 735
+  },
+  {
+   "chunk": [
+    39,
+    -82
+   ],
+   "x": 624,
+   "z": -1312,
+   "built_blocks": 14,
+   "inhabited_ticks": 734
+  },
+  {
+   "chunk": [
+    31,
+    -76
+   ],
+   "x": 496,
+   "z": -1216,
+   "built_blocks": 6,
+   "inhabited_ticks": 733
+  },
+  {
+   "chunk": [
+    34,
+    -78
+   ],
+   "x": 544,
+   "z": -1248,
+   "built_blocks": 16,
+   "inhabited_ticks": 714
+  },
+  {
+   "chunk": [
+    23,
+    11
+   ],
+   "x": 368,
+   "z": 176,
+   "built_blocks": 17,
+   "inhabited_ticks": 712
+  },
+  {
+   "chunk": [
+    34,
+    -77
+   ],
+   "x": 544,
+   "z": -1232,
+   "built_blocks": 8,
+   "inhabited_ticks": 702
+  },
+  {
+   "chunk": [
+    32,
+    -76
+   ],
+   "x": 512,
+   "z": -1216,
+   "built_blocks": 23,
+   "inhabited_ticks": 700
+  },
+  {
+   "chunk": [
+    32,
+    -77
+   ],
+   "x": 512,
+   "z": -1232,
+   "built_blocks": 2,
+   "inhabited_ticks": 696
+  },
+  {
+   "chunk": [
+    33,
+    -77
+   ],
+   "x": 528,
+   "z": -1232,
+   "built_blocks": 21,
+   "inhabited_ticks": 696
+  },
+  {
+   "chunk": [
+    33,
+    -76
+   ],
+   "x": 528,
+   "z": -1216,
+   "built_blocks": 2,
+   "inhabited_ticks": 695
+  },
+  {
+   "chunk": [
+    40,
+    -112
+   ],
+   "x": 640,
+   "z": -1792,
+   "built_blocks": 54,
+   "inhabited_ticks": 695
+  },
+  {
+   "chunk": [
+    40,
+    -82
+   ],
+   "x": 640,
+   "z": -1312,
+   "built_blocks": 41,
+   "inhabited_ticks": 666
+  },
+  {
+   "chunk": [
+    36,
+    -80
+   ],
+   "x": 576,
+   "z": -1280,
+   "built_blocks": 4,
+   "inhabited_ticks": 659
+  },
+  {
+   "chunk": [
+    15,
+    10
+   ],
+   "x": 240,
+   "z": 160,
+   "built_blocks": 2,
+   "inhabited_ticks": 649
+  },
+  {
+   "chunk": [
+    23,
+    12
+   ],
+   "x": 368,
+   "z": 192,
+   "built_blocks": 38,
+   "inhabited_ticks": 628
+  },
+  {
+   "chunk": [
+    27,
+    -72
+   ],
+   "x": 432,
+   "z": -1152,
+   "built_blocks": 4,
+   "inhabited_ticks": 612
+  },
+  {
+   "chunk": [
+    23,
+    3
+   ],
+   "x": 368,
+   "z": 48,
+   "built_blocks": 12,
+   "inhabited_ticks": 611
+  },
+  {
+   "chunk": [
+    28,
+    -73
+   ],
+   "x": 448,
+   "z": -1168,
+   "built_blocks": 9,
+   "inhabited_ticks": 599
+  },
+  {
+   "chunk": [
+    22,
+    4
+   ],
+   "x": 352,
+   "z": 64,
+   "built_blocks": 3,
+   "inhabited_ticks": 598
+  },
+  {
+   "chunk": [
+    22,
+    6
+   ],
+   "x": 352,
+   "z": 96,
+   "built_blocks": 10,
+   "inhabited_ticks": 581
+  },
+  {
+   "chunk": [
+    22,
+    5
+   ],
+   "x": 352,
+   "z": 80,
+   "built_blocks": 30,
+   "inhabited_ticks": 573
+  },
+  {
+   "chunk": [
+    0,
+    -35
+   ],
+   "x": 0,
+   "z": -560,
+   "built_blocks": 4,
+   "inhabited_ticks": 570
+  },
+  {
+   "chunk": [
+    1,
+    -35
+   ],
+   "x": 16,
+   "z": -560,
+   "built_blocks": 4,
+   "inhabited_ticks": 566
+  },
+  {
+   "chunk": [
+    43,
+    -109
+   ],
+   "x": 688,
+   "z": -1744,
+   "built_blocks": 36,
+   "inhabited_ticks": 564
+  },
+  {
+   "chunk": [
+    29,
+    -74
+   ],
+   "x": 464,
+   "z": -1184,
+   "built_blocks": 19,
+   "inhabited_ticks": 542
+  },
+  {
+   "chunk": [
+    0,
+    -28
+   ],
+   "x": 0,
+   "z": -448,
+   "built_blocks": 4,
+   "inhabited_ticks": 518
+  },
+  {
+   "chunk": [
+    -1,
+    -28
+   ],
+   "x": -16,
+   "z": -448,
+   "built_blocks": 5,
+   "inhabited_ticks": 516
+  },
+  {
+   "chunk": [
+    23,
+    5
+   ],
+   "x": 368,
+   "z": 80,
+   "built_blocks": 179,
+   "inhabited_ticks": 515
+  },
+  {
+   "chunk": [
+    23,
+    4
+   ],
+   "x": 368,
+   "z": 64,
+   "built_blocks": 26,
+   "inhabited_ticks": 512
+  },
+  {
+   "chunk": [
+    23,
+    6
+   ],
+   "x": 368,
+   "z": 96,
+   "built_blocks": 31,
+   "inhabited_ticks": 512
+  },
+  {
+   "chunk": [
+    44,
+    -108
+   ],
+   "x": 704,
+   "z": -1728,
+   "built_blocks": 20,
+   "inhabited_ticks": 507
+  },
+  {
+   "chunk": [
+    2,
+    -78
+   ],
+   "x": 32,
+   "z": -1248,
+   "built_blocks": 48,
+   "inhabited_ticks": 505
+  },
+  {
+   "chunk": [
+    -1,
+    -27
+   ],
+   "x": -16,
+   "z": -432,
+   "built_blocks": 3,
+   "inhabited_ticks": 499
+  },
+  {
+   "chunk": [
+    30,
+    -74
+   ],
+   "x": 480,
+   "z": -1184,
+   "built_blocks": 6,
+   "inhabited_ticks": 496
+  },
+  {
+   "chunk": [
+    45,
+    -108
+   ],
+   "x": 720,
+   "z": -1728,
+   "built_blocks": 13,
+   "inhabited_ticks": 486
+  },
+  {
+   "chunk": [
+    0,
+    -109
+   ],
+   "x": 0,
+   "z": -1744,
+   "built_blocks": 31,
+   "inhabited_ticks": 470
+  },
+  {
+   "chunk": [
+    -1,
+    -26
+   ],
+   "x": -16,
+   "z": -416,
+   "built_blocks": 23,
+   "inhabited_ticks": 467
+  },
+  {
+   "chunk": [
+    24,
+    5
+   ],
+   "x": 384,
+   "z": 80,
+   "built_blocks": 10,
+   "inhabited_ticks": 467
+  },
+  {
+   "chunk": [
+    0,
+    -30
+   ],
+   "x": 0,
+   "z": -480,
+   "built_blocks": 8,
+   "inhabited_ticks": 452
+  },
+  {
+   "chunk": [
+    24,
+    4
+   ],
+   "x": 384,
+   "z": 64,
+   "built_blocks": 9,
+   "inhabited_ticks": 444
+  },
+  {
+   "chunk": [
+    -1,
+    -25
+   ],
+   "x": -16,
+   "z": -400,
+   "built_blocks": 24,
+   "inhabited_ticks": 443
+  },
+  {
+   "chunk": [
+    45,
+    -107
+   ],
+   "x": 720,
+   "z": -1712,
+   "built_blocks": 43,
+   "inhabited_ticks": 440
+  },
+  {
+   "chunk": [
+    24,
+    6
+   ],
+   "x": 384,
+   "z": 96,
+   "built_blocks": 7,
+   "inhabited_ticks": 437
+  },
+  {
+   "chunk": [
+    -1,
+    -24
+   ],
+   "x": -16,
+   "z": -384,
+   "built_blocks": 19,
+   "inhabited_ticks": 408
+  },
+  {
+   "chunk": [
+    -1,
+    -23
+   ],
+   "x": -16,
+   "z": -368,
+   "built_blocks": 4,
+   "inhabited_ticks": 385
+  },
+  {
+   "chunk": [
+    -2,
+    -23
+   ],
+   "x": -32,
+   "z": -368,
+   "built_blocks": 4,
+   "inhabited_ticks": 383
+  },
+  {
+   "chunk": [
+    55,
+    -79
+   ],
+   "x": 880,
+   "z": -1264,
+   "built_blocks": 28,
+   "inhabited_ticks": 383
+  },
+  {
+   "chunk": [
+    43,
+    -99
+   ],
+   "x": 688,
+   "z": -1584,
+   "built_blocks": 27,
+   "inhabited_ticks": 374
+  },
+  {
+   "chunk": [
+    23,
+    -63
+   ],
+   "x": 368,
+   "z": -1008,
+   "built_blocks": 3,
+   "inhabited_ticks": 370
+  },
+  {
+   "chunk": [
+    44,
+    -100
+   ],
+   "x": 704,
+   "z": -1600,
+   "built_blocks": 13,
+   "inhabited_ticks": 367
+  },
+  {
+   "chunk": [
+    30,
+    -75
+   ],
+   "x": 480,
+   "z": -1200,
+   "built_blocks": 15,
+   "inhabited_ticks": 334
+  },
+  {
+   "chunk": [
+    -2,
+    -21
+   ],
+   "x": -32,
+   "z": -336,
+   "built_blocks": 2,
+   "inhabited_ticks": 329
+  },
+  {
+   "chunk": [
+    -2,
+    -22
+   ],
+   "x": -32,
+   "z": -352,
+   "built_blocks": 9,
+   "inhabited_ticks": 326
+  },
+  {
+   "chunk": [
+    -2,
+    -20
+   ],
+   "x": -32,
+   "z": -320,
+   "built_blocks": 1,
+   "inhabited_ticks": 301
+  },
+  {
+   "chunk": [
+    22,
+    -63
+   ],
+   "x": 352,
+   "z": -1008,
+   "built_blocks": 33,
+   "inhabited_ticks": 284
+  },
+  {
+   "chunk": [
+    40,
+    -81
+   ],
+   "x": 640,
+   "z": -1296,
+   "built_blocks": 1,
+   "inhabited_ticks": 267
+  },
+  {
+   "chunk": [
+    21,
+    -63
+   ],
+   "x": 336,
+   "z": -1008,
+   "built_blocks": 9,
+   "inhabited_ticks": 261
+  },
+  {
+   "chunk": [
+    -2,
+    -18
+   ],
+   "x": -32,
+   "z": -288,
+   "built_blocks": 9,
+   "inhabited_ticks": 252
+  },
+  {
+   "chunk": [
+    56,
+    -78
+   ],
+   "x": 896,
+   "z": -1248,
+   "built_blocks": 19,
+   "inhabited_ticks": 252
+  },
+  {
+   "chunk": [
+    24,
+    -62
+   ],
+   "x": 384,
+   "z": -992,
+   "built_blocks": 2,
+   "inhabited_ticks": 240
+  },
+  {
+   "chunk": [
+    36,
+    -112
+   ],
+   "x": 576,
+   "z": -1792,
+   "built_blocks": 41,
+   "inhabited_ticks": 225
+  },
+  {
+   "chunk": [
+    -2,
+    -17
+   ],
+   "x": -32,
+   "z": -272,
+   "built_blocks": 1,
+   "inhabited_ticks": 222
+  },
+  {
+   "chunk": [
+    43,
+    -100
+   ],
+   "x": 688,
+   "z": -1600,
+   "built_blocks": 9,
+   "inhabited_ticks": 222
+  },
+  {
+   "chunk": [
+    23,
+    -61
+   ],
+   "x": 368,
+   "z": -976,
+   "built_blocks": 9,
+   "inhabited_ticks": 211
+  },
+  {
+   "chunk": [
+    35,
+    -112
+   ],
+   "x": 560,
+   "z": -1792,
+   "built_blocks": 26,
+   "inhabited_ticks": 210
+  },
+  {
+   "chunk": [
+    42,
+    -99
+   ],
+   "x": 672,
+   "z": -1584,
+   "built_blocks": 37,
+   "inhabited_ticks": 206
+  },
+  {
+   "chunk": [
+    41,
+    -86
+   ],
+   "x": 656,
+   "z": -1376,
+   "built_blocks": 8,
+   "inhabited_ticks": 202
+  },
+  {
+   "chunk": [
+    45,
+    -102
+   ],
+   "x": 720,
+   "z": -1632,
+   "built_blocks": 8,
+   "inhabited_ticks": 202
+  },
+  {
+   "chunk": [
+    45,
+    -106
+   ],
+   "x": 720,
+   "z": -1696,
+   "built_blocks": 31,
+   "inhabited_ticks": 201
+  },
+  {
+   "chunk": [
+    53,
+    3
+   ],
+   "x": 848,
+   "z": 48,
+   "built_blocks": 8,
+   "inhabited_ticks": 197
+  },
+  {
+   "chunk": [
+    41,
+    -87
+   ],
+   "x": 656,
+   "z": -1392,
+   "built_blocks": 3,
+   "inhabited_ticks": 186
+  },
+  {
+   "chunk": [
+    42,
+    -91
+   ],
+   "x": 672,
+   "z": -1456,
+   "built_blocks": 14,
+   "inhabited_ticks": 177
+  },
+  {
+   "chunk": [
+    23,
+    -62
+   ],
+   "x": 368,
+   "z": -992,
+   "built_blocks": 19,
+   "inhabited_ticks": 161
+  },
+  {
+   "chunk": [
+    22,
+    -62
+   ],
+   "x": 352,
+   "z": -992,
+   "built_blocks": 182,
+   "inhabited_ticks": 146
+  },
+  {
+   "chunk": [
+    53,
+    -82
+   ],
+   "x": 848,
+   "z": -1312,
+   "built_blocks": 13,
+   "inhabited_ticks": 127
+  },
+  {
+   "chunk": [
+    41,
+    -99
+   ],
+   "x": 656,
+   "z": -1584,
+   "built_blocks": 3,
+   "inhabited_ticks": 126
+  },
+  {
+   "chunk": [
+    41,
+    -98
+   ],
+   "x": 656,
+   "z": -1568,
+   "built_blocks": 31,
+   "inhabited_ticks": 124
+  },
+  {
+   "chunk": [
+    42,
+    -98
+   ],
+   "x": 672,
+   "z": -1568,
+   "built_blocks": 21,
+   "inhabited_ticks": 119
+  },
+  {
+   "chunk": [
+    42,
+    -110
+   ],
+   "x": 672,
+   "z": -1760,
+   "built_blocks": 39,
+   "inhabited_ticks": 116
+  },
+  {
+   "chunk": [
+    41,
+    -91
+   ],
+   "x": 656,
+   "z": -1456,
+   "built_blocks": 13,
+   "inhabited_ticks": 114
+  },
+  {
+   "chunk": [
+    5,
+    -47
+   ],
+   "x": 80,
+   "z": -752,
+   "built_blocks": 1,
+   "inhabited_ticks": 111
+  },
+  {
+   "chunk": [
+    41,
+    -110
+   ],
+   "x": 656,
+   "z": -1760,
+   "built_blocks": 1,
+   "inhabited_ticks": 108
+  },
+  {
+   "chunk": [
+    41,
+    -90
+   ],
+   "x": 656,
+   "z": -1440,
+   "built_blocks": 5,
+   "inhabited_ticks": 106
+  },
+  {
+   "chunk": [
+    42,
+    -111
+   ],
+   "x": 672,
+   "z": -1776,
+   "built_blocks": 4,
+   "inhabited_ticks": 106
+  },
+  {
+   "chunk": [
+    0,
+    -110
+   ],
+   "x": 0,
+   "z": -1760,
+   "built_blocks": 74,
+   "inhabited_ticks": 104
+  },
+  {
+   "chunk": [
+    41,
+    -111
+   ],
+   "x": 656,
+   "z": -1776,
+   "built_blocks": 39,
+   "inhabited_ticks": 97
+  },
+  {
+   "chunk": [
+    -259,
+    -54
+   ],
+   "x": -4144,
+   "z": -864,
+   "built_blocks": 38,
+   "inhabited_ticks": 96
+  },
+  {
+   "chunk": [
+    -258,
+    -54
+   ],
+   "x": -4128,
+   "z": -864,
+   "built_blocks": 32,
+   "inhabited_ticks": 94
+  },
+  {
+   "chunk": [
+    21,
+    -62
+   ],
+   "x": 336,
+   "z": -992,
+   "built_blocks": 30,
+   "inhabited_ticks": 92
+  },
+  {
+   "chunk": [
+    -257,
+    -54
+   ],
+   "x": -4112,
+   "z": -864,
+   "built_blocks": 32,
+   "inhabited_ticks": 90
+  },
+  {
+   "chunk": [
+    9,
+    -48
+   ],
+   "x": 144,
+   "z": -768,
+   "built_blocks": 4,
+   "inhabited_ticks": 89
+  },
+  {
+   "chunk": [
+    11,
+    -49
+   ],
+   "x": 176,
+   "z": -784,
+   "built_blocks": 2,
+   "inhabited_ticks": 88
+  },
+  {
+   "chunk": [
+    41,
+    -112
+   ],
+   "x": 656,
+   "z": -1792,
+   "built_blocks": 6,
+   "inhabited_ticks": 86
+  },
+  {
+   "chunk": [
+    27,
+    -120
+   ],
+   "x": 432,
+   "z": -1920,
+   "built_blocks": 59,
+   "inhabited_ticks": 85
+  },
+  {
+   "chunk": [
+    46,
+    -107
+   ],
+   "x": 736,
+   "z": -1712,
+   "built_blocks": 22,
+   "inhabited_ticks": 85
+  },
+  {
+   "chunk": [
+    -260,
+    -54
+   ],
+   "x": -4160,
+   "z": -864,
+   "built_blocks": 46,
+   "inhabited_ticks": 84
+  },
+  {
+   "chunk": [
+    22,
+    -61
+   ],
+   "x": 352,
+   "z": -976,
+   "built_blocks": 10,
+   "inhabited_ticks": 81
+  },
+  {
+   "chunk": [
+    41,
+    -89
+   ],
+   "x": 656,
+   "z": -1424,
+   "built_blocks": 7,
+   "inhabited_ticks": 78
+  },
+  {
+   "chunk": [
+    55,
+    -78
+   ],
+   "x": 880,
+   "z": -1248,
+   "built_blocks": 27,
+   "inhabited_ticks": 76
+  },
+  {
+   "chunk": [
+    26,
+    -121
+   ],
+   "x": 416,
+   "z": -1936,
+   "built_blocks": 85,
+   "inhabited_ticks": 75
+  },
+  {
+   "chunk": [
+    22,
+    -122
+   ],
+   "x": 352,
+   "z": -1952,
+   "built_blocks": 92,
+   "inhabited_ticks": 71
+  },
+  {
+   "chunk": [
+    -261,
+    -54
+   ],
+   "x": -4176,
+   "z": -864,
+   "built_blocks": 48,
+   "inhabited_ticks": 70
+  },
+  {
+   "chunk": [
+    12,
+    -57
+   ],
+   "x": 192,
+   "z": -912,
+   "built_blocks": 1,
+   "inhabited_ticks": 70
+  },
+  {
+   "chunk": [
+    41,
+    -92
+   ],
+   "x": 656,
+   "z": -1472,
+   "built_blocks": 20,
+   "inhabited_ticks": 70
+  },
+  {
+   "chunk": [
+    26,
+    -122
+   ],
+   "x": 416,
+   "z": -1952,
+   "built_blocks": 10,
+   "inhabited_ticks": 68
+  },
+  {
+   "chunk": [
+    44,
+    -109
+   ],
+   "x": 704,
+   "z": -1744,
+   "built_blocks": 19,
+   "inhabited_ticks": 67
+  },
+  {
+   "chunk": [
+    40,
+    -98
+   ],
+   "x": 640,
+   "z": -1568,
+   "built_blocks": 10,
+   "inhabited_ticks": 66
+  },
+  {
+   "chunk": [
+    25,
+    -121
+   ],
+   "x": 400,
+   "z": -1936,
+   "built_blocks": 54,
+   "inhabited_ticks": 64
+  },
+  {
+   "chunk": [
+    39,
+    -112
+   ],
+   "x": 624,
+   "z": -1792,
+   "built_blocks": 55,
+   "inhabited_ticks": 64
+  },
+  {
+   "chunk": [
+    -262,
+    -54
+   ],
+   "x": -4192,
+   "z": -864,
+   "built_blocks": 54,
+   "inhabited_ticks": 60
+  },
+  {
+   "chunk": [
+    22,
+    -123
+   ],
+   "x": 352,
+   "z": -1968,
+   "built_blocks": 26,
+   "inhabited_ticks": 60
+  },
+  {
+   "chunk": [
+    45,
+    -103
+   ],
+   "x": 720,
+   "z": -1648,
+   "built_blocks": 17,
+   "inhabited_ticks": 60
+  },
+  {
+   "chunk": [
+    43,
+    -110
+   ],
+   "x": 688,
+   "z": -1760,
+   "built_blocks": 4,
+   "inhabited_ticks": 59
+  },
+  {
+   "chunk": [
+    25,
+    -122
+   ],
+   "x": 400,
+   "z": -1952,
+   "built_blocks": 60,
+   "inhabited_ticks": 58
+  },
+  {
+   "chunk": [
+    42,
+    -89
+   ],
+   "x": 672,
+   "z": -1424,
+   "built_blocks": 12,
+   "inhabited_ticks": 55
+  },
+  {
+   "chunk": [
+    38,
+    -112
+   ],
+   "x": 608,
+   "z": -1792,
+   "built_blocks": 8,
+   "inhabited_ticks": 53
+  },
+  {
+   "chunk": [
+    24,
+    -121
+   ],
+   "x": 384,
+   "z": -1936,
+   "built_blocks": 32,
+   "inhabited_ticks": 52
+  },
+  {
+   "chunk": [
+    23,
+    -106
+   ],
+   "x": 368,
+   "z": -1696,
+   "built_blocks": 33,
+   "inhabited_ticks": 46
+  },
+  {
+   "chunk": [
+    13,
+    -57
+   ],
+   "x": 208,
+   "z": -912,
+   "built_blocks": 1,
+   "inhabited_ticks": 45
+  },
+  {
+   "chunk": [
+    -9,
+    -19
+   ],
+   "x": -144,
+   "z": -304,
+   "built_blocks": 9,
+   "inhabited_ticks": 42
+  },
+  {
+   "chunk": [
+    24,
+    -122
+   ],
+   "x": 384,
+   "z": -1952,
+   "built_blocks": 89,
+   "inhabited_ticks": 42
+  },
+  {
+   "chunk": [
+    37,
+    -112
+   ],
+   "x": 592,
+   "z": -1792,
+   "built_blocks": 6,
+   "inhabited_ticks": 42
+  },
+  {
+   "chunk": [
+    20,
+    -62
+   ],
+   "x": 320,
+   "z": -992,
+   "built_blocks": 2,
+   "inhabited_ticks": 40
+  },
+  {
+   "chunk": [
+    42,
+    -81
+   ],
+   "x": 672,
+   "z": -1296,
+   "built_blocks": 9,
+   "inhabited_ticks": 40
+  },
+  {
+   "chunk": [
+    41,
+    -83
+   ],
+   "x": 656,
+   "z": -1328,
+   "built_blocks": 22,
+   "inhabited_ticks": 36
+  },
+  {
+   "chunk": [
+    56,
+    -77
+   ],
+   "x": 896,
+   "z": -1232,
+   "built_blocks": 43,
+   "inhabited_ticks": 34
+  },
+  {
+   "chunk": [
+    21,
+    -61
+   ],
+   "x": 336,
+   "z": -976,
+   "built_blocks": 10,
+   "inhabited_ticks": 33
+  },
+  {
+   "chunk": [
+    44,
+    -103
+   ],
+   "x": 704,
+   "z": -1648,
+   "built_blocks": 18,
+   "inhabited_ticks": 32
+  },
+  {
+   "chunk": [
+    45,
+    -104
+   ],
+   "x": 720,
+   "z": -1664,
+   "built_blocks": 19,
+   "inhabited_ticks": 30
+  },
+  {
+   "chunk": [
+    24,
+    -123
+   ],
+   "x": 384,
+   "z": -1968,
+   "built_blocks": 9,
+   "inhabited_ticks": 25
+  },
+  {
+   "chunk": [
+    32,
+    -118
+   ],
+   "x": 512,
+   "z": -1888,
+   "built_blocks": 21,
+   "inhabited_ticks": 24
+  },
+  {
+   "chunk": [
+    41,
+    -84
+   ],
+   "x": 656,
+   "z": -1344,
+   "built_blocks": 15,
+   "inhabited_ticks": 23
+  },
+  {
+   "chunk": [
+    42,
+    -83
+   ],
+   "x": 672,
+   "z": -1328,
+   "built_blocks": 10,
+   "inhabited_ticks": 21
+  },
+  {
+   "chunk": [
+    43,
+    -81
+   ],
+   "x": 688,
+   "z": -1296,
+   "built_blocks": 3,
+   "inhabited_ticks": 21
+  },
+  {
+   "chunk": [
+    40,
+    -97
+   ],
+   "x": 640,
+   "z": -1552,
+   "built_blocks": 30,
+   "inhabited_ticks": 20
+  },
+  {
+   "chunk": [
+    -9,
+    -20
+   ],
+   "x": -144,
+   "z": -320,
+   "built_blocks": 10,
+   "inhabited_ticks": 19
+  },
+  {
+   "chunk": [
+    36,
+    -113
+   ],
+   "x": 576,
+   "z": -1808,
+   "built_blocks": 3,
+   "inhabited_ticks": 19
+  },
+  {
+   "chunk": [
+    44,
+    -104
+   ],
+   "x": 704,
+   "z": -1664,
+   "built_blocks": 4,
+   "inhabited_ticks": 19
+  },
+  {
+   "chunk": [
+    23,
+    -122
+   ],
+   "x": 368,
+   "z": -1952,
+   "built_blocks": 102,
+   "inhabited_ticks": 18
+  },
+  {
+   "chunk": [
+    32,
+    -119
+   ],
+   "x": 512,
+   "z": -1904,
+   "built_blocks": 17,
+   "inhabited_ticks": 16
+  },
+  {
+   "chunk": [
+    42,
+    -88
+   ],
+   "x": 672,
+   "z": -1408,
+   "built_blocks": 4,
+   "inhabited_ticks": 15
+  },
+  {
+   "chunk": [
+    41,
+    -85
+   ],
+   "x": 656,
+   "z": -1360,
+   "built_blocks": 26,
+   "inhabited_ticks": 11
+  },
+  {
+   "chunk": [
+    45,
+    -105
+   ],
+   "x": 720,
+   "z": -1680,
+   "built_blocks": 34,
+   "inhabited_ticks": 10
+  },
+  {
+   "chunk": [
+    40,
+    -92
+   ],
+   "x": 640,
+   "z": -1472,
+   "built_blocks": 32,
+   "inhabited_ticks": 8
+  },
+  {
+   "chunk": [
+    30,
+    -119
+   ],
+   "x": 480,
+   "z": -1904,
+   "built_blocks": 6,
+   "inhabited_ticks": 7
+  },
+  {
+   "chunk": [
+    14,
+    -57
+   ],
+   "x": 224,
+   "z": -912,
+   "built_blocks": 1,
+   "inhabited_ticks": 5
+  },
+  {
+   "chunk": [
+    23,
+    -123
+   ],
+   "x": 368,
+   "z": -1968,
+   "built_blocks": 21,
+   "inhabited_ticks": 5
+  },
+  {
+   "chunk": [
+    35,
+    -113
+   ],
+   "x": 560,
+   "z": -1808,
+   "built_blocks": 4,
+   "inhabited_ticks": 5
+  },
+  {
+   "chunk": [
+    28,
+    -121
+   ],
+   "x": 448,
+   "z": -1936,
+   "built_blocks": 13,
+   "inhabited_ticks": 4
+  },
+  {
+   "chunk": [
+    -10,
+    -20
+   ],
+   "x": -160,
+   "z": -320,
+   "built_blocks": 6,
+   "inhabited_ticks": 3
+  },
+  {
+   "chunk": [
+    2,
+    -77
+   ],
+   "x": 32,
+   "z": -1232,
+   "built_blocks": 13,
+   "inhabited_ticks": 2
+  },
+  {
+   "chunk": [
+    46,
+    -106
+   ],
+   "x": 736,
+   "z": -1696,
+   "built_blocks": 15,
+   "inhabited_ticks": 2
+  },
+  {
+   "chunk": [
+    44,
+    -102
+   ],
+   "x": 704,
+   "z": -1632,
+   "built_blocks": 19,
+   "inhabited_ticks": 2
+  },
+  {
+   "chunk": [
+    28,
+    -120
+   ],
+   "x": 448,
+   "z": -1920,
+   "built_blocks": 93,
+   "inhabited_ticks": 1
+  },
+  {
+   "chunk": [
+    29,
+    -120
+   ],
+   "x": 464,
+   "z": -1920,
+   "built_blocks": 64,
+   "inhabited_ticks": 1
+  },
+  {
+   "chunk": [
+    29,
+    -119
+   ],
+   "x": 464,
+   "z": -1904,
+   "built_blocks": 41,
+   "inhabited_ticks": 1
+  },
+  {
+   "chunk": [
+    41,
+    -88
+   ],
+   "x": 656,
+   "z": -1408,
+   "built_blocks": 2,
+   "inhabited_ticks": 1
+  },
+  {
+   "chunk": [
+    42,
+    -87
+   ],
+   "x": 672,
+   "z": -1392,
+   "built_blocks": 5,
+   "inhabited_ticks": 1
+  },
+  {
+   "chunk": [
+    45,
+    -81
+   ],
+   "x": 720,
+   "z": -1296,
+   "built_blocks": 1,
+   "inhabited_ticks": 1
+  },
+  {
+   "chunk": [
+    44,
+    -101
+   ],
+   "x": 704,
+   "z": -1616,
+   "built_blocks": 19,
+   "inhabited_ticks": 1
+  }
+ ],
+ "generated_structure_chunks": 1281,
+ "generated_structure_chunk_list": [
+  [
+   -31,
+   -27
+  ],
+  [
+   -28,
+   -27
+  ],
+  [
+   -28,
+   -26
+  ],
+  [
+   -27,
+   -26
+  ],
+  [
+   -26,
+   -26
+  ],
+  [
+   -25,
+   -26
+  ],
+  [
+   -24,
+   -25
+  ],
+  [
+   -23,
+   -25
+  ],
+  [
+   -21,
+   -25
+  ],
+  [
+   -21,
+   -24
+  ],
+  [
+   -20,
+   -24
+  ],
+  [
+   -19,
+   -24
+  ],
+  [
+   -17,
+   -24
+  ],
+  [
+   -18,
+   -23
+  ],
+  [
+   -17,
+   -23
+  ],
+  [
+   -16,
+   -23
+  ],
+  [
+   -15,
+   -23
+  ],
+  [
+   -14,
+   -23
+  ],
+  [
+   -15,
+   -22
+  ],
+  [
+   -14,
+   -22
+  ],
+  [
+   -13,
+   -22
+  ],
+  [
+   -12,
+   -22
+  ],
+  [
+   -11,
+   -22
+  ],
+  [
+   -11,
+   -21
+  ],
+  [
+   -27,
+   -10
+  ],
+  [
+   -31,
+   -3
+  ],
+  [
+   -31,
+   -2
+  ],
+  [
+   -24,
+   11
+  ],
+  [
+   -14,
+   16
+  ],
+  [
+   -16,
+   17
+  ],
+  [
+   -15,
+   17
+  ],
+  [
+   -15,
+   18
+  ],
+  [
+   -22,
+   24
+  ],
+  [
+   -24,
+   25
+  ],
+  [
+   -23,
+   25
+  ],
+  [
+   -24,
+   26
+  ],
+  [
+   -23,
+   26
+  ],
+  [
+   -25,
+   27
+  ],
+  [
+   -302,
+   197
+  ],
+  [
+   -298,
+   201
+  ],
+  [
+   -293,
+   202
+  ],
+  [
+   -292,
+   202
+  ],
+  [
+   -301,
+   204
+  ],
+  [
+   -290,
+   206
+  ],
+  [
+   -302,
+   207
+  ],
+  [
+   -299,
+   209
+  ],
+  [
+   -303,
+   210
+  ],
+  [
+   -289,
+   211
+  ],
+  [
+   -317,
+   214
+  ],
+  [
+   -293,
+   216
+  ],
+  [
+   -294,
+   217
+  ],
+  [
+   -293,
+   217
+  ],
+  [
+   -293,
+   218
+  ],
+  [
+   -316,
+   221
+  ],
+  [
+   -315,
+   221
+  ],
+  [
+   -316,
+   222
+  ],
+  [
+   -315,
+   222
+  ],
+  [
+   -295,
+   222
+  ],
+  [
+   -294,
+   222
+  ],
+  [
+   -318,
+   223
+  ],
+  [
+   -316,
+   223
+  ],
+  [
+   -315,
+   223
+  ],
+  [
+   -295,
+   223
+  ],
+  [
+   -294,
+   223
+  ],
+  [
+   -53,
+   34
+  ],
+  [
+   -53,
+   35
+  ],
+  [
+   -33,
+   35
+  ],
+  [
+   -57,
+   36
+  ],
+  [
+   -56,
+   36
+  ],
+  [
+   -36,
+   38
+  ],
+  [
+   -37,
+   39
+  ],
+  [
+   -38,
+   40
+  ],
+  [
+   -52,
+   42
+  ],
+  [
+   -51,
+   42
+  ],
+  [
+   -54,
+   43
+  ],
+  [
+   -53,
+   43
+  ],
+  [
+   -52,
+   43
+  ],
+  [
+   -51,
+   43
+  ],
+  [
+   -54,
+   44
+  ],
+  [
+   -53,
+   44
+  ],
+  [
+   -52,
+   44
+  ],
+  [
+   -51,
+   44
+  ],
+  [
+   -50,
+   44
+  ],
+  [
+   -54,
+   45
+  ],
+  [
+   -53,
+   45
+  ],
+  [
+   -52,
+   45
+  ],
+  [
+   -51,
+   45
+  ],
+  [
+   -53,
+   46
+  ],
+  [
+   -39,
+   75
+  ],
+  [
+   -60,
+   92
+  ],
+  [
+   -59,
+   92
+  ],
+  [
+   -57,
+   92
+  ],
+  [
+   -56,
+   92
+  ],
+  [
+   -55,
+   92
+  ],
+  [
+   -47,
+   92
+  ],
+  [
+   -39,
+   92
+  ],
+  [
+   -61,
+   128
+  ],
+  [
+   -61,
+   129
+  ],
+  [
+   -60,
+   129
+  ],
+  [
+   -59,
+   129
+  ],
+  [
+   -59,
+   130
+  ],
+  [
+   -59,
+   131
+  ],
+  [
+   -58,
+   131
+  ],
+  [
+   -54,
+   135
+  ],
+  [
+   -42,
+   155
+  ],
+  [
+   -42,
+   156
+  ],
+  [
+   -96,
+   40
+  ],
+  [
+   -95,
+   40
+  ],
+  [
+   -94,
+   40
+  ],
+  [
+   -96,
+   41
+  ],
+  [
+   -95,
+   41
+  ],
+  [
+   -94,
+   41
+  ],
+  [
+   -69,
+   41
+  ],
+  [
+   -96,
+   42
+  ],
+  [
+   -95,
+   42
+  ],
+  [
+   -94,
+   42
+  ],
+  [
+   -69,
+   42
+  ],
+  [
+   -95,
+   43
+  ],
+  [
+   -72,
+   44
+  ],
+  [
+   -71,
+   44
+  ],
+  [
+   -69,
+   44
+  ],
+  [
+   -68,
+   44
+  ],
+  [
+   -66,
+   44
+  ],
+  [
+   -72,
+   45
+  ],
+  [
+   -71,
+   45
+  ],
+  [
+   -70,
+   45
+  ],
+  [
+   -69,
+   45
+  ],
+  [
+   -68,
+   45
+  ],
+  [
+   -66,
+   45
+  ],
+  [
+   -73,
+   46
+  ],
+  [
+   -72,
+   46
+  ],
+  [
+   -71,
+   46
+  ],
+  [
+   -70,
+   46
+  ],
+  [
+   -69,
+   46
+  ],
+  [
+   -68,
+   46
+  ],
+  [
+   -67,
+   46
+  ],
+  [
+   -72,
+   47
+  ],
+  [
+   -71,
+   47
+  ],
+  [
+   -69,
+   47
+  ],
+  [
+   -68,
+   47
+  ],
+  [
+   -69,
+   48
+  ],
+  [
+   -68,
+   48
+  ],
+  [
+   -69,
+   49
+  ],
+  [
+   -68,
+   49
+  ],
+  [
+   -69,
+   70
+  ],
+  [
+   -69,
+   71
+  ],
+  [
+   -70,
+   72
+  ],
+  [
+   -72,
+   74
+  ],
+  [
+   -74,
+   75
+  ],
+  [
+   -74,
+   76
+  ],
+  [
+   -73,
+   76
+  ],
+  [
+   -76,
+   77
+  ],
+  [
+   -76,
+   78
+  ],
+  [
+   -75,
+   78
+  ],
+  [
+   -77,
+   79
+  ],
+  [
+   -80,
+   82
+  ],
+  [
+   -93,
+   83
+  ],
+  [
+   -92,
+   84
+  ],
+  [
+   -91,
+   84
+  ],
+  [
+   -75,
+   84
+  ],
+  [
+   -89,
+   90
+  ],
+  [
+   -88,
+   90
+  ],
+  [
+   -89,
+   91
+  ],
+  [
+   -75,
+   92
+  ],
+  [
+   -72,
+   92
+  ],
+  [
+   -71,
+   92
+  ],
+  [
+   -70,
+   92
+  ],
+  [
+   -69,
+   92
+  ],
+  [
+   -67,
+   92
+  ],
+  [
+   -83,
+   93
+  ],
+  [
+   -78,
+   93
+  ],
+  [
+   -125,
+   -256
+  ],
+  [
+   -124,
+   -256
+  ],
+  [
+   -125,
+   -255
+  ],
+  [
+   -121,
+   -253
+  ],
+  [
+   -120,
+   -253
+  ],
+  [
+   -113,
+   -246
+  ],
+  [
+   -128,
+   -237
+  ],
+  [
+   -127,
+   -237
+  ],
+  [
+   -126,
+   -237
+  ],
+  [
+   -128,
+   -236
+  ],
+  [
+   -127,
+   -236
+  ],
+  [
+   -126,
+   -236
+  ],
+  [
+   -125,
+   -236
+  ],
+  [
+   -124,
+   -236
+  ],
+  [
+   -123,
+   -236
+  ],
+  [
+   -122,
+   -236
+  ],
+  [
+   -121,
+   -236
+  ],
+  [
+   -123,
+   -235
+  ],
+  [
+   -122,
+   -235
+  ],
+  [
+   -121,
+   -235
+  ],
+  [
+   -120,
+   -235
+  ],
+  [
+   -119,
+   -235
+  ],
+  [
+   -118,
+   -235
+  ],
+  [
+   -117,
+   -235
+  ],
+  [
+   -116,
+   -235
+  ],
+  [
+   -118,
+   -234
+  ],
+  [
+   -117,
+   -234
+  ],
+  [
+   -116,
+   -234
+  ],
+  [
+   -115,
+   -234
+  ],
+  [
+   -114,
+   -234
+  ],
+  [
+   -113,
+   -234
+  ],
+  [
+   -112,
+   -234
+  ],
+  [
+   -111,
+   -234
+  ],
+  [
+   -112,
+   -233
+  ],
+  [
+   -111,
+   -233
+  ],
+  [
+   -110,
+   -233
+  ],
+  [
+   -109,
+   -233
+  ],
+  [
+   -108,
+   -233
+  ],
+  [
+   -107,
+   -233
+  ],
+  [
+   -106,
+   -233
+  ],
+  [
+   -107,
+   -232
+  ],
+  [
+   -106,
+   -232
+  ],
+  [
+   -105,
+   -232
+  ],
+  [
+   -104,
+   -232
+  ],
+  [
+   -103,
+   -232
+  ],
+  [
+   -102,
+   -232
+  ],
+  [
+   -101,
+   -232
+  ],
+  [
+   -102,
+   -231
+  ],
+  [
+   -101,
+   -231
+  ],
+  [
+   -100,
+   -231
+  ],
+  [
+   -99,
+   -231
+  ],
+  [
+   -98,
+   -231
+  ],
+  [
+   -97,
+   -231
+  ],
+  [
+   -116,
+   -229
+  ],
+  [
+   -115,
+   -229
+  ],
+  [
+   -113,
+   -229
+  ],
+  [
+   -111,
+   -229
+  ],
+  [
+   -116,
+   -228
+  ],
+  [
+   -115,
+   -228
+  ],
+  [
+   -114,
+   -228
+  ],
+  [
+   -113,
+   -228
+  ],
+  [
+   -116,
+   -227
+  ],
+  [
+   -115,
+   -227
+  ],
+  [
+   -114,
+   -227
+  ],
+  [
+   -113,
+   -227
+  ],
+  [
+   -112,
+   -227
+  ],
+  [
+   -111,
+   -227
+  ],
+  [
+   -116,
+   -226
+  ],
+  [
+   -115,
+   -226
+  ],
+  [
+   -114,
+   -226
+  ],
+  [
+   -113,
+   -226
+  ],
+  [
+   -112,
+   -226
+  ],
+  [
+   -111,
+   -226
+  ],
+  [
+   -115,
+   -225
+  ],
+  [
+   -114,
+   -225
+  ],
+  [
+   -113,
+   -225
+  ],
+  [
+   -116,
+   -283
+  ],
+  [
+   -107,
+   -275
+  ],
+  [
+   -106,
+   -275
+  ],
+  [
+   -124,
+   -262
+  ],
+  [
+   -125,
+   -261
+  ],
+  [
+   -124,
+   -261
+  ],
+  [
+   -125,
+   -260
+  ],
+  [
+   -123,
+   -260
+  ],
+  [
+   -126,
+   -259
+  ],
+  [
+   -125,
+   -259
+  ],
+  [
+   -123,
+   -259
+  ],
+  [
+   -127,
+   -258
+  ],
+  [
+   -126,
+   -258
+  ],
+  [
+   -125,
+   -258
+  ],
+  [
+   -124,
+   -258
+  ],
+  [
+   -123,
+   -258
+  ],
+  [
+   -122,
+   -258
+  ],
+  [
+   -121,
+   -258
+  ],
+  [
+   -128,
+   -257
+  ],
+  [
+   -127,
+   -257
+  ],
+  [
+   -126,
+   -257
+  ],
+  [
+   -125,
+   -257
+  ],
+  [
+   -124,
+   -257
+  ],
+  [
+   -123,
+   -257
+  ],
+  [
+   -122,
+   -257
+  ],
+  [
+   -104,
+   65
+  ],
+  [
+   -128,
+   66
+  ],
+  [
+   -128,
+   67
+  ],
+  [
+   -128,
+   68
+  ],
+  [
+   -127,
+   68
+  ],
+  [
+   -128,
+   69
+  ],
+  [
+   -127,
+   69
+  ],
+  [
+   -122,
+   82
+  ],
+  [
+   -123,
+   83
+  ],
+  [
+   -122,
+   83
+  ],
+  [
+   -124,
+   84
+  ],
+  [
+   -123,
+   84
+  ],
+  [
+   -122,
+   84
+  ],
+  [
+   -122,
+   85
+  ],
+  [
+   -117,
+   87
+  ],
+  [
+   -118,
+   88
+  ],
+  [
+   -117,
+   88
+  ],
+  [
+   -116,
+   111
+  ],
+  [
+   -122,
+   112
+  ],
+  [
+   -121,
+   112
+  ],
+  [
+   -117,
+   112
+  ],
+  [
+   -122,
+   113
+  ],
+  [
+   -121,
+   113
+  ],
+  [
+   -120,
+   113
+  ],
+  [
+   -119,
+   113
+  ],
+  [
+   -118,
+   113
+  ],
+  [
+   -117,
+   113
+  ],
+  [
+   -123,
+   114
+  ],
+  [
+   -122,
+   114
+  ],
+  [
+   -121,
+   114
+  ],
+  [
+   -120,
+   114
+  ],
+  [
+   -119,
+   114
+  ],
+  [
+   -118,
+   114
+  ],
+  [
+   -117,
+   114
+  ],
+  [
+   -122,
+   115
+  ],
+  [
+   -121,
+   115
+  ],
+  [
+   -120,
+   115
+  ],
+  [
+   -119,
+   115
+  ],
+  [
+   -125,
+   120
+  ],
+  [
+   -160,
+   -243
+  ],
+  [
+   -159,
+   -243
+  ],
+  [
+   -158,
+   -243
+  ],
+  [
+   -157,
+   -243
+  ],
+  [
+   -156,
+   -243
+  ],
+  [
+   -160,
+   -242
+  ],
+  [
+   -159,
+   -242
+  ],
+  [
+   -158,
+   -242
+  ],
+  [
+   -157,
+   -242
+  ],
+  [
+   -156,
+   -242
+  ],
+  [
+   -155,
+   -242
+  ],
+  [
+   -154,
+   -242
+  ],
+  [
+   -153,
+   -242
+  ],
+  [
+   -152,
+   -242
+  ],
+  [
+   -151,
+   -242
+  ],
+  [
+   -155,
+   -241
+  ],
+  [
+   -154,
+   -241
+  ],
+  [
+   -153,
+   -241
+  ],
+  [
+   -152,
+   -241
+  ],
+  [
+   -151,
+   -241
+  ],
+  [
+   -150,
+   -241
+  ],
+  [
+   -149,
+   -241
+  ],
+  [
+   -148,
+   -241
+  ],
+  [
+   -147,
+   -241
+  ],
+  [
+   -146,
+   -241
+  ],
+  [
+   -149,
+   -240
+  ],
+  [
+   -148,
+   -240
+  ],
+  [
+   -147,
+   -240
+  ],
+  [
+   -146,
+   -240
+  ],
+  [
+   -145,
+   -240
+  ],
+  [
+   -144,
+   -240
+  ],
+  [
+   -143,
+   -240
+  ],
+  [
+   -142,
+   -240
+  ],
+  [
+   -141,
+   -240
+  ],
+  [
+   -144,
+   -239
+  ],
+  [
+   -143,
+   -239
+  ],
+  [
+   -142,
+   -239
+  ],
+  [
+   -141,
+   -239
+  ],
+  [
+   -140,
+   -239
+  ],
+  [
+   -139,
+   -239
+  ],
+  [
+   -138,
+   -239
+  ],
+  [
+   -137,
+   -239
+  ],
+  [
+   -136,
+   -239
+  ],
+  [
+   -139,
+   -238
+  ],
+  [
+   -138,
+   -238
+  ],
+  [
+   -137,
+   -238
+  ],
+  [
+   -136,
+   -238
+  ],
+  [
+   -135,
+   -238
+  ],
+  [
+   -134,
+   -238
+  ],
+  [
+   -133,
+   -238
+  ],
+  [
+   -132,
+   -238
+  ],
+  [
+   -131,
+   -238
+  ],
+  [
+   -148,
+   -237
+  ],
+  [
+   -134,
+   -237
+  ],
+  [
+   -133,
+   -237
+  ],
+  [
+   -132,
+   -237
+  ],
+  [
+   -131,
+   -237
+  ],
+  [
+   -130,
+   -237
+  ],
+  [
+   -129,
+   -237
+  ],
+  [
+   -142,
+   -232
+  ],
+  [
+   -149,
+   -280
+  ],
+  [
+   -132,
+   -278
+  ],
+  [
+   -131,
+   -278
+  ],
+  [
+   -138,
+   -272
+  ],
+  [
+   -133,
+   -267
+  ],
+  [
+   -132,
+   -267
+  ],
+  [
+   -133,
+   -266
+  ],
+  [
+   -154,
+   -260
+  ],
+  [
+   -165,
+   -245
+  ],
+  [
+   -166,
+   -244
+  ],
+  [
+   -165,
+   -244
+  ],
+  [
+   -164,
+   -244
+  ],
+  [
+   -163,
+   -244
+  ],
+  [
+   -162,
+   -244
+  ],
+  [
+   -161,
+   -244
+  ],
+  [
+   -166,
+   -243
+  ],
+  [
+   -165,
+   -243
+  ],
+  [
+   -164,
+   -243
+  ],
+  [
+   -163,
+   -243
+  ],
+  [
+   -162,
+   -243
+  ],
+  [
+   -161,
+   -243
+  ],
+  [
+   -167,
+   -231
+  ],
+  [
+   -166,
+   -231
+  ],
+  [
+   -165,
+   -231
+  ],
+  [
+   -164,
+   -231
+  ],
+  [
+   -168,
+   -230
+  ],
+  [
+   -167,
+   -230
+  ],
+  [
+   -166,
+   -230
+  ],
+  [
+   -165,
+   -230
+  ],
+  [
+   -164,
+   -230
+  ],
+  [
+   -191,
+   -229
+  ],
+  [
+   -168,
+   -229
+  ],
+  [
+   -167,
+   -229
+  ],
+  [
+   -166,
+   -229
+  ],
+  [
+   -192,
+   -228
+  ],
+  [
+   -191,
+   -228
+  ],
+  [
+   -169,
+   -228
+  ],
+  [
+   -168,
+   -228
+  ],
+  [
+   -167,
+   -228
+  ],
+  [
+   -166,
+   -228
+  ],
+  [
+   -192,
+   -227
+  ],
+  [
+   -166,
+   -226
+  ],
+  [
+   -166,
+   -288
+  ],
+  [
+   -165,
+   -288
+  ],
+  [
+   -164,
+   -288
+  ],
+  [
+   -165,
+   -287
+  ],
+  [
+   -164,
+   -287
+  ],
+  [
+   -177,
+   -270
+  ],
+  [
+   -177,
+   -269
+  ],
+  [
+   -176,
+   -269
+  ],
+  [
+   -207,
+   -236
+  ],
+  [
+   -207,
+   -235
+  ],
+  [
+   -206,
+   -232
+  ],
+  [
+   -205,
+   -232
+  ],
+  [
+   -194,
+   -232
+  ],
+  [
+   -193,
+   -232
+  ],
+  [
+   -206,
+   -231
+  ],
+  [
+   -205,
+   -231
+  ],
+  [
+   -194,
+   -231
+  ],
+  [
+   -194,
+   -230
+  ],
+  [
+   -193,
+   -230
+  ],
+  [
+   -194,
+   -229
+  ],
+  [
+   -196,
+   -228
+  ],
+  [
+   -195,
+   -228
+  ],
+  [
+   -194,
+   -228
+  ],
+  [
+   -193,
+   -228
+  ],
+  [
+   -196,
+   -227
+  ],
+  [
+   -195,
+   -227
+  ],
+  [
+   -194,
+   -227
+  ],
+  [
+   -193,
+   -227
+  ],
+  [
+   -201,
+   -226
+  ],
+  [
+   -215,
+   -225
+  ],
+  [
+   -214,
+   -280
+  ],
+  [
+   -214,
+   -279
+  ],
+  [
+   -200,
+   -277
+  ],
+  [
+   -219,
+   -270
+  ],
+  [
+   -218,
+   -270
+  ],
+  [
+   -219,
+   -269
+  ],
+  [
+   -231,
+   -252
+  ],
+  [
+   -243,
+   -241
+  ],
+  [
+   -236,
+   -240
+  ],
+  [
+   -249,
+   -285
+  ],
+  [
+   -236,
+   -285
+  ],
+  [
+   -250,
+   -280
+  ],
+  [
+   -249,
+   -280
+  ],
+  [
+   -250,
+   -277
+  ],
+  [
+   -245,
+   -277
+  ],
+  [
+   -244,
+   -277
+  ],
+  [
+   -251,
+   -274
+  ],
+  [
+   -249,
+   -274
+  ],
+  [
+   -248,
+   -274
+  ],
+  [
+   -256,
+   -268
+  ],
+  [
+   -256,
+   -267
+  ],
+  [
+   -256,
+   -266
+  ],
+  [
+   -276,
+   -41
+  ],
+  [
+   -286,
+   -40
+  ],
+  [
+   -285,
+   -40
+  ],
+  [
+   -266,
+   -40
+  ],
+  [
+   -265,
+   -40
+  ],
+  [
+   -264,
+   -40
+  ],
+  [
+   -286,
+   -39
+  ],
+  [
+   -285,
+   -39
+  ],
+  [
+   -266,
+   -39
+  ],
+  [
+   -265,
+   -39
+  ],
+  [
+   -264,
+   -39
+  ],
+  [
+   -266,
+   -35
+  ],
+  [
+   -265,
+   -35
+  ],
+  [
+   -264,
+   -35
+  ],
+  [
+   -263,
+   -35
+  ],
+  [
+   -266,
+   -34
+  ],
+  [
+   -265,
+   -34
+  ],
+  [
+   -264,
+   -34
+  ],
+  [
+   -263,
+   -34
+  ],
+  [
+   -284,
+   -252
+  ],
+  [
+   -269,
+   -243
+  ],
+  [
+   -264,
+   -237
+  ],
+  [
+   -266,
+   -236
+  ],
+  [
+   -265,
+   -236
+  ],
+  [
+   -264,
+   -236
+  ],
+  [
+   -263,
+   -236
+  ],
+  [
+   -265,
+   -235
+  ],
+  [
+   -264,
+   -235
+  ],
+  [
+   -263,
+   -235
+  ],
+  [
+   -262,
+   -235
+  ],
+  [
+   -261,
+   -235
+  ],
+  [
+   -260,
+   -235
+  ],
+  [
+   -259,
+   -235
+  ],
+  [
+   -268,
+   -234
+  ],
+  [
+   -267,
+   -234
+  ],
+  [
+   -266,
+   -234
+  ],
+  [
+   -264,
+   -234
+  ],
+  [
+   -263,
+   -234
+  ],
+  [
+   -262,
+   -234
+  ],
+  [
+   -261,
+   -234
+  ],
+  [
+   -260,
+   -234
+  ],
+  [
+   -259,
+   -234
+  ],
+  [
+   -268,
+   -233
+  ],
+  [
+   -267,
+   -233
+  ],
+  [
+   -264,
+   -233
+  ],
+  [
+   -263,
+   -233
+  ],
+  [
+   -263,
+   -232
+  ],
+  [
+   -264,
+   -231
+  ],
+  [
+   -263,
+   -231
+  ],
+  [
+   -288,
+   -230
+  ],
+  [
+   -287,
+   -230
+  ],
+  [
+   -263,
+   -230
+  ],
+  [
+   -288,
+   -229
+  ],
+  [
+   -287,
+   -229
+  ],
+  [
+   -288,
+   -228
+  ],
+  [
+   -287,
+   -228
+  ],
+  [
+   -288,
+   -227
+  ],
+  [
+   -287,
+   -227
+  ],
+  [
+   -288,
+   -226
+  ],
+  [
+   -287,
+   -226
+  ],
+  [
+   -287,
+   -225
+  ],
+  [
+   -266,
+   -225
+  ],
+  [
+   -259,
+   -288
+  ],
+  [
+   -258,
+   -288
+  ],
+  [
+   -283,
+   -287
+  ],
+  [
+   -258,
+   -287
+  ],
+  [
+   -283,
+   -286
+  ],
+  [
+   -285,
+   -281
+  ],
+  [
+   -284,
+   -281
+  ],
+  [
+   -285,
+   -278
+  ],
+  [
+   -284,
+   -278
+  ],
+  [
+   -286,
+   -277
+  ],
+  [
+   -285,
+   -277
+  ],
+  [
+   -284,
+   -277
+  ],
+  [
+   -286,
+   -276
+  ],
+  [
+   -258,
+   -271
+  ],
+  [
+   -263,
+   -270
+  ],
+  [
+   -258,
+   -270
+  ],
+  [
+   -257,
+   -270
+  ],
+  [
+   -263,
+   -269
+  ],
+  [
+   -258,
+   -269
+  ],
+  [
+   -257,
+   -269
+  ],
+  [
+   -259,
+   -268
+  ],
+  [
+   -258,
+   -268
+  ],
+  [
+   -262,
+   -267
+  ],
+  [
+   -261,
+   -267
+  ],
+  [
+   -260,
+   -267
+  ],
+  [
+   -259,
+   -267
+  ],
+  [
+   -258,
+   -267
+  ],
+  [
+   -257,
+   -267
+  ],
+  [
+   -262,
+   -266
+  ],
+  [
+   -260,
+   -266
+  ],
+  [
+   -259,
+   -266
+  ],
+  [
+   -258,
+   -266
+  ],
+  [
+   -257,
+   -266
+  ],
+  [
+   -259,
+   -265
+  ],
+  [
+   -258,
+   -265
+  ],
+  [
+   -259,
+   -264
+  ],
+  [
+   -258,
+   -264
+  ],
+  [
+   -258,
+   -263
+  ],
+  [
+   -257,
+   -263
+  ],
+  [
+   -258,
+   -262
+  ],
+  [
+   -257,
+   -262
+  ],
+  [
+   -286,
+   193
+  ],
+  [
+   -284,
+   193
+  ],
+  [
+   -283,
+   193
+  ],
+  [
+   -282,
+   193
+  ],
+  [
+   -286,
+   194
+  ],
+  [
+   -262,
+   194
+  ],
+  [
+   -261,
+   194
+  ],
+  [
+   -259,
+   204
+  ],
+  [
+   -258,
+   204
+  ],
+  [
+   -257,
+   204
+  ],
+  [
+   -262,
+   205
+  ],
+  [
+   -261,
+   205
+  ],
+  [
+   -260,
+   205
+  ],
+  [
+   -259,
+   205
+  ],
+  [
+   -265,
+   206
+  ],
+  [
+   -264,
+   206
+  ],
+  [
+   -263,
+   206
+  ],
+  [
+   -262,
+   206
+  ],
+  [
+   -268,
+   207
+  ],
+  [
+   -267,
+   207
+  ],
+  [
+   -266,
+   207
+  ],
+  [
+   -265,
+   207
+  ],
+  [
+   -271,
+   208
+  ],
+  [
+   -270,
+   208
+  ],
+  [
+   -269,
+   208
+  ],
+  [
+   -268,
+   208
+  ],
+  [
+   -274,
+   209
+  ],
+  [
+   -273,
+   209
+  ],
+  [
+   -272,
+   209
+  ],
+  [
+   -271,
+   209
+  ],
+  [
+   -270,
+   209
+  ],
+  [
+   -276,
+   210
+  ],
+  [
+   -275,
+   210
+  ],
+  [
+   -274,
+   210
+  ],
+  [
+   -273,
+   210
+  ],
+  [
+   -278,
+   211
+  ],
+  [
+   -277,
+   211
+  ],
+  [
+   -276,
+   211
+  ],
+  [
+   -288,
+   212
+  ],
+  [
+   -267,
+   216
+  ],
+  [
+   -268,
+   217
+  ],
+  [
+   -267,
+   217
+  ],
+  [
+   -266,
+   217
+  ],
+  [
+   -264,
+   217
+  ],
+  [
+   -270,
+   218
+  ],
+  [
+   -269,
+   218
+  ],
+  [
+   -268,
+   218
+  ],
+  [
+   -267,
+   218
+  ],
+  [
+   -266,
+   218
+  ],
+  [
+   -265,
+   218
+  ],
+  [
+   -264,
+   218
+  ],
+  [
+   -263,
+   218
+  ],
+  [
+   -261,
+   218
+  ],
+  [
+   -270,
+   219
+  ],
+  [
+   -269,
+   219
+  ],
+  [
+   -268,
+   219
+  ],
+  [
+   -267,
+   219
+  ],
+  [
+   -266,
+   219
+  ],
+  [
+   -265,
+   219
+  ],
+  [
+   -264,
+   219
+  ],
+  [
+   -263,
+   219
+  ],
+  [
+   -269,
+   220
+  ],
+  [
+   -268,
+   220
+  ],
+  [
+   -267,
+   220
+  ],
+  [
+   -266,
+   220
+  ],
+  [
+   -287,
+   221
+  ],
+  [
+   -267,
+   221
+  ],
+  [
+   -266,
+   221
+  ],
+  [
+   -267,
+   222
+  ],
+  [
+   20,
+   -61
+  ],
+  [
+   13,
+   -52
+  ],
+  [
+   13,
+   -51
+  ],
+  [
+   24,
+   -47
+  ],
+  [
+   5,
+   -96
+  ],
+  [
+   7,
+   -96
+  ],
+  [
+   5,
+   -95
+  ],
+  [
+   6,
+   -95
+  ],
+  [
+   7,
+   -95
+  ],
+  [
+   5,
+   -94
+  ],
+  [
+   6,
+   -94
+  ],
+  [
+   7,
+   -94
+  ],
+  [
+   6,
+   -93
+  ],
+  [
+   7,
+   -93
+  ],
+  [
+   7,
+   -87
+  ],
+  [
+   8,
+   -87
+  ],
+  [
+   9,
+   -87
+  ],
+  [
+   7,
+   -86
+  ],
+  [
+   9,
+   -86
+  ],
+  [
+   1,
+   -124
+  ],
+  [
+   2,
+   -124
+  ],
+  [
+   1,
+   -123
+  ],
+  [
+   6,
+   -100
+  ],
+  [
+   5,
+   -99
+  ],
+  [
+   6,
+   -99
+  ],
+  [
+   3,
+   -98
+  ],
+  [
+   4,
+   -98
+  ],
+  [
+   5,
+   -98
+  ],
+  [
+   6,
+   -98
+  ],
+  [
+   2,
+   -97
+  ],
+  [
+   3,
+   -97
+  ],
+  [
+   4,
+   -97
+  ],
+  [
+   5,
+   -97
+  ],
+  [
+   6,
+   -97
+  ],
+  [
+   7,
+   -97
+  ],
+  [
+   24,
+   12
+  ],
+  [
+   24,
+   13
+  ],
+  [
+   25,
+   13
+  ],
+  [
+   5,
+   17
+  ],
+  [
+   9,
+   19
+  ],
+  [
+   10,
+   19
+  ],
+  [
+   14,
+   19
+  ],
+  [
+   12,
+   20
+  ],
+  [
+   14,
+   20
+  ],
+  [
+   12,
+   21
+  ],
+  [
+   15,
+   22
+  ],
+  [
+   16,
+   22
+  ],
+  [
+   21,
+   23
+  ],
+  [
+   22,
+   23
+  ],
+  [
+   23,
+   23
+  ],
+  [
+   24,
+   23
+  ],
+  [
+   25,
+   23
+  ],
+  [
+   25,
+   24
+  ],
+  [
+   26,
+   24
+  ],
+  [
+   27,
+   25
+  ],
+  [
+   28,
+   25
+  ],
+  [
+   28,
+   26
+  ],
+  [
+   29,
+   26
+  ],
+  [
+   30,
+   27
+  ],
+  [
+   21,
+   34
+  ],
+  [
+   8,
+   53
+  ],
+  [
+   8,
+   54
+  ],
+  [
+   11,
+   56
+  ],
+  [
+   24,
+   56
+  ],
+  [
+   14,
+   58
+  ],
+  [
+   25,
+   72
+  ],
+  [
+   26,
+   72
+  ],
+  [
+   24,
+   73
+  ],
+  [
+   25,
+   73
+  ],
+  [
+   26,
+   73
+  ],
+  [
+   24,
+   74
+  ],
+  [
+   25,
+   74
+  ],
+  [
+   26,
+   74
+  ],
+  [
+   22,
+   75
+  ],
+  [
+   23,
+   75
+  ],
+  [
+   24,
+   75
+  ],
+  [
+   25,
+   75
+  ],
+  [
+   26,
+   75
+  ],
+  [
+   28,
+   75
+  ],
+  [
+   10,
+   79
+  ],
+  [
+   11,
+   79
+  ],
+  [
+   9,
+   80
+  ],
+  [
+   10,
+   80
+  ],
+  [
+   9,
+   81
+  ],
+  [
+   10,
+   81
+  ],
+  [
+   3,
+   84
+  ],
+  [
+   4,
+   84
+  ],
+  [
+   3,
+   85
+  ],
+  [
+   4,
+   85
+  ],
+  [
+   5,
+   85
+  ],
+  [
+   13,
+   85
+  ],
+  [
+   3,
+   86
+  ],
+  [
+   4,
+   86
+  ],
+  [
+   11,
+   128
+  ],
+  [
+   21,
+   128
+  ],
+  [
+   11,
+   129
+  ],
+  [
+   11,
+   130
+  ],
+  [
+   11,
+   131
+  ],
+  [
+   11,
+   132
+  ],
+  [
+   11,
+   133
+  ],
+  [
+   11,
+   134
+  ],
+  [
+   11,
+   135
+  ],
+  [
+   11,
+   136
+  ],
+  [
+   11,
+   137
+  ],
+  [
+   22,
+   137
+  ],
+  [
+   11,
+   138
+  ],
+  [
+   22,
+   138
+  ],
+  [
+   23,
+   138
+  ],
+  [
+   11,
+   139
+  ],
+  [
+   22,
+   139
+  ],
+  [
+   11,
+   140
+  ],
+  [
+   11,
+   141
+  ],
+  [
+   11,
+   142
+  ],
+  [
+   11,
+   143
+  ],
+  [
+   11,
+   144
+  ],
+  [
+   11,
+   145
+  ],
+  [
+   11,
+   146
+  ],
+  [
+   11,
+   147
+  ],
+  [
+   11,
+   148
+  ],
+  [
+   12,
+   148
+  ],
+  [
+   11,
+   149
+  ],
+  [
+   6,
+   168
+  ],
+  [
+   7,
+   168
+  ],
+  [
+   6,
+   169
+  ],
+  [
+   7,
+   169
+  ],
+  [
+   0,
+   174
+  ],
+  [
+   25,
+   176
+  ],
+  [
+   26,
+   176
+  ],
+  [
+   27,
+   176
+  ],
+  [
+   25,
+   177
+  ],
+  [
+   26,
+   177
+  ],
+  [
+   27,
+   177
+  ],
+  [
+   25,
+   178
+  ],
+  [
+   26,
+   178
+  ],
+  [
+   27,
+   178
+  ],
+  [
+   24,
+   179
+  ],
+  [
+   26,
+   179
+  ],
+  [
+   27,
+   179
+  ],
+  [
+   38,
+   -96
+  ],
+  [
+   39,
+   -96
+  ],
+  [
+   40,
+   -96
+  ],
+  [
+   38,
+   -95
+  ],
+  [
+   38,
+   -94
+  ],
+  [
+   38,
+   -93
+  ],
+  [
+   39,
+   -93
+  ],
+  [
+   39,
+   -92
+  ],
+  [
+   40,
+   -91
+  ],
+  [
+   57,
+   -77
+  ],
+  [
+   56,
+   -76
+  ],
+  [
+   57,
+   -76
+  ],
+  [
+   57,
+   -75
+  ],
+  [
+   58,
+   -75
+  ],
+  [
+   58,
+   -74
+  ],
+  [
+   59,
+   -74
+  ],
+  [
+   59,
+   -73
+  ],
+  [
+   60,
+   -73
+  ],
+  [
+   59,
+   -72
+  ],
+  [
+   60,
+   -72
+  ],
+  [
+   62,
+   -117
+  ],
+  [
+   62,
+   -113
+  ],
+  [
+   39,
+   -97
+  ],
+  [
+   41,
+   9
+  ],
+  [
+   42,
+   9
+  ],
+  [
+   40,
+   10
+  ],
+  [
+   41,
+   10
+  ],
+  [
+   42,
+   10
+  ],
+  [
+   43,
+   10
+  ],
+  [
+   42,
+   11
+  ],
+  [
+   32,
+   28
+  ],
+  [
+   33,
+   28
+  ],
+  [
+   32,
+   29
+  ],
+  [
+   35,
+   29
+  ],
+  [
+   37,
+   29
+  ],
+  [
+   37,
+   30
+  ],
+  [
+   63,
+   30
+  ],
+  [
+   34,
+   31
+  ],
+  [
+   49,
+   31
+  ],
+  [
+   84,
+   -96
+  ],
+  [
+   67,
+   -92
+  ],
+  [
+   68,
+   -92
+  ],
+  [
+   66,
+   -91
+  ],
+  [
+   67,
+   -91
+  ],
+  [
+   68,
+   -91
+  ],
+  [
+   69,
+   -91
+  ],
+  [
+   67,
+   -90
+  ],
+  [
+   68,
+   -90
+  ],
+  [
+   72,
+   -84
+  ],
+  [
+   76,
+   -81
+  ],
+  [
+   73,
+   -76
+  ],
+  [
+   82,
+   4
+  ],
+  [
+   83,
+   4
+  ],
+  [
+   84,
+   4
+  ],
+  [
+   85,
+   4
+  ],
+  [
+   86,
+   4
+  ],
+  [
+   64,
+   5
+  ],
+  [
+   84,
+   5
+  ],
+  [
+   85,
+   5
+  ],
+  [
+   81,
+   8
+  ],
+  [
+   82,
+   8
+  ],
+  [
+   86,
+   10
+  ],
+  [
+   85,
+   11
+  ],
+  [
+   86,
+   11
+  ],
+  [
+   84,
+   12
+  ],
+  [
+   83,
+   13
+  ],
+  [
+   84,
+   18
+  ],
+  [
+   85,
+   18
+  ],
+  [
+   86,
+   18
+  ],
+  [
+   82,
+   19
+  ],
+  [
+   71,
+   20
+  ],
+  [
+   73,
+   20
+  ],
+  [
+   74,
+   20
+  ],
+  [
+   67,
+   21
+  ],
+  [
+   68,
+   21
+  ],
+  [
+   70,
+   21
+  ],
+  [
+   71,
+   21
+  ],
+  [
+   73,
+   21
+  ],
+  [
+   65,
+   25
+  ],
+  [
+   66,
+   25
+  ],
+  [
+   76,
+   26
+  ],
+  [
+   77,
+   26
+  ],
+  [
+   77,
+   27
+  ],
+  [
+   78,
+   27
+  ],
+  [
+   64,
+   28
+  ],
+  [
+   77,
+   28
+  ],
+  [
+   78,
+   28
+  ],
+  [
+   78,
+   29
+  ],
+  [
+   86,
+   36
+  ],
+  [
+   87,
+   36
+  ],
+  [
+   87,
+   37
+  ],
+  [
+   88,
+   37
+  ],
+  [
+   88,
+   38
+  ],
+  [
+   89,
+   38
+  ],
+  [
+   90,
+   38
+  ],
+  [
+   89,
+   39
+  ],
+  [
+   91,
+   39
+  ],
+  [
+   90,
+   40
+  ],
+  [
+   94,
+   40
+  ],
+  [
+   95,
+   40
+  ],
+  [
+   85,
+   44
+  ],
+  [
+   86,
+   44
+  ],
+  [
+   83,
+   45
+  ],
+  [
+   84,
+   45
+  ],
+  [
+   85,
+   45
+  ],
+  [
+   86,
+   45
+  ],
+  [
+   87,
+   45
+  ],
+  [
+   88,
+   45
+  ],
+  [
+   89,
+   45
+  ],
+  [
+   82,
+   46
+  ],
+  [
+   83,
+   46
+  ],
+  [
+   84,
+   46
+  ],
+  [
+   85,
+   46
+  ],
+  [
+   86,
+   46
+  ],
+  [
+   87,
+   46
+  ],
+  [
+   88,
+   46
+  ],
+  [
+   89,
+   46
+  ],
+  [
+   82,
+   47
+  ],
+  [
+   83,
+   47
+  ],
+  [
+   85,
+   47
+  ],
+  [
+   86,
+   47
+  ],
+  [
+   88,
+   47
+  ],
+  [
+   83,
+   48
+  ],
+  [
+   84,
+   48
+  ],
+  [
+   85,
+   48
+  ],
+  [
+   86,
+   48
+  ],
+  [
+   87,
+   48
+  ],
+  [
+   88,
+   48
+  ],
+  [
+   89,
+   48
+  ],
+  [
+   84,
+   49
+  ],
+  [
+   85,
+   49
+  ],
+  [
+   86,
+   49
+  ],
+  [
+   68,
+   50
+  ],
+  [
+   84,
+   50
+  ],
+  [
+   85,
+   50
+  ],
+  [
+   86,
+   50
+  ],
+  [
+   87,
+   50
+  ],
+  [
+   68,
+   51
+  ],
+  [
+   68,
+   52
+  ],
+  [
+   67,
+   53
+  ],
+  [
+   68,
+   53
+  ],
+  [
+   69,
+   53
+  ],
+  [
+   83,
+   56
+  ],
+  [
+   83,
+   57
+  ],
+  [
+   84,
+   57
+  ],
+  [
+   64,
+   60
+  ],
+  [
+   65,
+   61
+  ],
+  [
+   64,
+   63
+  ],
+  [
+   65,
+   63
+  ],
+  [
+   67,
+   63
+  ],
+  [
+   64,
+   64
+  ],
+  [
+   65,
+   64
+  ],
+  [
+   68,
+   64
+  ],
+  [
+   69,
+   64
+  ],
+  [
+   70,
+   64
+  ],
+  [
+   65,
+   65
+  ],
+  [
+   67,
+   65
+  ],
+  [
+   68,
+   65
+  ],
+  [
+   69,
+   65
+  ],
+  [
+   70,
+   65
+  ],
+  [
+   71,
+   65
+  ],
+  [
+   67,
+   66
+  ],
+  [
+   68,
+   66
+  ],
+  [
+   70,
+   66
+  ],
+  [
+   71,
+   66
+  ],
+  [
+   67,
+   67
+  ],
+  [
+   68,
+   67
+  ],
+  [
+   71,
+   67
+  ],
+  [
+   72,
+   67
+  ],
+  [
+   74,
+   67
+  ],
+  [
+   72,
+   68
+  ],
+  [
+   73,
+   68
+  ],
+  [
+   74,
+   68
+  ],
+  [
+   73,
+   69
+  ],
+  [
+   74,
+   69
+  ],
+  [
+   74,
+   70
+  ],
+  [
+   75,
+   71
+  ],
+  [
+   76,
+   71
+  ],
+  [
+   76,
+   72
+  ],
+  [
+   76,
+   73
+  ],
+  [
+   76,
+   74
+  ],
+  [
+   88,
+   82
+  ],
+  [
+   89,
+   82
+  ],
+  [
+   88,
+   83
+  ],
+  [
+   89,
+   83
+  ],
+  [
+   88,
+   84
+  ],
+  [
+   89,
+   84
+  ],
+  [
+   88,
+   85
+  ],
+  [
+   89,
+   85
+  ],
+  [
+   88,
+   86
+  ],
+  [
+   89,
+   86
+  ],
+  [
+   88,
+   87
+  ],
+  [
+   97,
+   -87
+  ],
+  [
+   98,
+   -87
+  ],
+  [
+   102,
+   -86
+  ],
+  [
+   103,
+   -86
+  ],
+  [
+   104,
+   -86
+  ],
+  [
+   105,
+   -86
+  ],
+  [
+   102,
+   -85
+  ],
+  [
+   103,
+   -85
+  ],
+  [
+   104,
+   -85
+  ],
+  [
+   104,
+   -84
+  ],
+  [
+   124,
+   -72
+  ],
+  [
+   113,
+   -70
+  ],
+  [
+   114,
+   -70
+  ],
+  [
+   115,
+   -70
+  ],
+  [
+   113,
+   -69
+  ],
+  [
+   114,
+   -69
+  ],
+  [
+   115,
+   -69
+  ],
+  [
+   113,
+   -68
+  ],
+  [
+   114,
+   -68
+  ],
+  [
+   115,
+   -68
+  ],
+  [
+   114,
+   -67
+  ],
+  [
+   115,
+   -67
+  ],
+  [
+   102,
+   -125
+  ],
+  [
+   103,
+   -125
+  ],
+  [
+   101,
+   -124
+  ],
+  [
+   102,
+   -124
+  ],
+  [
+   103,
+   -124
+  ],
+  [
+   102,
+   -123
+  ],
+  [
+   109,
+   -116
+  ],
+  [
+   110,
+   -116
+  ],
+  [
+   112,
+   -116
+  ],
+  [
+   107,
+   -115
+  ],
+  [
+   108,
+   -115
+  ],
+  [
+   109,
+   -115
+  ],
+  [
+   110,
+   -115
+  ],
+  [
+   111,
+   -115
+  ],
+  [
+   112,
+   -115
+  ],
+  [
+   113,
+   -115
+  ],
+  [
+   109,
+   -114
+  ],
+  [
+   110,
+   -114
+  ],
+  [
+   111,
+   -114
+  ],
+  [
+   112,
+   -114
+  ],
+  [
+   109,
+   -113
+  ],
+  [
+   110,
+   -113
+  ],
+  [
+   111,
+   -113
+  ],
+  [
+   112,
+   -113
+  ],
+  [
+   110,
+   -112
+  ],
+  [
+   103,
+   -111
+  ],
+  [
+   109,
+   -111
+  ],
+  [
+   110,
+   -111
+  ],
+  [
+   105,
+   -105
+  ],
+  [
+   105,
+   -104
+  ],
+  [
+   106,
+   -104
+  ],
+  [
+   105,
+   -103
+  ],
+  [
+   106,
+   -103
+  ],
+  [
+   101,
+   -102
+  ],
+  [
+   102,
+   -102
+  ],
+  [
+   103,
+   -102
+  ],
+  [
+   104,
+   -102
+  ],
+  [
+   105,
+   -102
+  ],
+  [
+   102,
+   -101
+  ],
+  [
+   103,
+   -101
+  ],
+  [
+   104,
+   -101
+  ],
+  [
+   106,
+   -101
+  ],
+  [
+   102,
+   -100
+  ],
+  [
+   103,
+   -100
+  ],
+  [
+   106,
+   -100
+  ],
+  [
+   102,
+   -99
+  ],
+  [
+   103,
+   -99
+  ],
+  [
+   115,
+   34
+  ],
+  [
+   116,
+   34
+  ],
+  [
+   118,
+   34
+  ],
+  [
+   119,
+   34
+  ],
+  [
+   119,
+   35
+  ],
+  [
+   120,
+   36
+  ],
+  [
+   98,
+   39
+  ],
+  [
+   99,
+   39
+  ],
+  [
+   96,
+   40
+  ],
+  [
+   123,
+   40
+  ],
+  [
+   123,
+   41
+  ],
+  [
+   125,
+   43
+  ],
+  [
+   126,
+   43
+  ],
+  [
+   114,
+   44
+  ],
+  [
+   115,
+   44
+  ],
+  [
+   125,
+   44
+  ],
+  [
+   126,
+   44
+  ],
+  [
+   114,
+   45
+  ],
+  [
+   115,
+   45
+  ],
+  [
+   114,
+   46
+  ],
+  [
+   115,
+   46
+  ],
+  [
+   127,
+   46
+  ],
+  [
+   114,
+   47
+  ],
+  [
+   115,
+   47
+  ],
+  [
+   116,
+   47
+  ],
+  [
+   114,
+   48
+  ],
+  [
+   115,
+   48
+  ],
+  [
+   116,
+   48
+  ],
+  [
+   117,
+   48
+  ],
+  [
+   113,
+   49
+  ],
+  [
+   114,
+   49
+  ],
+  [
+   115,
+   49
+  ],
+  [
+   113,
+   50
+  ],
+  [
+   114,
+   50
+  ],
+  [
+   115,
+   50
+  ],
+  [
+   113,
+   51
+  ],
+  [
+   114,
+   51
+  ],
+  [
+   115,
+   51
+  ],
+  [
+   102,
+   63
+  ],
+  [
+   169,
+   -95
+  ],
+  [
+   170,
+   -95
+  ],
+  [
+   171,
+   -95
+  ],
+  [
+   172,
+   -95
+  ],
+  [
+   168,
+   -94
+  ],
+  [
+   169,
+   -94
+  ],
+  [
+   170,
+   -94
+  ],
+  [
+   167,
+   -93
+  ],
+  [
+   168,
+   -93
+  ],
+  [
+   169,
+   -93
+  ],
+  [
+   170,
+   -93
+  ],
+  [
+   171,
+   -93
+  ],
+  [
+   174,
+   -93
+  ],
+  [
+   167,
+   -92
+  ],
+  [
+   168,
+   -92
+  ],
+  [
+   169,
+   -92
+  ],
+  [
+   170,
+   -92
+  ],
+  [
+   171,
+   -92
+  ],
+  [
+   172,
+   -92
+  ],
+  [
+   173,
+   -92
+  ],
+  [
+   174,
+   -92
+  ],
+  [
+   167,
+   -91
+  ],
+  [
+   168,
+   -91
+  ],
+  [
+   169,
+   -91
+  ],
+  [
+   170,
+   -91
+  ],
+  [
+   171,
+   -91
+  ],
+  [
+   172,
+   -91
+  ],
+  [
+   167,
+   -90
+  ],
+  [
+   168,
+   -90
+  ],
+  [
+   169,
+   -90
+  ],
+  [
+   170,
+   -90
+  ],
+  [
+   176,
+   -88
+  ],
+  [
+   175,
+   -87
+  ],
+  [
+   176,
+   -87
+  ],
+  [
+   177,
+   -87
+  ],
+  [
+   175,
+   -77
+  ],
+  [
+   176,
+   -77
+  ],
+  [
+   177,
+   -77
+  ],
+  [
+   178,
+   -77
+  ],
+  [
+   173,
+   -76
+  ],
+  [
+   174,
+   -76
+  ],
+  [
+   175,
+   -76
+  ],
+  [
+   176,
+   -76
+  ],
+  [
+   177,
+   -76
+  ],
+  [
+   178,
+   -76
+  ],
+  [
+   173,
+   -75
+  ],
+  [
+   174,
+   -75
+  ],
+  [
+   175,
+   -75
+  ],
+  [
+   176,
+   -75
+  ],
+  [
+   177,
+   -75
+  ],
+  [
+   174,
+   -74
+  ],
+  [
+   187,
+   -70
+  ],
+  [
+   187,
+   -69
+  ],
+  [
+   184,
+   -68
+  ],
+  [
+   186,
+   -68
+  ],
+  [
+   187,
+   -68
+  ],
+  [
+   185,
+   -67
+  ],
+  [
+   186,
+   -67
+  ],
+  [
+   187,
+   -67
+  ],
+  [
+   180,
+   -66
+  ],
+  [
+   181,
+   -66
+  ],
+  [
+   182,
+   -66
+  ],
+  [
+   183,
+   -66
+  ],
+  [
+   184,
+   -66
+  ],
+  [
+   185,
+   -66
+  ],
+  [
+   186,
+   -66
+  ],
+  [
+   187,
+   -66
+  ],
+  [
+   188,
+   -66
+  ],
+  [
+   189,
+   -66
+  ],
+  [
+   181,
+   -65
+  ],
+  [
+   182,
+   -65
+  ],
+  [
+   183,
+   -65
+  ],
+  [
+   184,
+   -65
+  ],
+  [
+   185,
+   -65
+  ],
+  [
+   187,
+   -65
+  ],
+  [
+   188,
+   -65
+  ],
+  [
+   189,
+   -65
+  ],
+  [
+   214,
+   -64
+  ],
+  [
+   215,
+   -64
+  ],
+  [
+   216,
+   -64
+  ],
+  [
+   217,
+   -64
+  ],
+  [
+   216,
+   -63
+  ],
+  [
+   217,
+   -63
+  ],
+  [
+   195,
+   -62
+  ],
+  [
+   195,
+   -55
+  ],
+  [
+   195,
+   -52
+  ],
+  [
+   195,
+   -51
+  ],
+  [
+   195,
+   -50
+  ],
+  [
+   195,
+   -47
+  ],
+  [
+   195,
+   -46
+  ],
+  [
+   195,
+   -45
+  ],
+  [
+   212,
+   -39
+  ],
+  [
+   211,
+   -38
+  ],
+  [
+   212,
+   -38
+  ],
+  [
+   211,
+   -37
+  ],
+  [
+   210,
+   -36
+  ],
+  [
+   211,
+   -36
+  ],
+  [
+   210,
+   -35
+  ],
+  [
+   211,
+   -35
+  ],
+  [
+   199,
+   -96
+  ],
+  [
+   200,
+   -96
+  ],
+  [
+   200,
+   -95
+  ],
+  [
+   201,
+   -95
+  ],
+  [
+   201,
+   -94
+  ],
+  [
+   202,
+   -94
+  ],
+  [
+   202,
+   -93
+  ],
+  [
+   203,
+   -93
+  ],
+  [
+   203,
+   -92
+  ],
+  [
+   204,
+   -92
+  ],
+  [
+   213,
+   -92
+  ],
+  [
+   203,
+   -91
+  ],
+  [
+   204,
+   -91
+  ],
+  [
+   204,
+   -90
+  ],
+  [
+   205,
+   -90
+  ],
+  [
+   205,
+   -89
+  ],
+  [
+   206,
+   -89
+  ],
+  [
+   204,
+   -81
+  ],
+  [
+   205,
+   -81
+  ],
+  [
+   203,
+   -80
+  ],
+  [
+   204,
+   -80
+  ],
+  [
+   206,
+   -80
+  ],
+  [
+   202,
+   -79
+  ],
+  [
+   203,
+   -79
+  ],
+  [
+   201,
+   -78
+  ],
+  [
+   202,
+   -78
+  ],
+  [
+   199,
+   -77
+  ],
+  [
+   200,
+   -77
+  ],
+  [
+   201,
+   -77
+  ],
+  [
+   198,
+   -76
+  ],
+  [
+   199,
+   -76
+  ],
+  [
+   200,
+   -76
+  ],
+  [
+   197,
+   -75
+  ],
+  [
+   198,
+   -75
+  ],
+  [
+   197,
+   -74
+  ],
+  [
+   197,
+   -73
+  ],
+  [
+   197,
+   -72
+  ],
+  [
+   196,
+   -71
+  ],
+  [
+   197,
+   -71
+  ],
+  [
+   196,
+   -70
+  ],
+  [
+   201,
+   -70
+  ],
+  [
+   196,
+   -69
+  ],
+  [
+   196,
+   -68
+  ],
+  [
+   196,
+   -67
+  ],
+  [
+   195,
+   -66
+  ],
+  [
+   196,
+   -66
+  ],
+  [
+   215,
+   -66
+  ],
+  [
+   216,
+   -66
+  ],
+  [
+   217,
+   -66
+  ],
+  [
+   214,
+   -65
+  ],
+  [
+   215,
+   -65
+  ],
+  [
+   216,
+   -65
+  ],
+  [
+   217,
+   -65
+  ],
+  [
+   199,
+   -106
+  ],
+  [
+   198,
+   -105
+  ],
+  [
+   199,
+   -105
+  ],
+  [
+   198,
+   -104
+  ],
+  [
+   197,
+   -103
+  ],
+  [
+   198,
+   -103
+  ],
+  [
+   197,
+   -102
+  ],
+  [
+   196,
+   -101
+  ],
+  [
+   197,
+   -101
+  ],
+  [
+   196,
+   -100
+  ],
+  [
+   197,
+   -100
+  ],
+  [
+   197,
+   -99
+  ],
+  [
+   198,
+   -99
+  ],
+  [
+   198,
+   -98
+  ],
+  [
+   199,
+   -98
+  ],
+  [
+   199,
+   -97
+  ],
+  [
+   200,
+   -97
+  ],
+  [
+   226,
+   -95
+  ],
+  [
+   240,
+   -91
+  ],
+  [
+   241,
+   -91
+  ],
+  [
+   242,
+   -91
+  ],
+  [
+   243,
+   -91
+  ],
+  [
+   244,
+   -91
+  ],
+  [
+   240,
+   -90
+  ],
+  [
+   241,
+   -90
+  ],
+  [
+   242,
+   -90
+  ],
+  [
+   243,
+   -90
+  ],
+  [
+   244,
+   -90
+  ],
+  [
+   247,
+   -90
+  ],
+  [
+   248,
+   -90
+  ],
+  [
+   241,
+   -89
+  ],
+  [
+   247,
+   -89
+  ],
+  [
+   248,
+   -89
+  ],
+  [
+   255,
+   -87
+  ],
+  [
+   254,
+   -86
+  ],
+  [
+   255,
+   -86
+  ],
+  [
+   254,
+   -85
+  ],
+  [
+   255,
+   -85
+  ],
+  [
+   254,
+   -84
+  ],
+  [
+   255,
+   -84
+  ],
+  [
+   254,
+   -83
+  ],
+  [
+   254,
+   -82
+  ],
+  [
+   253,
+   -81
+  ],
+  [
+   254,
+   -81
+  ],
+  [
+   230,
+   -80
+  ],
+  [
+   231,
+   -80
+  ],
+  [
+   232,
+   -80
+  ],
+  [
+   230,
+   -79
+  ],
+  [
+   231,
+   -79
+  ],
+  [
+   231,
+   -78
+  ],
+  [
+   235,
+   -77
+  ],
+  [
+   255,
+   -76
+  ],
+  [
+   247,
+   -74
+  ],
+  [
+   248,
+   -74
+  ]
+ ]
+}

@@ -10,7 +10,8 @@
     "laura_v3 25/11/2026 (world/build/programs/source_sync/laura_v3.py): Laura as the anime shows it: the palace at the foot of the needle cliffs (1340,1180), the waterfall cleft behind it; landmark moved there.",
     "elmine_tree 25/11/2026 (world/build/programs/source_sync/elmine_tree.py): Elmine is the Divine Tree capital of Sarion (receipt elmine_world_tree): trunk at (-1478,1618), four rock terraces y 85..112 (r 77..25), canopy y 172..242 about 138 across, a lake in front (north) with the bridge of elmine_tree_path, paths to the hub, ulgracia_south_road and the Sainte trail; the landmark stays on the anchor (-1456,1588), the site plate is unchanged.",
     "sacred_mountain_v2 25/11/2026 (world/build/programs/source_sync/sacred_mountain_v2.py): the Sacred Mountain is a solitary jagged rock peak (anime look) instead of the y 174 mesa: summit plateau first air y 264 at (-4374,-882) with the white temple complex and the Inner Sanctum, the pilgrims' stair from the trail end (-4213,-857), site sacred_mountain r 20 on the plateau; the landmark stays on the anchor (-4370,-902) on the plateau rim.",
-    "laura_quarter 26/11/2026 (world/build/programs/source_sync/laura_quarter.py): Laura's city quarter on the gate road below the palace, x 1302..1341, z 1299..1466: market plaza with fountain (1321,1309), warriors' hall, training arena, 11 houses; height.png / rugged.png carry its terraces, exclude.png its build boxes; the landmark stays at the palace."
+    "laura_quarter 26/11/2026 (world/build/programs/source_sync/laura_quarter.py): Laura's city quarter on the gate road below the palace, x 1302..1341, z 1299..1466: market plaza with fountain (1321,1309), warriors' hall, training arena, 11 houses; height.png / rugged.png carry its terraces, exclude.png its build boxes; the landmark stays at the palace.",
+    "region_borders 29/11/2026 (world/build/programs/source_sync/region_borders.py; TERRAIN_STUDY.md 7.1, owner decisions 29/11/2026): new region C 'Kingdom of Coleus' = the Coleus desert (majority minecraft:desert, connected to Coleus) plus the old V strip at its west edge; Lubelius's south border is z -330, so Heaven Tower (-4200,-200) is in Damargania (V); the V strip east of Lubelius south of z -400 is Englassia (G), so Mirror Catchment (-3563,-357) is G. Letters only: biomes come from biome.png and are unchanged."
   ],
   "blend": 800,
   "landmarks": [
@@ -1337,9 +1338,36 @@
         -2344,
         280
       ]
+    },
+    "C": {
+      "banner_subtitle": "A desert kingdom of oases between Englassia, Lubelius and the Holy Void",
+      "biomes": [
+        [
+          "minecraft:desert",
+          6
+        ],
+        [
+          "minecraft:badlands",
+          1
+        ]
+      ],
+      "colour": [
+        214,
+        184,
+        112
+      ],
+      "erosion": 0.3,
+      "name": "Kingdom of Coleus",
+      "strength": 0.6,
+      "temperature": 0.9,
+      "vegetation": -0.6,
+      "label_at": [
+        -3480,
+        -664
+      ]
     }
   },
   "ring": 2000,
   "sites": [],
-  "map_label_order": "JWDEPMBHSURFGLVONYQAIX"
+  "map_label_order": "JWDEPMBHSURFGLCVONYQAIX"
 }

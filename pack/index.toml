@@ -714,7 +714,7 @@ hash = "826ca8d60e51c4b8fa906c115604c6469380a12505b36b603abe2b37534151fb"
 
 [[files]]
 file = "config/bluemap/maps/tensura.conf"
-hash = "bfe02476853be76aa934a576f140412cc7425e13b5897ce34e792c766ed0caf6"
+hash = "0647da7d2f60036a7b53749bd762fd9e7f974c43cdeb335ceb6e0cfe27253748"
 
 [[files]]
 file = "config/bluemap/plugin.conf"
@@ -1654,7 +1654,7 @@ hash = "59c7ed0f184ed070c93b31a64bf18a1a0d7f634f74854f1576c044bd6cec9cf0"
 
 [[files]]
 file = "config/ttl/canon_regions.json"
-hash = "c33fd9ad195aa2e01596a36862ebb883e673b220290e6227b2a63c89434d047d"
+hash = "3808cc2ff8f63f1f3a77c9a3dd3aa83733a9fa398b86552aedbab6ddbaecfb87"
 
 [[files]]
 file = "config/ttl/world/biome.png"
@@ -1662,7 +1662,7 @@ hash = "ccc5419db846e3e8cc7d8cf208be96ac3f3f869d9c4b30b08653fd4ae72ff78a"
 
 [[files]]
 file = "config/ttl/world/canon_map.txt"
-hash = "8f5fe60ba6fb72eb26ce1628ad4f75a595715831c459e49b6ba573391aad32e1"
+hash = "1b063b6c76b770b9db28bd3106ef7e4d8c4e3152c5dbef61b404ef28d622501b"
 
 [[files]]
 file = "config/ttl/world/exclude.png"
@@ -1674,7 +1674,7 @@ hash = "b6d28d267f777eb36ef87ce6cefc0b830273618b5c9060b55b5087b9983ffab8"
 
 [[files]]
 file = "config/ttl/world/index.json"
-hash = "5cb4e900eb3c7dbf6b123b6830ce509b9261d2fcb34bc4f22fb621be6b851192"
+hash = "cc447ede1f2ab01537cfe38f6f2ff88e2323c4a12e7fd3903bcca63374c35651"
 
 [[files]]
 file = "config/ttl/world/road.png"
@@ -3370,7 +3370,7 @@ hash = "aba724b81546b1b73b253460418b272ac2ee350f2ba0761423c847bd4900585a"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/anchors.js"
-hash = "1a6dac1bcd9197154318e3128612229ee774e23042587c9c57813107c8a74765"
+hash = "d44915cdb7e9c75b9f68046dc618028c8bdc8835b8cc93858243d4f4d84b2661"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/builds.js"

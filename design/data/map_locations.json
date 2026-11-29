@@ -3,7 +3,8 @@
   "Static BlueMap markers of the own world's built locations (canon sites, extras, adventures), written into",
   "pack/config/bluemap/maps/tensura.conf by tools/gen_map.py as the 'tensura-locations' marker set (it replaces the",
   "anchors.toml landmarks there). First compiled by world/build/review/locations.py (24/11/2026), then hand-edited",
-  "(lore_west pass 3 region retags); edit this file, then run python tools/gen_map.py."
+  "(lore_west pass 3 region retags); edit this file, then run python tools/gen_map.py.",
+  "region_borders 29/11/2026 (world/build/programs/source_sync/region_borders.py): Heaven Tower and Pitch Orchard Terraces retagged Damargania, Sandglass Foundry Coleus (new region C)."
  ],
  "set": {
   "id": "tensura-locations",
@@ -348,7 +349,7 @@
     -200
    ],
    "label": "Heaven Tower [BUILT-interpretation]",
-   "detail": "<b>Heaven Tower</b><br>BUILT-interpretation &middot; canon &middot; Lubelius<br>(-4200, 73, -200)<br><i>Sandstone profile, steps and a closed opening frame are our design; door sealed (no open gate, no transfer, no damage, no NPCs).</i>",
+   "detail": "<b>Heaven Tower</b><br>BUILT-interpretation &middot; canon &middot; Damargania<br>(-4200, 73, -200)<br><i>Sandstone profile, steps and a closed opening frame are our design; door sealed (no open gate, no transfer, no damage, no NPCs).</i>",
    "max_distance": 8000
   },
   {
@@ -1092,7 +1093,7 @@
     -561
    ],
    "label": "Sandglass Foundry [BUILT]",
-   "detail": "<b>Sandglass Foundry</b><br>BUILT &middot; adventure &middot; Lubelius<br>(-3549, 70, -561)<br><i>host biome minecraft:desert road 51m; trail 39 blocks |</i>",
+   "detail": "<b>Sandglass Foundry</b><br>BUILT &middot; adventure &middot; Coleus<br>(-3549, 70, -561)<br><i>host biome minecraft:desert road 51m; trail 39 blocks |</i>",
    "max_distance": 8000
   },
   {
@@ -1104,7 +1105,7 @@
     -252
    ],
    "label": "Pitch Orchard Terraces [BUILT]",
-   "detail": "<b>Pitch Orchard Terraces</b><br>BUILT &middot; adventure &middot; Lubelius<br>(-3791, 77, -252)<br><i>Base-world placement (protected; reviewed, not edited)</i>",
+   "detail": "<b>Pitch Orchard Terraces</b><br>BUILT &middot; adventure &middot; Damargania<br>(-3791, 77, -252)<br><i>Base-world placement (protected; reviewed, not edited)</i>",
    "max_distance": 8000
   },
   {
