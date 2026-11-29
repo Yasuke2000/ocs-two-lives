@@ -11464,65 +11464,65 @@ const TtlData = {
         "id": "blumund",
         "radius": 96,
         "road": [
-          -1452,
+          -1515,
           64,
-          -572
+          -565
         ],
         "spot": [
           {
-            "facing": "north",
+            "facing": "east",
             "ground_y": 64,
             "id": "guild",
             "ref": "blumund_guild",
             "role": "place",
-            "x": -1500,
+            "x": -1479,
             "y": 65,
-            "yaw": 180,
-            "z": -641
+            "yaw": -90,
+            "z": -605
           },
           {
-            "facing": "south",
-            "ground_y": 69,
+            "facing": "north",
+            "ground_y": 64,
             "id": "guild_inn",
             "ref": "blumund_guild",
             "role": "inn",
-            "x": -1502,
-            "y": 70,
-            "yaw": 0,
-            "z": -641
+            "x": -1478,
+            "y": 65,
+            "yaw": 180,
+            "z": -601
           },
           {
-            "facing": "south",
+            "facing": "west",
             "ground_y": 64,
             "id": "receptionist_1",
             "ref": "receptionist_blumund_1",
             "role": "npc",
-            "x": -1503,
+            "x": -1474,
             "y": 65,
-            "yaw": 0,
-            "z": -646
+            "yaw": 90,
+            "z": -610
           },
           {
-            "facing": "south",
+            "facing": "west",
             "ground_y": 64,
             "id": "receptionist_2",
             "ref": "receptionist_blumund_2",
             "role": "npc",
-            "x": -1499,
+            "x": -1474,
             "y": 65,
-            "yaw": 0,
-            "z": -646
+            "yaw": 90,
+            "z": -600
           },
           {
-            "facing": "south",
-            "ground_y": 69,
+            "facing": "west",
+            "ground_y": 70,
             "id": "fuze",
             "ref": "fuze_blumund",
             "role": "npc",
-            "x": -1500,
-            "y": 70,
-            "yaw": 0,
-            "z": -646
+            "x": -1467,
+            "y": 71,
+            "yaw": 90,
+            "z": -612
           },
           {
             "facing": "west",
@@ -11530,43 +11530,43 @@ const TtlData = {
             "id": "kabal",
             "ref": "kabal_blumund",
             "role": "npc",
-            "x": -1503,
+            "x": -1480,
             "y": 65,
             "yaw": 90,
-            "z": -641
-          },
-          {
-            "facing": "east",
-            "ground_y": 64,
-            "id": "elen",
-            "ref": "elen_blumund",
-            "role": "npc",
-            "x": -1505,
-            "y": 65,
-            "yaw": -90,
-            "z": -641
-          },
-          {
-            "facing": "north",
-            "ground_y": 64,
-            "id": "gido",
-            "ref": "gido_blumund",
-            "role": "npc",
-            "x": -1504,
-            "y": 65,
-            "yaw": 180,
-            "z": -640
+            "z": -613
           },
           {
             "facing": "west",
             "ground_y": 64,
+            "id": "elen",
+            "ref": "elen_blumund",
+            "role": "npc",
+            "x": -1481,
+            "y": 65,
+            "yaw": 90,
+            "z": -615
+          },
+          {
+            "facing": "west",
+            "ground_y": 64,
+            "id": "gido",
+            "ref": "gido_blumund",
+            "role": "npc",
+            "x": -1479,
+            "y": 65,
+            "yaw": 90,
+            "z": -614
+          },
+          {
+            "facing": "north",
+            "ground_y": 64,
             "id": "shop_general",
             "ref": "shop_blumund_general",
             "role": "npc",
-            "x": -1494,
+            "x": -1538,
             "y": 65,
-            "yaw": 90,
-            "z": -622
+            "yaw": 180,
+            "z": -613
           }
         ]
       },
@@ -11844,20 +11844,20 @@ const TtlData = {
         "id": "forgotten_dragon_city",
         "radius": 48,
         "road": [
-          2642,
-          71,
-          792
+          2600,
+          68,
+          800
         ],
         "spot": [
           {
-            "facing": "south",
-            "ground_y": 72,
+            "facing": "east",
+            "ground_y": 68,
             "id": "temple",
             "ref": "dragon_city",
             "role": "place",
             "x": 2650,
-            "y": 73,
-            "yaw": 0,
+            "y": 69,
+            "yaw": -90,
             "z": 800
           }
         ]

@@ -1,0 +1,221 @@
+execute in minecraft:overworld run setblock 679 128 -1304 minecraft:spruce_planks
+execute in minecraft:overworld run fill 679 117 -1304 679 127 -1304 minecraft:air
+execute in minecraft:overworld run setblock 679 128 -1303 minecraft:spruce_planks
+execute in minecraft:overworld run fill 679 117 -1303 679 127 -1303 minecraft:air
+execute in minecraft:overworld run setblock 679 128 -1302 minecraft:spruce_planks
+execute in minecraft:overworld run fill 679 117 -1302 679 127 -1302 minecraft:air
+execute in minecraft:overworld run setblock 679 128 -1301 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 679 128 -1300 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 679 128 -1299 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 679 128 -1298 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 679 128 -1297 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 680 128 -1304 minecraft:spruce_planks
+execute in minecraft:overworld run fill 680 117 -1304 680 127 -1304 minecraft:air
+execute in minecraft:overworld run setblock 680 128 -1303 minecraft:spruce_planks
+execute in minecraft:overworld run fill 680 117 -1303 680 127 -1303 minecraft:air
+execute in minecraft:overworld run setblock 680 128 -1302 minecraft:spruce_planks
+execute in minecraft:overworld run fill 680 117 -1302 680 127 -1302 minecraft:air
+execute in minecraft:overworld run setblock 680 128 -1301 minecraft:spruce_planks
+execute in minecraft:overworld run fill 680 117 -1301 680 127 -1301 minecraft:air
+execute in minecraft:overworld run setblock 680 128 -1300 minecraft:spruce_planks
+execute in minecraft:overworld run fill 680 117 -1300 680 127 -1300 minecraft:air
+execute in minecraft:overworld run setblock 680 128 -1299 minecraft:spruce_planks
+execute in minecraft:overworld run fill 680 117 -1299 680 127 -1299 minecraft:air
+execute in minecraft:overworld run setblock 680 128 -1298 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 680 128 -1297 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 681 129 -1304 minecraft:spruce_planks
+execute in minecraft:overworld run fill 681 118 -1304 681 128 -1304 minecraft:air
+execute in minecraft:overworld run setblock 681 129 -1303 minecraft:spruce_planks
+execute in minecraft:overworld run fill 681 118 -1303 681 128 -1303 minecraft:air
+execute in minecraft:overworld run setblock 681 128 -1302 minecraft:spruce_planks
+execute in minecraft:overworld run fill 681 117 -1302 681 127 -1302 minecraft:air
+execute in minecraft:overworld run setblock 681 128 -1301 minecraft:spruce_planks
+execute in minecraft:overworld run fill 681 117 -1301 681 127 -1301 minecraft:air
+execute in minecraft:overworld run setblock 681 129 -1300 minecraft:spruce_planks
+execute in minecraft:overworld run fill 681 118 -1300 681 128 -1300 minecraft:air
+execute in minecraft:overworld run setblock 681 129 -1299 minecraft:spruce_planks
+execute in minecraft:overworld run fill 681 118 -1299 681 128 -1299 minecraft:air
+execute in minecraft:overworld run setblock 681 128 -1298 minecraft:spruce_planks
+execute in minecraft:overworld run fill 681 117 -1298 681 127 -1298 minecraft:air
+execute in minecraft:overworld run setblock 681 128 -1297 minecraft:spruce_planks
+execute in minecraft:overworld run fill 681 117 -1297 681 127 -1297 minecraft:air
+execute in minecraft:overworld run setblock 682 129 -1304 minecraft:spruce_planks
+execute in minecraft:overworld run fill 682 118 -1304 682 128 -1304 minecraft:air
+execute in minecraft:overworld run setblock 682 129 -1303 minecraft:spruce_planks
+execute in minecraft:overworld run fill 682 118 -1303 682 128 -1303 minecraft:air
+execute in minecraft:overworld run setblock 682 129 -1302 minecraft:spruce_planks
+execute in minecraft:overworld run fill 682 118 -1302 682 128 -1302 minecraft:air
+execute in minecraft:overworld run setblock 682 129 -1301 minecraft:spruce_planks
+execute in minecraft:overworld run fill 682 118 -1301 682 128 -1301 minecraft:air
+execute in minecraft:overworld run setblock 682 129 -1300 minecraft:spruce_planks
+execute in minecraft:overworld run fill 682 118 -1300 682 128 -1300 minecraft:air
+execute in minecraft:overworld run setblock 682 129 -1299 minecraft:spruce_planks
+execute in minecraft:overworld run fill 682 118 -1299 682 128 -1299 minecraft:air
+execute in minecraft:overworld run setblock 682 129 -1298 minecraft:spruce_planks
+execute in minecraft:overworld run fill 682 118 -1298 682 128 -1298 minecraft:air
+execute in minecraft:overworld run setblock 682 129 -1297 minecraft:spruce_planks
+execute in minecraft:overworld run fill 682 118 -1297 682 128 -1297 minecraft:air
+execute in minecraft:overworld run setblock 683 129 -1304 minecraft:spruce_planks
+execute in minecraft:overworld run fill 683 118 -1304 683 128 -1304 minecraft:air
+execute in minecraft:overworld run setblock 683 129 -1303 minecraft:spruce_planks
+execute in minecraft:overworld run fill 683 118 -1303 683 128 -1303 minecraft:air
+execute in minecraft:overworld run setblock 683 129 -1302 minecraft:spruce_planks
+execute in minecraft:overworld run fill 683 118 -1302 683 128 -1302 minecraft:air
+execute in minecraft:overworld run setblock 683 129 -1301 minecraft:spruce_planks
+execute in minecraft:overworld run fill 683 118 -1301 683 128 -1301 minecraft:air
+execute in minecraft:overworld run setblock 683 129 -1300 minecraft:spruce_planks
+execute in minecraft:overworld run fill 683 118 -1300 683 128 -1300 minecraft:air
+execute in minecraft:overworld run setblock 683 129 -1299 minecraft:spruce_planks
+execute in minecraft:overworld run fill 683 118 -1299 683 128 -1299 minecraft:air
+execute in minecraft:overworld run setblock 683 129 -1298 minecraft:spruce_planks
+execute in minecraft:overworld run fill 683 118 -1298 683 128 -1298 minecraft:air
+execute in minecraft:overworld run setblock 683 129 -1297 minecraft:spruce_planks
+execute in minecraft:overworld run fill 683 118 -1297 683 128 -1297 minecraft:air
+execute in minecraft:overworld run setblock 684 129 -1304 minecraft:spruce_planks
+execute in minecraft:overworld run fill 684 118 -1304 684 128 -1304 minecraft:air
+execute in minecraft:overworld run setblock 684 129 -1303 minecraft:spruce_planks
+execute in minecraft:overworld run fill 684 118 -1303 684 128 -1303 minecraft:air
+execute in minecraft:overworld run setblock 684 129 -1302 minecraft:spruce_planks
+execute in minecraft:overworld run fill 684 118 -1302 684 128 -1302 minecraft:air
+execute in minecraft:overworld run setblock 684 129 -1301 minecraft:spruce_planks
+execute in minecraft:overworld run fill 684 118 -1301 684 128 -1301 minecraft:air
+execute in minecraft:overworld run setblock 684 129 -1300 minecraft:spruce_planks
+execute in minecraft:overworld run fill 684 118 -1300 684 128 -1300 minecraft:air
+execute in minecraft:overworld run setblock 684 129 -1299 minecraft:spruce_planks
+execute in minecraft:overworld run fill 684 118 -1299 684 128 -1299 minecraft:air
+execute in minecraft:overworld run setblock 684 129 -1298 minecraft:spruce_planks
+execute in minecraft:overworld run fill 684 118 -1298 684 128 -1298 minecraft:air
+execute in minecraft:overworld run setblock 684 129 -1297 minecraft:spruce_planks
+execute in minecraft:overworld run fill 684 118 -1297 684 128 -1297 minecraft:air
+execute in minecraft:overworld run setblock 685 130 -1304 minecraft:spruce_planks
+execute in minecraft:overworld run fill 685 119 -1304 685 129 -1304 minecraft:air
+execute in minecraft:overworld run setblock 685 130 -1303 minecraft:spruce_planks
+execute in minecraft:overworld run fill 685 119 -1303 685 129 -1303 minecraft:air
+execute in minecraft:overworld run setblock 685 130 -1302 minecraft:spruce_planks
+execute in minecraft:overworld run fill 685 119 -1302 685 129 -1302 minecraft:air
+execute in minecraft:overworld run setblock 685 130 -1301 minecraft:spruce_planks
+execute in minecraft:overworld run fill 685 119 -1301 685 129 -1301 minecraft:air
+execute in minecraft:overworld run setblock 685 130 -1300 minecraft:spruce_planks
+execute in minecraft:overworld run fill 685 119 -1300 685 129 -1300 minecraft:air
+execute in minecraft:overworld run setblock 685 130 -1299 minecraft:spruce_planks
+execute in minecraft:overworld run fill 685 119 -1299 685 129 -1299 minecraft:air
+execute in minecraft:overworld run setblock 685 130 -1298 minecraft:spruce_planks
+execute in minecraft:overworld run fill 685 119 -1298 685 129 -1298 minecraft:air
+execute in minecraft:overworld run setblock 685 129 -1297 minecraft:spruce_planks
+execute in minecraft:overworld run fill 685 118 -1297 685 128 -1297 minecraft:air
+execute in minecraft:overworld run setblock 686 130 -1304 minecraft:spruce_planks
+execute in minecraft:overworld run fill 686 121 -1304 686 129 -1304 minecraft:air
+execute in minecraft:overworld run setblock 686 130 -1303 minecraft:spruce_planks
+execute in minecraft:overworld run fill 686 119 -1303 686 129 -1303 minecraft:air
+execute in minecraft:overworld run setblock 686 130 -1302 minecraft:spruce_planks
+execute in minecraft:overworld run fill 686 119 -1302 686 129 -1302 minecraft:air
+execute in minecraft:overworld run setblock 686 130 -1301 minecraft:spruce_planks
+execute in minecraft:overworld run fill 686 119 -1301 686 129 -1301 minecraft:air
+execute in minecraft:overworld run setblock 686 130 -1300 minecraft:spruce_planks
+execute in minecraft:overworld run fill 686 119 -1300 686 129 -1300 minecraft:air
+execute in minecraft:overworld run setblock 686 130 -1299 minecraft:spruce_planks
+execute in minecraft:overworld run fill 686 119 -1299 686 129 -1299 minecraft:air
+execute in minecraft:overworld run setblock 686 130 -1298 minecraft:spruce_planks
+execute in minecraft:overworld run fill 686 119 -1298 686 129 -1298 minecraft:air
+execute in minecraft:overworld run setblock 686 130 -1297 minecraft:spruce_planks
+execute in minecraft:overworld run fill 686 119 -1297 686 129 -1297 minecraft:air
+execute in minecraft:overworld run setblock 687 130 -1304 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 687 130 -1303 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 687 130 -1302 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 687 130 -1301 minecraft:spruce_planks
+execute in minecraft:overworld run fill 687 125 -1301 687 129 -1301 minecraft:air
+execute in minecraft:overworld run setblock 687 130 -1300 minecraft:spruce_planks
+execute in minecraft:overworld run fill 687 119 -1300 687 129 -1300 minecraft:air
+execute in minecraft:overworld run setblock 687 130 -1299 minecraft:spruce_planks
+execute in minecraft:overworld run fill 687 119 -1299 687 129 -1299 minecraft:air
+execute in minecraft:overworld run setblock 687 130 -1298 minecraft:spruce_planks
+execute in minecraft:overworld run fill 687 119 -1298 687 129 -1298 minecraft:air
+execute in minecraft:overworld run setblock 687 130 -1297 minecraft:spruce_planks
+execute in minecraft:overworld run fill 687 119 -1297 687 129 -1297 minecraft:air
+execute in minecraft:overworld run setblock 688 131 -1304 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 688 131 -1303 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 688 130 -1302 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 688 130 -1301 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 688 130 -1300 minecraft:spruce_planks
+execute in minecraft:overworld run fill 688 121 -1300 688 129 -1300 minecraft:air
+execute in minecraft:overworld run setblock 688 130 -1299 minecraft:spruce_planks
+execute in minecraft:overworld run fill 688 125 -1299 688 129 -1299 minecraft:air
+execute in minecraft:overworld run setblock 688 130 -1298 minecraft:spruce_planks
+execute in minecraft:overworld run fill 688 119 -1298 688 129 -1298 minecraft:air
+execute in minecraft:overworld run setblock 688 130 -1297 minecraft:spruce_planks
+execute in minecraft:overworld run fill 688 119 -1297 688 129 -1297 minecraft:air
+execute in minecraft:overworld run setblock 689 131 -1304 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 689 131 -1303 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 689 131 -1302 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 689 131 -1301 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 689 131 -1300 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 689 131 -1299 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 689 131 -1298 minecraft:spruce_planks
+execute in minecraft:overworld run fill 689 122 -1298 689 130 -1298 minecraft:air
+execute in minecraft:overworld run setblock 689 130 -1297 minecraft:spruce_planks
+execute in minecraft:overworld run fill 689 119 -1297 689 129 -1297 minecraft:air
+execute in minecraft:overworld run setblock 690 131 -1304 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 690 131 -1303 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 690 131 -1302 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 690 131 -1301 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 690 131 -1300 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 690 131 -1299 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 690 131 -1298 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 690 131 -1297 minecraft:spruce_planks
+execute in minecraft:overworld run fill 690 122 -1297 690 130 -1297 minecraft:air
+execute in minecraft:overworld run fill 679 128 -1305 679 129 -1305 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 679 130 -1305 minecraft:spruce_fence
+execute in minecraft:overworld run fill 679 111 -1305 679 127 -1305 minecraft:spruce_log
+execute in minecraft:overworld run fill 679 128 -1296 679 129 -1296 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 679 130 -1296 minecraft:spruce_fence
+execute in minecraft:overworld run fill 679 117 -1296 679 127 -1296 minecraft:spruce_log
+execute in minecraft:overworld run fill 680 128 -1305 680 129 -1305 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 680 130 -1305 minecraft:spruce_fence
+execute in minecraft:overworld run fill 680 128 -1296 680 129 -1296 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 680 130 -1296 minecraft:spruce_fence
+execute in minecraft:overworld run fill 681 129 -1305 681 130 -1305 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 681 131 -1305 minecraft:spruce_fence
+execute in minecraft:overworld run fill 681 128 -1296 681 129 -1296 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 681 130 -1296 minecraft:spruce_fence
+execute in minecraft:overworld run fill 682 129 -1305 682 130 -1305 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 682 131 -1305 minecraft:spruce_fence
+execute in minecraft:overworld run fill 682 129 -1296 682 130 -1296 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 682 131 -1296 minecraft:spruce_fence
+execute in minecraft:overworld run fill 683 129 -1305 683 130 -1305 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 683 131 -1305 minecraft:spruce_fence
+execute in minecraft:overworld run fill 683 129 -1296 683 130 -1296 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 683 131 -1296 minecraft:spruce_fence
+execute in minecraft:overworld run fill 684 129 -1305 684 130 -1305 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 684 131 -1305 minecraft:spruce_fence
+execute in minecraft:overworld run fill 684 102 -1305 684 128 -1305 minecraft:spruce_log
+execute in minecraft:overworld run fill 684 129 -1296 684 130 -1296 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 684 131 -1296 minecraft:spruce_fence
+execute in minecraft:overworld run fill 684 107 -1296 684 128 -1296 minecraft:spruce_log
+execute in minecraft:overworld run fill 685 130 -1305 685 131 -1305 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 685 132 -1305 minecraft:spruce_fence
+execute in minecraft:overworld run fill 685 129 -1296 685 130 -1296 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 685 131 -1296 minecraft:spruce_fence
+execute in minecraft:overworld run fill 686 130 -1305 686 131 -1305 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 686 132 -1305 minecraft:spruce_fence
+execute in minecraft:overworld run fill 686 130 -1296 686 131 -1296 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 686 132 -1296 minecraft:spruce_fence
+execute in minecraft:overworld run fill 687 130 -1305 687 131 -1305 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 687 132 -1305 minecraft:spruce_fence
+execute in minecraft:overworld run fill 687 130 -1296 687 131 -1296 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 687 132 -1296 minecraft:spruce_fence
+execute in minecraft:overworld run fill 688 131 -1305 688 132 -1305 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 688 133 -1305 minecraft:spruce_fence
+execute in minecraft:overworld run fill 688 130 -1296 688 131 -1296 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 688 132 -1296 minecraft:spruce_fence
+execute in minecraft:overworld run fill 689 131 -1305 689 132 -1305 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 689 133 -1305 minecraft:spruce_fence
+execute in minecraft:overworld run fill 689 128 -1305 689 130 -1305 minecraft:spruce_log
+execute in minecraft:overworld run fill 689 130 -1296 689 131 -1296 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 689 132 -1296 minecraft:spruce_fence
+execute in minecraft:overworld run fill 689 101 -1296 689 129 -1296 minecraft:spruce_log
+execute in minecraft:overworld run fill 690 131 -1305 690 132 -1305 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 690 133 -1305 minecraft:spruce_fence
+execute in minecraft:overworld run fill 690 128 -1305 690 130 -1305 minecraft:spruce_log
+execute in minecraft:overworld run fill 690 131 -1296 690 132 -1296 minecraft:spruce_planks
+execute in minecraft:overworld run setblock 690 133 -1296 minecraft:spruce_fence
+execute in minecraft:overworld run fill 690 126 -1296 690 130 -1296 minecraft:spruce_log

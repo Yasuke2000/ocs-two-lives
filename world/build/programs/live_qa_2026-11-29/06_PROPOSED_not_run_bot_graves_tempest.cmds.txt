@@ -1,0 +1,7 @@
+execute in minecraft:overworld run setblock 99 70 100 minecraft:air
+execute in minecraft:overworld run setblock 100 70 101 minecraft:air
+execute in minecraft:overworld run setblock 100 70 100 minecraft:air
+execute in minecraft:overworld run setblock 102 70 100 minecraft:air
+execute in minecraft:overworld run setblock 300 72 100 minecraft:air
+execute in minecraft:overworld run kill @e[type=minecraft:item,x=94,y=66,z=95,dx=13,dy=10,dz=12]
+execute in minecraft:overworld run kill @e[type=minecraft:item,x=295,y=68,z=95,dx=10,dy=10,dz=10]

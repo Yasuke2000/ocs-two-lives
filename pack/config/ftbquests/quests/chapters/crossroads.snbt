@@ -113,7 +113,7 @@
 					dimension: "minecraft:overworld"
 					id: "41C475618C602386"
 					ignore_dimension: false
-					position: [I; 14, -64, -47]
+					position: [I; -15, -64, -44]
 					size: [I; 17, 384, 17]
 					type: "location"
 				}
@@ -271,7 +271,7 @@
 					dimension: "minecraft:overworld"
 					id: "1941063E33D88146"
 					ignore_dimension: false
-					position: [I; 16, -64, -36]
+					position: [I; -27, -64, -29]
 					size: [I; 13, 384, 13]
 					type: "location"
 				}

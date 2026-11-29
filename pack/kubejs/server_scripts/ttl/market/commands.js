@@ -32,9 +32,18 @@ ServerEvents.commandRegistry(event => {
   var playerArg = () => Commands.argument('target', Arguments.PLAYER.create(event))
   var strArg = name => Commands.argument(name, Arguments.STRING.create(event))
 
+  // The shopkeepers' "Browse wares" button runs this with its output suppressed (Easy NPC): a refusal must still reach the
+  // player (TtlCmd.refuse).
   var open = ctx => {
     var p = ctx.source.getPlayerOrException()
-    TtlShop.open(server(ctx), p, str(ctx, 'shop'))
+    try {
+      TtlShop.open(server(ctx), p, str(ctx, 'shop'))
+    } catch (e) {
+      if (typeof e !== 'string') throw e
+      console.info(`[ttl] shop: command refused: ${e}`)
+      TtlCmd.refuse(ctx, e)
+      return 0
+    }
     return 1
   }
 

@@ -1,0 +1,1330 @@
+execute in minecraft:overworld run clone 777 145 -1340 777 145 -1340 777 141 -1340 replace force
+execute in minecraft:overworld run fill 777 142 -1340 777 146 -1340 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1340 778 145 -1340 778 141 -1340 replace force
+execute in minecraft:overworld run fill 778 142 -1340 778 146 -1340 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1340 779 145 -1340 779 141 -1340 replace force
+execute in minecraft:overworld run fill 779 142 -1340 779 146 -1340 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1340 780 145 -1340 780 141 -1340 replace force
+execute in minecraft:overworld run fill 780 142 -1340 780 146 -1340 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1340 781 145 -1340 781 141 -1340 replace force
+execute in minecraft:overworld run fill 781 142 -1340 781 146 -1340 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1340 782 145 -1340 782 141 -1340 replace force
+execute in minecraft:overworld run fill 782 142 -1340 782 146 -1340 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1339 776 145 -1339 776 141 -1339 replace force
+execute in minecraft:overworld run fill 776 142 -1339 776 146 -1339 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1339 777 145 -1339 777 141 -1339 replace force
+execute in minecraft:overworld run fill 777 142 -1339 777 146 -1339 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1339 778 145 -1339 778 141 -1339 replace force
+execute in minecraft:overworld run fill 778 142 -1339 778 146 -1339 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1339 779 145 -1339 779 141 -1339 replace force
+execute in minecraft:overworld run fill 779 142 -1339 779 146 -1339 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1339 780 145 -1339 780 141 -1339 replace force
+execute in minecraft:overworld run fill 780 142 -1339 780 146 -1339 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1339 781 145 -1339 781 141 -1339 replace force
+execute in minecraft:overworld run fill 781 142 -1339 781 146 -1339 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1339 782 145 -1339 782 141 -1339 replace force
+execute in minecraft:overworld run fill 782 142 -1339 782 146 -1339 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1339 783 145 -1339 783 141 -1339 replace force
+execute in minecraft:overworld run fill 783 142 -1339 783 146 -1339 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1338 776 145 -1338 776 141 -1338 replace force
+execute in minecraft:overworld run fill 776 142 -1338 776 146 -1338 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1338 777 145 -1338 777 141 -1338 replace force
+execute in minecraft:overworld run fill 777 142 -1338 777 146 -1338 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1338 778 145 -1338 778 141 -1338 replace force
+execute in minecraft:overworld run fill 778 142 -1338 778 146 -1338 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1338 779 145 -1338 779 141 -1338 replace force
+execute in minecraft:overworld run fill 779 142 -1338 779 146 -1338 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1338 780 145 -1338 780 141 -1338 replace force
+execute in minecraft:overworld run fill 780 142 -1338 780 146 -1338 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1338 781 145 -1338 781 141 -1338 replace force
+execute in minecraft:overworld run fill 781 142 -1338 781 146 -1338 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1338 782 145 -1338 782 141 -1338 replace force
+execute in minecraft:overworld run fill 782 142 -1338 782 146 -1338 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1338 783 145 -1338 783 141 -1338 replace force
+execute in minecraft:overworld run fill 783 142 -1338 783 146 -1338 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1337 776 145 -1337 776 141 -1337 replace force
+execute in minecraft:overworld run fill 776 142 -1337 776 146 -1337 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1337 777 145 -1337 777 141 -1337 replace force
+execute in minecraft:overworld run fill 777 142 -1337 777 146 -1337 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1337 778 145 -1337 778 141 -1337 replace force
+execute in minecraft:overworld run fill 778 142 -1337 778 146 -1337 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1337 779 145 -1337 779 141 -1337 replace force
+execute in minecraft:overworld run fill 779 142 -1337 779 146 -1337 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1337 780 145 -1337 780 141 -1337 replace force
+execute in minecraft:overworld run fill 780 142 -1337 780 146 -1337 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1337 781 145 -1337 781 141 -1337 replace force
+execute in minecraft:overworld run fill 781 142 -1337 781 146 -1337 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1337 782 145 -1337 782 141 -1337 replace force
+execute in minecraft:overworld run fill 782 142 -1337 782 146 -1337 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1337 783 145 -1337 783 141 -1337 replace force
+execute in minecraft:overworld run fill 783 142 -1337 783 146 -1337 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1336 776 145 -1336 776 141 -1336 replace force
+execute in minecraft:overworld run fill 776 142 -1336 776 146 -1336 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1336 777 145 -1336 777 141 -1336 replace force
+execute in minecraft:overworld run fill 777 142 -1336 777 146 -1336 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1336 778 145 -1336 778 141 -1336 replace force
+execute in minecraft:overworld run fill 778 142 -1336 778 146 -1336 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1336 779 145 -1336 779 141 -1336 replace force
+execute in minecraft:overworld run fill 779 142 -1336 779 146 -1336 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1336 780 145 -1336 780 141 -1336 replace force
+execute in minecraft:overworld run fill 780 142 -1336 780 146 -1336 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1336 781 145 -1336 781 141 -1336 replace force
+execute in minecraft:overworld run fill 781 142 -1336 781 146 -1336 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1336 782 145 -1336 782 141 -1336 replace force
+execute in minecraft:overworld run fill 782 142 -1336 782 146 -1336 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1336 783 145 -1336 783 141 -1336 replace force
+execute in minecraft:overworld run fill 783 142 -1336 783 146 -1336 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1335 776 145 -1335 776 141 -1335 replace force
+execute in minecraft:overworld run fill 776 142 -1335 776 146 -1335 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1335 777 145 -1335 777 141 -1335 replace force
+execute in minecraft:overworld run fill 777 142 -1335 777 146 -1335 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1335 778 145 -1335 778 141 -1335 replace force
+execute in minecraft:overworld run fill 778 142 -1335 778 146 -1335 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1335 779 145 -1335 779 141 -1335 replace force
+execute in minecraft:overworld run fill 779 142 -1335 779 146 -1335 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1335 780 145 -1335 780 141 -1335 replace force
+execute in minecraft:overworld run fill 780 142 -1335 780 146 -1335 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1335 781 145 -1335 781 141 -1335 replace force
+execute in minecraft:overworld run fill 781 142 -1335 781 146 -1335 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1335 782 145 -1335 782 141 -1335 replace force
+execute in minecraft:overworld run fill 782 142 -1335 782 146 -1335 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1335 783 145 -1335 783 141 -1335 replace force
+execute in minecraft:overworld run fill 783 142 -1335 783 146 -1335 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1334 776 145 -1334 776 141 -1334 replace force
+execute in minecraft:overworld run fill 776 142 -1334 776 146 -1334 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1334 777 145 -1334 777 141 -1334 replace force
+execute in minecraft:overworld run fill 777 142 -1334 777 146 -1334 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1334 778 145 -1334 778 141 -1334 replace force
+execute in minecraft:overworld run fill 778 142 -1334 778 146 -1334 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1334 779 145 -1334 779 141 -1334 replace force
+execute in minecraft:overworld run fill 779 142 -1334 779 146 -1334 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1334 780 145 -1334 780 141 -1334 replace force
+execute in minecraft:overworld run fill 780 142 -1334 780 146 -1334 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1334 781 145 -1334 781 141 -1334 replace force
+execute in minecraft:overworld run fill 781 142 -1334 781 146 -1334 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1334 782 145 -1334 782 141 -1334 replace force
+execute in minecraft:overworld run fill 782 142 -1334 782 146 -1334 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1334 783 145 -1334 783 141 -1334 replace force
+execute in minecraft:overworld run fill 783 142 -1334 783 146 -1334 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1333 776 145 -1333 776 141 -1333 replace force
+execute in minecraft:overworld run fill 776 142 -1333 776 146 -1333 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1333 777 145 -1333 777 141 -1333 replace force
+execute in minecraft:overworld run fill 777 142 -1333 777 146 -1333 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1333 778 145 -1333 778 141 -1333 replace force
+execute in minecraft:overworld run fill 778 142 -1333 778 146 -1333 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1333 779 145 -1333 779 141 -1333 replace force
+execute in minecraft:overworld run fill 779 142 -1333 779 146 -1333 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1333 780 145 -1333 780 141 -1333 replace force
+execute in minecraft:overworld run fill 780 142 -1333 780 146 -1333 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1333 781 145 -1333 781 141 -1333 replace force
+execute in minecraft:overworld run fill 781 142 -1333 781 146 -1333 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1333 782 145 -1333 782 141 -1333 replace force
+execute in minecraft:overworld run fill 782 142 -1333 782 146 -1333 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1333 783 145 -1333 783 141 -1333 replace force
+execute in minecraft:overworld run fill 783 142 -1333 783 146 -1333 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1332 776 145 -1332 776 141 -1332 replace force
+execute in minecraft:overworld run fill 776 142 -1332 776 146 -1332 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1332 777 145 -1332 777 141 -1332 replace force
+execute in minecraft:overworld run fill 777 142 -1332 777 146 -1332 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1332 778 145 -1332 778 141 -1332 replace force
+execute in minecraft:overworld run fill 778 142 -1332 778 146 -1332 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1332 779 145 -1332 779 141 -1332 replace force
+execute in minecraft:overworld run fill 779 142 -1332 779 146 -1332 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1332 780 145 -1332 780 141 -1332 replace force
+execute in minecraft:overworld run fill 780 142 -1332 780 146 -1332 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1332 781 145 -1332 781 141 -1332 replace force
+execute in minecraft:overworld run fill 781 142 -1332 781 146 -1332 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1332 782 145 -1332 782 141 -1332 replace force
+execute in minecraft:overworld run fill 782 142 -1332 782 146 -1332 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1332 783 145 -1332 783 141 -1332 replace force
+execute in minecraft:overworld run fill 783 142 -1332 783 146 -1332 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1331 776 145 -1331 776 141 -1331 replace force
+execute in minecraft:overworld run fill 776 142 -1331 776 146 -1331 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1331 777 145 -1331 777 141 -1331 replace force
+execute in minecraft:overworld run fill 777 142 -1331 777 146 -1331 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1331 778 145 -1331 778 141 -1331 replace force
+execute in minecraft:overworld run fill 778 142 -1331 778 146 -1331 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1331 779 145 -1331 779 141 -1331 replace force
+execute in minecraft:overworld run fill 779 142 -1331 779 146 -1331 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1331 780 145 -1331 780 141 -1331 replace force
+execute in minecraft:overworld run fill 780 142 -1331 780 146 -1331 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1331 781 145 -1331 781 141 -1331 replace force
+execute in minecraft:overworld run fill 781 142 -1331 781 146 -1331 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1331 782 145 -1331 782 141 -1331 replace force
+execute in minecraft:overworld run fill 782 142 -1331 782 146 -1331 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1331 783 145 -1331 783 141 -1331 replace force
+execute in minecraft:overworld run fill 783 142 -1331 783 146 -1331 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1330 776 145 -1330 776 141 -1330 replace force
+execute in minecraft:overworld run fill 776 142 -1330 776 146 -1330 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1330 777 145 -1330 777 141 -1330 replace force
+execute in minecraft:overworld run fill 777 142 -1330 777 146 -1330 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1330 778 145 -1330 778 141 -1330 replace force
+execute in minecraft:overworld run fill 778 142 -1330 778 146 -1330 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1330 779 145 -1330 779 141 -1330 replace force
+execute in minecraft:overworld run fill 779 142 -1330 779 146 -1330 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1330 780 145 -1330 780 141 -1330 replace force
+execute in minecraft:overworld run fill 780 142 -1330 780 146 -1330 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1330 781 145 -1330 781 141 -1330 replace force
+execute in minecraft:overworld run fill 781 142 -1330 781 146 -1330 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1330 782 145 -1330 782 141 -1330 replace force
+execute in minecraft:overworld run fill 782 142 -1330 782 146 -1330 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1330 783 145 -1330 783 141 -1330 replace force
+execute in minecraft:overworld run fill 783 142 -1330 783 146 -1330 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1329 776 145 -1329 776 141 -1329 replace force
+execute in minecraft:overworld run fill 776 142 -1329 776 146 -1329 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1329 777 145 -1329 777 141 -1329 replace force
+execute in minecraft:overworld run fill 777 142 -1329 777 146 -1329 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1329 778 145 -1329 778 141 -1329 replace force
+execute in minecraft:overworld run fill 778 142 -1329 778 146 -1329 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1329 779 145 -1329 779 141 -1329 replace force
+execute in minecraft:overworld run fill 779 142 -1329 779 146 -1329 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1329 780 145 -1329 780 141 -1329 replace force
+execute in minecraft:overworld run fill 780 142 -1329 780 146 -1329 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1329 781 145 -1329 781 141 -1329 replace force
+execute in minecraft:overworld run fill 781 142 -1329 781 146 -1329 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1329 782 145 -1329 782 141 -1329 replace force
+execute in minecraft:overworld run fill 782 142 -1329 782 146 -1329 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1329 783 145 -1329 783 141 -1329 replace force
+execute in minecraft:overworld run fill 783 142 -1329 783 146 -1329 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1328 776 145 -1328 776 141 -1328 replace force
+execute in minecraft:overworld run fill 776 142 -1328 776 146 -1328 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1328 777 145 -1328 777 141 -1328 replace force
+execute in minecraft:overworld run fill 777 142 -1328 777 146 -1328 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1328 778 145 -1328 778 141 -1328 replace force
+execute in minecraft:overworld run fill 778 142 -1328 778 146 -1328 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1328 779 145 -1328 779 141 -1328 replace force
+execute in minecraft:overworld run fill 779 142 -1328 779 146 -1328 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1328 780 145 -1328 780 141 -1328 replace force
+execute in minecraft:overworld run fill 780 142 -1328 780 146 -1328 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1328 781 145 -1328 781 141 -1328 replace force
+execute in minecraft:overworld run fill 781 142 -1328 781 146 -1328 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1328 782 145 -1328 782 141 -1328 replace force
+execute in minecraft:overworld run fill 782 142 -1328 782 146 -1328 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1328 783 145 -1328 783 141 -1328 replace force
+execute in minecraft:overworld run fill 783 142 -1328 783 146 -1328 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1327 776 145 -1327 776 141 -1327 replace force
+execute in minecraft:overworld run fill 776 142 -1327 776 146 -1327 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1327 777 145 -1327 777 141 -1327 replace force
+execute in minecraft:overworld run fill 777 142 -1327 777 146 -1327 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1327 778 145 -1327 778 141 -1327 replace force
+execute in minecraft:overworld run fill 778 142 -1327 778 146 -1327 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1327 779 145 -1327 779 141 -1327 replace force
+execute in minecraft:overworld run fill 779 142 -1327 779 146 -1327 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1327 780 145 -1327 780 141 -1327 replace force
+execute in minecraft:overworld run fill 780 142 -1327 780 146 -1327 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1327 781 145 -1327 781 141 -1327 replace force
+execute in minecraft:overworld run fill 781 142 -1327 781 146 -1327 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1327 782 145 -1327 782 141 -1327 replace force
+execute in minecraft:overworld run fill 782 142 -1327 782 146 -1327 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1327 783 145 -1327 783 141 -1327 replace force
+execute in minecraft:overworld run fill 783 142 -1327 783 146 -1327 minecraft:air
+execute in minecraft:overworld run fill 783 137 -1327 783 139 -1327 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 783 137 -1327 783 139 -1327 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 776 145 -1326 776 145 -1326 776 141 -1326 replace force
+execute in minecraft:overworld run fill 776 142 -1326 776 146 -1326 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1326 777 145 -1326 777 141 -1326 replace force
+execute in minecraft:overworld run fill 777 142 -1326 777 146 -1326 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1326 778 145 -1326 778 141 -1326 replace force
+execute in minecraft:overworld run fill 778 142 -1326 778 146 -1326 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1326 779 145 -1326 779 141 -1326 replace force
+execute in minecraft:overworld run fill 779 142 -1326 779 146 -1326 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1326 780 145 -1326 780 141 -1326 replace force
+execute in minecraft:overworld run fill 780 142 -1326 780 146 -1326 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1326 781 145 -1326 781 141 -1326 replace force
+execute in minecraft:overworld run fill 781 142 -1326 781 146 -1326 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1326 782 145 -1326 782 141 -1326 replace force
+execute in minecraft:overworld run fill 782 142 -1326 782 146 -1326 minecraft:air
+execute in minecraft:overworld run fill 782 137 -1326 782 139 -1326 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 782 137 -1326 782 139 -1326 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 783 145 -1326 783 145 -1326 783 141 -1326 replace force
+execute in minecraft:overworld run fill 783 142 -1326 783 146 -1326 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1325 776 145 -1325 776 140 -1325 replace force
+execute in minecraft:overworld run fill 776 141 -1325 776 146 -1325 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1325 777 145 -1325 777 140 -1325 replace force
+execute in minecraft:overworld run fill 777 141 -1325 777 146 -1325 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1325 778 145 -1325 778 140 -1325 replace force
+execute in minecraft:overworld run fill 778 141 -1325 778 146 -1325 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1325 779 145 -1325 779 140 -1325 replace force
+execute in minecraft:overworld run fill 779 141 -1325 779 146 -1325 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1325 780 145 -1325 780 140 -1325 replace force
+execute in minecraft:overworld run fill 780 141 -1325 780 146 -1325 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1325 781 145 -1325 781 140 -1325 replace force
+execute in minecraft:overworld run fill 781 141 -1325 781 146 -1325 minecraft:air
+execute in minecraft:overworld run fill 781 138 -1325 781 138 -1325 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 781 138 -1325 781 138 -1325 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 782 145 -1325 782 145 -1325 782 140 -1325 replace force
+execute in minecraft:overworld run fill 782 141 -1325 782 146 -1325 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1325 783 145 -1325 783 140 -1325 replace force
+execute in minecraft:overworld run fill 783 141 -1325 783 146 -1325 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1324 776 145 -1324 776 140 -1324 replace force
+execute in minecraft:overworld run fill 776 141 -1324 776 146 -1324 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1324 777 145 -1324 777 140 -1324 replace force
+execute in minecraft:overworld run fill 777 141 -1324 777 146 -1324 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1324 778 145 -1324 778 140 -1324 replace force
+execute in minecraft:overworld run fill 778 141 -1324 778 146 -1324 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1324 779 145 -1324 779 140 -1324 replace force
+execute in minecraft:overworld run fill 779 141 -1324 779 146 -1324 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1324 780 145 -1324 780 140 -1324 replace force
+execute in minecraft:overworld run fill 780 141 -1324 780 146 -1324 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1324 781 145 -1324 781 140 -1324 replace force
+execute in minecraft:overworld run fill 781 141 -1324 781 146 -1324 minecraft:air
+execute in minecraft:overworld run fill 781 137 -1324 781 139 -1324 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 781 137 -1324 781 139 -1324 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 782 145 -1324 782 145 -1324 782 140 -1324 replace force
+execute in minecraft:overworld run fill 782 141 -1324 782 146 -1324 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1324 783 145 -1324 783 140 -1324 replace force
+execute in minecraft:overworld run fill 783 141 -1324 783 146 -1324 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1323 776 145 -1323 776 140 -1323 replace force
+execute in minecraft:overworld run fill 776 141 -1323 776 146 -1323 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1323 777 145 -1323 777 140 -1323 replace force
+execute in minecraft:overworld run fill 777 141 -1323 777 146 -1323 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1323 778 145 -1323 778 140 -1323 replace force
+execute in minecraft:overworld run fill 778 141 -1323 778 146 -1323 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1323 779 145 -1323 779 140 -1323 replace force
+execute in minecraft:overworld run fill 779 141 -1323 779 146 -1323 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1323 780 145 -1323 780 140 -1323 replace force
+execute in minecraft:overworld run fill 780 141 -1323 780 146 -1323 minecraft:air
+execute in minecraft:overworld run fill 780 138 -1323 780 138 -1323 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 780 138 -1323 780 138 -1323 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 781 145 -1323 781 145 -1323 781 140 -1323 replace force
+execute in minecraft:overworld run fill 781 141 -1323 781 146 -1323 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1323 782 145 -1323 782 140 -1323 replace force
+execute in minecraft:overworld run fill 782 141 -1323 782 146 -1323 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1323 783 145 -1323 783 140 -1323 replace force
+execute in minecraft:overworld run fill 783 141 -1323 783 146 -1323 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1322 776 145 -1322 776 140 -1322 replace force
+execute in minecraft:overworld run fill 776 141 -1322 776 146 -1322 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1322 777 145 -1322 777 140 -1322 replace force
+execute in minecraft:overworld run fill 777 141 -1322 777 146 -1322 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1322 778 145 -1322 778 140 -1322 replace force
+execute in minecraft:overworld run fill 778 141 -1322 778 146 -1322 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1322 779 145 -1322 779 140 -1322 replace force
+execute in minecraft:overworld run fill 779 141 -1322 779 146 -1322 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1322 780 145 -1322 780 140 -1322 replace force
+execute in minecraft:overworld run fill 780 141 -1322 780 146 -1322 minecraft:air
+execute in minecraft:overworld run fill 780 138 -1322 780 139 -1322 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 780 138 -1322 780 139 -1322 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 781 145 -1322 781 145 -1322 781 140 -1322 replace force
+execute in minecraft:overworld run fill 781 141 -1322 781 146 -1322 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1322 782 145 -1322 782 140 -1322 replace force
+execute in minecraft:overworld run fill 782 141 -1322 782 146 -1322 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1322 783 145 -1322 783 140 -1322 replace force
+execute in minecraft:overworld run fill 783 141 -1322 783 146 -1322 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1321 776 145 -1321 776 140 -1321 replace force
+execute in minecraft:overworld run fill 776 141 -1321 776 146 -1321 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1321 777 145 -1321 777 140 -1321 replace force
+execute in minecraft:overworld run fill 777 141 -1321 777 146 -1321 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1321 778 145 -1321 778 140 -1321 replace force
+execute in minecraft:overworld run fill 778 141 -1321 778 146 -1321 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1321 779 145 -1321 779 140 -1321 replace force
+execute in minecraft:overworld run fill 779 141 -1321 779 146 -1321 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1321 780 145 -1321 780 140 -1321 replace force
+execute in minecraft:overworld run fill 780 141 -1321 780 146 -1321 minecraft:air
+execute in minecraft:overworld run fill 780 137 -1321 780 139 -1321 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 780 137 -1321 780 139 -1321 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 781 145 -1321 781 145 -1321 781 140 -1321 replace force
+execute in minecraft:overworld run fill 781 141 -1321 781 146 -1321 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1321 782 145 -1321 782 140 -1321 replace force
+execute in minecraft:overworld run fill 782 141 -1321 782 146 -1321 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1321 783 145 -1321 783 140 -1321 replace force
+execute in minecraft:overworld run fill 783 141 -1321 783 146 -1321 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1320 776 145 -1320 776 140 -1320 replace force
+execute in minecraft:overworld run fill 776 141 -1320 776 146 -1320 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1320 777 145 -1320 777 140 -1320 replace force
+execute in minecraft:overworld run fill 777 141 -1320 777 146 -1320 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1320 778 145 -1320 778 140 -1320 replace force
+execute in minecraft:overworld run fill 778 141 -1320 778 146 -1320 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1320 779 145 -1320 779 140 -1320 replace force
+execute in minecraft:overworld run fill 779 141 -1320 779 146 -1320 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1320 780 145 -1320 780 140 -1320 replace force
+execute in minecraft:overworld run fill 780 141 -1320 780 146 -1320 minecraft:air
+execute in minecraft:overworld run fill 780 137 -1320 780 139 -1320 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 780 137 -1320 780 139 -1320 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 781 145 -1320 781 145 -1320 781 140 -1320 replace force
+execute in minecraft:overworld run fill 781 141 -1320 781 146 -1320 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1320 782 145 -1320 782 140 -1320 replace force
+execute in minecraft:overworld run fill 782 141 -1320 782 146 -1320 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1320 783 145 -1320 783 140 -1320 replace force
+execute in minecraft:overworld run fill 783 141 -1320 783 146 -1320 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1319 776 145 -1319 776 140 -1319 replace force
+execute in minecraft:overworld run fill 776 141 -1319 776 146 -1319 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1319 777 145 -1319 777 140 -1319 replace force
+execute in minecraft:overworld run fill 777 141 -1319 777 146 -1319 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1319 778 145 -1319 778 140 -1319 replace force
+execute in minecraft:overworld run fill 778 141 -1319 778 146 -1319 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1319 779 145 -1319 779 140 -1319 replace force
+execute in minecraft:overworld run fill 779 141 -1319 779 146 -1319 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1319 780 145 -1319 780 140 -1319 replace force
+execute in minecraft:overworld run fill 780 141 -1319 780 146 -1319 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1319 781 145 -1319 781 140 -1319 replace force
+execute in minecraft:overworld run fill 781 141 -1319 781 146 -1319 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1319 782 145 -1319 782 140 -1319 replace force
+execute in minecraft:overworld run fill 782 141 -1319 782 146 -1319 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1319 783 145 -1319 783 140 -1319 replace force
+execute in minecraft:overworld run fill 783 141 -1319 783 146 -1319 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1318 776 145 -1318 776 140 -1318 replace force
+execute in minecraft:overworld run fill 776 141 -1318 776 146 -1318 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1318 777 145 -1318 777 140 -1318 replace force
+execute in minecraft:overworld run fill 777 141 -1318 777 146 -1318 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1318 778 145 -1318 778 140 -1318 replace force
+execute in minecraft:overworld run fill 778 141 -1318 778 146 -1318 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1318 779 145 -1318 779 140 -1318 replace force
+execute in minecraft:overworld run fill 779 141 -1318 779 146 -1318 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1318 780 145 -1318 780 140 -1318 replace force
+execute in minecraft:overworld run fill 780 141 -1318 780 146 -1318 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1318 781 145 -1318 781 140 -1318 replace force
+execute in minecraft:overworld run fill 781 141 -1318 781 146 -1318 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1318 782 145 -1318 782 140 -1318 replace force
+execute in minecraft:overworld run fill 782 141 -1318 782 146 -1318 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1318 783 145 -1318 783 140 -1318 replace force
+execute in minecraft:overworld run fill 783 141 -1318 783 146 -1318 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1317 776 145 -1317 776 139 -1317 replace force
+execute in minecraft:overworld run fill 776 140 -1317 776 146 -1317 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1317 777 145 -1317 777 139 -1317 replace force
+execute in minecraft:overworld run fill 777 140 -1317 777 146 -1317 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1317 778 145 -1317 778 139 -1317 replace force
+execute in minecraft:overworld run fill 778 140 -1317 778 146 -1317 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1317 779 145 -1317 779 139 -1317 replace force
+execute in minecraft:overworld run fill 779 140 -1317 779 146 -1317 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1317 780 145 -1317 780 139 -1317 replace force
+execute in minecraft:overworld run fill 780 140 -1317 780 146 -1317 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1317 781 145 -1317 781 139 -1317 replace force
+execute in minecraft:overworld run fill 781 140 -1317 781 146 -1317 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1317 782 145 -1317 782 139 -1317 replace force
+execute in minecraft:overworld run fill 782 140 -1317 782 146 -1317 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1317 783 145 -1317 783 139 -1317 replace force
+execute in minecraft:overworld run fill 783 140 -1317 783 146 -1317 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1316 776 145 -1316 776 139 -1316 replace force
+execute in minecraft:overworld run fill 776 140 -1316 776 146 -1316 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1316 777 145 -1316 777 139 -1316 replace force
+execute in minecraft:overworld run fill 777 140 -1316 777 146 -1316 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1316 778 145 -1316 778 139 -1316 replace force
+execute in minecraft:overworld run fill 778 140 -1316 778 146 -1316 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1316 779 145 -1316 779 139 -1316 replace force
+execute in minecraft:overworld run fill 779 140 -1316 779 146 -1316 minecraft:air
+execute in minecraft:overworld run fill 779 138 -1316 779 138 -1316 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 779 138 -1316 779 138 -1316 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 780 145 -1316 780 145 -1316 780 139 -1316 replace force
+execute in minecraft:overworld run fill 780 140 -1316 780 146 -1316 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1316 781 145 -1316 781 139 -1316 replace force
+execute in minecraft:overworld run fill 781 140 -1316 781 146 -1316 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1316 782 145 -1316 782 139 -1316 replace force
+execute in minecraft:overworld run fill 782 140 -1316 782 146 -1316 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1316 783 145 -1316 783 139 -1316 replace force
+execute in minecraft:overworld run fill 783 140 -1316 783 146 -1316 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1315 776 145 -1315 776 139 -1315 replace force
+execute in minecraft:overworld run fill 776 140 -1315 776 146 -1315 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1315 777 145 -1315 777 139 -1315 replace force
+execute in minecraft:overworld run fill 777 140 -1315 777 146 -1315 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1315 778 145 -1315 778 139 -1315 replace force
+execute in minecraft:overworld run fill 778 140 -1315 778 146 -1315 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1315 779 145 -1315 779 139 -1315 replace force
+execute in minecraft:overworld run fill 779 140 -1315 779 146 -1315 minecraft:air
+execute in minecraft:overworld run fill 779 137 -1315 779 138 -1315 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 779 137 -1315 779 138 -1315 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 780 145 -1315 780 145 -1315 780 139 -1315 replace force
+execute in minecraft:overworld run fill 780 140 -1315 780 146 -1315 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1315 781 145 -1315 781 139 -1315 replace force
+execute in minecraft:overworld run fill 781 140 -1315 781 146 -1315 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1315 782 145 -1315 782 139 -1315 replace force
+execute in minecraft:overworld run fill 782 140 -1315 782 146 -1315 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1315 783 145 -1315 783 139 -1315 replace force
+execute in minecraft:overworld run fill 783 140 -1315 783 146 -1315 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1314 776 145 -1314 776 139 -1314 replace force
+execute in minecraft:overworld run fill 776 140 -1314 776 146 -1314 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1314 777 145 -1314 777 139 -1314 replace force
+execute in minecraft:overworld run fill 777 140 -1314 777 146 -1314 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1314 778 145 -1314 778 139 -1314 replace force
+execute in minecraft:overworld run fill 778 140 -1314 778 146 -1314 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1314 779 145 -1314 779 139 -1314 replace force
+execute in minecraft:overworld run fill 779 140 -1314 779 146 -1314 minecraft:air
+execute in minecraft:overworld run fill 779 137 -1314 779 138 -1314 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 779 137 -1314 779 138 -1314 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 780 145 -1314 780 145 -1314 780 139 -1314 replace force
+execute in minecraft:overworld run fill 780 140 -1314 780 146 -1314 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1314 781 145 -1314 781 139 -1314 replace force
+execute in minecraft:overworld run fill 781 140 -1314 781 146 -1314 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1314 782 145 -1314 782 139 -1314 replace force
+execute in minecraft:overworld run fill 782 140 -1314 782 146 -1314 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1314 783 145 -1314 783 139 -1314 replace force
+execute in minecraft:overworld run fill 783 140 -1314 783 146 -1314 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1313 776 145 -1313 776 139 -1313 replace force
+execute in minecraft:overworld run fill 776 140 -1313 776 146 -1313 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1313 777 145 -1313 777 139 -1313 replace force
+execute in minecraft:overworld run fill 777 140 -1313 777 146 -1313 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1313 778 145 -1313 778 139 -1313 replace force
+execute in minecraft:overworld run fill 778 140 -1313 778 146 -1313 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1313 779 145 -1313 779 139 -1313 replace force
+execute in minecraft:overworld run fill 779 140 -1313 779 146 -1313 minecraft:air
+execute in minecraft:overworld run fill 779 137 -1313 779 138 -1313 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 779 137 -1313 779 138 -1313 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 780 145 -1313 780 145 -1313 780 139 -1313 replace force
+execute in minecraft:overworld run fill 780 140 -1313 780 146 -1313 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1313 781 145 -1313 781 139 -1313 replace force
+execute in minecraft:overworld run fill 781 140 -1313 781 146 -1313 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1313 782 145 -1313 782 139 -1313 replace force
+execute in minecraft:overworld run fill 782 140 -1313 782 146 -1313 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1313 783 145 -1313 783 139 -1313 replace force
+execute in minecraft:overworld run fill 783 140 -1313 783 146 -1313 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1312 776 145 -1312 776 139 -1312 replace force
+execute in minecraft:overworld run fill 776 140 -1312 776 146 -1312 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1312 777 145 -1312 777 139 -1312 replace force
+execute in minecraft:overworld run fill 777 140 -1312 777 146 -1312 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1312 778 145 -1312 778 139 -1312 replace force
+execute in minecraft:overworld run fill 778 140 -1312 778 146 -1312 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1312 779 145 -1312 779 139 -1312 replace force
+execute in minecraft:overworld run fill 779 140 -1312 779 146 -1312 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1312 780 145 -1312 780 139 -1312 replace force
+execute in minecraft:overworld run fill 780 140 -1312 780 146 -1312 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1312 781 145 -1312 781 139 -1312 replace force
+execute in minecraft:overworld run fill 781 140 -1312 781 146 -1312 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1312 782 145 -1312 782 139 -1312 replace force
+execute in minecraft:overworld run fill 782 140 -1312 782 146 -1312 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1312 783 145 -1312 783 139 -1312 replace force
+execute in minecraft:overworld run fill 783 140 -1312 783 146 -1312 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1311 776 145 -1311 776 139 -1311 replace force
+execute in minecraft:overworld run fill 776 140 -1311 776 146 -1311 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1311 777 145 -1311 777 139 -1311 replace force
+execute in minecraft:overworld run fill 777 140 -1311 777 146 -1311 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1311 778 145 -1311 778 139 -1311 replace force
+execute in minecraft:overworld run fill 778 140 -1311 778 146 -1311 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1311 779 145 -1311 779 139 -1311 replace force
+execute in minecraft:overworld run fill 779 140 -1311 779 146 -1311 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1311 780 145 -1311 780 139 -1311 replace force
+execute in minecraft:overworld run fill 780 140 -1311 780 146 -1311 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1311 781 145 -1311 781 139 -1311 replace force
+execute in minecraft:overworld run fill 781 140 -1311 781 146 -1311 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1311 782 145 -1311 782 139 -1311 replace force
+execute in minecraft:overworld run fill 782 140 -1311 782 146 -1311 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1311 783 145 -1311 783 139 -1311 replace force
+execute in minecraft:overworld run fill 783 140 -1311 783 146 -1311 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1310 776 145 -1310 776 139 -1310 replace force
+execute in minecraft:overworld run fill 776 140 -1310 776 146 -1310 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1310 777 145 -1310 777 139 -1310 replace force
+execute in minecraft:overworld run fill 777 140 -1310 777 146 -1310 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1310 778 145 -1310 778 139 -1310 replace force
+execute in minecraft:overworld run fill 778 140 -1310 778 146 -1310 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1310 779 145 -1310 779 139 -1310 replace force
+execute in minecraft:overworld run fill 779 140 -1310 779 146 -1310 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1310 780 145 -1310 780 139 -1310 replace force
+execute in minecraft:overworld run fill 780 140 -1310 780 146 -1310 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1310 781 145 -1310 781 139 -1310 replace force
+execute in minecraft:overworld run fill 781 140 -1310 781 146 -1310 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1310 782 145 -1310 782 139 -1310 replace force
+execute in minecraft:overworld run fill 782 140 -1310 782 146 -1310 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1310 783 145 -1310 783 139 -1310 replace force
+execute in minecraft:overworld run fill 783 140 -1310 783 146 -1310 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1309 776 145 -1309 776 139 -1309 replace force
+execute in minecraft:overworld run fill 776 140 -1309 776 146 -1309 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1309 777 145 -1309 777 139 -1309 replace force
+execute in minecraft:overworld run fill 777 140 -1309 777 146 -1309 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1309 778 145 -1309 778 139 -1309 replace force
+execute in minecraft:overworld run fill 778 140 -1309 778 146 -1309 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1309 779 145 -1309 779 139 -1309 replace force
+execute in minecraft:overworld run fill 779 140 -1309 779 146 -1309 minecraft:air
+execute in minecraft:overworld run fill 779 137 -1309 779 137 -1309 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 779 137 -1309 779 137 -1309 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 780 145 -1309 780 145 -1309 780 139 -1309 replace force
+execute in minecraft:overworld run fill 780 140 -1309 780 146 -1309 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1309 781 145 -1309 781 139 -1309 replace force
+execute in minecraft:overworld run fill 781 140 -1309 781 146 -1309 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1309 782 145 -1309 782 139 -1309 replace force
+execute in minecraft:overworld run fill 782 140 -1309 782 146 -1309 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1309 783 145 -1309 783 139 -1309 replace force
+execute in minecraft:overworld run fill 783 140 -1309 783 146 -1309 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1308 776 145 -1308 776 139 -1308 replace force
+execute in minecraft:overworld run fill 776 140 -1308 776 146 -1308 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1308 777 145 -1308 777 139 -1308 replace force
+execute in minecraft:overworld run fill 777 140 -1308 777 146 -1308 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1308 778 145 -1308 778 139 -1308 replace force
+execute in minecraft:overworld run fill 778 140 -1308 778 146 -1308 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1308 779 145 -1308 779 139 -1308 replace force
+execute in minecraft:overworld run fill 779 140 -1308 779 146 -1308 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1308 780 145 -1308 780 139 -1308 replace force
+execute in minecraft:overworld run fill 780 140 -1308 780 146 -1308 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1308 781 145 -1308 781 139 -1308 replace force
+execute in minecraft:overworld run fill 781 140 -1308 781 146 -1308 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1308 782 145 -1308 782 139 -1308 replace force
+execute in minecraft:overworld run fill 782 140 -1308 782 146 -1308 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1308 783 145 -1308 783 139 -1308 replace force
+execute in minecraft:overworld run fill 783 140 -1308 783 146 -1308 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1307 776 145 -1307 776 139 -1307 replace force
+execute in minecraft:overworld run fill 776 140 -1307 776 146 -1307 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1307 777 145 -1307 777 139 -1307 replace force
+execute in minecraft:overworld run fill 777 140 -1307 777 146 -1307 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1307 778 145 -1307 778 139 -1307 replace force
+execute in minecraft:overworld run fill 778 140 -1307 778 146 -1307 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1307 779 145 -1307 779 139 -1307 replace force
+execute in minecraft:overworld run fill 779 140 -1307 779 146 -1307 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1307 780 145 -1307 780 139 -1307 replace force
+execute in minecraft:overworld run fill 780 140 -1307 780 146 -1307 minecraft:air
+execute in minecraft:overworld run fill 780 136 -1307 780 137 -1307 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 780 136 -1307 780 137 -1307 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 781 145 -1307 781 145 -1307 781 139 -1307 replace force
+execute in minecraft:overworld run fill 781 140 -1307 781 146 -1307 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1307 782 145 -1307 782 139 -1307 replace force
+execute in minecraft:overworld run fill 782 140 -1307 782 146 -1307 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1307 783 145 -1307 783 139 -1307 replace force
+execute in minecraft:overworld run fill 783 140 -1307 783 146 -1307 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1306 776 145 -1306 776 139 -1306 replace force
+execute in minecraft:overworld run fill 776 140 -1306 776 146 -1306 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1306 777 145 -1306 777 139 -1306 replace force
+execute in minecraft:overworld run fill 777 140 -1306 777 146 -1306 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1306 778 145 -1306 778 139 -1306 replace force
+execute in minecraft:overworld run fill 778 140 -1306 778 146 -1306 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1306 779 145 -1306 779 139 -1306 replace force
+execute in minecraft:overworld run fill 779 140 -1306 779 146 -1306 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1306 780 145 -1306 780 139 -1306 replace force
+execute in minecraft:overworld run fill 780 140 -1306 780 146 -1306 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1306 781 145 -1306 781 139 -1306 replace force
+execute in minecraft:overworld run fill 781 140 -1306 781 146 -1306 minecraft:air
+execute in minecraft:overworld run clone 782 145 -1306 782 145 -1306 782 139 -1306 replace force
+execute in minecraft:overworld run fill 782 140 -1306 782 146 -1306 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1306 783 145 -1306 783 139 -1306 replace force
+execute in minecraft:overworld run fill 783 140 -1306 783 146 -1306 minecraft:air
+execute in minecraft:overworld run clone 775 145 -1305 775 145 -1305 775 139 -1305 replace force
+execute in minecraft:overworld run fill 775 140 -1305 775 146 -1305 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1305 776 145 -1305 776 139 -1305 replace force
+execute in minecraft:overworld run fill 776 140 -1305 776 146 -1305 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1305 777 145 -1305 777 139 -1305 replace force
+execute in minecraft:overworld run fill 777 140 -1305 777 146 -1305 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1305 778 145 -1305 778 139 -1305 replace force
+execute in minecraft:overworld run fill 778 140 -1305 778 146 -1305 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1305 779 145 -1305 779 139 -1305 replace force
+execute in minecraft:overworld run fill 779 140 -1305 779 146 -1305 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1305 780 145 -1305 780 139 -1305 replace force
+execute in minecraft:overworld run fill 780 140 -1305 780 146 -1305 minecraft:air
+execute in minecraft:overworld run clone 781 145 -1305 781 145 -1305 781 139 -1305 replace force
+execute in minecraft:overworld run fill 781 140 -1305 781 146 -1305 minecraft:air
+execute in minecraft:overworld run fill 781 135 -1305 781 137 -1305 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 781 135 -1305 781 137 -1305 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 782 145 -1305 782 145 -1305 782 139 -1305 replace force
+execute in minecraft:overworld run fill 782 140 -1305 782 146 -1305 minecraft:air
+execute in minecraft:overworld run clone 783 145 -1305 783 145 -1305 783 139 -1305 replace force
+execute in minecraft:overworld run fill 783 140 -1305 783 146 -1305 minecraft:air
+execute in minecraft:overworld run clone 759 145 -1304 759 145 -1304 759 144 -1304 replace force
+execute in minecraft:overworld run fill 759 145 -1304 759 146 -1304 minecraft:air
+execute in minecraft:overworld run clone 760 145 -1304 760 145 -1304 760 144 -1304 replace force
+execute in minecraft:overworld run fill 760 145 -1304 760 146 -1304 minecraft:air
+execute in minecraft:overworld run clone 761 145 -1304 761 145 -1304 761 143 -1304 replace force
+execute in minecraft:overworld run fill 761 144 -1304 761 146 -1304 minecraft:air
+execute in minecraft:overworld run clone 762 145 -1304 762 145 -1304 762 143 -1304 replace force
+execute in minecraft:overworld run fill 762 144 -1304 762 146 -1304 minecraft:air
+execute in minecraft:overworld run clone 763 145 -1304 763 145 -1304 763 142 -1304 replace force
+execute in minecraft:overworld run fill 763 143 -1304 763 146 -1304 minecraft:air
+execute in minecraft:overworld run clone 764 145 -1304 764 145 -1304 764 142 -1304 replace force
+execute in minecraft:overworld run fill 764 143 -1304 764 146 -1304 minecraft:air
+execute in minecraft:overworld run clone 765 145 -1304 765 145 -1304 765 141 -1304 replace force
+execute in minecraft:overworld run fill 765 142 -1304 765 146 -1304 minecraft:air
+execute in minecraft:overworld run clone 766 145 -1304 766 145 -1304 766 141 -1304 replace force
+execute in minecraft:overworld run fill 766 142 -1304 766 146 -1304 minecraft:air
+execute in minecraft:overworld run clone 767 145 -1304 767 145 -1304 767 140 -1304 replace force
+execute in minecraft:overworld run fill 767 141 -1304 767 146 -1304 minecraft:air
+execute in minecraft:overworld run clone 768 145 -1304 768 145 -1304 768 140 -1304 replace force
+execute in minecraft:overworld run fill 768 141 -1304 768 146 -1304 minecraft:air
+execute in minecraft:overworld run clone 769 145 -1304 769 145 -1304 769 139 -1304 replace force
+execute in minecraft:overworld run fill 769 140 -1304 769 146 -1304 minecraft:air
+execute in minecraft:overworld run clone 770 145 -1304 770 145 -1304 770 139 -1304 replace force
+execute in minecraft:overworld run fill 770 140 -1304 770 146 -1304 minecraft:air
+execute in minecraft:overworld run clone 771 145 -1304 771 145 -1304 771 139 -1304 replace force
+execute in minecraft:overworld run fill 771 140 -1304 771 146 -1304 minecraft:air
+execute in minecraft:overworld run clone 772 145 -1304 772 145 -1304 772 139 -1304 replace force
+execute in minecraft:overworld run fill 772 140 -1304 772 146 -1304 minecraft:air
+execute in minecraft:overworld run clone 773 145 -1304 773 145 -1304 773 139 -1304 replace force
+execute in minecraft:overworld run fill 773 140 -1304 773 146 -1304 minecraft:air
+execute in minecraft:overworld run clone 774 145 -1304 774 145 -1304 774 139 -1304 replace force
+execute in minecraft:overworld run fill 774 140 -1304 774 146 -1304 minecraft:air
+execute in minecraft:overworld run clone 775 145 -1304 775 145 -1304 775 139 -1304 replace force
+execute in minecraft:overworld run fill 775 140 -1304 775 146 -1304 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1304 776 145 -1304 776 139 -1304 replace force
+execute in minecraft:overworld run fill 776 140 -1304 776 146 -1304 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1304 777 145 -1304 777 139 -1304 replace force
+execute in minecraft:overworld run fill 777 140 -1304 777 146 -1304 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1304 778 145 -1304 778 139 -1304 replace force
+execute in minecraft:overworld run fill 778 140 -1304 778 146 -1304 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1304 779 145 -1304 779 139 -1304 replace force
+execute in minecraft:overworld run fill 779 140 -1304 779 146 -1304 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1304 780 145 -1304 780 139 -1304 replace force
+execute in minecraft:overworld run fill 780 140 -1304 780 146 -1304 minecraft:air
+execute in minecraft:overworld run fill 780 136 -1304 780 136 -1304 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 780 136 -1304 780 136 -1304 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 781 145 -1304 781 145 -1304 781 139 -1304 replace force
+execute in minecraft:overworld run fill 781 140 -1304 781 146 -1304 minecraft:air
+execute in minecraft:overworld run fill 781 135 -1304 781 137 -1304 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 781 135 -1304 781 137 -1304 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 782 145 -1304 782 145 -1304 782 139 -1304 replace force
+execute in minecraft:overworld run fill 782 140 -1304 782 146 -1304 minecraft:air
+execute in minecraft:overworld run fill 782 135 -1304 782 138 -1304 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 782 135 -1304 782 138 -1304 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 783 145 -1304 783 145 -1304 783 139 -1304 replace force
+execute in minecraft:overworld run fill 783 140 -1304 783 146 -1304 minecraft:air
+execute in minecraft:overworld run fill 783 135 -1304 783 138 -1304 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 783 135 -1304 783 138 -1304 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 759 145 -1303 759 145 -1303 759 144 -1303 replace force
+execute in minecraft:overworld run fill 759 145 -1303 759 146 -1303 minecraft:air
+execute in minecraft:overworld run clone 760 145 -1303 760 145 -1303 760 144 -1303 replace force
+execute in minecraft:overworld run fill 760 145 -1303 760 146 -1303 minecraft:air
+execute in minecraft:overworld run clone 761 145 -1303 761 145 -1303 761 143 -1303 replace force
+execute in minecraft:overworld run fill 761 144 -1303 761 146 -1303 minecraft:air
+execute in minecraft:overworld run clone 762 145 -1303 762 145 -1303 762 143 -1303 replace force
+execute in minecraft:overworld run fill 762 144 -1303 762 146 -1303 minecraft:air
+execute in minecraft:overworld run clone 763 145 -1303 763 145 -1303 763 142 -1303 replace force
+execute in minecraft:overworld run fill 763 143 -1303 763 146 -1303 minecraft:air
+execute in minecraft:overworld run clone 764 145 -1303 764 145 -1303 764 142 -1303 replace force
+execute in minecraft:overworld run fill 764 143 -1303 764 146 -1303 minecraft:air
+execute in minecraft:overworld run clone 765 145 -1303 765 145 -1303 765 141 -1303 replace force
+execute in minecraft:overworld run fill 765 142 -1303 765 146 -1303 minecraft:air
+execute in minecraft:overworld run clone 766 145 -1303 766 145 -1303 766 141 -1303 replace force
+execute in minecraft:overworld run fill 766 142 -1303 766 146 -1303 minecraft:air
+execute in minecraft:overworld run clone 767 145 -1303 767 145 -1303 767 140 -1303 replace force
+execute in minecraft:overworld run fill 767 141 -1303 767 146 -1303 minecraft:air
+execute in minecraft:overworld run clone 768 145 -1303 768 145 -1303 768 140 -1303 replace force
+execute in minecraft:overworld run fill 768 141 -1303 768 146 -1303 minecraft:air
+execute in minecraft:overworld run clone 769 145 -1303 769 145 -1303 769 139 -1303 replace force
+execute in minecraft:overworld run fill 769 140 -1303 769 146 -1303 minecraft:air
+execute in minecraft:overworld run clone 770 145 -1303 770 145 -1303 770 139 -1303 replace force
+execute in minecraft:overworld run fill 770 140 -1303 770 146 -1303 minecraft:air
+execute in minecraft:overworld run clone 771 145 -1303 771 145 -1303 771 139 -1303 replace force
+execute in minecraft:overworld run fill 771 140 -1303 771 146 -1303 minecraft:air
+execute in minecraft:overworld run clone 772 145 -1303 772 145 -1303 772 139 -1303 replace force
+execute in minecraft:overworld run fill 772 140 -1303 772 146 -1303 minecraft:air
+execute in minecraft:overworld run clone 773 145 -1303 773 145 -1303 773 139 -1303 replace force
+execute in minecraft:overworld run fill 773 140 -1303 773 146 -1303 minecraft:air
+execute in minecraft:overworld run clone 774 145 -1303 774 145 -1303 774 139 -1303 replace force
+execute in minecraft:overworld run fill 774 140 -1303 774 146 -1303 minecraft:air
+execute in minecraft:overworld run clone 775 145 -1303 775 145 -1303 775 139 -1303 replace force
+execute in minecraft:overworld run fill 775 140 -1303 775 146 -1303 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1303 776 145 -1303 776 139 -1303 replace force
+execute in minecraft:overworld run fill 776 140 -1303 776 146 -1303 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1303 777 145 -1303 777 139 -1303 replace force
+execute in minecraft:overworld run fill 777 140 -1303 777 146 -1303 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1303 778 145 -1303 778 139 -1303 replace force
+execute in minecraft:overworld run fill 778 140 -1303 778 146 -1303 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1303 779 145 -1303 779 139 -1303 replace force
+execute in minecraft:overworld run fill 779 140 -1303 779 146 -1303 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1303 780 145 -1303 780 139 -1303 replace force
+execute in minecraft:overworld run fill 780 140 -1303 780 146 -1303 minecraft:air
+execute in minecraft:overworld run fill 780 136 -1303 780 136 -1303 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 780 136 -1303 780 136 -1303 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 781 145 -1303 781 145 -1303 781 139 -1303 replace force
+execute in minecraft:overworld run fill 781 140 -1303 781 146 -1303 minecraft:air
+execute in minecraft:overworld run fill 781 135 -1303 781 137 -1303 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 781 135 -1303 781 137 -1303 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 782 145 -1303 782 145 -1303 782 139 -1303 replace force
+execute in minecraft:overworld run fill 782 140 -1303 782 146 -1303 minecraft:air
+execute in minecraft:overworld run fill 782 135 -1303 782 137 -1303 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 782 135 -1303 782 137 -1303 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 783 145 -1303 783 145 -1303 783 139 -1303 replace force
+execute in minecraft:overworld run fill 783 140 -1303 783 146 -1303 minecraft:air
+execute in minecraft:overworld run fill 783 135 -1303 783 137 -1303 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 783 135 -1303 783 137 -1303 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 759 145 -1302 759 145 -1302 759 144 -1302 replace force
+execute in minecraft:overworld run fill 759 145 -1302 759 146 -1302 minecraft:air
+execute in minecraft:overworld run clone 760 145 -1302 760 145 -1302 760 144 -1302 replace force
+execute in minecraft:overworld run fill 760 145 -1302 760 146 -1302 minecraft:air
+execute in minecraft:overworld run clone 761 145 -1302 761 145 -1302 761 143 -1302 replace force
+execute in minecraft:overworld run fill 761 144 -1302 761 146 -1302 minecraft:air
+execute in minecraft:overworld run clone 762 145 -1302 762 145 -1302 762 143 -1302 replace force
+execute in minecraft:overworld run fill 762 144 -1302 762 146 -1302 minecraft:air
+execute in minecraft:overworld run clone 763 145 -1302 763 145 -1302 763 142 -1302 replace force
+execute in minecraft:overworld run fill 763 143 -1302 763 146 -1302 minecraft:air
+execute in minecraft:overworld run clone 764 145 -1302 764 145 -1302 764 142 -1302 replace force
+execute in minecraft:overworld run fill 764 143 -1302 764 146 -1302 minecraft:air
+execute in minecraft:overworld run clone 765 145 -1302 765 145 -1302 765 141 -1302 replace force
+execute in minecraft:overworld run fill 765 142 -1302 765 146 -1302 minecraft:air
+execute in minecraft:overworld run clone 766 145 -1302 766 145 -1302 766 141 -1302 replace force
+execute in minecraft:overworld run fill 766 142 -1302 766 146 -1302 minecraft:air
+execute in minecraft:overworld run clone 767 145 -1302 767 145 -1302 767 140 -1302 replace force
+execute in minecraft:overworld run fill 767 141 -1302 767 146 -1302 minecraft:air
+execute in minecraft:overworld run clone 768 145 -1302 768 145 -1302 768 140 -1302 replace force
+execute in minecraft:overworld run fill 768 141 -1302 768 146 -1302 minecraft:air
+execute in minecraft:overworld run clone 769 145 -1302 769 145 -1302 769 139 -1302 replace force
+execute in minecraft:overworld run fill 769 140 -1302 769 146 -1302 minecraft:air
+execute in minecraft:overworld run clone 770 145 -1302 770 145 -1302 770 139 -1302 replace force
+execute in minecraft:overworld run fill 770 140 -1302 770 146 -1302 minecraft:air
+execute in minecraft:overworld run clone 771 145 -1302 771 145 -1302 771 139 -1302 replace force
+execute in minecraft:overworld run fill 771 140 -1302 771 146 -1302 minecraft:air
+execute in minecraft:overworld run clone 772 145 -1302 772 145 -1302 772 139 -1302 replace force
+execute in minecraft:overworld run fill 772 140 -1302 772 146 -1302 minecraft:air
+execute in minecraft:overworld run clone 773 145 -1302 773 145 -1302 773 139 -1302 replace force
+execute in minecraft:overworld run fill 773 140 -1302 773 146 -1302 minecraft:air
+execute in minecraft:overworld run clone 774 145 -1302 774 145 -1302 774 139 -1302 replace force
+execute in minecraft:overworld run fill 774 140 -1302 774 146 -1302 minecraft:air
+execute in minecraft:overworld run clone 775 145 -1302 775 145 -1302 775 139 -1302 replace force
+execute in minecraft:overworld run fill 775 140 -1302 775 146 -1302 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1302 776 145 -1302 776 139 -1302 replace force
+execute in minecraft:overworld run fill 776 140 -1302 776 146 -1302 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1302 777 145 -1302 777 139 -1302 replace force
+execute in minecraft:overworld run fill 777 140 -1302 777 146 -1302 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1302 778 145 -1302 778 139 -1302 replace force
+execute in minecraft:overworld run fill 778 140 -1302 778 146 -1302 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1302 779 145 -1302 779 139 -1302 replace force
+execute in minecraft:overworld run fill 779 140 -1302 779 146 -1302 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1302 780 145 -1302 780 139 -1302 replace force
+execute in minecraft:overworld run fill 780 140 -1302 780 146 -1302 minecraft:air
+execute in minecraft:overworld run fill 780 135 -1302 780 136 -1302 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 780 135 -1302 780 136 -1302 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 781 145 -1302 781 145 -1302 781 139 -1302 replace force
+execute in minecraft:overworld run fill 781 140 -1302 781 146 -1302 minecraft:air
+execute in minecraft:overworld run fill 781 135 -1302 781 137 -1302 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 781 135 -1302 781 137 -1302 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 782 145 -1302 782 145 -1302 782 139 -1302 replace force
+execute in minecraft:overworld run fill 782 140 -1302 782 146 -1302 minecraft:air
+execute in minecraft:overworld run fill 782 135 -1302 782 137 -1302 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 782 135 -1302 782 137 -1302 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 783 145 -1302 783 145 -1302 783 139 -1302 replace force
+execute in minecraft:overworld run fill 783 140 -1302 783 146 -1302 minecraft:air
+execute in minecraft:overworld run fill 783 135 -1302 783 137 -1302 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 783 135 -1302 783 137 -1302 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 759 145 -1301 759 145 -1301 759 144 -1301 replace force
+execute in minecraft:overworld run fill 759 145 -1301 759 146 -1301 minecraft:air
+execute in minecraft:overworld run clone 760 145 -1301 760 145 -1301 760 144 -1301 replace force
+execute in minecraft:overworld run fill 760 145 -1301 760 146 -1301 minecraft:air
+execute in minecraft:overworld run clone 761 145 -1301 761 145 -1301 761 143 -1301 replace force
+execute in minecraft:overworld run fill 761 144 -1301 761 146 -1301 minecraft:air
+execute in minecraft:overworld run clone 762 145 -1301 762 145 -1301 762 143 -1301 replace force
+execute in minecraft:overworld run fill 762 144 -1301 762 146 -1301 minecraft:air
+execute in minecraft:overworld run clone 763 145 -1301 763 145 -1301 763 142 -1301 replace force
+execute in minecraft:overworld run fill 763 143 -1301 763 146 -1301 minecraft:air
+execute in minecraft:overworld run clone 764 145 -1301 764 145 -1301 764 142 -1301 replace force
+execute in minecraft:overworld run fill 764 143 -1301 764 146 -1301 minecraft:air
+execute in minecraft:overworld run clone 765 145 -1301 765 145 -1301 765 141 -1301 replace force
+execute in minecraft:overworld run fill 765 142 -1301 765 146 -1301 minecraft:air
+execute in minecraft:overworld run clone 766 145 -1301 766 145 -1301 766 141 -1301 replace force
+execute in minecraft:overworld run fill 766 142 -1301 766 146 -1301 minecraft:air
+execute in minecraft:overworld run clone 767 145 -1301 767 145 -1301 767 140 -1301 replace force
+execute in minecraft:overworld run fill 767 141 -1301 767 146 -1301 minecraft:air
+execute in minecraft:overworld run clone 768 145 -1301 768 145 -1301 768 140 -1301 replace force
+execute in minecraft:overworld run fill 768 141 -1301 768 146 -1301 minecraft:air
+execute in minecraft:overworld run clone 769 145 -1301 769 145 -1301 769 139 -1301 replace force
+execute in minecraft:overworld run fill 769 140 -1301 769 146 -1301 minecraft:air
+execute in minecraft:overworld run clone 770 145 -1301 770 145 -1301 770 139 -1301 replace force
+execute in minecraft:overworld run fill 770 140 -1301 770 146 -1301 minecraft:air
+execute in minecraft:overworld run clone 771 145 -1301 771 145 -1301 771 139 -1301 replace force
+execute in minecraft:overworld run fill 771 140 -1301 771 146 -1301 minecraft:air
+execute in minecraft:overworld run clone 772 145 -1301 772 145 -1301 772 139 -1301 replace force
+execute in minecraft:overworld run fill 772 140 -1301 772 146 -1301 minecraft:air
+execute in minecraft:overworld run clone 773 145 -1301 773 145 -1301 773 139 -1301 replace force
+execute in minecraft:overworld run fill 773 140 -1301 773 146 -1301 minecraft:air
+execute in minecraft:overworld run clone 774 145 -1301 774 145 -1301 774 139 -1301 replace force
+execute in minecraft:overworld run fill 774 140 -1301 774 146 -1301 minecraft:air
+execute in minecraft:overworld run clone 775 145 -1301 775 145 -1301 775 139 -1301 replace force
+execute in minecraft:overworld run fill 775 140 -1301 775 146 -1301 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1301 776 145 -1301 776 139 -1301 replace force
+execute in minecraft:overworld run fill 776 140 -1301 776 146 -1301 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1301 777 145 -1301 777 139 -1301 replace force
+execute in minecraft:overworld run fill 777 140 -1301 777 146 -1301 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1301 778 145 -1301 778 139 -1301 replace force
+execute in minecraft:overworld run fill 778 140 -1301 778 146 -1301 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1301 779 145 -1301 779 139 -1301 replace force
+execute in minecraft:overworld run fill 779 140 -1301 779 146 -1301 minecraft:air
+execute in minecraft:overworld run clone 780 145 -1301 780 145 -1301 780 139 -1301 replace force
+execute in minecraft:overworld run fill 780 140 -1301 780 146 -1301 minecraft:air
+execute in minecraft:overworld run fill 780 134 -1301 780 137 -1301 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 780 134 -1301 780 137 -1301 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 781 145 -1301 781 145 -1301 781 139 -1301 replace force
+execute in minecraft:overworld run fill 781 140 -1301 781 146 -1301 minecraft:air
+execute in minecraft:overworld run fill 781 134 -1301 781 137 -1301 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 781 134 -1301 781 137 -1301 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 782 145 -1301 782 145 -1301 782 139 -1301 replace force
+execute in minecraft:overworld run fill 782 140 -1301 782 146 -1301 minecraft:air
+execute in minecraft:overworld run fill 782 134 -1301 782 137 -1301 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 782 134 -1301 782 137 -1301 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 783 145 -1301 783 145 -1301 783 139 -1301 replace force
+execute in minecraft:overworld run fill 783 140 -1301 783 146 -1301 minecraft:air
+execute in minecraft:overworld run fill 783 135 -1301 783 137 -1301 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 783 135 -1301 783 137 -1301 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 761 144 -1300 761 144 -1300 761 143 -1300 replace force
+execute in minecraft:overworld run fill 761 144 -1300 761 146 -1300 minecraft:air
+execute in minecraft:overworld run clone 762 144 -1300 762 144 -1300 762 143 -1300 replace force
+execute in minecraft:overworld run fill 762 144 -1300 762 146 -1300 minecraft:air
+execute in minecraft:overworld run clone 763 145 -1300 763 145 -1300 763 142 -1300 replace force
+execute in minecraft:overworld run fill 763 143 -1300 763 146 -1300 minecraft:air
+execute in minecraft:overworld run clone 764 145 -1300 764 145 -1300 764 142 -1300 replace force
+execute in minecraft:overworld run fill 764 143 -1300 764 146 -1300 minecraft:air
+execute in minecraft:overworld run clone 765 145 -1300 765 145 -1300 765 141 -1300 replace force
+execute in minecraft:overworld run fill 765 142 -1300 765 146 -1300 minecraft:air
+execute in minecraft:overworld run clone 766 145 -1300 766 145 -1300 766 141 -1300 replace force
+execute in minecraft:overworld run fill 766 142 -1300 766 146 -1300 minecraft:air
+execute in minecraft:overworld run clone 767 145 -1300 767 145 -1300 767 140 -1300 replace force
+execute in minecraft:overworld run fill 767 141 -1300 767 146 -1300 minecraft:air
+execute in minecraft:overworld run clone 768 145 -1300 768 145 -1300 768 140 -1300 replace force
+execute in minecraft:overworld run fill 768 141 -1300 768 146 -1300 minecraft:air
+execute in minecraft:overworld run clone 769 145 -1300 769 145 -1300 769 139 -1300 replace force
+execute in minecraft:overworld run fill 769 140 -1300 769 146 -1300 minecraft:air
+execute in minecraft:overworld run clone 770 145 -1300 770 145 -1300 770 139 -1300 replace force
+execute in minecraft:overworld run fill 770 140 -1300 770 146 -1300 minecraft:air
+execute in minecraft:overworld run clone 771 145 -1300 771 145 -1300 771 139 -1300 replace force
+execute in minecraft:overworld run fill 771 140 -1300 771 146 -1300 minecraft:air
+execute in minecraft:overworld run clone 772 145 -1300 772 145 -1300 772 139 -1300 replace force
+execute in minecraft:overworld run fill 772 140 -1300 772 146 -1300 minecraft:air
+execute in minecraft:overworld run clone 773 145 -1300 773 145 -1300 773 139 -1300 replace force
+execute in minecraft:overworld run fill 773 140 -1300 773 146 -1300 minecraft:air
+execute in minecraft:overworld run clone 774 145 -1300 774 145 -1300 774 139 -1300 replace force
+execute in minecraft:overworld run fill 774 140 -1300 774 146 -1300 minecraft:air
+execute in minecraft:overworld run clone 775 145 -1300 775 145 -1300 775 139 -1300 replace force
+execute in minecraft:overworld run fill 775 140 -1300 775 146 -1300 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1300 776 145 -1300 776 139 -1300 replace force
+execute in minecraft:overworld run fill 776 140 -1300 776 146 -1300 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1300 777 145 -1300 777 139 -1300 replace force
+execute in minecraft:overworld run fill 777 140 -1300 777 146 -1300 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1300 778 145 -1300 778 139 -1300 replace force
+execute in minecraft:overworld run fill 778 140 -1300 778 146 -1300 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1300 779 145 -1300 779 139 -1300 replace force
+execute in minecraft:overworld run fill 779 140 -1300 779 146 -1300 minecraft:air
+execute in minecraft:overworld run fill 779 135 -1300 779 135 -1300 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 779 135 -1300 779 135 -1300 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 780 145 -1300 780 145 -1300 780 139 -1300 replace force
+execute in minecraft:overworld run fill 780 140 -1300 780 146 -1300 minecraft:air
+execute in minecraft:overworld run fill 780 134 -1300 780 137 -1300 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 780 134 -1300 780 137 -1300 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 781 145 -1300 781 145 -1300 781 139 -1300 replace force
+execute in minecraft:overworld run fill 781 140 -1300 781 146 -1300 minecraft:air
+execute in minecraft:overworld run fill 781 134 -1300 781 137 -1300 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 781 134 -1300 781 137 -1300 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 782 145 -1300 782 145 -1300 782 139 -1300 replace force
+execute in minecraft:overworld run fill 782 140 -1300 782 146 -1300 minecraft:air
+execute in minecraft:overworld run fill 782 134 -1300 782 137 -1300 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 782 134 -1300 782 137 -1300 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 783 145 -1300 783 145 -1300 783 139 -1300 replace force
+execute in minecraft:overworld run fill 783 140 -1300 783 146 -1300 minecraft:air
+execute in minecraft:overworld run fill 783 135 -1300 783 136 -1300 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 783 135 -1300 783 136 -1300 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 761 144 -1299 761 144 -1299 761 143 -1299 replace force
+execute in minecraft:overworld run fill 761 144 -1299 761 145 -1299 minecraft:air
+execute in minecraft:overworld run clone 762 144 -1299 762 144 -1299 762 143 -1299 replace force
+execute in minecraft:overworld run fill 762 144 -1299 762 145 -1299 minecraft:air
+execute in minecraft:overworld run clone 763 144 -1299 763 144 -1299 763 142 -1299 replace force
+execute in minecraft:overworld run fill 763 143 -1299 763 146 -1299 minecraft:air
+execute in minecraft:overworld run clone 764 144 -1299 764 144 -1299 764 142 -1299 replace force
+execute in minecraft:overworld run fill 764 143 -1299 764 146 -1299 minecraft:air
+execute in minecraft:overworld run clone 765 144 -1299 765 144 -1299 765 141 -1299 replace force
+execute in minecraft:overworld run fill 765 142 -1299 765 146 -1299 minecraft:air
+execute in minecraft:overworld run clone 766 144 -1299 766 144 -1299 766 141 -1299 replace force
+execute in minecraft:overworld run fill 766 142 -1299 766 146 -1299 minecraft:air
+execute in minecraft:overworld run clone 767 145 -1299 767 145 -1299 767 140 -1299 replace force
+execute in minecraft:overworld run fill 767 141 -1299 767 146 -1299 minecraft:air
+execute in minecraft:overworld run clone 768 145 -1299 768 145 -1299 768 140 -1299 replace force
+execute in minecraft:overworld run fill 768 141 -1299 768 146 -1299 minecraft:air
+execute in minecraft:overworld run clone 769 145 -1299 769 145 -1299 769 139 -1299 replace force
+execute in minecraft:overworld run fill 769 140 -1299 769 146 -1299 minecraft:air
+execute in minecraft:overworld run clone 770 145 -1299 770 145 -1299 770 139 -1299 replace force
+execute in minecraft:overworld run fill 770 140 -1299 770 146 -1299 minecraft:air
+execute in minecraft:overworld run clone 771 145 -1299 771 145 -1299 771 139 -1299 replace force
+execute in minecraft:overworld run fill 771 140 -1299 771 146 -1299 minecraft:air
+execute in minecraft:overworld run clone 772 145 -1299 772 145 -1299 772 139 -1299 replace force
+execute in minecraft:overworld run fill 772 140 -1299 772 146 -1299 minecraft:air
+execute in minecraft:overworld run clone 773 145 -1299 773 145 -1299 773 139 -1299 replace force
+execute in minecraft:overworld run fill 773 140 -1299 773 146 -1299 minecraft:air
+execute in minecraft:overworld run clone 774 145 -1299 774 145 -1299 774 139 -1299 replace force
+execute in minecraft:overworld run fill 774 140 -1299 774 146 -1299 minecraft:air
+execute in minecraft:overworld run clone 775 145 -1299 775 145 -1299 775 139 -1299 replace force
+execute in minecraft:overworld run fill 775 140 -1299 775 146 -1299 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1299 776 145 -1299 776 139 -1299 replace force
+execute in minecraft:overworld run fill 776 140 -1299 776 146 -1299 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1299 777 145 -1299 777 139 -1299 replace force
+execute in minecraft:overworld run fill 777 140 -1299 777 146 -1299 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1299 778 145 -1299 778 139 -1299 replace force
+execute in minecraft:overworld run fill 778 140 -1299 778 146 -1299 minecraft:air
+execute in minecraft:overworld run clone 779 145 -1299 779 145 -1299 779 139 -1299 replace force
+execute in minecraft:overworld run fill 779 140 -1299 779 146 -1299 minecraft:air
+execute in minecraft:overworld run fill 779 134 -1299 779 136 -1299 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 779 134 -1299 779 136 -1299 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 780 145 -1299 780 145 -1299 780 139 -1299 replace force
+execute in minecraft:overworld run fill 780 140 -1299 780 146 -1299 minecraft:air
+execute in minecraft:overworld run fill 780 134 -1299 780 136 -1299 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 780 134 -1299 780 136 -1299 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 781 145 -1299 781 145 -1299 781 139 -1299 replace force
+execute in minecraft:overworld run fill 781 140 -1299 781 146 -1299 minecraft:air
+execute in minecraft:overworld run fill 781 134 -1299 781 137 -1299 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 781 134 -1299 781 137 -1299 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 782 145 -1299 782 145 -1299 782 139 -1299 replace force
+execute in minecraft:overworld run fill 782 140 -1299 782 146 -1299 minecraft:air
+execute in minecraft:overworld run fill 782 134 -1299 782 136 -1299 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 782 134 -1299 782 136 -1299 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 783 145 -1299 783 145 -1299 783 139 -1299 replace force
+execute in minecraft:overworld run fill 783 140 -1299 783 146 -1299 minecraft:air
+execute in minecraft:overworld run clone 761 144 -1298 761 144 -1298 761 143 -1298 replace force
+execute in minecraft:overworld run fill 761 144 -1298 761 145 -1298 minecraft:air
+execute in minecraft:overworld run clone 762 144 -1298 762 144 -1298 762 143 -1298 replace force
+execute in minecraft:overworld run fill 762 144 -1298 762 145 -1298 minecraft:air
+execute in minecraft:overworld run clone 763 144 -1298 763 144 -1298 763 142 -1298 replace force
+execute in minecraft:overworld run fill 763 143 -1298 763 145 -1298 minecraft:air
+execute in minecraft:overworld run clone 764 144 -1298 764 144 -1298 764 142 -1298 replace force
+execute in minecraft:overworld run fill 764 143 -1298 764 145 -1298 minecraft:air
+execute in minecraft:overworld run clone 765 144 -1298 765 144 -1298 765 141 -1298 replace force
+execute in minecraft:overworld run fill 765 142 -1298 765 145 -1298 minecraft:air
+execute in minecraft:overworld run clone 766 144 -1298 766 144 -1298 766 141 -1298 replace force
+execute in minecraft:overworld run fill 766 142 -1298 766 145 -1298 minecraft:air
+execute in minecraft:overworld run clone 767 144 -1298 767 144 -1298 767 140 -1298 replace force
+execute in minecraft:overworld run fill 767 141 -1298 767 146 -1298 minecraft:air
+execute in minecraft:overworld run clone 768 144 -1298 768 144 -1298 768 140 -1298 replace force
+execute in minecraft:overworld run fill 768 141 -1298 768 146 -1298 minecraft:air
+execute in minecraft:overworld run clone 769 144 -1298 769 144 -1298 769 139 -1298 replace force
+execute in minecraft:overworld run fill 769 140 -1298 769 146 -1298 minecraft:air
+execute in minecraft:overworld run clone 770 144 -1298 770 144 -1298 770 139 -1298 replace force
+execute in minecraft:overworld run fill 770 140 -1298 770 146 -1298 minecraft:air
+execute in minecraft:overworld run clone 771 144 -1298 771 144 -1298 771 139 -1298 replace force
+execute in minecraft:overworld run fill 771 140 -1298 771 146 -1298 minecraft:air
+execute in minecraft:overworld run clone 772 145 -1298 772 145 -1298 772 139 -1298 replace force
+execute in minecraft:overworld run fill 772 140 -1298 772 146 -1298 minecraft:air
+execute in minecraft:overworld run clone 773 145 -1298 773 145 -1298 773 139 -1298 replace force
+execute in minecraft:overworld run fill 773 140 -1298 773 146 -1298 minecraft:air
+execute in minecraft:overworld run clone 774 145 -1298 774 145 -1298 774 139 -1298 replace force
+execute in minecraft:overworld run fill 774 140 -1298 774 146 -1298 minecraft:air
+execute in minecraft:overworld run clone 775 145 -1298 775 145 -1298 775 139 -1298 replace force
+execute in minecraft:overworld run fill 775 140 -1298 775 146 -1298 minecraft:air
+execute in minecraft:overworld run clone 776 145 -1298 776 145 -1298 776 139 -1298 replace force
+execute in minecraft:overworld run fill 776 140 -1298 776 146 -1298 minecraft:air
+execute in minecraft:overworld run clone 777 145 -1298 777 145 -1298 777 139 -1298 replace force
+execute in minecraft:overworld run fill 777 140 -1298 777 146 -1298 minecraft:air
+execute in minecraft:overworld run clone 778 145 -1298 778 145 -1298 778 139 -1298 replace force
+execute in minecraft:overworld run fill 778 140 -1298 778 146 -1298 minecraft:air
+execute in minecraft:overworld run fill 778 135 -1298 778 135 -1298 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 778 135 -1298 778 135 -1298 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 779 145 -1298 779 145 -1298 779 139 -1298 replace force
+execute in minecraft:overworld run fill 779 140 -1298 779 146 -1298 minecraft:air
+execute in minecraft:overworld run fill 779 134 -1298 779 136 -1298 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 779 134 -1298 779 136 -1298 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 780 145 -1298 780 145 -1298 780 139 -1298 replace force
+execute in minecraft:overworld run fill 780 140 -1298 780 146 -1298 minecraft:air
+execute in minecraft:overworld run fill 780 134 -1298 780 136 -1298 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 780 134 -1298 780 136 -1298 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 781 145 -1298 781 145 -1298 781 139 -1298 replace force
+execute in minecraft:overworld run fill 781 140 -1298 781 146 -1298 minecraft:air
+execute in minecraft:overworld run fill 781 134 -1298 781 136 -1298 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 781 134 -1298 781 136 -1298 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 782 145 -1298 782 145 -1298 782 139 -1298 replace force
+execute in minecraft:overworld run fill 782 140 -1298 782 146 -1298 minecraft:air
+execute in minecraft:overworld run fill 782 135 -1298 782 136 -1298 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 782 135 -1298 782 136 -1298 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 783 145 -1298 783 145 -1298 783 139 -1298 replace force
+execute in minecraft:overworld run fill 783 140 -1298 783 146 -1298 minecraft:air
+execute in minecraft:overworld run clone 761 144 -1297 761 144 -1297 761 143 -1297 replace force
+execute in minecraft:overworld run fill 761 144 -1297 761 145 -1297 minecraft:air
+execute in minecraft:overworld run clone 762 144 -1297 762 144 -1297 762 143 -1297 replace force
+execute in minecraft:overworld run fill 762 144 -1297 762 145 -1297 minecraft:air
+execute in minecraft:overworld run clone 763 144 -1297 763 144 -1297 763 142 -1297 replace force
+execute in minecraft:overworld run fill 763 143 -1297 763 145 -1297 minecraft:air
+execute in minecraft:overworld run clone 764 144 -1297 764 144 -1297 764 142 -1297 replace force
+execute in minecraft:overworld run fill 764 143 -1297 764 145 -1297 minecraft:air
+execute in minecraft:overworld run clone 765 144 -1297 765 144 -1297 765 141 -1297 replace force
+execute in minecraft:overworld run fill 765 142 -1297 765 145 -1297 minecraft:air
+execute in minecraft:overworld run clone 766 144 -1297 766 144 -1297 766 141 -1297 replace force
+execute in minecraft:overworld run fill 766 142 -1297 766 145 -1297 minecraft:air
+execute in minecraft:overworld run clone 767 144 -1297 767 144 -1297 767 140 -1297 replace force
+execute in minecraft:overworld run fill 767 141 -1297 767 145 -1297 minecraft:air
+execute in minecraft:overworld run clone 768 144 -1297 768 144 -1297 768 140 -1297 replace force
+execute in minecraft:overworld run fill 768 141 -1297 768 145 -1297 minecraft:air
+execute in minecraft:overworld run clone 769 144 -1297 769 144 -1297 769 139 -1297 replace force
+execute in minecraft:overworld run fill 769 140 -1297 769 145 -1297 minecraft:air
+execute in minecraft:overworld run clone 770 144 -1297 770 144 -1297 770 139 -1297 replace force
+execute in minecraft:overworld run fill 770 140 -1297 770 145 -1297 minecraft:air
+execute in minecraft:overworld run clone 771 144 -1297 771 144 -1297 771 139 -1297 replace force
+execute in minecraft:overworld run fill 771 140 -1297 771 145 -1297 minecraft:air
+execute in minecraft:overworld run clone 772 144 -1297 772 144 -1297 772 139 -1297 replace force
+execute in minecraft:overworld run fill 772 140 -1297 772 146 -1297 minecraft:air
+execute in minecraft:overworld run clone 773 144 -1297 773 144 -1297 773 139 -1297 replace force
+execute in minecraft:overworld run fill 773 140 -1297 773 146 -1297 minecraft:air
+execute in minecraft:overworld run clone 774 144 -1297 774 144 -1297 774 139 -1297 replace force
+execute in minecraft:overworld run fill 774 140 -1297 774 146 -1297 minecraft:air
+execute in minecraft:overworld run clone 775 144 -1297 775 144 -1297 775 139 -1297 replace force
+execute in minecraft:overworld run fill 775 140 -1297 775 146 -1297 minecraft:air
+execute in minecraft:overworld run clone 776 144 -1297 776 144 -1297 776 139 -1297 replace force
+execute in minecraft:overworld run fill 776 140 -1297 776 146 -1297 minecraft:air
+execute in minecraft:overworld run clone 777 144 -1297 777 144 -1297 777 139 -1297 replace force
+execute in minecraft:overworld run fill 777 140 -1297 777 146 -1297 minecraft:air
+execute in minecraft:overworld run clone 778 144 -1297 778 144 -1297 778 139 -1297 replace force
+execute in minecraft:overworld run fill 778 140 -1297 778 146 -1297 minecraft:air
+execute in minecraft:overworld run fill 778 134 -1297 778 135 -1297 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 778 134 -1297 778 135 -1297 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 779 144 -1297 779 144 -1297 779 139 -1297 replace force
+execute in minecraft:overworld run fill 779 140 -1297 779 146 -1297 minecraft:air
+execute in minecraft:overworld run fill 779 134 -1297 779 136 -1297 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 779 134 -1297 779 136 -1297 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 780 144 -1297 780 144 -1297 780 139 -1297 replace force
+execute in minecraft:overworld run fill 780 140 -1297 780 146 -1297 minecraft:air
+execute in minecraft:overworld run fill 780 134 -1297 780 136 -1297 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 780 134 -1297 780 136 -1297 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 781 144 -1297 781 144 -1297 781 139 -1297 replace force
+execute in minecraft:overworld run fill 781 140 -1297 781 146 -1297 minecraft:air
+execute in minecraft:overworld run fill 781 134 -1297 781 136 -1297 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 781 134 -1297 781 136 -1297 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run clone 782 144 -1297 782 144 -1297 782 139 -1297 replace force
+execute in minecraft:overworld run fill 782 140 -1297 782 146 -1297 minecraft:air
+execute in minecraft:overworld run clone 783 140 -1297 783 140 -1297 783 139 -1297 replace force
+execute in minecraft:overworld run fill 783 140 -1297 783 141 -1297 minecraft:air
+execute in minecraft:overworld run setblock 776 141 -1325 minecraft:smooth_sandstone_slab[type=bottom]
+execute in minecraft:overworld run setblock 777 141 -1325 minecraft:smooth_sandstone_slab[type=bottom]
+execute in minecraft:overworld run setblock 778 141 -1325 minecraft:smooth_sandstone_slab[type=bottom]
+execute in minecraft:overworld run setblock 779 141 -1325 minecraft:smooth_sandstone_slab[type=bottom]
+execute in minecraft:overworld run setblock 780 141 -1325 minecraft:smooth_sandstone_slab[type=bottom]
+execute in minecraft:overworld run setblock 781 141 -1325 minecraft:smooth_sandstone_slab[type=bottom]
+execute in minecraft:overworld run setblock 782 141 -1325 minecraft:smooth_sandstone_slab[type=bottom]
+execute in minecraft:overworld run setblock 783 141 -1325 minecraft:smooth_sandstone_slab[type=bottom]
+execute in minecraft:overworld run setblock 776 140 -1317 minecraft:smooth_sandstone_slab[type=bottom]
+execute in minecraft:overworld run setblock 777 140 -1317 minecraft:smooth_sandstone_slab[type=bottom]
+execute in minecraft:overworld run setblock 778 140 -1317 minecraft:smooth_sandstone_slab[type=bottom]
+execute in minecraft:overworld run setblock 779 140 -1317 minecraft:smooth_sandstone_slab[type=bottom]
+execute in minecraft:overworld run setblock 780 140 -1317 minecraft:smooth_sandstone_slab[type=bottom]
+execute in minecraft:overworld run setblock 781 140 -1317 minecraft:smooth_sandstone_slab[type=bottom]
+execute in minecraft:overworld run setblock 782 140 -1317 minecraft:smooth_sandstone_slab[type=bottom]
+execute in minecraft:overworld run setblock 783 140 -1317 minecraft:smooth_sandstone_slab[type=bottom]
+execute in minecraft:overworld run setblock 761 144 -1304 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 763 143 -1304 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 765 142 -1304 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 767 141 -1304 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 769 140 -1304 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 761 144 -1303 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 763 143 -1303 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 765 142 -1303 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 767 141 -1303 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 769 140 -1303 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 761 144 -1302 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 763 143 -1302 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 765 142 -1302 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 767 141 -1302 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 769 140 -1302 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 761 144 -1301 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 763 143 -1301 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 765 142 -1301 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 767 141 -1301 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 769 140 -1301 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 761 144 -1300 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 763 143 -1300 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 765 142 -1300 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 767 141 -1300 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 769 140 -1300 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 761 144 -1299 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 763 143 -1299 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 765 142 -1299 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 767 141 -1299 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 769 140 -1299 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 761 144 -1298 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 763 143 -1298 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 765 142 -1298 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 767 141 -1298 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 769 140 -1298 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 761 144 -1297 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 763 143 -1297 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 765 142 -1297 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 767 141 -1297 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 769 140 -1297 minecraft:andesite_slab[type=bottom]
+execute in minecraft:overworld run setblock 759 143 -1305 minecraft:grass_block
+execute in minecraft:overworld run setblock 759 142 -1305 minecraft:dirt
+execute in minecraft:overworld run fill 760 142 -1305 760 142 -1305 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 760 142 -1305 760 142 -1305 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 760 142 -1305 760 142 -1305 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 760 142 -1305 760 142 -1305 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 760 143 -1305 minecraft:grass_block
+execute in minecraft:overworld run setblock 760 141 -1305 minecraft:dirt
+execute in minecraft:overworld run fill 761 142 -1305 761 142 -1305 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 761 142 -1305 761 142 -1305 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 761 142 -1305 761 142 -1305 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 761 142 -1305 761 142 -1305 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 761 143 -1305 minecraft:grass_block
+execute in minecraft:overworld run setblock 761 141 -1305 minecraft:dirt
+execute in minecraft:overworld run setblock 762 142 -1305 minecraft:grass_block
+execute in minecraft:overworld run setblock 762 141 -1305 minecraft:dirt
+execute in minecraft:overworld run setblock 763 142 -1305 minecraft:grass_block
+execute in minecraft:overworld run setblock 763 141 -1305 minecraft:dirt
+execute in minecraft:overworld run setblock 765 141 -1305 minecraft:grass_block
+execute in minecraft:overworld run setblock 765 140 -1305 minecraft:dirt
+execute in minecraft:overworld run setblock 766 140 -1306 minecraft:grass_block
+execute in minecraft:overworld run setblock 766 139 -1306 minecraft:dirt
+execute in minecraft:overworld run setblock 766 140 -1305 minecraft:grass_block
+execute in minecraft:overworld run setblock 766 139 -1305 minecraft:dirt
+execute in minecraft:overworld run setblock 767 139 -1307 minecraft:grass_block
+execute in minecraft:overworld run setblock 767 138 -1307 minecraft:dirt
+execute in minecraft:overworld run setblock 767 139 -1306 minecraft:grass_block
+execute in minecraft:overworld run setblock 767 138 -1306 minecraft:dirt
+execute in minecraft:overworld run fill 767 139 -1305 767 139 -1305 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 767 139 -1305 767 139 -1305 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 767 139 -1305 767 139 -1305 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 767 139 -1305 767 139 -1305 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 767 140 -1305 minecraft:grass_block
+execute in minecraft:overworld run setblock 767 138 -1305 minecraft:dirt
+execute in minecraft:overworld run setblock 768 138 -1307 minecraft:grass_block
+execute in minecraft:overworld run setblock 768 137 -1307 minecraft:dirt
+execute in minecraft:overworld run fill 768 138 -1306 768 138 -1306 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 768 138 -1306 768 138 -1306 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 768 138 -1306 768 138 -1306 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 768 138 -1306 768 138 -1306 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 768 139 -1306 minecraft:grass_block
+execute in minecraft:overworld run setblock 768 137 -1306 minecraft:dirt
+execute in minecraft:overworld run fill 768 138 -1305 768 138 -1305 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 768 138 -1305 768 138 -1305 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 768 138 -1305 768 138 -1305 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 768 138 -1305 768 138 -1305 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 768 139 -1305 minecraft:grass_block
+execute in minecraft:overworld run setblock 768 137 -1305 minecraft:dirt
+execute in minecraft:overworld run setblock 769 138 -1307 minecraft:grass_block
+execute in minecraft:overworld run setblock 769 137 -1307 minecraft:dirt
+execute in minecraft:overworld run setblock 769 138 -1306 minecraft:grass_block
+execute in minecraft:overworld run setblock 769 137 -1306 minecraft:dirt
+execute in minecraft:overworld run fill 769 138 -1305 769 138 -1305 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 769 138 -1305 769 138 -1305 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 769 138 -1305 769 138 -1305 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 769 138 -1305 769 138 -1305 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 769 139 -1305 minecraft:grass_block
+execute in minecraft:overworld run setblock 769 137 -1305 minecraft:dirt
+execute in minecraft:overworld run setblock 770 138 -1306 minecraft:grass_block
+execute in minecraft:overworld run setblock 770 137 -1306 minecraft:dirt
+execute in minecraft:overworld run setblock 770 138 -1305 minecraft:grass_block
+execute in minecraft:overworld run setblock 770 137 -1305 minecraft:dirt
+execute in minecraft:overworld run setblock 771 138 -1305 minecraft:grass_block
+execute in minecraft:overworld run setblock 771 137 -1305 minecraft:dirt
+execute in minecraft:overworld run setblock 772 138 -1305 minecraft:grass_block
+execute in minecraft:overworld run setblock 772 137 -1305 minecraft:dirt
+execute in minecraft:overworld run setblock 772 138 -1296 minecraft:grass_block
+execute in minecraft:overworld run setblock 772 137 -1296 minecraft:dirt
+execute in minecraft:overworld run setblock 773 138 -1305 minecraft:grass_block
+execute in minecraft:overworld run setblock 773 137 -1305 minecraft:dirt
+execute in minecraft:overworld run setblock 774 138 -1306 minecraft:grass_block
+execute in minecraft:overworld run setblock 774 137 -1306 minecraft:dirt
+execute in minecraft:overworld run setblock 774 138 -1305 minecraft:grass_block
+execute in minecraft:overworld run setblock 774 137 -1305 minecraft:dirt
+execute in minecraft:overworld run setblock 775 138 -1306 minecraft:grass_block
+execute in minecraft:overworld run setblock 775 137 -1306 minecraft:dirt
+execute in minecraft:overworld run fill 784 136 -1326 784 139 -1326 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 784 136 -1326 784 139 -1326 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 784 136 -1326 784 139 -1326 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 784 136 -1326 784 139 -1326 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 784 140 -1326 minecraft:grass_block
+execute in minecraft:overworld run fill 784 136 -1325 784 139 -1325 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 784 136 -1325 784 139 -1325 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 784 136 -1325 784 139 -1325 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 784 136 -1325 784 139 -1325 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 784 140 -1325 minecraft:grass_block
+execute in minecraft:overworld run fill 784 136 -1324 784 138 -1324 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 784 136 -1324 784 138 -1324 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 784 136 -1324 784 138 -1324 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 784 136 -1324 784 138 -1324 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 784 139 -1324 minecraft:grass_block
+execute in minecraft:overworld run fill 784 137 -1323 784 138 -1323 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 784 137 -1323 784 138 -1323 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 784 137 -1323 784 138 -1323 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 784 137 -1323 784 138 -1323 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 784 139 -1323 minecraft:grass_block
+execute in minecraft:overworld run setblock 784 136 -1323 minecraft:dirt
+execute in minecraft:overworld run fill 784 137 -1322 784 138 -1322 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 784 137 -1322 784 138 -1322 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 784 137 -1322 784 138 -1322 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 784 137 -1322 784 138 -1322 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 784 139 -1322 minecraft:grass_block
+execute in minecraft:overworld run setblock 784 136 -1322 minecraft:dirt
+execute in minecraft:overworld run fill 784 137 -1321 784 138 -1321 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 784 137 -1321 784 138 -1321 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 784 137 -1321 784 138 -1321 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 784 137 -1321 784 138 -1321 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 784 139 -1321 minecraft:grass_block
+execute in minecraft:overworld run setblock 784 136 -1321 minecraft:dirt
+execute in minecraft:overworld run fill 784 137 -1320 784 138 -1320 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 784 137 -1320 784 138 -1320 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 784 137 -1320 784 138 -1320 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 784 137 -1320 784 138 -1320 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 784 139 -1320 minecraft:grass_block
+execute in minecraft:overworld run setblock 784 136 -1320 minecraft:dirt
+execute in minecraft:overworld run fill 784 137 -1319 784 138 -1319 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 784 137 -1319 784 138 -1319 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 784 137 -1319 784 138 -1319 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 784 137 -1319 784 138 -1319 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 784 139 -1319 minecraft:grass_block
+execute in minecraft:overworld run setblock 784 136 -1319 minecraft:dirt
+execute in minecraft:overworld run fill 784 137 -1318 784 138 -1318 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 784 137 -1318 784 138 -1318 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 784 137 -1318 784 138 -1318 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 784 137 -1318 784 138 -1318 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 784 139 -1318 minecraft:grass_block
+execute in minecraft:overworld run setblock 784 136 -1318 minecraft:dirt
+execute in minecraft:overworld run fill 784 137 -1317 784 138 -1317 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 784 137 -1317 784 138 -1317 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 784 137 -1317 784 138 -1317 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 784 137 -1317 784 138 -1317 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 784 139 -1317 minecraft:grass_block
+execute in minecraft:overworld run setblock 784 136 -1317 minecraft:dirt
+execute in minecraft:overworld run fill 784 137 -1316 784 137 -1316 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 784 137 -1316 784 137 -1316 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 784 137 -1316 784 137 -1316 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 784 137 -1316 784 137 -1316 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 784 138 -1316 minecraft:grass_block
+execute in minecraft:overworld run setblock 784 136 -1316 minecraft:dirt
+execute in minecraft:overworld run fill 784 137 -1315 784 137 -1315 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 784 137 -1315 784 137 -1315 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 784 137 -1315 784 137 -1315 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 784 137 -1315 784 137 -1315 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 784 138 -1315 minecraft:grass_block
+execute in minecraft:overworld run setblock 784 136 -1315 minecraft:dirt
+execute in minecraft:overworld run setblock 784 138 -1313 minecraft:grass_block
+execute in minecraft:overworld run setblock 784 137 -1313 minecraft:dirt
+execute in minecraft:overworld run setblock 784 138 -1312 minecraft:grass_block
+execute in minecraft:overworld run setblock 784 137 -1312 minecraft:dirt
+execute in minecraft:overworld run setblock 784 138 -1311 minecraft:grass_block
+execute in minecraft:overworld run setblock 784 137 -1311 minecraft:dirt
+execute in minecraft:overworld run setblock 784 138 -1310 minecraft:grass_block
+execute in minecraft:overworld run setblock 784 137 -1310 minecraft:dirt
+execute in minecraft:overworld run fill 785 136 -1327 785 138 -1327 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 785 136 -1327 785 138 -1327 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 785 136 -1327 785 138 -1327 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 785 136 -1327 785 138 -1327 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 785 139 -1327 minecraft:grass_block
+execute in minecraft:overworld run fill 785 136 -1326 785 138 -1326 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 785 136 -1326 785 138 -1326 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 785 136 -1326 785 138 -1326 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 785 136 -1326 785 138 -1326 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 785 139 -1326 minecraft:grass_block
+execute in minecraft:overworld run fill 785 136 -1325 785 138 -1325 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 785 136 -1325 785 138 -1325 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 785 136 -1325 785 138 -1325 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 785 136 -1325 785 138 -1325 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 785 139 -1325 minecraft:grass_block
+execute in minecraft:overworld run fill 785 136 -1324 785 138 -1324 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 785 136 -1324 785 138 -1324 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 785 136 -1324 785 138 -1324 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 785 136 -1324 785 138 -1324 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 785 139 -1324 minecraft:grass_block
+execute in minecraft:overworld run fill 785 137 -1323 785 137 -1323 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 785 137 -1323 785 137 -1323 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 785 137 -1323 785 137 -1323 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 785 137 -1323 785 137 -1323 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 785 138 -1323 minecraft:grass_block
+execute in minecraft:overworld run fill 785 137 -1322 785 137 -1322 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 785 137 -1322 785 137 -1322 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 785 137 -1322 785 137 -1322 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 785 137 -1322 785 137 -1322 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 785 138 -1322 minecraft:grass_block
+execute in minecraft:overworld run setblock 785 136 -1322 minecraft:dirt
+execute in minecraft:overworld run setblock 785 138 -1321 minecraft:grass_block
+execute in minecraft:overworld run setblock 785 137 -1321 minecraft:dirt
+execute in minecraft:overworld run fill 786 135 -1328 786 137 -1328 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 786 135 -1328 786 137 -1328 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 786 135 -1328 786 137 -1328 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 786 135 -1328 786 137 -1328 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 786 138 -1328 minecraft:grass_block
+execute in minecraft:overworld run fill 786 136 -1327 786 137 -1327 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 786 136 -1327 786 137 -1327 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 786 136 -1327 786 137 -1327 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 786 136 -1327 786 137 -1327 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 786 138 -1327 minecraft:grass_block
+execute in minecraft:overworld run fill 786 136 -1326 786 137 -1326 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 786 136 -1326 786 137 -1326 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 786 136 -1326 786 137 -1326 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 786 136 -1326 786 137 -1326 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 786 138 -1326 minecraft:grass_block
+execute in minecraft:overworld run fill 786 136 -1325 786 137 -1325 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 786 136 -1325 786 137 -1325 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 786 136 -1325 786 137 -1325 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 786 136 -1325 786 137 -1325 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 786 138 -1325 minecraft:grass_block
+execute in minecraft:overworld run fill 786 136 -1324 786 137 -1324 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 786 136 -1324 786 137 -1324 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 786 136 -1324 786 137 -1324 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 786 136 -1324 786 137 -1324 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 786 138 -1324 minecraft:grass_block
+execute in minecraft:overworld run setblock 786 135 -1324 minecraft:dirt
+execute in minecraft:overworld run fill 786 137 -1323 786 137 -1323 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill 786 137 -1323 786 137 -1323 minecraft:dirt replace minecraft:short_grass
+execute in minecraft:overworld run fill 786 137 -1323 786 137 -1323 minecraft:dirt replace minecraft:tall_grass
+execute in minecraft:overworld run fill 786 137 -1323 786 137 -1323 minecraft:dirt replace minecraft:snow
+execute in minecraft:overworld run setblock 786 138 -1323 minecraft:grass_block
+execute in minecraft:overworld run setblock 786 136 -1323 minecraft:dirt

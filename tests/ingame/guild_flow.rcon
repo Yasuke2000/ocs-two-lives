@@ -1,0 +1,81 @@
+# The Free Guild end to end as a NON-op player plays it, only through the receptionist's dialog buttons (29/11/2026; the
+# owner found the guild "not working": every answer of the desk was suppressed, see npc_dialogs.rcon for the hooks).
+# Join (a reborn soul is in the guild: rank F) -> the board -> take a kill bounty -> the kills count by themselves (the guild
+# poll samples the kill objective every poll_ticks) -> "is done" notice -> hand in -> paid, points -> rank up to E.
+# `ttl guild expect ...` and `ttl guild npc heard ...` print "ttl: ..." when they do not hold.
+# Expect in the log: "[ttl] guild: TtlBotFlowA completed rabbit_cull: 20 bronze, +1 points (1, rank F)", "... completed
+# zombie_sweep: 20 bronze, +1 points (10, rank E)", no "[ttl] economy command failed".
+ttlbot spawn TtlBotFlowA
+@sleep 2
+ttl guild test TtlBotFlowA life2
+ttl guild reset TtlBotFlowA
+ttl rep set TtlBotFlowA blumund 0
+clear TtlBotFlowA
+effect give TtlBotFlowA minecraft:resistance 900 4 true
+ttl guild npc heard TtlBotFlowA clear
+ttl cast load
+ttl guild npc goto TtlBotFlowA receptionist_tempest
+@sleep 4
+ttl guild npc ensure receptionist_tempest
+ttl guild npc expect count_receptionist_tempest 1
+# Joined: rank F, nothing done, nothing in the purse.
+ttl guild expect TtlBotFlowA rank F
+ttl guild expect TtlBotFlowA done 0
+ttl guild expect TtlBotFlowA balance 0
+ttl guild npc press TtlBotFlowA ttl.npc.receptionist.1 default button_rank
+@sleep 1
+ttl guild npc heard TtlBotFlowA "Free Guild: rank F"
+# The board, and a rank-F kill bounty in slot 1 (taken through "Take a bounty" -> "Bounty 1").
+ttl guild roll
+ttl guild post rabbit_cull
+ttl guild npc press TtlBotFlowA ttl.npc.receptionist.1 default button_board
+@sleep 1
+ttl guild npc heard TtlBotFlowA "Cull the Horned Rabbits"
+ttl guild npc press TtlBotFlowA ttl.npc.receptionist.1 default button_take
+@sleep 1
+ttl guild npc press TtlBotFlowA ttl.npc.receptionist.1 take button_slot_1
+@sleep 1
+ttl guild expect TtlBotFlowA accepted_rabbit_cull true
+ttl guild expect TtlBotFlowA got_rabbit_cull 0
+# Eight kills (on the kill objective, as the game counts them); the guild's own poll notices them, no staff sample.
+scoreboard players add TtlBotFlowA ttl.g.tensura_horned_rabbit 8
+@until 15 ttl guild expect TtlBotFlowA ready_rabbit_cull true
+# (The poll also tells the soul '"Cull the Horned Rabbits" is done.'; not asserted: after a /reload the poll that started at
+# boot still runs the old script, a restart is clean.)
+# "What is my rank?" shows the progress; "Hand in my work" pays 2 silver and 1 point.
+ttl guild npc press TtlBotFlowA ttl.npc.receptionist.1 default button_rank
+@sleep 1
+ttl guild npc heard TtlBotFlowA "8/8 (ready"
+ttl guild npc press TtlBotFlowA ttl.npc.receptionist.1 default button_turnin
+@sleep 1
+ttl guild expect TtlBotFlowA done 1
+ttl guild expect TtlBotFlowA points 1
+ttl guild expect TtlBotFlowA balance 20
+ttl guild expect TtlBotFlowA stage F
+ttl rep expect TtlBotFlowA blumund value 1
+ttl guild npc heard TtlBotFlowA "Rabbits\" complete."
+# Once a day: the same bounty cannot be taken again.
+ttl guild npc press TtlBotFlowA ttl.npc.receptionist.1 take button_slot_1
+@sleep 1
+ttl guild npc heard TtlBotFlowA "already completed"
+# Rank up: 9 points (test hook) + one more bounty = 10 = rank E, told to the player, the stage follows.
+ttl guild test TtlBotFlowA points_9
+ttl guild post zombie_sweep
+ttl guild npc press TtlBotFlowA ttl.npc.receptionist.1 take button_slot_1
+@sleep 1
+ttl guild expect TtlBotFlowA accepted_zombie_sweep true
+scoreboard players add TtlBotFlowA ttl.g.minecraft_zombie 15
+@until 15 ttl guild expect TtlBotFlowA ready_zombie_sweep true
+ttl guild npc press TtlBotFlowA ttl.npc.receptionist.1 default button_turnin
+@sleep 1
+ttl guild expect TtlBotFlowA done 2
+ttl guild expect TtlBotFlowA points 10
+ttl guild expect TtlBotFlowA rank E
+ttl guild expect TtlBotFlowA stage E
+ttl guild expect TtlBotFlowA balance 40
+ttl guild npc heard TtlBotFlowA "you are now rank E"
+# Clean up: the receptionist stays (the real one); the bot's record goes.
+ttl guild reset TtlBotFlowA
+ttl guild npc heard TtlBotFlowA clear
+ttl cast unload
+ttlbot remove TtlBotFlowA

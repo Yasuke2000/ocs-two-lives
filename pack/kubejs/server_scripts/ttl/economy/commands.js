@@ -50,6 +50,21 @@ ServerEvents.commandRegistry(event => {
     }
   }
   var say = (ctx, line) => ctx.source.sendSystemMessage(Text.of(line))
+  // Player-facing commands (what the guild NPCs' dialog buttons run): the answer reaches a player behind an Easy NPC
+  // dialog too (TtlCmd.reply: Easy NPC suppresses a button command's output), and a refusal (a thrown string: "you have
+  // no accepted bounties") is the player's answer, logged as info and not as a script failure.
+  var answer = (ctx, line) => TtlCmd.reply(ctx, typeof line === 'string' ? Text.of(line) : line)
+  var plain = e => String(e) === 'Life 2 only' ? 'The Free Guild only takes on souls reborn in the Tensura world (Life 2).' : String(e)
+  var plogged = fn => ctx => {
+    try {
+      return fn(ctx)
+    } catch (e) {
+      if (typeof e === 'string') console.info(`[ttl] guild: ${ctx.source.getTextName()} refused: ${e}`)
+      else console.error(`[ttl] economy command failed: ${e}`)
+      TtlCmd.refuse(ctx, typeof e === 'string' ? plain(e) : String(e), typeof e !== 'string')
+      return 0
+    }
+  }
   var ops = src => src.hasPermission(2)
   var str = (ctx, name) => String(Arguments.STRING.getResult(ctx, name))
   var num = (ctx, name) => Number(Arguments.INTEGER.getResult(ctx, name))
@@ -60,36 +75,61 @@ ServerEvents.commandRegistry(event => {
   // ---- guild: players ----
 
   // The optional trailing `giver` argument: a run that has none must not read it (getResult throws then).
+  // An open bounty's line ends in a [Take] link that runs `/ttl guild take <n> [giver]` as the player.
   var board = withGiver => ctx => {
     var p = self(ctx)
     TtlGuild.requireLife2(p)
-    TtlGuild.boardLines(server(ctx), p, withGiver ? str(ctx, 'giver') : null).forEach(l => say(ctx, l))
+    var giver = withGiver ? str(ctx, 'giver') : null
+    var lines = TtlGuild.boardLines(server(ctx), p, giver)
+    var list = TtlGuild.entries(server(ctx), giver)
+    var g = TtlGuild.read(p)
+    lines.forEach((l, i) => {
+      var e = i > 0 ? list[i - 1] : null
+      var text = Text.of(l)
+      if (e && TtlGuild.slotStatus(p, g, e) === 'open') {
+        try {
+          text = Text.of(`${l} `).append(Text.green('[Take]').clickRunCommand(`/ttl guild take ${giver ? e.local : e.slot}${giver ? ` ${giver}` : ''}`))
+        } catch (x) {
+          text = Text.of(l)
+        }
+      }
+      answer(ctx, text)
+    })
     return 1
   }
 
+  // A bounty of the other giver: say who gives it out (guild.js throws the bare code "wrong_giver").
   var take = withGiver => ctx => {
     var p = self(ctx)
-    var e = TtlGuild.take(server(ctx), p, str(ctx, 'ref'), withGiver ? str(ctx, 'giver') : null)
-    say(ctx, `Free Guild: you accepted "${e.b.title}": ${TtlGuild.what(e.b)}. Reward: ${TtlGuild.rewardText(e.b)}.`)
+    var giver = withGiver ? str(ctx, 'giver') : null
+    var e
+    try {
+      e = TtlGuild.take(server(ctx), p, str(ctx, 'ref'), giver)
+    } catch (err) {
+      if (String(err) !== 'wrong_giver') throw err
+      throw giver === 'fuze' ? 'that job is on the desk board: take it from a guild receptionist'
+        : `that contract is Guildmaster Fuze's to give (rank ${TtlGuild.conf().guild.fuze_min_rank} and up)`
+    }
+    answer(ctx, `Free Guild: you accepted "${e.b.title}": ${TtlGuild.what(e.b)}. Reward: ${TtlGuild.rewardText(e.b)}.`)
     return 1
   }
 
   var turnin = withGiver => ctx => {
     var n = TtlGuild.turnin(server(ctx), self(ctx), withGiver ? str(ctx, 'giver') : null)
-    say(ctx, `Free Guild: ${n} bount${n === 1 ? 'y' : 'ies'} handed in.`)
+    answer(ctx, `Free Guild: ${n} bount${n === 1 ? 'y' : 'ies'} handed in.`)
     return 1
   }
 
   var abandon = ctx => {
     var e = TtlGuild.abandon(server(ctx), self(ctx), str(ctx, 'ref'))
-    say(ctx, `Free Guild: you gave up "${e.b.title}".`)
+    answer(ctx, `Free Guild: you gave up "${e.b.title}".`)
     return 1
   }
 
   var status = ctx => {
     var p = self(ctx)
     TtlGuild.requireLife2(p)
-    TtlGuild.statusLines(server(ctx), p).forEach(l => say(ctx, l))
+    TtlGuild.statusLines(server(ctx), p).forEach(l => answer(ctx, l))
     return 1
   }
 
@@ -231,18 +271,18 @@ ServerEvents.commandRegistry(event => {
   var meritShow = ctx => {
     var p = self(ctx)
     TtlGuild.requireLife2(p)
-    TtlMerit.lines(server(ctx), p).forEach(l => say(ctx, l))
+    TtlMerit.lines(server(ctx), p).forEach(l => answer(ctx, l))
     return 1
   }
 
   var worksMark = ctx => {
     var r = TtlMerit.mark(server(ctx), self(ctx))
-    say(ctx, `Public Works marked: ${r.key}${r.faction ? ` (${r.faction})` : ' (no faction region: merit pays no reputation here)'}`)
+    answer(ctx, `Public Works marked: ${r.key}${r.faction ? ` (${r.faction})` : ' (no faction region: merit pays no reputation here)'}`)
     return 1
   }
 
   var worksUnmark = ctx => {
-    say(ctx, `Public Works released: ${TtlMerit.unmark(server(ctx), self(ctx))}`)
+    answer(ctx, `Public Works released: ${TtlMerit.unmark(server(ctx), self(ctx))}`)
     return 1
   }
 
@@ -340,14 +380,14 @@ ServerEvents.commandRegistry(event => {
 
   event.register(Commands.literal('ttl')
     .then(Commands.literal('guild')
-      .then(Commands.literal('board').executes(logged(board(false)))
-        .then(Commands.argument('giver', Arguments.STRING.create(event)).executes(logged(board(true)))))
-      .then(Commands.literal('take').then(Commands.argument('ref', Arguments.STRING.create(event)).executes(logged(take(false)))
-        .then(Commands.argument('giver', Arguments.STRING.create(event)).executes(logged(take(true))))))
-      .then(Commands.literal('turnin').executes(logged(turnin(false)))
-        .then(Commands.argument('giver', Arguments.STRING.create(event)).executes(logged(turnin(true)))))
-      .then(Commands.literal('abandon').then(Commands.argument('ref', Arguments.STRING.create(event)).executes(logged(abandon))))
-      .then(Commands.literal('status').executes(logged(status)))
+      .then(Commands.literal('board').executes(plogged(board(false)))
+        .then(Commands.argument('giver', Arguments.STRING.create(event)).executes(plogged(board(true)))))
+      .then(Commands.literal('take').then(Commands.argument('ref', Arguments.STRING.create(event)).executes(plogged(take(false)))
+        .then(Commands.argument('giver', Arguments.STRING.create(event)).executes(plogged(take(true))))))
+      .then(Commands.literal('turnin').executes(plogged(turnin(false)))
+        .then(Commands.argument('giver', Arguments.STRING.create(event)).executes(plogged(turnin(true)))))
+      .then(Commands.literal('abandon').then(Commands.argument('ref', Arguments.STRING.create(event)).executes(plogged(abandon))))
+      .then(Commands.literal('status').executes(plogged(status)))
       .then(Commands.literal('roll').requires(ops)
         .executes(logged(roll(false)))
         .then(Commands.argument('which', Arguments.STRING.create(event)).executes(logged(roll(true)))))
@@ -366,10 +406,10 @@ ServerEvents.commandRegistry(event => {
         .then(Commands.literal('list').executes(logged(deskList))))
       .then(expectTree('guild', guildFacts).requires(ops)))
     .then(Commands.literal('merit')
-      .executes(logged(meritShow))
+      .executes(plogged(meritShow))
       .then(Commands.literal('works')
-        .then(Commands.literal('mark').executes(logged(worksMark)))
-        .then(Commands.literal('unmark').executes(logged(worksUnmark))))
+        .then(Commands.literal('mark').executes(plogged(worksMark)))
+        .then(Commands.literal('unmark').executes(plogged(worksUnmark))))
       .then(Commands.literal('test').requires(ops)
         .then(Commands.argument('target', Arguments.PLAYER.create(event))
           .then(Commands.argument('block', Arguments.STRING.create(event))
