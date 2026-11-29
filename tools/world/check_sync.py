@@ -293,7 +293,8 @@ check("lore_west: Holy Void label at (-5536,-920) on the wasteland", lab == [-55
       f"{lab}, biome {biome_at(-5536, -920)}")
 check("lore_west: region V palette is the wasteland", [b[0] for b in reg["regions"]["V"]["biomes"]] == ["tensura:barren_land", "minecraft:badlands"])
 locs = {m["id"]: m for m in json.loads((ROOT / "design" / "data" / "map_locations.json").read_text(encoding="utf-8"))["markers"]}
-for mid, want in (("canon-heaven-tower", "Lubelius"), ("adventure-terraced-pitch-orchard", "Lubelius"), ("canon-coleus", "Coleus"),
+# region_borders (29/11/2026) moved Heaven Tower and Pitch Orchard (z >= -330) to Damargania; Coleus is region C
+for mid, want in (("canon-heaven-tower", "Damargania"), ("adventure-terraced-pitch-orchard", "Damargania"), ("canon-coleus", "Coleus"),
                   ("adventure-caravan-parley-yard", "Coleus"), ("extra-extra-west-road-inn", "Coleus")):
     d = locs.get(mid, {}).get("detail", "")
     check(f"lore_west: marker {mid} tagged {want}", f"&middot; {want}<br>" in d)
@@ -310,8 +311,9 @@ def chunk(x, z):
     return rows[z // 16 + orow][x // 16 + oc]
 
 
-check("lore_west: canon_map Heaven Tower and Lubelius core are Lubelius, the label point Damargania",
-      chunk(-4200, -200) == "L" and chunk(-4200, -700) == "L" and chunk(-3791, -252) == "L" and chunk(-5536, -920) == "V")
+check("lore_west + region_borders: canon_map Lubelius core is Lubelius; Heaven Tower, Pitch Orchard and the label point "
+      "are Damargania (Lubelius's south border is z -330 since 29/11/2026)",
+      chunk(-4200, -200) == "V" and chunk(-4200, -700) == "L" and chunk(-3791, -252) == "V" and chunk(-5536, -920) == "V")
 check("lore_west: wheat fields / trees / wasteland surface blocks", True, "builds and block edits: not raster data (see the report)")
 
 # ---------------- F1: the PLANNED fixes of world/build/BUILD_AUDIT.md (programs/source_sync/f1.py) ----------------
@@ -344,8 +346,8 @@ check("F1/F4/laura_v3 canon_regions: Laura landmark 'Laura (Eurazania capital)' 
       "1335,1110, F4 moved it onto the laura_v2 anchor, laura_v3 to the cliff-foot palace); no 'rebuilt'",
       lms.get("Laura (Eurazania capital)", {}).get("at") == [1340, 1180] and not any("rebuilt" in n for n in lms))
 ht = [l for l in reg["landmarks"] if l["name"].startswith("Heaven Tower")]
-check("F1 canon_regions: Heaven Tower stays at (-4200,-200) in region L (owner rule), label without 'Damargania'",
-      len(ht) == 1 and ht[0]["at"] == [-4200, -200] and "Damargania" not in ht[0]["name"] and chunk(-4200, -200) == "L",
+check("F1 canon_regions: Heaven Tower stays at (-4200,-200), now in region V (owner decision 29/11/2026), label without 'Damargania'",
+      len(ht) == 1 and ht[0]["at"] == [-4200, -200] and "Damargania" not in ht[0]["name"] and chunk(-4200, -200) == "V",
       ht[0]["name"] if ht else "missing")
 # E3: barren ellipse -> savanna farmland
 check("F1 E3: no tensura:barren_land left east of x 0 (Eurazania)", int(((bio == P_["tensura:barren_land"]) & (XA > 0)).sum()) == 0)
@@ -430,9 +432,10 @@ check("F1 Lubelius patch: forest on the Lubelius side (x < -3600), plains ecoton
       fw >= 0.75 and pe >= 0.75, f"forest {fw:.0%} of {int((wasl & (XA < -3600)).sum())} px, plains {pe:.0%}; patch {int(wasl.sum()) * 16} m2")
 mc = np.hypot(XA + 3563, ZA + 357) <= 40
 check("F1 Lubelius patch: 40-block open clearing round Mirror Catchment (no forest)", int((mc & (bio == P_["minecraft:forest"])).sum()) == 0)
-nL = sum(1 for x in range(-3648, -3515, 16) for z in range(-464, 75, 16) if chunk(x, z) == "L")
-check("F1 Lubelius patch: its forest chunks are Lubelius (L) in canon_map; Mirror Catchment stays V",
-      nL >= 50 and chunk(-3563, -357) == "V", f"{nL} L chunks in the box")
+nG = sum(1 for x in range(-3648, -3515, 16) for z in range(-330, 75, 16) if chunk(x, z) == "G")
+nA = sum(1 for x in range(-3648, -3515, 16) for z in range(-330, 75, 16) if chunk(x, z) not in ".~")
+check("F1 Lubelius patch + region_borders: its forest chunks south of z -330 are Englassia (G) in canon_map; Mirror "
+      "Catchment is G", nA and nG == nA and chunk(-3563, -357) == "G", f"{nG} of {nA} land chunks G in the box")
 # E-C: the road gap
 lk = roads.get("treyni_eurazania_link")
 check("F1 E-C: treyni_eurazania_link in roads.json as a 3-wide trail", bool(lk) and lk["kind"] == "trail" and lk["half"] == 1)
@@ -651,8 +654,8 @@ check("damargania_east: forest belt >= ~150 blocks wide east of the wasteland (e
       bool(_blen) and min(_blen) >= 140 and np.median(_blen) >= 200,
       f"min {min(_blen)}, p10 {np.percentile(_blen, 10):.0f}, median {np.median(_blen):.0f} blocks over {len(_blen)} rows" if _blen else "none")
 _ht = BIOMES[bio[px_of(-4200, -200)]]
-check("damargania_east: Heaven Tower (-4200,-200) not barren and still Lubelius (L) in canon_map",
-      _ht not in ("tensura:barren_land", "minecraft:badlands") and chunk(-4200, -200) == "L", _ht)
+check("damargania_east: Heaven Tower (-4200,-200) not barren; region_borders: in Damargania (V) in canon_map",
+      _ht not in ("tensura:barren_land", "minecraft:badlands") and chunk(-4200, -200) == "V", _ht)
 check("damargania_east: canon_map: the new wasteland is V (-5000,-200), the belt west of Lubelius is L (-4780,-700), the label point V",
       chunk(-5000, -200) == "V" and chunk(-4780, -700) == "L" and chunk(-5536, -920) == "V",
       f"{chunk(-5000, -200)} {chunk(-4780, -700)} {chunk(-5536, -920)}")
@@ -909,6 +912,36 @@ check("laura_inn: own spots.toml laura.innkeeper filled (no pending) = the recei
 _lim = _ml.get("canon-laura-inn", {})
 check("laura_inn: BlueMap marker canon-laura-inn on the inn's porch (1325,77,1380)",
       _lim.get("position") == [1325, 77, 1380] and "Golden Fang" in _lim.get("detail", ""), str(_lim.get("position")))
+
+# ---------------- region_borders: coherent letters round Lubelius, Heaven Tower, Coleus (source_sync/region_borders.py) ----
+_rc = reg["regions"].get("C", {})
+check("region_borders: region C 'Kingdom of Coleus' with a banner_subtitle, in map_label_order, label on a C cell",
+      _rc.get("name") == "Kingdom of Coleus" and bool(_rc.get("banner_subtitle")) and "C" in reg.get("map_label_order", "")
+      and chunk(*_rc.get("label_at", [0, 0])) == "C", str(_rc.get("label_at")))
+check("region_borders: Coleus (-3520,-860) is C, Mirror Catchment (-3563,-357) is G, Heaven Tower (-4200,-200) is V, "
+      "Lubelius city (-3857,-744) is L", (chunk(-3520, -860), chunk(-3563, -357), chunk(-4200, -200), chunk(-3857, -744))
+      == ("C", "G", "V", "L"), f"{chunk(-3520, -860)} {chunk(-3563, -357)} {chunk(-4200, -200)} {chunk(-3857, -744)}")
+_nl = sum(1 for x in range(-4900, -3200, 16) for z in range(-330 + 8, 88, 16) if chunk(x, z) == "L")
+_nv = sum(1 for x in range(-3648, -3200, 16) for z in range(-400 + 8, 88, 16) if chunk(x, z) == "V")
+check("region_borders: no Lubelius (L) south of z -330 and no Damargania (V) strip east of x -3650 up to z 88",
+      _nl == 0 and _nv == 0, f"{_nl} L, {_nv} V chunks")
+# every site of index.json: one letter holds >= 90% of the land chunks inside its radius (study section 7.1)
+_split_ok = {"treyni_shrine", "ogre_village_ruin"}     # on the Jura / Lake Siss border on purpose
+_split = []
+for _s in idx["sites"]:
+    _r = max(int(_s.get("r") or 8), 8)
+    _cnt = {}
+    for _cz in range((_s["z"] - _r) // 16, (_s["z"] + _r) // 16 + 1):
+        for _cx in range((_s["x"] - _r) // 16, (_s["x"] + _r) // 16 + 1):
+            if math.hypot(_cx * 16 + 8 - _s["x"], _cz * 16 + 8 - _s["z"]) <= _r:
+                _ch = rows[_cz + orow][_cx + oc]
+                if _ch not in ".~":
+                    _cnt[_ch] = _cnt.get(_ch, 0) + 1
+    if _cnt and max(_cnt.values()) < 0.9 * sum(_cnt.values()) and _s["id"] not in _split_ok:
+        _split.append(f"{_s['id']} {_cnt}")
+check("region_borders: every site lies in one region (>= 90% of its land chunks; Treyni shrine and the ogre ruin on "
+      "the J/W border on purpose)", not _split, "; ".join(_split))
+check("region_borders: canon_regions _doc note", any(d.startswith("region_borders 29/11/2026") for d in reg["_doc"]))
 
 # ---------------- gen_map / local.sh ----------------
 g = subprocess.run([sys.executable, str(ROOT / "tools" / "gen_map.py"), "--check"], capture_output=True, text=True)

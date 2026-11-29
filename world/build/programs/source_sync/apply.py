@@ -25,6 +25,8 @@ Package sacred_mountain_v2 (25/11/2026, sacred_mountain_v2.py, called last): the
 with the summit temple; the only package that patches height.png and rugged.png (the mountain box, from the live terrain).
 Package laura_quarter (26/11/2026, laura_quarter.py, called after sacred_mountain_v2): Laura's city quarter on the gate
 road below the palace (exclude.png site bit over its build boxes, height.png / rugged.png over its terraces).
+Package region_borders (29/11/2026, region_borders.py, called last for canon_map.txt and canon_regions.json): coherent
+region letters round Lubelius, Heaven Tower and Coleus (new region C); letters only, no raster.
 Package F4 (25/11/2026, f4.py, called after F1): the six anchor builds (two footpaths, worldgen exclusion, Laura
 landmark at the built palace anchor).
 
@@ -53,6 +55,7 @@ import laura_v3  # noqa: E402
 import elmine_tree  # noqa: E402
 import sacred_mountain_v2  # noqa: E402
 import laura_quarter  # noqa: E402
+import region_borders  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[4]
 W = ROOT / "pack" / "config" / "ttl" / "world"
@@ -400,6 +403,7 @@ def main():
                          "its terraces (x 1302..1341, z 1299..1466); sites and roads unchanged: source_sync/laura_quarter.py; "
                          "receipt world/build/receipts/laura_quarter.json",
         "note": "world/map.svg does not have these yet: a svg2rasters/build.py --apply run would undo them"}
+    region_borders.index_note(index)
     (W / "index.json").write_text(json.dumps(index, indent=1) + "\n", encoding="utf-8")
 
     # ---------------- canon_map.txt: Heaven Tower and the temperate Lubelius area are Lubelius ----------------
@@ -431,6 +435,7 @@ def main():
         lines[k] = "".join(chars)
     f1.canon_map(lines, first, oc, orow, f1_info["lub_forest"], log)
     damargania_east.canon_map(lines, first, oc, orow, log)
+    region_borders.canon_map(lines, first, oc, orow, log, region_borders.desert_major(np.asarray(bio, dtype=np.int32), pal))
     (W / "canon_map.txt").write_text("\n".join(lines), encoding="utf-8")
     log.append(f"canon_map.txt: {nre} chunks V -> L (temperate Lubelius + Heaven Tower circle)")
 
@@ -459,6 +464,7 @@ def main():
     elmine_tree.regions(reg, log)
     sacred_mountain_v2.regions(reg, log)
     laura_quarter.regions(reg, log)
+    region_borders.regions(reg, log)
     REGIONS.write_text(json.dumps(reg, indent=2) + "\n", encoding="utf-8")
     log.append("canon_regions.json: Sainte Malukshure landmark -> harbour, V palette -> barren_land/badlands")
 

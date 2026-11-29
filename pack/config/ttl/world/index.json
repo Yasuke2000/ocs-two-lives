@@ -2478,6 +2478,7 @@
   "elmine_tree": "Elmine's Divine Tree (live 25/11/2026): elmine_tree_path (hub -> lake bridge -> north stair), elmine_east_path, elmine_west_path, exclude site bit over the build boxes; site plate and landmark unchanged: source_sync/elmine_tree.py; receipt world/build/receipts/elmine_world_tree.json",
   "sacred_mountain_v2": "the Sacred Mountain as the anime's jagged rock peak with the white summit temple (live 25/11/2026): height.png + rugged.png over the mountain box from the live terrain, site sacred_mountain on the summit plateau (-4374,-882) r 20 y 264, sacred_mountain_trail ends at the stair foot, exclude site bit over temple / stair / lodge: source_sync/sacred_mountain_v2.py; receipt world/build/receipts/sacred_mountain_v2.json",
   "laura_quarter": "Laura's city quarter on the gate road below the palace (live 26/11/2026): market plaza, warriors' hall, training arena, 11 houses; exclude site bit over the build boxes, height.png + rugged.png over its terraces (x 1302..1341, z 1299..1466); sites and roads unchanged: source_sync/laura_quarter.py; receipt world/build/receipts/laura_quarter.json",
-  "note": "world/map.svg does not have these yet: a svg2rasters/build.py --apply run would undo them"
+  "note": "world/map.svg does not have these yet: a svg2rasters/build.py --apply run would undo them",
+  "region_borders": "coherent region letters round Lubelius, Heaven Tower and Coleus (29/11/2026, owner decisions): canon_map letters only (new region C Kingdom of Coleus, Lubelius south border z -330 so Heaven Tower is V, the V strip east of Lubelius south of z -400 is G); no raster changed: source_sync/region_borders.py; world/build/TERRAIN_STUDY.md 7.1"
  }
 }
