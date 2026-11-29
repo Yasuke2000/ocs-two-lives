@@ -208,9 +208,9 @@ hay bale, lantern post with its fence) and the junction sign with its fence post
 
 | Site | Footprint | Cells | Junction sign removed | Read-back |
 | --- | --- | --- | --- | --- |
-| breaker_steps | -193..-170, 1331..1356 | 866 (+1 extra) | -220 63..64 1363 | 866/866, sign 2/2 |
-| six_waymark_walk | -757..-734, 823..846 | 338 (+5 extras) | -769 71..72 824 | 338/338, sign 2/2 |
-| split_oak_nursery | -727..-704, -445..-422 | 877 (+2 extras) | -716 69..70 -460 | 877/877, sign 2/2 |
+| breaker_steps | -193..-171, 1331..1355 | 866 (+1 extra) | -220 63..64 1363 | 866/866, sign 2/2 |
+| six_waymark_walk | -757..-735, 823..845 | 338 (+5 extras) | -769 71..72 824 | 338/338, sign 2/2 |
+| split_oak_nursery | -727..-705, -445..-423 | 877 (+2 extras) | -716 69..70 -460 | 877/877, sign 2/2 |
 
 Left: the three trails (dirt path from the road to the old entrance) were not touched (trail cells). **Roads agent:**
 take out or let fade the trails to -193 1343, -757 834 and -716 -445; they now end in grass. Their rows are dropped from
