@@ -1,0 +1,932 @@
+{
+ "id": "fix_eurazania",
+ "title": "Fix package F2: Eurazania rebiome (barren ellipse, jungle rectangle, snow cap), Lubelius barren patch -> forest, road-gap trail treyni_eurazania_link, 4 orchards",
+ "status": "BUILT",
+ "date": "24/11/2026",
+ "approved": "Yasuke (owner), 24/11/2026: every BUILD_AUDIT fix except moving Heaven Tower (it stays at (-4200,73,-200))",
+ "plan": "world/build/programs/fix_eurazania/PLAN.md",
+ "audit_items": [
+  "E3",
+  "E4",
+  "E5",
+  "E6",
+  "E8 / E-C",
+  "E11 (host biome)",
+  "section 2 (Lubelius patch)"
+ ],
+ "not_in_scope": [
+  "laura_v2 (palace move, capital town, its 4,078 biome quarts: palace savanna_plateau blob, town + fields plains blobs)",
+  "Heaven Tower (owner rule: stays)",
+  "Laura's current town and palace (untouched; inside their build boxes)"
+ ],
+ "source_of_truth": "pack/config/ttl/world/biome.png + roads.json as written by F1 (world/build/programs/source_sync/f1.py); target quarts = biome.png pixels that differ from world/build/sync_backup/f1/.../biome.png, minus laura_v2's blobs",
+ "areas": {
+  "e3_ellipse": "x 420..1183, z 868..1359 (+ 73 warped-edge quarts at x 420..475, z 1100..1139)",
+  "e6_massif": "x 1180..1627, z 868..1091",
+  "e5_jungle": "x 640..1675, z 1092..2291",
+  "lubelius_patch": "x -3656..-3521, z -464..67",
+  "trail": "(555.7,472.6) on treyni_marsh_trail -> (516,612) on eurazania_road, 147 blocks"
+ },
+ "biomes": {
+  "method": "read-before-write: live surface biome of every target quart checked against the pre-F1 raster (all match except BiomeManager fuzz at quart edges; 1 Lubelius quart is desert_of_death instead of barren_land, both in F1's selector, painted); old biome per quart saved BEFORE any call; set_biome y 45..300 row-merged per 64 x 64 tile (state.json), then y (lowest surface - 6)..44 for 341 quarts whose ravine / sinkhole floor lies below y 45, then 30 leftover quarts (live desert_of_death / barren_land where biome.png was already green: lore_west leftovers in the Lubelius box, fuzz ties)",
+  "calls": {
+   "e3": 1080,
+   "e6": 473,
+   "e5": 1769,
+   "lub": 186,
+   "low_floors": 341,
+   "leftovers": 31
+  },
+  "quarts": {
+   "e3": {
+    "n": 16791,
+    "frm": {
+     "tensura:barren_land": 14975,
+     "minecraft:jungle": 1090,
+     "minecraft:plains": 725,
+     "minecraft:sparse_jungle": 1
+    },
+    "to": {
+     "minecraft:savanna": 14228,
+     "minecraft:plains": 1533,
+     "minecraft:sparse_jungle": 764,
+     "minecraft:savanna_plateau": 266
+    }
+   },
+   "e6": {
+    "n": 3635,
+    "frm": {
+     "minecraft:jungle": 2563,
+     "minecraft:snowy_slopes": 811,
+     "minecraft:plains": 166,
+     "minecraft:sparse_jungle": 95
+    },
+    "to": {
+     "minecraft:sparse_jungle": 1595,
+     "minecraft:savanna_plateau": 846,
+     "minecraft:stony_peaks": 833,
+     "minecraft:windswept_savanna": 281,
+     "minecraft:savanna": 77,
+     "minecraft:plains": 3
+    }
+   },
+   "e5": {
+    "n": 22286,
+    "frm": {
+     "minecraft:jungle": 18165,
+     "minecraft:sparse_jungle": 2267,
+     "minecraft:plains": 1854
+    },
+    "to": {
+     "minecraft:sparse_jungle": 12614,
+     "minecraft:savanna": 7171,
+     "minecraft:plains": 2415,
+     "minecraft:savanna_plateau": 72,
+     "minecraft:jungle": 14
+    }
+   },
+   "lub": {
+    "n": 2676,
+    "frm": {
+     "tensura:desert_of_death": 1728,
+     "tensura:barren_land": 813,
+     "minecraft:badlands": 135
+    },
+    "to": {
+     "minecraft:forest": 1724,
+     "minecraft:plains": 952
+    }
+   }
+  },
+  "old_quarts": [
+   "programs/fix_eurazania/e3_old_quarts.json",
+   "e6_old_quarts.json",
+   "e5_old_quarts.json",
+   "lub_old_quarts.json",
+   "extra_old_quarts.json (sampled live biome)",
+   "state.json biome_low (same quarts as the job files)"
+  ],
+  "skipped_protect": "35 e3 quarts touching the protected box shaded_cistern_r2 (951..972, 977..994) stay tensura:barren_land (the bridge refuses writes there); its surface is untouched too",
+  "laura_v2_deferred_quarts": 4078
+ },
+ "surface": {
+  "e3_ground": {
+   "sand_to_grass": 210075,
+   "sand_to_coarse_dirt": 23340,
+   "sand_below_to_dirt": 689080,
+   "short_grass_tufts": 20840,
+   "dead_bushes_removed": 1596,
+   "selector": "sand / sandstone surface in the old barren quarts + 12 blocks (blended edge), not beach / river; coarse-dirt patches by value noise (10.0 %)"
+  },
+  "e6_snow": {
+   "columns": 12969,
+   "snow_layers_removed": 11275,
+   "snow_blocks_replaced": 32144,
+   "powder_snow_replaced": 3893,
+   "method": "snow layers -> air; snow_block / powder_snow replaced in place (keeps the terrain shape, no pits): y >= 200 stone with 10 % gravel + 10 % andesite, below 200 grass_block (coarse_dirt on > 1:1 slopes) over dirt; the Laura headwater lake and stream (water + 2) untouched"
+  },
+  "lub_ground": {
+   "sand_to_grass": 28500,
+   "sand_below_to_dirt": 83563,
+   "tufts_short_grass_fern": 4245,
+   "dead_bushes_removed": 269,
+   "selector": "sand in the F1 box + 10 where a 5-block blur of the green raster (+ noise) > 0.5: an organic edge toward the Coleus desert instead of a quart-grid seam"
+  }
+ },
+ "trees": {
+  "e3": {
+   "acacia": 270,
+   "oak": 187,
+   "plan": "~490 (464 from the final quart count); clumps of 2-5, trunks >= 7 apart, acacia vanilla-like (bent trunk, flat crown, ~55 % with a second fork), oak 5-7 high"
+  },
+  "e5": {
+   "mega_jungle_trunks_in_scanned_tiles": 511,
+   "mega_trunks_in_new_savanna_quarts": 206,
+   "felled": 206,
+   "log_cells_removed": 17639,
+   "leaf_cells_removed": 56118,
+   "acacia_planted": 121,
+   "acacia_target": 131,
+   "small_jungle_trees": "kept"
+  },
+  "lub": {
+   "oak": 60,
+   "birch": 38,
+   "plan": "83 forest (3 / 1000 m2) + 15 plains strip (1 / 1000 m2), clusters, 5-7 high, no palms, none in the Mirror Catchment clearing (r 40)"
+  },
+  "cleanup": {
+   "boxes_flood_filled": 108,
+   "floating_clusters_removed": 21,
+   "cells": 58,
+   "what": "vine curtains and a few leaves left hanging after felling (E5 tiles, trail corridor, orchard 1)"
+  }
+ },
+ "orchards": {
+  "pads": [
+   {
+    "centre": [
+     932,
+     948
+    ],
+    "gate": 1,
+    "job": "j20261124-224545-392",
+    "felled_trees": 3,
+    "fence": 91,
+    "lane": 25,
+    "fruit_trees": 16
+   },
+   {
+    "centre": [
+     991,
+     902
+    ],
+    "gate": 1,
+    "job": "j20261124-224545-393",
+    "felled_trees": 0,
+    "fence": 91,
+    "lane": 22,
+    "fruit_trees": 16
+   },
+   {
+    "centre": [
+     1037,
+     1024
+    ],
+    "gate": 1,
+    "job": "j20261124-224545-394",
+    "felled_trees": 0,
+    "fence": 91,
+    "lane": 24,
+    "fruit_trees": 16
+   },
+   {
+    "centre": [
+     1090,
+     1065
+    ],
+    "gate": 1,
+    "job": "j20261124-224545-395",
+    "felled_trees": 0,
+    "fence": 91,
+    "lane": 24,
+    "fruit_trees": 16
+   }
+  ],
+  "layout": "24 x 24 oak-fence plot, gate on the side facing eurazania_road, 1-wide dirt_path lane to the road, 4 x 4 fruit trees (oak trunk 4-5, oak leaves with ~35 % flowering azalea leaves)",
+  "moved_from_f1": "F1 pads (1039,938) (a 45-block ravine) and (1157,1026) (32-block jungle slope) moved to (991,902) (arc 580, north side) and (1090,1065) (arc 760); pad (1045,1030) moved to (1037,1024) (arc 690) to keep 5+ blocks off a worldgen sandstone warp pad at (1050..1055, 1041..1046). The F1 plains blobs stay as open meadow pads."
+ },
+ "trail": {
+  "id": "treyni_eurazania_link",
+  "job": "j20261124-224435-391",
+  "path_cells": 442,
+  "dirt_path": 318,
+  "coarse_dirt": 81,
+  "gravel": 43,
+  "slabs": 20,
+  "cleared_above": 325,
+  "skipped_build": 7,
+  "boulder_cells_cut": 24,
+  "trees_felled": 17,
+  "tree_log_cells": 317,
+  "tree_leaf_cells": 1847,
+  "trees_kept_edge_or_build": 1,
+  "sign": [
+   560,
+   70,
+   477
+  ],
+  "felled_tree_bases": [
+   [
+    560,
+    70,
+    486
+   ],
+   [
+    556,
+    70,
+    489
+   ],
+   [
+    554,
+    70,
+    491
+   ],
+   [
+    556,
+    70,
+    501
+   ],
+   [
+    537,
+    70,
+    554
+   ],
+   [
+    555,
+    71,
+    480
+   ],
+   [
+    555,
+    71,
+    505
+   ],
+   [
+    555,
+    71,
+    511
+   ],
+   [
+    552,
+    71,
+    520
+   ],
+   [
+    553,
+    71,
+    526
+   ],
+   [
+    548,
+    71,
+    531
+   ],
+   [
+    546,
+    71,
+    538
+   ],
+   [
+    545,
+    71,
+    543
+   ],
+   [
+    541,
+    71,
+    548
+   ],
+   [
+    533,
+    71,
+    558
+   ],
+   [
+    532,
+    71,
+    563
+   ],
+   [
+    529,
+    71,
+    572
+   ]
+  ],
+  "note": "7 path cells at the north end lie in review_fix_extra_forest_shrine_11_9's box and are the existing treyni_marsh_trail path; 1 spruce in that box kept (2.4 blocks off the centre line, not in the path)",
+  "sign_text": "front (west) 'Eurazania →' / 'Tempest ←', back (east) '← Eurazania' / 'Tempest →', waxed"
+ },
+ "exclusions": {
+  "surface": "build boxes (compact receipt job boxes + explicit receipt boxes) + 2..5 blocks (noise fade, no sand squares), exact build cells from the bridge snapshots of every receipt job + 1, protect boxes + 2..5, water + 3, path / built surfaces themselves (lore_west pass-3 rule; PLAN's 'roads half-width + 4' would have left sand stripes)",
+  "trees": "build boxes / cells / protect + 4, path or built surfaces + 3, roads.json centre lines half + 4, water + 2, 3 x 3 relief > 2, existing canopy overhead",
+  "never_written": "any column in a receipt build box or on a cell a receipt job changed (+1); the 9 protect boxes"
+ },
+ "verification": {
+  "biomes_vs_biome_png": {
+   "e3": {
+    "quarts": 16791,
+    "old_quarts_file": 16791,
+    "protect_skipped": 35,
+    "majority_ok": 16711,
+    "target_present": 16756,
+    "mismatches": 0
+   },
+   "e6": {
+    "quarts": 3635,
+    "old_quarts_file": 3635,
+    "protect_skipped": 0,
+    "majority_ok": 3613,
+    "target_present": 3635,
+    "mismatches": 0
+   },
+   "e5": {
+    "quarts": 22286,
+    "old_quarts_file": 22286,
+    "protect_skipped": 0,
+    "majority_ok": 22188,
+    "target_present": 22286,
+    "mismatches": 0
+   },
+   "lub": {
+    "quarts": 2676,
+    "old_quarts_file": 2676,
+    "protect_skipped": 0,
+    "majority_ok": 2671,
+    "target_present": 2676,
+    "mismatches": 0
+   }
+  },
+  "biomes_note": "target present in every changed quart (16 column samples); majority 99.2-99.8 %, the rest is BiomeManager fuzz at quart edges",
+  "random_sample_vs_biome_png": {
+   "eur": {
+    "samples": 3000,
+    "exact": 2770,
+    "within_fuzz": 2802,
+    "laura_v2_skipped": 108
+   },
+   "lub": {
+    "samples": 3000,
+    "exact": 2911,
+    "within_fuzz": 2984,
+    "laura_v2_skipped": 0
+   }
+  },
+  "random_sample_note": "eur misses outside the 3 x 3 fuzz window are ocean / beach / river pixels (pre-existing coast differences, not in this package); lub sampled before the leftover pass",
+  "ellipse": {
+   "columns": 239600,
+   "sand_before": 234437,
+   "sand_now": 1838,
+   "sand_now_outside_exclusions": 25,
+   "sand_pct_outside_exclusions": 0.01,
+   "sand_kept_by_exclusions": 1813,
+   "coarse_dirt_pct": 9.9,
+   "grass_pct": 87.1
+  },
+  "massif": {
+   "snow_surface_before": 12969,
+   "snow_surface_now": 0,
+   "powder_snow_now": 0,
+   "surface_now": {
+    "minecraft:stone": 10207,
+    "minecraft:oak_leaves": 3689,
+    "minecraft:jungle_leaves": 1933,
+    "minecraft:grass_block": 1100,
+    "minecraft:vine": 987
+   }
+  },
+  "lubelius_patch": {
+   "columns": 42729,
+   "sand_before": 28964,
+   "sand_now": 1107,
+   "sand_pct_outside_exclusions": 0.0,
+   "sand_kept_by_exclusions": 1107,
+   "grass_pct": 93.0
+  },
+  "lubelius_patch_kept_sand": "837 in/around the Mirror Catchment build box, 133 at water, 101 at the Coleus edge, 36 on build cells",
+  "trees_planned_vs_placed": "e3 457 / 464 (-1.5 %), e5 acacia 121 / 131 (-7.6 %), lub 98 / 98",
+  "tree_violations": [],
+  "floating_flood_fill": {
+   "boxes": 17,
+   "before_cleanup": 5,
+   "after_cleanup": 0,
+   "trunk_gaps": 0
+  },
+  "roads_bfs": {
+   "500,600": true,
+   "516,612": true,
+   "1500,1500": true
+  },
+  "roads_bfs_note": "BFS over path cells from treyni_marsh_trail (540,470); the last ~24 blocks of eurazania_road into Laura (1494..1500, 1476..1500) are a natural stone surface",
+  "trail_samples_every_8": "17/17",
+  "check_sync": "92 ok, 0 failed (tools/world/check_sync.py; sources unchanged by this package)",
+  "no_build_touched": "all 412 job snapshots intersected with the build masks: 1,279,667 cells changed, 0 on any receipt job's own cells, 0 in the 9 protect boxes; 3 natural spruce leaves of a felled trail tree at (554,74..80,479) lay on the edge of review_fix_extra_forest_shrine_11_9's box (a leaf-clearing fix whose own cells were not touched)",
+  "bluemap": "re-rendered 23:03 (lowres tiles x1..x2 z0..z3 and x-8 z-1/z0 checked): the pale oval and the snow blob are gone"
+ },
+ "job_ids": {
+  "surface_eur": [
+   "j20261124-224052-1",
+   "j20261124-224052-2",
+   "j20261124-224052-3",
+   "j20261124-224052-4",
+   "j20261124-224052-5",
+   "j20261124-224052-6",
+   "j20261124-224052-7",
+   "j20261124-224053-8",
+   "j20261124-224053-9",
+   "j20261124-224054-10",
+   "j20261124-224055-11",
+   "j20261124-224206-57",
+   "j20261124-224206-58",
+   "j20261124-224207-59",
+   "j20261124-224207-60",
+   "j20261124-224207-61",
+   "j20261124-224207-62",
+   "j20261124-224208-63",
+   "j20261124-224208-64",
+   "j20261124-224208-65",
+   "j20261124-224208-66",
+   "j20261124-224209-67",
+   "j20261124-224209-68",
+   "j20261124-224209-69",
+   "j20261124-224209-70",
+   "j20261124-224210-71",
+   "j20261124-224210-72",
+   "j20261124-224210-73",
+   "j20261124-224210-74",
+   "j20261124-224211-75",
+   "j20261124-224211-76",
+   "j20261124-224212-77",
+   "j20261124-224212-78",
+   "j20261124-224213-79",
+   "j20261124-224213-80",
+   "j20261124-224213-81",
+   "j20261124-224214-82",
+   "j20261124-224214-83",
+   "j20261124-224214-84",
+   "j20261124-224214-85",
+   "j20261124-224215-86",
+   "j20261124-224215-87",
+   "j20261124-224215-88",
+   "j20261124-224216-89",
+   "j20261124-224216-90",
+   "j20261124-224216-91",
+   "j20261124-224216-92",
+   "j20261124-224217-93",
+   "j20261124-224217-94",
+   "j20261124-224217-95",
+   "j20261124-224217-96",
+   "j20261124-224217-97",
+   "j20261124-224217-98",
+   "j20261124-224219-99",
+   "j20261124-224220-100",
+   "j20261124-224220-101",
+   "j20261124-224220-102",
+   "j20261124-224221-103",
+   "j20261124-224221-104",
+   "j20261124-224222-105",
+   "j20261124-224222-106",
+   "j20261124-224222-107",
+   "j20261124-224223-108",
+   "j20261124-224223-109",
+   "j20261124-224223-110",
+   "j20261124-224223-111",
+   "j20261124-224224-112",
+   "j20261124-224224-113",
+   "j20261124-224224-114",
+   "j20261124-224224-115",
+   "j20261124-224225-116",
+   "j20261124-224225-117",
+   "j20261124-224225-118",
+   "j20261124-224225-119",
+   "j20261124-224225-120",
+   "j20261124-224225-121",
+   "j20261124-224225-122",
+   "j20261124-224225-123",
+   "j20261124-224225-124",
+   "j20261124-224225-125",
+   "j20261124-224225-126",
+   "j20261124-224226-127",
+   "j20261124-224226-128",
+   "j20261124-224227-129",
+   "j20261124-224230-130",
+   "j20261124-224231-131",
+   "j20261124-224231-132",
+   "j20261124-224232-133",
+   "j20261124-224232-134",
+   "j20261124-224232-135",
+   "j20261124-224233-136",
+   "j20261124-224233-137",
+   "j20261124-224233-138",
+   "j20261124-224233-139",
+   "j20261124-224234-140",
+   "j20261124-224234-141",
+   "j20261124-224234-142",
+   "j20261124-224234-143",
+   "j20261124-224235-144",
+   "j20261124-224235-145",
+   "j20261124-224235-146",
+   "j20261124-224235-147",
+   "j20261124-224236-148",
+   "j20261124-224237-149",
+   "j20261124-224238-150",
+   "j20261124-224239-151",
+   "j20261124-224239-152",
+   "j20261124-224240-153",
+   "j20261124-224240-154",
+   "j20261124-224240-155",
+   "j20261124-224241-156",
+   "j20261124-224241-157",
+   "j20261124-224241-158",
+   "j20261124-224241-159",
+   "j20261124-224242-160",
+   "j20261124-224242-161",
+   "j20261124-224242-162",
+   "j20261124-224243-163",
+   "j20261124-224243-164",
+   "j20261124-224243-165",
+   "j20261124-224243-166",
+   "j20261124-224244-167",
+   "j20261124-224244-168",
+   "j20261124-224244-169",
+   "j20261124-224245-170",
+   "j20261124-224245-171",
+   "j20261124-224246-172",
+   "j20261124-224246-173",
+   "j20261124-224247-174",
+   "j20261124-224247-175",
+   "j20261124-224247-176",
+   "j20261124-224248-177",
+   "j20261124-224248-178",
+   "j20261124-224248-179",
+   "j20261124-224248-180",
+   "j20261124-224249-181",
+   "j20261124-224249-182",
+   "j20261124-224249-183",
+   "j20261124-224249-184",
+   "j20261124-224250-185",
+   "j20261124-224250-186",
+   "j20261124-224250-187",
+   "j20261124-224251-188",
+   "j20261124-224251-189",
+   "j20261124-224251-190",
+   "j20261124-224251-191",
+   "j20261124-224252-192",
+   "j20261124-224253-193",
+   "j20261124-224254-194",
+   "j20261124-224254-195",
+   "j20261124-224254-196",
+   "j20261124-224254-197",
+   "j20261124-224255-198",
+   "j20261124-224255-199",
+   "j20261124-224255-200",
+   "j20261124-224255-201",
+   "j20261124-224256-202",
+   "j20261124-224256-203",
+   "j20261124-224256-204",
+   "j20261124-224257-205",
+   "j20261124-224257-206",
+   "j20261124-224257-207",
+   "j20261124-224257-208",
+   "j20261124-224258-209",
+   "j20261124-224258-210",
+   "j20261124-224258-211",
+   "j20261124-224259-212",
+   "j20261124-224259-213",
+   "j20261124-224259-214",
+   "j20261124-224259-215",
+   "j20261124-224300-216",
+   "j20261124-224300-217",
+   "j20261124-224300-218",
+   "j20261124-224300-219",
+   "j20261124-224301-220",
+   "j20261124-224301-221",
+   "j20261124-224301-222",
+   "j20261124-224302-223",
+   "j20261124-224302-224",
+   "j20261124-224302-225",
+   "j20261124-224302-226",
+   "j20261124-224303-227",
+   "j20261124-224303-228",
+   "j20261124-224303-229",
+   "j20261124-224304-230",
+   "j20261124-224304-231",
+   "j20261124-224304-232",
+   "j20261124-224304-233",
+   "j20261124-224305-234",
+   "j20261124-224305-235",
+   "j20261124-224305-236",
+   "j20261124-224306-237",
+   "j20261124-224306-238",
+   "j20261124-224306-239",
+   "j20261124-224306-240",
+   "j20261124-224307-241",
+   "j20261124-224307-242",
+   "j20261124-224307-243",
+   "j20261124-224308-244",
+   "j20261124-224308-245",
+   "j20261124-224309-246",
+   "j20261124-224309-247",
+   "j20261124-224309-248",
+   "j20261124-224309-249",
+   "j20261124-224310-250",
+   "j20261124-224310-251",
+   "j20261124-224310-252",
+   "j20261124-224311-253",
+   "j20261124-224311-254",
+   "j20261124-224311-255",
+   "j20261124-224312-256",
+   "j20261124-224312-257",
+   "j20261124-224312-258",
+   "j20261124-224313-259",
+   "j20261124-224313-260",
+   "j20261124-224313-261",
+   "j20261124-224314-262",
+   "j20261124-224314-263",
+   "j20261124-224314-264",
+   "j20261124-224315-265",
+   "j20261124-224315-266",
+   "j20261124-224316-267",
+   "j20261124-224316-268",
+   "j20261124-224316-269",
+   "j20261124-224317-270",
+   "j20261124-224317-271",
+   "j20261124-224317-272",
+   "j20261124-224318-273",
+   "j20261124-224318-274",
+   "j20261124-224318-275",
+   "j20261124-224319-276",
+   "j20261124-224319-277",
+   "j20261124-224319-278",
+   "j20261124-224320-279",
+   "j20261124-224320-280",
+   "j20261124-224321-281",
+   "j20261124-224322-282",
+   "j20261124-224322-283",
+   "j20261124-224323-284",
+   "j20261124-224323-285",
+   "j20261124-224324-286",
+   "j20261124-224325-287",
+   "j20261124-224326-288",
+   "j20261124-224327-289",
+   "j20261124-224328-290",
+   "j20261124-224329-291",
+   "j20261124-224329-292",
+   "j20261124-224330-293",
+   "j20261124-224330-294",
+   "j20261124-224331-295",
+   "j20261124-224332-296",
+   "j20261124-224333-297",
+   "j20261124-224333-298",
+   "j20261124-224333-299",
+   "j20261124-224334-300",
+   "j20261124-224334-301",
+   "j20261124-224335-302",
+   "j20261124-224335-303",
+   "j20261124-224336-304",
+   "j20261124-224336-305",
+   "j20261124-224336-306",
+   "j20261124-224337-307",
+   "j20261124-224337-308",
+   "j20261124-224337-309",
+   "j20261124-224338-310",
+   "j20261124-224339-311",
+   "j20261124-224341-312",
+   "j20261124-224341-313",
+   "j20261124-224342-314",
+   "j20261124-224343-315",
+   "j20261124-224343-316",
+   "j20261124-224344-317",
+   "j20261124-224345-318",
+   "j20261124-224345-319",
+   "j20261124-224346-320",
+   "j20261124-224346-321",
+   "j20261124-224347-322",
+   "j20261124-224347-323",
+   "j20261124-224348-324",
+   "j20261124-224348-325",
+   "j20261124-224350-326",
+   "j20261124-224350-327",
+   "j20261124-224351-328",
+   "j20261124-224351-329",
+   "j20261124-224352-330",
+   "j20261124-224352-331",
+   "j20261124-224353-332",
+   "j20261124-224353-333",
+   "j20261124-224355-334",
+   "j20261124-224355-335",
+   "j20261124-224356-336",
+   "j20261124-224356-337",
+   "j20261124-224357-338",
+   "j20261124-224357-339",
+   "j20261124-224357-340",
+   "j20261124-224358-341",
+   "j20261124-224359-342",
+   "j20261124-224359-343",
+   "j20261124-224400-344",
+   "j20261124-224401-345",
+   "j20261124-224402-346",
+   "j20261124-224402-347",
+   "j20261124-224402-348",
+   "j20261124-224405-349",
+   "j20261124-224405-350",
+   "j20261124-224406-351",
+   "j20261124-224406-352",
+   "j20261124-224407-353",
+   "j20261124-224407-354",
+   "j20261124-224408-355",
+   "j20261124-224408-356",
+   "j20261124-224409-357",
+   "j20261124-224409-358",
+   "j20261124-224410-359",
+   "j20261124-224411-360",
+   "j20261124-224412-361",
+   "j20261124-224413-362",
+   "j20261124-224415-363",
+   "j20261124-224416-364",
+   "j20261124-224417-365",
+   "j20261124-224417-366",
+   "j20261124-224418-367",
+   "j20261124-224419-368",
+   "j20261124-224419-369",
+   "j20261124-224421-370",
+   "j20261124-224422-371",
+   "j20261124-224422-372",
+   "j20261124-224422-373",
+   "j20261124-224424-374",
+   "j20261124-224424-375",
+   "j20261124-224425-376",
+   "j20261124-224425-377",
+   "j20261124-224426-378",
+   "j20261124-224426-379",
+   "j20261124-224426-380",
+   "j20261124-224427-381",
+   "j20261124-224427-382",
+   "j20261124-224428-383",
+   "j20261124-224428-384",
+   "j20261124-224429-385",
+   "j20261124-224429-386",
+   "j20261124-224430-387",
+   "j20261124-224430-388",
+   "j20261124-224430-389",
+   "j20261124-224432-390"
+  ],
+  "surface_lub": [
+   "j20261124-224056-12",
+   "j20261124-224154-13",
+   "j20261124-224154-14",
+   "j20261124-224154-15",
+   "j20261124-224155-16",
+   "j20261124-224155-17",
+   "j20261124-224155-18",
+   "j20261124-224155-19",
+   "j20261124-224156-20",
+   "j20261124-224156-21",
+   "j20261124-224156-22",
+   "j20261124-224156-23",
+   "j20261124-224157-24",
+   "j20261124-224157-25",
+   "j20261124-224157-26",
+   "j20261124-224157-27",
+   "j20261124-224158-28",
+   "j20261124-224158-29",
+   "j20261124-224158-30",
+   "j20261124-224158-31",
+   "j20261124-224159-32",
+   "j20261124-224159-33",
+   "j20261124-224159-34",
+   "j20261124-224159-35",
+   "j20261124-224200-36",
+   "j20261124-224200-37",
+   "j20261124-224200-38",
+   "j20261124-224200-39",
+   "j20261124-224201-40",
+   "j20261124-224201-41",
+   "j20261124-224201-42",
+   "j20261124-224201-43",
+   "j20261124-224202-44",
+   "j20261124-224202-45",
+   "j20261124-224202-46",
+   "j20261124-224202-47",
+   "j20261124-224203-48",
+   "j20261124-224203-49",
+   "j20261124-224203-50",
+   "j20261124-224203-51",
+   "j20261124-224204-52",
+   "j20261124-224204-53",
+   "j20261124-224204-54",
+   "j20261124-224204-55",
+   "j20261124-224205-56"
+  ],
+  "orchards": [
+   "j20261124-224545-392",
+   "j20261124-224545-393",
+   "j20261124-224545-394",
+   "j20261124-224545-395"
+  ],
+  "trail": [
+   "j20261124-224435-391"
+  ],
+  "cleanup": [
+   "j20261124-225157-396",
+   "j20261124-225200-397",
+   "j20261124-225202-398",
+   "j20261124-225203-399",
+   "j20261124-225206-400",
+   "j20261124-225206-401",
+   "j20261124-225207-402",
+   "j20261124-225208-403",
+   "j20261124-225208-404",
+   "j20261124-225211-405",
+   "j20261124-225211-406",
+   "j20261124-225216-407",
+   "j20261124-225217-408",
+   "j20261124-225218-409",
+   "j20261124-225222-410",
+   "j20261124-225222-411",
+   "j20261124-225227-412"
+  ]
+ },
+ "undo": "blocks: bridge undo per job id, newest first (cleanup, trail, orchards, then surface tiles); biomes: set_biome per quart from the *_old_quarts.json files (set_biome has no bridge undo)",
+ "programs": [
+  "world/build/programs/fix_eurazania/plan.py",
+  "boxes.py",
+  "footprint.py",
+  "fetch.py",
+  "biomes.py",
+  "plan_surface.py",
+  "gen.py",
+  "orchard.py",
+  "trail.py",
+  "biomes_low.py",
+  "biomes_extra.py",
+  "cleanup.py",
+  "verify.py",
+  "float_check.py",
+  "make_receipt.py",
+  "common.py",
+  "state.json (resumable tile log)"
+ ],
+ "bluemap": {
+  "server": "http://localhost:8101 (tailnet: the owner's BlueMap over the tailnet)",
+  "look_at": {
+   "former barren ellipse + orchards": [
+    900,
+    70,
+    1000
+   ],
+   "orchard pads": [
+    [
+     932,
+     948
+    ],
+    [
+     991,
+     902
+    ],
+    [
+     1037,
+     1024
+    ],
+    [
+     1090,
+     1065
+    ]
+   ],
+   "sacred massif (snow cap gone)": [
+    1400,
+    200,
+    950
+   ],
+   "jungle rectangle edges / ecotone": [
+    900,
+    70,
+    1800
+   ],
+   "Lubelius patch forest": [
+    -3590,
+    70,
+    -200
+   ],
+   "Mirror Catchment clearing": [
+    -3563,
+    70,
+    -357
+   ],
+   "trail treyni_eurazania_link + sign": [
+    540,
+    71,
+    540
+   ]
+  },
+  "render": "bluemap update tensura (full) + targeted updates round (1050,1550) r 820, (-3590,-200) r 350, (540,540) r 120"
+ }
+}

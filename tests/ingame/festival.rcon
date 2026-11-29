@@ -1,0 +1,105 @@
+# The festival (SO-E3 on the feast engine of GD-T11: events/feast.js; settle.toml [feast.festival]). A host nation on the
+# Wave 0 probe platform (as feast.rcon): TtlBotFesA (owner) and TtlBotFesB, a settlement (infra 200) with a Granary (16 bread);
+# TtlBotFesC is a Life 2 soul of no nation, the visitor (TtlBotProbe on the platform is a second one). Fixture champions: Benimaru (A's) and Ranga (C's). Shion's pot off.
+#   A hamlet may not hold one (rank). With rank village (treasury 155 gold): the festival takes 2 meals x (1 subordinate + 2
+#   guests) = 6 bread, the feast cost 2 gold + the fee 10 gold (15500 -> 14300); C is a guest; both enter a champion (a second
+#   entry of C refused: entered); a member of no festival nation enters nothing twice. The festival ends: the tournament (the
+#   draw 0.01 forced: the first entrant wins) gives the prize of 5 gold to A's purse; no second winner line; A claims it.
+# Every block and entity is removed at the end.
+# Expect in the log: "[ttl] feast: TtlBotFesNation holds a festival at TtlBotFesTown (Town Hall): 6 meals (1 subordinates,
+# 0 residents, 2 guests), 1200 bronze", "[ttl] feast: TtlBotFesC is a guest at the festival of TtlBotFesNation",
+# "[ttl] feast: tournament round 1: Benimaru (CP ..) vs Ranga (CP ..): p .., draw 0.01 -> Benimaru".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotFesA
+ttlbot spawn TtlBotFesB
+ttlbot spawn TtlBotFesC
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl settle test TtlBotFesA wipe
+ttl nation test TtlBotFesA drop
+ttl nation test TtlBotFesB leaveparty
+ttl nation test TtlBotFesA leaveparty
+ttl nation test TtlBotFesC leaveparty
+ttl nation test TtlBotFesA life2
+ttl nation test TtlBotFesB life2
+ttl nation test TtlBotFesC life2
+ttl sub test TtlBotFesA wipe
+ttl sub test TtlBotFesC wipe
+ttl away test TtlBotFesA reset
+ttl away test TtlBotFesB reset
+ttl away test TtlBotFesC reset
+ttl feast test TtlBotFesA pot off
+clear TtlBotFesA
+execute in minecraft:overworld run tp TtlBotFesA 6 150 -2994
+execute in minecraft:overworld run tp TtlBotFesB 5 150 -2994
+execute in minecraft:overworld run tp TtlBotFesC 4 150 -2996
+execute as TtlBotFesA at TtlBotFesA run ftbchunks unclaim
+ttl as TtlBotFesA ftbteams party create TtlBotFesParty
+ttl as TtlBotFesA ftbteams party invite TtlBotFesB
+ttl as TtlBotFesB ftbteams party join TtlBotFesA
+ttl nation test TtlBotFesA boss1
+ttl econ give TtlBotFesA 8000
+ttl nation expect TtlBotFesA try_found_TtlBotFesNation ok
+execute as TtlBotFesA at TtlBotFesA run ftbchunks claim
+execute as TtlBotFesA run ttl nation deposit gold 30
+ttl settle test TtlBotFesA desk
+ttl settle expect TtlBotFesA tryfound TtlBotFesTown ok
+ttl settle test TtlBotFesA infra 200
+execute in minecraft:overworld run fill 2 150 -3008 7 150 -3008 minecraft:barrel
+ttl settle expect TtlBotFesA tryregister granary 2 150 -3008 7 150 -3008 scanning
+@until 10 ttl settle expect TtlBotFesA building granary 1
+execute in minecraft:overworld run item replace block 2 150 -3008 container.0 with minecraft:bread 16
+ttl sub test TtlBotFesA fake Benimaru tensura:goblin 30 6 4 2000 3 70 infantry
+ttl sub test TtlBotFesC fake Ranga tensura:direwolf 35 6 0 3950 2 60 beast
+# A hamlet holds no festival.
+ttl nation expect TtlBotFesA rank hamlet
+ttl feast expect TtlBotFesA tryhold festival rank
+ttl econ give TtlBotFesA 13000
+execute as TtlBotFesA run ttl nation deposit gold 130
+ttl nation expect TtlBotFesA rank village
+ttl nation expect TtlBotFesA treasury 15500
+# The festival: 6 meals (one subordinate and two guests), 12 gold.
+ttl feast expect TtlBotFesA tryhold festival ok
+ttl feast expect TtlBotFesA mode festival
+ttl feast expect TtlBotFesA guests 2
+ttl settle worker expect TtlBotFesA granary minecraft:bread 10
+ttl nation expect TtlBotFesA treasury 14300
+# The tournament: one champion per soul.
+ttl feast expect TtlBotFesA tryenter @1 ok
+ttl feast expect TtlBotFesC tryenter @1 ok
+ttl feast expect TtlBotFesC tryenter @1 entered
+ttl feast expect TtlBotFesA entrants 2
+execute as TtlBotFesA run ttl feast
+# The end: the first entrant wins on the forced draw; 5 gold into A's purse.
+ttl battle test seed 0.01
+ttl feast test TtlBotFesA end
+ttl feast expect TtlBotFesA open no
+ttl feast expect TtlBotFesA winner Benimaru
+ttl away expect TtlBotFesA purse 500
+ttl away expect TtlBotFesC purse 0
+execute as TtlBotFesA run ttl report claim
+ttl away expect TtlBotFesA purse 0
+ttl feast expect TtlBotFesC tryenter @1 nofestival
+# Clean up.
+ttl feast test TtlBotFesA pot clear
+ttl sub test TtlBotFesA wipe
+ttl sub test TtlBotFesC wipe
+execute in minecraft:overworld run fill 2 150 -3008 7 150 -3008 minecraft:air
+kill @e[type=minecraft:item,x=-11,y=148,z=-3011,dx=22,dy=8,dz=22]
+ttl settle test TtlBotFesA wipe
+execute in minecraft:overworld run tp TtlBotFesA 6 150 -2994
+execute as TtlBotFesA at TtlBotFesA run ftbchunks unclaim
+ttl nation test TtlBotFesA drop
+ttl nation test TtlBotFesB leaveparty
+ttl nation test TtlBotFesA leaveparty
+execute as TtlBotFesA at TtlBotFesA run ftbchunks unclaim
+ttl away test TtlBotFesA reset
+ttl away test TtlBotFesB reset
+ttl away test TtlBotFesC reset
+clear TtlBotFesA
+ttl probe cleanup
+ttlbot remove TtlBotFesA
+ttlbot remove TtlBotFesB
+ttlbot remove TtlBotFesC
+ttlbot remove TtlBotProbe

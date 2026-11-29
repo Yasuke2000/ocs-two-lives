@@ -237,7 +237,7 @@ const TtlForests = {
     var counts = this.counts(data.getString(this.key(id, 'counts')))
     var skips = {}
     try {
-      skips = JSON.parse(String(data.getString(this.key(id, 'skips')) || '{}'))
+      skips = JSON.parse(String(TtlStore.getRaw(data, this.key(id, 'skips')) || '{}'))
     } catch (e) {
       skips = {}
     }
@@ -271,7 +271,7 @@ const TtlForests = {
           release()
           data.putInt(self.key(id, 'piece'), i + 1)
           data.putString(self.key(id, 'counts'), counts.join(' '))
-          data.putString(self.key(id, 'skips'), JSON.stringify(skips))
+          TtlStore.putJSON(data, self.key(id, 'skips'), skips)
           server.scheduleInTicks(TtlWorks.GAP, () => next(i + 1))
         })
       }, why => {

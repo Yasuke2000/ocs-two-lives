@@ -1,0 +1,128 @@
+{
+ "id": "dwargon",
+ "title": "Armed Nation Dwargon (gate, entrance hall, cavern city)",
+ "status": "BUILT",
+ "boxes": [
+  {
+   "from": [
+    725,
+    120,
+    -1510
+   ],
+   "to": [
+    840,
+    203,
+    -1330
+   ]
+  }
+ ],
+ "literal": "Ep4-5: dwarf kingdom inside a mountain; travellers queue at a fortified gate in a cliff; guards (Kaido) check entry, a scuffle leads to a cell; inside, a city of stone buildings, smiths (Kaijin) and the king's court (Gazel) with a lavender-tiled hall.",
+ "interpretation": "Scale and layout are our interpretation: 53-wide gate facade in the south cliff (z=-1377) with 21x24 arch, two 12x13 towers to y203 with deepslate-tile (slate-blue) roofs, giant red/yellow wool banners, open dark-oak gate leaves; 9-wide approach avenue with half-slab steps and a plaza with queue lanes + notice board; 21-wide vaulted entrance hall (z -1381..-1425) with pillars, checkpoint (iron-bar line, two guard booths), Kaido's guardroom (east) and three barred cells (west); domed cavern (floor y150, ~95x80, roof up to ~y186, >=7 rock cover, ravines plugged) with paved main and cross streets, fountain plaza, lantern posts, glowstone/magic-crystal ceiling lights, 30 Tensura-mod dwarf buildings/shops, palace at the back.",
+ "checks": {
+  "walkable": "avenue (half steps) -> plaza y151 -> arch -> hall -> city -> palace; out the same way",
+  "no_floating": "foundations filled down to terrain under plaza/avenue/facade; cavern floor on stone fill from y128",
+  "roads": "avenue continues to the worldgen tempest_dwargon road end (780,-1336)",
+  "cover": "cavern roof keeps >=7 rock; 2 ravines crossing the cavern were plugged with a rock roof"
+ },
+ "anchor": [
+  780,
+  151,
+  -1390
+ ],
+ "job_ids": [
+  "j20261124-004821-453",
+  "j20261124-004827-458",
+  "j20261124-004831-460",
+  "j20261124-004839-462",
+  "j20261124-004853-464",
+  "j20261124-004859-466",
+  "j20261124-004902-468",
+  "j20261124-004906-469",
+  "j20261124-023912-918",
+  "j20261124-023916-919",
+  "j20261124-023919-920",
+  "j20261124-023923-921",
+  "j20261124-023927-922"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no4",
+   "what": "ep4 stills; img3 = Dwargon gate area: sheer rock cliff, square stone gate tower with slate-blue pyramid roof, red banner with yellow emblem, travellers queuing (refs/dwargon/ep04_img3.jpg); img4 Kaijin's smithy interior (brick walls, tongs rack)"
+  },
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no5",
+   "what": "ep5 stills: barred prison cell with tall barred windows (ep05_img3), King Gazel (ep05_img4), throne/court room with lavender square floor tiles (ep05_img5)"
+  },
+  {
+   "url": "C:/ttl/r2-handover/05-canonlocaties/Dwargon-en-Sealed-Cave/dwargon-exterior-recreated.nbt",
+   "what": "handover 13x17x36 gate arch+steps; too small for the owner's 'giant gate' brief - not placed, our larger gate follows its palette (stone bricks, tuff, dark oak, lanterns)"
+  },
+  {
+   "url": "C:/ttl/tensura-structures/data/tensura/structure/dwarf_village/",
+   "what": "Tensura mod dwarf_village pieces used as city houses/shops/smithies/royal towers/fountain/arena (referenced by path, jigsaws replaced, black-glass filler -> stone)"
+  },
+  {
+   "url": "https://www.thegeeklygrind.com/all-posts/that-time-i-got-reincarnated-as-a-slime-episode-4-review",
+   "what": "Reviewer proof pass: ep4 establishing screenshot - a single steep pointed tan/sandstone peak, small pale cream gate building with yellow accents at its foot, one straight dirt road over grassland. Minor differences with our build: our gate is dark grey stone, our mountain is green/snow-capped - changed on 24/11 morning, see anime_look_2026-11-24"
+  },
+  {
+   "url": "https://www.ten-sura.com/4GfGdAp7/wp-content/themes/tensura_portal/anime/tensura-portal-anime-tensura/assets/images/story/no4/img2.jpg",
+   "what": "Official ep4 still: queue along a tan cliff, square stone tower with grey-blue pyramid roof, red/yellow banner - matches our towers and banners"
+  },
+  {
+   "url": "https://animenewsnetwork.com/review/that-time-i-got-reincarnated-as-a-slime/episode-4/.138496",
+   "what": "Text: the dwarves live in a big mountain; supports the cavern city"
+  },
+  {
+   "url": "https://images.squarespace-cdn.com/content/6371c1aaf44e9e0252208a01/1668407439663-MVYO8D4WC6U5CVNH0U98/Screen-Shot-2018-10-22-at-2.24.50-PM.png",
+   "what": "Geekly Grind ep. 4 review screenshot (the establishing shot), saved as refs/dwargon/geekly_ep4_establishing.png and looked at: tan pointed peak, pale cream gate, one straight road over grassland"
+  }
+ ],
+ "ref_images": [
+  "refs/dwargon/ep04_img3.jpg",
+  "refs/dwargon/ep04_img4.jpg",
+  "refs/dwargon/ep05_img3.jpg",
+  "refs/dwargon/ep05_img5.jpg",
+  "refs/dwargon/geekly_ep4_establishing.png"
+ ],
+ "after_render": [
+  "refs/dwargon/after_city_floor_y150-162.png",
+  "forge/read_region-004918-1.png (gate iso, read back from world)",
+  "refs/dwargon/anime_after_oblique.png",
+  "refs/dwargon/anime_after_front.png"
+ ],
+ "programs": "programs/dwargon/dwargon_gen.py + tile_*.json + plan.json",
+ "review_proof": "24/11/2026 reviewer: web routes tried; tensura.fandom.com 402, archive/proxies blocked; see sources",
+ "anime_look_2026-11-24": {
+  "why": "Owner asked that the Dwargon exterior follows the anime (REVIEW.md open decision 3).",
+  "source_shows": "Ep. 4 establishing shot (Geekly Grind review screenshot, refs/dwargon/geekly_ep4_establishing.png): a steep, pointed tan/sandstone rock peak with tan ridges either side, a small pale cream/white gate building with yellow touches at its foot, and one straight pale dirt road over green grassland to the gate; no snow, no trees on the rock. Official still no4 (refs/dwargon/ep04_img3.jpg): tan/ochre layered cliff, pale stone tower with grey-blue pyramid roof, red banner with yellow emblem.",
+  "changed": {
+   "a_gate": "Facade and both towers recoloured in place (same shape): stone bricks -> quartz bricks/calcite/smooth sandstone mix (pale cream), cracked -> calcite, mossy -> smooth sandstone, chiseled crenels -> chiseled quartz, tuff bands and the arch outline -> yellow concrete, brazier bases -> cut sandstone. Kept: deepslate-tile (blue-grey) roofs, red/yellow wool banners, dark-oak gate leaves, iron bars. Only blocks with an open face were changed.",
+   "b_mountain": "Tan/ochre rock skin on the exposed surface of the frontal face (ellipse centre 780,-1395, radius 64 x 50, faded edge with noise; only ground above y 147 so the plain stays green): sandstone/smooth sandstone (light), white terracotta (mid), terracotta/packed mud/dripstone strata (dark), granite/coarse dirt in the blend zone. Grass, flowers and 2013 snow layers on converted ground removed. Roads, the gate and the hall/cavern interior excluded.",
+   "c_road": "The approach was already one straight axis (plaza -> avenue -> raised causeway to the T-junction at z~-1298); only the material broke it up. Plaza, arch floor, avenue and causeway (x 776..783, z -1384..-1298) resurfaced to pale cream (smooth sandstone, cut sandstone kerbs, matching slabs and walls; slab steps kept), exposed embankment faces to sandstone. No carving."
+  },
+  "cells_changed": 15309,
+  "job_ids": [
+   "j20261124-023912-918",
+   "j20261124-023916-919",
+   "j20261124-023919-920",
+   "j20261124-023923-921",
+   "j20261124-023927-922"
+  ],
+  "undo": "undo the five job ids above (newest first) to restore the previous look",
+  "checks": "Read back the whole area: world equals the simulated result (1 wall connection reshaped). Shapes unchanged (material swaps only, slab types kept), so the avenue, plaza, arch and hall walk as before; nothing floating; roads kept and only repaved on the Dwargon approach.",
+  "remaining_differences": "Our mountain is a rounded plateau (top y~185-201), not a pointed peak; reshaping would mean a large addition, not done. The rear summit plateau (z < -1440, snowy_slopes biome) keeps its snow; from the road it is hidden behind the crest, but it shows from above/BlueMap. The crest is snowy_slopes biome, so snowfall may dust it again (a biome change is not undoable through the bridge, so not done). Hills either side stay green (the anime has tan ridges there).",
+  "program": "programs/dwargon/anime_look/gen.py (+ view.py, front.py, fetch3d.py, apply.py, plan.json, jobs.json, dwargon_anime_*.json)",
+  "renders": {
+   "before": [
+    "refs/dwargon/anime_before_oblique.png",
+    "refs/dwargon/anime_before_front.png"
+   ],
+   "after": [
+    "refs/dwargon/anime_after_oblique.png",
+    "refs/dwargon/anime_after_front.png"
+   ]
+  },
+  "scale_note": "Colours and scale are our Minecraft interpretation of the anime frames."
+ }
+}

@@ -112,7 +112,7 @@ const TtlRep = {
 
   read(player) {
     try {
-      var raw = String(player.persistentData.getString(this.KEY))
+      var raw = TtlStore.getRaw(player.persistentData, this.KEY)
       var parsed = raw ? JSON.parse(raw) : {}
       return parsed && typeof parsed === 'object' ? parsed : {}
     } catch (e) {
@@ -122,7 +122,7 @@ const TtlRep = {
   },
 
   write(player, map) {
-    player.persistentData.putString(this.KEY, JSON.stringify(map))
+    TtlStore.putJSON(player.persistentData, this.KEY, map)
   },
 
   // `/ttl reset`: forget every reputation, the renown bonus and the decay clock, then rewrite the mirrors at zero
@@ -161,16 +161,19 @@ const TtlRep = {
     return this.rank(this.band(player, f)) <= this.rank(band)
   },
 
-  // A world mood (TtlChronicle, design/data/world.toml) shifts the band by whole bands for guards and shops only.
+  // A world mood (TtlChronicle, design/data/world.toml) and the World's Notice of the soul's nation (TtlNotice.moodOf,
+  // church_mood) shift the band by whole bands for guards and shops only.
   guardsHostile(player, f) {
     var shift = 0
     try { if (typeof TtlChronicle !== 'undefined') shift = TtlChronicle.mood(f, player.getServer()) } catch (e) { console.error(`[ttl] rep: world mood failed: ${e}`) }
+    try { if (typeof TtlNotice !== 'undefined') shift += TtlNotice.moodOf(player, f) } catch (e) { console.error(`[ttl] rep: notice mood failed: ${e}`) } // GD-T12a: church_mood
     return this.rank(this.band(player, f)) + shift <= this.rank(this.rules().guard_attack_at)
   },
 
   shopOpen(player, f) {
     var shift = 0
     try { if (typeof TtlChronicle !== 'undefined') shift = TtlChronicle.mood(f, player.getServer()) } catch (e) { console.error(`[ttl] rep: world mood failed: ${e}`) }
+    try { if (typeof TtlNotice !== 'undefined') shift += TtlNotice.moodOf(player, f) } catch (e) { console.error(`[ttl] rep: notice mood failed: ${e}`) } // GD-T12a: church_mood
     return this.rank(this.band(player, f)) + shift > this.rank(this.rules().shop_refuse_at)
   },
 
@@ -277,7 +280,7 @@ const TtlRep = {
 
   log(server) {
     try {
-      var raw = String(server.persistentData.getString('ttl.rep.log'))
+      var raw = TtlStore.getRaw(server.persistentData, 'ttl.rep.log')
       var list = raw ? JSON.parse(raw) : []
       return Array.isArray(list) ? list : []
     } catch (e) {
@@ -298,7 +301,7 @@ const TtlRep = {
         list.shift()
         text = JSON.stringify(list)
       }
-      server.persistentData.putString('ttl.rep.log', text)
+      TtlStore.putRaw(server.persistentData, 'ttl.rep.log', text)
     } catch (e) {
       console.warn(`[ttl] rep: could not write the log: ${e}`)
     }

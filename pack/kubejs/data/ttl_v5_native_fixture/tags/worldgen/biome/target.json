@@ -1,0 +1,44 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:is_overworld",
+    {
+      "id": "#c:is_overworld",
+      "required": false
+    },
+    "minecraft:beach",
+    "minecraft:birch_forest",
+    "minecraft:dark_forest",
+    "minecraft:desert",
+    "minecraft:forest",
+    "minecraft:frozen_peaks",
+    "minecraft:jagged_peaks",
+    "minecraft:jungle",
+    "minecraft:meadow",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:plains",
+    "minecraft:river",
+    "minecraft:snowy_plains",
+    "minecraft:snowy_slopes",
+    "minecraft:sparse_jungle",
+    "minecraft:stony_peaks",
+    "minecraft:stony_shore",
+    "minecraft:swamp",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:windswept_hills",
+    "minecraft:wooded_badlands",
+    {
+      "id": "tensura:ancient_forest",
+      "required": false
+    },
+    {
+      "id": "tensura:barren_land",
+      "required": false
+    },
+    {
+      "id": "tensura:desert_of_death",
+      "required": false
+    }
+  ]
+}

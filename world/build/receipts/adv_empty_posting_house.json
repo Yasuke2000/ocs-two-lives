@@ -1,0 +1,127 @@
+{
+ "id": "empty_posting_house",
+ "title": "Empty Posting House",
+ "status": "BUILT",
+ "note": "host biome minecraft:plains road 21m; trail 7 blocks",
+ "anchor_xyz": [
+  -2011,
+  70,
+  -695
+ ],
+ "rotation": "S",
+ "habitat_contract": "open_dry",
+ "entrance_xyz": [
+  -1999,
+  70,
+  -675
+ ],
+ "jobs": [
+  "j20261124-002744-86",
+  "j20261124-002748-88",
+  "j20261124-002749-89",
+  "j20261124-003617-276"
+ ],
+ "trail_len": 7,
+ "junction_signs": [
+  [
+   -1997,
+   71,
+   -669
+  ],
+  [
+   -1999,
+   71,
+   -669
+  ],
+  [
+   -1996,
+   71,
+   -669
+  ]
+ ],
+ "lectern_book_xyz": [
+  -2000,
+  71,
+  -677
+ ],
+ "rumor": "“The east road bag is upstairs behind the decorated door.”",
+ "rumor_speaker": "Letter runner without a spare room key",
+ "clue": "Sorting arrows and stamped drawer tabs indicate the public dispatch copy is on the ground floor.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     -1999,
+     -675
+    ],
+    "top": 70,
+    "ground_out": 70,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -1999,
+     -695
+    ],
+    "top": 70,
+    "ground_out": 70,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     -1999,
+     -675
+    ],
+    "top": 70,
+    "ground_out": 70,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -1999,
+     -695
+    ],
+    "top": 70,
+    "ground_out": 70,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-003617-276"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "hay_bale",
+   "job": "j20261124-003617-276"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-003617-276"
+  }
+ ],
+ "programs": "world/build/programs/adventures/empty_posting_house_*.json",
+ "after_render": "build\\forge\\region\\heightmap_-2041_-725_-1951_-635.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:plains",
+  "ocean_dist_blocks_raster": 124,
+  "water_dist_blocks_raster": 124,
+  "road_dist_m": 20,
+  "compromises": []
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

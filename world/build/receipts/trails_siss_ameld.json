@@ -1,0 +1,92 @@
+{
+ "id": "trails_siss_ameld",
+ "title": "Trails: Lake Siss landing to the lizardmen village, Ameld mouth to the milim_river_road (owner decision 4, 24/11/2026)",
+ "status": "BUILT",
+ "style": "3 wide, terrain-following, dirt_path 75% / coarse_dirt 20% / gravel 5%, half steps with cobblestone_slab; cuts and fills only under the 3-wide strip",
+ "trails": [
+  {
+   "name": "siss_landing_trail",
+   "from": "Lake Siss landing, jetty foot (1105,66,-221)",
+   "to": "junction with siss_cavern_and_orc_trail at (1123,69,332), about 30 blocks from the lizardmen village south entrance (1100,316)",
+   "route": "from the jetty up the north bank (ramp east of the landing sign and lookout), east along the north shore (inland up to z -293 where the shore is steep or wooded), round the east tip of the lake, over the outlet, then south-west along the south-east shore to the village trail",
+   "length_blocks": 1311,
+   "cells": 3870,
+   "why_longer_than_600": "600 was the straight-line estimate across the lake; any land route round Lake Siss is about 1,300 blocks. The east side was chosen because an inflow river enters just west of the landing jetty.",
+   "water_crossing": "one unavoidable crossing: the shallow lake outlet (1-3 deep) at x1552..1556 z-40..-22. Boardwalk deck of oak bottom slabs at y66, like the lizardmen village boardwalks, stripped-oak-log posts to the bed every third step, and an oak-fence lantern post at each end: (1557,66..68,-41) and (1551,67..69,-23)",
+   "jobs": [
+    "j20261124-193046-3436",
+    "j20261124-193047-3437",
+    "j20261124-193049-3438",
+    "j20261124-193050-3439",
+    "j20261124-193052-3440",
+    "j20261124-193053-3441",
+    "j20261124-193055-3442",
+    "j20261124-193056-3443",
+    "j20261124-193057-3444",
+    "j20261124-193059-3445",
+    "j20261124-193234-3450"
+   ],
+   "walk_test": {
+    "cells": 3870,
+    "surface_found": 3870,
+    "problems": {
+     "no_surface": 0,
+     "headroom": 0,
+     "water": 0,
+     "step>1": 0
+    },
+    "examples": {},
+    "centre_jumps>1": [
+     [
+      2,
+      68.5,
+      70.5
+     ],
+     [
+      6,
+      73.5,
+      75.5
+     ]
+    ],
+    "max_step_centre": 2.0
+   }
+  },
+  {
+   "name": "ameld_mouth_trail",
+   "from": "Ameld mouth jetty (2161,63,1197)",
+   "to": "milim_river_road at (2349,69,804)",
+   "route": "north from the fishers' jetty between the two shore trees, along the east shore of the estuary bay (the lagoon of the river mouth), then north over the hills to the road's straight east-west section",
+   "length_blocks": 477,
+   "cells": 1442,
+   "water_crossing": "none",
+   "deviation": "It follows the estuary bay rather than the main river channel: keeping to the channel would need a crossing of the bay mouth.",
+   "jobs": [
+    "j20261124-193106-3446",
+    "j20261124-193107-3447",
+    "j20261124-193109-3448",
+    "j20261124-193110-3449"
+   ],
+   "walk_test": {
+    "cells": 1442,
+    "surface_found": 1442,
+    "problems": {
+     "no_surface": 0,
+     "headroom": 0,
+     "water": 0,
+     "step>1": 0
+    },
+    "examples": {},
+    "centre_jumps>1": [],
+    "max_step_centre": 1
+   }
+  }
+ ],
+ "avoided": "no trail cell within 3 of any non-natural surface block (builds), tree trunks +1, the landing receipt box, the lizardmen village boxes (+2) and the Ameld jetty; no protected box nearby",
+ "checks": "walk test (programs/trails_siss_ameld/verify.py) reads every trail cell back: surface found for all cells, 2 blocks headroom everywhere, no water underfoot except the deck, no step over 1 block between neighbouring trail cells (one 1.5 step at the south deck end was fixed in j20261124-193234-3450). The 2 'centre jumps' listed for siss are cells skipped beside the landing sign box, not real steps; the ramp beside them rises 1 per block.",
+ "bluemap": "not added: the tensura.conf marker sets contain POIs only, no trail or road markers",
+ "images": [
+  "programs/trails_siss_ameld/siss_route.png",
+  "programs/trails_siss_ameld/ameld_route.png"
+ ],
+ "programs": "programs/trails_siss_ameld/ (fetch.py, terr.py, astar.py, route_siss.py, route_ameld.py, gen.py, cfg.json, apply.py, verify.py)"
+}

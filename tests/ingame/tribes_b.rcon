@@ -1,0 +1,39 @@
+# Tribes, restart pair part B (after tribes_a.rcon and a restart): the sworn tribe, its food contract, the waiting petitioner
+# (record and entity: persistent) and the chief survived; a week of the contract fills the larder after the restart. Then it
+# cleans up everything part A left. Also passes with a /reload instead of the restart.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotTribe
+@sleep 3
+ttl nation test TtlBotTribe life2
+execute in minecraft:overworld run tp TtlBotTribe 4 150 -2996
+@sleep 1
+ttl tribe test loop
+ttl tribe expect test_goblins open yes
+ttl tribe expect test_goblins sworn TtlBotTribe yes
+ttl tribe expect test_goblins contract food
+ttl tribe expect test_goblins chief 1
+ttl tribe expect pets TtlBotTribe 1
+ttl tribe expect petentities TtlBotTribe 1
+ttl tribe expect housing TtlBotTribe 2
+ttl tribe test test_goblins weekruns 6
+ttl events fire world_day
+ttl tribe expect larder TtlBotTribe 8
+execute as TtlBotTribe run ttl tribe larder
+ttl tribe expect larder TtlBotTribe 0
+# Clean up.
+setblock 0 150 -2999 minecraft:air
+setblock 0 150 -3000 minecraft:air
+setblock 2 150 -2999 minecraft:air
+setblock 2 150 -3000 minecraft:air
+kill @e[type=minecraft:item,x=-11,y=148,z=-3011,dx=22,dy=8,dz=22]
+ttl tribe test test_goblins reset
+ttl tribe expect petentities TtlBotTribe 0
+ttl settle test TtlBotTribe wipe
+execute as TtlBotTribe at TtlBotTribe run ftbchunks unclaim
+ttl nation test TtlBotTribe drop
+ttl nation test TtlBotProbe leaveparty
+ttl nation test TtlBotTribe leaveparty
+clear TtlBotTribe
+ttl probe cleanup
+ttlbot remove TtlBotTribe
+ttlbot remove TtlBotProbe

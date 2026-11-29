@@ -1,0 +1,18 @@
+{
+ "id": "dwarven_arena_old_anchor",
+ "title": "Old dwarven_arena anchor (1100,-980)",
+ "status": "SKIPPED",
+ "anchor": [
+  1100,
+  72,
+  -980
+ ],
+ "boxes": [],
+ "job_ids": [],
+ "sources": [],
+ "literal": "Owner correction: the arena belongs inside Dwargon.",
+ "interpretation": "Nothing built here; see dwarven_arena receipt.",
+ "checks": {},
+ "ref_images": [],
+ "after_render": null
+}

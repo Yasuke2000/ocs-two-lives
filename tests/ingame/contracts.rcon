@@ -1,0 +1,152 @@
+# Export contracts and signature industries (GD-T9: market/contracts.js, settle/signature.js; design/data/market.toml
+# [contract], settle.toml [signature]) and THE WAVE 5 EXIT: a settlement feeds its workers, ships a contract while its owner
+# is away, and reports it. A real nation on the Wave 0 probe platform (as workers.rcon): TtlBotCtrA (owner) and TtlBotCtrB,
+# chunk 0,-188 claimed, a settlement (infra 200, a village) with a Granary (#1, 16 bread), a Farm (#2, 48 farmland under young
+# wheat, a chest with a hoe, a hired hand) and a Warehouse (#3, 8 barrels at 6..9 150 -2999..-2998). Dwargo's coffer is pinned.
+#   Signature: provisions (free, at once): the farm x1.25, the granary x1 (not a provisions building); a change costs 10 gold
+#   and waits 7 days. Signing: refused away from the market (market), with 2 units (units); 8 grain a week at Dwargo signed
+#   (2.2 bronze a unit); a second contract refused (cap: a hamlet keeps 1).
+#   Both souls away 100 h (away factor 0.5, regency 0.8; the farm x1.25 with the signature: 4/day): world_day x7 -> the
+#   worker ate 7 bread (16 -> 9), the farm put 28 wheat into the Warehouse, the 7th day shipped 8 of them: Dwargo's coffer paid
+#   floor(8 x 2.2 x 1.075) = 18 bronze into the treasury, reliability 50 -> 55, a `pact` line waits unread in the owner's
+#   ledger; the login report shows it (and marks it read).
+#   The worker cleared, the Warehouse emptied (`ttl contract test week`: the next world_day is a contract's 7th): a miss
+#   (reliability 40, an "at risk" line); the next week's miss voids it: the fee of 5 gold from the treasury, state void, an
+#   urgent line.
+# Every block and entity is removed at the end; the mandate's threats (moved by 9 world_days) are reset.
+# Expect in the log: "[ttl] signature: TtlBotCtrTown of TtlBotCtrNation declares provisions", "[ttl] contracts:
+# TtlBotCtrNation signs #<n> with dwargo: 8 grain a week for 4 weeks at 2.2 bronze", "[ttl] contracts: #<n> of <key> shipped 8
+# grain to dwargo: 18 of 18 bronze, reliability 55", "[ttl] report: shown to TtlBotCtrA", "[ttl] contracts: #<n> of <key>
+# with dwargo is void (2 weeks missed); fee 500 of 500 bronze".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotCtrA
+ttlbot spawn TtlBotCtrB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl settle test TtlBotCtrA wipe
+ttl nation test TtlBotCtrA drop
+ttl nation test TtlBotCtrB leaveparty
+ttl nation test TtlBotCtrA leaveparty
+ttl nation test TtlBotCtrA life2
+ttl nation test TtlBotCtrB life2
+ttl away test TtlBotCtrA reset
+ttl away test TtlBotCtrB reset
+ttl contract test TtlBotCtrA atmarket off
+clear TtlBotCtrA
+execute in minecraft:overworld run tp TtlBotCtrA 6 150 -2994
+execute in minecraft:overworld run tp TtlBotCtrB 5 150 -2994
+execute as TtlBotCtrA at TtlBotCtrA run ftbchunks unclaim
+ttl as TtlBotCtrA ftbteams party create TtlBotCtrParty
+ttl as TtlBotCtrA ftbteams party invite TtlBotCtrB
+ttl as TtlBotCtrB ftbteams party join TtlBotCtrA
+ttl nation test TtlBotCtrA boss1
+ttl econ give TtlBotCtrA 8000
+ttl nation expect TtlBotCtrA try_found_TtlBotCtrNation ok
+execute as TtlBotCtrA at TtlBotCtrA run ftbchunks claim
+ttl nation expect TtlBotCtrA claims 1
+execute as TtlBotCtrA run ttl nation deposit gold 30
+ttl settle test TtlBotCtrA desk
+ttl settle expect TtlBotCtrA tryfound TtlBotCtrTown ok
+ttl settle test TtlBotCtrA infra 200
+ttl contract test TtlBotCtrA reset
+# The Granary (#1), the Farm (#2), the Warehouse (#3).
+execute in minecraft:overworld run fill 2 150 -3008 7 150 -3008 minecraft:barrel
+execute in minecraft:overworld run fill 2 150 -3006 9 150 -3001 minecraft:farmland[moisture=7]
+execute in minecraft:overworld run fill 2 151 -3006 9 151 -3001 minecraft:wheat
+execute in minecraft:overworld run setblock 2 150 -3007 minecraft:chest
+execute in minecraft:overworld run fill 6 150 -2999 9 150 -2998 minecraft:barrel
+ttl settle expect TtlBotCtrA tryregister granary 2 150 -3008 7 150 -3008 scanning
+@until 10 ttl settle expect TtlBotCtrA building granary 1
+ttl settle expect TtlBotCtrA tryregister farm 2 150 -3007 9 151 -3001 scanning
+@until 10 ttl settle expect TtlBotCtrA building farm 1
+ttl settle expect TtlBotCtrA tryregister warehouse 6 150 -2999 9 150 -2998 scanning
+@until 10 ttl settle expect TtlBotCtrA building warehouse 1
+execute in minecraft:overworld run item replace block 2 150 -3008 container.0 with minecraft:bread 16
+execute in minecraft:overworld run item replace block 2 150 -3007 container.0 with minecraft:iron_hoe
+ttl settle worker expect TtlBotCtrA try hire 2 ok
+ttl nation expect TtlBotCtrA treasury 2300
+# This week's objectives fixed to rows that cannot complete here (no reward moves the treasury during the test).
+ttl nation objectives test TtlBotCtrA roll road haul envoy
+# The signature industry: provisions.
+ttl settle signature expect TtlBotCtrA tryset nonesuch kind
+ttl settle signature expect TtlBotCtrA tryset provisions ok
+ttl settle signature expect TtlBotCtrA kind provisions
+ttl settle signature expect TtlBotCtrA mult 2 1.25
+ttl settle signature expect TtlBotCtrA mult 1 1
+ttl settle signature expect TtlBotCtrA tryset provisions same
+execute as TtlBotCtrA run ttl settle signature
+# Signing at Dwargo: 8 grain a week.
+ttl market set dwargo coffer 5000
+ttl contract expect TtlBotCtrA trysign dwargo grain 8 market
+ttl contract test TtlBotCtrA atmarket on
+ttl contract expect TtlBotCtrA trysign dwargo grain 2 units
+ttl contract expect TtlBotCtrA trysign blumund grain 8 good
+ttl contract expect TtlBotCtrA trysign dwargo grain 8 ok
+ttl contract expect TtlBotCtrA open 1
+ttl contract expect TtlBotCtrA reliability 50
+ttl contract expect TtlBotCtrA trysign dwargo bread 8 cap
+execute as TtlBotCtrA run ttl contract
+execute as TtlBotCtrA run ttl contract offers dwargo
+# The owner is away: a week of world_days. The worker eats, the farm fills the Warehouse, the 7th day ships.
+ttl away test TtlBotCtrA offline 100
+ttl away test TtlBotCtrB offline 100
+ttl events fire world_day
+ttl events fire world_day
+ttl events fire world_day
+ttl events fire world_day
+ttl events fire world_day
+ttl events fire world_day
+ttl contract expect TtlBotCtrA shipped 0
+ttl market set dwargo coffer 5000
+ttl events fire world_day
+ttl settle worker expect TtlBotCtrA fed 1
+ttl settle worker expect TtlBotCtrA granary minecraft:bread 9
+ttl contract expect TtlBotCtrA shipped 1
+ttl contract expect TtlBotCtrA paid 18
+ttl contract expect TtlBotCtrA reliability 55
+ttl market expect dwargo coffer 4982
+ttl nation expect TtlBotCtrA treasury 2318
+ttl settle worker expect TtlBotCtrA warehouse minecraft:wheat 20
+# The report: the shipment waits unread for the away owner; the login report shows it.
+ttl away expect TtlBotCtrA count pact 1
+ttl away expect TtlBotCtrA unread pact 1
+ttl report login TtlBotCtrA
+ttl report expect TtlBotCtrA unread 0
+# Missed weeks: the worker cleared, the Warehouse emptied.
+execute as TtlBotCtrA run ttl settle worker clear 2
+execute in minecraft:overworld run fill 6 150 -2999 9 150 -2998 minecraft:air
+execute in minecraft:overworld run fill 6 150 -2999 9 150 -2998 minecraft:barrel
+ttl settle worker expect TtlBotCtrA warehouse minecraft:wheat 0
+ttl contract test TtlBotCtrA week
+ttl events fire world_day
+ttl contract expect TtlBotCtrA misses 1
+ttl contract expect TtlBotCtrA reliability 40
+ttl contract expect TtlBotCtrA state open
+ttl contract test TtlBotCtrA week
+ttl events fire world_day
+ttl contract expect TtlBotCtrA misses 2
+ttl contract expect TtlBotCtrA state void
+ttl contract expect TtlBotCtrA open 0
+ttl nation expect TtlBotCtrA treasury 1818
+ttl away expect TtlBotCtrA count pact 3
+# Clean up.
+ttl contract test TtlBotCtrA atmarket off
+ttl contract test TtlBotCtrA reset
+ttl mandate test TtlBotCtrA reset
+ttl away test TtlBotCtrA reset
+ttl away test TtlBotCtrB reset
+execute in minecraft:overworld run fill 2 150 -3008 9 151 -2998 minecraft:air
+kill @e[type=minecraft:item,x=-11,y=148,z=-3011,dx=22,dy=8,dz=22]
+ttl settle test TtlBotCtrA wipe
+execute in minecraft:overworld run tp TtlBotCtrA 6 150 -2994
+execute as TtlBotCtrA at TtlBotCtrA run ftbchunks unclaim
+ttl nation test TtlBotCtrA drop
+ttl nation test TtlBotCtrB leaveparty
+ttl nation test TtlBotCtrA leaveparty
+execute as TtlBotCtrA at TtlBotCtrA run ftbchunks unclaim
+clear TtlBotCtrA
+ttl probe cleanup
+ttlbot remove TtlBotCtrA
+ttlbot remove TtlBotCtrB
+ttlbot remove TtlBotProbe

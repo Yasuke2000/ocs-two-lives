@@ -1,0 +1,89 @@
+# Goblin Riders (GD-T3: subs/pair.js, +lines subs/subs.js (the pair's sheet, one awake slot, rouse/stow together),
+# battle/battle.js (one unit), subs/expedition.js (time x0.75); design/data/subs.toml [pair]). Part 1, fixtures: "Gobta" (a
+# goblin: hp 20, attack 7, armour 11, EP 1,750, level 3, loyalty 60) and "Ranga" (a direwolf: hp 45, attack 8, EP 9,875,
+# level 2, loyalty 80) pair into ONE unit: hp 45 + 0.5 x 20 = 55, attack 7 + 0.5 x 8 = 11, armour 11, EP 9,875, level 2,
+# loyalty 60, cavalry: CP 366 by battle/formula.js v2 (the rider counts 0); a 4 h job takes 3 h. Part 2, live: a goblin and a
+# direwolf named and owned by command (the poll enlists them), paired: the goblin rides the wolf and the pair takes one
+# awake slot; stowing the pair stows both, the rider cannot be roused alone, rousing the mount seats the rider again.
+# Expect in the log: "[ttl] pair: TtlBotRider paired #<n> Gobta on #<n> Ranga: CP 366", "[ttl] subs: #<n> Ridergob stowed
+# (with its mount)".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotRider
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotRider leaveparty
+ttl nation test TtlBotRider life2
+ttl exped test TtlBotRider reset
+ttl sub test TtlBotRider wipe
+ttl sub test TtlBotRider fast on
+ttl away test TtlBotRider reset
+clear TtlBotRider
+execute in minecraft:overworld run tp TtlBotRider 2 150 -2995
+ttl sub test TtlBotRider fake Gobta tensura:goblin 20 7 11 1750 3 60 infantry
+ttl sub test TtlBotRider fake Ranga tensura:direwolf 45 8 0 9875 2 80 beast
+ttl sub expect TtlBotRider units 2
+ttl sub expect TtlBotRider cp last 181
+execute as TtlBotRider run ttl sub pair first last
+ttl sub expect TtlBotRider paired first rider
+ttl sub expect TtlBotRider paired last mount
+ttl sub expect TtlBotRider units 1
+ttl sub expect TtlBotRider cp last 366
+ttl sub expect TtlBotRider cp first 0
+ttl sub expect TtlBotRider used 2
+# Expedition time x0.75; the rider goes only with its mount.
+ttl market set englassia coffer 5000
+ttl econ give TtlBotRider 100
+ttl exped expect TtlBotRider trysend gather_herbs first refused
+ttl exped expect TtlBotRider trysend gather_herbs last ok
+ttl exped expect TtlBotRider last hours 3
+ttl exped test TtlBotRider reset
+# Unpaired: two units again.
+execute as TtlBotRider run ttl sub unpair last
+ttl sub expect TtlBotRider paired first no
+ttl sub expect TtlBotRider units 2
+# Part 2, live entities (TtlBotProbe moves away: a stranger within 48 blocks blocks a rouse, X6).
+execute in minecraft:overworld run tp TtlBotProbe 0 200 -2700
+ttl sub test TtlBotRider wipe
+ttl naming test TtlBotRider forget Ridergob
+ttl naming test TtlBotRider forget Riderwolf
+kill @e[tag=ttl.test.rider]
+execute in minecraft:overworld run summon tensura:goblin 3 150 -2997 {Tags:["ttl.test.rider","ttl.test.rider1"],PersistenceRequired:1b,NoAI:1b}
+@sleep 1
+tensura edit owner @e[tag=ttl.test.rider1,limit=1] permanent set TtlBotRider
+tensura edit owner @e[tag=ttl.test.rider1,limit=1] name set Ridergob
+@until 25 ttl sub expect TtlBotRider count 1
+execute in minecraft:overworld run summon tensura:direwolf 5 150 -2997 {Tags:["ttl.test.rider","ttl.test.rider2"],PersistenceRequired:1b,NoAI:1b}
+@sleep 1
+tensura edit owner @e[tag=ttl.test.rider2,limit=1] permanent set TtlBotRider
+tensura edit owner @e[tag=ttl.test.rider2,limit=1] name set Riderwolf
+@until 25 ttl sub expect TtlBotRider count 2
+ttl sub expect TtlBotRider name first Ridergob
+ttl sub expect TtlBotRider awake 2
+ttl sub test TtlBotRider nosaddle on
+execute as TtlBotRider run ttl sub pair first last
+ttl sub expect TtlBotRider riding first yes
+ttl sub expect TtlBotRider awake 1
+execute as TtlBotRider run ttl sub stow all
+ttl sub expect TtlBotRider st first stowed
+ttl sub expect TtlBotRider st last stowed
+ttl sub expect TtlBotRider tryrouse first saddle
+execute as TtlBotRider run ttl sub rouse all
+ttl sub expect TtlBotRider entities first 1
+ttl sub expect TtlBotRider entities last 1
+ttl sub expect TtlBotRider st first awake
+ttl sub expect TtlBotRider riding first yes
+ttl sub expect TtlBotRider awake 1
+# Clean up.
+ttl sub test TtlBotRider nosaddle off
+ttl sub test TtlBotRider wipe
+ttl sub test TtlBotRider fast off
+kill @e[tag=ttl.test.rider]
+ttl naming test TtlBotRider forget Ridergob
+ttl naming test TtlBotRider forget Riderwolf
+ttl market set englassia coffer 0
+ttl away test TtlBotRider reset
+clear TtlBotRider
+ttl probe cleanup
+ttlbot remove TtlBotRider
+ttlbot remove TtlBotProbe

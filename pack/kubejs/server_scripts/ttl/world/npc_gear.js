@@ -287,10 +287,18 @@ EntityEvents.drops(event => {
   }
 })
 
-ServerEvents.loaded(event => {
+// The loop starts on the first tick after a (re)load, with a stamp so the older loop stops (a /reload does not fire
+// ServerEvents.loaded; bosses/boss.js, 25/11). Loops started by scripts from before this change have no stamp and run
+// until the next restart.
+ServerEvents.tick(event => {
+  if (TtlNpcGear.started) return
+  TtlNpcGear.started = true
   var server = event.server
+  var stamp = String(Date.now())
+  server.persistentData.putString('ttl.npcgear.loop', stamp)
   var every = Math.max(20, Number(TtlNpcGear.conf().settings.guard_check_ticks || 40))
   var loop = () => server.scheduleInTicks(every, () => {
+    if (String(server.persistentData.getString('ttl.npcgear.loop')) !== stamp) return
     try {
       if (server.getPlayerList().getPlayers().size() > 0) TtlNpcGear.guardPass(server)
     } catch (e) {

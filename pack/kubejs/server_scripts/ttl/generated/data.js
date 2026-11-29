@@ -668,9 +668,9 @@ const TtlData = {
       "safe_radius": 48,
       "search": 40,
       "version": 1,
-      "x": 1660,
+      "x": 0,
       "yaw": -149,
-      "z": -100
+      "z": -1000
     }
   },
   "artifice": {
@@ -1173,9 +1173,664 @@ const TtlData = {
       "radius": 48,
       "smithy": {
         "anchor": "kaijin_smithy",
-        "x": 1866,
-        "z": -628
+        "x": 768,
+        "z": -1474
       }
+    }
+  },
+  "away": {
+    "day": {
+      "catchup_gap_seconds": 5,
+      "history": 14,
+      "max_catchup_days": 2,
+      "poll_seconds": 60,
+      "utc_hour": 6
+    },
+    "decay": {
+      "full_days": 3,
+      "half_days": 7
+    },
+    "groups": {
+      "battle": "legion",
+      "council": "nation",
+      "exped": "legion",
+      "feast": "nation",
+      "intel": "nation",
+      "market": "realm",
+      "name": "legion",
+      "news": "world",
+      "notice": "nation",
+      "office": "nation",
+      "output": "realm",
+      "pact": "nation",
+      "raid": "nation",
+      "request": "realm",
+      "site": "realm",
+      "sub": "legion",
+      "threat": "realm",
+      "treaty": "nation",
+      "tribe": "realm",
+      "upkeep": "nation",
+      "war": "nation"
+    },
+    "ledger": {
+      "max_days": 14,
+      "max_lines": 60,
+      "purse_cap": {
+        "gold": 20
+      }
+    },
+    "link": {
+      "alerts": [
+        "battle",
+        "war",
+        "treaty",
+        "exped",
+        "pact",
+        "raid",
+        "threat"
+      ],
+      "office": [
+        "envoy"
+      ],
+      "raid_warning_seconds": 120,
+      "recall_share": 0.25
+    },
+    "report": {
+      "delay_seconds": 5,
+      "min_away_minutes": 30,
+      "per_group": 2,
+      "urgent": [
+        "war"
+      ],
+      "world_lines": 2
+    }
+  },
+  "battle": {
+    "cp": {
+      "armour_cap": 20,
+      "armour_floor": 0.2,
+      "armour_per": 0.04,
+      "armour_pierce": 2,
+      "aura_exp": 0.05,
+      "aura_max": 4.0,
+      "aura_min": 0.8,
+      "cp_ref_atk": 4,
+      "crowd_extra": 0.0,
+      "default_ep": 1000,
+      "ex_base": 0.5,
+      "ex_level": 0.06,
+      "ex_loyalty": 0.05,
+      "ex_max": 0.95,
+      "ex_min": 0.05,
+      "ex_office": 0.1,
+      "focus": {
+        "npc": 1.5
+      },
+      "lead": 1.1,
+      "level_step": 0.04,
+      "ll_base": 0.8,
+      "ll_k": 0.3,
+      "ll_max": 0.8,
+      "ll_min": 0.45,
+      "lw_base": 0.85,
+      "lw_k": 0.3,
+      "lw_max": 0.6,
+      "lw_min": 0.03,
+      "lw_span": 0.3,
+      "morale_base": 0.8,
+      "morale_step": 0.004,
+      "p_exp": 32,
+      "p_exp_role": {
+        "npc": 3
+      },
+      "p_exp_role_size": 2,
+      "p_max": 0.98,
+      "p_min": 0.02,
+      "rank_top": "S",
+      "ranks": [
+        [
+          40,
+          "F"
+        ],
+        [
+          75,
+          "E"
+        ],
+        [
+          110,
+          "D"
+        ],
+        [
+          200,
+          "C"
+        ],
+        [
+          400,
+          "B"
+        ],
+        [
+          800,
+          "A"
+        ],
+        [
+          1600,
+          "Special A"
+        ]
+      ],
+      "rates": {
+        "beast": 0.6,
+        "cavalry": 1.0,
+        "infantry": 1.0,
+        "npc": 0.3,
+        "ranged": 0.8
+      },
+      "scale": 10,
+      "stances": {
+        "guard": {
+          "arm": 4,
+          "atk": 0.9
+        },
+        "line": {
+          "arm": 0,
+          "atk": 1.0
+        },
+        "skirmish": {
+          "arm": 0,
+          "atk": 0.85
+        },
+        "wedge": {
+          "arm": -2,
+          "atk": 1.15
+        }
+      },
+      "supply_logout": 0.9,
+      "supply_paid": 1.0,
+      "supply_unpaid": 0.8
+    },
+    "fate": {
+      "calamity_events": [
+        "calamity_rising"
+      ],
+      "dangerous": {
+        "fallen": 0.2,
+        "hours": 72
+      },
+      "normal": {
+        "fallen": 0.0,
+        "hours": 24
+      },
+      "safe": {
+        "fallen": 0.0,
+        "hours": 1
+      }
+    },
+    "force": [
+      {
+        "context": "normal",
+        "ground": 1.1,
+        "hours": 2,
+        "id": "bandit_camp_5",
+        "stock": 5,
+        "title": "a bandit camp",
+        "units": [
+          {
+            "n": 5,
+            "npc": "bandit"
+          }
+        ]
+      },
+      {
+        "camp": "dwarven_road_south",
+        "context": "normal",
+        "ground": 1.1,
+        "hours": 2,
+        "id": "dwarven_road_south",
+        "title": "the bandit camp south of the Dwarven Road"
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "orc_band",
+        "title": "an orc band",
+        "units": [
+          {
+            "n": 6,
+            "type": "tensura:orc"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 2,
+        "id": "mandate_t0",
+        "title": "a few stray goblins",
+        "units": [
+          {
+            "n": 3,
+            "type": "tensura:goblin"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 2,
+        "id": "mandate_t1",
+        "title": "goblin raiders with a wolf",
+        "units": [
+          {
+            "n": 4,
+            "type": "tensura:goblin"
+          },
+          {
+            "n": 1,
+            "type": "tensura:direwolf"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 2,
+        "id": "mandate_t2",
+        "title": "a wolf pack with goblin outriders",
+        "units": [
+          {
+            "n": 3,
+            "type": "tensura:direwolf"
+          },
+          {
+            "n": 4,
+            "type": "tensura:goblin"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 2,
+        "id": "mandate_t3",
+        "title": "an orc war band loose in the forest",
+        "units": [
+          {
+            "n": 6,
+            "type": "tensura:orc"
+          },
+          {
+            "n": 2,
+            "type": "tensura:direwolf"
+          }
+        ]
+      },
+      {
+        "boss": true,
+        "context": "dangerous",
+        "id": "orc_lord",
+        "title": "the Orc Lord",
+        "units": [
+          {
+            "n": 1,
+            "type": "tensura:orc_lord"
+          }
+        ]
+      },
+      {
+        "context": "dangerous",
+        "ground": 1.1,
+        "hours": 6,
+        "id": "spider_nest",
+        "title": "a knight spider nest",
+        "units": [
+          {
+            "n": 2,
+            "type": "tensura:knight_spider"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 4,
+        "id": "caravan_raiders",
+        "title": "raiders on the caravan road",
+        "units": [
+          {
+            "n": 4,
+            "npc": "bandit"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "spider_pair",
+        "title": "two knight spiders",
+        "units": [
+          {
+            "n": 2,
+            "type": "tensura:knight_spider"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 2,
+        "id": "req_cull_f",
+        "title": "a rank F cull",
+        "units": [
+          {
+            "n": 4,
+            "type": "tensura:goblin"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 3,
+        "id": "req_cull_e",
+        "title": "a rank E cull",
+        "units": [
+          {
+            "n": 4,
+            "type": "tensura:orc"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 4,
+        "id": "req_cull_d",
+        "title": "a rank D cull",
+        "units": [
+          {
+            "n": 3,
+            "type": "tensura:lizardman"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 4,
+        "id": "req_cull_c",
+        "title": "a rank C cull",
+        "units": [
+          {
+            "n": 3,
+            "type": "tensura:direwolf"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "raid_hamlet",
+        "title": "goblin raiders",
+        "units": [
+          {
+            "n": 3,
+            "type": "tensura:goblin"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "raid_village",
+        "title": "goblin raiders with a wolf",
+        "units": [
+          {
+            "n": 4,
+            "type": "tensura:goblin"
+          },
+          {
+            "n": 1,
+            "type": "tensura:direwolf"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "raid_town",
+        "title": "an orc war party",
+        "units": [
+          {
+            "n": 6,
+            "type": "tensura:orc"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "raid_city",
+        "title": "an orc war band with wolves",
+        "units": [
+          {
+            "n": 6,
+            "type": "tensura:orc"
+          },
+          {
+            "n": 2,
+            "type": "tensura:direwolf"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "raid_kingdom",
+        "title": "a horde at the gates",
+        "units": [
+          {
+            "n": 8,
+            "type": "tensura:orc"
+          },
+          {
+            "n": 3,
+            "type": "tensura:direwolf"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "rogue_party",
+        "title": "a rogue adventurer party",
+        "units": [
+          {
+            "n": 2,
+            "npc": "rogue_adventurer"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "guild_challengers_t3",
+        "title": "guild challengers",
+        "units": [
+          {
+            "n": 2,
+            "npc": "rogue_adventurer"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "guild_challengers_t4",
+        "title": "a strong guild challenger party",
+        "units": [
+          {
+            "n": 3,
+            "npc": "rogue_adventurer"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "guild_challengers_t5",
+        "title": "a veteran guild challenger party",
+        "units": [
+          {
+            "n": 4,
+            "npc": "rogue_adventurer"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "falmuth_patrol",
+        "nolive": true,
+        "title": "a Falmuth patrol",
+        "units": [
+          {
+            "n": 2,
+            "type": "tensura:falmuth_knight"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "temple_sortie",
+        "title": "a Temple Knight sortie",
+        "units": [
+          {
+            "n": 3,
+            "npc": "temple_knight"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
+        "id": "majin_envoy",
+        "title": "a majin envoy's retinue",
+        "units": [
+          {
+            "n": 1,
+            "type": "tensura:knight_spider"
+          }
+        ]
+      }
+    ],
+    "hybrid": {
+      "banner_radius": 48,
+      "enemy_gap": 8,
+      "garrison_ground": 1.1,
+      "garrison_live": 6,
+      "horn_seconds": 180,
+      "leave_radius": 96,
+      "leave_seconds": 15,
+      "live_radius": 64,
+      "log_size": 50,
+      "max_seconds": 900,
+      "poll_ticks": 20,
+      "spawn_spread": 3
+    },
+    "might": {
+      "class_top": "Calamity",
+      "classes": [
+        [
+          800,
+          "Minor"
+        ],
+        [
+          3300,
+          "Hazard"
+        ]
+      ],
+      "notice": {
+        "challenge_days": 7,
+        "challenge_force": "rogue_party",
+        "challenge_lapse_days": 7,
+        "news_down": "{nation} is no longer rated {old}: {class} now.",
+        "news_up": "{nation} is now rated {class}.",
+        "win_renown": 1,
+        "win_renown_week": 2
+      },
+      "top": 8
+    },
+    "resolve": {
+      "hours": 1,
+      "log_size": 200,
+      "loyalty": {
+        "injured": -5,
+        "mate_fell": -10,
+        "won": 2
+      },
+      "routed_hours": 12,
+      "skirmish_cap": 0.65,
+      "supply_per_unit_hour": 2,
+      "weapons": {
+        "minecraft:bow": 0,
+        "minecraft:iron_axe": 8,
+        "minecraft:iron_sword": 5,
+        "minecraft:stone_axe": 8,
+        "tensura:iron_short_sword": 4
+      },
+      "xp_base": 50,
+      "xp_cut": 0.9,
+      "xp_exp": 1.5,
+      "xp_k": 10,
+      "xp_max": 2.0,
+      "xp_min": 0.2
+    },
+    "samples": {
+      "tensura:direwolf": {
+        "arm": 0,
+        "atk": 6,
+        "ep": 3950,
+        "hp": 35
+      },
+      "tensura:falmuth_knight": {
+        "arm": 20,
+        "atk": 10,
+        "ep": 2650,
+        "hp": 50
+      },
+      "tensura:goblin": {
+        "arm": 0,
+        "atk": 1,
+        "ep": 750,
+        "hp": 12
+      },
+      "tensura:knight_spider": {
+        "arm": 8,
+        "atk": 22,
+        "ep": 10000,
+        "hp": 90
+      },
+      "tensura:lizardman": {
+        "arm": 6,
+        "atk": 2,
+        "ep": 6500,
+        "hp": 24
+      },
+      "tensura:orc": {
+        "arm": 0,
+        "atk": 1.5,
+        "ep": 2000,
+        "hp": 28
+      },
+      "tensura:orc_lord": {
+        "arm": 0,
+        "atk": 30,
+        "ep": 85000,
+        "hp": 200
+      }
+    },
+    "spar": {
+      "calib_size": 2000,
+      "cell": [
+        0,
+        150,
+        -3000
+      ],
+      "gap": 8,
+      "max_fights": 50,
+      "max_seconds": 60
     }
   },
   "bosses": {
@@ -1294,8 +1949,8 @@ const TtlData = {
           "at": {
             "anchor": "tempest",
             "radius": 48,
-            "x": 1720,
-            "z": 900
+            "x": 0,
+            "z": 0
           },
           "kind": "quest"
         },
@@ -1344,8 +1999,8 @@ const TtlData = {
           "at": {
             "anchor": "orc_camp",
             "radius": 64,
-            "x": 3600,
-            "z": 1250
+            "x": 1750,
+            "z": 550
           },
           "kind": "quest"
         },
@@ -1418,8 +2073,8 @@ const TtlData = {
             "anchor": "tempest",
             "dz": 40,
             "radius": 48,
-            "x": 1720,
-            "z": 940
+            "x": 0,
+            "z": 40
           },
           "kind": "event"
         },
@@ -1539,8 +2194,8 @@ const TtlData = {
         "arena": {
           "anchor": "tempest",
           "radius": 48,
-          "x": 1720,
-          "z": 900
+          "x": 0,
+          "z": 0
         },
         "cooldown_hours": 48,
         "entity": "tensura:shizu",
@@ -1693,8 +2348,8 @@ const TtlData = {
           "at": {
             "anchor": "lake_siss",
             "radius": 96,
-            "x": 3050,
-            "z": 750
+            "x": 1100,
+            "z": -100
           },
           "kind": "quest"
         },
@@ -1738,8 +2393,8 @@ const TtlData = {
           "at": {
             "anchor": "dwargon_throne",
             "radius": 40,
-            "x": 1878,
-            "z": -650
+            "x": 780,
+            "z": -1496
           },
           "kind": "statue",
           "statue": "ttl_gazel"
@@ -1780,8 +2435,8 @@ const TtlData = {
           "at": {
             "anchor": "shizu_spawn",
             "radius": 48,
-            "x": 1300,
-            "z": 820
+            "x": -420,
+            "z": -80
           },
           "kind": "quest",
           "stages": [
@@ -1842,8 +2497,8 @@ const TtlData = {
         "arena": {
           "anchor": "tempest",
           "radius": 48,
-          "x": 1720,
-          "z": 900
+          "x": 0,
+          "z": 0
         },
         "cooldown_hours": 72,
         "entity": "tensura_neb:rimuru_ogre_fight",
@@ -2111,10 +2766,10 @@ const TtlData = {
         16,
         68
       ],
-      "clear_above": true,
+      "clear_above": false,
       "dimension": "minecraft:overworld",
       "dry": true,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Amrita (Jistav capital)",
       "margin": 8,
       "max_wet": 0.05,
@@ -2123,7 +2778,7 @@ const TtlData = {
       "repair_depth": 48,
       "repair_keep_water": false,
       "repair_margin": 8,
-      "search": 128,
+      "search": 48,
       "size": [
         69,
         32,
@@ -2131,8 +2786,9 @@ const TtlData = {
       ],
       "title": "Amrita — Buried Gallery of Jistav",
       "version": 1,
-      "x": 6100,
-      "z": -650
+      "x": 3476,
+      "y": 89,
+      "z": -644
     },
     {
       "anchor": [
@@ -2143,7 +2799,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Ballachia",
       "margin": 12,
       "max_wet": 0.1,
@@ -2153,7 +2809,7 @@ const TtlData = {
       "repair_depth": 48,
       "repair_keep_water": false,
       "repair_margin": 8,
-      "search": 128,
+      "search": 48,
       "size": [
         76,
         38,
@@ -2161,8 +2817,9 @@ const TtlData = {
       ],
       "title": "Ballachia — The Freed Travellers' Yard",
       "version": 2,
-      "x": -1660,
-      "z": -460
+      "x": -2450,
+      "y": 72,
+      "z": -450
     },
     {
       "anchor": [
@@ -2173,7 +2830,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Blumund capital (Londo)",
       "margin": 8,
       "max_wet": 0.1,
@@ -2182,7 +2839,7 @@ const TtlData = {
       "repair_depth": 48,
       "repair_keep_water": false,
       "repair_margin": 8,
-      "search": 64,
+      "search": 48,
       "size": [
         124,
         52,
@@ -2190,8 +2847,9 @@ const TtlData = {
       ],
       "title": "Blumund — Londo",
       "version": 4,
-      "x": -450,
-      "z": 150
+      "x": -1500,
+      "y": 72,
+      "z": -620
     },
     {
       "anchor": [
@@ -2202,7 +2860,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Clayman's Castle",
       "margin": 8,
       "max_wet": 0.1,
@@ -2212,7 +2870,7 @@ const TtlData = {
       "repair_depth": 48,
       "repair_keep_water": false,
       "repair_margin": 8,
-      "search": 160,
+      "search": 48,
       "size": [
         109,
         66,
@@ -2220,8 +2878,9 @@ const TtlData = {
       ],
       "title": "Clayman's Castle — the Puppet Nation of Jistav",
       "version": 2,
-      "x": 5620,
-      "z": -900
+      "x": 3128,
+      "y": 73,
+      "z": -596
     },
     {
       "anchor": [
@@ -2232,7 +2891,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Coleus",
       "margin": 10,
       "max_wet": 0.1,
@@ -2250,8 +2909,9 @@ const TtlData = {
       ],
       "title": "Coleus — The Palace of Herbaria",
       "version": 1,
-      "x": -3080,
-      "z": 600
+      "x": -3520,
+      "y": 75,
+      "z": -860
     },
     {
       "anchor": [
@@ -2262,7 +2922,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Dragon's Nest (highest peak of the Great Canaat Mountains)",
       "margin": 8,
       "max_wet": 0.1,
@@ -2272,7 +2932,7 @@ const TtlData = {
       "repair_depth": 48,
       "repair_keep_water": false,
       "repair_margin": 8,
-      "search": 32,
+      "search": 48,
       "size": [
         73,
         46,
@@ -2280,8 +2940,9 @@ const TtlData = {
       ],
       "title": "The Dragon's Nest",
       "version": 2,
-      "x": 2420,
-      "z": -1536
+      "x": 596,
+      "y": 272,
+      "z": -1908
     },
     {
       "anchor": [
@@ -2293,7 +2954,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "margin": 6,
       "max_wet": 0.1,
       "name": "dwarven_arena",
@@ -2310,8 +2971,9 @@ const TtlData = {
       ],
       "title": "The Dwarven Arena",
       "version": 2,
-      "x": 2100,
-      "z": -90
+      "x": 1100,
+      "y": 73,
+      "z": -980
     },
     {
       "anchor": [
@@ -2322,7 +2984,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "margin": 16,
       "max_wet": 0.1,
       "name": "el_dorado",
@@ -2338,8 +3000,9 @@ const TtlData = {
       ],
       "title": "Golden City of El Dorado — Leon’s Audience Court",
       "version": 1,
-      "x": -3300,
-      "z": 4300
+      "x": -4940,
+      "y": 73,
+      "z": 3164
     },
     {
       "anchor": [
@@ -2350,7 +3013,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Elmine (Sarion capital in the Divine Tree)",
       "margin": 8,
       "max_wet": 0.05,
@@ -2360,7 +3023,7 @@ const TtlData = {
       "repair_depth": 48,
       "repair_keep_water": false,
       "repair_margin": 8,
-      "search": 0,
+      "search": 48,
       "size": [
         75,
         60,
@@ -2368,8 +3031,9 @@ const TtlData = {
       ],
       "title": "Elmine — Terrace of the Divine Tree",
       "version": 1,
-      "x": 1100,
-      "z": 2760
+      "x": -1456,
+      "y": 104,
+      "z": 1588
     },
     {
       "anchor": [
@@ -2380,7 +3044,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Englassia capital (Lura): Freedom Academy, Free Guild HQ",
       "margin": 8,
       "max_wet": 0.1,
@@ -2389,7 +3053,7 @@ const TtlData = {
       "repair_depth": 48,
       "repair_keep_water": false,
       "repair_margin": 8,
-      "search": 64,
+      "search": 48,
       "size": [
         128,
         60,
@@ -2397,8 +3061,9 @@ const TtlData = {
       ],
       "title": "Englassia — Lura",
       "version": 4,
-      "x": -2150,
-      "z": -410
+      "x": -2900,
+      "y": 76,
+      "z": -550
     },
     {
       "anchor": [
@@ -2409,7 +3074,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "City of the Forgotten Dragon (Milim)",
       "margin": 8,
       "max_wet": 0.1,
@@ -2419,7 +3084,7 @@ const TtlData = {
       "repair_depth": 48,
       "repair_keep_water": false,
       "repair_margin": 8,
-      "search": 128,
+      "search": 48,
       "size": [
         121,
         44,
@@ -2427,8 +3092,9 @@ const TtlData = {
       ],
       "title": "City of the Forgotten Dragon — Milim's domain",
       "version": 3,
-      "x": 4680,
-      "z": 840
+      "x": 2650,
+      "y": 75,
+      "z": 800
     },
     {
       "anchor": [
@@ -2439,7 +3105,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Frost Palace (Guy Crimson)",
       "margin": 8,
       "max_wet": 0.1,
@@ -2457,8 +3123,9 @@ const TtlData = {
       ],
       "title": "The Frost Palace — Guy Crimson's gate",
       "version": 1,
-      "x": -1980,
-      "z": -4300
+      "x": -2736,
+      "y": 71,
+      "z": -3914
     },
     {
       "anchor": [
@@ -2469,7 +3136,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Great Holy Mountain (Velgrynd)",
       "margin": 12,
       "max_wet": 0.08,
@@ -2486,8 +3153,9 @@ const TtlData = {
       ],
       "title": "Scorching God Mountain — Velgrynd’s sanctuary",
       "version": 1,
-      "x": 5120,
-      "z": -1860
+      "x": 3350,
+      "y": 247,
+      "z": -1350
     },
     {
       "anchor": [
@@ -2498,7 +3166,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Heaven Tower (Dagruel, Damargania)",
       "margin": 16,
       "max_wet": 0.1,
@@ -2516,8 +3184,9 @@ const TtlData = {
       ],
       "title": "Heaven Tower — Holy Void of Damargania",
       "version": 1,
-      "x": -4500,
-      "z": 560
+      "x": -4200,
+      "y": 73,
+      "z": -200
     },
     {
       "anchor": [
@@ -2528,7 +3197,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Jia (Fulbrosia capital, Frey)",
       "margin": 12,
       "max_wet": 0.05,
@@ -2538,7 +3207,7 @@ const TtlData = {
       "repair_depth": 48,
       "repair_keep_water": false,
       "repair_margin": 8,
-      "search": 96,
+      "search": 48,
       "size": [
         73,
         40,
@@ -2546,8 +3215,9 @@ const TtlData = {
       ],
       "title": "Jia — Frey's Landing Court",
       "version": 1,
-      "x": -2700,
-      "z": 1500
+      "x": 200,
+      "y": 235,
+      "z": 2450
     },
     {
       "anchor": [
@@ -2558,8 +3228,8 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
-      "landmark": "Laura (Eurazania capital, rebuilt)",
+      "ground": "fixed",
+      "landmark": "Laura (Eurazania capital)",
       "margin": 8,
       "max_wet": 0.1,
       "name": "laura",
@@ -2568,7 +3238,7 @@ const TtlData = {
       "repair_depth": 48,
       "repair_keep_water": false,
       "repair_margin": 8,
-      "search": 64,
+      "search": 48,
       "size": [
         113,
         46,
@@ -2576,8 +3246,9 @@ const TtlData = {
       ],
       "title": "Laura — capital of the Beast Kingdom of Eurazania",
       "version": 3,
-      "x": 3300,
-      "z": 2600
+      "x": 1340,
+      "y": 71,
+      "z": 1180
     },
     {
       "anchor": [
@@ -2588,7 +3259,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Holy City Lubelius (Lune)",
       "margin": 8,
       "max_wet": 0.1,
@@ -2597,7 +3268,7 @@ const TtlData = {
       "repair_depth": 48,
       "repair_keep_water": false,
       "repair_margin": 8,
-      "search": 64,
+      "search": 48,
       "size": [
         120,
         64,
@@ -2605,8 +3276,9 @@ const TtlData = {
       ],
       "title": "Holy City Lubelius — Lune",
       "version": 2,
-      "x": -2550,
-      "z": -700
+      "x": -3736,
+      "y": 71,
+      "z": -790
     },
     {
       "anchor": [
@@ -2617,7 +3289,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Marris (Falmuth capital)",
       "margin": 8,
       "max_wet": 0.1,
@@ -2626,7 +3298,7 @@ const TtlData = {
       "repair_depth": 48,
       "repair_keep_water": false,
       "repair_margin": 8,
-      "search": 64,
+      "search": 48,
       "size": [
         136,
         64,
@@ -2634,8 +3306,9 @@ const TtlData = {
       ],
       "title": "Marris — Falmuth",
       "version": 4,
-      "x": -2000,
-      "z": -1450
+      "x": -2116,
+      "y": 67,
+      "z": -1498
     },
     {
       "anchor": [
@@ -2646,7 +3319,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Morgdahl",
       "margin": 10,
       "max_wet": 0.08,
@@ -2656,7 +3329,7 @@ const TtlData = {
       "repair_depth": 48,
       "repair_keep_water": false,
       "repair_margin": 8,
-      "search": 96,
+      "search": 48,
       "size": [
         69,
         31,
@@ -2664,8 +3337,9 @@ const TtlData = {
       ],
       "title": "Morgdahl — The Timber Landing",
       "version": 1,
-      "x": -2440,
-      "z": 740
+      "x": -3200,
+      "y": 72,
+      "z": 330
     },
     {
       "anchor": [
@@ -2850,7 +3524,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Nasca (Eastern Empire capital)",
       "margin": 12,
       "max_wet": 0.1,
@@ -2860,7 +3534,7 @@ const TtlData = {
       "repair_depth": 48,
       "repair_keep_water": false,
       "repair_margin": 8,
-      "search": 96,
+      "search": 48,
       "size": [
         85,
         42,
@@ -2868,8 +3542,9 @@ const TtlData = {
       ],
       "title": "Nasca — Imperial audience court",
       "version": 1,
-      "x": 5100,
-      "z": -2680
+      "x": 3200,
+      "y": 75,
+      "z": -1800
     },
     {
       "anchor": [
@@ -2880,7 +3555,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Nostraille",
       "margin": 12,
       "max_wet": 0.08,
@@ -2890,7 +3565,7 @@ const TtlData = {
       "repair_depth": 48,
       "repair_keep_water": false,
       "repair_margin": 8,
-      "search": 32,
+      "search": 48,
       "size": [
         72,
         33,
@@ -2898,8 +3573,9 @@ const TtlData = {
       ],
       "title": "Nostraille — The Wool Hall",
       "version": 1,
-      "x": -1780,
-      "z": 550
+      "x": -2550,
+      "y": 76,
+      "z": 330
     },
     {
       "anchor": [
@@ -2910,7 +3586,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Raja",
       "margin": 12,
       "max_wet": 0.08,
@@ -2928,8 +3604,9 @@ const TtlData = {
       ],
       "title": "Raja — The Old Lakeside Workings",
       "version": 1,
-      "x": -2050,
-      "z": 760
+      "x": -2850,
+      "y": 74,
+      "z": 360
     },
     {
       "anchor": [
@@ -2940,7 +3617,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Sacred Mountain (Inner Sanctum, Luminous)",
       "margin": 16,
       "max_wet": 0.1,
@@ -2957,8 +3634,9 @@ const TtlData = {
       ],
       "title": "Sacred Mountain — the seal of the Inner Sanctum",
       "version": 1,
-      "x": -2980,
-      "z": -900
+      "x": -4370,
+      "y": 175,
+      "z": -902
     },
     {
       "anchor": [
@@ -2966,10 +3644,10 @@ const TtlData = {
         5,
         82
       ],
-      "clear_above": true,
+      "clear_above": false,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Sealed Cave (Veldora's prison, Rimuru's birthplace)",
       "margin": 8,
       "max_wet": 0.1,
@@ -2987,8 +3665,9 @@ const TtlData = {
       ],
       "title": "The Sealed Cave: Veldora's prison, Rimuru's birthplace",
       "version": 2,
-      "x": 1380,
-      "z": 560
+      "x": -120,
+      "y": 77,
+      "z": -400
     },
     {
       "anchor": [
@@ -2999,7 +3678,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Siltrosso",
       "margin": 12,
       "max_wet": 0.1,
@@ -3009,7 +3688,7 @@ const TtlData = {
       "repair_depth": 48,
       "repair_keep_water": false,
       "repair_margin": 8,
-      "search": 96,
+      "search": 48,
       "size": [
         73,
         37,
@@ -3017,8 +3696,9 @@ const TtlData = {
       ],
       "title": "Siltrosso — The Rosso counting court",
       "version": 1,
-      "x": -2450,
-      "z": -1650
+      "x": -2434,
+      "y": 65,
+      "z": -1508
     },
     {
       "anchor": [
@@ -3059,7 +3739,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "margin": 8,
       "max_wet": 0.1,
       "name": "spirit_gate",
@@ -3068,7 +3748,7 @@ const TtlData = {
       "repair_depth": 48,
       "repair_keep_water": false,
       "repair_margin": 8,
-      "search": 64,
+      "search": 48,
       "size": [
         57,
         40,
@@ -3076,8 +3756,9 @@ const TtlData = {
       ],
       "title": "The gate to the Dwelling of the Spirits",
       "version": 2,
-      "x": 1570,
-      "z": 1130
+      "x": -285,
+      "y": 70,
+      "z": 350
     },
     {
       "anchor": [
@@ -3118,7 +3799,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Treyni's grove (Dryad sanctuary)",
       "margin": 8,
       "max_wet": 0.1,
@@ -3136,8 +3817,9 @@ const TtlData = {
       ],
       "title": "Treyni's shrine",
       "version": 4,
-      "x": 1958,
-      "z": 1540
+      "x": 500,
+      "y": 71,
+      "z": 600
     },
     {
       "anchor": [
@@ -3148,7 +3830,7 @@ const TtlData = {
       "clear_above": true,
       "dimension": "minecraft:overworld",
       "dry": false,
-      "ground": "survey",
+      "ground": "fixed",
       "landmark": "Galut / Ulgr Nature Park (Ulgracia)",
       "margin": 10,
       "max_wet": 0.05,
@@ -3158,7 +3840,7 @@ const TtlData = {
       "repair_depth": 48,
       "repair_keep_water": false,
       "repair_margin": 8,
-      "search": 64,
+      "search": 48,
       "size": [
         71,
         28,
@@ -3166,8 +3848,9 @@ const TtlData = {
       ],
       "title": "Ulgr Nature Park — The Spirit Trail",
       "version": 1,
-      "x": -1040,
-      "z": 1060
+      "x": -784,
+      "y": 112,
+      "z": 2260
     },
     {
       "anchor": [
@@ -3593,14 +4276,36 @@ const TtlData = {
     "channels": {
       "feedback": "1572396138865230004",
       "leaderboard": "1572401380361240578",
+      "rumours": "",
       "staff": "1572376593744269503",
-      "story": "1572396134649954310"
+      "story": "1572396134649954310",
+      "world_news": ""
+    },
+    "gazette": {
+      "max_nations": 8,
+      "title": "The Jura Gazette"
     },
     "guild": "1572376519551090728",
     "limits": {
       "nation_roles": 20,
       "recap_lines": 8,
       "top_lines": 5
+    },
+    "news": {
+      "fallback": {
+        "rumours": "",
+        "world_news": "story"
+      },
+      "kinds": {
+        "council": "The council has decided: {what}.",
+        "naming": "In **{a}**, a subordinate received a name: {what}.",
+        "peace": "**{a}** and **{b}** have made peace.",
+        "recognition": "The world recognises **{a}** as a {what}.",
+        "treaty": "A treaty was signed: **{a}** and **{b}** agree to {what}.",
+        "treaty_broken": "The treaty between **{a}** and **{b}** is broken.",
+        "war": "**{a}** has declared war on **{b}**."
+      },
+      "log_size": 50
     },
     "roles": {
       "fallen": "1572399937331925103",
@@ -4361,6 +5066,50 @@ const TtlData = {
         "target": "minecraft:wither",
         "title": "Legend's Contract: The Withered King",
         "weight": 4
+      },
+      {
+        "count": 6,
+        "funded_by": "blumund",
+        "giver": "desk",
+        "id": "city_blumund_patrol",
+        "kind": "kill",
+        "min_rank": "F",
+        "period": "daily",
+        "points": 1,
+        "region": "blumund",
+        "reward": {
+          "coins": {
+            "silver": 4
+          },
+          "rep": {
+            "blumund": 1
+          }
+        },
+        "target": "minecraft:zombie",
+        "title": "Blumund's Watch Asks for Help",
+        "weight": 0
+      },
+      {
+        "count": 6,
+        "funded_by": "dwargo",
+        "giver": "desk",
+        "id": "city_dwargo_patrol",
+        "kind": "kill",
+        "min_rank": "F",
+        "period": "daily",
+        "points": 1,
+        "region": "dwargon",
+        "reward": {
+          "coins": {
+            "silver": 4
+          },
+          "rep": {
+            "dwargon": 1
+          }
+        },
+        "target": "minecraft:skeleton",
+        "title": "Dwargo's Tunnels Need Clearing",
+        "weight": 0
       }
     ],
     "coins": {
@@ -4466,6 +5215,9 @@ const TtlData = {
       },
       "upkeep_per_chunk_week": {
         "silver": 1
+      },
+      "war_declare": {
+        "gold": 10
       }
     }
   },
@@ -4602,6 +5354,38 @@ const TtlData = {
         "name": "Rogue Adventurer",
         "plural": "rogue adventurers",
         "speed": 0.31
+      },
+      {
+        "armor": 8,
+        "damage": 3,
+        "health": 34,
+        "id": "temple_knight",
+        "lines": [
+          "In the name of Luminus: stand aside.",
+          "Monsters have no nation.",
+          "The Church has examined you and found you wanting."
+        ],
+        "look": "holy_knight",
+        "loot": [
+          {
+            "chance": 0.6,
+            "item": "tensura:bronze_coin",
+            "max": 5,
+            "min": 2
+          },
+          {
+            "chance": 0.4,
+            "item": "minecraft:iron_nugget",
+            "max": 4,
+            "min": 1
+          }
+        ],
+        "main": "minecraft:iron_sword",
+        "model": "humanoid",
+        "name": "Temple Knight",
+        "off": "minecraft:shield",
+        "plural": "Temple Knights",
+        "speed": 0.27
       }
     ],
     "camp": [
@@ -4617,8 +5401,8 @@ const TtlData = {
         "radius": 10,
         "regen_minutes": 8,
         "title": "bandit camp south of the Dwarven Road's bend",
-        "x": 1818,
-        "z": 420
+        "x": 79,
+        "z": -705
       },
       {
         "count": 3,
@@ -4631,8 +5415,8 @@ const TtlData = {
         "radius": 10,
         "regen_minutes": 8,
         "title": "bandit camp north of the Dwarven Road's bend",
-        "x": 1800,
-        "z": 170
+        "x": 37,
+        "z": -1181
       },
       {
         "count": 3,
@@ -4646,8 +5430,8 @@ const TtlData = {
         "radius": 10,
         "regen_minutes": 8,
         "title": "highwaymen's hide on the Blumund road",
-        "x": 700,
-        "z": 548
+        "x": -524,
+        "z": -477
       },
       {
         "count": 3,
@@ -4661,8 +5445,8 @@ const TtlData = {
         "radius": 10,
         "regen_minutes": 8,
         "title": "highwaymen's hide near Blumund's border",
-        "x": 60,
-        "z": 330
+        "x": -1150,
+        "z": -421
       },
       {
         "count": 4,
@@ -4675,8 +5459,8 @@ const TtlData = {
         "radius": 12,
         "regen_minutes": 10,
         "title": "deserters' camp on the Falmuth border",
-        "x": -2050,
-        "z": -860
+        "x": -2099,
+        "z": -1160
       },
       {
         "count": 3,
@@ -4689,8 +5473,8 @@ const TtlData = {
         "radius": 10,
         "regen_minutes": 10,
         "title": "deserters' hollow on the Falmuth border",
-        "x": -2160,
-        "z": -960
+        "x": -2280,
+        "z": -1140
       },
       {
         "count": 3,
@@ -4703,8 +5487,8 @@ const TtlData = {
         "radius": 10,
         "regen_minutes": 12,
         "title": "rogue adventurers' camp in Jura's west woods",
-        "x": 1100,
-        "z": 420
+        "x": -347,
+        "z": -340
       },
       {
         "count": 3,
@@ -4717,8 +5501,8 @@ const TtlData = {
         "radius": 10,
         "regen_minutes": 12,
         "title": "rogue adventurers' camp east of Englassia",
-        "x": -1750,
-        "z": -160
+        "x": -2597,
+        "z": -357
       }
     ],
     "group": {
@@ -4763,6 +5547,10 @@ const TtlData = {
       "rogue_adventurer": [
         "ttl_enemy_rogue_adventurer_1",
         "ttl_enemy_rogue_adventurer_2"
+      ],
+      "temple_knight": [
+        "ttl_enemy_temple_knight_1",
+        "ttl_enemy_temple_knight_2"
       ]
     },
     "settings": {
@@ -4842,6 +5630,59 @@ const TtlData = {
         "scope": "world"
       },
       {
+        "announce": {
+          "chat": "A new day begins.",
+          "story": "",
+          "title": "A new day"
+        },
+        "capped": false,
+        "duration_minutes": 0,
+        "id": "world_day",
+        "label": "World day",
+        "scope": "world"
+      },
+      {
+        "announce": {
+          "chat": "A masked jester is on the road.",
+          "story": "",
+          "title": "A masked jester"
+        },
+        "capped": false,
+        "duration_minutes": 0,
+        "id": "laplace_visit",
+        "label": "Laplace visits",
+        "scope": "world"
+      },
+      {
+        "announce": {
+          "chat": "The markets reckon their day.",
+          "story": "",
+          "title": "Market Day"
+        },
+        "capped": false,
+        "duration_minutes": 0,
+        "id": "market_day",
+        "label": "Market Day",
+        "scope": "world"
+      },
+      {
+        "announce": {
+          "chat": "A caravan sets out from {from} for {to}.",
+          "story": "",
+          "subtitle": "sets out on the road",
+          "title": "A caravan"
+        },
+        "audience": "life2",
+        "capped": false,
+        "duration_minutes": 0,
+        "every": {
+          "hours": 8
+        },
+        "id": "caravan",
+        "label": "A caravan sets out",
+        "scope": "world"
+      },
+      {
         "action": {
           "gamerule": {
             "epGainMultiplier": 2
@@ -4912,6 +5753,76 @@ const TtlData = {
         "id": "calamity_rising",
         "label": "Calamity Rising",
         "scope": "world"
+      },
+      {
+        "announce": {
+          "chat": "Raiders strike at {settlement}: {force}. Your garrison stands.",
+          "color": "red",
+          "sound": "minecraft:event.raid.horn",
+          "story": "",
+          "subtitle": "{settlement}",
+          "title": "Raiders"
+        },
+        "audience": "life2",
+        "capped": true,
+        "duration_minutes": 0,
+        "every": {
+          "hours": 12
+        },
+        "id": "settle_raid",
+        "label": "A settlement raid",
+        "scope": "player"
+      },
+      {
+        "announce": {
+          "chat": "The champion of {tribe} stands before your Town Hall and demands fealty: /ttl tribe envoy accept [subordinate] or /ttl tribe envoy refuse.",
+          "story": "",
+          "subtitle": "demands fealty",
+          "title": "An envoy"
+        },
+        "audience": "life2",
+        "capped": true,
+        "duration_minutes": 0,
+        "every": {
+          "hours": 72
+        },
+        "id": "tribe_envoy",
+        "label": "A tribe's envoy",
+        "scope": "player"
+      },
+      {
+        "announce": {
+          "chat": "{envoy} waits at the Town Hall of {region}. The owner answers with /ttl notice envoy.",
+          "story": "",
+          "subtitle": "{envoy}",
+          "title": "An envoy"
+        },
+        "audience": "life2",
+        "capped": false,
+        "duration_minutes": 0,
+        "every": {
+          "hours": 6
+        },
+        "id": "notice_envoy",
+        "label": "A watcher's envoy",
+        "scope": "player"
+      },
+      {
+        "announce": {
+          "chat": "The Free Guild sends challengers to test the garrison of {region}.",
+          "story": "",
+          "subtitle": "{region}",
+          "title": "Challengers"
+        },
+        "audience": "life2",
+        "capped": false,
+        "duration_minutes": 0,
+        "every": {
+          "hours": 12
+        },
+        "id": "notice_challenge",
+        "label": "Guild challengers",
+        "scope": "player"
       }
     ],
     "favor": {
@@ -4991,6 +5902,207 @@ const TtlData = {
       "require_discord": true
     }
   },
+  "expedition": {
+    "job": [
+      {
+        "hours": 3,
+        "id": "scout_dwarven_road",
+        "kind": "scout",
+        "lvl": 2,
+        "market": "dwargo",
+        "office": "envoy",
+        "pay": {
+          "bronze": 12
+        },
+        "target": "dwarven_road_south",
+        "title": "Scout the bandit camp south of the Dwarven Road"
+      },
+      {
+        "force": "mandate_t2",
+        "hours": 3,
+        "id": "hunt_wolves",
+        "kind": "hunt",
+        "market": "blumund",
+        "pay": {
+          "bronze": 45
+        },
+        "title": "Hunt the wolf pack on the Jura's rim"
+      },
+      {
+        "force": "orc_band",
+        "hours": 3,
+        "id": "hunt_orcs",
+        "kind": "hunt",
+        "market": "dwargo",
+        "pay": {
+          "bronze": 50
+        },
+        "title": "Drive off an orc band"
+      },
+      {
+        "dangerous": true,
+        "force": "spider_nest",
+        "hours": 6,
+        "id": "hunt_spiders",
+        "kind": "hunt",
+        "market": "dwargo",
+        "pay": {
+          "silver": 15
+        },
+        "title": "Burn out a knight spider nest"
+      },
+      {
+        "force": "bandit_camp_5",
+        "hours": 2,
+        "id": "patrol_bandits",
+        "kind": "patrol",
+        "market": "blumund",
+        "pay": {
+          "bronze": 30
+        },
+        "title": "Patrol the bandit camp on the trade road"
+      },
+      {
+        "force": "dwarven_road_south",
+        "hours": 2,
+        "id": "patrol_dwarven_road",
+        "kind": "patrol",
+        "market": "dwargo",
+        "pay": {
+          "bronze": 30
+        },
+        "title": "Patrol the Dwarven Road"
+      },
+      {
+        "from": "blumund",
+        "hours": 6,
+        "id": "trade_blumund_dwargo",
+        "kind": "trade_run",
+        "lvl": 1,
+        "title": "Run trade goods from Blumund to Dwargo",
+        "to": "dwargo"
+      },
+      {
+        "from": "blumund",
+        "hours": 6,
+        "id": "trade_blumund_englassia",
+        "kind": "trade_run",
+        "lvl": 1,
+        "title": "Run trade goods from Blumund to Englassia",
+        "to": "englassia"
+      },
+      {
+        "faction": "dwargon",
+        "hours": 8,
+        "id": "envoy_dwargon",
+        "kind": "envoy",
+        "lvl": 3,
+        "office": "envoy",
+        "rep": 2,
+        "title": "Carry greetings to the court of Dwargon"
+      },
+      {
+        "faction": "blumund",
+        "hours": 8,
+        "id": "envoy_blumund",
+        "kind": "envoy",
+        "lvl": 3,
+        "office": "envoy",
+        "rep": 2,
+        "title": "Carry greetings to the court of Blumund"
+      },
+      {
+        "force": "caravan_raiders",
+        "hours": 4,
+        "id": "escort_caravan",
+        "kind": "escort",
+        "pay": {
+          "bronze": 25
+        },
+        "title": "Ride with a caravan"
+      },
+      {
+        "hours": 4,
+        "id": "gather_herbs",
+        "kind": "gather",
+        "lvl": 1,
+        "market": "englassia",
+        "pay": {
+          "bronze": 20
+        },
+        "title": "Gather herbs for the Academy's apothecaries"
+      },
+      {
+        "force": "mandate_t1",
+        "hours": 2,
+        "id": "patrol_jura_north",
+        "kind": "mandate",
+        "market": "dwargo",
+        "pay": {
+          "bronze": 30
+        },
+        "region": "jura_north",
+        "title": "Patrol the northern Jura"
+      },
+      {
+        "force": "mandate_t1",
+        "hours": 2,
+        "id": "patrol_jura_west",
+        "kind": "mandate",
+        "market": "blumund",
+        "pay": {
+          "bronze": 30
+        },
+        "region": "jura_west",
+        "title": "Patrol the western Jura"
+      },
+      {
+        "force": "mandate_t1",
+        "hours": 2,
+        "id": "patrol_jura_south",
+        "kind": "mandate",
+        "market": "blumund",
+        "pay": {
+          "bronze": 30
+        },
+        "region": "jura_south",
+        "title": "Patrol the southern Jura"
+      },
+      {
+        "force": "mandate_t1",
+        "hours": 2,
+        "id": "patrol_jura_east",
+        "kind": "mandate",
+        "market": "dwargo",
+        "pay": {
+          "bronze": 30
+        },
+        "region": "jura_east",
+        "title": "Patrol the eastern Jura"
+      },
+      {
+        "board": false,
+        "hours": 4,
+        "id": "request",
+        "kind": "request",
+        "lvl": 1,
+        "title": "Standing order"
+      }
+    ],
+    "limits": {
+      "dangerous_min_loyalty": 25,
+      "max_units": 6,
+      "open_envoy": 1,
+      "open_general": 1,
+      "open_nation": 3,
+      "open_solo": 2,
+      "repeat_hours": 24,
+      "repeat_mult": 0.5,
+      "xp": 8
+    },
+    "trade_p": 1,
+    "trade_rate": 0.5
+  },
   "factions": {
     "bands": {
       "exalted": 80,
@@ -5042,8 +6154,8 @@ const TtlData = {
           ],
           "capital": "tempest",
           "center": [
-            1720,
-            888
+            0,
+            -12
           ],
           "landmarks": [
             "goblin_village",
@@ -5091,8 +6203,8 @@ const TtlData = {
           ],
           "capital": "dwargon",
           "center": [
-            1878,
-            -580
+            780,
+            -1426
           ]
         },
         "id": "dwargon",
@@ -5133,8 +6245,8 @@ const TtlData = {
           ],
           "capital": "build:blumund",
           "center": [
-            -450,
-            150
+            -1500,
+            -620
           ]
         },
         "id": "blumund",
@@ -5168,8 +6280,8 @@ const TtlData = {
           ],
           "capital": "build:marris",
           "center": [
-            -2000,
-            -1450
+            -2116,
+            -1498
           ]
         },
         "id": "falmuth",
@@ -5208,8 +6320,8 @@ const TtlData = {
           ],
           "capital": "build:lubelius",
           "center": [
-            -2550,
-            -700
+            -3736,
+            -790
           ]
         },
         "id": "holy_church",
@@ -5278,8 +6390,8 @@ const TtlData = {
           "capital": "landmark:lizardmen_caverns",
           "capital_radius": 128,
           "center": [
-            3300,
-            1200
+            1300,
+            520
           ],
           "landmarks": [
             "lizardmen_village",
@@ -5308,7 +6420,7 @@ const TtlData = {
         "title": "Lizardmen of Lake Siss"
       },
       {
-        "capital": "Laura (Eurazania capital, rebuilt)",
+        "capital": "Laura (Eurazania capital)",
         "decay_per_week": 2,
         "domain": {
           "builds": [
@@ -5316,8 +6428,8 @@ const TtlData = {
           ],
           "capital": "build:laura",
           "center": [
-            3300,
-            2600
+            1340,
+            1180
           ]
         },
         "id": "eurazania",
@@ -6326,8 +7438,8 @@ const TtlData = {
         "surface": "land",
         "title": "Old goblin village (Rigurd's tribe)",
         "version": 2,
-        "x": 1390,
-        "z": 710
+        "x": -530,
+        "z": -220
       },
       {
         "canon": "Lake Siss",
@@ -6345,8 +7457,8 @@ const TtlData = {
         "surface": "water",
         "title": "Lizardmen's village on Lake Siss",
         "version": 2,
-        "x": 3184,
-        "z": 988
+        "x": 1100,
+        "z": 265
       },
       {
         "canon": "Lizardmen's caverns (Gabiru, Avalos)",
@@ -6364,8 +7476,8 @@ const TtlData = {
         "surface": "land",
         "title": "Lizardmen's caverns (Gabiru, Avalos)",
         "version": 2,
-        "x": 3300,
-        "z": 1200
+        "x": 1300,
+        "z": 520
       },
       {
         "canon": "Orc War battlefield (Lake Siss marsh)",
@@ -6398,8 +7510,8 @@ const TtlData = {
         "surface": "land",
         "title": "Orc camp at the Orc War battlefield",
         "version": 2,
-        "x": 3600,
-        "z": 1250
+        "x": 1750,
+        "z": 550
       },
       {
         "name": "dwarf_village",
@@ -6416,8 +7528,8 @@ const TtlData = {
         "surface": "land",
         "title": "Dwarf village on the Dwarven Road",
         "version": 2,
-        "x": 2000,
-        "z": -110
+        "x": 1000,
+        "z": -1000
       },
       {
         "canon": "Hidden ogre village (Kijin homeland, burned)",
@@ -6435,8 +7547,8 @@ const TtlData = {
         "surface": "land",
         "title": "Burned ruin at the hidden ogre village",
         "version": 2,
-        "x": 2150,
-        "z": 400
+        "x": 500,
+        "z": 300
       },
       {
         "canon": "Treyni's grove (Dryad sanctuary)",
@@ -6454,10 +7566,559 @@ const TtlData = {
         "surface": "land",
         "title": "Treyni's grove (dryad sanctuary)",
         "version": 2,
-        "x": 1920,
-        "z": 1540
+        "x": 320,
+        "z": 470
       }
     ]
+  },
+  "mandate": {
+    "effects": {
+      "calm_safety": 1,
+      "overrun_event": "monster_wave",
+      "tribe_attitude": -1
+    },
+    "patrol": {
+      "force_prefix": "mandate_t"
+    },
+    "region": [
+      {
+        "anchor": "sealed_cave",
+        "faction": "dwargon",
+        "id": "jura_north",
+        "market": "dwargo",
+        "radius": 600,
+        "title": "the northern Jura"
+      },
+      {
+        "anchor": "goblin_village",
+        "faction": "blumund",
+        "id": "jura_west",
+        "market": "blumund",
+        "radius": 600,
+        "title": "the western Jura"
+      },
+      {
+        "anchor": "treyni_grove",
+        "faction": "blumund",
+        "id": "jura_south",
+        "market": "blumund",
+        "radius": 600,
+        "title": "the southern Jura"
+      },
+      {
+        "anchor": "ogre_village_ruin",
+        "faction": "dwargon",
+        "id": "jura_east",
+        "market": "dwargo",
+        "radius": 600,
+        "title": "the eastern Jura"
+      }
+    ],
+    "threat": {
+      "band_names": [
+        "Calm",
+        "Restless",
+        "Dangerous",
+        "Overrun"
+      ],
+      "bands": [
+        25,
+        50,
+        75
+      ],
+      "calamity": 10,
+      "camp_cleared": -3,
+      "camp_full": 1,
+      "dark_tide": 1,
+      "famine": 3,
+      "guild_kills": 10,
+      "patrol_won": -6,
+      "per_day": 1,
+      "start": 20,
+      "sworn_tribe": -1
+    },
+    "ward": {
+      "ask_radius": 16,
+      "calm_days": 7,
+      "max": {
+        "city": 2,
+        "kingdom": 2,
+        "town": 1,
+        "village": 1
+      },
+      "min_rank": "village",
+      "patrols_week": 2,
+      "rep": 2,
+      "rep_faction": "tempest",
+      "stipend": {
+        "silver": 30
+      },
+      "title": "Warden of {region}",
+      "value": 5
+    }
+  },
+  "market": {
+    "caravan": {
+      "arrive_p": 4,
+      "cargo": [
+        {
+          "count": [
+            2,
+            6
+          ],
+          "item": "minecraft:iron_ingot"
+        },
+        {
+          "count": [
+            4,
+            12
+          ],
+          "item": "minecraft:bread"
+        },
+        {
+          "count": [
+            1,
+            4
+          ],
+          "item": "minecraft:leather"
+        }
+      ],
+      "escort_deciles": 3,
+      "escort_pay": {
+        "bronze": 25
+      },
+      "escort_radius": 32,
+      "guard_linger_seconds": 60,
+      "guard_preset": "ttl_adv_dwarf_axe",
+      "guards": 2,
+      "haul": {
+        "margin": 0.15,
+        "minutes_base": 20,
+        "minutes_per_100": 2,
+        "offroad_mult": 1.5,
+        "p": 1,
+        "per_day": 2,
+        "road_margin": 0.1,
+        "value": {
+          "bronze": 60
+        },
+        "want_margin": 0.15
+      },
+      "master_preset": "ttl_client_caravan_master",
+      "max_on_road": 2,
+      "minutes": [
+        45,
+        60
+      ],
+      "pack": "minecraft:mule",
+      "poll_ticks": 40,
+      "raid_p": -6,
+      "spawn_radius": 64,
+      "test_y": 150
+    },
+    "city_bounty": {
+      "below": 85
+    },
+    "coffer": {
+      "cap": {
+        "gold": 50
+      }
+    },
+    "contract": {
+      "bonus_max": 0.15,
+      "days_per_week": 7,
+      "famine_mult": 2,
+      "good": [
+        {
+          "category": "provisions",
+          "id": "grain",
+          "item": "minecraft:wheat",
+          "markets": [
+            "dwargo"
+          ],
+          "price": {
+            "bronze": 2
+          },
+          "signature": "provisions",
+          "title": "Grain"
+        },
+        {
+          "category": "provisions",
+          "id": "bread",
+          "item": "minecraft:bread",
+          "markets": [
+            "dwargo"
+          ],
+          "price": {
+            "bronze": 6
+          },
+          "signature": "provisions",
+          "title": "Bread"
+        },
+        {
+          "category": "smithing",
+          "id": "pickaxes",
+          "item": "minecraft:iron_pickaxe",
+          "markets": [
+            "blumund",
+            "englassia"
+          ],
+          "price": {
+            "silver": 3
+          },
+          "signature": "arms",
+          "title": "Iron pickaxes"
+        },
+        {
+          "category": "magic",
+          "id": "potions",
+          "item": "tensura:low_potion",
+          "markets": [
+            "blumund"
+          ],
+          "price": {
+            "silver": 2
+          },
+          "signature": "potions",
+          "title": "Low potions"
+        },
+        {
+          "category": "building",
+          "id": "stone_bricks",
+          "item": "minecraft:stone_bricks",
+          "markets": [
+            "dwargo"
+          ],
+          "price": {
+            "bronze": 1
+          },
+          "signature": "stone",
+          "title": "Stone bricks"
+        }
+      ],
+      "misses_void": 2,
+      "per_rank": {
+        "city": 4,
+        "hamlet": 1,
+        "kingdom": 4,
+        "town": 3,
+        "village": 2
+      },
+      "price_mult": 1.1,
+      "reliability_miss": -15,
+      "reliability_start": 50,
+      "reliability_week": 5,
+      "rep_week": 1,
+      "steward_extra": 1,
+      "units_max": 64,
+      "units_min": 4,
+      "void_fee": {
+        "gold": 5
+      },
+      "weeks": 4
+    },
+    "event": [
+      {
+        "chance": 0.1,
+        "days": 3,
+        "id": "famine",
+        "label": "Famine: food +50%",
+        "markets": [
+          "blumund"
+        ],
+        "mult": {
+          "bread4": 1.5,
+          "meat4": 1.5
+        },
+        "news": "Bread is dear in {market}: the granaries are empty.",
+        "p_per_day": -2,
+        "wants": [
+          "bread4",
+          "meat4"
+        ]
+      },
+      {
+        "days": 1,
+        "id": "monster_wave",
+        "label": "Monster wave",
+        "mult": {
+          "adventurer": 1.2,
+          "potions": 1.2
+        },
+        "p_per_day": -3
+      },
+      {
+        "days": 1,
+        "id": "market_fair",
+        "label": "Market fair: everything -15%",
+        "mult": {
+          "all": 0.85
+        },
+        "news": "A market fair opens in {market}: every stall sells cheap today.",
+        "p_per_day": 2
+      },
+      {
+        "days": 2,
+        "id": "harvest",
+        "label": "Harvest: food -20%",
+        "mult": {
+          "bread4": 0.8,
+          "meat4": 0.8
+        },
+        "p_per_day": 1
+      }
+    ],
+    "graph": {
+      "hubs": [
+        "tempest"
+      ],
+      "junction": 24,
+      "link_bonus": 0,
+      "link_radius": 160,
+      "step": 8
+    },
+    "market": [
+      {
+        "anchor": "blumund",
+        "base": 100,
+        "faction": "blumund",
+        "id": "blumund",
+        "imports": [
+          "magic",
+          "smithing"
+        ],
+        "specialities": [
+          "provisions",
+          "adventurer",
+          "maps"
+        ]
+      },
+      {
+        "anchor": "dwargo",
+        "base": 100,
+        "faction": "dwargon",
+        "id": "dwargo",
+        "imports": [
+          "provisions"
+        ],
+        "specialities": [
+          "smithing",
+          "schematics",
+          "crystals"
+        ]
+      },
+      {
+        "anchor": "englassia",
+        "base": 100,
+        "faction": "",
+        "id": "englassia",
+        "imports": [
+          "smithing"
+        ],
+        "specialities": [
+          "magic",
+          "potions"
+        ]
+      },
+      {
+        "base": 100,
+        "faction": "",
+        "id": "laplace",
+        "imports": [],
+        "roving": true,
+        "specialities": []
+      }
+    ],
+    "nation_market": {
+      "base_offset": 50,
+      "building": "market_hall",
+      "coffer_cap": {
+        "gold": 50
+      },
+      "coffer_pct": 0.4,
+      "debuff_p": [
+        0,
+        -2,
+        -4
+      ],
+      "dues": {
+        "bronze": 20
+      },
+      "dues_cap": {
+        "gold": 5
+      },
+      "dues_links": 2,
+      "found_cost": {
+        "gold": 20
+      },
+      "golden_value": 5,
+      "link_cap": 12,
+      "link_p": 3,
+      "min_rank": "town",
+      "revert_pct": 0.1,
+      "trade_k": 3,
+      "upkeep_k": 0.2,
+      "upkeep_max": 1.1,
+      "upkeep_min": 0.8,
+      "value_div": 10,
+      "visit_p": 2,
+      "volume_div": 200,
+      "war_p": -2
+    },
+    "politics": {
+      "church": {
+        "faction": "holy_church",
+        "markets": [],
+        "monster_mult": 1.5,
+        "monster_races": [
+          "goblin",
+          "hobgoblin",
+          "lizardman",
+          "dragonewt",
+          "orc",
+          "high_orc",
+          "ogre",
+          "kijin",
+          "wight",
+          "ghoul",
+          "slime",
+          "demon_slime",
+          "harpy",
+          "beastfolk",
+          "majin",
+          "daemon",
+          "vampire"
+        ],
+        "tithe_markets": [
+          "blumund",
+          "englassia"
+        ],
+        "tithe_pct": 0.05
+      },
+      "embargo": {
+        "enabled": true
+      },
+      "neutral": {
+        "factions": [
+          "dwargon"
+        ]
+      },
+      "pact": {
+        "pact_cap": {
+          "gold": 5
+        },
+        "pact_k": 20,
+        "volume_div": 100
+      },
+      "shops": {
+        "domain_radius": 96,
+        "volume_div": 200
+      },
+      "tariff": {
+        "base": 0.05,
+        "favoured_band": "honored",
+        "steps": [
+          0,
+          0.5,
+          1,
+          2
+        ]
+      },
+      "tax": {
+        "block": "lightmanscurrency:tax_block",
+        "max_tax_pct": 10
+      },
+      "tithe": {
+        "pct": 0.1,
+        "requires_thrones": true
+      },
+      "war": {
+        "categories": [
+          "smithing",
+          "potions"
+        ],
+        "mult": 1.25
+      }
+    },
+    "prosperity": {
+      "bands": {
+        "desperate": 50,
+        "steady": 115,
+        "struggling": 85,
+        "thriving": 150
+      },
+      "merit_cap": 4,
+      "merit_per": 100,
+      "revert_pct": 0.1,
+      "safety_cap": 5,
+      "safety_per": 10,
+      "safety_step": 0.5,
+      "trade_k": 3,
+      "want_filled": 1
+    },
+    "road_charter": {
+      "anchor_clear": 40,
+      "bridge": {
+        "deck": "minecraft:spruce_planks",
+        "pillar": "minecraft:spruce_log",
+        "railing": "minecraft:spruce_fence"
+      },
+      "cooldown_days": 3,
+      "end_radius": 16,
+      "gap_ticks": 20,
+      "half": 2,
+      "lantern_every": 16,
+      "market_end": 160,
+      "max_grade": 0.5,
+      "max_length": 1200,
+      "max_stake_gap": 48,
+      "merit_per_block": 0.5,
+      "min_rank": "village",
+      "per_block": {
+        "bronze": 2
+      },
+      "per_bridge_block": {
+        "bronze": 6
+      },
+      "spawn_clear": 160,
+      "surface": {
+        "minecraft:coarse_dirt": 1,
+        "minecraft:cobblestone": 1,
+        "minecraft:dirt_path": 6,
+        "minecraft:gravel": 2
+      }
+    },
+    "road_haste": {
+      "blocks": [
+        "minecraft:dirt_path",
+        "minecraft:gravel",
+        "minecraft:coarse_dirt",
+        "minecraft:cobblestone",
+        "minecraft:stone",
+        "minecraft:andesite",
+        "minecraft:tuff",
+        "minecraft:spruce_planks",
+        "minecraft:cobblestone_slab",
+        "minecraft:andesite_slab",
+        "minecraft:stone_bricks",
+        "minecraft:mud_bricks",
+        "minecraft:packed_mud"
+      ],
+      "enabled": true,
+      "seconds": 3,
+      "ticks": 40
+    },
+    "settings": {
+      "import": 1.3,
+      "spec": 0.8
+    },
+    "wants": {
+      "cap": 8,
+      "max_mult": 2.0,
+      "max_tier": 2,
+      "min_mult": 1.2,
+      "per_day": 3
+    }
   },
   "mortal_banned": {
     "allow": [],
@@ -6509,9 +8170,301 @@ const TtlData = {
     ]
   },
   "nations": {
+    "alliance": {
+      "events": [
+        "calamity_rising"
+      ],
+      "id": "jura_alliance",
+      "min_nations": 2,
+      "near_polls": 3,
+      "title": "Alliance of the Jura",
+      "wardens": true
+    },
+    "banner": {
+      "calm_seconds": 30,
+      "capture_ticks": 3,
+      "offline_losses_per_day": 1,
+      "per_war": 2,
+      "points": 1,
+      "tick_seconds": 60
+    },
     "diplomacy": {
       "war_notice_hours": 24
     },
+    "envoy": {
+      "base": 0.5,
+      "cooldown_days": 7,
+      "court": [
+        {
+          "faction": "dwargon",
+          "gift": {
+            "silver": 5
+          },
+          "id": "dwargon",
+          "market": "dwargo",
+          "title": "the throne of King Gazel in Dwargon"
+        },
+        {
+          "faction": "blumund",
+          "gift": {
+            "silver": 5
+          },
+          "id": "blumund",
+          "market": "blumund",
+          "title": "the court of Blumund"
+        },
+        {
+          "anchor": "lizardmen_village",
+          "faction": "lizardmen",
+          "gift": {
+            "silver": 5
+          },
+          "id": "lizardmen",
+          "radius": 48,
+          "title": "the chief of the Lizardmen"
+        }
+      ],
+      "favoured_days": 7,
+      "hours": 48,
+      "insult": "They say an envoy was sent away from {court} in disgrace.",
+      "office": 0.15,
+      "per_band": 0.15,
+      "rep": 3
+    },
+    "objective": [
+      {
+        "id": "deposit",
+        "per_member": 100,
+        "reward": {
+          "bronze": 60
+        },
+        "target": [
+          200,
+          400
+        ],
+        "text": "Pay {n} bronze into the treasury",
+        "title": "Fill the treasury",
+        "type": "deposit",
+        "weight": 3
+      },
+      {
+        "id": "requests",
+        "per_member": 1,
+        "reward": {
+          "bronze": 80
+        },
+        "target": [
+          3,
+          5
+        ],
+        "text": "Finish {n} paid guild or city requests",
+        "title": "Answer the boards",
+        "type": "requests",
+        "weight": 3
+      },
+      {
+        "id": "wants",
+        "per_member": 2,
+        "reward": {
+          "bronze": 60
+        },
+        "target": [
+          4,
+          8
+        ],
+        "text": "Fill {n} city wants",
+        "title": "Feed the cities",
+        "type": "wants",
+        "weight": 2
+      },
+      {
+        "id": "haul",
+        "reward": {
+          "bronze": 80
+        },
+        "target": [
+          1,
+          2
+        ],
+        "text": "Deliver {n} haul contracts",
+        "title": "Carry the trade",
+        "type": "haul",
+        "weight": 2
+      },
+      {
+        "id": "envoy",
+        "reward": {
+          "bronze": 100
+        },
+        "target": [
+          1,
+          1
+        ],
+        "text": "Have an envoy received at a canon court",
+        "title": "Be heard at court",
+        "type": "envoy",
+        "weight": 1
+      },
+      {
+        "id": "produce",
+        "needs": "workers",
+        "reward": {
+          "bronze": 80
+        },
+        "target": [
+          48,
+          96
+        ],
+        "text": "Produce {n} goods in your settlements",
+        "title": "Work the land",
+        "type": "produce",
+        "weight": 2
+      },
+      {
+        "id": "treaty",
+        "needs": "partner",
+        "reward": {
+          "bronze": 60
+        },
+        "target": [
+          1,
+          1
+        ],
+        "text": "Hold a treaty with another nation",
+        "title": "Keep your word",
+        "type": "treaty",
+        "weight": 1
+      },
+      {
+        "id": "road",
+        "needs": "market",
+        "reward": {
+          "bronze": 100
+        },
+        "target": [
+          1,
+          1
+        ],
+        "text": "Join your market to a canon market by road",
+        "title": "Open the roads",
+        "type": "road",
+        "weight": 1
+      },
+      {
+        "id": "feast",
+        "needs": "settlement",
+        "reward": {
+          "bronze": 80
+        },
+        "target": [
+          1,
+          1
+        ],
+        "text": "Hold a feast or a festival",
+        "title": "Hold a feast",
+        "type": "feast",
+        "weight": 1
+      },
+      {
+        "id": "contract",
+        "needs": "settlement",
+        "reward": {
+          "bronze": 120
+        },
+        "target": [
+          1,
+          1
+        ],
+        "text": "Ship an export contract four weeks running",
+        "title": "Keep a contract",
+        "type": "contract",
+        "weight": 1
+      },
+      {
+        "id": "duties",
+        "needs": "settlement",
+        "reward": {
+          "bronze": 60
+        },
+        "target": [
+          3,
+          6
+        ],
+        "text": "Finish {n} nation duties",
+        "title": "Serve the nation",
+        "type": "duties",
+        "weight": 2
+      },
+      {
+        "id": "ward",
+        "needs": "ward",
+        "reward": {
+          "bronze": 80
+        },
+        "target": [
+          1,
+          1
+        ],
+        "text": "Keep your ward of the forest Calm",
+        "title": "Keep the ward calm",
+        "type": "ward",
+        "weight": 1
+      }
+    ],
+    "objectives": {
+      "per_week": 3,
+      "renown": 1,
+      "reward_cap": {
+        "gold": 3
+      },
+      "seen_days": 7
+    },
+    "office": [
+      {
+        "canon": "Benimaru",
+        "id": "general",
+        "lead": true,
+        "muster": 1.5,
+        "retinue": 6,
+        "title": "General"
+      },
+      {
+        "canon": "Rigurd",
+        "id": "steward",
+        "nation_coffer": 0.5,
+        "regency": 1.0,
+        "title": "Steward",
+        "upkeep": 0.9
+      },
+      {
+        "band": 1,
+        "canon": "Souei",
+        "id": "envoy",
+        "intel": 0.75,
+        "title": "Envoy"
+      },
+      {
+        "canon": "Geld",
+        "charter": 0.9,
+        "charter_speed": 1.25,
+        "id": "builder",
+        "merit": 1.2,
+        "title": "Builder"
+      },
+      {
+        "canon": "Kurobe",
+        "commissions": 1,
+        "id": "smith",
+        "title": "Smith"
+      },
+      {
+        "blessing": 0.5,
+        "blessing_days": 7,
+        "canon": "Shuna",
+        "id": "priestess",
+        "title": "Priestess"
+      }
+    ],
     "rank": [
       {
         "chunks": 0,
@@ -6544,6 +8497,29 @@ const TtlData = {
         "value": 2000
       }
     ],
+    "recognition": {
+      "band": "friendly",
+      "envoy_days": 30,
+      "factions": [
+        "tempest",
+        "dwargon",
+        "blumund",
+        "falmuth",
+        "holy_church",
+        "orc_horde",
+        "lizardmen",
+        "eurazania"
+      ],
+      "factions_needed": 3,
+      "gained": "The World recognises the nation {nation}.",
+      "lost": "{nation} is no longer recognised by the World.",
+      "min_rank": "village",
+      "title": "Recognised by the World",
+      "unlocks": [
+        "trade",
+        "vassal"
+      ]
+    },
     "rules": {
       "base_chunks": 4,
       "charter_cost": {
@@ -6562,6 +8538,44 @@ const TtlData = {
     "treasury": {
       "enabled": true,
       "upkeep": true
+    },
+    "treaty": {
+      "break_renown": 10,
+      "casus_days": 30,
+      "oathbreaker_days": 14,
+      "offer_hours": 72,
+      "types": {
+        "alliance": {
+          "days": 0,
+          "what": "an alliance"
+        },
+        "ceasefire": {
+          "days": 7,
+          "max_days": 30,
+          "needs_days": true,
+          "what": "a ceasefire ({days} days)"
+        },
+        "nap": {
+          "days": 30,
+          "max_days": 90,
+          "needs_days": true,
+          "what": "a pact of non-aggression ({days} days)"
+        },
+        "trade": {
+          "days": 0,
+          "what": "a trade pact"
+        },
+        "tribute": {
+          "days": 28,
+          "max_days": 84,
+          "needs_days": true,
+          "what": "a tribute of {coins} a week from {a} to {b} ({days} days)"
+        },
+        "vassal": {
+          "days": 0,
+          "what": "{a} becomes the vassal of {b}"
+        }
+      }
     },
     "upkeep": {
       "debuff": {
@@ -6607,6 +8621,34 @@ const TtlData = {
       "build_value": 10,
       "chunk_value": 1,
       "coins_per_value": 100
+    },
+    "war": {
+      "accept_or_active_days": 7,
+      "aggressor_days": 14,
+      "army_min": 5,
+      "champion_hours": 24,
+      "champion_renown": 5,
+      "declare_renown": 5,
+      "max_days": 7,
+      "min_rank": "village",
+      "muster_valid_hours": 24,
+      "rebuilding_days": 7,
+      "rebuilding_upkeep": 0.5,
+      "reparations_cap_pct": 50,
+      "reparations_hours": 48,
+      "score": {
+        "champion": 10,
+        "kill": 1,
+        "raid_objective": 5
+      },
+      "seen_days": 7,
+      "surrender_cost_pct": 25,
+      "tribute_weeks": 2,
+      "unprovoked_mult": 2,
+      "value_band": [
+        0.5,
+        2.0
+      ]
     }
   },
   "necro": {
@@ -6963,6 +9005,905 @@ const TtlData = {
       ]
     }
   },
+  "notice": {
+    "challenge": {
+      "forces": [
+        "guild_challengers_t3",
+        "guild_challengers_t4",
+        "guild_challengers_t5"
+      ],
+      "lapse_days": 7,
+      "loot": true,
+      "win_renown": 1,
+      "win_renown_week": 2
+    },
+    "council": {
+      "sanction": true,
+      "sanction_motion": "trade_sanction",
+      "summons_heat": 5
+    },
+    "desk": {
+      "fee_pct": 0.1
+    },
+    "envoy": [
+      {
+        "asks": "a tribute of {per} a week for {weeks} weeks, paid into the Marris coffer",
+        "block_pact": "no_tribute",
+        "choices": [
+          "pay",
+          "counter",
+          "refuse"
+        ],
+        "counter": {
+          "counter": true,
+          "heat": -4,
+          "shift": 1,
+          "tribute": true
+        },
+        "every_days": 28,
+        "id": "tribute",
+        "labels": {
+          "counter": "Counter-offer (Envoy office)",
+          "pay": "Pay",
+          "refuse": "Refuse"
+        },
+        "pay": {
+          "heat": -4,
+          "shift": 1,
+          "tribute": true
+        },
+        "priority": 1,
+        "refuse": {
+          "force": "falmuth_patrol",
+          "force_kind": "raid",
+          "heat": 4,
+          "tariff": 1,
+          "tariff_days": 14
+        },
+        "results": {
+          "counter": "Your Envoy bargains: half the tribute, or a week more; then pay",
+          "pay": "Heat -4; the west warms one step while you pay",
+          "refuse": "Heat +4; Blumund and Marris tariffs +1 step for 14 days; a Falmuth patrol raids within 7 days"
+        },
+        "rule": "tribute",
+        "stances": [
+          "cold"
+        ],
+        "tier": 3,
+        "title": "An envoy of Falmuth",
+        "unanswered": "refuse",
+        "watcher": "west"
+      },
+      {
+        "asks": "fealty to a Demon Lord",
+        "block_pact": "no_fealty",
+        "bow": {
+          "heat": -6,
+          "renown": -2
+        },
+        "choices": [
+          "duel",
+          "bow",
+          "refuse"
+        ],
+        "duel": {
+          "force": "majin_envoy",
+          "force_kind": "challenge",
+          "lose": {
+            "loyalty": -3
+          },
+          "win": {
+            "renown": 2,
+            "shift": 1,
+            "shift_days": 30,
+            "title": "Stood before a Demon Lord's envoy",
+            "title_id": "lords_envoy"
+          }
+        },
+        "every_rule": "fealty",
+        "id": "fealty",
+        "labels": {
+          "bow": "Bow",
+          "duel": "Duel",
+          "refuse": "Refuse"
+        },
+        "priority": 2,
+        "refuse": {
+          "rep": {
+            "eurazania": -3
+          }
+        },
+        "results": {
+          "bow": "Heat -6; renown -2",
+          "duel": "Your garrison faces the envoy's retinue: win = a title, the lords +1 step for 30 days, renown +2; lose = loyalty -3 on every subordinate",
+          "refuse": "Your owner -3 with Eurazania"
+        },
+        "rule": "fealty",
+        "stances": [
+          "cold",
+          "wary"
+        ],
+        "tier": 4,
+        "title": "A majin envoy",
+        "unanswered": "refuse",
+        "watcher": "lords"
+      },
+      {
+        "asks": "to stay three days and examine your nation",
+        "block_pact": "no_examiner",
+        "choices": [
+          "host",
+          "ignore",
+          "expel"
+        ],
+        "double_dark": true,
+        "every_days": 28,
+        "expel": {
+          "force": "temple_sortie",
+          "force_kind": "challenge",
+          "heat": 6,
+          "only": "cold"
+        },
+        "host": {
+          "feast": true,
+          "gold": 1,
+          "heat": -5,
+          "meals": 8,
+          "shift": 1,
+          "shift_days": 14
+        },
+        "id": "examiner",
+        "ignore": {
+          "church_tariff": 1,
+          "tariff_days": 7
+        },
+        "labels": {
+          "expel": "Expel (cold only)",
+          "host": "Host (8 meals, 1 gold)",
+          "ignore": "Ignore"
+        },
+        "priority": 3,
+        "results": {
+          "expel": "Heat +6; a Temple Knight sortie challenges your garrison within 7 days",
+          "host": "Heat -5; the Church +1 step for 14 days (a feast hosts him too)",
+          "ignore": "The Church's tariff doubled for members for 7 days"
+        },
+        "rule": "examiner",
+        "tier": 3,
+        "title": "A Temple Knight examiner",
+        "unanswered": "ignore",
+        "watcher": "church"
+      },
+      {
+        "accept": {
+          "pact": true
+        },
+        "asks": "a court pact with {court} for 30 days: {pact}",
+        "choices": [
+          "accept",
+          "decline"
+        ],
+        "decline": {},
+        "every_days": 30,
+        "id": "pact",
+        "labels": {
+          "accept": "Accept (a gift)",
+          "decline": "Decline"
+        },
+        "priority": 4,
+        "results": {
+          "accept": "A gift bought at that court's market seals a 30-day pact",
+          "decline": "Nothing"
+        },
+        "rule": "court_pact",
+        "tier": 3,
+        "title": "A court envoy",
+        "unanswered": "decline",
+        "watcher": "warm"
+      },
+      {
+        "asks": "to complete the guild's file on your nation",
+        "choices": [
+          "cooperate",
+          "decline"
+        ],
+        "cooperate": {
+          "file_days": 30,
+          "shift": 1,
+          "shift_days": 14
+        },
+        "decline": {
+          "survey_days": 14,
+          "survey_extra": 1
+        },
+        "every_days": 14,
+        "id": "clerk",
+        "labels": {
+          "cooperate": "Cooperate",
+          "decline": "Decline"
+        },
+        "priority": 5,
+        "results": {
+          "cooperate": "Your Might joins the guild's file; the guild +1 step for 14 days",
+          "decline": "+1 survey job a week near your borders for 14 days"
+        },
+        "stances": [
+          "cold",
+          "wary"
+        ],
+        "tier": 2,
+        "title": "A clerk of the Free Guild",
+        "unanswered": "decline",
+        "watcher": "guild"
+      },
+      {
+        "asks": "to stay three days and watch",
+        "choices": [
+          "receive",
+          "ignore"
+        ],
+        "every_days": 14,
+        "id": "observer",
+        "labels": {
+          "ignore": "Ignore",
+          "receive": "Receive (4 meals)"
+        },
+        "priority": 6,
+        "receive": {
+          "meals": 4,
+          "mission": true,
+          "shift": 1,
+          "shift_days": 14
+        },
+        "results": {
+          "ignore": "Nothing",
+          "receive": "Dwargon +1 step for 14 days; counts as an envoy mission"
+        },
+        "tier": 2,
+        "title": "An observer from Dwargon",
+        "unanswered": "ignore",
+        "watcher": "dwargon"
+      }
+    ],
+    "events": {
+      "check_base": 0.5,
+      "check_loyalty": 0.05,
+      "check_office": 0.1,
+      "check_per_lvl": 0.06,
+      "force_days": 7,
+      "npc_offset": [
+        3,
+        0,
+        0
+      ],
+      "poll_ticks": 200,
+      "stay_days": 3
+    },
+    "heat": [
+      {
+        "dark": false,
+        "kind": "war_declared",
+        "n": 6
+      },
+      {
+        "dark": true,
+        "kind": "war_unprovoked",
+        "n": 12
+      },
+      {
+        "dark": false,
+        "kind": "war_won",
+        "n": 6
+      },
+      {
+        "dark": true,
+        "kind": "oathbreaker",
+        "n": 10
+      },
+      {
+        "dark": false,
+        "kind": "calamity_kill",
+        "n": 5
+      },
+      {
+        "dark": true,
+        "kind": "caravan_raided",
+        "n": 5
+      },
+      {
+        "dark": true,
+        "kind": "covert_exposed",
+        "n": 8
+      },
+      {
+        "dark": false,
+        "kind": "rank_up",
+        "n": 3
+      },
+      {
+        "dark": false,
+        "kind": "endow",
+        "n": 1,
+        "week_max": 3
+      },
+      {
+        "dark": false,
+        "kind": "festival",
+        "n": 2
+      }
+    ],
+    "levers": {
+      "calamity_bosses": [
+        "orc_lord",
+        "orc_disaster",
+        "charybdis"
+      ],
+      "calm_days": 7,
+      "calm_ward": -3,
+      "credit_cost": {
+        "gold": 2
+      },
+      "credit_hours": 48,
+      "feast_every_days": 14,
+      "feast_heat": -5,
+      "feast_shift_days": 14,
+      "guild_requests": 10,
+      "guild_requests_days": 7
+    },
+    "limits": {
+      "answer_days": 7,
+      "cooldown_days": 3,
+      "dark_stance_days": 14,
+      "history": 20,
+      "queue_days": 14,
+      "week_max": 2
+    },
+    "pact": [
+      {
+        "court": "dwargon",
+        "days": 30,
+        "fee_mult": 0.5,
+        "slots": 1,
+        "text": "masters of Dwargon come for half the fee, one more per settlement",
+        "watcher": "dwargon"
+      },
+      {
+        "court": "blumund",
+        "days": 30,
+        "desk_any": true,
+        "no_challenge": true,
+        "survey": 1,
+        "text": "no challengers, one survey job a week at most, a guild board at any stance",
+        "watcher": "guild"
+      },
+      {
+        "court": "blumund",
+        "days": 30,
+        "favoured": [
+          "blumund"
+        ],
+        "favoured_tier": 3,
+        "no_tribute": true,
+        "text": "favoured trade at Blumund, no tribute",
+        "watcher": "west"
+      },
+      {
+        "days": 30,
+        "gift": {
+          "silver": 5
+        },
+        "no_fealty": true,
+        "tariff0": [],
+        "text": "no fealty envoys",
+        "watcher": "lords"
+      },
+      {
+        "days": 30,
+        "gift": {
+          "silver": 5
+        },
+        "milestone": "church_in_tempest",
+        "no_examiner": true,
+        "text": "no examiner; monster races pay the plain Church tariff",
+        "watcher": "church"
+      }
+    ],
+    "rule": [
+      {
+        "idle": 1,
+        "key": "intel_price",
+        "text": "intelligence reports about you cost x{v}; the cheapest one lists your class, rank and members",
+        "tier": 1,
+        "wary": [
+          0.75,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "watcher": "guild"
+      },
+      {
+        "idle": 1,
+        "key": "rumour_weight",
+        "text": "the rumour mill talks of you x{v} as often",
+        "tier": 1,
+        "wary": [
+          1.5,
+          2,
+          3,
+          4,
+          4
+        ],
+        "watcher": "all"
+      },
+      {
+        "cold": [
+          2,
+          3,
+          3,
+          4,
+          4
+        ],
+        "idle": 0,
+        "key": "survey_jobs",
+        "text": "the guild posts {v} survey job(s) a week near your borders",
+        "tier": 1,
+        "warm": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "wary": [
+          1,
+          2,
+          2,
+          3,
+          3
+        ],
+        "watcher": "guild",
+        "wave": 6
+      },
+      {
+        "idle": 0,
+        "key": "envoys",
+        "text": "watchers send envoys ({v} a week)",
+        "tier": 2,
+        "wary": [
+          0.5,
+          1,
+          2,
+          2
+        ],
+        "watcher": "all",
+        "wave": 6
+      },
+      {
+        "cold": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "embargo_days": 7,
+        "embargo_from": 4,
+        "idle": 0,
+        "key": "tariff_step",
+        "markets": [
+          "blumund",
+          "marris"
+        ],
+        "text": "tariffs at Blumund and Marris move {v} step(s)",
+        "texts": {
+          "warm": "tariffs at Blumund and Marris move {v} step(s) in your favour (-9: favoured trade)"
+        },
+        "tier": 2,
+        "warm": [
+          -1,
+          -1,
+          -9,
+          -9
+        ],
+        "wary": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "watcher": "west"
+      },
+      {
+        "cold": [
+          -1,
+          -1,
+          -2,
+          -2
+        ],
+        "idle": 0,
+        "key": "church_mood",
+        "mood": true,
+        "text": "the Church treats your members {v} band(s) worse",
+        "tier": 2,
+        "warm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wary": [
+          0,
+          0,
+          -1,
+          -1
+        ],
+        "watcher": "church"
+      },
+      {
+        "cold": [
+          1.1,
+          1.2,
+          1.35,
+          1.6
+        ],
+        "idle": 1,
+        "key": "raid_weight",
+        "stance_of": "guild",
+        "text": "raids find your settlements x{v} as often",
+        "tier": 2,
+        "warm": [
+          0.9,
+          1.0,
+          1.15,
+          1.4
+        ],
+        "wary": [
+          1.0,
+          1.1,
+          1.25,
+          1.5
+        ],
+        "watcher": "all",
+        "wave": 6
+      },
+      {
+        "idle": 0,
+        "key": "guild_desk",
+        "off": [
+          "cold",
+          "wary"
+        ],
+        "text": "a guild board may post {v} nation duty(ies) a day for other souls",
+        "tier": 2,
+        "warm": [
+          1,
+          2,
+          3,
+          3
+        ],
+        "watcher": "guild",
+        "wave": 6
+      },
+      {
+        "cold": [
+          -1,
+          -1,
+          -1
+        ],
+        "idle": 0,
+        "key": "export_slots",
+        "off": [
+          "wary"
+        ],
+        "text": "export contracts with the western markets: {v}",
+        "texts": {
+          "cold": "no new export contracts with the western markets",
+          "warm": "+{v} export contract slot with the western markets"
+        },
+        "tier": 3,
+        "warm": [
+          1,
+          1,
+          1
+        ],
+        "watcher": "west"
+      },
+      {
+        "cold": [
+          -1,
+          -1,
+          -1
+        ],
+        "idle": 0,
+        "key": "export_slots",
+        "off": [
+          "wary"
+        ],
+        "text": "export contracts with Dwargo: {v}",
+        "texts": {
+          "cold": "no new export contracts with Dwargo",
+          "warm": "+{v} export contract slot with Dwargo"
+        },
+        "tier": 3,
+        "warm": [
+          1,
+          1,
+          1
+        ],
+        "watcher": "dwargon"
+      },
+      {
+        "idle": 0,
+        "key": "court_pact",
+        "off": [
+          "cold",
+          "wary"
+        ],
+        "text": "a warm watcher's envoy may offer a court pact",
+        "tier": 3,
+        "warm": [
+          1,
+          1,
+          1
+        ],
+        "watcher": "all",
+        "wave": 6
+      },
+      {
+        "cold": [
+          1,
+          1,
+          1
+        ],
+        "idle": 0,
+        "key": "tribute",
+        "off": [
+          "wary",
+          "warm"
+        ],
+        "text": "Falmuth may demand tribute",
+        "tier": 3,
+        "watcher": "west",
+        "wave": 6
+      },
+      {
+        "cold": [
+          1,
+          1,
+          1
+        ],
+        "idle": 0,
+        "key": "examiner",
+        "off": [
+          "warm"
+        ],
+        "text": "a Temple Knight examiner may come",
+        "tier": 3,
+        "wary": [
+          0,
+          1,
+          1
+        ],
+        "watcher": "church",
+        "wave": 6
+      },
+      {
+        "cold": [
+          1,
+          2,
+          2
+        ],
+        "idle": 0,
+        "key": "challenge",
+        "text": "the guild sends {v} challenger party(ies) a week against your garrison",
+        "tier": 3,
+        "warm": [
+          0,
+          0,
+          0
+        ],
+        "wary": [
+          0,
+          1,
+          1
+        ],
+        "watcher": "guild",
+        "wave": 6
+      },
+      {
+        "cold": [
+          14,
+          14
+        ],
+        "idle": 0,
+        "key": "fealty",
+        "text": "a majin envoy may demand fealty (every {v} days at most)",
+        "tier": 4,
+        "warm": [
+          0,
+          0
+        ],
+        "wary": [
+          28,
+          28
+        ],
+        "watcher": "lords",
+        "wave": 6
+      },
+      {
+        "cold": [
+          1,
+          1
+        ],
+        "idle": 0,
+        "key": "sanction",
+        "off": [
+          "wary"
+        ],
+        "text": "the council may sanction you",
+        "texts": {
+          "warm": "you may ask the council for a hearing once a month"
+        },
+        "tier": 4,
+        "warm": [
+          1,
+          1
+        ],
+        "watcher": "west",
+        "wave": 6
+      },
+      {
+        "idle": 0,
+        "key": "summons",
+        "text": "your owner is summoned to the council",
+        "tier": 5,
+        "wary": [
+          1
+        ],
+        "watcher": "all",
+        "wave": 6
+      },
+      {
+        "cold": [
+          1
+        ],
+        "idle": 0,
+        "key": "hero_eye",
+        "milestone": "first_true_hero",
+        "off": [
+          "wary",
+          "warm"
+        ],
+        "soon": true,
+        "text": "a Church champion demands a duel",
+        "tier": 5,
+        "watcher": "church",
+        "wave": 6
+      }
+    ],
+    "score": {
+      "class": {
+        "calamity": 65,
+        "hazard": 25,
+        "minor": 0
+      },
+      "heat_decay": 2,
+      "heat_decay_envoy": 3,
+      "heat_max": 30,
+      "rank": {
+        "city": 10,
+        "hamlet": 0,
+        "kingdom": 14,
+        "town": 6,
+        "village": 3
+      },
+      "standing": {
+        "recognised": 4,
+        "ruled": 4,
+        "ruled_max": 8,
+        "warden": 2
+      }
+    },
+    "survey": {
+      "market": "blumund",
+      "max": 96,
+      "min": 48,
+      "pay": {
+        "silver": 3
+      },
+      "radius": 8
+    },
+    "tiers": {
+      "bands": {
+        "calamity": 65,
+        "disaster": 85,
+        "reckoned": 45,
+        "rumoured": 10,
+        "watched": 25
+      },
+      "fall_days": 3,
+      "grace_days": 14,
+      "max_tier": 4,
+      "names": [
+        "Unremarked",
+        "Rumoured",
+        "Watched",
+        "Reckoned with",
+        "Calamity-rated",
+        "Disaster-rated"
+      ],
+      "news": [
+        "{nation} slips from the world's notice.",
+        "Rumours begin to speak of {nation}.",
+        "The Free Guild opens a file on {nation}.",
+        "The world now reckons with {nation}.",
+        "{nation} is rated a calamity.",
+        "{nation} is rated a disaster."
+      ],
+      "news_fall": "The world's notice of {nation} cools: {tier}.",
+      "tier5_milestone": "first_demon_lord"
+    },
+    "tribute": {
+      "enabled": true,
+      "every_days": 28,
+      "floor": {
+        "gold": 2
+      },
+      "gold_per_tier": 5,
+      "pay_into": "marris",
+      "treasury_pct": 0.05,
+      "weeks": 4
+    },
+    "watcher": [
+      {
+        "factions": [
+          "blumund"
+        ],
+        "from_tier": 1,
+        "guild_rank": "C",
+        "id": "guild",
+        "special": "guild_rank",
+        "title": "the Free Guild"
+      },
+      {
+        "factions": [
+          "blumund",
+          "falmuth"
+        ],
+        "from_tier": 2,
+        "id": "west",
+        "title": "the western nations"
+      },
+      {
+        "factions": [
+          "holy_church"
+        ],
+        "from_tier": 2,
+        "id": "church",
+        "milestone": "",
+        "special": "monsters",
+        "title": "the Western Holy Church"
+      },
+      {
+        "factions": [
+          "dwargon"
+        ],
+        "from_tier": 2,
+        "id": "dwargon",
+        "special": "neutral",
+        "title": "the Armed Nation of Dwargon"
+      },
+      {
+        "factions": [
+          "eurazania"
+        ],
+        "from_tier": 3,
+        "id": "lords",
+        "title": "the Demon Lords"
+      }
+    ]
+  },
   "npc_gear": {
     "ai": {
       "civilian": {
@@ -7139,7 +10080,8 @@ const TtlData = {
         "id": "fuze",
         "name": "Fuze",
         "name_color": "#FDC300",
-        "skin": "KNIGHT_01"
+        "skin": "KNIGHT_01",
+        "texture": "ttl:textures/entity/npc/fuze.png"
       },
       {
         "description": "A Free Guild receptionist: the desk board (rank F to C), hand-ins and rank.",
@@ -7161,7 +10103,8 @@ const TtlData = {
         "model": "humanoid_slim",
         "name": "Guild Receptionist",
         "name_color": "#009FE3",
-        "skin": "ALEX"
+        "skin": "ALEX",
+        "texture": "ttl:textures/entity/npc/receptionist.png"
       },
       {
         "description": "Benimaru, war leader of Tempest's kijin (story NPC).",
@@ -7172,7 +10115,8 @@ const TtlData = {
         "name": "Benimaru",
         "name_color": "#E4002B",
         "skin": "KNIGHT_02",
-        "talk": "benimaru"
+        "talk": "benimaru",
+        "texture": "ttl:textures/entity/npc/benimaru.png"
       },
       {
         "description": "Shuna, who weaves and brews for Tempest (story NPC).",
@@ -7184,7 +10128,8 @@ const TtlData = {
         "name": "Shuna",
         "name_color": "#F4A6C8",
         "skin": "MAGE_01",
-        "talk": "shuna"
+        "talk": "shuna",
+        "texture": "ttl:textures/entity/npc/shuna.png"
       },
       {
         "description": "Shion, Rimuru's bodyguard and secretary (story NPC).",
@@ -7196,7 +10141,8 @@ const TtlData = {
         "name": "Shion",
         "name_color": "#7B3FA0",
         "skin": "KAWORRU",
-        "talk": "shion"
+        "talk": "shion",
+        "texture": "ttl:textures/entity/npc/shion.png"
       },
       {
         "description": "Souei, Tempest's scout (story NPC).",
@@ -7207,7 +10153,8 @@ const TtlData = {
         "name": "Souei",
         "name_color": "#2F5F8F",
         "skin": "KAI",
-        "talk": "souei"
+        "talk": "souei",
+        "texture": "ttl:textures/entity/npc/souei.png"
       },
       {
         "description": "Hakurou, the old swordmaster who trains Tempest's riders (story NPC).",
@@ -7218,7 +10165,8 @@ const TtlData = {
         "name": "Hakurou",
         "name_color": "#E8E8E8",
         "skin": "PROFESSOR_01",
-        "talk": "hakurou"
+        "talk": "hakurou",
+        "texture": "ttl:textures/entity/npc/hakurou.png"
       },
       {
         "description": "Kaijin, the dwarven master smith exiled from Dwargon (story NPC).",
@@ -7229,7 +10177,8 @@ const TtlData = {
         "name": "Kaijin",
         "name_color": "#FDC300",
         "skin": "FARMER_01",
-        "talk": "kaijin"
+        "talk": "kaijin",
+        "texture": "ttl:textures/entity/npc/kaijin.png"
       },
       {
         "description": "Garm, the eldest of the dwarf brothers, an armourer (story NPC).",
@@ -7240,7 +10189,8 @@ const TtlData = {
         "name": "Garm",
         "name_color": "#C9A227",
         "skin": "KNIGHT_01",
-        "talk": "garm"
+        "talk": "garm",
+        "texture": "ttl:textures/entity/npc/garm.png"
       },
       {
         "description": "Dold, the dwarf brother who makes jewellery and small things (story NPC).",
@@ -7251,7 +10201,8 @@ const TtlData = {
         "name": "Dold",
         "name_color": "#E0B040",
         "skin": "STEVE",
-        "talk": "dold"
+        "talk": "dold",
+        "texture": "ttl:textures/entity/npc/dold.png"
       },
       {
         "description": "Mildo, the youngest dwarf brother, Tempest's architect (story NPC).",
@@ -7262,7 +10213,8 @@ const TtlData = {
         "name": "Mildo",
         "name_color": "#A0A0A0",
         "skin": "ZURI",
-        "talk": "mildo"
+        "talk": "mildo",
+        "texture": "ttl:textures/entity/npc/mildo.png"
       },
       {
         "description": "The Outcast Society's hooded contact on Tempest's south road (story NPC, the dark path).",
@@ -7274,6 +10226,7 @@ const TtlData = {
         "name_color": "#6B6B6B",
         "skin": "ttl:textures/entity/npc/look_outcast_1.png",
         "talk": "outcast_contact",
+        "texture": "ttl:textures/entity/npc/look_outcast_1.png",
         "variant": "NOOR"
       },
       {
@@ -7285,7 +10238,8 @@ const TtlData = {
         "name": "Kabal",
         "name_color": "#C0392B",
         "skin": "KNIGHT_01",
-        "talk": "kabal"
+        "talk": "kabal",
+        "texture": "ttl:textures/entity/npc/kabal.png"
       },
       {
         "description": "Eren, a mage of the Free Guild (story NPC).",
@@ -7297,7 +10251,8 @@ const TtlData = {
         "name": "Eren",
         "name_color": "#3498DB",
         "skin": "ZURI",
-        "talk": "elen"
+        "talk": "elen",
+        "texture": "ttl:textures/entity/npc/elen.png"
       },
       {
         "description": "Gido, the Free Guild's shield bearer (story NPC).",
@@ -7308,7 +10263,8 @@ const TtlData = {
         "name": "Gido",
         "name_color": "#27AE60",
         "skin": "FARMER_01",
-        "talk": "gido"
+        "talk": "gido",
+        "texture": "ttl:textures/entity/npc/gido.png"
       },
       {
         "description": "Treyni, the dryad who keeps the Great Jura Forest (story NPC).",
@@ -7320,7 +10276,91 @@ const TtlData = {
         "name": "Treyni",
         "name_color": "#2E8B57",
         "skin": "EFE",
-        "talk": "treyni"
+        "talk": "treyni",
+        "texture": "ttl:textures/entity/npc/treyni.png"
+      },
+      {
+        "description": "A dryad of the Jura who gives wardenships of the forest (the Forest Mandate).",
+        "dialog": {
+          "text": "A dryad with bark-brown skin and moss at her shoulders watches the edge of the stone ring. She is not Treyni, and says so before you ask."
+        },
+        "id": "dryad_warden",
+        "model": "humanoid_slim",
+        "name": "Dryad Warden",
+        "name_color": "#3CB371",
+        "skin": "ZURI",
+        "talk": "dryad_warden",
+        "texture": ""
+      },
+      {
+        "description": "A clerk of the Free Guild who keeps the guild's file on a watched nation (the World's Notice).",
+        "dialog": {
+          "text": "A clerk of the Free Guild leafs through a thick ledger with your nation's name on it. He wants a word with whoever rules here."
+        },
+        "id": "notice_envoy_guild",
+        "model": "humanoid",
+        "name": "Guild Clerk",
+        "name_color": "#C9A34A",
+        "skin": "ttl:textures/entity/npc/look_guild_veteran_1.png",
+        "talk": "notice_envoy_guild",
+        "texture": "ttl:textures/entity/npc/look_guild_veteran_1.png",
+        "variant": "KNIGHT_01"
+      },
+      {
+        "description": "An envoy of the western nations (Blumund and Falmuth) who brings their demands or their friendship (the World's Notice).",
+        "dialog": {
+          "text": "An envoy in the colours of the western nations waits with a sealed letter. His smile does not reach his eyes."
+        },
+        "id": "notice_envoy_west",
+        "model": "humanoid",
+        "name": "Western Envoy",
+        "name_color": "#B0B8C8",
+        "skin": "ttl:textures/entity/npc/look_scholar_1.png",
+        "talk": "notice_envoy_west",
+        "texture": "ttl:textures/entity/npc/look_scholar_1.png",
+        "variant": "PROFESSOR_01"
+      },
+      {
+        "description": "A Temple Knight of the Western Holy Church sent to examine a watched nation (the World's Notice).",
+        "dialog": {
+          "text": "A Temple Knight in white plate stands very still and watches everyone who passes. He is here to examine you."
+        },
+        "id": "notice_envoy_church",
+        "model": "humanoid",
+        "name": "Temple Knight",
+        "name_color": "#E8E8EA",
+        "skin": "ttl:textures/entity/npc/look_holy_knight_1.png",
+        "talk": "notice_envoy_church",
+        "texture": "ttl:textures/entity/npc/look_holy_knight_1.png",
+        "variant": "KNIGHT_02"
+      },
+      {
+        "description": "An envoy of the Armed Nation of Dwargon: an observer or King Gazel's offer of a pact (the World's Notice).",
+        "dialog": {
+          "text": "A dwarf in good mail looks over your walls with a builder's eye. King Gazel likes to know his neighbours."
+        },
+        "id": "notice_envoy_dwargon",
+        "model": "humanoid",
+        "name": "Dwarven Envoy",
+        "name_color": "#C0603A",
+        "skin": "ttl:textures/entity/npc/look_dwarf_warrior_1.png",
+        "talk": "notice_envoy_dwargon",
+        "texture": "ttl:textures/entity/npc/look_dwarf_warrior_1.png",
+        "variant": "KNIGHT_01"
+      },
+      {
+        "description": "A majin envoy of a Demon Lord who demands fealty or offers a pact (the World's Notice).",
+        "dialog": {
+          "text": "A majin with a heavy aura leans on your Town Hall as if he owned it. Perhaps his master thinks he does."
+        },
+        "id": "notice_envoy_lords",
+        "model": "humanoid",
+        "name": "Majin Envoy",
+        "name_color": "#8A2BE2",
+        "skin": "ttl:textures/entity/npc/look_kijin_1.png",
+        "talk": "notice_envoy_lords",
+        "texture": "ttl:textures/entity/npc/look_kijin_1.png",
+        "variant": "JAYJASONBO"
       },
       {
         "description": "Milim Nava, the Dragonoid Demon Lord (story NPC; never a fight).",
@@ -7332,7 +10372,8 @@ const TtlData = {
         "name": "Milim Nava",
         "name_color": "#FF69B4",
         "skin": "SUNNY",
-        "talk": "milim"
+        "talk": "milim",
+        "texture": "ttl:textures/entity/npc/milim.png"
       },
       {
         "description": "Yuuki Kagurazaka, Grandmaster of the Free Guild (story NPC).",
@@ -7343,7 +10384,8 @@ const TtlData = {
         "name": "Yuuki Kagurazaka",
         "name_color": "#4A4A5E",
         "skin": "JAYJASONBO",
-        "talk": "yuuki"
+        "talk": "yuuki",
+        "texture": "ttl:textures/entity/npc/yuuki.png"
       },
       {
         "description": "Edmaris, King of Falmuth (story NPC).",
@@ -7354,7 +10396,8 @@ const TtlData = {
         "name": "King Edmaris",
         "name_color": "#1D71B8",
         "skin": "KNIGHT_02",
-        "talk": "edmaris"
+        "talk": "edmaris",
+        "texture": "ttl:textures/entity/npc/edmaris.png"
       },
       {
         "description": "Razen, King Edmaris' advisor (story NPC).",
@@ -7365,7 +10408,8 @@ const TtlData = {
         "name": "Razen",
         "name_color": "#34495E",
         "skin": "ARI",
-        "talk": "razen"
+        "talk": "razen",
+        "texture": "ttl:textures/entity/npc/razen.png"
       },
       {
         "description": "Frey, the Sky Queen, a Walpurgis Demon Lord (story NPC).",
@@ -7377,7 +10421,8 @@ const TtlData = {
         "name": "Frey",
         "name_color": "#5DADE2",
         "skin": "MAKENA",
-        "talk": "frey"
+        "talk": "frey",
+        "texture": "ttl:textures/entity/npc/frey.png"
       },
       {
         "description": "Guy Crimson, the oldest Demon Lord (story NPC).",
@@ -7388,7 +10433,8 @@ const TtlData = {
         "name": "Guy Crimson",
         "name_color": "#B03A2E",
         "skin": "ARI",
-        "talk": "guy"
+        "talk": "guy",
+        "texture": "ttl:textures/entity/npc/guy.png"
       },
       {
         "description": "Leon Cromwell, the Golden Demon Lord (story NPC).",
@@ -7399,7 +10445,8 @@ const TtlData = {
         "name": "Leon Cromwell",
         "name_color": "#F1C40F",
         "skin": "SUNNY",
-        "talk": "leon"
+        "talk": "leon",
+        "texture": "ttl:textures/entity/npc/leon.png"
       },
       {
         "description": "Dagruel, the Earth Demon Lord of the Barren Lands (story NPC).",
@@ -7410,7 +10457,8 @@ const TtlData = {
         "name": "Dagruel",
         "name_color": "#6E8B3D",
         "skin": "KNIGHT_02",
-        "talk": "dagruel"
+        "talk": "dagruel",
+        "texture": "ttl:textures/entity/npc/dagruel.png"
       },
       {
         "description": "Ramiris, the smallest Demon Lord and mistress of the Labyrinth (story NPC).",
@@ -7422,7 +10470,8 @@ const TtlData = {
         "name": "Ramiris",
         "name_color": "#009FE3",
         "skin": "NOOR",
-        "talk": "ramiris"
+        "talk": "ramiris",
+        "texture": "ttl:textures/entity/npc/ramiris.png"
       },
       {
         "description": "Hinata Sakaguchi, the Holy Knight, as a statue in Lubelius (the fight is a boss, bosses.toml).",
@@ -7479,6 +10528,80 @@ const TtlData = {
         "name_color": "#3498DB",
         "statue": "tensura:kirara_mizutani",
         "talk": "kirara"
+      },
+      {
+        "description": "The general store on Blumund's market square: provisions, adventurer gear, maps, low potions.",
+        "dialog": {
+          "browse": "Browse wares",
+          "leave": "Goodbye",
+          "title": "Blumund General Store"
+        },
+        "id": "shop_blumund_general",
+        "name": "Blumund Grocer",
+        "name_color": "#E67E22",
+        "shop": "blumund_general",
+        "skin": "FARMER_01",
+        "texture": ""
+      },
+      {
+        "description": "A weaponsmith's stall in Dwargo: blades, crystals and gear schematics.",
+        "dialog": {
+          "browse": "Browse wares",
+          "leave": "Goodbye",
+          "title": "Dwargo Weaponsmith"
+        },
+        "id": "shop_dwargo_smith",
+        "name": "Dwargo Weaponsmith",
+        "name_color": "#95A5A6",
+        "shop": "dwargo_smith",
+        "skin": "KNIGHT_02",
+        "texture": ""
+      },
+      {
+        "description": "The bookseller of Englassia's academy: inks, spell books, scrolls and potions.",
+        "dialog": {
+          "browse": "Browse wares",
+          "leave": "Goodbye",
+          "title": "Academy Bookseller"
+        },
+        "id": "shop_englassia_books",
+        "name": "Academy Bookseller",
+        "name_color": "#8E44AD",
+        "shop": "englassia_books",
+        "skin": "PROFESSOR_01",
+        "texture": ""
+      },
+      {
+        "description": "The elder of a goblin tribe of the Jura forest.",
+        "id": "tribe_chief_goblin",
+        "name": "Goblin chief",
+        "name_color": "#7DAA4A",
+        "statue": "tensura:goblin",
+        "talk": "tribe_chief_goblin"
+      },
+      {
+        "description": "The leader of a direwolf pack of the Jura forest.",
+        "id": "tribe_chief_direwolf",
+        "name": "Pack leader",
+        "name_color": "#5D6D7E",
+        "statue": "tensura:direwolf",
+        "talk": "tribe_chief_direwolf"
+      },
+      {
+        "description": "The headman of the lizardmen's stilt village on Lake Siss (no late canon names).",
+        "id": "tribe_chief_lizardman",
+        "name": "Lizardman headman",
+        "name_color": "#1E8449",
+        "statue": "tensura:lizardman",
+        "talk": "tribe_chief_lizardman"
+      },
+      {
+        "description": "The eldest of the orc survivors who stayed after the Orc War.",
+        "id": "tribe_chief_orc",
+        "name": "Orc elder",
+        "name_color": "#A04000",
+        "statue": "tensura:orc",
+        "talk": "tribe_chief_orc"
       }
     ],
     "settings": {
@@ -7672,10 +10795,10 @@ const TtlData = {
         "kind": "outcast_contact",
         "surface": true,
         "tag": "ttl.npc.outcast_contact",
-        "x": 1720,
+        "x": 0,
         "y": 64,
         "yaw": 180,
-        "z": 952
+        "z": 52
       },
       {
         "anchor": "build",
@@ -7767,6 +10890,19 @@ const TtlData = {
         "y": 5,
         "yaw": 90,
         "z": 16
+      },
+      {
+        "anchor": "build",
+        "build": "treyni_shrine",
+        "dim": "minecraft:overworld",
+        "enabled": true,
+        "id": "dryad_warden",
+        "kind": "dryad_warden",
+        "tag": "ttl.npc.dryad_warden",
+        "x": 16,
+        "y": 5,
+        "yaw": 180,
+        "z": 22
       },
       {
         "anchor": "build",
@@ -7975,6 +11111,44 @@ const TtlData = {
         "y": 41,
         "yaw": 90,
         "z": 44
+      },
+      {
+        "anchor": "build",
+        "build": "blumund",
+        "dim": "minecraft:overworld",
+        "enabled": true,
+        "id": "shop_blumund_general",
+        "kind": "shop_blumund_general",
+        "tag": "ttl.npc.shop_blumund_general",
+        "x": 71,
+        "y": 5,
+        "yaw": 0,
+        "z": 58
+      },
+      {
+        "anchor": "world",
+        "dim": "minecraft:overworld",
+        "enabled": true,
+        "id": "shop_dwargo_smith",
+        "kind": "shop_dwargo_smith",
+        "tag": "ttl.npc.shop_dwargo_smith",
+        "x": 773,
+        "y": 151,
+        "yaw": -90,
+        "z": -1470
+      },
+      {
+        "anchor": "build",
+        "build": "englassia",
+        "dim": "minecraft:overworld",
+        "enabled": true,
+        "id": "shop_englassia_books",
+        "kind": "shop_englassia_books",
+        "tag": "ttl.npc.shop_englassia_books",
+        "x": 47,
+        "y": 5,
+        "yaw": -90,
+        "z": 18
       }
     ]
   },
@@ -7988,6 +11162,1246 @@ const TtlData = {
         "ftbchunks admin"
       ]
     }
+  },
+  "own_spots": {
+    "sites": [
+      {
+        "anchor": "tempest",
+        "id": "tempest",
+        "radius": 64,
+        "road": [
+          2,
+          69,
+          46
+        ],
+        "spot": [
+          {
+            "facing": "north",
+            "ground_y": 69,
+            "id": "arrival",
+            "role": "arrival",
+            "x": 0,
+            "y": 70,
+            "yaw": 180,
+            "z": 0
+          },
+          {
+            "facing": "north",
+            "ground_y": 69,
+            "id": "green",
+            "ref": "tempest_green",
+            "role": "place",
+            "x": 6,
+            "y": 70,
+            "yaw": 180,
+            "z": 3
+          },
+          {
+            "facing": "south",
+            "ground_y": 69,
+            "id": "green_inn",
+            "ref": "tempest_green",
+            "role": "inn",
+            "x": 4,
+            "y": 70,
+            "yaw": 0,
+            "z": -14
+          },
+          {
+            "facing": "south",
+            "ground_y": 69,
+            "id": "receptionist",
+            "ref": "receptionist_tempest",
+            "role": "npc",
+            "x": 4,
+            "y": 70,
+            "yaw": 0,
+            "z": -11
+          },
+          {
+            "facing": "west",
+            "ground_y": 69,
+            "id": "fuze_standin",
+            "ref": "fuze_tempest",
+            "role": "npc",
+            "x": 10,
+            "y": 70,
+            "yaw": 90,
+            "z": -14
+          },
+          {
+            "facing": "east",
+            "ground_y": 69,
+            "id": "kabal_standin",
+            "ref": "kabal_tempest",
+            "role": "npc",
+            "x": -2,
+            "y": 70,
+            "yaw": -90,
+            "z": -15
+          },
+          {
+            "facing": "east",
+            "ground_y": 69,
+            "id": "elen_standin",
+            "ref": "elen_tempest",
+            "role": "npc",
+            "x": -2,
+            "y": 70,
+            "yaw": -90,
+            "z": -13
+          },
+          {
+            "facing": "east",
+            "ground_y": 69,
+            "id": "gido_standin",
+            "ref": "gido_tempest",
+            "role": "npc",
+            "x": -2,
+            "y": 70,
+            "yaw": -90,
+            "z": -11
+          },
+          {
+            "facing": "south",
+            "ground_y": 69,
+            "id": "benimaru",
+            "ref": "benimaru_tempest",
+            "role": "npc",
+            "x": 2,
+            "y": 70,
+            "yaw": 0,
+            "z": -18
+          },
+          {
+            "facing": "south",
+            "ground_y": 69,
+            "id": "shion",
+            "ref": "shion_tempest",
+            "role": "npc",
+            "x": 6,
+            "y": 70,
+            "yaw": 0,
+            "z": -18
+          },
+          {
+            "facing": "south",
+            "ground_y": 69,
+            "id": "hakurou",
+            "ref": "hakurou_tempest",
+            "role": "npc",
+            "x": 1,
+            "y": 70,
+            "yaw": 0,
+            "z": -5
+          },
+          {
+            "facing": "west",
+            "ground_y": 69,
+            "id": "shuna",
+            "ref": "shuna_tempest",
+            "role": "npc",
+            "x": 24,
+            "y": 70,
+            "yaw": 90,
+            "z": -8
+          },
+          {
+            "facing": "south",
+            "ground_y": 69,
+            "id": "souei",
+            "ref": "souei_tempest",
+            "role": "npc",
+            "x": 8,
+            "y": 70,
+            "yaw": 0,
+            "z": -54
+          },
+          {
+            "facing": "north",
+            "ground_y": 69,
+            "id": "kaijin",
+            "ref": "kaijin_tempest",
+            "role": "npc",
+            "x": -14,
+            "y": 70,
+            "yaw": 180,
+            "z": -11
+          },
+          {
+            "facing": "north",
+            "ground_y": 69,
+            "id": "garm",
+            "ref": "garm_tempest",
+            "role": "npc",
+            "x": -18,
+            "y": 70,
+            "yaw": 180,
+            "z": -9
+          },
+          {
+            "facing": "north",
+            "ground_y": 69,
+            "id": "dold",
+            "ref": "dold_tempest",
+            "role": "npc",
+            "x": -11,
+            "y": 70,
+            "yaw": 180,
+            "z": -9
+          },
+          {
+            "facing": "east",
+            "ground_y": 69,
+            "id": "mildo",
+            "ref": "mildo_tempest",
+            "role": "npc",
+            "x": -32,
+            "y": 70,
+            "yaw": -90,
+            "z": 21
+          },
+          {
+            "facing": "south",
+            "ground_y": 69,
+            "id": "rigurd",
+            "name": "Rigurd",
+            "ref": "rigurd",
+            "role": "resident",
+            "x": -7,
+            "y": 70,
+            "yaw": 0,
+            "z": -31
+          },
+          {
+            "facing": "south",
+            "ground_y": 69,
+            "id": "rigur",
+            "name": "Rigur",
+            "ref": "rigur",
+            "role": "resident",
+            "x": -31,
+            "y": 70,
+            "yaw": 0,
+            "z": -32
+          },
+          {
+            "facing": "east",
+            "ground_y": 69,
+            "id": "gobta",
+            "name": "Gobta",
+            "ref": "gobta",
+            "role": "resident",
+            "x": -21,
+            "y": 70,
+            "yaw": -90,
+            "z": -23
+          },
+          {
+            "facing": "south",
+            "ground_y": 69,
+            "id": "haruna",
+            "name": "Haruna",
+            "ref": "haruna",
+            "role": "resident",
+            "x": 24,
+            "y": 70,
+            "yaw": 0,
+            "z": -36
+          },
+          {
+            "facing": "south",
+            "ground_y": 69,
+            "id": "goblin_3",
+            "name": "",
+            "ref": "goblin_3",
+            "role": "resident",
+            "x": 12,
+            "y": 70,
+            "yaw": 0,
+            "z": 2
+          },
+          {
+            "facing": "south",
+            "ground_y": 69,
+            "id": "goblin_5",
+            "name": "",
+            "ref": "goblin_5",
+            "role": "resident",
+            "x": 0,
+            "y": 70,
+            "yaw": 0,
+            "z": 8
+          },
+          {
+            "facing": "south",
+            "ground_y": 69,
+            "id": "goblin_6",
+            "name": "",
+            "ref": "goblin_6",
+            "role": "resident",
+            "x": 2,
+            "y": 70,
+            "yaw": 0,
+            "z": 28
+          },
+          {
+            "facing": "north",
+            "ground_y": 69,
+            "id": "goblin_7",
+            "name": "",
+            "ref": "goblin_7",
+            "role": "resident",
+            "x": 3,
+            "y": 70,
+            "yaw": 180,
+            "z": -55
+          }
+        ]
+      },
+      {
+        "anchor": "blumund",
+        "id": "blumund",
+        "radius": 96,
+        "road": [
+          -1452,
+          64,
+          -572
+        ],
+        "spot": [
+          {
+            "facing": "north",
+            "ground_y": 64,
+            "id": "guild",
+            "ref": "blumund_guild",
+            "role": "place",
+            "x": -1500,
+            "y": 65,
+            "yaw": 180,
+            "z": -641
+          },
+          {
+            "facing": "south",
+            "ground_y": 69,
+            "id": "guild_inn",
+            "ref": "blumund_guild",
+            "role": "inn",
+            "x": -1502,
+            "y": 70,
+            "yaw": 0,
+            "z": -641
+          },
+          {
+            "facing": "south",
+            "ground_y": 64,
+            "id": "receptionist_1",
+            "ref": "receptionist_blumund_1",
+            "role": "npc",
+            "x": -1503,
+            "y": 65,
+            "yaw": 0,
+            "z": -646
+          },
+          {
+            "facing": "south",
+            "ground_y": 64,
+            "id": "receptionist_2",
+            "ref": "receptionist_blumund_2",
+            "role": "npc",
+            "x": -1499,
+            "y": 65,
+            "yaw": 0,
+            "z": -646
+          },
+          {
+            "facing": "south",
+            "ground_y": 69,
+            "id": "fuze",
+            "ref": "fuze_blumund",
+            "role": "npc",
+            "x": -1500,
+            "y": 70,
+            "yaw": 0,
+            "z": -646
+          },
+          {
+            "facing": "west",
+            "ground_y": 64,
+            "id": "kabal",
+            "ref": "kabal_blumund",
+            "role": "npc",
+            "x": -1503,
+            "y": 65,
+            "yaw": 90,
+            "z": -641
+          },
+          {
+            "facing": "east",
+            "ground_y": 64,
+            "id": "elen",
+            "ref": "elen_blumund",
+            "role": "npc",
+            "x": -1505,
+            "y": 65,
+            "yaw": -90,
+            "z": -641
+          },
+          {
+            "facing": "north",
+            "ground_y": 64,
+            "id": "gido",
+            "ref": "gido_blumund",
+            "role": "npc",
+            "x": -1504,
+            "y": 65,
+            "yaw": 180,
+            "z": -640
+          },
+          {
+            "facing": "west",
+            "ground_y": 64,
+            "id": "shop_general",
+            "ref": "shop_blumund_general",
+            "role": "npc",
+            "x": -1494,
+            "y": 65,
+            "yaw": 90,
+            "z": -622
+          }
+        ]
+      },
+      {
+        "anchor": "englassia",
+        "id": "englassia",
+        "radius": 96,
+        "road": [
+          -2894,
+          75,
+          -570
+        ],
+        "spot": [
+          {
+            "facing": "east",
+            "ground_y": 75,
+            "id": "guild",
+            "ref": "englassia_guild",
+            "role": "place",
+            "x": -2867,
+            "y": 76,
+            "yaw": -90,
+            "z": -560
+          },
+          {
+            "facing": "west",
+            "ground_y": 75,
+            "id": "yuuki",
+            "ref": "yuuki_englassia",
+            "role": "npc",
+            "x": -2846,
+            "y": 76,
+            "yaw": 90,
+            "z": -560
+          },
+          {
+            "facing": "east",
+            "ground_y": 75,
+            "id": "books",
+            "ref": "shop_englassia_books",
+            "role": "npc",
+            "x": -2868,
+            "y": 76,
+            "yaw": -90,
+            "z": -627
+          }
+        ]
+      },
+      {
+        "anchor": "dwargon",
+        "id": "dwargon",
+        "radius": 96,
+        "road": [
+          780,
+          150,
+          -1400
+        ],
+        "spot": [
+          {
+            "facing": "north",
+            "ground_y": 150,
+            "id": "plaza",
+            "ref": "dwargon_plaza",
+            "role": "place",
+            "x": 780,
+            "y": 151,
+            "yaw": 180,
+            "z": -1446
+          }
+        ]
+      },
+      {
+        "anchor": "marris",
+        "id": "marris",
+        "radius": 96,
+        "road": [
+          -2116,
+          66,
+          -1444
+        ],
+        "spot": [
+          {
+            "facing": "west",
+            "ground_y": 66,
+            "id": "plaza",
+            "ref": "marris_plaza",
+            "role": "place",
+            "x": -2111,
+            "y": 67,
+            "yaw": 90,
+            "z": -1498
+          },
+          {
+            "facing": "west",
+            "ground_y": 67,
+            "id": "edmaris",
+            "ref": "edmaris_marris",
+            "role": "npc",
+            "x": -2102,
+            "y": 68,
+            "yaw": 90,
+            "z": -1523
+          },
+          {
+            "facing": "west",
+            "ground_y": 67,
+            "id": "razen",
+            "ref": "razen_marris",
+            "role": "npc",
+            "x": -2102,
+            "y": 68,
+            "yaw": 90,
+            "z": -1525
+          },
+          {
+            "facing": "west",
+            "ground_y": 67,
+            "id": "folgen",
+            "ref": "folgen_marris",
+            "role": "npc",
+            "x": -2102,
+            "y": 68,
+            "yaw": 90,
+            "z": -1521
+          },
+          {
+            "facing": "south",
+            "ground_y": 66,
+            "id": "kyoya",
+            "ref": "kyoya_marris",
+            "role": "npc",
+            "x": -2107,
+            "y": 67,
+            "yaw": 0,
+            "z": -1525
+          },
+          {
+            "facing": "north",
+            "ground_y": 66,
+            "id": "shogo",
+            "ref": "shogo_marris",
+            "role": "npc",
+            "x": -2107,
+            "y": 67,
+            "yaw": 180,
+            "z": -1521
+          },
+          {
+            "facing": "south",
+            "ground_y": 66,
+            "id": "kirara",
+            "ref": "kirara_marris",
+            "role": "npc",
+            "x": -2109,
+            "y": 67,
+            "yaw": 0,
+            "z": -1525
+          }
+        ]
+      },
+      {
+        "anchor": "laura",
+        "id": "laura",
+        "radius": 300,
+        "road": [
+          1340,
+          68,
+          1226
+        ],
+        "spot": [
+          {
+            "facing": "south",
+            "ground_y": 110,
+            "id": "carrion",
+            "ref": "carrion_laura",
+            "role": "npc",
+            "x": 1338,
+            "y": 111,
+            "yaw": 0,
+            "z": 1160
+          },
+          {
+            "facing": "north",
+            "ground_y": 75,
+            "id": "innkeeper",
+            "role": "innkeeper",
+            "x": 1329,
+            "y": 76,
+            "yaw": 180,
+            "z": 1383
+          },
+          {
+            "facing": "south",
+            "ground_y": 70,
+            "id": "plaza",
+            "ref": "laura_plaza",
+            "role": "place",
+            "x": 1321,
+            "y": 71,
+            "yaw": 0,
+            "z": 1303
+          },
+          {
+            "facing": "east",
+            "ground_y": 75,
+            "id": "inn",
+            "ref": "laura_plaza",
+            "role": "inn",
+            "x": 1326,
+            "y": 76,
+            "yaw": -90,
+            "z": 1380
+          }
+        ]
+      },
+      {
+        "anchor": "ballachia",
+        "id": "ballachia",
+        "radius": 32,
+        "road": [
+          -2455,
+          71,
+          -460
+        ],
+        "spot": [
+          {
+            "facing": "south",
+            "ground_y": 71,
+            "id": "court",
+            "ref": "ballachia",
+            "role": "place",
+            "x": -2455,
+            "y": 72,
+            "yaw": 0,
+            "z": -463
+          }
+        ]
+      },
+      {
+        "anchor": "treyni_shrine",
+        "id": "treyni_shrine",
+        "radius": 32,
+        "road": [
+          500,
+          70,
+          590
+        ],
+        "spot": [
+          {
+            "facing": "south",
+            "ground_y": 70,
+            "id": "shrine",
+            "ref": "treyni_shrine",
+            "role": "place",
+            "x": 500,
+            "y": 71,
+            "yaw": 0,
+            "z": 598
+          },
+          {
+            "facing": "west",
+            "ground_y": 70,
+            "id": "warden",
+            "ref": "dryad_warden",
+            "role": "npc",
+            "x": 503,
+            "y": 71,
+            "yaw": 90,
+            "z": 597
+          }
+        ]
+      },
+      {
+        "anchor": "forgotten_dragon_city",
+        "id": "forgotten_dragon_city",
+        "radius": 48,
+        "road": [
+          2642,
+          71,
+          792
+        ],
+        "spot": [
+          {
+            "facing": "south",
+            "ground_y": 72,
+            "id": "temple",
+            "ref": "dragon_city",
+            "role": "place",
+            "x": 2650,
+            "y": 73,
+            "yaw": 0,
+            "z": 800
+          }
+        ]
+      },
+      {
+        "anchor": "wayfarers_camp",
+        "id": "wayfarers_camp",
+        "radius": 24,
+        "road": [
+          15,
+          70,
+          -985
+        ],
+        "spot": [
+          {
+            "facing": "south",
+            "ground_y": 70,
+            "id": "camp",
+            "ref": "rim_camp",
+            "role": "place",
+            "x": 15,
+            "y": 71,
+            "yaw": 0,
+            "z": -985
+          }
+        ]
+      },
+      {
+        "anchor": "rookie_camp",
+        "id": "rookie_camp",
+        "radius": 24,
+        "road": [
+          -120,
+          70,
+          -560
+        ],
+        "spot": [
+          {
+            "facing": "south",
+            "ground_y": 70,
+            "id": "camp",
+            "ref": "rookie_camp",
+            "role": "place",
+            "x": -120,
+            "y": 71,
+            "yaw": 0,
+            "z": -560
+          }
+        ]
+      },
+      {
+        "anchor": "dwarf_village",
+        "id": "dwarf_village",
+        "radius": 32,
+        "road": [
+          1000,
+          71,
+          -1000
+        ],
+        "spot": [
+          {
+            "facing": "south",
+            "ground_y": 71,
+            "id": "street",
+            "ref": "dwarf_road",
+            "role": "place",
+            "x": 1000,
+            "y": 72,
+            "yaw": 0,
+            "z": -1000
+          }
+        ]
+      },
+      {
+        "anchor": "blumund_road",
+        "id": "blumund_road",
+        "radius": 24,
+        "road": [
+          -1340,
+          63,
+          -520
+        ],
+        "spot": [
+          {
+            "facing": "south",
+            "ground_y": 63,
+            "id": "camp",
+            "ref": "blumund_road",
+            "role": "place",
+            "x": -1340,
+            "y": 64,
+            "yaw": 0,
+            "z": -520
+          }
+        ]
+      },
+      {
+        "anchor": "englassia_road",
+        "id": "englassia_road",
+        "radius": 24,
+        "road": [
+          -2650,
+          76,
+          -530
+        ],
+        "spot": [
+          {
+            "facing": "north",
+            "ground_y": 76,
+            "id": "post",
+            "ref": "englassia_road",
+            "role": "place",
+            "x": -2650,
+            "y": 77,
+            "yaw": 180,
+            "z": -516
+          }
+        ]
+      },
+      {
+        "anchor": "old_well",
+        "id": "old_well",
+        "radius": 24,
+        "road": [
+          -1000,
+          71,
+          -346
+        ],
+        "spot": [
+          {
+            "facing": "north",
+            "ground_y": 71,
+            "id": "well",
+            "ref": "old_well",
+            "role": "place",
+            "x": -1000,
+            "y": 72,
+            "yaw": 180,
+            "z": -344
+          }
+        ]
+      },
+      {
+        "anchor": "goblin_village",
+        "id": "goblin_village",
+        "radius": 32,
+        "road": [
+          -530,
+          71,
+          -222
+        ],
+        "spot": [
+          {
+            "facing": "south",
+            "ground_y": 71,
+            "id": "fire",
+            "ref": "goblin_village",
+            "role": "place",
+            "x": -530,
+            "y": 72,
+            "yaw": 0,
+            "z": -222
+          }
+        ]
+      },
+      {
+        "anchor": "outcast_road",
+        "id": "outcast_road",
+        "radius": 24,
+        "road": [
+          0,
+          69,
+          46
+        ],
+        "spot": [
+          {
+            "facing": "west",
+            "ground_y": 69,
+            "id": "contact",
+            "ref": "outcast_road",
+            "role": "npc",
+            "x": 3,
+            "y": 70,
+            "yaw": 90,
+            "z": 52
+          }
+        ]
+      },
+      {
+        "anchor": "shizu_spawn",
+        "id": "tribe_hamlet_goblins",
+        "radius": 130,
+        "road": [
+          -320,
+          73,
+          -127
+        ],
+        "spot": [
+          {
+            "facing": "south",
+            "ground_y": 72,
+            "id": "chief",
+            "ref": "hamlet_goblins",
+            "role": "tribe",
+            "x": -321,
+            "y": 73,
+            "yaw": 0,
+            "z": -139
+          },
+          {
+            "id": "riverbend",
+            "pending": "no goblin village built for this tribe yet (a camp build needs the owner's approval)",
+            "ref": "riverbend_goblins",
+            "role": "tribe"
+          },
+          {
+            "id": "stoneford",
+            "pending": "no goblin village built for this tribe yet (a camp build needs the owner's approval)",
+            "ref": "stoneford_goblins",
+            "role": "tribe"
+          },
+          {
+            "id": "thornwood",
+            "pending": "no goblin village built for this tribe yet (a camp build needs the owner's approval)",
+            "ref": "thornwood_goblins",
+            "role": "tribe"
+          }
+        ]
+      },
+      {
+        "anchor": "ogre_village_ruin",
+        "id": "tribe_east_hills_pack",
+        "radius": 120,
+        "road": [
+          418,
+          80,
+          380
+        ],
+        "spot": [
+          {
+            "facing": "west",
+            "ground_y": 81,
+            "id": "den",
+            "ref": "east_hills_pack",
+            "role": "tribe",
+            "x": 420,
+            "y": 82,
+            "yaw": 90,
+            "z": 379
+          }
+        ]
+      },
+      {
+        "anchor": "rookie_camp",
+        "id": "tribe_north_wood_pack",
+        "radius": 120,
+        "road": [
+          -212,
+          68,
+          -620
+        ],
+        "spot": [
+          {
+            "facing": "south",
+            "ground_y": 69,
+            "id": "den",
+            "ref": "north_wood_pack",
+            "role": "tribe",
+            "x": -210,
+            "y": 70,
+            "yaw": 0,
+            "z": -620
+          }
+        ]
+      },
+      {
+        "anchor": "lizardmen_village",
+        "id": "tribe_siss_lizardmen",
+        "radius": 60,
+        "road": [
+          1122,
+          66,
+          255
+        ],
+        "spot": [
+          {
+            "facing": "south",
+            "ground_y": 66,
+            "id": "chief",
+            "ref": "siss_lizardmen",
+            "role": "tribe",
+            "x": 1095,
+            "y": 67,
+            "yaw": 0,
+            "z": 268
+          }
+        ]
+      },
+      {
+        "anchor": "orc_camp",
+        "id": "tribe_bivouac_orcs",
+        "radius": 40,
+        "road": [
+          1740,
+          68,
+          560
+        ],
+        "spot": [
+          {
+            "facing": "south",
+            "ground_y": 68,
+            "id": "chief",
+            "ref": "bivouac_orcs",
+            "role": "tribe",
+            "x": 1749,
+            "y": 69,
+            "yaw": 0,
+            "z": 551
+          }
+        ]
+      }
+    ]
+  },
+  "pvp": {
+    "pvp": {
+      "allow": {
+        "arena_builds": [
+          "clayman_castle",
+          "spirit_dwelling"
+        ],
+        "arenas": [
+          "tensura:labyrinth"
+        ],
+        "duel_pact": "anywhere",
+        "event_sides": true,
+        "quest_flags": true,
+        "war": true,
+        "war_hours": [
+          19,
+          23
+        ]
+      },
+      "mode": "rules",
+      "warn_seconds": 10
+    }
+  },
+  "requests": {
+    "cadence": {
+      "grace_hours": {
+        "daily": 24,
+        "weekly": 48
+      },
+      "step_order": 55,
+      "weekly_on": "monday"
+    },
+    "city": {
+      "drive": {
+        "p": 3,
+        "pool_max": {
+          "gold": 5
+        },
+        "pool_pct": 0.1,
+        "quota": [
+          64,
+          256
+        ],
+        "share_cap": 0.25
+      },
+      "order_p": 1,
+      "order_rep": 1,
+      "orders_per_day": 2,
+      "parcel": {
+        "base": {
+          "bronze": 15
+        },
+        "hours": 24,
+        "per_100_blocks": {
+          "bronze": 1
+        }
+      },
+      "supply_bonus": 0.1,
+      "supply_divisor": 4,
+      "supply_n": [
+        8,
+        32
+      ]
+    },
+    "delegate": {
+      "cull_force": "req_cull_",
+      "guild_market": "blumund",
+      "hours": [
+        2,
+        6
+      ],
+      "later_mult": 0.5,
+      "pay": 0.5,
+      "per_soul": 2,
+      "per_sub_per_day": 1,
+      "rep": 0.5,
+      "runs_per_away": 3
+    },
+    "duty": [
+      {
+        "delegable": true,
+        "id": "feed",
+        "service": 2,
+        "text": "The Granary holds under 2 days of meals: bring food until it holds 3.",
+        "title": "Feed the workers"
+      },
+      {
+        "delegable": true,
+        "id": "supply_site",
+        "service": 2,
+        "text": "A construction site waits for materials: put the next stage's materials in its Site Chest.",
+        "title": "Supply the site"
+      },
+      {
+        "delegable": true,
+        "id": "fill_need",
+        "service": 1,
+        "text": "A worker lacks something (the Needs board): put it in the building's chest.",
+        "title": "Fill a need"
+      },
+      {
+        "delegable": true,
+        "id": "ward",
+        "service": 3,
+        "text": "The forest ward's patrols for this week are not won yet: win one.",
+        "title": "Patrol the ward"
+      },
+      {
+        "delegable": false,
+        "id": "garrison",
+        "service": 2,
+        "text": "A settlement has fewer guards than its tier asks: fill a guard post.",
+        "title": "Man the garrison"
+      },
+      {
+        "delegable": false,
+        "id": "bill",
+        "service": 3,
+        "text": "The treasury holds less than next Monday's upkeep: pay in until it covers the bill.",
+        "title": "Cover the bill"
+      },
+      {
+        "delegable": false,
+        "id": "tribe",
+        "service": 2,
+        "text": "A sworn tribe was not fed for 7 days: bring it food.",
+        "title": "Feed the sworn tribe"
+      },
+      {
+        "delegable": true,
+        "id": "shipment",
+        "service": 2,
+        "text": "An export contract is short for this week: put the units in the Warehouse.",
+        "title": "Fill the shipment"
+      },
+      {
+        "delegable": false,
+        "id": "envoy",
+        "owner_only": true,
+        "service": 1,
+        "text": "An envoy has waited 3 days at the Town Hall: the owner answers.",
+        "title": "Answer the envoy"
+      }
+    ],
+    "limits": {
+      "held": {
+        "city": 2,
+        "guild": 3,
+        "nation": 2
+      },
+      "late_order_mult": 0.5,
+      "market_orders_full_pay": 6,
+      "no_repeat_days": 1,
+      "paid_per_day": {
+        "city": 2
+      },
+      "rep_per_faction_per_day": 3,
+      "weekly_coin_cap": {
+        "gold": 15
+      }
+    },
+    "nation": {
+      "bill_per": 50,
+      "duties_per_day": 3,
+      "feed_done_days": 3,
+      "feed_open_days": 2,
+      "seen_days": 7,
+      "step_order": 56,
+      "stipend_cap_pct": 0.2,
+      "titles": [
+        {
+          "at": 50,
+          "id": "pillar",
+          "title": "Pillar of {nation}"
+        },
+        {
+          "at": 200,
+          "id": "stewards_hand",
+          "title": "Steward's Hand"
+        }
+      ],
+      "ward_weekday": 4
+    },
+    "template": [
+      {
+        "cadence": "daily",
+        "delegable": true,
+        "id": "city_supply",
+        "kind": "supply",
+        "source": "city",
+        "text": "{market} is short of {good}. Bring {n}.",
+        "weight": 3
+      },
+      {
+        "cadence": "daily",
+        "delegable": true,
+        "id": "city_parcel",
+        "kind": "parcel",
+        "source": "city",
+        "text": "A sealed parcel from {market} for the market of {dest}.",
+        "weight": 2
+      },
+      {
+        "cadence": "daily",
+        "delegable": false,
+        "id": "city_cull",
+        "kind": "cull",
+        "source": "city",
+        "text": "{market} pays for the roads made safe: {good}.",
+        "weight": 2
+      },
+      {
+        "cadence": "weekly",
+        "delegable": false,
+        "id": "city_drive",
+        "kind": "drive",
+        "source": "city",
+        "text": "Market drive: {market} needs {n} {good} this week, from every soul together.",
+        "weight": 1
+      }
+    ]
   },
   "roads": {
     "balance": {
@@ -8121,6 +12535,47 @@ const TtlData = {
         },
         "id": "enemies.slay",
         "label": "Who you put to the sword"
+      },
+      {
+        "fair": "good",
+        "good": {
+          "balance": "light_deed",
+          "order": 1,
+          "victim": 2
+        },
+        "id": "caravan.escort",
+        "label": "Escort a caravan to its market"
+      },
+      {
+        "dark": {
+          "balance": "dark_deed",
+          "chaos": 3,
+          "renown": -1,
+          "rep": {
+            "orc_horde": 10,
+            "outcast": 10
+          },
+          "story": "A caravan was cut down on the road in {region}; its cargo is gone.",
+          "victim": -20
+        },
+        "fair": "good",
+        "good": {
+          "balance": "none"
+        },
+        "id": "caravan.raid",
+        "label": "Raid a caravan on the road"
+      },
+      {
+        "fair": "grey",
+        "grey": {
+          "balance": "none",
+          "chaos": 1,
+          "rep": {
+            "outcast": 1
+          }
+        },
+        "id": "laplace.errand",
+        "label": "Carry Laplace's sealed case"
       }
     ],
     "defaults": {
@@ -8141,6 +12596,2810 @@ const TtlData = {
     "witness": {
       "npc_tag": "ttl.npc",
       "radius": 32
+    }
+  },
+  "rumours": {
+    "rumour": [
+      {
+        "id": "watched",
+        "texts": [
+          "The Free Guild has opened a file on a young nation near {region}. Its clerks ask travellers what they saw there.",
+          "Adventurers in {place} say a guild clerk pays for news of the banners to the {dir}."
+        ],
+        "weight": 3,
+        "when": "nation_watched"
+      },
+      {
+        "id": "feared",
+        "texts": [
+          "In {place} they speak of the power near {region} as one would of a calamity.",
+          "Merchants in {place} talk of envoys riding toward {region}; some say kings are worried."
+        ],
+        "weight": 4,
+        "when": "nation_feared"
+      },
+      {
+        "id": "unrest",
+        "texts": [
+          "Merchants in {place} say a nation to the {dir} has not paid its soldiers in weeks.",
+          "Tax collectors are said to knock twice on the same doors somewhere near {region}."
+        ],
+        "weight": 4,
+        "when": "nation_unrest"
+      },
+      {
+        "id": "rich",
+        "texts": [
+          "Coin flows freely near {region}; a young nation there is said to pay its builders in silver.",
+          "Dwarven smiths whisper about an order paid in gold, from somewhere to the {dir}."
+        ],
+        "weight": 3,
+        "when": "nation_rich"
+      },
+      {
+        "id": "new_banner",
+        "texts": [
+          "A new banner flies near {region}. Nobody in {place} agrees on what it shows."
+        ],
+        "weight": 3,
+        "when": "nation_new"
+      },
+      {
+        "id": "war",
+        "texts": [
+          "Smoke on the roads near {region}: two banners are said to be at war.",
+          "Smiths in {place} cannot forge spearheads fast enough. Someone to the {dir} is buying."
+        ],
+        "weight": 5,
+        "when": "war"
+      },
+      {
+        "id": "event",
+        "texts": [
+          "Travellers swear the sky behaved strangely: {event}, they call it."
+        ],
+        "weight": 3,
+        "when": "event"
+      },
+      {
+        "id": "dark_tide",
+        "texts": [
+          "The priests of Lubelius preach that the world grows darker. More people listen than last month."
+        ],
+        "weight": 2,
+        "when": "tide_dark"
+      },
+      {
+        "id": "light_tide",
+        "texts": [
+          "Pilgrims say the roads are safer this season. Bandits complain of honest folk."
+        ],
+        "weight": 2,
+        "when": "tide_light"
+      },
+      {
+        "id": "arrivals",
+        "texts": [
+          "New faces walk the Wayfarer's road, and none of them can say where they came from."
+        ],
+        "weight": 2,
+        "when": "arrival"
+      },
+      {
+        "id": "masked_majin",
+        "texts": [
+          "A masked majin was seen in the forest, giving names to monsters that never had one.",
+          "Goblin villages in the Jura are said to be hiding from something with too many eyes."
+        ],
+        "weight": 2,
+        "when": "always"
+      },
+      {
+        "id": "orc_famine",
+        "texts": [
+          "The orcs of the east are hungry. Their villages stand empty, and their tracks lead west."
+        ],
+        "weight": 2,
+        "when": "always"
+      },
+      {
+        "id": "falmuth_merchants",
+        "texts": [
+          "Falmuth's merchants ask too many questions about the Forest of Jura and its roads."
+        ],
+        "weight": 1,
+        "when": "always"
+      },
+      {
+        "id": "storm_dragon",
+        "texts": [
+          "Old hunters say the forest has felt different since the Storm Dragon vanished."
+        ],
+        "weight": 1,
+        "when": "always"
+      },
+      {
+        "id": "market_dear",
+        "texts": [
+          "Prices climb in {market}; the shopkeepers there look worried.",
+          "They say the stalls of {market} stand half empty this week."
+        ],
+        "weight": 3,
+        "when": "market_dear"
+      },
+      {
+        "id": "market_golden",
+        "texts": [
+          "The markets of {market} overflow; even the beggars eat well, they say."
+        ],
+        "weight": 2,
+        "when": "market_golden"
+      },
+      {
+        "id": "famine",
+        "texts": [
+          "Bread is dear in {market} this week.",
+          "The granaries of {market} are said to be empty."
+        ],
+        "weight": 4,
+        "when": "famine"
+      }
+    ],
+    "settings": {
+      "per_day_max": 3,
+      "per_day_min": 1,
+      "places": [
+        "Blumund",
+        "Dwargo",
+        "Englassia",
+        "the Blumund road",
+        "the Wayfarer's camp",
+        "the dwarf village"
+      ],
+      "rich_bronze": 2000,
+      "ring": 40
+    }
+  },
+  "settle": {
+    "building": [
+      {
+        "housing": 2,
+        "id": "house",
+        "needs": [
+          {
+            "match": [
+              "*_bed"
+            ],
+            "min": 2,
+            "per": 2,
+            "what": "beds"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "House"
+      },
+      {
+        "id": "farm",
+        "needs": [
+          {
+            "match": [
+              "minecraft:farmland"
+            ],
+            "min": 48,
+            "what": "farmland"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "Farm"
+      },
+      {
+        "id": "granary",
+        "needs": [
+          {
+            "match": [
+              "minecraft:barrel",
+              "minecraft:chest",
+              "minecraft:trapped_chest"
+            ],
+            "min": 6,
+            "what": "barrels or chests"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "Granary"
+      },
+      {
+        "amenity": true,
+        "id": "market_stall",
+        "needs": [
+          {
+            "match": [
+              "minecraft:barrel",
+              "minecraft:chest"
+            ],
+            "min": 1,
+            "what": "a chest or barrel"
+          },
+          {
+            "match": [
+              "*_wool",
+              "*_carpet"
+            ],
+            "min": 4,
+            "what": "an awning (wool or carpet)"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "Market stall"
+      },
+      {
+        "amenity": true,
+        "housing": 6,
+        "id": "inn",
+        "needs": [
+          {
+            "match": [
+              "*_bed"
+            ],
+            "min": 4,
+            "per": 2,
+            "what": "beds"
+          }
+        ],
+        "tier": "village",
+        "title": "Inn"
+      },
+      {
+        "id": "smithy",
+        "needs": [
+          {
+            "match": [
+              "minecraft:anvil",
+              "minecraft:chipped_anvil",
+              "minecraft:damaged_anvil"
+            ],
+            "min": 1,
+            "what": "an anvil"
+          },
+          {
+            "match": [
+              "minecraft:furnace",
+              "minecraft:blast_furnace"
+            ],
+            "min": 1,
+            "what": "a furnace"
+          },
+          {
+            "match": [
+              "minecraft:chest",
+              "minecraft:barrel"
+            ],
+            "min": 2,
+            "what": "chests"
+          }
+        ],
+        "tier": "village",
+        "title": "Smithy"
+      },
+      {
+        "guard": true,
+        "height": 6,
+        "id": "guard_post",
+        "needs": [],
+        "tier": "village",
+        "title": "Guard post"
+      },
+      {
+        "id": "woodcutter_lodge",
+        "needs": [
+          {
+            "match": [
+              "*_log"
+            ],
+            "min": 8,
+            "what": "a log pile"
+          },
+          {
+            "match": [
+              "minecraft:chest",
+              "minecraft:barrel"
+            ],
+            "min": 1,
+            "what": "a chest or barrel"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "Woodcutter's lodge"
+      },
+      {
+        "id": "fishery",
+        "needs": [
+          {
+            "match": [
+              "minecraft:water"
+            ],
+            "min": 30,
+            "what": "water"
+          },
+          {
+            "match": [
+              "minecraft:chest",
+              "minecraft:barrel"
+            ],
+            "min": 1,
+            "what": "a chest or barrel"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "Fishery"
+      },
+      {
+        "id": "ranch",
+        "needs": [
+          {
+            "match": [
+              "*_fence",
+              "*_fence_gate"
+            ],
+            "min": 20,
+            "what": "a fenced pen"
+          },
+          {
+            "match": [
+              "minecraft:hay_block"
+            ],
+            "min": 1,
+            "what": "a hay bale"
+          },
+          {
+            "match": [
+              "minecraft:chest",
+              "minecraft:barrel"
+            ],
+            "min": 1,
+            "what": "a chest or barrel"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "Ranch"
+      },
+      {
+        "id": "sawmill",
+        "needs": [
+          {
+            "match": [
+              "minecraft:crafting_table"
+            ],
+            "min": 1,
+            "what": "a crafting table"
+          },
+          {
+            "match": [
+              "minecraft:chest",
+              "minecraft:barrel"
+            ],
+            "min": 1,
+            "what": "a chest or barrel"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "Sawmill"
+      },
+      {
+        "id": "mason_yard",
+        "needs": [
+          {
+            "match": [
+              "minecraft:stonecutter"
+            ],
+            "min": 1,
+            "what": "a stonecutter"
+          },
+          {
+            "match": [
+              "minecraft:chest",
+              "minecraft:barrel"
+            ],
+            "min": 1,
+            "what": "a chest or barrel"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "Mason's yard"
+      },
+      {
+        "id": "warehouse",
+        "needs": [
+          {
+            "match": [
+              "minecraft:chest",
+              "minecraft:barrel",
+              "minecraft:trapped_chest"
+            ],
+            "min": 8,
+            "what": "chests or barrels"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "Warehouse"
+      },
+      {
+        "id": "mine_entrance",
+        "needs": [
+          {
+            "match": [
+              "minecraft:ladder"
+            ],
+            "min": 6,
+            "what": "ladders (the shaft)"
+          },
+          {
+            "match": [
+              "minecraft:chest",
+              "minecraft:barrel"
+            ],
+            "min": 1,
+            "what": "a chest or barrel"
+          }
+        ],
+        "tier": "village",
+        "title": "Mine entrance"
+      },
+      {
+        "id": "kitchen",
+        "needs": [
+          {
+            "match": [
+              "minecraft:smoker",
+              "minecraft:furnace"
+            ],
+            "min": 1,
+            "what": "a smoker or furnace"
+          },
+          {
+            "match": [
+              "minecraft:chest",
+              "minecraft:barrel"
+            ],
+            "min": 1,
+            "what": "a chest or barrel"
+          }
+        ],
+        "tier": "village",
+        "title": "Kitchen"
+      },
+      {
+        "id": "smelter",
+        "needs": [
+          {
+            "match": [
+              "minecraft:furnace",
+              "minecraft:blast_furnace"
+            ],
+            "min": 2,
+            "what": "furnaces"
+          },
+          {
+            "match": [
+              "minecraft:chest",
+              "minecraft:barrel"
+            ],
+            "min": 1,
+            "what": "a chest or barrel"
+          }
+        ],
+        "tier": "village",
+        "title": "Smelter"
+      },
+      {
+        "id": "apothecary",
+        "needs": [
+          {
+            "match": [
+              "minecraft:brewing_stand"
+            ],
+            "min": 1,
+            "what": "a brewing stand"
+          },
+          {
+            "match": [
+              "minecraft:chest",
+              "minecraft:barrel"
+            ],
+            "min": 1,
+            "what": "a chest or barrel"
+          }
+        ],
+        "tier": "village",
+        "title": "Apothecary"
+      },
+      {
+        "entities": [
+          {
+            "min": 2,
+            "type": "minecraft:armor_stand",
+            "what": "armour stands"
+          }
+        ],
+        "id": "training_yard",
+        "min_size": [
+          9,
+          1,
+          9
+        ],
+        "needs": [
+          {
+            "match": [
+              "*_fence",
+              "*_fence_gate"
+            ],
+            "min": 28,
+            "what": "a fence ring"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "Training yard"
+      },
+      {
+        "amenity": true,
+        "id": "market_hall",
+        "needs": [
+          {
+            "match": [
+              "minecraft:barrel",
+              "minecraft:chest",
+              "minecraft:trapped_chest"
+            ],
+            "min": 4,
+            "what": "barrels or chests (the stalls)"
+          },
+          {
+            "match": [
+              "*_wool",
+              "*_carpet"
+            ],
+            "min": 8,
+            "what": "an awning (wool or carpet)"
+          }
+        ],
+        "tier": "town",
+        "title": "Market Hall"
+      },
+      {
+        "amenity": true,
+        "id": "shrine",
+        "needs": [
+          {
+            "match": [
+              "*candle"
+            ],
+            "min": 4,
+            "what": "candles"
+          },
+          {
+            "match": [
+              "minecraft:lectern"
+            ],
+            "min": 1,
+            "what": "a lectern"
+          }
+        ],
+        "tier": "town",
+        "title": "Shrine"
+      },
+      {
+        "id": "library",
+        "needs": [
+          {
+            "match": [
+              "minecraft:bookshelf",
+              "minecraft:chiseled_bookshelf"
+            ],
+            "min": 12,
+            "what": "bookshelves"
+          },
+          {
+            "match": [
+              "minecraft:lectern"
+            ],
+            "min": 1,
+            "what": "a lectern"
+          }
+        ],
+        "tier": "hamlet",
+        "title": "Library"
+      },
+      {
+        "id": "walls",
+        "needs": [
+          {
+            "match": [
+              "*_wall"
+            ],
+            "min": 48,
+            "what": "wall blocks"
+          },
+          {
+            "match": [
+              "*_fence_gate",
+              "*_door"
+            ],
+            "min": 1,
+            "what": "a gate (fence gate or door)"
+          }
+        ],
+        "tier": "town",
+        "title": "Walls and gate"
+      }
+    ],
+    "coach": {
+      "base": {
+        "silver": 5
+      },
+      "delay_seconds": 20,
+      "max_move": 3,
+      "min_tier": "village",
+      "per_100": {
+        "bronze": 5
+      }
+    },
+    "density": {
+      "band_top": "saturated",
+      "bands": [
+        [
+          500,
+          "thin"
+        ],
+        [
+          1500,
+          "normal"
+        ],
+        [
+          10000,
+          "rich"
+        ]
+      ],
+      "cache_days": 7,
+      "effects": {
+        "normal": {
+          "mult": {},
+          "raid": 1.0
+        },
+        "rich": {
+          "mult": {
+            "apothecary": 1.25
+          },
+          "raid": 1.25
+        },
+        "saturated": {
+          "mult": {
+            "apothecary": 1.5
+          },
+          "raid": 1.5
+        },
+        "thin": {
+          "mult": {
+            "farm": 1.1
+          },
+          "raid": 0.8
+        }
+      },
+      "radius_chunks": 2,
+      "survey_cost": {
+        "silver": 5
+      }
+    },
+    "feast": {
+      "cooldown_hours": 24,
+      "cost": {
+        "gold": 2
+      },
+      "festival": {
+        "entrants_max": 8,
+        "fair_p": 5,
+        "fee": {
+          "gold": 10
+        },
+        "min_rank": "village",
+        "minutes": 60,
+        "prize": {
+          "gold": 5
+        },
+        "renown": 1,
+        "renown_cap": 5
+      },
+      "guest_radius": 32,
+      "guest_rep": 1,
+      "guest_volume": {
+        "silver": 5
+      },
+      "happiness": 10,
+      "happiness_days": 3,
+      "honour_loyalty": 5,
+      "loyalty": 8,
+      "meals_per_head": 2,
+      "minutes": 20,
+      "petitioner_loyalty": 10,
+      "pot_chance": 0.05,
+      "pot_seconds": 5
+    },
+    "food": {
+      "region": {
+        "D": {
+          "farmer": {
+            "minecraft:potato": 8
+          },
+          "title": "the Dwargon foothills"
+        },
+        "F": {
+          "farmer": {
+            "minecraft:beetroot": 2,
+            "minecraft:wheat": 8
+          },
+          "title": "the Falmuth fields"
+        },
+        "J": {
+          "farmer": {
+            "minecraft:sweet_berries": 4,
+            "minecraft:wheat": 5
+          },
+          "title": "the Jura forest"
+        },
+        "R": {
+          "farmer": {
+            "minecraft:carrot": 4,
+            "minecraft:wheat": 6
+          },
+          "title": "the Blumund plain"
+        },
+        "W": {
+          "farmer": {
+            "minecraft:beetroot": 6
+          },
+          "fisher": {
+            "minecraft:cod": 6,
+            "minecraft:salmon": 3
+          },
+          "title": "the Lake Siss marsh"
+        }
+      },
+      "variety": [
+        0,
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ]
+    },
+    "happiness": {
+      "amenity": 5,
+      "amenity_cap": 20,
+      "base": 50,
+      "guard": 10,
+      "road": 5,
+      "road_cap": 15,
+      "war": -10
+    },
+    "infra": {
+      "k": 100,
+      "max": 2000,
+      "step": 50,
+      "tiers": {
+        "city": 900,
+        "hamlet": 0,
+        "kingdom": 1500,
+        "town": 500,
+        "village": 200
+      }
+    },
+    "job": [
+      {
+        "building": "farm",
+        "id": "farmer",
+        "output": {
+          "minecraft:wheat": 8
+        },
+        "title": "Farmer",
+        "tool": [
+          "*_hoe"
+        ]
+      },
+      {
+        "building": "woodcutter_lodge",
+        "id": "woodcutter",
+        "output": {
+          "minecraft:oak_log": 8
+        },
+        "title": "Woodcutter",
+        "tool": [
+          "*_axe"
+        ]
+      },
+      {
+        "building": "fishery",
+        "id": "fisher",
+        "output": {
+          "minecraft:cod": 4,
+          "minecraft:salmon": 2
+        },
+        "title": "Fisher",
+        "to": "granary",
+        "tool": [
+          "minecraft:fishing_rod"
+        ]
+      },
+      {
+        "building": "ranch",
+        "id": "rancher",
+        "output": {
+          "minecraft:beef": 2,
+          "minecraft:leather": 1,
+          "minecraft:white_wool": 2
+        },
+        "title": "Rancher",
+        "tool": [
+          "minecraft:shears"
+        ]
+      },
+      {
+        "building": "mine_entrance",
+        "id": "miner",
+        "output": {
+          "minecraft:coal": 3,
+          "minecraft:cobblestone": 12,
+          "minecraft:raw_iron": 2
+        },
+        "title": "Miner",
+        "tool": [
+          "*_pickaxe"
+        ]
+      },
+      {
+        "building": "sawmill",
+        "id": "sawyer",
+        "per_day": 8,
+        "recipes": [
+          "planks_oak",
+          "planks_spruce",
+          "planks_birch"
+        ],
+        "title": "Sawyer",
+        "tool": [
+          "*_axe"
+        ]
+      },
+      {
+        "building": "mason_yard",
+        "id": "mason",
+        "per_day": 16,
+        "recipes": [
+          "stone_bricks"
+        ],
+        "title": "Mason",
+        "tool": [
+          "*_pickaxe"
+        ]
+      },
+      {
+        "building": "smelter",
+        "id": "smelter",
+        "per_day": 8,
+        "recipes": [
+          "iron_ingot",
+          "gold_ingot"
+        ],
+        "title": "Smelter"
+      },
+      {
+        "building": "smithy",
+        "id": "smith",
+        "per_day": 2,
+        "recipes": [
+          "iron_pickaxe",
+          "iron_axe",
+          "shears"
+        ],
+        "title": "Smith"
+      },
+      {
+        "building": "kitchen",
+        "id": "cook",
+        "per_day": 8,
+        "recipes": [
+          "rabbit_stew",
+          "mushroom_stew",
+          "cooked_beef",
+          "bread"
+        ],
+        "title": "Cook",
+        "to": "granary"
+      },
+      {
+        "building": "apothecary",
+        "id": "apothecary",
+        "per_day": 2,
+        "recipes": [
+          "low_potion"
+        ],
+        "title": "Apothecary"
+      }
+    ],
+    "petition": [
+      {
+        "id": "firewood",
+        "items": {
+          "minecraft:oak_log": 16
+        },
+        "kind": "fetch",
+        "reward": {
+          "guild": 3,
+          "happiness": 3,
+          "merit": 5
+        },
+        "text": "The nights are cold. Bring 16 oak logs to the Town Hall.",
+        "title": "Firewood for the hearths"
+      },
+      {
+        "id": "bread",
+        "items": {
+          "minecraft:bread": 8
+        },
+        "kind": "fetch",
+        "reward": {
+          "guild": 3,
+          "happiness": 3,
+          "merit": 5
+        },
+        "text": "The healer asks for 8 loaves of bread.",
+        "title": "Bread for the sick"
+      },
+      {
+        "id": "wool",
+        "items": {
+          "minecraft:white_wool": 8
+        },
+        "kind": "fetch",
+        "reward": {
+          "guild": 3,
+          "happiness": 3,
+          "merit": 5
+        },
+        "text": "The children need blankets: 8 white wool.",
+        "title": "Wool for blankets"
+      },
+      {
+        "id": "lanterns",
+        "items": {
+          "minecraft:lantern": 6
+        },
+        "kind": "fetch",
+        "reward": {
+          "guild": 4,
+          "happiness": 4,
+          "merit": 8
+        },
+        "text": "The lanes are dark at night. Six lanterns, please.",
+        "tier": "village",
+        "title": "Lanterns for the lanes"
+      },
+      {
+        "count": 6,
+        "entity": "minecraft:zombie",
+        "id": "zombies",
+        "kind": "cull",
+        "reward": {
+          "guild": 5,
+          "happiness": 4,
+          "merit": 5
+        },
+        "text": "Zombies prowl the fields. Put six of them down.",
+        "title": "The dead walk at night"
+      },
+      {
+        "count": 4,
+        "entity": "minecraft:spider",
+        "id": "spiders",
+        "kind": "cull",
+        "reward": {
+          "guild": 4,
+          "happiness": 3,
+          "merit": 5
+        },
+        "text": "Clear out four spiders.",
+        "title": "Spiders in the barns"
+      }
+    ],
+    "petitions": {
+      "expire_days": 3,
+      "happiness_cap": 10,
+      "happiness_days": 3,
+      "max_open": 3,
+      "per_day": 1
+    },
+    "raid": {
+      "cooldown_hours": 48,
+      "enabled": true,
+      "forces": {
+        "city": "raid_city",
+        "hamlet": "raid_hamlet",
+        "kingdom": "raid_kingdom",
+        "town": "raid_town",
+        "village": "raid_village"
+      },
+      "garrison_happiness": 5,
+      "grace_days": 7,
+      "ground": {
+        "guard_post": 0.1,
+        "walls": 0.2
+      },
+      "guards": {
+        "city": 4,
+        "hamlet": 1,
+        "kingdom": 5,
+        "town": 3,
+        "village": 2
+      },
+      "happiness_days": 7,
+      "happiness_lost": -10,
+      "happiness_won": 5,
+      "infra_damage_pct": 10,
+      "log_size": 30,
+      "weights": {
+        "city": 2.5,
+        "hamlet": 1.0,
+        "kingdom": 3.0,
+        "town": 2.0,
+        "village": 1.5
+      }
+    },
+    "recipe": [
+      {
+        "id": "planks_oak",
+        "input": {
+          "minecraft:oak_log": 1
+        },
+        "output": {
+          "minecraft:oak_planks": 6
+        }
+      },
+      {
+        "id": "planks_spruce",
+        "input": {
+          "minecraft:spruce_log": 1
+        },
+        "output": {
+          "minecraft:spruce_planks": 6
+        }
+      },
+      {
+        "id": "planks_birch",
+        "input": {
+          "minecraft:birch_log": 1
+        },
+        "output": {
+          "minecraft:birch_planks": 6
+        }
+      },
+      {
+        "id": "stone_bricks",
+        "input": {
+          "minecraft:cobblestone": 1
+        },
+        "output": {
+          "minecraft:stone_bricks": 1
+        }
+      },
+      {
+        "id": "iron_ingot",
+        "input": {
+          "minecraft:raw_iron": 1
+        },
+        "output": {
+          "minecraft:iron_ingot": 1
+        }
+      },
+      {
+        "id": "gold_ingot",
+        "input": {
+          "minecraft:raw_gold": 1
+        },
+        "output": {
+          "minecraft:gold_ingot": 1
+        }
+      },
+      {
+        "id": "iron_pickaxe",
+        "input": {
+          "minecraft:iron_ingot": 3,
+          "minecraft:stick": 2
+        },
+        "output": {
+          "minecraft:iron_pickaxe": 1
+        }
+      },
+      {
+        "id": "iron_axe",
+        "input": {
+          "minecraft:iron_ingot": 3,
+          "minecraft:stick": 2
+        },
+        "output": {
+          "minecraft:iron_axe": 1
+        }
+      },
+      {
+        "id": "shears",
+        "input": {
+          "minecraft:iron_ingot": 2
+        },
+        "output": {
+          "minecraft:shears": 1
+        }
+      },
+      {
+        "id": "bread",
+        "input": {
+          "minecraft:wheat": 3
+        },
+        "output": {
+          "minecraft:bread": 1
+        }
+      },
+      {
+        "id": "cooked_beef",
+        "input": {
+          "minecraft:beef": 1
+        },
+        "output": {
+          "minecraft:cooked_beef": 1
+        }
+      },
+      {
+        "id": "mushroom_stew",
+        "input": {
+          "minecraft:bowl": 1,
+          "minecraft:brown_mushroom": 1,
+          "minecraft:red_mushroom": 1
+        },
+        "output": {
+          "minecraft:mushroom_stew": 1
+        }
+      },
+      {
+        "id": "rabbit_stew",
+        "input": {
+          "minecraft:baked_potato": 1,
+          "minecraft:bowl": 1,
+          "minecraft:brown_mushroom": 1,
+          "minecraft:carrot": 1,
+          "minecraft:cooked_rabbit": 1
+        },
+        "output": {
+          "minecraft:rabbit_stew": 1
+        }
+      },
+      {
+        "id": "low_potion",
+        "input": {
+          "minecraft:glass_bottle": 1,
+          "tensura:hipokute_grass": 4
+        },
+        "output": {
+          "tensura:low_potion": 1
+        }
+      }
+    ],
+    "scan": {
+      "budget_ms": 20,
+      "max_size": [
+        32,
+        24,
+        32
+      ]
+    },
+    "settle": {
+      "by_rank": {
+        "city": 3,
+        "hamlet": 0,
+        "kingdom": 4,
+        "town": 2,
+        "village": 1
+      },
+      "desk_reach": 6,
+      "found_cost": {
+        "gold": 5
+      },
+      "min_gap": 128,
+      "name_max": 24,
+      "name_min": 3,
+      "radius": 64,
+      "value_per_infra": 0.1
+    },
+    "signature": {
+      "change_cost": {
+        "gold": 10
+      },
+      "change_days": 7,
+      "kinds": {
+        "arms": {
+          "buildings": [
+            "smithy",
+            "smelter"
+          ],
+          "title": "Arms and tools"
+        },
+        "potions": {
+          "buildings": [
+            "apothecary"
+          ],
+          "title": "Potions"
+        },
+        "provisions": {
+          "buildings": [
+            "farm",
+            "fishery",
+            "kitchen"
+          ],
+          "title": "Provisions"
+        },
+        "silk": {
+          "buildings": [
+            "ranch"
+          ],
+          "title": "Silk and wool"
+        },
+        "stone": {
+          "buildings": [
+            "mason_yard",
+            "mine_entrance"
+          ],
+          "title": "Stone"
+        },
+        "timber": {
+          "buildings": [
+            "woodcutter_lodge",
+            "sawmill"
+          ],
+          "title": "Timber"
+        }
+      },
+      "min_tier": "village",
+      "mult": 1.25
+    },
+    "site": {
+      "builder_factor": 2,
+      "clear": [
+        "minecraft:air",
+        "minecraft:cave_air",
+        "minecraft:short_grass",
+        "minecraft:tall_grass",
+        "minecraft:fern",
+        "minecraft:large_fern",
+        "minecraft:snow",
+        "minecraft:dead_bush",
+        "*_flower",
+        "minecraft:dandelion",
+        "minecraft:poppy"
+      ],
+      "day_stages": 12,
+      "layers_per_stage": 1,
+      "max_sites": {
+        "city": 4,
+        "hamlet": 1,
+        "kingdom": 5,
+        "town": 3,
+        "village": 2
+      },
+      "preview_seconds": 30,
+      "stage_minutes": 5
+    },
+    "specialist": [
+      {
+        "building": "smithy",
+        "id": "master_smith",
+        "job": "smith",
+        "mult": 1.5,
+        "profession": "minecraft:weaponsmith",
+        "title": "Master smith"
+      },
+      {
+        "building": "mason_yard",
+        "id": "master_mason",
+        "job": "mason",
+        "mult": 1.5,
+        "profession": "minecraft:mason",
+        "title": "Master mason"
+      },
+      {
+        "building": "apothecary",
+        "id": "alchemist",
+        "job": "apothecary",
+        "mult": 1.5,
+        "profession": "minecraft:cleric",
+        "title": "Alchemist"
+      },
+      {
+        "building": "sawmill",
+        "id": "master_sawyer",
+        "job": "sawyer",
+        "mult": 1.5,
+        "profession": "minecraft:fletcher",
+        "title": "Master carpenter"
+      }
+    ],
+    "specialists": {
+      "arrive_hours": 24,
+      "faction": "dwargon",
+      "hire_cost": {
+        "gold": 15
+      },
+      "hire_radius": 48,
+      "market": "dwargo",
+      "min_band": "friendly",
+      "per_tier": {
+        "city": 4,
+        "hamlet": 1,
+        "kingdom": 4,
+        "town": 3,
+        "village": 2
+      },
+      "unpaid_weeks": 2,
+      "wage": {
+        "gold": 2
+      }
+    },
+    "studies": {
+      "building": "library",
+      "families": {
+        "fields": [
+          "farmer",
+          "fisher",
+          "rancher"
+        ],
+        "herbs": [
+          "apothecary"
+        ],
+        "kitchen": [
+          "cook"
+        ],
+        "metal": [
+          "smelter",
+          "smith"
+        ],
+        "stone": [
+          "miner",
+          "mason"
+        ],
+        "timber": [
+          "woodcutter",
+          "sawyer"
+        ]
+      },
+      "log_size": 20,
+      "max_open": 1
+    },
+    "study": [
+      {
+        "cost": {
+          "gold": 3
+        },
+        "days": 1,
+        "family": "civic",
+        "id": "masonry",
+        "items": {
+          "minecraft:book": 2,
+          "minecraft:stone_bricks": 32
+        },
+        "tier": "hamlet",
+        "title": "Dwarven stonework"
+      },
+      {
+        "cost": {
+          "gold": 8
+        },
+        "days": 3,
+        "family": "civic",
+        "id": "storeys",
+        "items": {
+          "minecraft:book": 4,
+          "minecraft:oak_log": 32
+        },
+        "level3": [
+          "house",
+          "inn",
+          "granary"
+        ],
+        "requires": [
+          "masonry"
+        ],
+        "tier": "town",
+        "title": "Storeyed halls"
+      },
+      {
+        "cost": {
+          "gold": 5
+        },
+        "days": 2,
+        "family": "civic",
+        "id": "archives",
+        "items": {
+          "minecraft:book": 8,
+          "minecraft:ink_sac": 4
+        },
+        "open": 1,
+        "tier": "village",
+        "title": "Town archives"
+      },
+      {
+        "coach": 0.75,
+        "cost": {
+          "gold": 4
+        },
+        "days": 2,
+        "family": "civic",
+        "id": "coaching_inns",
+        "items": {
+          "minecraft:lead": 2,
+          "minecraft:saddle": 1
+        },
+        "tier": "village",
+        "title": "Coaching inns"
+      },
+      {
+        "cost": {
+          "gold": 2
+        },
+        "days": 1,
+        "family": "craft",
+        "id": "crop_rotation",
+        "items": {
+          "minecraft:book": 1,
+          "minecraft:wheat_seeds": 32
+        },
+        "mult": {
+          "fields": 1.1
+        },
+        "tier": "hamlet",
+        "title": "Crop rotation"
+      },
+      {
+        "cost": {
+          "gold": 6
+        },
+        "days": 3,
+        "family": "craft",
+        "id": "three_fields",
+        "items": {
+          "minecraft:bone_meal": 32,
+          "minecraft:book": 2
+        },
+        "mult": {
+          "fields": 1.1
+        },
+        "requires": [
+          "crop_rotation"
+        ],
+        "tier": "town",
+        "title": "The three-field system"
+      },
+      {
+        "cost": {
+          "gold": 2
+        },
+        "days": 1,
+        "family": "craft",
+        "id": "forestry",
+        "items": {
+          "minecraft:book": 1,
+          "minecraft:oak_sapling": 16
+        },
+        "mult": {
+          "timber": 1.1
+        },
+        "tier": "hamlet",
+        "title": "Forestry"
+      },
+      {
+        "cost": {
+          "gold": 3
+        },
+        "days": 2,
+        "family": "craft",
+        "id": "quarrying",
+        "items": {
+          "minecraft:book": 2,
+          "minecraft:iron_pickaxe": 1
+        },
+        "mult": {
+          "stone": 1.1
+        },
+        "requires": [
+          "masonry"
+        ],
+        "tier": "village",
+        "title": "Quarrying"
+      },
+      {
+        "cost": {
+          "gold": 4
+        },
+        "days": 2,
+        "family": "craft",
+        "id": "bloomery",
+        "items": {
+          "minecraft:book": 2,
+          "minecraft:iron_ingot": 8
+        },
+        "mult": {
+          "metal": 1.1
+        },
+        "tier": "village",
+        "title": "The bloomery"
+      },
+      {
+        "cost": {
+          "gold": 3
+        },
+        "days": 2,
+        "family": "craft",
+        "id": "cookery",
+        "items": {
+          "minecraft:book": 2,
+          "minecraft:bowl": 8
+        },
+        "mult": {
+          "kitchen": 1.1
+        },
+        "tier": "village",
+        "title": "Cookery"
+      },
+      {
+        "cost": {
+          "gold": 4
+        },
+        "days": 2,
+        "family": "craft",
+        "id": "herb_lore",
+        "items": {
+          "minecraft:book": 2,
+          "tensura:hipokute_grass": 8
+        },
+        "mult": {
+          "herbs": 1.1
+        },
+        "tier": "village",
+        "title": "Herb lore"
+      },
+      {
+        "cost": {
+          "gold": 10
+        },
+        "days": 4,
+        "family": "craft",
+        "id": "guild_methods",
+        "items": {
+          "minecraft:book": 8,
+          "minecraft:emerald": 4
+        },
+        "mult": {
+          "fields": 1.05,
+          "herbs": 1.05,
+          "kitchen": 1.05,
+          "metal": 1.05,
+          "stone": 1.05,
+          "timber": 1.05
+        },
+        "requires": [
+          "forestry",
+          "bloomery",
+          "cookery"
+        ],
+        "tier": "city",
+        "title": "Guild methods"
+      },
+      {
+        "cost": {
+          "gold": 2
+        },
+        "days": 1,
+        "family": "defence",
+        "id": "watch_fires",
+        "items": {
+          "minecraft:coal": 16,
+          "minecraft:torch": 16
+        },
+        "tier": "hamlet",
+        "title": "Watch fires",
+        "warning": 30
+      },
+      {
+        "cost": {
+          "gold": 4
+        },
+        "days": 2,
+        "family": "defence",
+        "id": "signal_horns",
+        "items": {
+          "minecraft:bell": 1,
+          "minecraft:copper_ingot": 8
+        },
+        "requires": [
+          "watch_fires"
+        ],
+        "tier": "village",
+        "title": "Signal horns",
+        "warning": 60
+      },
+      {
+        "cost": {
+          "gold": 6
+        },
+        "days": 3,
+        "family": "defence",
+        "id": "road_scouts",
+        "items": {
+          "minecraft:compass": 2,
+          "minecraft:paper": 16
+        },
+        "requires": [
+          "signal_horns"
+        ],
+        "tier": "town",
+        "title": "Road scouts",
+        "warning": 60
+      }
+    ],
+    "template": [
+      {
+        "blueprint": "house_tempest",
+        "building": "house",
+        "cost": {
+          "gold": 1
+        },
+        "id": "house_tempest",
+        "level": 1,
+        "style": "tempest",
+        "title": "House (Tempest timber)"
+      },
+      {
+        "blueprint": "house_dwarven",
+        "building": "house",
+        "cost": {
+          "gold": 1
+        },
+        "id": "house_dwarven",
+        "level": 1,
+        "study": "masonry",
+        "style": "dwarven",
+        "title": "House (dwarven stone)"
+      },
+      {
+        "blueprint": "house_tempest_2",
+        "building": "house",
+        "cost": {
+          "gold": 1
+        },
+        "id": "house_tempest_2",
+        "level": 2,
+        "style": "tempest",
+        "title": "House with a loft (Tempest timber)"
+      },
+      {
+        "blueprint": "house_tempest_3",
+        "building": "house",
+        "cost": {
+          "gold": 2
+        },
+        "id": "house_tempest_3",
+        "level": 3,
+        "style": "tempest",
+        "title": "Hall house (Tempest timber)"
+      },
+      {
+        "blueprint": "granary_tempest",
+        "building": "granary",
+        "cost": {
+          "gold": 2
+        },
+        "id": "granary_tempest",
+        "level": 1,
+        "style": "tempest",
+        "title": "Granary (Tempest timber)"
+      },
+      {
+        "blueprint": "inn_tempest",
+        "building": "inn",
+        "cost": {
+          "gold": 8
+        },
+        "id": "inn_tempest",
+        "level": 1,
+        "style": "tempest",
+        "title": "Inn (Tempest timber)"
+      },
+      {
+        "blueprint": "library_tempest",
+        "building": "library",
+        "cost": {
+          "gold": 3
+        },
+        "id": "library_tempest",
+        "level": 1,
+        "style": "tempest",
+        "title": "Library (Tempest timber)"
+      }
+    ],
+    "upkeep": {
+      "food": [
+        {
+          "item": "minecraft:bread",
+          "tier": 1,
+          "value": 1
+        },
+        {
+          "item": "minecraft:baked_potato",
+          "tier": 1,
+          "value": 1
+        },
+        {
+          "item": "minecraft:carrot",
+          "tier": 1,
+          "value": 0.5
+        },
+        {
+          "item": "minecraft:cod",
+          "tier": 1,
+          "value": 0.5
+        },
+        {
+          "item": "minecraft:sweet_berries",
+          "tier": 1,
+          "value": 0.5
+        },
+        {
+          "item": "minecraft:beetroot",
+          "tier": 1,
+          "value": 0.5
+        },
+        {
+          "item": "minecraft:potato",
+          "tier": 1,
+          "value": 0.5
+        },
+        {
+          "item": "minecraft:cooked_cod",
+          "tier": 2,
+          "value": 1
+        },
+        {
+          "item": "minecraft:cooked_beef",
+          "tier": 2,
+          "value": 2
+        },
+        {
+          "item": "minecraft:cooked_chicken",
+          "tier": 2,
+          "value": 1.5
+        },
+        {
+          "item": "minecraft:mushroom_stew",
+          "tier": 3,
+          "value": 2
+        },
+        {
+          "item": "minecraft:rabbit_stew",
+          "tier": 3,
+          "value": 3
+        }
+      ],
+      "food_per_day": 1
+    },
+    "war_site": [
+      {
+        "at": "ameld_source",
+        "id": "ameld_ferry",
+        "output": {
+          "minecraft:cod": 4
+        },
+        "radius": 32,
+        "title": "the Ameld river ferry",
+        "x": 200,
+        "z": -1240
+      },
+      {
+        "at": "ameld_mouth",
+        "id": "ameld_mouth",
+        "output": {
+          "minecraft:salmon": 4
+        },
+        "radius": 32,
+        "title": "the mouth of the Great Ameld",
+        "x": 2161,
+        "z": 1205
+      },
+      {
+        "at": "lake_siss",
+        "id": "siss_landing",
+        "output": {
+          "minecraft:clay_ball": 4,
+          "minecraft:cod": 3
+        },
+        "radius": 32,
+        "title": "the Lake Siss landing",
+        "x": 1100,
+        "z": -100
+      },
+      {
+        "at": "orc_camp",
+        "id": "orc_field",
+        "output": {
+          "minecraft:iron_ingot": 1
+        },
+        "radius": 48,
+        "title": "the Orc War battlefield",
+        "x": 1750,
+        "z": 550
+      },
+      {
+        "at": "rookie_camp",
+        "id": "rookie_camp",
+        "output": {
+          "minecraft:leather": 2
+        },
+        "radius": 32,
+        "title": "the abandoned rookie camp",
+        "x": -120,
+        "z": -560
+      },
+      {
+        "at": "old_well",
+        "id": "old_well",
+        "output": {
+          "minecraft:wheat": 6
+        },
+        "radius": 32,
+        "title": "the old well on the Blumund road",
+        "x": -1000,
+        "z": -340
+      }
+    ],
+    "workers": {
+      "buffer_days": 3,
+      "chunk_loads": 64,
+      "evolved_level": 1,
+      "hire_cost": {
+        "silver": 20
+      },
+      "level_days": [
+        7,
+        21,
+        42,
+        70
+      ],
+      "level_step": 0.1,
+      "meal_happiness": [
+        0,
+        5,
+        10
+      ],
+      "per_tier": {
+        "city": 12,
+        "hamlet": 3,
+        "kingdom": 12,
+        "town": 8,
+        "village": 5
+      },
+      "regency": 0.8,
+      "storage": [
+        "minecraft:chest",
+        "minecraft:barrel",
+        "minecraft:trapped_chest"
+      ],
+      "tool_missing": 0.5,
+      "tool_wear": 8,
+      "unfed_happiness": -10,
+      "wage": {
+        "silver": 5
+      }
+    }
+  },
+  "shops": {
+    "category": [
+      {
+        "id": "provisions",
+        "label": "Provisions"
+      },
+      {
+        "id": "adventurer",
+        "label": "Adventurer gear"
+      },
+      {
+        "id": "maps",
+        "label": "Maps and tools"
+      },
+      {
+        "id": "potions",
+        "label": "Potions"
+      },
+      {
+        "id": "magic",
+        "label": "Magic"
+      },
+      {
+        "id": "smithing",
+        "label": "Smithing"
+      },
+      {
+        "id": "crystals",
+        "label": "Magic crystals"
+      },
+      {
+        "id": "schematics",
+        "label": "Schematics"
+      },
+      {
+        "id": "rumours",
+        "label": "Rumours"
+      },
+      {
+        "id": "rare",
+        "label": "Rare goods"
+      },
+      {
+        "id": "intel",
+        "label": "Intelligence"
+      }
+    ],
+    "good": [
+      {
+        "base": {
+          "bronze": 4
+        },
+        "category": "provisions",
+        "count": 4,
+        "id": "bread4",
+        "item": "minecraft:bread",
+        "stock": 64,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 6
+        },
+        "category": "provisions",
+        "count": 4,
+        "id": "meat4",
+        "item": "minecraft:cooked_beef",
+        "stock": 64,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 3
+        },
+        "category": "provisions",
+        "count": 16,
+        "id": "torches16",
+        "item": "minecraft:torch",
+        "stock": 64,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 5
+        },
+        "category": "provisions",
+        "count": 1,
+        "id": "rope",
+        "item": "minecraft:lead",
+        "stock": 16,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 8
+        },
+        "category": "maps",
+        "count": 1,
+        "id": "map",
+        "item": "minecraft:map",
+        "stock": 16,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 15
+        },
+        "category": "maps",
+        "count": 1,
+        "id": "compass",
+        "item": "minecraft:compass",
+        "stock": 8,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 6
+        },
+        "category": "adventurer",
+        "count": 16,
+        "id": "arrows16",
+        "item": "minecraft:arrow",
+        "stock": 32,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 20
+        },
+        "category": "adventurer",
+        "count": 1,
+        "id": "shield",
+        "item": "minecraft:shield",
+        "stock": 8,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 12
+        },
+        "category": "adventurer",
+        "count": 1,
+        "id": "leather_tunic",
+        "item": "minecraft:leather_chestplate",
+        "stock": 8,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 40
+        },
+        "category": "adventurer",
+        "count": 1,
+        "id": "iron_helmet",
+        "item": "minecraft:iron_helmet",
+        "stock": 4,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 35
+        },
+        "category": "smithing",
+        "count": 1,
+        "id": "iron_sword",
+        "item": "minecraft:iron_sword",
+        "stock": 8,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 20
+        },
+        "category": "potions",
+        "count": 1,
+        "id": "low_potion",
+        "item": "tensura:low_potion",
+        "stock": 16,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 80
+        },
+        "category": "potions",
+        "count": 1,
+        "id": "high_potion",
+        "item": "tensura:high_potion",
+        "stock": 8,
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 300
+        },
+        "category": "potions",
+        "count": 1,
+        "id": "full_potion",
+        "item": "tensura:full_potion",
+        "stock": 2,
+        "tier": 3
+      },
+      {
+        "base": {
+          "bronze": 30
+        },
+        "category": "potions",
+        "count": 1,
+        "id": "low_arcane_potion",
+        "item": "tensura:low_arcane_potion",
+        "stock": 16,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 60
+        },
+        "category": "potions",
+        "count": 1,
+        "id": "greater_healing",
+        "item": "irons_spellbooks:greater_healing_potion",
+        "stock": 8,
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 10
+        },
+        "category": "magic",
+        "count": 1,
+        "id": "common_ink",
+        "item": "irons_spellbooks:common_ink",
+        "stock": 32,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 40
+        },
+        "category": "magic",
+        "count": 1,
+        "id": "uncommon_ink",
+        "item": "irons_spellbooks:uncommon_ink",
+        "stock": 16,
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 150
+        },
+        "category": "magic",
+        "count": 1,
+        "id": "rare_ink",
+        "item": "irons_spellbooks:rare_ink",
+        "stock": 4,
+        "tier": 3
+      },
+      {
+        "base": {
+          "bronze": 200
+        },
+        "category": "magic",
+        "count": 1,
+        "id": "copper_spell_book",
+        "item": "irons_spellbooks:copper_spell_book",
+        "stock": 2,
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 600
+        },
+        "category": "magic",
+        "count": 1,
+        "id": "iron_spell_book",
+        "item": "irons_spellbooks:iron_spell_book",
+        "stock": 1,
+        "tier": 3
+      },
+      {
+        "base": {
+          "bronze": 1500
+        },
+        "category": "magic",
+        "count": 1,
+        "id": "gold_spell_book",
+        "item": "irons_spellbooks:gold_spell_book",
+        "stock": 1,
+        "tier": 3
+      },
+      {
+        "base": {
+          "bronze": 50
+        },
+        "category": "magic",
+        "count": 1,
+        "id": "scroll_firebolt_1",
+        "item": "irons_spellbooks:scroll",
+        "spell": {
+          "id": "irons_spellbooks:firebolt",
+          "level": 1
+        },
+        "stock": 4,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 50
+        },
+        "category": "magic",
+        "count": 1,
+        "id": "scroll_heal_1",
+        "item": "irons_spellbooks:scroll",
+        "spell": {
+          "id": "irons_spellbooks:heal",
+          "level": 1
+        },
+        "stock": 4,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 150
+        },
+        "category": "magic",
+        "count": 1,
+        "id": "scroll_fireball_3",
+        "item": "irons_spellbooks:scroll",
+        "spell": {
+          "id": "irons_spellbooks:fireball",
+          "level": 3
+        },
+        "stock": 2,
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 150
+        },
+        "category": "magic",
+        "count": 1,
+        "id": "scroll_shield_2",
+        "item": "irons_spellbooks:scroll",
+        "spell": {
+          "id": "irons_spellbooks:shield",
+          "level": 2
+        },
+        "stock": 2,
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 120
+        },
+        "category": "smithing",
+        "count": 1,
+        "id": "silver_sword",
+        "item": "tensura:silver_sword",
+        "stock": 4,
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 30
+        },
+        "category": "smithing",
+        "count": 4,
+        "id": "kunai",
+        "item": "tensura:kunai",
+        "stock": 8,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 900
+        },
+        "category": "smithing",
+        "count": 1,
+        "id": "low_magisteel_sword",
+        "item": "tensura:low_magisteel_sword",
+        "stock": 1,
+        "tier": 3
+      },
+      {
+        "base": {
+          "bronze": 15
+        },
+        "category": "crystals",
+        "count": 1,
+        "id": "magic_ore_shard",
+        "item": "tensura:magic_ore_shard",
+        "stock": 16,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 30
+        },
+        "category": "crystals",
+        "count": 1,
+        "id": "low_crystal",
+        "item": "tensura:low_quality_magic_crystal",
+        "stock": 8,
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 150
+        },
+        "category": "crystals",
+        "count": 1,
+        "id": "medium_crystal",
+        "item": "tensura:medium_quality_magic_crystal",
+        "stock": 2,
+        "tier": 3
+      },
+      {
+        "base": {
+          "bronze": 100
+        },
+        "category": "schematics",
+        "count": 1,
+        "id": "iron_gear_schematic",
+        "item": "tensura:iron_gear_schematic",
+        "stock": 2,
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 800
+        },
+        "category": "schematics",
+        "count": 1,
+        "id": "low_magisteel_schematic",
+        "item": "tensura:low_magisteel_gear_schematic",
+        "stock": 1,
+        "tier": 3
+      },
+      {
+        "base": {
+          "bronze": 30
+        },
+        "category": "rumours",
+        "id": "rumour_wild",
+        "item": "minecraft:paper",
+        "kind": "rumour",
+        "text": "Where something big roams this week",
+        "tier": 1,
+        "title": "Rumour: the wild",
+        "topic": "wild"
+      },
+      {
+        "base": {
+          "bronze": 20
+        },
+        "category": "rumours",
+        "id": "rumour_places",
+        "item": "minecraft:map",
+        "kind": "rumour",
+        "text": "The nearest place you have not found",
+        "tier": 1,
+        "title": "Rumour: hidden places",
+        "topic": "places"
+      },
+      {
+        "base": {
+          "bronze": 50
+        },
+        "category": "rumours",
+        "id": "rumour_market",
+        "item": "minecraft:gold_nugget",
+        "kind": "rumour",
+        "text": "Who pays best at the next Market Day",
+        "tier": 1,
+        "title": "Rumour: markets",
+        "topic": "market"
+      },
+      {
+        "base": {
+          "bronze": 40
+        },
+        "category": "rumours",
+        "id": "rumour_road",
+        "item": "minecraft:compass",
+        "kind": "rumour",
+        "text": "What the world is about to do",
+        "tier": 1,
+        "title": "Rumour: the road ahead",
+        "topic": "road"
+      },
+      {
+        "base": {
+          "bronze": 200
+        },
+        "category": "rare",
+        "id": "earth_shard",
+        "item": "tensura:earth_elemental_shard",
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 200
+        },
+        "category": "rare",
+        "id": "fire_shard",
+        "item": "tensura:fire_elemental_shard",
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 200
+        },
+        "category": "rare",
+        "id": "water_shard",
+        "item": "tensura:water_elemental_shard",
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 200
+        },
+        "category": "rare",
+        "id": "wind_shard",
+        "item": "tensura:wind_elemental_shard",
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 300
+        },
+        "category": "rare",
+        "id": "space_shard",
+        "item": "tensura:space_elemental_shard",
+        "tier": 3
+      },
+      {
+        "base": {
+          "bronze": 600
+        },
+        "category": "crystals",
+        "id": "high_crystal",
+        "item": "tensura:high_quality_magic_crystal",
+        "tier": 4
+      },
+      {
+        "base": {
+          "bronze": 500
+        },
+        "category": "magic",
+        "id": "epic_ink",
+        "item": "irons_spellbooks:epic_ink",
+        "tier": 4
+      },
+      {
+        "base": {
+          "bronze": 400
+        },
+        "category": "magic",
+        "id": "upgrade_orb",
+        "item": "irons_spellbooks:upgrade_orb",
+        "tier": 3
+      },
+      {
+        "base": {
+          "bronze": 40
+        },
+        "category": "intel",
+        "id": "intel_cheap",
+        "item": "minecraft:paper",
+        "kind": "intel",
+        "safety": "cheap",
+        "text": "Often noticed; the target may learn your name",
+        "tier": 1,
+        "title": "Intelligence report (cheap)"
+      },
+      {
+        "base": {
+          "bronze": 80
+        },
+        "category": "intel",
+        "id": "intel_normal",
+        "item": "minecraft:writable_book",
+        "kind": "intel",
+        "safety": "normal",
+        "text": "Sometimes noticed, never with your name",
+        "tier": 1,
+        "title": "Intelligence report (normal)"
+      },
+      {
+        "base": {
+          "bronze": 150
+        },
+        "category": "intel",
+        "id": "intel_covert",
+        "item": "minecraft:written_book",
+        "kind": "intel",
+        "safety": "covert",
+        "text": "Rarely noticed; may turn up a secret treaty",
+        "tier": 1,
+        "title": "Intelligence report (covert)"
+      }
+    ],
+    "intel": {
+      "per_day": 1,
+      "secret": {
+        "cheap": 0.0,
+        "covert": 0.5,
+        "normal": 0.15
+      },
+      "told": {
+        "cheap": 0.6,
+        "covert": 0.05,
+        "normal": 0.3
+      },
+      "treasury_bands": [
+        {
+          "below": 100,
+          "name": "empty"
+        },
+        {
+          "below": 1000,
+          "name": "modest"
+        },
+        {
+          "below": 5000,
+          "name": "comfortable"
+        },
+        {
+          "below": 20000,
+          "name": "rich"
+        }
+      ],
+      "treasury_top": "overflowing"
+    },
+    "laplace": {
+      "avoid_last": 2,
+      "enabled": true,
+      "errand_pay": {
+        "bronze": 40
+      },
+      "errand_to": [
+        "blumund_road",
+        "englassia_road",
+        "dwarf_road",
+        "old_well",
+        "ballachia",
+        "rim_camp"
+      ],
+      "interval_hours": [
+        36,
+        60
+      ],
+      "max_customers": 6,
+      "name": "Laplace",
+      "name_color": "#C77DFF",
+      "per_purchase_rep": {
+        "outcast": 1
+      },
+      "rumour_minutes": 10,
+      "rumours": {
+        "market": "Word is that {market} pays {price} for {item} at the next Market Day.",
+        "market_none": "Every market is fat and content. Nobody is paying over the odds.",
+        "places": "Have you seen {title}? It lies {dir} of here, or so the travellers say.",
+        "places_none": "You have walked every road I know of. Impressive!",
+        "road": "Mark my words: {event}, {when}.",
+        "road_none": "The road ahead is quiet. Enjoy it while it lasts.",
+        "wild_haunt": "Nothing big roams just now. But the old hunters say the beasts of {region} grow restless.",
+        "wild_quiet": "The wilds are quiet. Too quiet, some would say.",
+        "wild_roaming": "Hunters swear something enormous stalks {region}. I would not camp there, friend."
+      },
+      "sighting": "Travellers speak of a masked jester near {region}.",
+      "sighting_radius": 600,
+      "stop": [
+        {
+          "anchor": "blumund_road",
+          "dx": 6,
+          "dz": -4,
+          "id": "blumund_road_camp",
+          "region": "the Blumund road",
+          "weight": 3,
+          "x": -1334,
+          "z": -524
+        },
+        {
+          "anchor": "wayfarers_camp",
+          "dx": 10,
+          "dz": 8,
+          "id": "wayfarers_rim",
+          "region": "Jura's rim",
+          "weight": 2,
+          "x": 25,
+          "z": -977
+        },
+        {
+          "anchor": "old_well",
+          "dx": 5,
+          "dz": 5,
+          "id": "old_well",
+          "region": "the old well on the Blumund road",
+          "weight": 2,
+          "x": -995,
+          "z": -335
+        },
+        {
+          "anchor": "englassia_road",
+          "dx": 4,
+          "dz": 6,
+          "id": "englassia_post",
+          "region": "the Englassia road",
+          "weight": 2,
+          "x": -2646,
+          "z": -514
+        },
+        {
+          "anchor": "ballachia",
+          "dx": 12,
+          "dz": 0,
+          "id": "ballachia_exchange",
+          "region": "Ballachia",
+          "weight": 1,
+          "x": -2438,
+          "z": -450
+        },
+        {
+          "anchor": "dwarf_village",
+          "dx": 0,
+          "dz": 40,
+          "id": "dwarf_village",
+          "region": "the dwarf road",
+          "weight": 2,
+          "x": 1000,
+          "z": -960
+        },
+        {
+          "anchor": "sainte_malukshure",
+          "dx": 8,
+          "dz": 8,
+          "id": "sainte_malukshure",
+          "region": "the harbour of Sainte-Malukshure",
+          "weight": 1,
+          "x": -2419,
+          "z": 1659
+        }
+      ],
+      "visit_minutes": 180,
+      "weekly_rep": {
+        "holy_church": -1
+      }
+    },
+    "settings": {
+      "allow_tensura_tomes": false,
+      "band": {
+        "exalted": 0.85,
+        "friendly": 0.95,
+        "honored": 0.9,
+        "neutral": 1.0,
+        "unfriendly": 1.2
+      },
+      "clamp": [
+        0.5,
+        3.0
+      ],
+      "coffer_pct": 0.4,
+      "demand_cap": 1.5,
+      "demand_step": 0.02,
+      "reach": 8
+    },
+    "shop": [
+      {
+        "buys": true,
+        "goods": [
+          "bread4",
+          "meat4",
+          "torches16",
+          "rope",
+          "map",
+          "compass",
+          "arrows16",
+          "shield",
+          "leather_tunic",
+          "iron_helmet",
+          "low_potion",
+          "high_potion"
+        ],
+        "id": "blumund_general",
+        "market": "blumund",
+        "title": "Blumund General Store"
+      },
+      {
+        "buys": true,
+        "goods": [
+          "iron_sword",
+          "silver_sword",
+          "kunai",
+          "low_magisteel_sword",
+          "magic_ore_shard",
+          "low_crystal",
+          "medium_crystal",
+          "iron_gear_schematic",
+          "low_magisteel_schematic"
+        ],
+        "id": "dwargo_smith",
+        "market": "dwargo",
+        "title": "Dwargo Weaponsmith"
+      },
+      {
+        "buys": true,
+        "goods": [
+          "common_ink",
+          "uncommon_ink",
+          "rare_ink",
+          "copper_spell_book",
+          "iron_spell_book",
+          "gold_spell_book",
+          "scroll_firebolt_1",
+          "scroll_heal_1",
+          "scroll_fireball_3",
+          "scroll_shield_2",
+          "low_potion",
+          "low_arcane_potion",
+          "greater_healing",
+          "full_potion"
+        ],
+        "id": "englassia_books",
+        "market": "englassia",
+        "title": "Academy Bookseller"
+      },
+      {
+        "buys": false,
+        "goods": [
+          "rumour_wild",
+          "rumour_places",
+          "rumour_market",
+          "rumour_road",
+          "intel_cheap",
+          "intel_normal",
+          "intel_covert"
+        ],
+        "id": "laplace",
+        "market": "laplace",
+        "rare": {
+          "mult": 1.5,
+          "pool": [
+            "earth_shard",
+            "fire_shard",
+            "water_shard",
+            "wind_shard",
+            "space_shard",
+            "medium_crystal",
+            "high_crystal",
+            "rare_ink",
+            "epic_ink",
+            "upgrade_orb"
+          ],
+          "slots": 3
+        },
+        "title": "Laplace, a Humble Travelling Jester"
+      },
+      {
+        "buys": false,
+        "goods": [
+          "intel_cheap",
+          "intel_normal"
+        ],
+        "id": "fuze_intel",
+        "keepers": [
+          "ttl.npc.fuze"
+        ],
+        "market": "blumund",
+        "title": "Fuze's Intelligence Desk"
+      }
+    ],
+    "tier": {
+      "1": {
+        "limit": 0
+      },
+      "2": {
+        "any": true,
+        "band": "friendly",
+        "guild": "D",
+        "limit": 0
+      },
+      "3": {
+        "band": "friendly",
+        "guild": "B",
+        "limit": 2,
+        "prosperity": 100
+      },
+      "4": {
+        "band": "honored",
+        "guild": "A",
+        "limit": 1,
+        "prosperity": 110,
+        "renown": 150
+      }
     }
   },
   "sidequests": {
@@ -8448,6 +15707,15 @@ const TtlData = {
       "party_cap": 5,
       "teleport_distance": 32
     },
+    "intel": {
+      "token_places": [
+        "old_well",
+        "blumund_road",
+        "englassia_road",
+        "dwarf_road",
+        "rim_camp"
+      ]
+    },
     "place": [
       {
         "anchor": "build",
@@ -8566,6 +15834,25 @@ const TtlData = {
         "z": 41
       },
       {
+        "anchor": "own",
+        "cap": 3,
+        "discover": true,
+        "id": "laura_plaza",
+        "inn": [
+          0,
+          0,
+          0
+        ],
+        "kinds": [
+          "hunter",
+          "veteran_knight",
+          "merchant",
+          "bard",
+          "scout"
+        ],
+        "title": "the fountain plaza of Laura"
+      },
+      {
         "anchor": "world",
         "at": "wayfarers_camp",
         "cap": 2,
@@ -8579,9 +15866,9 @@ const TtlData = {
         ],
         "radius": 10,
         "title": "the wayfarers' camp on Jura's rim",
-        "x": 1675,
+        "x": 15,
         "y": 0,
-        "z": -85
+        "z": -985
       },
       {
         "anchor": "landmark",
@@ -8610,9 +15897,9 @@ const TtlData = {
         ],
         "radius": 10,
         "title": "the Blumund road camp at Jura's edge",
-        "x": -250,
+        "x": -1340,
         "y": 0,
-        "z": 250
+        "z": -520
       },
       {
         "anchor": "world",
@@ -8627,9 +15914,9 @@ const TtlData = {
         ],
         "radius": 10,
         "title": "the Englassia road post",
-        "x": -1880,
+        "x": -2650,
         "y": 0,
-        "z": -500
+        "z": -520
       },
       {
         "anchor": "landmark",
@@ -8669,9 +15956,9 @@ const TtlData = {
         "cap": 0,
         "id": "old_well",
         "title": "the old well on the Blumund road",
-        "x": 300,
+        "x": -1000,
         "y": 0,
-        "z": 410
+        "z": -340
       },
       {
         "anchor": "world",
@@ -8679,9 +15966,9 @@ const TtlData = {
         "cap": 0,
         "id": "rookie_camp",
         "title": "the abandoned rookie camp",
-        "x": 1550,
+        "x": -120,
         "y": 0,
-        "z": -60
+        "z": -560
       }
     ],
     "quest": [
@@ -8939,6 +16226,48 @@ const TtlData = {
         "text": "The Free Guild's headquarters stands in Englassia, far to the west of Blumund.",
         "title": "The Road West",
         "to": "englassia_guild"
+      },
+      {
+        "giver": "",
+        "id": "road_to_laura",
+        "kind": "travel",
+        "radius": 32,
+        "text": "Laura, the capital of Eurazania, lies far to the south-east beneath the sacred massif. Its fountain plaza is where travellers meet.",
+        "title": "The Beast King's City",
+        "to": "laura_plaza"
+      },
+      {
+        "giver": "tempest_green",
+        "id": "mail_tempest_laura",
+        "kind": "deliver",
+        "parcel": "Sealed Letter of Tempest (to Laura)",
+        "repeat_hours": 168,
+        "text": "Tempest writes to the Beast Kingdom. Carry the letter to the fountain plaza of Laura; the city's clerks wait there.",
+        "title": "A Letter for the Beast Kingdom",
+        "to": "laura_plaza"
+      },
+      {
+        "at": "laura_plaza",
+        "giver": "laura_plaza",
+        "id": "laura_hides",
+        "items": {
+          "minecraft:leather": 16
+        },
+        "kind": "fetch",
+        "repeat_hours": 168,
+        "text": "The warriors of Laura wear out their training leathers faster than the tanners can make them. Bring sixteen hides to the plaza.",
+        "title": "Hides for the Warriors' Hall"
+      },
+      {
+        "giver": "",
+        "id": "laplace_errand",
+        "kind": "deliver",
+        "minutes": 90,
+        "parcel": "A Sealed Case (do not open)",
+        "repeat_hours": 1,
+        "text": "The masked jester's case is heavier than it looks. Something inside ticks. Do not open it.",
+        "title": "A Sealed Case",
+        "to": "old_well"
       }
     ],
     "settings": {
@@ -9346,6 +16675,94 @@ const TtlData = {
         ]
       }
     ],
+    "away": {
+      "line": [
+        {
+          "kind": "upkeep",
+          "text": "{place} paid its upkeep ({coins})"
+        },
+        {
+          "kind": "treaty",
+          "text": "{what}"
+        },
+        {
+          "kind": "council",
+          "text": "The Walpurgis council: {what}"
+        },
+        {
+          "kind": "war",
+          "text": "War: {what}"
+        },
+        {
+          "kind": "raid",
+          "text": "Raid at {place}: {what}"
+        },
+        {
+          "kind": "intel",
+          "text": "{who} bought intelligence on {place}"
+        },
+        {
+          "kind": "name",
+          "text": "{what}"
+        },
+        {
+          "kind": "exped",
+          "text": "{name} returned from {place}: {what} (+{coins})"
+        },
+        {
+          "kind": "battle",
+          "text": "{name}: {what}"
+        },
+        {
+          "kind": "office",
+          "text": "{place}: {what}"
+        },
+        {
+          "kind": "sub",
+          "text": "{name}: {what}"
+        },
+        {
+          "kind": "output",
+          "text": "{place}: {what}"
+        },
+        {
+          "kind": "market",
+          "text": "{place}: {what}"
+        },
+        {
+          "kind": "news",
+          "text": "{what}"
+        },
+        {
+          "kind": "request",
+          "text": "{place}: {what}"
+        },
+        {
+          "kind": "site",
+          "text": "{place}: {what}"
+        },
+        {
+          "kind": "tribe",
+          "text": "{name}: {what}"
+        },
+        {
+          "kind": "feast",
+          "text": "{place}: {what}"
+        },
+        {
+          "kind": "threat",
+          "text": "The Forest Mandate, {place}: {what}"
+        },
+        {
+          "kind": "pact",
+          "text": "{place}: {what}"
+        },
+        {
+          "kind": "notice",
+          "text": "{what}"
+        }
+      ]
+    },
     "flag": {
       "atonement": {
         "line": ""
@@ -9597,6 +17014,76 @@ const TtlData = {
             "act": 2,
             "path": "dark",
             "text": "I warned you. The trees will say no more to you."
+          }
+        ]
+      },
+      {
+        "color": "dark_green",
+        "id": "dryad_warden",
+        "name": "Dryad warden",
+        "talk": [
+          {
+            "act": 1,
+            "text": "Treyni keeps the heart of the forest. We keep its edges, and we cannot keep them all. Take a ward, if you are strong enough."
+          },
+          {
+            "act": 2,
+            "text": "The forest grows restless where nobody walks it. A warden's patrols quiet it; an empty ward runs wild."
+          }
+        ]
+      },
+      {
+        "color": "gold",
+        "id": "notice_envoy_guild",
+        "name": "Guild clerk",
+        "talk": [
+          {
+            "act": 1,
+            "text": "The guild keeps a file on every nation that grows teeth. Yours is getting thick. Answer me at your Town Hall, and the file may say kinder things."
+          }
+        ]
+      },
+      {
+        "color": "gray",
+        "id": "notice_envoy_west",
+        "name": "Western envoy",
+        "talk": [
+          {
+            "act": 1,
+            "text": "Blumund and Falmuth watch their roads and their neighbours. What I bring, your ruler should hear: there is a menu for that."
+          }
+        ]
+      },
+      {
+        "color": "white",
+        "id": "notice_envoy_church",
+        "name": "Temple Knight",
+        "talk": [
+          {
+            "act": 1,
+            "text": "The Church has questions about what you are and whom you shelter. I will stay, and I will watch."
+          }
+        ]
+      },
+      {
+        "color": "gold",
+        "id": "notice_envoy_dwargon",
+        "name": "Dwarven envoy",
+        "talk": [
+          {
+            "act": 1,
+            "text": "His Majesty sends his regards and his eyes. Good walls, these. Who built them?"
+          }
+        ]
+      },
+      {
+        "color": "dark_purple",
+        "id": "notice_envoy_lords",
+        "name": "Majin envoy",
+        "talk": [
+          {
+            "act": 1,
+            "text": "My master has heard your name. That is rarely good news for anyone. Your ruler will answer me."
           }
         ]
       },
@@ -10060,6 +17547,50 @@ const TtlData = {
             "text": "She curtsies, which does not mean she is on your side. Falmuth's otherworlders are loyal to the crown that feeds them."
           }
         ]
+      },
+      {
+        "color": "green",
+        "id": "tribe_chief_goblin",
+        "name": "Goblin chief",
+        "talk": [
+          {
+            "act": 1,
+            "text": "The old goblin leans on his staff and squints at you. Food is short and the wolves are bold this year. A strong neighbour would be welcome, if the neighbour is kind."
+          }
+        ]
+      },
+      {
+        "color": "gray",
+        "id": "tribe_chief_direwolf",
+        "name": "Pack leader",
+        "talk": [
+          {
+            "act": 1,
+            "text": "The great wolf does not growl. It watches you, then the meat at your belt, then you again. A pack follows the strong and the generous."
+          }
+        ]
+      },
+      {
+        "color": "dark_green",
+        "id": "tribe_chief_lizardman",
+        "name": "Lizardman headman",
+        "talk": [
+          {
+            "act": 1,
+            "text": "The headman's tongue flicks. The marsh feeds us, but the forest is restless and the horde is said to be hungry. Speak, outsider, and speak plainly."
+          }
+        ]
+      },
+      {
+        "color": "gold",
+        "id": "tribe_chief_orc",
+        "name": "Orc elder",
+        "talk": [
+          {
+            "act": 1,
+            "text": "The old orc bows his head. We ate until there was nothing left, and then we marched. Now we only ask for work and bread, and a name to carry."
+          }
+        ]
       }
     ],
     "oath": {
@@ -10094,11 +17625,266 @@ const TtlData = {
       "unaligned_for_legend": false,
       "unaligned_title": "Unaligned"
     },
+    "report": {
+      "claim_hint": "Claim {coins}",
+      "claimed": "Report. {coins} were added to your purse.",
+      "clip": "kakunin_shimashita",
+      "empty": "Report. Nothing happened that needs you.",
+      "groups": {
+        "legion": "Legion",
+        "nation": "Nation",
+        "realm": "Realm",
+        "world": "World"
+      },
+      "nothing": "Report. There is nothing to claim.",
+      "title": "Report. You were away {away}."
+    },
     "rules": {
       "fight_near": 96,
       "log_size": 200,
       "party_oath": true,
       "sequential_acts": true
+    },
+    "shop": {
+      "greeting": {
+        "blumund_general": "Fresh bread, good rope, honest prices. Well, prices.",
+        "dwargo_smith": "Dwarven steel, stranger. Mind the edge, and mind your purse.",
+        "englassia_books": "Inks, books and scrolls. The academy's seal is on every one. Please do not read the spells aloud in here."
+      }
+    }
+  },
+  "subs": {
+    "beast_role": "beast",
+    "caps": {
+      "area_awake": 12,
+      "area_radius": 32,
+      "base_slots": 3,
+      "garrison_live": 6,
+      "rank_slots": {
+        "city": 5,
+        "hamlet": 1,
+        "kingdom": 7,
+        "town": 3,
+        "village": 2
+      },
+      "release_hours": 24,
+      "renown_per_slot": 50,
+      "renown_slots_max": 3,
+      "retinue": 4,
+      "retinue_general": 6,
+      "server_awake": 40
+    },
+    "deny": {
+      "types": [
+        "tensura:lesser_daemon",
+        "tensura:greater_daemon",
+        "tensura:arch_daemon",
+        "tensura:ifrit",
+        "tensura:sylphide",
+        "tensura:undine",
+        "tensura:war_gnome",
+        "tensura:akash",
+        "tensura:megalodon"
+      ]
+    },
+    "honour": [
+      {
+        "id": "swift",
+        "title": "the Swift"
+      },
+      {
+        "id": "bold",
+        "title": "the Bold"
+      },
+      {
+        "id": "steadfast",
+        "title": "the Steadfast"
+      },
+      {
+        "id": "wise",
+        "title": "the Wise"
+      },
+      {
+        "id": "shield",
+        "title": "Shield of {nation}"
+      }
+    ],
+    "kind": [
+      {
+        "role": "infantry",
+        "type": "tensura:goblin"
+      },
+      {
+        "role": "infantry",
+        "type": "tensura:orc"
+      },
+      {
+        "role": "infantry",
+        "type": "tensura:lizardman"
+      },
+      {
+        "mount": true,
+        "role": "beast",
+        "type": "tensura:direwolf"
+      }
+    ],
+    "legion": {
+      "knight": {
+        "arm": 10,
+        "atk": 9,
+        "ep": 6000,
+        "hp": 60
+      },
+      "skeleton": {
+        "arm": 0,
+        "atk": 3,
+        "ep": 1000,
+        "hp": 20
+      },
+      "zombie": {
+        "arm": 2,
+        "atk": 3,
+        "ep": 1000,
+        "hp": 20
+      }
+    },
+    "level": {
+      "cap_without_rite": 5,
+      "max": 10,
+      "step": 0.04
+    },
+    "loyalty": {
+      "absent_floor": 30,
+      "office_min": 25,
+      "start": {
+        "high": 80,
+        "low": 40,
+        "medium": 60,
+        "unknown": 50
+      }
+    },
+    "names": {
+      "max": 16,
+      "min": 3,
+      "reserved": [
+        "rimuru",
+        "veldora",
+        "benimaru",
+        "shuna",
+        "shion",
+        "souei",
+        "hakurou",
+        "kurobe",
+        "rigurd",
+        "rigur",
+        "gobta",
+        "ranga",
+        "gabiru",
+        "geld",
+        "milim",
+        "treyni",
+        "kaijin",
+        "gazel",
+        "fuze",
+        "shizu",
+        "shizue",
+        "diablo",
+        "clayman",
+        "laplace",
+        "gelmud",
+        "kagali",
+        "yuuki",
+        "hinata",
+        "luminous",
+        "ramiris",
+        "carrion",
+        "frey",
+        "guy",
+        "leon",
+        "dagruel",
+        "valentine",
+        "charybdis",
+        "souka",
+        "gobzo",
+        "gobichi",
+        "kurobee",
+        "dolph",
+        "garm",
+        "dold",
+        "mildo",
+        "kaido",
+        "vester",
+        "youm",
+        "mjurran",
+        "grucius",
+        "eren",
+        "kabal",
+        "gido",
+        "beretta",
+        "ifrit",
+        "zegion",
+        "apito",
+        "dino",
+        "carrera",
+        "testarossa",
+        "ultima",
+        "misery",
+        "rain"
+      ]
+    },
+    "naming": {
+      "news": true,
+      "renown": {
+        "high": 3,
+        "low": 1,
+        "medium": 2
+      },
+      "renown_week": 6
+    },
+    "orders": {
+      "post_cooldown_minutes": 10,
+      "range": 48,
+      "sweep_ticks": 100,
+      "wander_radius": 20
+    },
+    "pair": {
+      "atk_mount": 0.5,
+      "banner_range": 2,
+      "escort_bonus": 0.1,
+      "exped_time": 0.75,
+      "hp_rider": 0.5,
+      "need_saddle": true,
+      "rider_roles": [
+        "infantry"
+      ],
+      "role": "cavalry"
+    },
+    "stance": {
+      "default": "line",
+      "guard_radius": 6,
+      "skirmish_leave": 0.35
+    },
+    "stow": {
+      "combat_lock_seconds": 10,
+      "cooldown_seconds": 60,
+      "enlist_radius": 32,
+      "foreign_player_radius": 48,
+      "idle_minutes": 5,
+      "idle_radius": 96,
+      "offline_minutes": 5,
+      "poll_ticks": 200
+    },
+    "training": {
+      "disciple_bouts": 10,
+      "disciple_title": "Disciple of the Dojo",
+      "instructor_min_level": 5,
+      "instructor_mult": 1.5,
+      "per_yard_level": 2,
+      "promo_level": 5,
+      "reach": 24,
+      "spar_seconds": 120,
+      "xp_day": 6,
+      "yard": "training_yard"
     }
   },
   "trials": {
@@ -10284,6 +18070,196 @@ const TtlData = {
       "nemesis_health": 60
     }
   },
+  "tribes": {
+    "contract": {
+      "food_by_kind": {
+        "direwolf": {
+          "minecraft:cooked_mutton": 8
+        },
+        "lizardman": {
+          "minecraft:cooked_salmon": 8
+        },
+        "orc": {
+          "minecraft:baked_potato": 12
+        }
+      },
+      "food_items": {
+        "minecraft:cooked_beef": 8
+      },
+      "guards": 1,
+      "kinds": [
+        "food",
+        "guards",
+        "scouts"
+      ],
+      "larder_max": 64,
+      "scout_mult": 0.9
+    },
+    "duel": {
+      "champion_loy": 60,
+      "champion_lvl": 3,
+      "win": 15
+    },
+    "envoy": {
+      "answer_minutes": 10,
+      "lose_loyalty": -3,
+      "refuse": -10,
+      "win": 25
+    },
+    "gift": {
+      "direwolf": {
+        "minecraft:beef": 3,
+        "minecraft:bone": 1,
+        "minecraft:chicken": 2,
+        "minecraft:cooked_beef": 2,
+        "minecraft:mutton": 3,
+        "minecraft:porkchop": 3,
+        "minecraft:rabbit": 2
+      },
+      "famine_mult": 2,
+      "goblin": {
+        "minecraft:apple": 1,
+        "minecraft:baked_potato": 1,
+        "minecraft:bread": 2,
+        "minecraft:cooked_beef": 3,
+        "minecraft:cooked_chicken": 2,
+        "minecraft:cooked_mutton": 3,
+        "minecraft:cooked_porkchop": 3,
+        "minecraft:sweet_berries": 1
+      },
+      "lizardman": {
+        "minecraft:bread": 1,
+        "minecraft:cod": 2,
+        "minecraft:cooked_cod": 2,
+        "minecraft:cooked_salmon": 3,
+        "minecraft:salmon": 3
+      },
+      "max_items": 16,
+      "max_per_gift": 20,
+      "orc": {
+        "minecraft:baked_potato": 2,
+        "minecraft:bread": 3,
+        "minecraft:carrot": 1,
+        "minecraft:cooked_beef": 3,
+        "minecraft:cooked_porkchop": 3,
+        "minecraft:potato": 1,
+        "minecraft:wheat": 1
+      }
+    },
+    "petition": {
+      "every_days": 7,
+      "hours": 48,
+      "residents_per_worker": 5,
+      "two_at": 80
+    },
+    "tribe": [
+      {
+        "chief": "tribe_chief_goblin",
+        "faction": "",
+        "id": "hamlet_goblins",
+        "kind": "goblin",
+        "milestone": "",
+        "size": 24,
+        "title": "the goblins of the forest hamlet",
+        "type": "tensura:goblin"
+      },
+      {
+        "chief": "tribe_chief_goblin",
+        "faction": "",
+        "id": "riverbend_goblins",
+        "kind": "goblin",
+        "milestone": "",
+        "size": 18,
+        "title": "the goblins of the river bend",
+        "type": "tensura:goblin"
+      },
+      {
+        "chief": "tribe_chief_goblin",
+        "faction": "",
+        "id": "stoneford_goblins",
+        "kind": "goblin",
+        "milestone": "",
+        "size": 20,
+        "title": "the goblins of the stone ford",
+        "type": "tensura:goblin"
+      },
+      {
+        "chief": "tribe_chief_goblin",
+        "faction": "",
+        "id": "thornwood_goblins",
+        "kind": "goblin",
+        "milestone": "",
+        "size": 15,
+        "title": "the goblins of the thornwood",
+        "type": "tensura:goblin"
+      },
+      {
+        "chief": "tribe_chief_direwolf",
+        "faction": "",
+        "id": "east_hills_pack",
+        "kind": "direwolf",
+        "milestone": "",
+        "size": 12,
+        "title": "the direwolf pack of the eastern hills",
+        "type": "tensura:direwolf"
+      },
+      {
+        "chief": "tribe_chief_direwolf",
+        "faction": "",
+        "id": "north_wood_pack",
+        "kind": "direwolf",
+        "milestone": "",
+        "size": 10,
+        "title": "the direwolf pack of the northern wood",
+        "type": "tensura:direwolf"
+      },
+      {
+        "chief": "tribe_chief_lizardman",
+        "faction": "lizardmen",
+        "id": "siss_lizardmen",
+        "kind": "lizardman",
+        "milestone": "lizard_pact",
+        "size": 40,
+        "title": "the lizardmen of the Siss stilt village",
+        "type": "tensura:lizardman"
+      },
+      {
+        "chief": "tribe_chief_orc",
+        "faction": "orc_horde",
+        "id": "bivouac_orcs",
+        "kind": "orc",
+        "milestone": "tempest_town",
+        "size": 30,
+        "title": "the orc survivors at the old bivouac",
+        "type": "tensura:orc"
+      },
+      {
+        "chief": "tribe_chief_goblin",
+        "faction": "",
+        "id": "test_goblins",
+        "kind": "goblin",
+        "milestone": "",
+        "size": 8,
+        "test": true,
+        "title": "the test goblins",
+        "type": "tensura:goblin"
+      }
+    ],
+    "tribes": {
+      "attitude_max": 100,
+      "attitude_min": -100,
+      "chief_check_ticks": 400,
+      "court_margin": 10,
+      "housing_min": 2,
+      "leave_attitude": -30,
+      "protect_at": 50,
+      "reach": 6,
+      "rep_cap": 3,
+      "rep_per_attitude": 5,
+      "unfed_days": 14,
+      "week_days": 7
+    }
+  },
   "world": {
     "balance": {
       "decay_per_week": 2,
@@ -10337,6 +18313,68 @@ const TtlData = {
       "outside_counts": true,
       "overworld": "minecraft:overworld"
     },
+    "council": {
+      "draw_law": true,
+      "law": [
+        {
+          "days": 14,
+          "drawn": true,
+          "id": "walpurgis_truce",
+          "no_war": true,
+          "text": "No nation may declare a war while the truce holds.",
+          "title": "the Walpurgis Truce"
+        },
+        {
+          "days": 28,
+          "drawn": true,
+          "id": "open_roads",
+          "tariff": 0.5,
+          "text": "Canon markets halve the tariff they charge the nations' members.",
+          "title": "the Law of Open Roads"
+        }
+      ],
+      "legendary_seats": true,
+      "majority": 0.5,
+      "max_motions": 3,
+      "min_seats": 2,
+      "month_step": true,
+      "motion": {
+        "pardon": {
+          "target": "nation",
+          "what": "a pardon for {nation} (its oathbreaker mark is lifted)"
+        },
+        "recognise_claim": {
+          "enabled": false,
+          "refused": "No throne can be claimed yet: the council recognises claims once thrones exist.",
+          "what": "a throne claim"
+        },
+        "sanction": {
+          "days": 14,
+          "target": "nation",
+          "upkeep": 1.25,
+          "what": "a sanction on {nation} (+25% upkeep for {days} days)"
+        },
+        "trade_sanction": {
+          "days": 14,
+          "target": "nation",
+          "tariff": 1.5,
+          "what": "a trade sanction on {nation} (x1.5 tariff at every canon market for {days} days)"
+        },
+        "world_law": {
+          "target": "law",
+          "what": "{law} as a world law for {days} days"
+        }
+      },
+      "news_failed": "The Walpurgis council rejects motion #{n}: {what} ({yes} for, {no} against, {abstain} abstaining{why}).",
+      "news_motion": "Motion #{n} before the Walpurgis council: {what}. The seats vote within {hours} hours.",
+      "news_open": "The Walpurgis council sits: {seats} seats. Motions may be tabled for {days} days (/ttl council).",
+      "news_passed": "The Walpurgis council passes motion #{n}: {what} ({yes} for, {no} against, {abstain} abstaining).",
+      "per_seat": 1,
+      "quorum": 0.5,
+      "session_days": 3,
+      "step_order": 64,
+      "vote_hours": 48
+    },
     "milestone": [
       {
         "effects": {
@@ -10360,6 +18398,15 @@ const TtlData = {
           "kills": {
             "horde_band": 1
           }
+        }
+      },
+      {
+        "effects": {
+          "story": "The lizardmen of Lake Siss send word through the forest: against the horde, they will treat with outsiders."
+        },
+        "id": "lizard_pact",
+        "when": {
+          "milestone": "horde_seen"
         }
       },
       {

@@ -1,0 +1,58 @@
+{
+ "id": "yuzalgh",
+ "title": "Yuzalgh - hamlet",
+ "status": "BUILT",
+ "anchor_xyz": [
+  -2350,
+  76,
+  300
+ ],
+ "boxes_placed": [
+  {
+   "what": "modest settlement program",
+   "from": [
+    -2388,
+    63,
+    262
+   ],
+   "to": [
+    -2312,
+    120,
+    338
+   ]
+  },
+  {
+   "what": "trail to the nearest road",
+   "job": "j20261124-004825-456"
+  }
+ ],
+ "job_ids": [
+  "j20261124-004809-448",
+  "j20261124-004825-456"
+ ],
+ "programs": [
+  "world/build/programs/belt/gen_belt.py",
+  "world/build/programs/yuzalgh/yuzalgh.json",
+  "world/build/programs/yuzalgh/road_link.json"
+ ],
+ "sources": [
+  {
+   "url": "(none)",
+   "what": "No primary source for this pin: our interpretation (no primary source)"
+  },
+  {
+   "url": "https://www.ten-sura.com/map",
+   "what": "Official world guide: western nations geography (later states separated)"
+  }
+ ],
+ "literal": "Map pin only. Our interpretation (no primary source).",
+ "interpretation": "Three houses, well and a wheat field by the belt road. Our interpretation (no primary source).",
+ "checks": {
+  "walkable_in_out": "well -> belt road: 12 blocks",
+  "no_floating": "foundations to lowest terrain column",
+  "roads_water_kept": "kept; houses avoid road corridors",
+  "lerfing_or_paulzero": "none"
+ },
+ "ref_images": [],
+ "after_render": "world/build/refs/yuzalgh/after_heightmap.png"
+}

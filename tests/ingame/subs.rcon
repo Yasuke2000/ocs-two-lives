@@ -1,0 +1,73 @@
+# The roster core (GD-B1: subs/subs.js, subs/menu.js, subs/commands.js; design/data/subs.toml, battle.toml [cp]). On the
+# Wave 0 probe platform (x 0, y 150, z -3000, open sea, far from every build). A goblin gets a Tensura name and a permanent
+# owner by command (no naming screen): the poll enlists it (every [stow] poll_ticks), CP from its own sheet: a wild goblin
+# (12 hp, 1 attack, EP 500-1,000, loyalty 50 when found by the poll) is CP 33-35 (formula v2; §3.3 row: 34). 50 stow/rouse cycles leave
+# exactly one entity (X1); a stranger within 48 blocks blocks a rouse (X6); over the name slots a new one is UNSUSTAINED.
+# Test hooks: `ttl sub test <bot> fast on` (no cooldown/combat lock), `slots <n>` (fixed name slots), `wipe`.
+# Expect in the log: "[ttl] subs: TtlBotProbe enlisted #<n> Testgrub (tensura:goblin, found), CP 3x", "... stowed (test
+# cycle)" x50, "... UNSUSTAINED (no slot)".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotSubB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl sub test TtlBotProbe wipe
+ttl sub test TtlBotProbe fast on
+ttl sub test TtlBotProbe slots 3
+ttl naming test TtlBotProbe forget Testgrub
+ttl naming test TtlBotProbe forget Testsnag
+kill @e[tag=ttl.test.sub]
+execute in minecraft:overworld run tp TtlBotSubB 0 200 -2700
+execute in minecraft:overworld run summon tensura:goblin 3 150 -2995 {Tags:["ttl.test.sub","ttl.test.sub1"],PersistenceRequired:1b,NoAI:1b}
+@sleep 1
+tensura edit owner @e[tag=ttl.test.sub1,limit=1] permanent set TtlBotProbe
+tensura edit owner @e[tag=ttl.test.sub1,limit=1] name set Testgrub
+# Enlisted by the poll; the record holds the name, the sheet and a CP from battle.toml [cp].
+@until 25 ttl sub expect TtlBotProbe count 1
+ttl sub expect TtlBotProbe name first Testgrub
+ttl sub expect TtlBotProbe st first awake
+ttl sub expect TtlBotProbe cp first 34 2
+ttl sub expect TtlBotProbe entities first 1
+ttl naming expect TtlBotProbe ledger Testgrub yes
+# X1: 50 stow/rouse cycles, still exactly one entity, the name kept.
+ttl sub test TtlBotProbe cycle first 50
+ttl sub expect TtlBotProbe entities first 1
+ttl sub expect TtlBotProbe st first awake
+ttl sub expect TtlBotProbe name first Testgrub
+ttl sub expect TtlBotProbe cp first 34 2
+# Stow by the owner's own command; then a stranger 6 blocks away blocks the rouse (X6), and it works once he is gone.
+execute as TtlBotProbe run ttl sub stow all
+ttl sub expect TtlBotProbe st first stowed
+ttl sub expect TtlBotProbe entities first 0
+execute in minecraft:overworld run tp TtlBotSubB 6 150 -2995
+ttl sub expect TtlBotProbe tryrouse first foreign
+execute in minecraft:overworld run tp TtlBotSubB 0 200 -2700
+ttl sub expect TtlBotProbe tryrouse first ok
+execute as TtlBotProbe run ttl sub rouse all
+ttl sub expect TtlBotProbe st first awake
+ttl sub expect TtlBotProbe entities first 1
+ttl sub expect TtlBotProbe tryrouse first awake
+# Name slots: with 1 slot a second named goblin is enlisted unsustained (CP 0, no post).
+ttl sub test TtlBotProbe slots 1
+execute in minecraft:overworld run summon tensura:goblin -3 150 -2995 {Tags:["ttl.test.sub","ttl.test.sub2"],PersistenceRequired:1b,NoAI:1b}
+@sleep 1
+tensura edit owner @e[tag=ttl.test.sub2,limit=1] permanent set TtlBotProbe
+tensura edit owner @e[tag=ttl.test.sub2,limit=1] name set Testsnag
+@until 25 ttl sub expect TtlBotProbe count 2
+ttl sub expect TtlBotProbe unsustained 1
+ttl sub expect TtlBotProbe cp last 0
+ttl sub expect TtlBotProbe used 1
+ttl sub expect TtlBotProbe slots 1
+# The roster screen opens (to the log).
+execute as TtlBotProbe run ttl sub
+execute as TtlBotProbe run ttl sub list
+# Clean up: the records go, the goblins go.
+ttl sub test TtlBotProbe wipe
+kill @e[tag=ttl.test.sub]
+ttl naming test TtlBotProbe forget Testgrub
+ttl naming test TtlBotProbe forget Testsnag
+ttl sub test TtlBotProbe slots clear
+ttl sub test TtlBotProbe fast off
+ttl probe cleanup
+ttlbot remove TtlBotSubB
+ttlbot remove TtlBotProbe

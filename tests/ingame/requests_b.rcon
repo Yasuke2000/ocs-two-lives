@@ -1,0 +1,37 @@
+# Standing Requests, restart pair part B (after requests_a.rcon and a restart): the board survived: the half-delivered drive
+# (got 2, TtlBotReqC's share on record) and the pinned order rows. The soul's own record (player persistentData ttl.req)
+# lives in the player's NBT: a real player keeps it, but a test bot does not keep its persistentData across `ttlbot remove`
+# + spawn (found 26/11), so the bot starts with an empty record here and takes order 2 again: handing in 4 swords completes
+# it (+220: 4 x 50 + 10%), and the drive is unchanged (an order takes its goods before the drive does). Cleans up.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotReqC
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotReqC life2
+execute in minecraft:overworld run tp TtlBotReqC 2 150 -2995
+clear TtlBotReqC
+ttl shop test TtlBotReqC nokeeper
+ttl market set blumund prosperity 100
+ttl market set blumund coffer 5000
+ttl shop test TtlBotReqC keeper blumund_general
+ttl req expect drive blumund got 2
+ttl req expect board blumund drive yes
+ttl req test TtlBotReqC reset
+execute as TtlBotReqC run ttl req take 2 blumund_general
+ttl req expect TtlBotReqC held 1
+give TtlBotReqC minecraft:iron_sword 4
+execute as TtlBotReqC run ttl req turnin blumund_general
+ttl req expect TtlBotReqC held 0
+ttl req expect TtlBotReqC coins 220
+ttl req expect drive blumund got 2
+# Clean up.
+ttl shop test TtlBotReqC nokeeper
+ttl req roll week
+ttl req test TtlBotReqC reset
+ttl market set blumund prosperity 100
+ttl market set blumund coffer 0
+clear TtlBotReqC
+ttl probe cleanup
+ttlbot remove TtlBotReqC
+ttlbot remove TtlBotProbe

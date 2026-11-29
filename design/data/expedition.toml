@@ -1,0 +1,201 @@
+# Expeditions (SO-S2, subs/expedition.js -> TtlExped; world/build/GRAND_DESIGN.md §2.2, §2.6, §3.5, §3.7 X4/X5, §5.1;
+# SOCIETY_RESEARCH S2, ECONOMY_POLITICS_DESIGN §5.10). A subordinate is sent on a timed job from the board while its owner
+# plays or sleeps: stowed, `away`, back to `rest` when the TtlDay timer finishes. ONE SET OF NUMBERS: a job with a `force`
+# is a TtlBattle plan against that battle.toml [[force]] (its preview is the shown %, the timer resolves the same plan); any
+# other job is the check of §3.5 example 3 (battle.toml [cp] ex_*: level against `lvl`, +ex_office for the holder of
+# `office`, loyalty). Supplies at dispatch: battle.toml [resolve] supply_per_unit_hour x units x hours (a sink). Pay comes
+# FROM A MARKET COFFER (`market`, never more than it holds, A7) into the owner's purse (a faucet when claimed).
+# Edit, then run `python tools/gen_data.py` (check_expedition checks every key here).
+
+trade_rate = 0.5             # a trade run pays this share of a player's haul-contract profit between its markets (§5.10)
+trade_p = 1                  # a finished trade run: prosperity + this at both markets (as a haul contract)
+
+[limits]
+open_nation = 3              # D10: open jobs of one nation (all members together)
+open_envoy = 1               # + this while the nation's Envoy office counts
+open_general = 1             # + this while the nation's General office counts
+open_solo = 2                # a soul without a nation
+max_units = 6                # subordinates on one fight job (a check job takes one)
+repeat_hours = 24            # X4 / D9: the same job by the same subordinate within this pays repeat_mult
+repeat_mult = 0.5
+dangerous_min_loyalty = 25   # below this a subordinate refuses a job marked dangerous (§3.4)
+xp = 8                       # a finished job, for every subordinate still standing (§3.4)
+
+# Jobs. Fields:
+#   id, title, kind         kind: scout | hunt | trade_run | envoy | escort | gather | patrol | mandate (GD-T6, `region`) |
+#                           request (standing orders only)
+#   hours                   the job's length (x subs.toml [pair] exped_time when a Goblin Rider pair goes)
+#   force                   a battle.toml [[force]]: a fight job (hunt, patrol, escort); the force's context is the fate table's
+#   lvl                     a check job's level (the subordinate's level against it, 6 points per level)
+#   office                  the nations.toml office whose holder gets ex_office on this job (and may take it while in office)
+#   dangerous = true        "may die" (battle.toml [fate] dangerous); refused below dangerous_min_loyalty. A job whose force
+#                           is dangerous must say so
+#   market, pay             the coffer that pays and how much (a coin table) on a win or a passed check
+#   target                  scout: the battle.toml [[force]] whose camp it reports (stock, routed)
+#   from, to                trade_run: two markets joined by road (the pay follows trade_rate; `to`'s coffer pays)
+#   faction, rep            envoy: reputation with that faction for the owner, and the nation's envoy standing (SO-P2)
+#   board = false           not on the board (request: worked by standing orders, GD-T13b)
+[[job]]
+id = "scout_dwarven_road"
+title = "Scout the bandit camp south of the Dwarven Road"
+kind = "scout"
+hours = 3
+lvl = 2
+office = "envoy"
+target = "dwarven_road_south"
+market = "dwargo"
+pay = { bronze = 12 }
+
+[[job]]
+id = "hunt_wolves"
+title = "Hunt the wolf pack on the Jura's rim"
+kind = "hunt"
+hours = 3
+force = "mandate_t2"
+market = "blumund"
+pay = { bronze = 45 }
+
+[[job]]
+id = "hunt_orcs"
+title = "Drive off an orc band"
+kind = "hunt"
+hours = 3
+force = "orc_band"
+market = "dwargo"
+pay = { bronze = 50 }
+
+[[job]]
+id = "hunt_spiders"
+title = "Burn out a knight spider nest"
+kind = "hunt"
+hours = 6
+force = "spider_nest"
+dangerous = true
+market = "dwargo"
+pay = { silver = 15 }
+
+[[job]]
+id = "patrol_bandits"
+title = "Patrol the bandit camp on the trade road"
+kind = "patrol"
+hours = 2
+force = "bandit_camp_5"
+market = "blumund"
+pay = { bronze = 30 }
+
+[[job]]
+id = "patrol_dwarven_road"
+title = "Patrol the Dwarven Road"
+kind = "patrol"
+hours = 2
+force = "dwarven_road_south"
+market = "dwargo"
+pay = { bronze = 30 }
+
+[[job]]
+id = "trade_blumund_dwargo"
+title = "Run trade goods from Blumund to Dwargo"
+kind = "trade_run"
+hours = 6
+lvl = 1
+from = "blumund"
+to = "dwargo"
+
+[[job]]
+id = "trade_blumund_englassia"
+title = "Run trade goods from Blumund to Englassia"
+kind = "trade_run"
+hours = 6
+lvl = 1
+from = "blumund"
+to = "englassia"
+
+[[job]]
+id = "envoy_dwargon"
+title = "Carry greetings to the court of Dwargon"
+kind = "envoy"
+hours = 8
+lvl = 3
+office = "envoy"
+faction = "dwargon"
+rep = 2
+
+[[job]]
+id = "envoy_blumund"
+title = "Carry greetings to the court of Blumund"
+kind = "envoy"
+hours = 8
+lvl = 3
+office = "envoy"
+faction = "blumund"
+rep = 2
+
+[[job]]
+id = "escort_caravan"
+title = "Ride with a caravan"
+kind = "escort"
+hours = 4
+force = "caravan_raiders"
+pay = { bronze = 25 }
+
+[[job]]
+id = "gather_herbs"
+title = "Gather herbs for the Academy's apothecaries"
+kind = "gather"
+hours = 4
+lvl = 1
+market = "englassia"
+pay = { bronze = 20 }
+
+# The Forest Mandate (GD-T6, world/mandate.js): a patrol of a Jura region. Kind "mandate": `region` = a mandate.toml
+# [[region]]; the force fought is the region's band at dispatch (battle.toml mandate_t0..t3; `force` is the board's
+# default), the region's market coffer pays; a win lowers the region's threat and counts for its warden's duty.
+[[job]]
+id = "patrol_jura_north"
+title = "Patrol the northern Jura"
+kind = "mandate"
+hours = 2
+force = "mandate_t1"
+region = "jura_north"
+market = "dwargo"
+pay = { bronze = 30 }
+
+[[job]]
+id = "patrol_jura_west"
+title = "Patrol the western Jura"
+kind = "mandate"
+hours = 2
+force = "mandate_t1"
+region = "jura_west"
+market = "blumund"
+pay = { bronze = 30 }
+
+[[job]]
+id = "patrol_jura_south"
+title = "Patrol the southern Jura"
+kind = "mandate"
+hours = 2
+force = "mandate_t1"
+region = "jura_south"
+market = "blumund"
+pay = { bronze = 30 }
+
+[[job]]
+id = "patrol_jura_east"
+title = "Patrol the eastern Jura"
+kind = "mandate"
+hours = 2
+force = "mandate_t1"
+region = "jura_east"
+market = "dwargo"
+pay = { bronze = 30 }
+
+# Standing orders (GD-T13b, subs/standing.js): the job a delegated request becomes. Its hours, pay and market come from the
+# request (requests.toml [delegate]); a guild cull fights battle.toml [[force]] req_cull_<rank>, the rest is this check.
+[[job]]
+id = "request"
+title = "Standing order"
+kind = "request"
+hours = 4
+lvl = 1
+board = false

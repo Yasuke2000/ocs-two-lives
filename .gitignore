@@ -11,5 +11,32 @@ mod/.vscode/
 
 .local-server/
 
-# own world: staging output of tools/world/build.py (without --apply)
-world/build/
+# own world: world/build holds designs, receipts and build programs (tracked);
+# heavy caches, reference images and third-party material stay local
+# (Tensura structures and the Lerfing kit never go into the public repo).
+world/build/sync_backup/
+world/build/refs/
+world/build/review/
+world/build/forge/
+world/build/jura_tools/
+world/build/**/cache/
+world/build/**/__pycache__/
+world/build/**/*.pkl
+world/build/**/*.npy
+world/build/**/*.npz
+world/build/**/*.nbt
+world/build/**/*.schem
+world/build/**/*.schematic
+world/build/**/*.litematic
+world/build/**/*.png
+world/build/**/*.jpg
+world/build/**/*.mca
+world/build/**/*.zip
+world/build/**/*.bak
+world/build/HANDOFF_*.md
+# job data (block lists, heightmaps) may derive from mod structures: local only
+world/build/programs/**/*.json
+
+# tools/forge output (previews, exports, region renders)
+build/
+!world/build/

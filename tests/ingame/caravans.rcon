@@ -1,0 +1,105 @@
+# Caravans and haul contracts (EP4: market/caravan.js; design/data/market.toml [caravan] [caravan.haul], roads.toml
+# caravan.escort / caravan.raid, events.toml caravan). A real caravan Blumund -> Dwargo is routed over the road graph (via the
+# hub Tempest) and cleared; then caravans run a TEST ROUTE across the Wave 0 probe platform (x -8..8 at z -3002), so their
+# entities stay in the probe cell. Its position is set with `ttl caravan test last at <t>` and one poll runs: near the bot
+# the master, two guards and the pack mule spawn (4 entities); the two bots ride along in 3 tenths of the road = escorts. At
+# the end: P +4 at Blumund and Dwargo, 25 bronze from the Dwargo coffer to each escort, +2 Blumund reputation (the good route).
+# A second caravan: the bot kills the pack mule (`damage ... by`): a raid, the dark route (Blumund -20, Orc Horde and Outcast
+# +10), P -6 at both. A haul contract: a crate bought at Blumund's keeper for 60 (a sink), delivered to Dwargo's keeper:
+# 60 x (1 + 0.15 + 0.10 road + 0.15 want) = 84 from the Dwargo coffer.
+# Expect in the log: "[ttl] caravan: c<n> sets out from blumund for dwargo (... blocks", "spawned near a soul", "arrived at
+# dwargo (P +4", "escorts paid: TtlBotCaravan 25", "raided by TtlBotCaravan", "bought a crate ... pays 84".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotCaravan
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotCaravan life2
+ttl caravan test clear
+ttl caravan test haulreset TtlBotCaravan
+ttl shop test TtlBotCaravan nokeeper
+clear TtlBotCaravan
+execute in minecraft:overworld run tp TtlBotCaravan 0 150 -2998
+ttl market set blumund prosperity 100
+ttl market set dwargo prosperity 100
+ttl market set blumund coffer 5000
+ttl market set dwargo coffer 5000
+ttl rep set TtlBotCaravan blumund 0
+ttl rep set TtlBotCaravan orc_horde 0
+ttl rep set TtlBotCaravan outcast 0
+# The real road: Blumund and Dwargo are joined through Tempest.
+ttl caravan start blumund dwargo
+ttl caravan expect last state road
+ttl caravan expect count 1
+execute as TtlBotCaravan run ttl caravan
+ttl caravan test clear
+ttl caravan expect count 0
+# A test route on the probe platform: entities near the bot, an escort in 3 tenths.
+ttl caravan test start blumund dwargo probe
+ttl caravan test last at 0.1
+ttl caravan test poll
+ttl caravan expect last entities 4
+ttl caravan test last at 0.4
+ttl caravan test poll
+ttl caravan test last at 0.7
+ttl caravan test poll
+ttl caravan expect last escorts 2
+ttl caravan test last at 1.0
+ttl caravan test poll
+ttl caravan expect last state arrived
+ttl caravan expect last escorts 2
+ttl caravan expect last entities 0
+ttl market expect blumund prosperity 104
+ttl market expect dwargo prosperity 104
+ttl market expect dwargo coffer 4950
+ttl econ expect TtlBotCaravan balance 25
+ttl rep expect TtlBotCaravan blumund value 2
+# A raid: the bot kills the pack mule.
+ttl caravan test start blumund dwargo probe
+ttl caravan test last at 0.2
+ttl caravan test poll
+ttl caravan expect last entities 4
+damage @e[tag=ttl.caravan.role.cargo,limit=1] 1000 minecraft:player_attack by TtlBotCaravan
+@sleep 1
+ttl caravan expect last state raided
+ttl rep expect TtlBotCaravan blumund value -18
+ttl rep expect TtlBotCaravan orc_horde value 10
+ttl rep expect TtlBotCaravan outcast value 10
+ttl market expect blumund prosperity 98
+ttl market expect dwargo prosperity 98
+ttl caravan test clear
+# A haul contract Blumund -> Dwargo with a want of Blumund's provisions at Dwargo.
+ttl market set blumund prosperity 100
+ttl market set dwargo prosperity 100
+ttl market test want dwargo bread4 10
+ttl caravan expect quote blumund dwargo 84
+ttl shop test TtlBotCaravan keeper blumund_general
+ttl econ give TtlBotCaravan 100
+execute as TtlBotCaravan run ttl caravan haul dwargo
+ttl econ expect TtlBotCaravan balance 65
+ttl caravan expect haul TtlBotCaravan yes
+execute as TtlBotCaravan run ttl caravan deliver
+ttl caravan expect haul TtlBotCaravan yes
+ttl shop test TtlBotCaravan nokeeper
+ttl shop test TtlBotCaravan keeper dwargo_smith
+execute as TtlBotCaravan run ttl caravan deliver
+ttl caravan expect haul TtlBotCaravan no
+ttl econ expect TtlBotCaravan balance 149
+ttl market expect dwargo coffer 4866
+ttl market expect blumund prosperity 101
+ttl market expect dwargo prosperity 101
+# Clean up.
+ttl shop test TtlBotCaravan nokeeper
+ttl caravan test clear
+ttl caravan test haulreset TtlBotCaravan
+ttl rep set TtlBotCaravan blumund 0
+ttl rep set TtlBotCaravan orc_horde 0
+ttl rep set TtlBotCaravan outcast 0
+ttl market set blumund prosperity 100
+ttl market set dwargo prosperity 100
+ttl market set blumund coffer 0
+ttl market set dwargo coffer 0
+clear TtlBotCaravan
+ttl probe cleanup
+ttlbot remove TtlBotCaravan
+ttlbot remove TtlBotProbe

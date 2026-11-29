@@ -1,0 +1,170 @@
+{
+ "id": "broken_cable_platform",
+ "title": "Broken Cable Platform",
+ "status": "BUILT",
+ "note": "RELOCATED by the reviewer (24/11/2026): old plain-ground site (539,64,2571) with its 691-block trail, junction signs and extras REMOVED (undone); rebuilt on the north rim of a real ravine beside the falmuth_road.",
+ "anchor_xyz": [
+  -2061,
+  65,
+  -1134
+ ],
+ "rotation": "E",
+ "habitat_contract": "ridge_dry",
+ "entrance_xyz": [
+  -2037,
+  65,
+  -1122
+ ],
+ "jobs": [
+  "j20261124-015142-737",
+  "j20261124-015155-738"
+ ],
+ "trail_len": 14,
+ "junction_signs": [],
+ "lectern_book_xyz": [
+  -2039,
+  66,
+  -1121
+ ],
+ "rumor": "“The axle will take you to the far tower if you crank hard.”",
+ "rumor_speaker": "Pack handler warning against the long span",
+ "clue": "Frayed rope ends and missing coupling make cable unusable; service steps remain supported.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     563,
+     2583
+    ],
+    "top": 64,
+    "ground_out": 63,
+    "diff": -1
+   },
+   "exit": {
+    "pos": [
+     539,
+     2583
+    ],
+    "top": 64,
+    "ground_out": 65,
+    "diff": 1
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     563,
+     2583
+    ],
+    "top": 64,
+    "ground_out": 63,
+    "diff": -1
+   },
+   "exit": {
+    "pos": [
+     539,
+     2583
+    ],
+    "top": 64,
+    "ground_out": 65,
+    "diff": 1
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)",
+  "reviewer": "foundation filled to real ground (47 cells andesite), 110 high cells cut; entrance east on a 14-block trail to the falmuth_road; render checked"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-005212-503"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "hay_bale",
+   "job": "j20261124-005212-503"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-005212-503"
+  }
+ ],
+ "programs": "world/build/programs/_review/broken_cable_platform_ravine_site.json (model + foundation + cable) and programs/_paths/review_cable_link",
+ "after_render": "build/forge/region/blocks_-2064_60_-1136.png (world/build/forge/read_region-015202-1.png)",
+ "habitat_fit": {
+  "host": "north rim of a natural ravine (15 deep, 3-8 wide) next to the falmuth_road, minecraft:plains",
+  "road_dist_m": 5,
+  "compromises": [
+   "the ravine is narrow (3 wide) where the upper platform overlooks it; it widens to ~8 further east"
+  ]
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground",
+ "broken_cable": "two spruce posts on the upper platform and two on the far (south) rim at z -1104, chain stubs reaching over the cleft from both sides with hanging frayed ends; the middle of the span is missing (clue: frayed rope ends, missing coupling).",
+ "previous_placement": {
+  "anchor_xyz": [
+   539,
+   64,
+   2571
+  ],
+  "entrance_xyz": [
+   563,
+   64,
+   2583
+  ],
+  "jobs": [
+   "j20261124-005002-483",
+   "j20261124-005028-485",
+   "j20261124-005029-486",
+   "j20261124-005212-503"
+  ],
+  "trail_len": 691,
+  "junction_signs": [
+   [
+    482,
+    67,
+    2388
+   ],
+   [
+    482,
+    67,
+    2386
+   ],
+   [
+    482,
+    67,
+    2389
+   ]
+  ],
+  "lectern_book_xyz": [
+   561,
+   65,
+   2584
+  ],
+  "after_render": "build\\forge\\region\\heightmap_509_2541_599_2631.png",
+  "habitat_fit": {
+   "biome_raster": "minecraft:plains",
+   "ocean_dist_blocks_raster": 64,
+   "water_dist_blocks_raster": 124,
+   "road_dist_m": 398,
+   "compromises": [
+    "flat host minecraft:plains (no real rock/ridge/slope; building provides the rock)",
+    "no real gap/ravine host found: placed on plain ground, platform is decorative"
+   ]
+  },
+  "note": "old jobs undone in reverse order; shutters_watch extras (campfire/hay at 479,67,2409) re-applied as j20261124-015142-736 because the trail undo box overlapped them",
+  "removed_by_undo": [
+   "j20261124-015117-732",
+   "j20261124-015120-733",
+   "j20261124-015120-734",
+   "j20261124-015132-735"
+  ]
+ }
+}

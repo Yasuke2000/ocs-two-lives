@@ -252,6 +252,16 @@ PATH_ITEMS = {
         "...oppppyppppo..", "...opppyyypppo..", "...oppppyppppo..", "...oppppyppppo..",
         "...opWWWWWWppo..", "...oppppppppo...", "...opWWWWWrrro..", "..oPppppprRrPo..",
         "..ooooooorrroo..", "................", "................", "................"],
+    "command_baton": [
+        "................", "............oo..", "...........osSo.", "..........osssSo",
+        "..........oSssSo", "...........oSSo.", "..........oyYo..", ".........owWo...",
+        "........owWo....", ".......owWo.....", "......owWo......", ".....oyYo.......",
+        "....owWo........", "...owWo.........", "...oWo..........", "...oo..........."],
+    "trade_crate": [
+        "................", "................", "..oooooooooooo..", "..owwwwwwwwwwo..",
+        "..owWWWWWWWWwo..", "..owWyyyyyyWwo..", "..owWyRRRRyWwo..", "..owWyRrrRyWwo..",
+        "..owWyRRRRyWwo..", "..owWyyyyyyWwo..", "..owWWWWWWWWwo..", "..owwwwwwwwwwo..",
+        "..oooooooooooo..", "................", "................", "................"],
 }
 
 PATH_BLOCKS = {
@@ -295,6 +305,16 @@ PATH_BLOCKS = {
         "....oeeeEeeo....", "....oeEeeeeo....", "...oeeeeeEeeo...", "...oeeEeeeeeo...",
         "...oeeeeeEeeo...", "..owoeeEeeeowWo.", ".owWwoooooowWwo.", "owWwWwWwWwWwWwWo",
         "oWwWwWwWwWwWwWwo", ".oWwWwWwWwWwWwo.", "..oooooooooooo..", "................"],
+    "build_desk": [
+        "oooooooooooooooo", "opppppppppppppPo", "opWWWWWWWWWWWWPo", "opWyyyWWWWmmmWPo",
+        "opWWWWWWWWWWWWPo", "oooooooooooooooo", "owwwwwwwwwwwwwwo", "owWWWWWWWWWWWWwo",
+        "owWoooooooooWWwo", "owWoyyyyyyyoWWwo", "owWoooooooooWWwo", "owWWWWWWWWWWWWwo",
+        "owwwwwwwwwwwwwwo", "oWo..........oWo", "oWo..........oWo", "ooo..........ooo"],
+    "survey_stake": [
+        "................", "......oooooo....", "......oyyyYo....", "......oyRRYo....",
+        "......oyyyYo....", "......oooooo....", ".......owo......", ".......owo......",
+        ".......oWo......", ".......owo......", ".......owo......", ".......oWo......",
+        ".......owo......", ".......owo......", "......oWWWo.....", "......ooooo....."],
 }
 
 

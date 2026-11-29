@@ -1,0 +1,334 @@
+# The soak week (GD-Q1: ops/audit.js; world/build/GRAND_DESIGN.md §5.3 Wave 7, §5.4 tier 5, the wave gate). Ten bots on the
+# Wave 0 probe platform in two nations, a week of world_day runs with the week's play in between, then `ttl audit`: every
+# part must say ok (subordinates within their caps and without orphans or duplicates, ttl-tagged entities within their caps,
+# sinks at least 80% of faucets over the week, every stored ttl.* NBT string under the TtlStore chunk limit, no [ttl] error
+# and no failed NBT string write in the log since the mark).
+#   Nation A (TtlBotSkA1 owner, A2..A5) claims chunk 0,-188 and founds TtlBotSkTown (a village): a Granary (6 barrels, bread),
+#   a Farm (48 farmland, a hoe, a hired hand), a Warehouse (8 barrels) and a Library (12 bookshelves, a lectern, a chest).
+#   It signs an export contract with Dwargo (8 grain a week). Nation B (TtlBotSkB1 owner, B2..B4) claims chunk -1,-188.
+#   TtlBotProbe keeps the platform loaded (the tenth bot).
+#   Twelve subordinates: ten stowed records (A1 4, A2 2, B1 3, B2 1) and two real named goblins of A3 (awake entities, NoAI).
+#   The mark (`ttl audit mark`) is set after the setup, so the econ and errors parts count the week only.
+#   Day 1: expeditions (A1 patrol_bandits with three, B1 gather_herbs; the draws seeded to succeed, so the purses fill),
+#          A1 starts the study Watch fires.
+#   Day 2: a horn fight: B1's garrison against an orc band at the probe, every B member 200 blocks away (barriers over the sea
+#          at 0 149 -2800): the horn (5 s) runs out and the fight goes by the numbers; the study is finished (op hook).
+#   Day 3: a feast at TtlBotSkTown (meals from the Granary, 2 gold, loyalty +8); A2 answers a bread petition.
+#   Day 4: expeditions again (A1 gather_herbs, B2 gather_herbs).
+#   Day 7: the contract ships 8 grain to Dwargo.
+#   Then every soul claims its purse (the faucets land), the feast ends, `ttl audit`.
+# Everything the soak made is removed at the end (blocks, records, nations, subordinates, entities, timers, the mark).
+# Expect in the log: "[ttl] audit: audit subs: ok", "[ttl] audit: audit econ: ok · since the mark", "[ttl] contracts: #<n> of
+# <key> shipped 8 grain to dwargo".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotSkA1
+ttlbot spawn TtlBotSkA2
+ttlbot spawn TtlBotSkA3
+ttlbot spawn TtlBotSkA4
+ttlbot spawn TtlBotSkA5
+ttlbot spawn TtlBotSkB1
+ttlbot spawn TtlBotSkB2
+ttlbot spawn TtlBotSkB3
+ttlbot spawn TtlBotSkB4
+@sleep 5
+# Daytime for the week's few minutes: a phantom killed TtlBotSkA1 once at night, and the bot's grave (Tombstone) then blocked
+# `ttl probe setup` for every later test.
+time set 1000
+ttl probe setup
+@sleep 1
+ttl audit mark clear
+ttl settle study test TtlBotSkA1 wipe
+ttl settle test TtlBotSkA1 wipe
+ttl nation test TtlBotSkA1 drop
+ttl nation test TtlBotSkB1 drop
+ttl nation test TtlBotSkA1 leaveparty
+ttl nation test TtlBotSkA2 leaveparty
+ttl nation test TtlBotSkA3 leaveparty
+ttl nation test TtlBotSkA4 leaveparty
+ttl nation test TtlBotSkA5 leaveparty
+ttl nation test TtlBotSkB1 leaveparty
+ttl nation test TtlBotSkB2 leaveparty
+ttl nation test TtlBotSkB3 leaveparty
+ttl nation test TtlBotSkB4 leaveparty
+ttl nation test TtlBotSkA1 life2
+ttl nation test TtlBotSkA2 life2
+ttl nation test TtlBotSkA3 life2
+ttl nation test TtlBotSkA4 life2
+ttl nation test TtlBotSkA5 life2
+ttl nation test TtlBotSkB1 life2
+ttl nation test TtlBotSkB2 life2
+ttl nation test TtlBotSkB3 life2
+ttl nation test TtlBotSkB4 life2
+ttl sub test TtlBotSkA1 wipe
+ttl sub test TtlBotSkA2 wipe
+ttl sub test TtlBotSkA3 wipe
+ttl sub test TtlBotSkB1 wipe
+ttl sub test TtlBotSkB2 wipe
+ttl sub test TtlBotSkA1 fast on
+ttl naming test TtlBotSkA3 forget Soakreal
+ttl naming test TtlBotSkA3 forget Soakrealtwo
+kill @e[tag=ttl.test.soak]
+ttl exped test TtlBotSkA1 reset
+ttl exped test TtlBotSkB1 reset
+ttl exped test TtlBotSkB2 reset
+ttl battle test reset
+ttl battle hybrid test wipe
+ttl contract test TtlBotSkA1 atmarket off
+ttl away test TtlBotSkA1 reset
+ttl away test TtlBotSkA2 reset
+ttl away test TtlBotSkA3 reset
+ttl away test TtlBotSkA4 reset
+ttl away test TtlBotSkA5 reset
+ttl away test TtlBotSkB1 reset
+ttl away test TtlBotSkB2 reset
+ttl away test TtlBotSkB3 reset
+ttl away test TtlBotSkB4 reset
+ttl merit reset TtlBotSkA2
+ttl guild test TtlBotSkA2 points_0
+clear TtlBotSkA1
+clear TtlBotSkA2
+clear TtlBotSkB1
+clear TtlBotSkB2
+execute in minecraft:overworld run tp TtlBotSkA1 6 150 -2994
+execute in minecraft:overworld run tp TtlBotSkA2 5 150 -2994
+execute in minecraft:overworld run tp TtlBotSkA3 4 150 -2993
+execute in minecraft:overworld run tp TtlBotSkA4 3 150 -2993
+execute in minecraft:overworld run tp TtlBotSkA5 7 150 -2993
+execute in minecraft:overworld run tp TtlBotSkB1 -6 150 -2994
+execute in minecraft:overworld run tp TtlBotSkB2 -5 150 -2994
+execute in minecraft:overworld run tp TtlBotSkB3 -4 150 -2993
+execute in minecraft:overworld run tp TtlBotSkB4 -7 150 -2993
+execute as TtlBotSkA1 at TtlBotSkA1 run ftbchunks unclaim
+execute as TtlBotSkB1 at TtlBotSkB1 run ftbchunks unclaim
+# ---- Nation A and its settlement ----
+ttl as TtlBotSkA1 ftbteams party create TtlBotSkAParty
+ttl as TtlBotSkA1 ftbteams party invite TtlBotSkA2
+ttl as TtlBotSkA1 ftbteams party invite TtlBotSkA3
+ttl as TtlBotSkA1 ftbteams party invite TtlBotSkA4
+ttl as TtlBotSkA1 ftbteams party invite TtlBotSkA5
+ttl as TtlBotSkA2 ftbteams party join TtlBotSkA1
+ttl as TtlBotSkA3 ftbteams party join TtlBotSkA1
+ttl as TtlBotSkA4 ftbteams party join TtlBotSkA1
+ttl as TtlBotSkA5 ftbteams party join TtlBotSkA1
+ttl nation test TtlBotSkA1 boss1
+ttl econ give TtlBotSkA1 8000
+ttl nation expect TtlBotSkA1 try_found_TtlBotSkNationA ok
+execute as TtlBotSkA1 at TtlBotSkA1 run ftbchunks claim
+ttl nation expect TtlBotSkA1 claims 1
+ttl nation expect TtlBotSkA5 members 5
+execute as TtlBotSkA1 run ttl nation deposit gold 30
+ttl settle test TtlBotSkA1 desk
+ttl settle expect TtlBotSkA1 tryfound TtlBotSkTown ok
+ttl settle test TtlBotSkA1 infra 200
+ttl settle expect TtlBotSkA1 slots 4
+execute in minecraft:overworld run fill 2 150 -3008 7 150 -3008 minecraft:barrel
+execute in minecraft:overworld run fill 2 150 -3006 9 150 -3001 minecraft:farmland[moisture=7]
+execute in minecraft:overworld run fill 2 151 -3006 9 151 -3001 minecraft:wheat
+execute in minecraft:overworld run setblock 2 150 -3007 minecraft:chest
+execute in minecraft:overworld run fill 6 150 -2999 9 150 -2998 minecraft:barrel
+execute in minecraft:overworld run fill 2 150 -2996 4 151 -2995 minecraft:bookshelf
+execute in minecraft:overworld run setblock 5 150 -2996 minecraft:lectern
+execute in minecraft:overworld run setblock 5 150 -2995 minecraft:chest
+ttl settle expect TtlBotSkA1 tryregister granary 2 150 -3008 7 150 -3008 scanning
+@until 10 ttl settle expect TtlBotSkA1 building granary 1
+ttl settle expect TtlBotSkA1 tryregister farm 2 150 -3007 9 151 -3001 scanning
+@until 10 ttl settle expect TtlBotSkA1 building farm 1
+ttl settle expect TtlBotSkA1 tryregister warehouse 6 150 -2999 9 150 -2998 scanning
+@until 10 ttl settle expect TtlBotSkA1 building warehouse 1
+ttl settle expect TtlBotSkA1 tryregister library 2 150 -2996 5 151 -2995 scanning
+@until 10 ttl settle expect TtlBotSkA1 building library 1
+execute in minecraft:overworld run item replace block 2 150 -3008 container.0 with minecraft:bread 64
+execute in minecraft:overworld run item replace block 3 150 -3008 container.0 with minecraft:bread 64
+execute in minecraft:overworld run item replace block 2 150 -3007 container.0 with minecraft:iron_hoe
+execute in minecraft:overworld run item replace block 5 150 -2995 container.0 with minecraft:coal 16
+execute in minecraft:overworld run item replace block 5 150 -2995 container.1 with minecraft:torch 16
+ttl settle worker expect TtlBotSkA1 try hire 2 ok
+ttl contract test TtlBotSkA1 reset
+ttl contract test TtlBotSkA1 atmarket on
+ttl market set dwargo coffer 5000
+ttl contract expect TtlBotSkA1 trysign dwargo grain 8 ok
+ttl contract test TtlBotSkA1 atmarket off
+# ---- Nation B ----
+ttl as TtlBotSkB1 ftbteams party create TtlBotSkBParty
+ttl as TtlBotSkB1 ftbteams party invite TtlBotSkB2
+ttl as TtlBotSkB1 ftbteams party invite TtlBotSkB3
+ttl as TtlBotSkB1 ftbteams party invite TtlBotSkB4
+ttl as TtlBotSkB2 ftbteams party join TtlBotSkB1
+ttl as TtlBotSkB3 ftbteams party join TtlBotSkB1
+ttl as TtlBotSkB4 ftbteams party join TtlBotSkB1
+ttl nation test TtlBotSkB1 boss1
+ttl econ give TtlBotSkB1 8000
+ttl nation expect TtlBotSkB1 try_found_TtlBotSkNationB ok
+execute as TtlBotSkB1 at TtlBotSkB1 run ftbchunks claim
+ttl nation expect TtlBotSkB1 claims 1
+ttl nation expect TtlBotSkB4 members 4
+# ---- Twelve subordinates ----
+ttl sub test TtlBotSkA1 fake Soakaone tensura:goblin 20 10 11 1750 3 60 infantry
+ttl sub test TtlBotSkA1 fake Soakatwo tensura:goblin 20 10 11 1750 3 60 infantry
+ttl sub test TtlBotSkA1 fake Soakathree tensura:goblin 20 10 11 1750 3 60 infantry
+ttl sub test TtlBotSkA1 fake Soakafour tensura:goblin 20 10 11 1750 3 60 infantry
+ttl sub test TtlBotSkA2 fake Soakafive tensura:goblin 20 3 2 1200 2 60 infantry
+ttl sub test TtlBotSkA2 fake Soakasix tensura:goblin 20 3 2 1200 2 60 infantry
+ttl sub test TtlBotSkB1 fake Soakbone tensura:goblin 20 3 6 1750 3 60 infantry
+ttl sub test TtlBotSkB1 fake Soakbtwo tensura:goblin 20 3 6 1750 3 60 infantry
+ttl sub test TtlBotSkB1 fake Soakbthree tensura:goblin 20 3 6 1750 3 60 infantry
+ttl sub test TtlBotSkB2 fake Soakbfour tensura:goblin 20 10 11 1750 3 60 infantry
+execute in minecraft:overworld run summon tensura:goblin 3 150 -2991 {Tags:["ttl.test.soak","ttl.test.soak1"],PersistenceRequired:1b,NoAI:1b}
+execute in minecraft:overworld run summon tensura:goblin 5 150 -2991 {Tags:["ttl.test.soak","ttl.test.soak2"],PersistenceRequired:1b,NoAI:1b}
+@sleep 1
+tensura edit owner @e[tag=ttl.test.soak1,limit=1] permanent set TtlBotSkA3
+tensura edit owner @e[tag=ttl.test.soak1,limit=1] name set Soakreal
+tensura edit owner @e[tag=ttl.test.soak2,limit=1] permanent set TtlBotSkA3
+tensura edit owner @e[tag=ttl.test.soak2,limit=1] name set Soakrealtwo
+@until 30 ttl sub expect TtlBotSkA3 count 2
+ttl sub expect TtlBotSkA3 awake 2
+ttl sub expect TtlBotSkA1 count 4
+ttl sub expect TtlBotSkB1 count 3
+# ---- The week's money and markets ----
+ttl market set blumund prosperity 100
+ttl market set blumund coffer 5000
+ttl market set englassia coffer 5000
+ttl econ give TtlBotSkA1 500
+ttl econ give TtlBotSkA2 200
+ttl econ give TtlBotSkB1 500
+ttl econ give TtlBotSkB2 200
+ttl audit mark
+# ---- Day 1: expeditions, a study ----
+execute as TtlBotSkA1 run ttl exped send patrol_bandits first,@2,@3
+ttl exped expect TtlBotSkA1 open 1
+execute as TtlBotSkB1 run ttl exped send gather_herbs first
+ttl exped expect TtlBotSkB1 open 1
+ttl battle test seed 0.01 0.5
+ttl day timer finish exped.TtlBotSkA1.patrol_bandits
+ttl battle test seed 0.1
+ttl day timer finish exped.TtlBotSkB1.gather_herbs
+ttl exped expect TtlBotSkA1 open 0
+ttl exped expect TtlBotSkB1 open 0
+ttl settle study expect TtlBotSkA1 trystart watch_fires ok
+ttl events fire world_day
+# ---- Day 2: the horn, nobody comes; the study ends ----
+execute in minecraft:overworld run forceload add 0 -2800
+execute in minecraft:overworld run fill -2 149 -2802 2 149 -2798 minecraft:barrier
+execute in minecraft:overworld run tp TtlBotSkB1 0.5 150 -2799.5
+execute in minecraft:overworld run tp TtlBotSkB2 1.5 150 -2799.5
+execute in minecraft:overworld run tp TtlBotSkB3 -0.5 150 -2799.5
+execute in minecraft:overworld run tp TtlBotSkB4 0.5 150 -2800.5
+ttl battle test seed 0.3 0.5
+ttl battle hybrid start TtlBotSkB1 orc_band 0 150 -3005 ground 1.2 horn 5 place the_probe
+ttl battle hybrid expect last mode horn
+ttl battle hybrid expect open TtlBotSkB1 1
+@until 20 ttl battle hybrid expect last mode auto
+ttl battle hybrid expect open TtlBotSkB1 0
+execute in minecraft:overworld run tp TtlBotSkB1 -6 150 -2994
+execute in minecraft:overworld run tp TtlBotSkB2 -5 150 -2994
+execute in minecraft:overworld run tp TtlBotSkB3 -4 150 -2993
+execute in minecraft:overworld run tp TtlBotSkB4 -7 150 -2993
+ttl settle study finish TtlBotSkA1
+ttl settle study expect TtlBotSkA1 done watch_fires yes
+ttl events fire world_day
+# ---- Day 3: a feast, a petition ----
+ttl feast test TtlBotSkA1 pot off
+ttl feast expect TtlBotSkA1 tryhold feast ok
+ttl feast expect TtlBotSkA1 open yes
+ttl sub expect TtlBotSkA1 loy @4 68
+ttl settle petition test TtlBotSkA1 clear
+ttl settle petition test TtlBotSkA1 post bread
+ttl settle petition expect TtlBotSkA2 trytake 1 ok
+give TtlBotSkA2 minecraft:bread 8
+execute as TtlBotSkA2 run ttl settle petition turnin
+ttl settle petition expect TtlBotSkA1 open 0
+ttl guild expect TtlBotSkA2 points 3
+ttl events fire world_day
+# ---- Day 4: expeditions again ----
+execute as TtlBotSkA1 run ttl exped send gather_herbs @4
+execute as TtlBotSkB2 run ttl exped send gather_herbs first
+ttl battle test seed 0.1
+ttl day timer finish exped.TtlBotSkA1.gather_herbs
+ttl battle test seed 0.1
+ttl day timer finish exped.TtlBotSkB2.gather_herbs
+ttl exped expect TtlBotSkA1 open 0
+ttl exped expect TtlBotSkB2 open 0
+ttl events fire world_day
+# ---- Days 5 to 7; the contract ships on the seventh ----
+ttl events fire world_day
+ttl events fire world_day
+ttl market set dwargo coffer 5000
+ttl events fire world_day
+ttl contract expect TtlBotSkA1 shipped 1
+ttl settle worker expect TtlBotSkA1 fed 1
+# ---- The purses, the feast's end, the audit ----
+execute as TtlBotSkA1 run ttl report claim
+execute as TtlBotSkA2 run ttl report claim
+execute as TtlBotSkB1 run ttl report claim
+execute as TtlBotSkB2 run ttl report claim
+ttl feast test TtlBotSkA1 end
+ttl sub expect TtlBotSkA3 awake 2
+ttl audit
+# ---- Clean up ----
+ttl audit mark clear
+ttl feast test TtlBotSkA1 pot clear
+ttl contract test TtlBotSkA1 reset
+ttl settle petition test TtlBotSkA1 clear
+ttl settle study test TtlBotSkA1 wipe
+ttl sub test TtlBotSkA1 fast off
+ttl sub test TtlBotSkA1 wipe
+ttl sub test TtlBotSkA2 wipe
+ttl sub test TtlBotSkA3 wipe
+ttl sub test TtlBotSkB1 wipe
+ttl sub test TtlBotSkB2 wipe
+kill @e[tag=ttl.test.soak]
+ttl naming test TtlBotSkA3 forget Soakreal
+ttl naming test TtlBotSkA3 forget Soakrealtwo
+ttl exped test TtlBotSkA1 reset
+ttl exped test TtlBotSkB1 reset
+ttl exped test TtlBotSkB2 reset
+ttl battle hybrid test wipe
+ttl battle test reset
+ttl mandate test TtlBotSkA1 reset
+ttl market set englassia coffer 0
+execute in minecraft:overworld run fill 2 150 -3008 9 151 -2995 minecraft:air
+execute in minecraft:overworld run fill -2 149 -2802 2 149 -2798 minecraft:air
+execute in minecraft:overworld run forceload remove 0 -2800
+kill @e[type=minecraft:item,x=-11,y=148,z=-3011,dx=22,dy=8,dz=22]
+ttl settle test TtlBotSkA1 wipe
+execute in minecraft:overworld run tp TtlBotSkA1 6 150 -2994
+execute in minecraft:overworld run tp TtlBotSkB1 -6 150 -2994
+execute as TtlBotSkA1 at TtlBotSkA1 run ftbchunks unclaim
+execute as TtlBotSkB1 at TtlBotSkB1 run ftbchunks unclaim
+ttl nation test TtlBotSkA1 drop
+ttl nation test TtlBotSkB1 drop
+ttl nation test TtlBotSkA2 leaveparty
+ttl nation test TtlBotSkA3 leaveparty
+ttl nation test TtlBotSkA4 leaveparty
+ttl nation test TtlBotSkA5 leaveparty
+ttl nation test TtlBotSkA1 leaveparty
+ttl nation test TtlBotSkB2 leaveparty
+ttl nation test TtlBotSkB3 leaveparty
+ttl nation test TtlBotSkB4 leaveparty
+ttl nation test TtlBotSkB1 leaveparty
+ttl merit reset TtlBotSkA2
+ttl guild test TtlBotSkA2 points_0
+ttl away test TtlBotSkA1 reset
+ttl away test TtlBotSkA2 reset
+ttl away test TtlBotSkA3 reset
+ttl away test TtlBotSkA4 reset
+ttl away test TtlBotSkA5 reset
+ttl away test TtlBotSkB1 reset
+ttl away test TtlBotSkB2 reset
+ttl away test TtlBotSkB3 reset
+ttl away test TtlBotSkB4 reset
+clear TtlBotSkA1
+clear TtlBotSkA2
+clear TtlBotSkB1
+clear TtlBotSkB2
+ttl probe cleanup
+ttlbot remove TtlBotSkA1
+ttlbot remove TtlBotSkA2
+ttlbot remove TtlBotSkA3
+ttlbot remove TtlBotSkA4
+ttlbot remove TtlBotSkA5
+ttlbot remove TtlBotSkB1
+ttlbot remove TtlBotSkB2
+ttlbot remove TtlBotSkB3
+ttlbot remove TtlBotSkB4
+ttlbot remove TtlBotProbe

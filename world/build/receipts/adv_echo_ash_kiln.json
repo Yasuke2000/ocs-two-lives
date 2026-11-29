@@ -1,0 +1,117 @@
+{
+ "id": "echo_ash_kiln",
+ "title": "Echo Ash Kiln",
+ "status": "BUILT",
+ "note": "host biome tensura:barren_land road 125m; trail 158 blocks",
+ "anchor_xyz": [
+  1075,
+  71,
+  1179
+ ],
+ "rotation": "E",
+ "habitat_contract": "warm_dry",
+ "entrance_xyz": [
+  1097,
+  71,
+  1190
+ ],
+ "jobs": [
+  "j20261124-002735-81",
+  "j20261124-002740-83",
+  "j20261124-002741-84",
+  "j20261124-003615-273"
+ ],
+ "trail_len": 158,
+ "junction_signs": [
+  [
+   1175,
+   104,
+   1111
+  ]
+ ],
+ "lectern_book_xyz": [
+  1095,
+  72,
+  1191
+ ],
+ "rumor": "“Someone answers through the former chimney after dusk.”",
+ "rumor_speaker": "Mason who calls the ash vent a voice",
+ "clue": "Grooved draw vent sends an ordinary echo through cooled kiln.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     1097,
+     1190
+    ],
+    "top": 71,
+    "ground_out": 71,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     1075,
+     1190
+    ],
+    "top": 71,
+    "ground_out": 71,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     1097,
+     1190
+    ],
+    "top": 71,
+    "ground_out": 71,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     1075,
+     1190
+    ],
+    "top": 71,
+    "ground_out": 71,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-003615-273"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "hay_bale",
+   "job": "j20261124-003615-273"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-003615-273"
+  }
+ ],
+ "programs": "world/build/programs/adventures/echo_ash_kiln_*.json",
+ "after_render": "build\\forge\\region\\heightmap_1045_1149_1135_1239.png",
+ "habitat_fit": {
+  "biome_raster": "tensura:barren_land",
+  "ocean_dist_blocks_raster": 124,
+  "water_dist_blocks_raster": 124,
+  "road_dist_m": 125,
+  "compromises": []
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

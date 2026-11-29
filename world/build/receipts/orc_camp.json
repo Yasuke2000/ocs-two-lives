@@ -1,0 +1,44 @@
+{
+ "id": "orc_camp",
+ "title": "Orc scouts' bivouac - neutral approach",
+ "status": "BUILT",
+ "anchor": [
+  1750,
+  69,
+  550
+ ],
+ "boxes": [
+  {
+   "from": [
+    1728,
+    66,
+    534
+   ],
+   "to": [
+    1771,
+    75,
+    566
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-010500-609"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no10",
+   "what": "timeframe: just after the Kijin naming"
+  },
+  {
+   "url": "C:/ttl/tensura-structures/data/tensura/structure/orc_village/",
+   "what": "Tensura mod structures (C:/ttl/tensura-structures, referenced by path; jigsaws replaced)"
+  }
+ ],
+ "literal": "By E10 the orc army is moving toward Siss; no camp site is documented.",
+ "interpretation": "Recently abandoned small bivouac by the trail: 3 mod orc tents, log pile, two cold fire rings, trampled ground, 4 crude warning stakes. No orc army, no Orc Lord, no battlefield, no spawns.",
+ "checks": {
+  "walkable": "on the siss_cavern_and_orc / milim_river trail"
+ },
+ "ref_images": [],
+ "after_render": "refs/orc_camp_after_top.png"
+}

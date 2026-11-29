@@ -205,7 +205,7 @@ ServerEvents.commandRegistry(event => {
     var server = ctx.source.getServer()
     var cfg = TtlArrival.config()
     if (!cfg) {
-      say(ctx, `Arrival: none configured, Tempest's green (${String(server.persistentData.getString('ttl.tempest.arrival')) || 'not placed'})`)
+      say(ctx, `Arrival: none configured, Tempest's green (${(typeof TtlOwnSpots !== 'undefined' ? TtlOwnSpots.arrivalText(server) : String(server.persistentData.getString('ttl.tempest.arrival'))) || 'not placed'})`)
       return 1
     }
     var pos = TtlArrival.stored(server)

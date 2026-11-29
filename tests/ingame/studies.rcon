@@ -1,0 +1,238 @@
+# Studies, petitions, regional food, coach rides (CL5: settle/studies.js; +lines settle/settle.js (happiness parts variety and
+# petition, desk buttons), settle/workers.js (regional output, the Granary's food kinds), settle/defence.js (the raid warning),
+# settle/site.js (the template gate); design/data/settle.toml [studies] [[study]] [petitions] [[petition]] [food] [coach], the
+# Library building, templates library_tempest and house_tempest_3). A real nation on the Wave 0 probe platform (as
+# workers.rcon): TtlBotStdA (owner) and TtlBotStdB, chunk 0,-188 claimed, a settlement at infra 200 (a village) with a Library
+# (12 bookshelves, a lectern and a chest at 2..9 150 -3006), a Granary (6 barrels at 2..7 150 -3008) and a Woodcutter's lodge
+# (logs and a chest at 2..4 150 -2999).
+#   Studies: no Library -> refused; the member -> notowner; Storeyed halls needs a town (tier); Quarrying needs Dwarven
+#   stonework (requires); no stone bricks -> items. The house_dwarven template is closed (study). Stonework starts: 3 gold from
+#   the treasury (2500 -> 2200), the books and bricks leave the Library chest, one study at a time (busy); `ttl settle study
+#   finish` (op) -> done, house_dwarven open. Level 3 (house_tempest_3) needs Storeyed halls. Crop rotation starts and is
+#   cancelled. Forestry makes the woodcutter x1.1: a hired hand makes 8 logs, then 8 (0.8 carried), then 9. Watch fires +
+#   Signal horns: raid warning 90 s.
+#   Food: the platform is open sea (no region): the farmer yields 8 wheat; set to Jura: 5 wheat + 4 sweet berries; Dwargon: 8
+#   potatoes. Four foods in the Granary at the workers' run -> kinds 4, variety +6.
+#   Petitions: a firewood petition taken by B (A cannot take it too), handed in at the desk: happiness +3, merit +5, guild
+#   points +3; a zombie cull (6 zombies killed by B) -> +4, +5, +5; the petition happiness part 7.
+#   Coach rides: a second settlement (a fixture record on the platform, a village). No road -> refused (road); a hamlet ->
+#   refused (tier); a test road between the two Town Halls -> linked, fare 5 silver + 5 bronze per 100 blocks = 55 bronze;
+#   the ride: the purse -55, the rider set down at the other Town Hall; walking away cancels a ride (no fare); Coaching inns
+#   -> x0.75 (41).
+# Every block, record, petition, timer and entity is removed at the end.
+# Expect in the log: "[ttl] studies: TtlBotStdNation began masonry at TtlBotStdTown (300 bronze, 2 item kinds, 1 days, by
+# TtlBotStdA)", "[ttl] studies: TtlBotStdNation finished masonry (ops)", "[ttl] studies: TtlBotStdB answered petition #1
+# (firewood) of TtlBotStdTown: happiness +3, merit +5, guild points +3", "[ttl] studies: TtlBotStdA rode the coach
+# TtlBotStdTown -> TtlBotStdFar (55 bronze)".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotStdA
+ttlbot spawn TtlBotStdB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl settle study test TtlBotStdA wipe
+ttl settle coach test TtlBotStdA wipe
+ttl settle test TtlBotStdA wipe
+ttl nation test TtlBotStdA drop
+ttl nation test TtlBotStdB leaveparty
+ttl nation test TtlBotStdA leaveparty
+ttl nation test TtlBotStdA life2
+ttl nation test TtlBotStdB life2
+ttl sub test TtlBotStdA wipe
+ttl away test TtlBotStdA reset
+ttl away test TtlBotStdB reset
+ttl merit reset TtlBotStdB
+ttl guild test TtlBotStdB points_0
+clear TtlBotStdA
+clear TtlBotStdB
+execute in minecraft:overworld run tp TtlBotStdA 6 150 -2994
+execute in minecraft:overworld run tp TtlBotStdB 5 150 -2994
+execute as TtlBotStdA at TtlBotStdA run ftbchunks unclaim
+ttl as TtlBotStdA ftbteams party create TtlBotStdParty
+ttl as TtlBotStdA ftbteams party invite TtlBotStdB
+ttl as TtlBotStdB ftbteams party join TtlBotStdA
+ttl nation test TtlBotStdA boss1
+ttl econ give TtlBotStdA 8000
+ttl nation expect TtlBotStdA try_found_TtlBotStdNation ok
+execute as TtlBotStdA at TtlBotStdA run ftbchunks claim
+ttl nation expect TtlBotStdA claims 1
+ttl settle test TtlBotStdA desk
+execute as TtlBotStdA run ttl nation deposit gold 30
+ttl settle expect TtlBotStdA tryfound TtlBotStdTown ok
+ttl settle test TtlBotStdA infra 200
+ttl settle expect TtlBotStdA tier village
+ttl nation expect TtlBotStdA treasury 2500
+# ---- Studies ----
+ttl settle study expect TtlBotStdA trystart masonry library
+execute in minecraft:overworld run fill 2 150 -3006 7 151 -3006 minecraft:bookshelf
+execute in minecraft:overworld run setblock 8 150 -3006 minecraft:lectern
+execute in minecraft:overworld run setblock 9 150 -3006 minecraft:chest
+ttl settle expect TtlBotStdA tryregister library 2 150 -3006 9 151 -3006 scanning
+@until 10 ttl settle expect TtlBotStdA building library 1
+ttl settle study expect TtlBotStdB trystart masonry notowner
+ttl settle study expect TtlBotStdA trystart storeys tier
+ttl settle study expect TtlBotStdA trystart quarrying requires
+ttl settle study expect TtlBotStdA trystart masonry items
+ttl settle study expect TtlBotStdA template house_dwarven study
+ttl settle site expect TtlBotStdA trystart house_dwarven 1 150 -3004 study
+execute in minecraft:overworld run item replace block 9 150 -3006 container.0 with minecraft:stone_bricks 32
+execute in minecraft:overworld run item replace block 9 150 -3006 container.1 with minecraft:book 3
+ttl settle study expect TtlBotStdA trystart masonry ok
+ttl nation expect TtlBotStdA treasury 2200
+ttl settle worker expect TtlBotStdA chest 1 minecraft:stone_bricks 0
+ttl settle worker expect TtlBotStdA chest 1 minecraft:book 1
+ttl settle study expect TtlBotStdA open 1
+ttl settle study expect TtlBotStdA done masonry no
+ttl settle study expect TtlBotStdA trystart masonry open
+ttl settle study expect TtlBotStdA trystart forestry busy
+execute as TtlBotStdA run ttl settle study
+ttl settle study finish TtlBotStdA
+ttl settle study expect TtlBotStdA done masonry yes
+ttl settle study expect TtlBotStdA open 0
+ttl settle study expect TtlBotStdA template house_dwarven ok
+ttl settle study expect TtlBotStdA trystart masonry done
+# Level 3 needs Storeyed halls (granted by the test hook, then taken back).
+ttl settle study expect TtlBotStdA template house_tempest_3 study
+ttl settle study test TtlBotStdA done storeys
+ttl settle study expect TtlBotStdA template house_tempest_3 ok
+ttl settle study test TtlBotStdA undo storeys
+# A study given up refunds nothing.
+execute in minecraft:overworld run item replace block 9 150 -3006 container.2 with minecraft:wheat_seeds 32
+ttl settle study expect TtlBotStdA trystart crop_rotation ok
+ttl settle study expect TtlBotStdA open 1
+execute as TtlBotStdA run ttl settle study cancel crop_rotation
+ttl settle study expect TtlBotStdA open 0
+ttl settle study expect TtlBotStdA done crop_rotation no
+ttl nation expect TtlBotStdA treasury 2000
+# Forestry: the timber family x1.1, seen in a real worker's day.
+ttl settle study expect TtlBotStdA mult woodcutter 1
+execute in minecraft:overworld run fill 2 150 -3008 7 150 -3008 minecraft:barrel
+ttl settle expect TtlBotStdA tryregister granary 2 150 -3008 7 150 -3008 scanning
+@until 10 ttl settle expect TtlBotStdA building granary 1
+execute in minecraft:overworld run fill 2 150 -2999 4 150 -2997 minecraft:oak_log
+execute in minecraft:overworld run setblock 2 151 -2999 minecraft:chest
+ttl settle expect TtlBotStdA tryregister woodcutter_lodge 2 150 -2999 4 151 -2997 scanning
+@until 10 ttl settle expect TtlBotStdA building woodcutter_lodge 1
+execute in minecraft:overworld run item replace block 2 150 -3008 container.0 with minecraft:bread 16
+execute in minecraft:overworld run item replace block 2 151 -2999 container.1 with minecraft:iron_axe
+ttl settle worker expect TtlBotStdA try hire 3 ok
+ttl events fire world_day
+ttl settle worker expect TtlBotStdA last 3 8
+ttl settle study test TtlBotStdA done forestry
+ttl settle study expect TtlBotStdA mult woodcutter 1.1
+ttl settle study expect TtlBotStdA mult sawyer 1.1
+ttl settle study expect TtlBotStdA mult farmer 1
+ttl events fire world_day
+ttl settle worker expect TtlBotStdA last 3 8
+ttl events fire world_day
+ttl settle worker expect TtlBotStdA last 3 9
+# Raid warning: Watch fires + Signal horns.
+ttl settle study expect TtlBotStdA warning 0
+ttl settle study test TtlBotStdA done watch_fires
+ttl settle study test TtlBotStdA done signal_horns
+ttl settle study expect TtlBotStdA warning 90
+# ---- Regional food and diversity ----
+ttl settle food expect TtlBotStdA region none
+ttl settle food expect TtlBotStdA output farmer minecraft:wheat 8
+ttl settle food test TtlBotStdA region J
+ttl settle food expect TtlBotStdA output farmer minecraft:wheat 5
+ttl settle food expect TtlBotStdA output farmer minecraft:sweet_berries 4
+ttl settle food test TtlBotStdA region D
+ttl settle food expect TtlBotStdA output farmer minecraft:potato 8
+ttl settle food expect TtlBotStdA output farmer minecraft:wheat 0
+ttl settle food test TtlBotStdA region none
+ttl settle food expect TtlBotStdA kinds 1
+ttl settle food expect TtlBotStdA variety 0
+execute in minecraft:overworld run item replace block 3 150 -3008 container.0 with minecraft:baked_potato 4
+execute in minecraft:overworld run item replace block 4 150 -3008 container.0 with minecraft:carrot 4
+execute in minecraft:overworld run item replace block 5 150 -3008 container.0 with minecraft:sweet_berries 4
+ttl events fire world_day
+ttl settle food expect TtlBotStdA kinds 4
+ttl settle food expect TtlBotStdA variety 6
+# ---- Petitions ----
+ttl settle petition test TtlBotStdA clear
+ttl settle petition test TtlBotStdA post firewood
+ttl settle petition expect TtlBotStdA open 1
+execute as TtlBotStdB run ttl settle petition
+ttl settle petition expect TtlBotStdB trytake 1 ok
+ttl settle petition expect TtlBotStdA taken 1 yes
+ttl settle petition expect TtlBotStdA trytake 1 taken
+ttl settle petition expect TtlBotStdA trytake 7 petition
+give TtlBotStdB minecraft:oak_log 16
+execute as TtlBotStdB run ttl settle petition turnin
+ttl settle petition expect TtlBotStdA open 0
+ttl settle petition expect TtlBotStdA happiness 3
+ttl merit expect TtlBotStdB total 5
+ttl guild expect TtlBotStdB points 3
+ttl settle petition test TtlBotStdA post zombies
+ttl settle petition expect TtlBotStdB trytake 2 ok
+execute at TtlBotStdB run summon minecraft:zombie ~3 ~ ~ {NoAI:1b}
+execute at TtlBotStdB run summon minecraft:zombie ~3 ~ ~1 {NoAI:1b}
+execute at TtlBotStdB run summon minecraft:zombie ~3 ~ ~2 {NoAI:1b}
+execute at TtlBotStdB run summon minecraft:zombie ~4 ~ ~ {NoAI:1b}
+execute at TtlBotStdB run summon minecraft:zombie ~4 ~ ~1 {NoAI:1b}
+execute at TtlBotStdB run summon minecraft:zombie ~4 ~ ~2 {NoAI:1b}
+@sleep 1
+execute as @e[type=minecraft:zombie,x=-11,y=148,z=-3011,dx=22,dy=8,dz=22] run damage @s 1000 minecraft:player_attack by TtlBotStdB
+@until 15 ttl settle petition expect TtlBotStdA open 0
+ttl settle petition expect TtlBotStdA happiness 7
+ttl merit expect TtlBotStdB total 10
+ttl guild expect TtlBotStdB points 8
+# ---- Coach rides ----
+ttl settle coach test TtlBotStdA fixture TtlBotStdFar -8 150 -2996 200
+ttl settle coach test TtlBotStdA fixture TtlBotStdHut 9 150 -2998 0
+ttl settle coach expect TtlBotStdA link TtlBotStdFar no
+ttl settle coach expect TtlBotStdA trycoach TtlBotStdFar road
+ttl settle coach expect TtlBotStdA trycoach TtlBotStdNowhere where
+ttl settle coach expect TtlBotStdA trycoach TtlBotStdHut tier
+ttl settle coach test TtlBotStdA road 6 -2994 -8 -2996
+ttl settle coach expect TtlBotStdA link TtlBotStdFar yes
+ttl settle coach expect TtlBotStdA fare TtlBotStdFar 55
+execute as TtlBotStdA run ttl settle coach
+clear TtlBotStdA
+ttl econ give TtlBotStdA 20
+ttl settle coach expect TtlBotStdA trycoach TtlBotStdFar funds
+clear TtlBotStdA
+ttl econ give TtlBotStdA 100
+ttl settle coach expect TtlBotStdA trycoach TtlBotStdFar ok
+ttl settle coach expect TtlBotStdA riding yes
+ttl settle coach test TtlBotStdA now
+ttl settle coach expect TtlBotStdA riding no
+ttl econ expect TtlBotStdA balance 45
+execute if entity @a[name=TtlBotStdA,x=-10,y=147,z=-2998,dx=5,dy=8,dz=8]
+execute in minecraft:overworld run tp TtlBotStdA 6 150 -2994
+ttl econ give TtlBotStdA 100
+ttl settle coach expect TtlBotStdA trycoach TtlBotStdFar ok
+execute in minecraft:overworld run tp TtlBotStdA -2 150 -2994
+ttl settle coach test TtlBotStdA now
+ttl settle coach expect TtlBotStdA riding no
+ttl econ expect TtlBotStdA balance 145
+execute in minecraft:overworld run tp TtlBotStdA 6 150 -2994
+ttl settle study test TtlBotStdA done coaching_inns
+ttl settle study expect TtlBotStdA coach 0.75
+ttl settle coach expect TtlBotStdA fare TtlBotStdFar 41
+execute as TtlBotStdA run ttl settle
+# ---- Clean up ----
+ttl settle coach test TtlBotStdA wipe
+ttl settle petition test TtlBotStdA clear
+ttl settle study test TtlBotStdA wipe
+execute in minecraft:overworld run fill 2 150 -3008 9 151 -2997 minecraft:air
+kill @e[type=minecraft:zombie,x=-11,y=148,z=-3011,dx=22,dy=8,dz=22]
+kill @e[type=minecraft:item,x=-11,y=148,z=-3011,dx=22,dy=8,dz=22]
+kill @e[type=minecraft:experience_orb,x=-11,y=148,z=-3011,dx=22,dy=8,dz=22]
+ttl settle test TtlBotStdA wipe
+execute in minecraft:overworld run tp TtlBotStdA 6 150 -2994
+execute as TtlBotStdA at TtlBotStdA run ftbchunks unclaim
+ttl nation test TtlBotStdA drop
+ttl nation test TtlBotStdB leaveparty
+ttl nation test TtlBotStdA leaveparty
+ttl merit reset TtlBotStdB
+ttl guild test TtlBotStdB points_0
+ttl away test TtlBotStdA reset
+ttl away test TtlBotStdB reset
+clear TtlBotStdA
+clear TtlBotStdB
+ttl probe cleanup
+ttlbot remove TtlBotStdA
+ttlbot remove TtlBotStdB
+ttlbot remove TtlBotProbe

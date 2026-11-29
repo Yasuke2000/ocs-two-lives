@@ -1,6 +1,7 @@
 // Minimal stand-ins for the pinned sdlink/JDA calls. Drain callbacks separately, like REST replies.
 const assert = require('node:assert/strict')
 const vm = require('node:vm')
+const { loadStore } = require('./store_mock')
 const fs = require('node:fs')
 const path = require('node:path')
 const pending = []
@@ -12,7 +13,8 @@ const action = fn => ({queue: (ok, fail) => pending.push(() => {
 })})
 const drain = () => { while (pending.length) pending.shift()() }
 const store = {}
-const server = {execute: f => f(), persistentData: {getString: k => store[k] || '', putString: (k, v) => { store[k] = v }}}
+const server = {execute: f => f(), persistentData: {contains: k => k in store, getTagType: k => k in store ? 8 : 0,
+  getString: k => store[k] || '', putString: (k, v) => { store[k] = v }}}
 const guildRoles = new Map()
 let serial = 40
 function role(id, name, permissions = 0, color = 0) {
@@ -55,6 +57,7 @@ const ctx = vm.createContext({TtlData: data, ServerEvents: {loaded() {}, command
       return list(Object.entries(links).map(([uuid, id]) => ({getUuid: () => uuid, getInGameName: () => uuid, getDiscordID: () => id})))
     }}}})}, Java: {loadClass: () => ({randomUUID: () => 'temporary-' + serial, 'fromId(java.lang.String)': id => id})}})
 const file = path.join(__dirname, '../pack/kubejs/server_scripts/ttl/discord/roles.js')
+loadStore(ctx)
 vm.runInContext(fs.readFileSync(file, 'utf8'), ctx)
 const roles = vm.runInContext('TtlDiscordRoles', ctx)
 const update = () => { store.records = JSON.stringify(records); roles.syncNations(server) }

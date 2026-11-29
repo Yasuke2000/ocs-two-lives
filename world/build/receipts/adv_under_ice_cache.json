@@ -1,0 +1,127 @@
+{
+ "id": "under_ice_cache",
+ "title": "Under-Ice Cache",
+ "status": "BUILT",
+ "note": "host biome minecraft:snowy_plains road 461m; trail 248 blocks",
+ "anchor_xyz": [
+  -2003,
+  63,
+  -3309
+ ],
+ "rotation": "E",
+ "habitat_contract": "cold_dry",
+ "entrance_xyz": [
+  -1983,
+  63,
+  -3298
+ ],
+ "jobs": [
+  "j20261124-003459-254",
+  "j20261124-003526-258",
+  "j20261124-003527-259",
+  "j20261124-003707-304"
+ ],
+ "trail_len": 248,
+ "junction_signs": [
+  [
+   -1937,
+   67,
+   -3487
+  ],
+  [
+   -1939,
+   67,
+   -3487
+  ],
+  [
+   -1936,
+   67,
+   -3487
+  ]
+ ],
+ "lectern_book_xyz": [
+  -1985,
+  64,
+  -3297
+ ],
+ "rumor": "“There's a chest directly under the ice. The trail will take your weight.”",
+ "rumor_speaker": "Cold-route courier with secondhand stories",
+ "clue": "Visible checks and dark thaw line rule out ice walking; the dry side cache mirrors the diagram.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     -1983,
+     -3298
+    ],
+    "top": 63,
+    "ground_out": 63,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -2003,
+     -3298
+    ],
+    "top": 63,
+    "ground_out": 63,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     -1983,
+     -3298
+    ],
+    "top": 63,
+    "ground_out": 63,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -2003,
+     -3298
+    ],
+    "top": 63,
+    "ground_out": 63,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-003707-304"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "hay_bale",
+   "job": "j20261124-003707-304"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-003707-304"
+  }
+ ],
+ "programs": "world/build/programs/adventures/under_ice_cache_*.json",
+ "after_render": "build\\forge\\region\\heightmap_-2033_-3339_-1943_-3249.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:snowy_plains",
+  "ocean_dist_blocks_raster": 24,
+  "water_dist_blocks_raster": 124,
+  "road_dist_m": 461,
+  "compromises": []
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

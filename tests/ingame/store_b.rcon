@@ -1,0 +1,8 @@
+# TtlStore restart pair, part B (after store_a.rcon and a restart): the 150 kB chunked value and the legacy plain string
+# survived and read back exactly. Then both are removed.
+ttl ops store expect ttl.store.test.restart kind chunked
+ttl ops store expect ttl.store.test.restart maxchunk
+ttl ops store expect ttl.store.test.restart equal 150 7
+ttl ops store expect ttl.store.test.restartlegacy legacy
+ttl ops store clear ttl.store.test.restart
+ttl ops store clear ttl.store.test.restartlegacy

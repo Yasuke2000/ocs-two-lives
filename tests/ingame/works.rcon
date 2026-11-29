@@ -4,6 +4,9 @@
 # every later run they hold at once. `expect road ... surface <arc>` reads the block at the road's centre at that arc
 # length (a chunk load for one chunk): arc 200 is in Lerfing's wood north of Tempest, 1000 at the arrival, 1300 on the
 # stone stretch of the Canaat apron.
+# Own world: life/works.js stays off there (design/decisions.md 23/11: the planted forests, the trade road and the world
+# fixes are retired on the own world), so the test is skipped (@placers).
+@placers
 ttl works list
 @until 900 ttl works expect road tempest_dwargon laid
 ttl works expect road tempest_dwargon surface 200

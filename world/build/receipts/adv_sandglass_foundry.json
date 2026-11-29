@@ -1,0 +1,127 @@
+{
+ "id": "sandglass_foundry",
+ "title": "Sandglass Foundry",
+ "status": "BUILT",
+ "note": "host biome minecraft:desert road 51m; trail 39 blocks",
+ "anchor_xyz": [
+  -3549,
+  70,
+  -561
+ ],
+ "rotation": "N",
+ "habitat_contract": "warm_dry",
+ "entrance_xyz": [
+  -3538,
+  70,
+  -561
+ ],
+ "jobs": [
+  "j20261124-003237-197",
+  "j20261124-003240-198",
+  "j20261124-003242-199",
+  "j20261124-003640-294"
+ ],
+ "trail_len": 39,
+ "junction_signs": [
+  [
+   -3541,
+   69,
+   -596
+  ],
+  [
+   -3541,
+   70,
+   -598
+  ],
+  [
+   -3541,
+   69,
+   -595
+  ]
+ ],
+ "lectern_book_xyz": [
+  -3533,
+  71,
+  -558
+ ],
+ "rumor": "“There's treasure in the cooling chute; the bright grit means gold.”",
+ "rumor_speaker": "Glazier convinced all red grains melt gold",
+ "clue": "Matching broken glass and sieve marks show dyed sand and glass; chute is a display behind grate.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     -3538,
+     -561
+    ],
+    "top": 70,
+    "ground_out": 69,
+    "diff": -1
+   },
+   "exit": {
+    "pos": [
+     -3538,
+     -539
+    ],
+    "top": 70,
+    "ground_out": 70,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     -3538,
+     -561
+    ],
+    "top": 70,
+    "ground_out": 69,
+    "diff": -1
+   },
+   "exit": {
+    "pos": [
+     -3538,
+     -539
+    ],
+    "top": 70,
+    "ground_out": 70,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-003640-294"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "hay_bale",
+   "job": "j20261124-003640-294"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-003640-294"
+  }
+ ],
+ "programs": "world/build/programs/adventures/sandglass_foundry_*.json",
+ "after_render": "build\\forge\\region\\heightmap_-3579_-591_-3489_-501.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:desert",
+  "ocean_dist_blocks_raster": 124,
+  "water_dist_blocks_raster": 84,
+  "road_dist_m": 50,
+  "compromises": []
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

@@ -323,3 +323,302 @@ ServerEvents.commandRegistry(event => {
       .then(Commands.literal('expect').requires(ops)
         .then(Commands.argument('what', Arguments.GREEDY_STRING.create(event)).executes(logged(expect))))))
 })
+
+// The tick spine and the away ledger (GD-A1: world/day.js, world/away.js; GRAND_DESIGN §2). Ops only.
+//   /ttl day [status]                        clock, steps, last run ("day done steps=N failed=F"), timers
+//   /ttl day run                             run every world_day step now (does not use up today's scheduled run)
+//   /ttl day tick                            one clock pass now (due runs with the catch-up cap, due timers)
+//   /ttl day timer list | finish <id> | cancel <id> | test <id> <seconds>   timers; `test` starts a logging test timer
+//   /ttl day test missed <n>                 test hook: the stored last run moves n days back (the clock never moves)
+//   /ttl day expect <what> <value>           steps <n> · failed <n> · why <why> · catchup <n> · timers <n> · timer <id> <yes|no>
+//   /ttl away note <player> <kind> <key> <bronze>   test hook: one line of <kind> and <bronze> into the purse
+//   /ttl away test <player> reset | offline <hours>  test hooks: forget the soul's ledger / it was last seen <hours> ago
+//   /ttl away expect <player> <field> [arg] <value>  lines [kind] · unread · purse · factor · count <kind>
+ServerEvents.commandRegistry(event => {
+  var { commands: Commands, arguments: Arguments } = event
+  var logged = fn => ctx => {
+    try {
+      return fn(ctx)
+    } catch (e) {
+      console.error(`[ttl] day/away command failed: ${e}`)
+      ctx.source.sendSystemMessage(Text.red(`ttl: ${e}`))
+      return 0
+    }
+  }
+  var say = (ctx, line) => ctx.source.sendSystemMessage(Text.of(line))
+  var str = (ctx, name) => String(Arguments.STRING.getResult(ctx, name))
+  var num = (ctx, name) => Number(Arguments.INTEGER.getResult(ctx, name))
+  var who = ctx => Arguments.PLAYER.getResult(ctx, 'target')
+  var server = ctx => ctx.source.getServer()
+  var ops = src => src.hasPermission(2)
+  var playerArg = () => Commands.argument('target', Arguments.PLAYER.create(event))
+  var strArg = name => Commands.argument(name, Arguments.STRING.create(event))
+  var intArg = name => Commands.argument(name, Arguments.INTEGER.create(event))
+  var greedy = name => Commands.argument(name, Arguments.GREEDY_STRING.create(event))
+
+  var status = ctx => {
+    TtlDay.lines(server(ctx)).forEach(l => say(ctx, l))
+    return 1
+  }
+
+  var dayExpect = ctx => {
+    var s = server(ctx)
+    var parts = String(Arguments.GREEDY_STRING.getResult(ctx, 'what')).trim().split(/\s+/)
+    var st = TtlDay.state(s)
+    var last = st.runs[st.runs.length - 1] || {}
+    var timers = TtlDay.timers(s)
+    var got
+    var want = parts[parts.length - 1]
+    if (parts[0] === 'steps') got = String(last.steps === undefined ? -1 : last.steps)
+    else if (parts[0] === 'failed') got = String(last.failed === undefined ? -1 : last.failed)
+    else if (parts[0] === 'why') got = String(last.why || 'none')
+    else if (parts[0] === 'catchup') got = String(st.catchup ? st.catchup.n : 0)
+    else if (parts[0] === 'timers') got = String(Object.keys(timers).length)
+    else if (parts[0] === 'timer' && parts.length === 3) got = timers[parts[1]] ? 'yes' : 'no'
+    else throw 'day expect: steps|failed|why|catchup|timers <value> or timer <id> <yes|no>'
+    if (got !== want) throw `day: expected ${parts.slice(0, -1).join(' ')} = ${want}, got ${got}`
+    say(ctx, `day: ${parts.join(' ')} as expected`)
+    return 1
+  }
+
+  var awayExpect = ctx => {
+    var p = who(ctx)
+    var parts = String(Arguments.GREEDY_STRING.getResult(ctx, 'what')).trim().split(/\s+/)
+    var want = parts[parts.length - 1]
+    var got = TtlAway.fact(server(ctx), TtlLife.uuid(p), parts[0], parts.length > 2 ? parts[1] : '')
+    if (parts[0] === 'factor') want = String(Number(want))
+    if (got !== want) throw `away ${p.username}: expected ${parts.slice(0, -1).join(' ')} = ${want}, got ${got}`
+    say(ctx, `away ${p.username}: ${parts.join(' ')} as expected`)
+    return 1
+  }
+
+  var dayRun = ctx => {
+    var r = TtlDay.run(server(ctx), TtlDay.index(Date.now()), 'ops')
+    say(ctx, `day done steps=${r.steps} broken=${r.failed}`)
+    return 1
+  }
+  var dayTick = ctx => {
+    TtlDay.tick(server(ctx))
+    say(ctx, 'day: clock pass done')
+    return 1
+  }
+  var timerList = ctx => {
+    var t = TtlDay.timers(server(ctx))
+    Object.keys(t).forEach(id => say(ctx, `${id}: ${t[id].k}, due ${new Date(t[id].s + t[id].d).toISOString().slice(0, 16)} UTC`))
+    if (!Object.keys(t).length) say(ctx, 'no timers')
+    return 1
+  }
+  var timerFinish = ctx => {
+    if (!TtlDay.finish(server(ctx), str(ctx, 'id'), 'ops')) throw `no timer ${str(ctx, 'id')}`
+    say(ctx, `day: timer ${str(ctx, 'id')} finished`)
+    return 1
+  }
+  var timerCancel = ctx => {
+    if (!TtlDay.cancel(server(ctx), str(ctx, 'id'))) throw `no timer ${str(ctx, 'id')}`
+    say(ctx, `day: timer ${str(ctx, 'id')} cancelled`)
+    return 1
+  }
+  var timerTest = ctx => {
+    TtlDay.timer(server(ctx), str(ctx, 'id'), Date.now(), num(ctx, 'seconds') * 1000, 'test', { by: 'ops' })
+    say(ctx, `day: test timer ${str(ctx, 'id')} due in ${num(ctx, 'seconds')} s`)
+    return 1
+  }
+  var testMissed = ctx => {
+    var s = server(ctx)
+    var st = TtlDay.state(s)
+    st.last = TtlDay.index(Date.now()) - num(ctx, 'n')
+    delete st.catchup
+    TtlDay.write(s, TtlDay.KEY, st)
+    console.info(`[ttl] day: test hook, last run moved to day ${st.last}`)
+    say(ctx, `day: last run is now day ${st.last}`)
+    return 1
+  }
+  var awayNote = ctx => {
+    var s = server(ctx)
+    var p = who(ctx)
+    var id = TtlLife.uuid(p)
+    var kind = str(ctx, 'kind')
+    var key = str(ctx, 'key')
+    var bronze = num(ctx, 'bronze')
+    TtlAway.note(s, id, kind, { name: 'A test courier', place: key, what: `test line ${key}` }, { coins: bronze, key: key })
+    if (bronze > 0) TtlAway.purse(s, id, bronze, `away:${kind}`)
+    say(ctx, `away: noted ${kind} for ${p.username}`)
+    return 1
+  }
+  var awayReset = ctx => {
+    TtlAway.testReset(server(ctx), TtlLife.uuid(who(ctx)))
+    say(ctx, `away: ${who(ctx).username} forgotten`)
+    return 1
+  }
+  var awayOffline = ctx => {
+    TtlAway.testOffline(server(ctx), TtlLife.uuid(who(ctx)), num(ctx, 'hours'))
+    say(ctx, `away: ${who(ctx).username} last seen ${num(ctx, 'hours')} h ago`)
+    return 1
+  }
+
+  event.register(Commands.literal('ttl')
+    .then(Commands.literal('day').requires(ops)
+      .executes(logged(status))
+      .then(Commands.literal('status').executes(logged(status)))
+      .then(Commands.literal('run').executes(logged(dayRun)))
+      .then(Commands.literal('tick').executes(logged(dayTick)))
+      .then(Commands.literal('timer')
+        .then(Commands.literal('list').executes(logged(timerList)))
+        .then(Commands.literal('finish').then(strArg('id').executes(logged(timerFinish))))
+        .then(Commands.literal('cancel').then(strArg('id').executes(logged(timerCancel))))
+        .then(Commands.literal('test').then(strArg('id').then(intArg('seconds').executes(logged(timerTest))))))
+      .then(Commands.literal('test').then(Commands.literal('missed').then(intArg('n').executes(logged(testMissed)))))
+      .then(Commands.literal('expect').then(greedy('what').executes(logged(dayExpect)))))
+    .then(Commands.literal('away').requires(ops)
+      .then(Commands.literal('note').then(playerArg().then(strArg('kind').then(strArg('key').then(intArg('bronze').executes(logged(awayNote)))))))
+      .then(Commands.literal('test').then(playerArg()
+        .then(Commands.literal('reset').executes(logged(awayReset)))
+        .then(Commands.literal('offline').then(intArg('hours').executes(logged(awayOffline))))))
+      .then(Commands.literal('expect').then(playerArg().then(greedy('what').executes(logged(awayExpect)))))))
+})
+
+// The Forest Mandate (GD-T6: world/mandate.js; data design/data/mandate.toml).
+//   /ttl mandate                                the Jura's regions: threat, band, warden (and your ward's patrols this week)
+//   /ttl mandate menu                           the dryad warden's screen (also a right-click on her at Treyni's shrine)
+//   /ttl mandate ask <region>                   the owner, at the shrine: a wardenship for the nation
+//   /ttl mandate release <region>               the owner gives a ward up
+// Ops: /ttl mandate set <region> <threat>       set a region's threat (its band's effects run at once)
+//      /ttl mandate test <player> shrine on|off | grant <region> | week | daily | won <region> | kills <region> <n> |
+//                          isolate on|off (only the day, patrols and guild kills move threats) | reset
+//      /ttl mandate expect threat <region> <n> | band <region> <name> | warden <region> <nation|none> | patrols <region> <n>
+//                          | wave <region> yes|no | calm <region> <n> | value <player> <n> | wards <player> <n>
+//                          | tryask <player> <region> ok|<reason>
+ServerEvents.commandRegistry(event => {
+  var { commands: Commands, arguments: Arguments } = event
+  var server = ctx => ctx.source.getServer()
+  var say = (ctx, line) => ctx.source.sendSystemMessage(Text.of(line))
+  var ops = src => src.hasPermission(2)
+  var words = ctx => String(Arguments.GREEDY_STRING.getResult(ctx, 'args')).trim().split(/\s+/)
+  var logged = fn => ctx => {
+    try {
+      return fn(ctx)
+    } catch (e) {
+      console.info(`[ttl] mandate: command refused: ${e}`)
+      ctx.source.sendSystemMessage(Text.red(`ttl: ${e}`))
+      return 0
+    }
+  }
+  var own = fn => ctx => {
+    var p = ctx.source.getPlayerOrException()
+    try {
+      return fn(ctx, p)
+    } catch (e) {
+      p.tell(Text.red(String(e).replace(/^[a-z]+: /, '')))
+      console.info(`[ttl] mandate: ${p.username} refused: ${e}`)
+      return 0
+    }
+  }
+  var who = (s, name) => {
+    var p = s.getPlayerList().getPlayerByName(String(name))
+    if (!p) throw `no player ${name} online`
+    return p
+  }
+  var reg = id => {
+    if (!TtlMandate.region(id)) throw `no region ${id}`
+    return String(id)
+  }
+
+  var set = ctx => {
+    var s = server(ctx)
+    var a = words(ctx)
+    var id = reg(a[0])
+    var v = TtlMandate.read(s)
+    v.regions[id].threat = TtlMandate.clamp(Number(a[1]))
+    v.regions[id].calm = 0
+    TtlMandate.save(s, v)
+    var fx = TtlMandate.effects(s, id)
+    console.info(`[ttl] mandate: ${id} threat set to ${v.regions[id].threat}${fx ? ` (${fx})` : ''}`)
+    say(ctx, `mandate: ${id} threat ${v.regions[id].threat} (${TtlMandate.bandName(v.regions[id].threat)})`)
+    return 1
+  }
+
+  var test = ctx => {
+    var s = server(ctx)
+    var a = words(ctx)
+    var p = who(s, a[0])
+    var v = TtlMandate.read(s)
+    if (a[1] === 'shrine') {
+      if (a[2] === 'off') delete v.shrine[String(TtlLife.uuid(p))]
+      else v.shrine[String(TtlLife.uuid(p))] = 1
+      TtlMandate.save(s, v)
+    } else if (a[1] === 'grant') TtlMandate.grant(s, TtlNations.require(s, p).key, reg(a[2]), 'test')
+    else if (a[1] === 'week') TtlMandate.weekly(s, true)
+    else if (a[1] === 'daily') TtlMandate.daily(s)
+    else if (a[1] === 'won') TtlMandate.patrolWon(s, reg(a[2]), (TtlNations.of(s, p) || {}).key || '')
+    else if (a[1] === 'kills') {
+      v.regions[reg(a[2])].kills = Number(v.regions[a[2]].kills || 0) + Number(a[3])
+      TtlMandate.save(s, v)
+    } else if (a[1] === 'isolate') {
+      if (a[2] === 'off') delete v.isolate
+      else v.isolate = 1
+      TtlMandate.save(s, v)
+    } else if (a[1] === 'reset') {
+      s.persistentData.remove(TtlMandate.KEY)
+      if (typeof TtlMarket !== 'undefined') TtlMandate.regions().forEach(r => { if (r.market) TtlMarket.endEvent(s, String((TtlMandate.part('effects')).overrun_event || 'monster_wave'), String(r.market)) })
+    } else throw 'mandate test <player> shrine on|off | grant <region> | week | daily | won <region> | kills <region> <n> | isolate on|off | reset'
+    say(ctx, `mandate: test ${a.slice(1).join(' ')} done`)
+    return 1
+  }
+
+  var expect = ctx => {
+    var s = server(ctx)
+    var a = words(ctx)
+    var want = a[a.length - 1]
+    var v = TtlMandate.read(s)
+    var got
+    var f = a[0]
+    if (f === 'threat') got = String(v.regions[reg(a[1])].threat)
+    else if (f === 'band') got = TtlMandate.bandName(v.regions[reg(a[1])].threat)
+    else if (f === 'warden') {
+      var k = v.regions[reg(a[1])].warden
+      got = k ? TtlMandate.nationName(s, k) || k : 'none'
+    } else if (f === 'patrols') got = String(v.regions[reg(a[1])].patrols)
+    else if (f === 'calm') got = String(v.regions[reg(a[1])].calm)
+    else if (f === 'wave') {
+      var r = TtlMandate.region(reg(a[1]))
+      var ev = String(TtlMandate.part('effects').overrun_event || 'monster_wave')
+      got = TtlMarket.activeEvents(TtlMarket.read(s), String(r.market)).some(e => e.id === ev) ? 'yes' : 'no'
+    } else if (f === 'value' || f === 'wards') {
+      var n = TtlNations.of(s, who(s, a[1]))
+      got = String(!n ? 0 : f === 'value' ? TtlMandate.valueOf(s, n.key) : TtlMandate.wardsOf(s, n.key).length)
+    } else if (f === 'tryask') {
+      try {
+        TtlMandate.ask(s, who(s, a[1]), a[2])
+        got = 'ok'
+      } catch (e) {
+        console.info(`[ttl] mandate: ask refused: ${e}`)
+        got = String(e).split(':')[0]
+      }
+    } else throw 'mandate expect threat|band|warden|patrols|wave|calm <region> <v> | value|wards <player> <n> | tryask <player> <region> ok|<reason>'
+    if (got !== want) throw `mandate ${a.join(' ')}: expected ${want}, got ${got}`
+    say(ctx, `mandate ${a.join(' ')} as expected`)
+    return 1
+  }
+
+  event.register(Commands.literal('ttl').then(Commands.literal('mandate')
+    .executes(own((ctx, p) => {
+      TtlMandate.lines(server(ctx), p).forEach(l => p.tell(Text.of(l)))
+      return 1
+    }))
+    .then(Commands.literal('menu').executes(own((ctx, p) => TtlMandate.menu(server(ctx), p))))
+    .then(Commands.literal('ask').then(Commands.argument('region', Arguments.STRING.create(event)).executes(own((ctx, p) => {
+      var id = String(Arguments.STRING.getResult(ctx, 'region'))
+      TtlMandate.ask(server(ctx), p, id)
+      p.tell(Text.green(`The dryads give you ${TtlMandate.title(id)} to keep.`))
+      return 1
+    }))))
+    .then(Commands.literal('release').then(Commands.argument('region', Arguments.STRING.create(event)).executes(own((ctx, p) => {
+      var id = String(Arguments.STRING.getResult(ctx, 'region'))
+      TtlMandate.release(server(ctx), p, id)
+      p.tell(Text.gray(`You give up the ward of ${TtlMandate.title(id)}.`))
+      return 1
+    }))))
+    .then(Commands.literal('set').requires(ops).then(Commands.argument('args', Arguments.GREEDY_STRING.create(event)).executes(logged(set))))
+    .then(Commands.literal('test').requires(ops).then(Commands.argument('args', Arguments.GREEDY_STRING.create(event)).executes(logged(test))))
+    .then(Commands.literal('expect').requires(ops).then(Commands.argument('args', Arguments.GREEDY_STRING.create(event)).executes(logged(expect))))))
+})

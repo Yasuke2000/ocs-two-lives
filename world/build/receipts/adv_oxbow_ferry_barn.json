@@ -1,0 +1,129 @@
+{
+ "id": "oxbow_ferry_barn",
+ "title": "Oxbow Ferry Barn",
+ "status": "BUILT",
+ "note": "host biome minecraft:plains road 23m; trail 11 blocks",
+ "anchor_xyz": [
+  -4023,
+  72,
+  3249
+ ],
+ "rotation": "N",
+ "habitat_contract": "wetland_highbank",
+ "entrance_xyz": [
+  -4012,
+  72,
+  3249
+ ],
+ "jobs": [
+  "j20261124-003125-174",
+  "j20261124-003128-176",
+  "j20261124-003129-177",
+  "j20261124-003625-282"
+ ],
+ "trail_len": 11,
+ "junction_signs": [
+  [
+   -4013,
+   72,
+   3240
+  ],
+  [
+   -4015,
+   72,
+   3240
+  ],
+  [
+   -4012,
+   72,
+   3240
+  ]
+ ],
+ "lectern_book_xyz": [
+  -4006,
+  73,
+  3253
+ ],
+ "rumor": "“The last ferry went down with a rope spool. It was never replaced.”",
+ "rumor_speaker": "Former freighter who saw a boat sink last season",
+ "clue": "A spool is on a sloping dry skid, not in the oxbow; paired rail wear indicates its actual route.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     -4012,
+     3249
+    ],
+    "top": 72,
+    "ground_out": 71,
+    "diff": -1
+   },
+   "exit": {
+    "pos": [
+     -4011,
+     3269
+    ],
+    "top": 72,
+    "ground_out": 72,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     -4012,
+     3249
+    ],
+    "top": 72,
+    "ground_out": 71,
+    "diff": -1
+   },
+   "exit": {
+    "pos": [
+     -4011,
+     3269
+    ],
+    "top": 72,
+    "ground_out": 72,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-003625-282"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "hay_bale",
+   "job": "j20261124-003625-282"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-003625-282"
+  }
+ ],
+ "programs": "world/build/programs/adventures/oxbow_ferry_barn_*.json",
+ "after_render": "build\\forge\\region\\heightmap_-4053_3219_-3963_3309.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:plains",
+  "ocean_dist_blocks_raster": 124,
+  "water_dist_blocks_raster": 44,
+  "road_dist_m": 23,
+  "compromises": [
+   "water ~44 blocks away"
+  ]
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

@@ -1,0 +1,127 @@
+{
+ "id": "cairn_of_crosswinds",
+ "title": "Cairn of Crosswinds",
+ "status": "BUILT",
+ "note": "host biome minecraft:windswept_hills road 171m; trail 112 blocks",
+ "anchor_xyz": [
+  343,
+  69,
+  2151
+ ],
+ "rotation": "W",
+ "habitat_contract": "ridge_dry",
+ "entrance_xyz": [
+  343,
+  69,
+  2162
+ ],
+ "jobs": [
+  "j20261124-004922-476",
+  "j20261124-004925-477",
+  "j20261124-004926-478",
+  "j20261124-005208-501"
+ ],
+ "trail_len": 112,
+ "junction_signs": [
+  [
+   342,
+   68,
+   2058
+  ],
+  [
+   342,
+   68,
+   2056
+  ],
+  [
+   342,
+   68,
+   2059
+  ]
+ ],
+ "lectern_book_xyz": [
+  345,
+  70,
+  2161
+ ],
+ "rumor": "“The round stone tells north. The flat one is just a seat.”",
+ "rumor_speaker": "Traveler who only climbed here in good weather",
+ "clue": "A double notch and distant paired silhouettes give bearing; the circular disc is a time marker.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     343,
+     2162
+    ],
+    "top": 69,
+    "ground_out": 69,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     365,
+     2162
+    ],
+    "top": 69,
+    "ground_out": 69,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     343,
+     2162
+    ],
+    "top": 69,
+    "ground_out": 69,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     365,
+     2162
+    ],
+    "top": 69,
+    "ground_out": 69,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-005208-501"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "hay_bale",
+   "job": "j20261124-005208-501"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-005208-501"
+  }
+ ],
+ "programs": "world/build/programs/adventures/cairn_of_crosswinds_*.json",
+ "after_render": "build\\forge\\region\\heightmap_313_2121_403_2211.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:windswept_hills",
+  "ocean_dist_blocks_raster": 124,
+  "water_dist_blocks_raster": 124,
+  "road_dist_m": 170,
+  "compromises": []
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

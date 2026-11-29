@@ -1,0 +1,121 @@
+# Nation markets (EP6: market/market.js TtlNationMarket, +lines nations/nations.js (value, upkeep, info), life/road_charter.js
+# (the node n:<nation>); design/data/market.toml [nation_market], settle.toml building market_hall). A real nation on the
+# Wave 0 probe platform (as settle.rcon): TtlBotNmkA (owner) and TtlBotNmkB, chunk 0,-188 claimed, a settlement raised to a
+# town (infra 500 by the test hook), a Market Hall (4 chests, 8 wool) registered at 1 150 -3006 .. 4 151 -3005.
+#   Found: refused below rank town ("rank"), refused without a registered hall ("hall"), then opened for 20 gold from the
+#   treasury: a node of the road graph, P 100 (50 + happiness 50), value + 10. Lightman trade in its claims (the test hook
+#   runs the PostTradeEvent body) lifts P on Market Day: 600 bronze -> + 3 ln 4 = 104. Road links to Blumund and Dwargo (the
+#   test hook's links): a caravan visit: dues 2 x 20 = 40 (16 to the coffer, 24 to the treasury), P + 6 + 2 = 112, upkeep
+#   x0.976, value 11, a `market` ledger line. The owner funds the coffer from the treasury. A world_day brings the next visit
+#   (dues 80 this week). Unregistering the hall closes the market at the next Market Day.
+# Every block and entity is removed at the end.
+# Expect in the log: "[ttl] market: TtlBotNmk opens its market at TtlBotNmkTown.", "[ttl] lightman: test of 600 bronze at 5
+# -3000 counted for nation market <key>", "[ttl] market: a caravan visits the nation market of TtlBotNmk: 40 bronze dues (16 to
+# its coffer)", "[ttl] market: the nation market of TtlBotNmk closed (no Market Hall)".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotNmkA
+ttlbot spawn TtlBotNmkB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl settle test TtlBotNmkA wipe
+ttl nation test TtlBotNmkA drop
+ttl nation test TtlBotNmkB leaveparty
+ttl nation test TtlBotNmkA leaveparty
+ttl nation test TtlBotNmkA life2
+ttl nation test TtlBotNmkB life2
+ttl away test TtlBotNmkA reset
+ttl away test TtlBotNmkB reset
+ttl council test reset
+clear TtlBotNmkA
+execute in minecraft:overworld run tp TtlBotNmkA 6 150 -2994
+execute in minecraft:overworld run tp TtlBotNmkB 5 150 -2994
+ttl as TtlBotNmkA ftbteams party create TtlBotNmkParty
+ttl as TtlBotNmkA ftbteams party invite TtlBotNmkB
+ttl as TtlBotNmkB ftbteams party join TtlBotNmkA
+ttl nation test TtlBotNmkA boss1
+ttl econ give TtlBotNmkA 8000
+ttl nation expect TtlBotNmkA try_found_TtlBotNmk ok
+execute as TtlBotNmkA at TtlBotNmkA run ftbchunks claim
+ttl nation expect TtlBotNmkA claims 1
+ttl settle test TtlBotNmkA desk
+execute as TtlBotNmkA run ttl nation deposit gold 30
+ttl settle expect TtlBotNmkA tryfound TtlBotNmkTown ok
+ttl settle test TtlBotNmkA infra 500
+ttl settle expect TtlBotNmkA tier town
+# Below rank town: refused.
+ttl nation market expect TtlBotNmkA tryfound rank
+ttl econ give TtlBotNmkA 42000
+execute as TtlBotNmkA run ttl nation deposit gold 420
+ttl nation expect TtlBotNmkA rank town
+ttl nation expect TtlBotNmkA treasury 44500
+# A town, but no Market Hall yet: refused.
+ttl nation market expect TtlBotNmkA tryfound hall
+execute in minecraft:overworld run fill 1 150 -3006 4 150 -3006 minecraft:chest
+execute in minecraft:overworld run fill 1 151 -3006 4 151 -3005 minecraft:red_wool
+ttl settle expect TtlBotNmkA tryregister market_hall 1 150 -3006 4 151 -3005 scanning
+@until 10 ttl settle expect TtlBotNmkA building market_hall 1
+# Founded: 20 gold from the treasury, a node of the road graph, P 100.
+ttl nation market expect TtlBotNmkB tryfound notowner
+ttl nation market expect TtlBotNmkA tryfound ok
+ttl nation expect TtlBotNmkA treasury 42500
+ttl nation market expect TtlBotNmkA tryfound exists
+ttl nation market expect TtlBotNmkA node yes
+ttl nation market expect TtlBotNmkA p 100
+ttl nation market expect TtlBotNmkA links 0
+ttl nation market expect TtlBotNmkA value 10
+ttl nation market expect TtlBotNmkA upkeep 1
+ttl news expect world_news TtlBotNmk opens its market at TtlBotNmkTown
+execute as TtlBotNmkA run ttl nation market
+execute as TtlBotNmkA run ttl nation info
+# A Market Day without roads: no caravan, no dues.
+ttl nation market test TtlBotNmkA day
+ttl nation market expect TtlBotNmkA p 100
+ttl nation market expect TtlBotNmkA dues 0
+# Player shops in its claims: 600 bronze of Lightman trade -> P + 3 ln(1 + 600 / 200).
+ttl politics test trade TtlBotNmkB 5 -3000 600
+ttl nation market test TtlBotNmkA day
+ttl nation market expect TtlBotNmkA p 104
+# Joined by road to two canon markets: a caravan visit and its dues.
+ttl nation market test TtlBotNmkA link m:blumund
+ttl nation market test TtlBotNmkA link m:dwargo
+ttl nation market expect TtlBotNmkA links 2
+ttl nation market test TtlBotNmkA day
+ttl nation market expect TtlBotNmkA dues 40
+ttl nation market expect TtlBotNmkA coffer 16
+ttl nation expect TtlBotNmkA treasury 42524
+ttl nation market expect TtlBotNmkA p 112
+ttl nation market expect TtlBotNmkA upkeep 0.976
+ttl nation market expect TtlBotNmkA value 11
+ttl away expect TtlBotNmkB lines market 1
+# The owner funds the coffer from the treasury (a transfer); a member may not.
+execute as TtlBotNmkA run ttl nation market fund 100
+ttl nation market expect TtlBotNmkA coffer 116
+ttl nation expect TtlBotNmkA treasury 42424
+execute as TtlBotNmkB run ttl nation market fund 100
+ttl nation market expect TtlBotNmkA coffer 116
+# world_day runs Market Day: the next caravan visit.
+ttl events fire world_day
+ttl nation market expect TtlBotNmkA dues 80
+ttl nation market expect TtlBotNmkA node yes
+# The hall unregistered: the market closes at the next Market Day.
+execute as TtlBotNmkA run ttl settle unregister market_hall
+ttl nation market test TtlBotNmkA day
+ttl nation market expect TtlBotNmkA node no
+ttl nation market expect TtlBotNmkA value 0
+# Clean up.
+execute in minecraft:overworld run fill 1 150 -3006 4 151 -3005 minecraft:air
+kill @e[type=minecraft:item,x=-11,y=148,z=-3011,dx=22,dy=8,dz=22]
+ttl settle test TtlBotNmkA wipe
+execute in minecraft:overworld run tp TtlBotNmkA 6 150 -2994
+execute as TtlBotNmkA at TtlBotNmkA run ftbchunks unclaim
+ttl nation test TtlBotNmkA drop
+ttl nation test TtlBotNmkB leaveparty
+ttl nation test TtlBotNmkA leaveparty
+ttl away test TtlBotNmkA reset
+ttl away test TtlBotNmkB reset
+clear TtlBotNmkA
+ttl probe cleanup
+ttlbot remove TtlBotNmkA
+ttlbot remove TtlBotNmkB
+ttlbot remove TtlBotProbe

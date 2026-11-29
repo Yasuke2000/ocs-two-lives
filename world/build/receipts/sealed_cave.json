@@ -1,0 +1,56 @@
+{
+ "id": "sealed_cave",
+ "title": "Veldora's sealed cave (vacant after ep. 2)",
+ "status": "BUILT",
+ "anchor": [
+  -118,
+  74,
+  -398
+ ],
+ "boxes": [
+  {
+   "from": [
+    -162,
+    69,
+    -486
+   ],
+   "to": [
+    -75,
+    118,
+    -397
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-003841-341",
+  "j20261124-003912-352",
+  "j20261124-003943-358"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no1",
+   "what": "ep1 stills: dark cave, crystal light (refs/sealed_cave/ep01_img3.jpg)"
+  },
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no2",
+   "what": "ep2 stills: Rimuru and Veldora in the cave (refs/sealed_cave/ep02_img*.jpg)"
+  },
+  {
+   "url": "C:/ttl/r2-handover/05-canonlocaties/Dwargon-en-Sealed-Cave/cave-recreated-0/1/2.nbt",
+   "what": "handover carve design (tunnel, first chamber, side chamber, great chamber)"
+  }
+ ],
+ "literal": "A large cave with glowing crystals and magic ore where Veldora was sealed; Rimuru eats hipokute herbs and magic ore there; Veldora is gone by ep. 2-10.",
+ "interpretation": "Handover 3-piece carve stitched (88x88) and fitted into the hill by a rotation/offset search (>=7 rock cover, mouth on flat ground at the map anchor). Added: magic ore and calcite in the walls, low/medium/high magic crystal growths, amethyst, glow lichen and drips on the ceiling, hipokute grass on the moss floor, a sunken pool in the first chamber, and the great chamber opened into one dome (central low band raised). No Veldora, no seal, no boss.",
+ "checks": {
+  "walkable": "5-wide tunnel mouth at (-120..-116,74,-399): floor y73, outside ground y72 one step down; lip at z-398 cleared",
+  "no_floating": "carve below rock; lichen only under natural rock",
+  "roads": "connector path to be added in the path pass"
+ },
+ "ref_images": [
+  "refs/sealed_cave/ep01_img3.jpg",
+  "refs/sealed_cave/ep02_img1.jpg"
+ ],
+ "after_render": "refs/sealed_cave/after_slice_y77.png",
+ "programs": "programs/sealed_cave/ (fit.py, gen.py, sealed_cave.json, sealed_cave_dome.json)"
+}

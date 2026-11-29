@@ -1,0 +1,70 @@
+{
+ "id": "f4_shizu_spawn",
+ "anchor_id": "shizu_spawn",
+ "title": "Quiet glade with a standing stone (Hinata pin, unlabeled)",
+ "status": "BUILT-interpretation",
+ "canon": "Hinata's ambush pin (hidden: later event)",
+ "era": "just after the Kijin naming (anime ep. 10)",
+ "anchor_xyz": [
+  -419,
+  70,
+  -80
+ ],
+ "bluemap": "http://127.0.0.1:8101/#tensura:-419:70:-80:60:0:0:0:0:perspective",
+ "boxes_placed": [
+  {
+   "what": "Quiet glade with a standing stone (Hinata pin, unlabeled)",
+   "from": [
+    -425,
+    69,
+    -86
+   ],
+   "to": [
+    -415,
+    78,
+    -72
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261125-005505-75"
+ ],
+ "undo": "undo j20261125-005505-75 (newest first); before-state also in world/build/programs/f4_anchors/before_shizu_spawn.pkl",
+ "sources": [
+  {
+   "url": "C:/ttl/r2-handover/06-lore-en-bronnen/sites.tsv",
+   "what": "shizu_spawn: nonbuild_future_trigger, hide_and_disable; \"R2 label is Hinata ambush; Shizu's death is E8; Hinata confrontation shown later in #30\"; off: living Shizu, Hinata boss, event and public opening label"
+  },
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no8",
+   "what": "Anime #8: Shizu's death (before the opening)"
+  },
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no32",
+   "what": "Anime #30 (handover E30): Hinata's holy field, later than the opening"
+  }
+ ],
+ "literal": "The ambush has not happened in this era (opening = after ep. 10).",
+ "interpretation": "Our interpretation: an unlabeled quiet glade beside the stream west of Tempest: a 3-high moss-grown standing stone with a low stone beside it, a fallen dark-oak log, moss/podzol patches and ferns (r 4.5). No scorch marks, no sign, no event (a scorched clearing would anticipate a later event). bosses.toml hinata_sakaguchi stays disabled.",
+ "inventory": "Tensura ancient_forest rocks (19x9x17 and larger: a boulder field, too big), Iron's Spellbooks broken pillars/henge (ice dungeon), goblin campfire (inhabited). Own build.",
+ "checks": {
+  "transfer_1to1": "live read of the box after the job(s) vs every planned cell with tools/verify_build.py's compare: 100.00 % of 366 cells (68 solid build cells 100.00 %), 0 unexpected fluids",
+  "floating": "26-connected ground flood fill over the box: 0 floating build cells; natural blocks newly floating after felling: 0 (orphan leaves removed by the cleanup job where listed)",
+  "walk": "walk points (solid floor + 2 free above, at ground level): [[-417, -80, 69], [-419, -79, 69], [-421, -79, 69]]",
+  "forest": "canopy columns in the 8..20 ring round the anchor: 69.9 % before, 69.9 % after",
+  "lanterns": "on a post or a chain only",
+  "notes": [
+   "felled 180 log/stem/cap cells near (-419,-79) r4 glade"
+  ]
+ },
+ "transfer_1to1": "100.00 % of 366",
+ "ref_images": [
+  "world/build/forge/f4_shizu_spawn_preview_1.png"
+ ],
+ "after_render": null,
+ "programs": [
+  "world/build/programs/f4_anchors/sites.py",
+  "world/build/programs/f4_anchors/shizu_spawn_program.json"
+ ],
+ "source_sync": "world/build/programs/source_sync/f4.py (exclude site bit; trails where built); tools/world/check_sync.py F4 checks"
+}

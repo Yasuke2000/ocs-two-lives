@@ -1,0 +1,172 @@
+# Tribes of the Jura (GD-T2: tribes/tribes.js, tribes/commands.js, +line story/cast.js; design/data/tribes.toml). On the Wave 0
+# probe platform (x 0, y 150, z -3000, open sea) with the test tribe `test_goblins` (no own-world spot: the test hook opens it
+# and puts its chief on the platform). TtlBotTribe (owner) and TtlBotProbe found a nation with a capital (Build Desk test
+# hook, 1 step of infra = 1 slot). Gifts: 6 cooked beef = 18, the second the same day half (9); dirt is refused. A duel of
+# the fixture "Duelgob" (CP 168) with the goblin champion (CP 38, draw 0.01) wins +15 = 42; a second duel today is refused.
+# The Boastful Envoy: refused = -10 (32); accepted and lost (draw 0.99) = Duelgob injured 1 h (safe) and loyalty -3 on every
+# subordinate (60 -5 -3 = 52). Protection: refused below 50 (attitude), then without free housing (housing); a registered
+# house (2 beds) gives 2 free beds -> sworn. Contracts: scouts = intel x0.90, guards = 1 garrison unit. Seven world_day runs
+# -> 1 petitioner at the Town Hall (attitude 55 < 80: one); named "Grikkle" by TtlBotProbe with Tensura's own naming ->
+# enlisted on its roster; a second petitioner settled as a resident takes a bed. A gift of the sworn nation feeds it; 14
+# days unfed -> it leaves (attitude -30). A closed gate removes the chief and refuses gifts. Every placed block and entity
+# is removed at the end.
+# Expect in the log: "[ttl] tribes: TtlBotTribe gave 6 minecraft:cooked_beef to test_goblins: attitude of ... 0 -> 18",
+# "[ttl] tribes: test_goblins swore to TtlBotTribes (protection)", "[ttl] tribes: test_goblins sends petitioner #<n> to
+# TtlBotTribeTown (weekly)", "[ttl] tribes: TtlBotProbe named petitioner #<n> of test_goblins "Grikkle" (medium)",
+# "[ttl] tribes: test_goblins left TtlBotTribes (unfed for 14 days)".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotTribe
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl tribe test test_goblins reset
+ttl settle test TtlBotTribe wipe
+ttl nation test TtlBotTribe drop
+ttl nation test TtlBotProbe leaveparty
+ttl nation test TtlBotTribe leaveparty
+ttl nation test TtlBotTribe life2
+ttl nation test TtlBotProbe life2
+ttl sub test TtlBotProbe wipe
+ttl sub test TtlBotProbe slots 3
+ttl sub test TtlBotTribe wipe
+ttl sub test TtlBotTribe slots 3
+ttl naming test TtlBotProbe forget Grikkle
+clear TtlBotTribe
+execute in minecraft:overworld run tp TtlBotTribe 4 150 -2996
+ttl as TtlBotTribe ftbteams party create TtlBotTribeParty
+ttl as TtlBotTribe ftbteams party invite TtlBotProbe
+ttl as TtlBotProbe ftbteams party join TtlBotTribe
+ttl nation test TtlBotTribe boss1
+ttl econ give TtlBotTribe 8000
+ttl nation expect TtlBotTribe try_found_TtlBotTribes ok
+execute as TtlBotTribe at TtlBotTribe run ftbchunks claim
+ttl settle test TtlBotTribe desk
+execute as TtlBotTribe run ttl nation deposit gold 30
+ttl settle expect TtlBotTribe tryfound TtlBotTribeTown ok
+ttl settle expect TtlBotTribe tryinfra 1 ok
+ttl settle expect TtlBotTribe slots 1
+# The test tribe: opened by the hook, its chief on the platform.
+ttl tribe expect test_goblins open no
+ttl tribe test test_goblins gate open
+ttl tribe test test_goblins chief 1 150 -2994
+ttl tribe expect test_goblins open yes
+ttl tribe expect test_goblins chief 1
+execute as TtlBotTribe run ttl tribe
+# Gifts: 18, then half (9); a food goblins do not want is refused.
+item replace entity TtlBotTribe weapon.mainhand with minecraft:cooked_beef 6
+execute as TtlBotTribe run ttl tribe gift test_goblins
+ttl tribe expect test_goblins att TtlBotTribe 18
+item replace entity TtlBotTribe weapon.mainhand with minecraft:cooked_beef 6
+execute as TtlBotTribe run ttl tribe gift test_goblins
+ttl tribe expect test_goblins att TtlBotTribe 27
+item replace entity TtlBotTribe weapon.mainhand with minecraft:dirt 1
+ttl tribe expect test_goblins try gift TtlBotTribe food
+item replace entity TtlBotTribe weapon.mainhand with minecraft:air
+# The champion's duel: a win (+15), once a day.
+ttl sub test TtlBotTribe fake Duelgob tensura:goblin 20 7 11 1750 3 60 infantry
+ttl battle test seed 0.01
+ttl tribe expect test_goblins try duel TtlBotTribe ok
+ttl tribe expect test_goblins att TtlBotTribe 42
+ttl tribe expect test_goblins try duel TtlBotTribe today
+# The Boastful Envoy: refused (-10), then accepted and lost (safe: injured 1 h; loyalty -3 on every subordinate).
+ttl tribe test test_goblins envoy TtlBotTribe
+ttl tribe expect envoy yes
+execute as TtlBotTribe run ttl tribe envoy refuse
+ttl tribe expect envoy no
+ttl tribe expect test_goblins att TtlBotTribe 32
+ttl tribe test test_goblins envoy TtlBotTribe
+ttl battle test seed 0.99
+execute as TtlBotTribe run ttl tribe envoy accept first
+ttl tribe expect envoy no
+ttl sub expect TtlBotTribe st first injured
+ttl sub expect TtlBotTribe loy first 52
+# Protection: attitude first, then free housing.
+ttl tribe expect test_goblins try protect TtlBotTribe attitude
+ttl tribe test test_goblins att TtlBotTribe 55
+ttl tribe expect housing TtlBotTribe 0
+ttl tribe expect test_goblins try protect TtlBotTribe housing
+setblock 0 150 -3000 minecraft:red_bed[facing=south,part=foot]
+setblock 0 150 -2999 minecraft:red_bed[facing=south,part=head]
+setblock 2 150 -3000 minecraft:red_bed[facing=south,part=foot]
+setblock 2 150 -2999 minecraft:red_bed[facing=south,part=head]
+ttl settle expect TtlBotTribe tryregister house 0 150 -3000 2 151 -2999 scanning
+@until 10 ttl settle expect TtlBotTribe building house 1
+ttl tribe expect housing TtlBotTribe 2
+ttl tribe expect test_goblins try protect TtlBotTribe ok
+ttl tribe expect test_goblins sworn TtlBotTribe yes
+ttl tribe expect test_goblins try protect TtlBotTribe sworn
+# Contracts.
+execute as TtlBotTribe run ttl tribe contract test_goblins scouts
+ttl tribe expect test_goblins contract scouts
+ttl tribe expect intel TtlBotTribe 90
+execute as TtlBotTribe run ttl tribe contract test_goblins guards
+ttl tribe expect guards TtlBotTribe 1
+ttl tribe expect intel TtlBotTribe 100
+# Seven days: one petitioner at the Town Hall.
+ttl events fire world_day
+ttl events fire world_day
+ttl events fire world_day
+ttl events fire world_day
+ttl events fire world_day
+ttl events fire world_day
+ttl tribe expect pets TtlBotTribe 0
+ttl events fire world_day
+ttl tribe expect pets TtlBotTribe 1
+ttl tribe expect test_goblins unfed 7
+ttl tribe test loop
+ttl tribe expect petentities TtlBotTribe 1
+# Named with Tensura's own naming by a member (TtlBotProbe: a fresh test bot has too little EP for Tensura to let it name):
+# a name slot, the Name Ledger enlists it on the namer's roster.
+execute in minecraft:overworld run tp TtlBotProbe 5 150 -2997
+execute as TtlBotProbe run ttl tribe name first Grikkle medium
+@until 10 ttl naming expect TtlBotProbe enlisted Grikkle yes
+execute in minecraft:overworld run tp TtlBotProbe 0.5 150 -3008.5
+ttl tribe expect pets TtlBotTribe 0
+ttl tribe expect test_goblins named 1
+ttl sub expect TtlBotProbe count 1
+# A gift of the sworn nation feeds the tribe.
+item replace entity TtlBotTribe weapon.mainhand with minecraft:cooked_beef 6
+execute as TtlBotTribe run ttl tribe gift test_goblins
+ttl tribe expect test_goblins unfed 0
+# A second petitioner settles as a resident: a housing bed.
+ttl tribe test test_goblins petition TtlBotTribe
+ttl tribe test loop
+ttl tribe expect petentities TtlBotTribe 1
+execute as TtlBotTribe run ttl tribe settle first
+ttl tribe expect test_goblins residents TtlBotTribe 1
+ttl tribe expect housing TtlBotTribe 1
+ttl tribe expect pets TtlBotTribe 0
+ttl tribe expect petentities TtlBotTribe 0
+# Unfed for 14 days: it leaves (attitude -30), the contract ends.
+ttl tribe test test_goblins att TtlBotTribe 60
+ttl tribe test test_goblins unfed 13
+ttl events fire world_day
+ttl tribe expect test_goblins sworn TtlBotTribe no
+ttl tribe expect test_goblins att TtlBotTribe 30
+ttl tribe expect guards TtlBotTribe 0
+# A closed gate: no chief, no dealings.
+ttl tribe test test_goblins gate closed
+ttl tribe test loop
+ttl tribe expect test_goblins chief 0
+ttl tribe expect test_goblins try gift TtlBotTribe gate
+# Clean up.
+setblock 0 150 -2999 minecraft:air
+setblock 0 150 -3000 minecraft:air
+setblock 2 150 -2999 minecraft:air
+setblock 2 150 -3000 minecraft:air
+kill @e[type=minecraft:item,x=-11,y=148,z=-3011,dx=22,dy=8,dz=22]
+ttl tribe test test_goblins reset
+ttl sub test TtlBotTribe wipe
+ttl sub test TtlBotTribe slots clear
+ttl sub test TtlBotProbe wipe
+ttl sub test TtlBotProbe slots clear
+ttl naming test TtlBotProbe forget Grikkle
+ttl settle test TtlBotTribe wipe
+execute as TtlBotTribe at TtlBotTribe run ftbchunks unclaim
+ttl nation test TtlBotTribe drop
+ttl nation test TtlBotProbe leaveparty
+ttl nation test TtlBotTribe leaveparty
+clear TtlBotTribe
+ttl probe cleanup
+ttlbot remove TtlBotTribe
+ttlbot remove TtlBotProbe

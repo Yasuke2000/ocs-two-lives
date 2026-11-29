@@ -12,3 +12,8 @@ auctionFeeRate=5
 # No free money from sitting on a balance.
 [bank_accounts]
 interest=0.0
+
+# Nation tax (EP5, market/politics.js): a Tax Collector takes at most 10% (market.toml [politics.tax] max_tax_pct); only a
+# nation's owner may place one, inside the nation's own claims (market/lightman.js).
+[taxes]
+maxTaxRate=10

@@ -1,0 +1,20 @@
+{
+ "id": "amrita",
+ "title": "Amrita - sealed buried city beneath Clayman's castle (HOLD for access)",
+ "status": "BUILT",
+ "anchor_xyz": [3128, 41, -598],
+ "boxes_placed": [
+  {"what": "fully sealed vault 41x16x33 at Y40-55, ~10 blocks of rock under the keep: weathered stone-brick hall, chiseled pillar rows, smooth-stone ancient street with roofless ruined cobble houses, bone fragments, a barred & walled great gate on the west, 3 soul lanterns. Deepslate shell on all sides: NO entrance, no surface opening, no link to the castle", "from": [3108, 40, -614], "to": [3148, 55, -582]}
+ ],
+ "job_ids": ["j20261124-003040-147"],
+ "sources": [
+  {"url": "https://www.ten-sura.com/anime/tensura/story/no86", "what": "Official #81 (per sites.tsv/LEES-MIJ) places Amrita beneath Clayman's castle; later source, not an open event"},
+  {"url": "https://gcnovels.jp/", "what": "LN10 (per sites.tsv audit) differentiates ancient Amrita and Soma"}
+ ],
+ "literal": "Amrita lies beneath Clayman's castle.",
+ "interpretation": "Hidden presence only, per action hold_standalone_label_and_access: a sealed ruin layer under the castle; layout, depth and materials are ours. The separate eastern R2 'amrita' reserve plateau at (3476,-644) is NOT presented as Amrita (no surface capital); the jistav_border_road end there gets a small Jistav watch-post instead (see jistav_watchpost receipt).",
+ "checks": {"walkable_in_out": "intentionally not reachable (sealed)", "no_floating": "enclosed in rock + deepslate shell", "roads_water_kept": "n/a underground"},
+ "ref_images": [],
+ "after_render": null,
+ "programs": ["world/build/programs/amrita/vault.json"]
+}

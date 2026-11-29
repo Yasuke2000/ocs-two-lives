@@ -123,7 +123,7 @@ const TtlBoss = {
   },
 
   load(server) {
-    var raw = String(server.persistentData.getString('ttl.boss.active'))
+    var raw = TtlStore.getRaw(server.persistentData, 'ttl.boss.active')
     if (!raw) return {}
     try {
       return JSON.parse(raw)
@@ -134,7 +134,7 @@ const TtlBoss = {
   },
 
   save(server, active) {
-    server.persistentData.putString('ttl.boss.active', JSON.stringify(active))
+    TtlStore.putJSON(server.persistentData, 'ttl.boss.active', active)
   },
 
   uid(player) {
@@ -157,7 +157,7 @@ const TtlBoss = {
   },
 
   readJson(server, key, dflt) {
-    var raw = String(server.persistentData.getString(key) || '')
+    var raw = TtlStore.getRaw(server.persistentData, key)
     if (!raw) return dflt
     try {
       var v = JSON.parse(raw)
@@ -169,7 +169,7 @@ const TtlBoss = {
   },
 
   writeJson(server, key, v) {
-    server.persistentData.putString(key, JSON.stringify(v))
+    TtlStore.putJSON(server.persistentData, key, v)
   },
 
   // The old server-wide stamp; only cooldown_scope = "server" reads or writes it.
@@ -249,12 +249,12 @@ const TtlBoss = {
   stampKill(server, p, id, now) {
     var mine = {}
     try {
-      mine = JSON.parse(String(p.persistentData.getString('ttl.boss.lastkill')) || '{}')
+      mine = JSON.parse(TtlStore.getRaw(p.persistentData, 'ttl.boss.lastkill') || '{}')
     } catch (e) {
       mine = {}
     }
     mine[id] = now
-    p.persistentData.putString('ttl.boss.lastkill', JSON.stringify(mine))
+    TtlStore.putJSON(p.persistentData, 'ttl.boss.lastkill', mine)
     var all = this.readJson(server, 'ttl.boss.lastkill', {})
     var u = this.uid(p)
     all[u] = all[u] || {}
@@ -317,10 +317,10 @@ const TtlBoss = {
     server.getPlayerList().getPlayers().forEach(p => {
       if (botsOnly && !/^TtlBot/.test(String(p.username))) return
       try {
-        var mine = JSON.parse(String(p.persistentData.getString('ttl.boss.lastkill')) || '{}')
+        var mine = JSON.parse(TtlStore.getRaw(p.persistentData, 'ttl.boss.lastkill') || '{}')
         if (mine[id] === undefined) return
         delete mine[id]
-        p.persistentData.putString('ttl.boss.lastkill', JSON.stringify(mine))
+        TtlStore.putJSON(p.persistentData, 'ttl.boss.lastkill', mine)
       } catch (e) {
         p.persistentData.remove('ttl.boss.lastkill')
       }
@@ -615,6 +615,47 @@ const TtlBoss = {
     return this.exec(server, dim, `run ${cmd}`)
   },
 
+  // Removes every loaded entity carrying this tag without a death event. Returns the count, or null for an unknown level.
+  discardTag(server, dim, tag) {
+    var level = server.getLevel(dim)
+    if (!level) return null
+    var list = []
+    level.getEntities().forEach(e => {
+      if (e.getTags().contains(tag)) list.push(e)
+    })
+    list.forEach(e => e.discard())
+    return list.length
+  },
+
+  // Boss entities whose instance has no record (left by a crash, a failed cleanup or an older script) are discarded
+  // when their chunk is loaded. Pending summons are spared. Runs at most once per SWEEP_MS from the poll.
+  SWEEP_MS: 60000,
+  lastSweep: 0,
+  sweepOrphans(server) {
+    var active = this.load(server)
+    var self = this
+    var n = 0
+    server.getAllLevels().forEach(level => {
+      var list = []
+      level.getEntities().forEach(e => {
+        var tags = e.getTags()
+        if (!tags.contains(self.TAG)) return
+        var key = null
+        tags.forEach(t => {
+          var s = String(t)
+          if (/^ttl\.boss\.k\d+$/.test(s)) key = s.substring(9)
+        })
+        if (key && !active[key] && !self.pending[key]) list.push(e)
+      })
+      list.forEach(e => {
+        e.discard()
+        n++
+      })
+    })
+    if (n > 0) console.info(`[ttl] boss: discarded ${n} orphaned boss entit${n === 1 ? 'y' : 'ies'} (no active record)`)
+    return n
+  },
+
   // The entity carrying this instance's tag, or null.
   find(server, dim, key) {
     var level = server.getLevel(dim)
@@ -811,7 +852,7 @@ const TtlBoss = {
       var def = this.def(ctx.id)
       var nbt = this.nbt(def, ctx)
       // A retry after a try whose entity find() could not see must not leave a second boss behind.
-      if (ctx.tries > 0) this.run(server, ctx.dim, `kill @e[tag=ttl.boss.${ctx.key}]`)
+      if (ctx.tries > 0 && this.discardTag(server, ctx.dim, `ttl.boss.${ctx.key}`) === null) this.run(server, ctx.dim, `kill @e[tag=ttl.boss.${ctx.key}]`)
       if (ctx.y === undefined) {
         this.exec(server, ctx.dim, `positioned ${ctx.x} 0 ${ctx.z} positioned over motion_blocking_no_leaves run summon ${def.entity} ~ ~ ~ ${nbt}`)
       } else {
@@ -1014,7 +1055,7 @@ const TtlBoss = {
   },
 
   testParty(server) {
-    var raw = String(server.persistentData.getString('ttl.boss.testparty') || '')
+    var raw = TtlStore.getRaw(server.persistentData, 'ttl.boss.testparty')
     if (!raw) return null
     try {
       var p = JSON.parse(raw)
@@ -1077,6 +1118,14 @@ const TtlBoss = {
       this.queueTick(server)
     } catch (e) {
       console.error(`[ttl] boss: queue poll failed: ${e}`)
+    }
+    if (Date.now() - this.lastSweep >= this.SWEEP_MS) {
+      this.lastSweep = Date.now()
+      try {
+        this.sweepOrphans(server)
+      } catch (e) {
+        console.error(`[ttl] boss: orphan sweep failed: ${e}`)
+      }
     }
     var active = this.load(server)
     var keys = Object.keys(active)
@@ -1208,7 +1257,9 @@ const TtlBoss = {
   // Minions, bar and forceload of a finished or removed boss; `kill` also removes the boss entity itself.
   cleanup(server, key, rec, kill) {
     this.run(server, rec.dim, `kill @e[tag=ttl.boss.m${key}]`)
-    if (kill) this.run(server, rec.dim, `kill @e[tag=ttl.boss.${key}]`)
+    // A removed boss is discarded, not killed: /kill runs the mob's own death logic (Tensura's Shizu hangs at 0 hp
+    // switching between Shizu and Ifrit and never goes away; three such were left floating at y 374 by test runs).
+    if (kill && this.discardTag(server, rec.dim, `ttl.boss.${key}`) === null) this.run(server, rec.dim, `kill @e[tag=ttl.boss.${key}]`)
     server.runCommandSilent(`bossbar remove ${this.barId(key)}`)
     delete this.bars[key]
     delete this.hits[key]
@@ -1297,6 +1348,22 @@ const TtlBoss = {
     console.info(`[ttl] boss: ${def.id} defeated by ${names.join(', ')}${killers > 0 ? '' : ' (no kill credit: shared by everyone in the fight)'}${rec.wild ? ' (wild)' : ''}${rec.echo ? ' (an echo)' : ''}`)
     this.announce(server, def, names, rec.echo)
     try { if (typeof TtlChronicle !== 'undefined') TtlChronicle.bossKill(server, def.id, rec, names) } catch (e) { console.error(`[ttl] boss: chronicle note for ${def.id} failed: ${e}`) }
+    // GD-T12b: a calamity boss (notice.toml [levers] calamity_bosses) killed: calamity_kill heat for each killer's nation, once.
+    try {
+      if (typeof TtlNotice !== 'undefined' && !rec.echo && ((TtlNotice.part('levers').calamity_bosses || []).map(String).indexOf(String(def.id)) >= 0)) {
+        var hot = {}
+        names.forEach(n => {
+          var bp = server.getPlayerList().getPlayerByName(String(n))
+          var bn = bp ? TtlNations.of(server, bp) : null
+          if (bn && !hot[bn.key]) {
+            hot[bn.key] = true
+            TtlNotice.heat(server, bn.key, 'calamity_kill')
+          }
+        })
+      }
+    } catch (e) {
+      console.error(`[ttl] boss: notice heat for ${def.id} failed: ${e}`)
+    }
   },
 
   // Party members who share the kill without being contributors themselves: in the roster frozen when their party first
@@ -1346,12 +1413,12 @@ const TtlBoss = {
     p.stages.add(`ttl.defeated.${def.id}`)
     var kills = {}
     try {
-      kills = JSON.parse(String(p.persistentData.getString('ttl.boss.kills')) || '{}')
+      kills = JSON.parse(TtlStore.getRaw(p.persistentData, 'ttl.boss.kills') || '{}')
     } catch (e) {
       kills = {}
     }
     kills[def.id] = (kills[def.id] || 0) + 1
-    p.persistentData.putString('ttl.boss.kills', JSON.stringify(kills))
+    TtlStore.putJSON(p.persistentData, 'ttl.boss.kills', kills)
     var r = def.rewards || {}
     var rep = r.rep || {}
     Object.keys(rep).forEach(f => {
@@ -1497,7 +1564,20 @@ ServerEvents.loaded(event => {
   } catch (e) {
     console.error(`[ttl] boss: migrating the old cooldown stamps failed: ${e}`)
   }
+})
+
+// The poll loop starts on the first tick after a (re)load, with a stamp so the older loop stops: a /reload does not fire
+// ServerEvents.loaded, and a loop left running from the old scripts finished bosses with the old objects (its
+// TtlDiscordStory never saw a bot log in: `ttl discord expect <bot> boss 1` read 0 in every test-all after a reload).
+ServerEvents.tick(event => {
+  if (TtlBoss.started) return
+  TtlBoss.started = true
+  var server = event.server
+  var stamp = String(Date.now())
+  server.persistentData.putString('ttl.boss.loop', stamp)
+  var alive = () => String(server.persistentData.getString('ttl.boss.loop')) === stamp
   var loop = () => server.scheduleInTicks(TtlBoss.POLL, () => {
+    if (!alive()) return
     try {
       TtlBoss.tick(server)
     } catch (e) {

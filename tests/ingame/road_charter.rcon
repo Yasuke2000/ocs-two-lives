@@ -1,0 +1,112 @@
+# Road Charter (EP3: life/road_charter.js, market/road_haste.js, +lines life/works.js (kind charter) and market/market.js
+# (expect links); tools/market_graph.py -> generated/market_graph.js; market.toml [graph] [road_charter] [road_haste]).
+# A real nation on the Wave 0 probe platform (x 0, y 150, z -3000, open sea): TtlBotRoadA (owner) and TtlBotRoadB, the chunk
+# under A claimed (chunk 0,-188). Four stakes (registered by the test hook: the ttl:survey_stake block needs a restart, and
+# setblock fires no place event) from x 8 to x -8 along z -2995 across the platform floor: 16 blocks, 17 land columns x 2
+# bronze = 34 (x0.9 with a Builder = 31). The first end is A's claim, the last a test node `w` (a stand-in market: the
+# platform is far from every market); a second test node `e` east of it. Before the road neither node reaches anything;
+# laid, the road joins them (links 1 each). The world graph: Blumund reaches Englassia (the Blumund-Englassia road) and
+# Dwargo (through Tempest's streets, the hub) = 2. A line through Tempest's domain is refused. The road surface gives haste.
+# The road is laid by the works runner on the platform floor (y 149) and taken back at the end (floor, the 4 blocks above,
+# and the dirt a gravel column may have put under the floor at y 148).
+# Expect in the log: "[ttl] charter: TtlBotRoads chartered road c<n>: 16 blocks, 31 bronze", "[ttl] charter: road c<n>
+# laid: ...", "[ttl] charter: The TtlBotRoads road from its own land to W is open", "[ttl] charter: quote refused: domain: ...".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotRoadA
+ttlbot spawn TtlBotRoadB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotRoadA drop
+ttl nation test TtlBotRoadB leaveparty
+ttl nation test TtlBotRoadA leaveparty
+ttl nation test TtlBotRoadA life2
+ttl nation test TtlBotRoadB life2
+ttl road charter test TtlBotRoadA nodes clear
+clear TtlBotRoadA
+execute in minecraft:overworld run tp TtlBotRoadA 6 150 -2995
+execute in minecraft:overworld run tp TtlBotRoadB 6 150 -3003
+ttl as TtlBotRoadA ftbteams party create TtlBotRoadParty
+ttl as TtlBotRoadA ftbteams party invite TtlBotRoadB
+ttl as TtlBotRoadB ftbteams party join TtlBotRoadA
+ttl nation test TtlBotRoadA boss1
+ttl econ give TtlBotRoadA 5000
+ttl nation expect TtlBotRoadA try_found_TtlBotRoads ok
+execute as TtlBotRoadA at TtlBotRoadA run ftbchunks claim
+ttl nation expect TtlBotRoadA claims 1
+ttl road charter test TtlBotRoadA clear
+ttl road charter test TtlBotRoadA cooldown off
+ttl road charter test TtlBotRoadA node w -12 -2995
+ttl road charter test TtlBotRoadA node e 40 -2995
+# The world graph (static): Blumund reaches Englassia and, through Tempest, Dwargo.
+ttl market expect blumund links 2
+ttl road charter expect TtlBotRoadA links m:dwargo 2
+ttl road charter expect TtlBotRoadA links t:w 0
+# Stakes: four, at most max_stake_gap apart; a fifth too far away is refused.
+ttl road charter test TtlBotRoadA stake 8 150 -2995
+ttl road charter test TtlBotRoadA stake 3 150 -2995
+ttl road charter test TtlBotRoadA stake -3 150 -2995
+ttl road charter test TtlBotRoadA stake -8 150 -2995
+ttl road charter expect TtlBotRoadA stakes 4
+ttl road charter expect TtlBotRoadA trystake -80 150 -2995 refused
+ttl road charter expect TtlBotRoadA stakes 4
+# The quote: 16 blocks, 34 bronze; any member may ask.
+ttl road charter expect TtlBotRoadA quote ok
+ttl road charter expect TtlBotRoadB length 16
+ttl road charter expect TtlBotRoadA cost 34
+execute as TtlBotRoadA run ttl road charter quote
+# The Builder in office: x0.9.
+ttl sub test TtlBotRoadA fast on
+ttl sub test TtlBotRoadA wipe
+ttl sub test TtlBotRoadA fake Geldo tensura:goblin 20 3 2 1200 1 60 infantry
+ttl nation office test TtlBotRoadA appoint builder TtlBotRoadA first
+ttl road charter expect TtlBotRoadA cost 31
+# Confirm: the owner only, a village or more, paid from the treasury.
+ttl road charter expect TtlBotRoadB tryconfirm notowner
+ttl road charter expect TtlBotRoadA tryconfirm rank
+ttl econ give TtlBotRoadA 16000
+execute as TtlBotRoadA run ttl nation deposit gold 155
+ttl nation expect TtlBotRoadA rank village
+ttl nation expect TtlBotRoadA treasury 15500
+ttl road charter expect TtlBotRoadA tryconfirm ok
+ttl nation expect TtlBotRoadA treasury 15469
+ttl road charter expect TtlBotRoadA stakes 0
+ttl road charter expect TtlBotRoadA charter @TtlBotRoadA building
+ttl road charter expect TtlBotRoadA tryconfirm busy
+# The crew lays it; the road joins the graph.
+@until 90 ttl works expect charter last.TtlBotRoadA laid
+@until 10 ttl road charter expect TtlBotRoadA charter @TtlBotRoadA laid
+execute unless block 0 149 -2995 minecraft:smooth_stone
+ttl news expect world_news road from its own land
+ttl road charter expect TtlBotRoadA links t:w 1
+ttl road charter expect TtlBotRoadA links t:e 1
+ttl road charter expect TtlBotRoadA connectivity_min t:w 0.99
+ttl market expect blumund links 2
+# Road haste: on the road surface yes, on the platform floor no.
+execute in minecraft:overworld run tp TtlBotRoadA 0 150 -2995
+ttl road charter expect TtlBotRoadA haste yes
+execute in minecraft:overworld run tp TtlBotRoadA 0 150 -3005
+ttl road charter expect TtlBotRoadA haste no
+# A line through Tempest's domain is refused (virtual stakes by the south footpath: no block is placed).
+ttl road charter test TtlBotRoadA stake 2 70 60
+ttl road charter test TtlBotRoadA stake 2 70 90
+ttl road charter expect TtlBotRoadA quote domain
+ttl road charter test TtlBotRoadA clear
+# Clean up: the road back to the platform floor, the charter record, the office.
+fill -10 148 -2999 10 148 -2991 minecraft:air
+fill -10 149 -2999 10 149 -2991 minecraft:smooth_stone
+fill -10 150 -2999 10 154 -2991 minecraft:air
+ttl road charter test TtlBotRoadA forget @TtlBotRoadA
+ttl road charter test TtlBotRoadA nodes clear
+ttl nation office test TtlBotRoadA dismiss builder
+ttl sub test TtlBotRoadA wipe
+ttl sub test TtlBotRoadA fast off
+execute as TtlBotRoadA at TtlBotRoadA run ftbchunks unclaim
+ttl nation test TtlBotRoadA drop
+ttl nation test TtlBotRoadB leaveparty
+ttl nation test TtlBotRoadA leaveparty
+clear TtlBotRoadA
+ttl probe cleanup
+ttlbot remove TtlBotRoadA
+ttlbot remove TtlBotRoadB
+ttlbot remove TtlBotProbe

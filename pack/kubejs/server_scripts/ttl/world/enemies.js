@@ -63,7 +63,7 @@ const TtlEnemies = {
   // ---- state -----------------------------------------------------------------------------------------------------
 
   state(server) {
-    var raw = String(server.persistentData.getString(this.K_STATE) || '')
+    var raw = TtlStore.getRaw(server.persistentData, this.K_STATE)
     var st = {}
     try {
       st = raw ? JSON.parse(raw) : {}
@@ -76,14 +76,14 @@ const TtlEnemies = {
       st[c.id] = {
         stock: s.stock === undefined ? Number(c.count) : Math.min(Number(s.stock), Number(c.count)),
         regen: Number(s.regen || 0), sleep: Number(s.sleep || 0), members: s.members || [], kills: Number(s.kills || 0),
-        last: s.last || null
+        last: s.last || null, routed: Number(s.routed || 0) // GD-B3: routed until (battle/battle.js)
       }
     })
     return st
   },
 
   save(server, st) {
-    server.persistentData.putString(this.K_STATE, JSON.stringify(st))
+    TtlStore.putJSON(server.persistentData, this.K_STATE, st)
   },
 
   // ---- helpers ---------------------------------------------------------------------------------------------------
@@ -291,6 +291,7 @@ const TtlEnemies = {
     var add = obj => TtlCmd.run(server, `scoreboard players add ${name} ${obj} 1`)
     if (info.arch) add(`ttl.g.ttl_${info.arch}`)
     if (c) add(`ttl.g.ttl_${c.group}`)
+    if (typeof TtlMarket !== 'undefined') try { TtlMarket.safety(server, c && c.faction ? String(c.faction) : TtlMerit.faction(Number(info.x), Number(info.z)), 1) } catch (e) { console.error(`[ttl] enemies: market safety failed: ${e}`) } // EP2
     var res = null
     try {
       if (typeof TtlRoads !== 'undefined' && TtlLife.phase(player) === 'life2') {
@@ -423,6 +424,7 @@ const TtlEnemies = {
       var s = st[c.id]
       var alive = living[c.id]
       var forced = o.camp === c.id
+      if (!forced && s.routed > now) return // GD-B3: a camp beaten in an auto battle sleeps until then
       var d = self.nearest(souls, Number(c.x), Number(c.z))
       if (forced || d <= Number(set.wake_radius)) {
         out.awake++

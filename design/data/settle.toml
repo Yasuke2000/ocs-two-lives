@@ -1,0 +1,1037 @@
+# Colony-lite, the settlement core (CL1: world/build/ECONOMY_POLITICS_DESIGN.md §6.4, world/build/COLONY_LITE.md §3;
+# pack/kubejs/server_scripts/ttl/settle/settle.js + settle/commands.js; the Build Desk block ttl:build_desk in
+# startup_scripts/ttl/blocks.js). Edit, then run `python tools/gen_data.py` (check_settle). Test: tests/ingame/settle.rcon.
+#
+# A nation founds a SETTLEMENT at a Build Desk it placed in its own claims: `/ttl settle found <name>` (the owner; the first
+# is the capital). A settlement = its Town Hall (the desk it was founded at) plus the nation's claimed chunks within
+# `radius`. INFRASTRUCTURE (Politics and War) is bought from the treasury 50 at a time: the next 50 cost
+# k x (infra / 50 + 1)^1.5 bronze (a sink that grows); every 50 opens one improvement SLOT and the infra sets the TIER.
+# BUILDINGS are players' own builds, registered at a Build Desk: `/ttl settle register <type> <x1 y1 z1> <x2 y2 z2>`; the box
+# must lie in the settlement, not overlap another building, fit [scan] max_size and find a free slot; it is scanned a slice
+# per tick and checked against the type's `needs`. HAPPINESS (0-100) is recomputed by the `settle` step of world_day.
+# Workers and output (CL3), construction sites (CL2), raids and war damage (CL4) come in later waves; their tables are not
+# here yet.
+
+[settle]
+radius = 64                      # a settlement covers the nation's claimed chunks within this many blocks of its Town Hall
+found_cost = { gold = 5 }        # the Town Hall charter, from the treasury (a sink)
+min_gap = 128                    # two Town Halls stand at least this far apart
+desk_reach = 6                   # a member works a settlement at a Build Desk within this many blocks
+name_min = 3
+name_max = 24
+value_per_infra = 0.1            # nation value + infra x this over every settlement (nations.js +line)
+
+# Settlements a nation may hold beyond its capital, by nation rank (nations.toml [[rank]]).
+[settle.by_rank]
+hamlet = 0
+village = 1
+town = 2
+city = 3
+kingdom = 4
+
+[infra]
+k = 100                          # bronze
+step = 50                        # infra bought at a time; one improvement slot per step
+max = 2000
+# The settlement's tier from its infra (kingdom: the capital only).
+tiers = { hamlet = 0, village = 200, town = 500, city = 900, kingdom = 1500 }
+
+[scan]
+max_size = [32, 24, 32]          # x, y, z of a registered building's box at most
+budget_ms = 20                   # scanning time per tick
+
+[happiness]
+base = 50
+amenity = 5                      # per building of an amenity type (inn, shrine, market_stall) ...
+amenity_cap = 20                 # ... at most this much
+guard = 10                       # a registered guard post
+road = 5                         # per chartered or world road that reaches the Town Hall (EP3: within the graph's link radius) ...
+road_cap = 15                    # ... at most this much
+war = -10                        # while the nation is at war
+
+# Building types (way (b) of §6.4.1: register your own build). `tier` = the settlement tier it needs; `needs` = blocks the box
+# must hold: `match` lists block ids or "*suffix" globs, `min` the count, `per` blocks counted as one (a bed is two blocks);
+# `height` = the box must reach this many blocks high with a solid block in its top layer (a tower). `housing` = beds it adds;
+# `amenity` = counts for happiness; `guard` = counts as a guard post.
+[[building]]
+id = "house"
+title = "House"
+tier = "hamlet"
+housing = 2
+needs = [{ what = "beds", match = ["*_bed"], min = 2, per = 2 }]
+
+[[building]]
+id = "farm"
+title = "Farm"
+tier = "hamlet"
+needs = [{ what = "farmland", match = ["minecraft:farmland"], min = 48 }]
+
+[[building]]
+id = "granary"
+title = "Granary"
+tier = "hamlet"
+needs = [{ what = "barrels or chests", match = ["minecraft:barrel", "minecraft:chest", "minecraft:trapped_chest"], min = 6 }]
+
+[[building]]
+id = "market_stall"
+title = "Market stall"
+tier = "hamlet"
+amenity = true
+needs = [{ what = "a chest or barrel", match = ["minecraft:barrel", "minecraft:chest"], min = 1 },
+  { what = "an awning (wool or carpet)", match = ["*_wool", "*_carpet"], min = 4 }]
+
+[[building]]
+id = "inn"
+title = "Inn"
+tier = "village"
+housing = 6
+amenity = true
+needs = [{ what = "beds", match = ["*_bed"], min = 4, per = 2 }]
+
+[[building]]
+id = "smithy"
+title = "Smithy"
+tier = "village"
+needs = [{ what = "an anvil", match = ["minecraft:anvil", "minecraft:chipped_anvil", "minecraft:damaged_anvil"], min = 1 },
+  { what = "a furnace", match = ["minecraft:furnace", "minecraft:blast_furnace"], min = 1 },
+  { what = "chests", match = ["minecraft:chest", "minecraft:barrel"], min = 2 }]
+
+[[building]]
+id = "guard_post"
+title = "Guard post"
+tier = "village"
+guard = true
+height = 6
+needs = []
+
+# CL3 production buildings (settle/workers.js; their jobs are the [[job]] rows at the end of this file).
+[[building]]
+id = "woodcutter_lodge"
+title = "Woodcutter's lodge"
+tier = "hamlet"
+needs = [{ what = "a log pile", match = ["*_log"], min = 8 }, { what = "a chest or barrel", match = ["minecraft:chest", "minecraft:barrel"], min = 1 }]
+
+[[building]]
+id = "fishery"
+title = "Fishery"
+tier = "hamlet"
+needs = [{ what = "water", match = ["minecraft:water"], min = 30 }, { what = "a chest or barrel", match = ["minecraft:chest", "minecraft:barrel"], min = 1 }]
+
+[[building]]
+id = "ranch"
+title = "Ranch"
+tier = "hamlet"
+needs = [{ what = "a fenced pen", match = ["*_fence", "*_fence_gate"], min = 20 }, { what = "a hay bale", match = ["minecraft:hay_block"], min = 1 },
+  { what = "a chest or barrel", match = ["minecraft:chest", "minecraft:barrel"], min = 1 }]
+
+[[building]]
+id = "sawmill"
+title = "Sawmill"
+tier = "hamlet"
+needs = [{ what = "a crafting table", match = ["minecraft:crafting_table"], min = 1 }, { what = "a chest or barrel", match = ["minecraft:chest", "minecraft:barrel"], min = 1 }]
+
+[[building]]
+id = "mason_yard"
+title = "Mason's yard"
+tier = "hamlet"
+needs = [{ what = "a stonecutter", match = ["minecraft:stonecutter"], min = 1 }, { what = "a chest or barrel", match = ["minecraft:chest", "minecraft:barrel"], min = 1 }]
+
+# The Warehouse: its chests are every worker's store (inputs and outputs, no couriers); standing orders ship supply from it.
+[[building]]
+id = "warehouse"
+title = "Warehouse"
+tier = "hamlet"
+needs = [{ what = "chests or barrels", match = ["minecraft:chest", "minecraft:barrel", "minecraft:trapped_chest"], min = 8 }]
+
+[[building]]
+id = "mine_entrance"
+title = "Mine entrance"
+tier = "village"
+needs = [{ what = "ladders (the shaft)", match = ["minecraft:ladder"], min = 6 }, { what = "a chest or barrel", match = ["minecraft:chest", "minecraft:barrel"], min = 1 }]
+
+[[building]]
+id = "kitchen"
+title = "Kitchen"
+tier = "village"
+needs = [{ what = "a smoker or furnace", match = ["minecraft:smoker", "minecraft:furnace"], min = 1 }, { what = "a chest or barrel", match = ["minecraft:chest", "minecraft:barrel"], min = 1 }]
+
+[[building]]
+id = "smelter"
+title = "Smelter"
+tier = "village"
+needs = [{ what = "furnaces", match = ["minecraft:furnace", "minecraft:blast_furnace"], min = 2 }, { what = "a chest or barrel", match = ["minecraft:chest", "minecraft:barrel"], min = 1 }]
+
+[[building]]
+id = "apothecary"
+title = "Apothecary"
+tier = "village"
+needs = [{ what = "a brewing stand", match = ["minecraft:brewing_stand"], min = 1 }, { what = "a chest or barrel", match = ["minecraft:chest", "minecraft:barrel"], min = 1 }]
+
+# GD-T4 Hakurou's Dojo (subs/dojo.js): a fenced ring of at least 9 x 9 with two armour stands (`min_size` = the box at least
+# x, y, z; `entities` = entities the box must hold when its scan ends).
+[[building]]
+id = "training_yard"
+title = "Training yard"
+tier = "hamlet"
+min_size = [9, 1, 9]
+needs = [{ what = "a fence ring", match = ["*_fence", "*_fence_gate"], min = 28 }]
+entities = [{ what = "armour stands", type = "minecraft:armor_stand", min = 2 }]
+
+# EP6 nation markets (market/market.js [nation_market]): a registered Market Hall in a settlement of tier town makes the
+# nation's market node (`/ttl nation market found`). A hall of stalls: counters (barrels or chests) and awnings.
+[[building]]
+id = "market_hall"
+title = "Market Hall"
+tier = "town"
+amenity = true
+needs = [{ what = "barrels or chests (the stalls)", match = ["minecraft:barrel", "minecraft:chest", "minecraft:trapped_chest"], min = 4 },
+  { what = "an awning (wool or carpet)", match = ["*_wool", "*_carpet"], min = 8 }]
+
+[[building]]
+id = "shrine"
+title = "Shrine"
+tier = "town"
+amenity = true
+needs = [{ what = "candles", match = ["*candle"], min = 4 }, { what = "a lectern", match = ["minecraft:lectern"], min = 1 }]
+
+# CL5 (settle/studies.js): the Library, where a nation's Studies run ([studies] below). Register your own (a reading room of
+# bookshelves and a lectern) or build the `library_tempest` template.
+[[building]]
+id = "library"
+title = "Library"
+tier = "hamlet"
+needs = [{ what = "bookshelves", match = ["minecraft:bookshelf", "minecraft:chiseled_bookshelf"], min = 12 },
+  { what = "a lectern", match = ["minecraft:lectern"], min = 1 }]
+
+# CL4 (settle/defence.js): Walls and gate (ECONOMY §6.4.3 "raid defence"): a garrison behind them fights on ground +0.20
+# ([raid] ground). The box holds a stretch of wall and its gate.
+[[building]]
+id = "walls"
+title = "Walls and gate"
+tier = "town"
+needs = [{ what = "wall blocks", match = ["*_wall"], min = 48 },
+  { what = "a gate (fence gate or door)", match = ["*_fence_gate", "*_door"], min = 1 }]
+
+# ---- Feasts, Promotion rites and Honours; the festival (SO-E3 + GD-T11: events/feast.js) ---------------------------------
+# `/ttl feast hold` (the owner, at a Build Desk of a settlement or inside one of its Inns): meals_per_head meal units x
+# (subordinates + residents + guests) from the settlement's Granary ([upkeep] foods) and `cost` from the treasury (a sink).
+# For `minutes`: every subordinate of the members + loyalty (once per economy week each), the settlement + happiness for
+# happiness_days, guests (Life 2 souls of other nations within guest_radius of the Town Hall) + guest_rep with the host's
+# home faction and guest_volume of trade volume at the host's nation market; the Promotion rite and Honours (subs.toml
+# [[honour]], + honour_loyalty) are open; a petitioner named then starts + petitioner_loyalty loyal. Shion's pot: pot_chance
+# (0 = off) of feasts end in a gag and pot_seconds of Nausea. One feast per settlement every cooldown_hours.
+[feast]
+cost = { gold = 2 }
+meals_per_head = 2
+minutes = 20
+cooldown_hours = 24
+loyalty = 8
+happiness = 10
+happiness_days = 3
+guest_radius = 32
+guest_rep = 1
+guest_volume = { silver = 5 }
+petitioner_loyalty = 10
+honour_loyalty = 5
+pot_chance = 0.05
+pot_seconds = 5
+
+# The festival (`/ttl feast festival`, SO-E3): a feast plus a tournament for `minutes`; the host also pays `fee` (a sink),
+# of which `prize` goes to the tournament's winner (fee >= prize). Every nation is invited; the host's nation market P +
+# fair_p; each visiting member of another nation gives the host's owner + renown (at most renown_cap a festival). The
+# tournament takes at most entrants_max champions (one subordinate per soul) and is decided bout by bout with the battle
+# formula when the festival ends.
+[feast.festival]
+fee = { gold = 10 }
+prize = { gold = 5 }
+minutes = 60
+min_rank = "village"
+fair_p = 5
+renown = 1
+renown_cap = 5
+entrants_max = 8
+
+# ---- Craftsmen of Dwargon (GD-T8: settle/specialists.js) -------------------------------------------------------------------
+# "Hire a master" (`/ttl settle specialist hire <specialist> <building>`, the owner, at the Dwargo market within hire_radius of
+# its anchor or at the Dwargo smith's stall): the owner Friendly+ (min_band) with `faction`, a registered building of the
+# specialist's type in a settlement of the nation with a free bed (housing: buildings' `housing` - tribe residents - masters),
+# at most per_tier masters per settlement; hire_cost from the treasury (a sink). After arrive_hours (a TtlDay timer) a real
+# Tensura dwarf of the specialist's vanilla `profession` stands in the building (NoAI, persistent, its own trade screen; tags
+# ttl.specialist, ttl.spec.<nation>.<id>). It multiplies the matching job's output by `mult` (settle/workers.js mult hook).
+# The wage is billed on the first world_day of each economy week (a sink); unpaid_weeks unpaid weeks in a row, the owner
+# Hostile with the faction, or an embargo: it goes home. Battlewill and magic trainers are never specialists (G10, ER1).
+[specialists]
+faction = "dwargon"
+min_band = "friendly"
+market = "dwargo"
+hire_radius = 48
+hire_cost = { gold = 15 }
+wage = { gold = 2 }
+arrive_hours = 24
+unpaid_weeks = 2
+per_tier = { hamlet = 1, village = 2, town = 3, city = 4, kingdom = 4 }
+
+[[specialist]]
+id = "master_smith"
+title = "Master smith"
+building = "smithy"
+job = "smith"
+profession = "minecraft:weaponsmith"
+mult = 1.5
+
+[[specialist]]
+id = "master_mason"
+title = "Master mason"
+building = "mason_yard"
+job = "mason"
+profession = "minecraft:mason"
+mult = 1.5
+
+[[specialist]]
+id = "alchemist"
+title = "Alchemist"
+building = "apothecary"
+job = "apothecary"
+profession = "minecraft:cleric"
+mult = 1.5
+
+[[specialist]]
+id = "master_sawyer"
+title = "Master carpenter"
+building = "sawmill"
+job = "sawyer"
+profession = "minecraft:fletcher"
+mult = 1.5
+
+# ---- Signature industries (GD-T9: settle/signature.js) ----------------------------------------------------------------------
+# `/ttl settle signature <kind>` (the owner, at a Build Desk of a settlement of tier min_tier or more): the settlement's
+# buildings of that kind work x `mult` (settle/workers.js mult hook) and its goods are the nation market's speciality. The
+# first declaration is free and counts at once; changing it costs change_cost from the treasury (a sink) and change_days
+# without the bonus.
+[signature]
+min_tier = "village"
+mult = 1.25
+change_cost = { gold = 10 }
+change_days = 7
+
+[signature.kinds]
+potions = { title = "Potions", buildings = ["apothecary"] }
+silk = { title = "Silk and wool", buildings = ["ranch"] }
+arms = { title = "Arms and tools", buildings = ["smithy", "smelter"] }
+timber = { title = "Timber", buildings = ["woodcutter_lodge", "sawmill"] }
+stone = { title = "Stone", buildings = ["mason_yard", "mine_entrance"] }
+provisions = { title = "Provisions", buildings = ["farm", "fishery", "kitchen"] }
+
+# ---- Construction sites (CL2: settle/site.js; templates from blueprints/civic/*.py via tools/civic_bom.py -> TtlCivic) ----
+# Way (a) of §6.4.1: at a Build Desk of the settlement the owner starts a SITE from a template: `/ttl settle site start
+# <template> <x> <y> <z>` (the box's north-west-bottom corner; the door faces south). It needs a free improvement slot (a site
+# holds one until it is finished or cancelled), the template's tier, the box inside the settlement's claims and radius, no
+# overlap with a building or another site, a clear box (only `clear` blocks in it), at most max_sites open sites per tier,
+# and the template's `cost` from the treasury (a sink). It places a SITE CHEST beside the box and a fence post at each outer
+# corner (the scaffold frame). Every stage_minutes, while a member of the nation is online, each site takes the materials of
+# its next layer group out of the Site Chest (the bill of materials, `/ttl settle site bom <n>`) and lays it, bottom-up, as a
+# TtlWorks job `site` under a chunk ticket: layers_per_stage layers, x builder_factor while the nation's Builder office counts
+# (SO-S1). A layer whose materials are missing waits ("stalled"). With no member online, the `site` step of world_day gives
+# day_stages stages instead (x the away factor, A1). At 100% the frame goes, the building is registered (way (a): no scan),
+# the members are told and #world-news hears "X raises a house at Y". An upgrade (`/ttl settle site upgrade <building>
+# <template>`) is a site for the next level of a registered building of that type, on its box: it builds only what differs.
+[site]
+stage_minutes = 5
+layers_per_stage = 1
+builder_factor = 2               # layers per stage x this while the nation's Builder office counts (nations.toml [[office]])
+day_stages = 12                  # stages per world_day for a nation with no member online (x the away factor)
+preview_seconds = 30             # the particle outline of `/ttl settle site preview`
+max_sites = { hamlet = 1, village = 2, town = 3, city = 4, kingdom = 5 }   # open sites at once, by the settlement's tier
+# Blocks a site may build over (everything else in the box refuses the start): air and soft plants.
+clear = ["minecraft:air", "minecraft:cave_air", "minecraft:short_grass", "minecraft:tall_grass", "minecraft:fern",
+  "minecraft:large_fern", "minecraft:snow", "minecraft:dead_bush", "*_flower", "minecraft:dandelion", "minecraft:poppy"]
+
+# Templates. `blueprint` = blueprints/civic/<name>.py; `building` = the settle.toml building type it registers as; `level` 1-3
+# (level > 1 is an upgrade: its blueprint has FROM = the level below's blueprint); `style` = the culture variant; `tier`
+# defaults to the building type's; `cost` from the treasury at the start (§6.4.3 catalogue prices).
+[[template]]
+id = "house_tempest"
+title = "House (Tempest timber)"
+blueprint = "house_tempest"
+building = "house"
+level = 1
+style = "tempest"
+cost = { gold = 1 }
+
+[[template]]
+id = "house_dwarven"
+title = "House (dwarven stone)"
+blueprint = "house_dwarven"
+building = "house"
+level = 1
+style = "dwarven"
+cost = { gold = 1 }
+study = "masonry"               # CL5: needs the study Dwarven stonework (settle/studies.js)
+
+[[template]]
+id = "house_tempest_2"
+title = "House with a loft (Tempest timber)"
+blueprint = "house_tempest_2"
+building = "house"
+level = 2
+style = "tempest"
+cost = { gold = 1 }
+
+# Level 3 (CL5): every level 3 template needs a finished study whose `level3` lists its building type (Storeyed halls).
+[[template]]
+id = "house_tempest_3"
+title = "Hall house (Tempest timber)"
+blueprint = "house_tempest_3"
+building = "house"
+level = 3
+style = "tempest"
+cost = { gold = 2 }
+
+[[template]]
+id = "granary_tempest"
+title = "Granary (Tempest timber)"
+blueprint = "granary_tempest"
+building = "granary"
+level = 1
+style = "tempest"
+cost = { gold = 2 }
+
+[[template]]
+id = "inn_tempest"
+title = "Inn (Tempest timber)"
+blueprint = "inn_tempest"
+building = "inn"
+level = 1
+style = "tempest"
+cost = { gold = 8 }
+
+[[template]]
+id = "library_tempest"
+title = "Library (Tempest timber)"
+blueprint = "library_tempest"
+building = "library"
+level = 1
+style = "tempest"
+cost = { gold = 3 }
+
+# ---- Workers and production (CL3: settle/workers.js; GRAND_DESIGN §2.2, §2.3 A1/A2/A8, §2.6) ----------------------------
+# Nothing walks around: a production building has ONE worker, a named subordinate posted to it (`/ttl settle worker assign
+# <building> <id>`, the post `worker:<settlement>.<building>`, stowed while at work) or a HIRED hand (`/ttl settle worker hire
+# <building>`, the owner: hire_cost from the treasury, then the weekly wage on the first world_day of each week; unpaid, it
+# leaves). The `workers` step of world_day (order 22): every worker eats [upkeep] food_per_day from the settlement's Granary
+# chests (best meal first; unfed = no output, happiness unfed_happiness the next day), then works: its job's output x the away
+# factor (A1) x regency (only while no member of the nation is online: x [workers] regency, x1.0 while the Steward counts) x
+# (0.5 + happiness / 100) x its level (1 + level_step x (level - 1); levels from days worked, +evolved_level for an evolved
+# subordinate) x tool (a job with `tool` needs one in the building's chests, else x tool_missing; a tool loses tool_wear
+# durability a day) x the multipliers other packages register (GD-T8 specialists, GD-T9 signature). Fractions carry over.
+# Output goes into the nation's Warehouse (when it has one with room), else the building's own chests; what does not fit
+# waits in the building's buffer (at most buffer_days days of output) and is put in later. Converters (`recipes`) take
+# their inputs from the building's chests, then the Warehouse. Each line the Needs board shows (`/ttl settle needs`) comes
+# from the last run.
+[workers]
+per_tier = { hamlet = 3, village = 5, town = 8, city = 12, kingdom = 12 }   # workers per settlement (§9 #17)
+buffer_days = 3
+regency = 0.8
+level_days = [7, 21, 42, 70]     # days worked for level 2, 3, 4, 5
+level_step = 0.1
+evolved_level = 1
+tool_missing = 0.5
+tool_wear = 8
+hire_cost = { silver = 20 }
+wage = { silver = 5 }
+unfed_happiness = -10
+meal_happiness = [0, 5, 10]      # happiness by the best meal tier eaten the last day (tier 1, 2, 3)
+chunk_loads = 64                 # unloaded chunks one run may load to reach the chests (claimed, existing chunks)
+storage = ["minecraft:chest", "minecraft:barrel", "minecraft:trapped_chest"]
+
+[upkeep]
+food_per_day = 1                 # meal units a worker eats a day
+# Foods the Granary serves: `value` = meal units per item, `tier` = meal quality (1 raw/bread, 2 cooked, 3 Kitchen meals).
+[[upkeep.food]]
+item = "minecraft:bread"
+value = 1
+tier = 1
+[[upkeep.food]]
+item = "minecraft:baked_potato"
+value = 1
+tier = 1
+[[upkeep.food]]
+item = "minecraft:carrot"
+value = 0.5
+tier = 1
+[[upkeep.food]]
+item = "minecraft:cod"
+value = 0.5
+tier = 1
+[[upkeep.food]]
+item = "minecraft:sweet_berries"
+value = 0.5
+tier = 1
+[[upkeep.food]]
+item = "minecraft:beetroot"
+value = 0.5
+tier = 1
+[[upkeep.food]]
+item = "minecraft:potato"
+value = 0.5
+tier = 1
+[[upkeep.food]]
+item = "minecraft:cooked_cod"
+value = 1
+tier = 2
+[[upkeep.food]]
+item = "minecraft:cooked_beef"
+value = 2
+tier = 2
+[[upkeep.food]]
+item = "minecraft:cooked_chicken"
+value = 1.5
+tier = 2
+[[upkeep.food]]
+item = "minecraft:mushroom_stew"
+value = 2
+tier = 3
+[[upkeep.food]]
+item = "minecraft:rabbit_stew"
+value = 3
+tier = 3
+
+# Jobs: `building` = the settle building type it works in; producers have `output` = {item = per day}; converters have
+# `recipes` (tried in order, each batch takes the first recipe whose inputs are at hand) and `per_day` batches; `tool` =
+# globs of an item that must lie in the building's chests; `to = "granary"` puts the output into the Granary first.
+[[job]]
+id = "farmer"
+title = "Farmer"
+building = "farm"
+output = { "minecraft:wheat" = 8 }
+tool = ["*_hoe"]
+
+[[job]]
+id = "woodcutter"
+title = "Woodcutter"
+building = "woodcutter_lodge"
+output = { "minecraft:oak_log" = 8 }
+tool = ["*_axe"]
+
+[[job]]
+id = "fisher"
+title = "Fisher"
+building = "fishery"
+output = { "minecraft:cod" = 4, "minecraft:salmon" = 2 }
+tool = ["minecraft:fishing_rod"]
+to = "granary"
+
+[[job]]
+id = "rancher"
+title = "Rancher"
+building = "ranch"
+output = { "minecraft:beef" = 2, "minecraft:leather" = 1, "minecraft:white_wool" = 2 }
+tool = ["minecraft:shears"]
+
+[[job]]
+id = "miner"
+title = "Miner"
+building = "mine_entrance"
+output = { "minecraft:cobblestone" = 12, "minecraft:coal" = 3, "minecraft:raw_iron" = 2 }
+tool = ["*_pickaxe"]
+
+[[job]]
+id = "sawyer"
+title = "Sawyer"
+building = "sawmill"
+recipes = ["planks_oak", "planks_spruce", "planks_birch"]
+per_day = 8
+tool = ["*_axe"]
+
+[[job]]
+id = "mason"
+title = "Mason"
+building = "mason_yard"
+recipes = ["stone_bricks"]
+per_day = 16
+tool = ["*_pickaxe"]
+
+[[job]]
+id = "smelter"
+title = "Smelter"
+building = "smelter"
+recipes = ["iron_ingot", "gold_ingot"]
+per_day = 8
+
+[[job]]
+id = "smith"
+title = "Smith"
+building = "smithy"
+recipes = ["iron_pickaxe", "iron_axe", "shears"]
+per_day = 2
+
+[[job]]
+id = "cook"
+title = "Cook"
+building = "kitchen"
+recipes = ["rabbit_stew", "mushroom_stew", "cooked_beef", "bread"]
+per_day = 8
+to = "granary"
+
+[[job]]
+id = "apothecary"
+title = "Apothecary"
+building = "apothecary"
+recipes = ["low_potion"]
+per_day = 2
+
+[[recipe]]
+id = "planks_oak"
+input = { "minecraft:oak_log" = 1 }
+output = { "minecraft:oak_planks" = 6 }
+[[recipe]]
+id = "planks_spruce"
+input = { "minecraft:spruce_log" = 1 }
+output = { "minecraft:spruce_planks" = 6 }
+[[recipe]]
+id = "planks_birch"
+input = { "minecraft:birch_log" = 1 }
+output = { "minecraft:birch_planks" = 6 }
+[[recipe]]
+id = "stone_bricks"
+input = { "minecraft:cobblestone" = 1 }
+output = { "minecraft:stone_bricks" = 1 }
+[[recipe]]
+id = "iron_ingot"
+input = { "minecraft:raw_iron" = 1 }
+output = { "minecraft:iron_ingot" = 1 }
+[[recipe]]
+id = "gold_ingot"
+input = { "minecraft:raw_gold" = 1 }
+output = { "minecraft:gold_ingot" = 1 }
+[[recipe]]
+id = "iron_pickaxe"
+input = { "minecraft:iron_ingot" = 3, "minecraft:stick" = 2 }
+output = { "minecraft:iron_pickaxe" = 1 }
+[[recipe]]
+id = "iron_axe"
+input = { "minecraft:iron_ingot" = 3, "minecraft:stick" = 2 }
+output = { "minecraft:iron_axe" = 1 }
+[[recipe]]
+id = "shears"
+input = { "minecraft:iron_ingot" = 2 }
+output = { "minecraft:shears" = 1 }
+[[recipe]]
+id = "bread"
+input = { "minecraft:wheat" = 3 }
+output = { "minecraft:bread" = 1 }
+[[recipe]]
+id = "cooked_beef"
+input = { "minecraft:beef" = 1 }
+output = { "minecraft:cooked_beef" = 1 }
+[[recipe]]
+id = "mushroom_stew"
+input = { "minecraft:bowl" = 1, "minecraft:brown_mushroom" = 1, "minecraft:red_mushroom" = 1 }
+output = { "minecraft:mushroom_stew" = 1 }
+[[recipe]]
+id = "rabbit_stew"
+input = { "minecraft:bowl" = 1, "minecraft:cooked_rabbit" = 1, "minecraft:carrot" = 1, "minecraft:baked_potato" = 1, "minecraft:brown_mushroom" = 1 }
+output = { "minecraft:rabbit_stew" = 1 }
+[[recipe]]
+id = "low_potion"
+input = { "tensura:hipokute_grass" = 4, "minecraft:glass_bottle" = 1 }
+output = { "tensura:low_potion" = 1 }
+
+# ---- Defence, raids and war damage (CL4: settle/defence.js; ECONOMY §6.4.4, COLONY_LITE CL4, GRAND_DESIGN §2.2, §3.6) -----
+# GUARDS are named subordinates posted to a settlement (`/ttl settle guard assign <id>` at a Build Desk of it, the post
+# `guard:<n>`; stowed: the garrison is a record, GR1). A RAID is the director event `settle_raid` (events.toml): it picks one
+# settlement by its raid WEIGHT (weights[tier] x the magicule density's raid factor, GD-T10, x every factor registered with
+# TtlDefence.weight: GD-T12b's raid_weight) among settlements that keep a garrison (at least one guard who can fight), are
+# older than grace_days, were not raided within cooldown_hours, whose nation is not Rebuilding and has a member online who is
+# not a test bot (GR5: no raid while the nation is offline). The raid is the force forces[tier] (battle.toml [[force]],
+# Tensura raiders) against the strongest guard roster of the settlement, run by GD-B4 (battle/hybrid.js): live when a member
+# is within 64 blocks of the Town Hall, else a horn (arrive within 3 minutes, + the Thought Link's raid warning), else auto at
+# the predicted odds; GROUND = [hybrid] garrison_ground + ground[type] for each registered building of that type. A force
+# with an Easy NPC unit is always resolved by the numbers (no live AI: the Wave 6a spars). Blocks are never touched.
+# Held: happiness + happiness_won for happiness_days. Lost: happiness + happiness_lost for happiness_days and infra -
+# infra_damage_pct % (never below 0; buildings above the new slot count stand IDLE: no output until infra is bought back).
+# A settlement with a garrison has + garrison_happiness. War (SO-W2, nations/banners.js): a war banner that falls in a
+# settlement takes the same infra damage, unless the nation is Rebuilding.
+[raid]
+enabled = true
+grace_days = 7
+cooldown_hours = 48
+weights = { hamlet = 1.0, village = 1.5, town = 2.0, city = 2.5, kingdom = 3.0 }
+forces = { hamlet = "raid_hamlet", village = "raid_village", town = "raid_town", city = "raid_city", kingdom = "raid_kingdom" }
+guards = { hamlet = 1, village = 2, town = 3, city = 4, kingdom = 5 }   # guards a settlement asks for (the GD-T13c duty `garrison`)
+ground = { guard_post = 0.10, walls = 0.20 }
+infra_damage_pct = 10
+happiness_won = 5
+happiness_lost = -10
+happiness_days = 7
+garrison_happiness = 5
+log_size = 30                    # raids kept in ttl.defence
+
+# Capturable neutral sites (ECONOMY §6.4.4; `[[war_site]]` because CL2 already owns `[site]` in this file). A site is a canon
+# landmark, never a claim. It changes hands only through a war banner (SO-W2, nations/banners.js): a banner planted within
+# `radius` of an unheld site, or one that captures an enemy's banner there, makes its nation the holder. The holder's
+# capital receives `output` every world_day (the `defence` step) into its Warehouse (CL3; nothing without one), x the away
+# factor (A1).
+[[war_site]]
+id = "ameld_ferry"
+title = "the Ameld river ferry"
+at = "ameld_source"
+radius = 32
+output = { "minecraft:cod" = 4 }
+
+[[war_site]]
+id = "ameld_mouth"
+title = "the mouth of the Great Ameld"
+at = "ameld_mouth"
+radius = 32
+output = { "minecraft:salmon" = 4 }
+
+[[war_site]]
+id = "siss_landing"
+title = "the Lake Siss landing"
+at = "lake_siss"
+radius = 32
+output = { "minecraft:cod" = 3, "minecraft:clay_ball" = 4 }
+
+[[war_site]]
+id = "orc_field"
+title = "the Orc War battlefield"
+at = "orc_camp"
+radius = 48
+output = { "minecraft:iron_ingot" = 1 }
+
+[[war_site]]
+id = "rookie_camp"
+title = "the abandoned rookie camp"
+at = "rookie_camp"
+radius = 32
+output = { "minecraft:leather" = 2 }
+
+[[war_site]]
+id = "old_well"
+title = "the old well on the Blumund road"
+at = "old_well"
+radius = 32
+output = { "minecraft:wheat" = 6 }
+
+# ---- Magicule geography (GD-T10: settle/density.js; GRAND_DESIGN §4 T10) ------------------------------------------------
+# A settlement's DENSITY = the mean Tensura chunk max magicule (ChunkStorage.getMaxMagicule) of the (2 radius + 1)^2 chunks
+# around its Town Hall, read while they are loaded and cached on the settlement (re-read after cache_days, by the world_day
+# step `density` or `/ttl settle survey` at the desk). BANDS: the Wave 0 survey (world/build/receipts/magicule_survey.json,
+# 58 anchors) found only Tensura's biome levels: 500 everywhere (its base), 2,000 in dark forest and deep dark (+1,500),
+# 20,000 in the ancient forest core (+19,500); its quartiles all fall on 500 and cannot cut four bands, so the bounds sit
+# between the biome levels: below 500 thin (no overworld biome is: kept for area configs that lower it), 500-1,499 normal,
+# 1,500-9,999 rich (Jura's dark middle), 10,000+ saturated (the core). A running magicule_storm in the settlement's canon
+# region lifts it one band. `/ttl settle survey` (any Life 2 soul, anywhere; survey_cost from the purse, a sink) reads the
+# chunks around the soul: where you found matters. Effects (`mult` per building type, settle/workers.js mult hook; `raid` =
+# the raid weight factor, settle/defence.js).
+[density]
+radius_chunks = 2
+cache_days = 7
+bands = [[500, "thin"], [1500, "normal"], [10000, "rich"]]   # mean below -> band
+band_top = "saturated"
+survey_cost = { silver = 5 }
+
+[density.effects.thin]
+raid = 0.8
+mult = { farm = 1.1 }
+
+[density.effects.normal]
+raid = 1.0
+mult = {}
+
+[density.effects.rich]
+raid = 1.25
+mult = { apothecary = 1.25 }
+
+[density.effects.saturated]
+raid = 1.5
+mult = { apothecary = 1.5 }
+
+# ---- Studies, petitions, regional food, coach rides (CL5: settle/studies.js; COLONY_LITE §1.1-1.4 and CL5, ECONOMY §8.1a) ----
+# STUDIES are research-lite, kept small on purpose (15 rows, never a second tech tree beside Create): the owner starts one at
+# a Build Desk of a settlement with a registered Library (`/ttl settle study start <id>`). It costs `cost` from the treasury
+# (a sink) and `items`, taken from that settlement's Library chests first, then the nation's Warehouse (all or nothing), and
+# runs for `days` real days (a TtlDay timer: it survives a restart and runs while everyone is offline). At most max_open
+# studies run at once per nation (+ every finished study's `open`). `tier` = the desk's settlement tier at least;
+# `requires` = studies finished first. Finished, its effects hold for the nation for good:
+#   a template whose `study` names it can be built (CL2 site.js);  `level3` = building types whose level 3 templates open;
+#   `mult` = { family = x } on the output of every job of that family ([studies.families], the workers.js mult hook);
+#   `warning` = seconds added to a raid's horn (CL4 defence.js, after the Thought Link's);  `open` = one more study at once;
+#   `coach` = the coach fare x this.
+# A cancelled study refunds nothing.
+[studies]
+building = "library"
+max_open = 1
+log_size = 20                    # finished and cancelled studies kept per nation (for the report)
+
+# Job families (settle.toml [[job]] ids) a study's `mult` names.
+[studies.families]
+fields = ["farmer", "fisher", "rancher"]
+timber = ["woodcutter", "sawyer"]
+stone = ["miner", "mason"]
+metal = ["smelter", "smith"]
+kitchen = ["cook"]
+herbs = ["apothecary"]
+
+[[study]]
+id = "masonry"
+title = "Dwarven stonework"
+family = "civic"
+tier = "hamlet"
+cost = { gold = 3 }
+items = { "minecraft:stone_bricks" = 32, "minecraft:book" = 2 }
+days = 1
+
+[[study]]
+id = "storeys"
+title = "Storeyed halls"
+family = "civic"
+tier = "town"
+requires = ["masonry"]
+cost = { gold = 8 }
+items = { "minecraft:oak_log" = 32, "minecraft:book" = 4 }
+days = 3
+level3 = ["house", "inn", "granary"]
+
+[[study]]
+id = "archives"
+title = "Town archives"
+family = "civic"
+tier = "village"
+cost = { gold = 5 }
+items = { "minecraft:book" = 8, "minecraft:ink_sac" = 4 }
+days = 2
+open = 1
+
+[[study]]
+id = "coaching_inns"
+title = "Coaching inns"
+family = "civic"
+tier = "village"
+cost = { gold = 4 }
+items = { "minecraft:saddle" = 1, "minecraft:lead" = 2 }
+days = 2
+coach = 0.75
+
+[[study]]
+id = "crop_rotation"
+title = "Crop rotation"
+family = "craft"
+tier = "hamlet"
+cost = { gold = 2 }
+items = { "minecraft:wheat_seeds" = 32, "minecraft:book" = 1 }
+days = 1
+mult = { fields = 1.10 }
+
+[[study]]
+id = "three_fields"
+title = "The three-field system"
+family = "craft"
+tier = "town"
+requires = ["crop_rotation"]
+cost = { gold = 6 }
+items = { "minecraft:bone_meal" = 32, "minecraft:book" = 2 }
+days = 3
+mult = { fields = 1.10 }
+
+[[study]]
+id = "forestry"
+title = "Forestry"
+family = "craft"
+tier = "hamlet"
+cost = { gold = 2 }
+items = { "minecraft:oak_sapling" = 16, "minecraft:book" = 1 }
+days = 1
+mult = { timber = 1.10 }
+
+[[study]]
+id = "quarrying"
+title = "Quarrying"
+family = "craft"
+tier = "village"
+requires = ["masonry"]
+cost = { gold = 3 }
+items = { "minecraft:iron_pickaxe" = 1, "minecraft:book" = 2 }
+days = 2
+mult = { stone = 1.10 }
+
+[[study]]
+id = "bloomery"
+title = "The bloomery"
+family = "craft"
+tier = "village"
+cost = { gold = 4 }
+items = { "minecraft:iron_ingot" = 8, "minecraft:book" = 2 }
+days = 2
+mult = { metal = 1.10 }
+
+[[study]]
+id = "cookery"
+title = "Cookery"
+family = "craft"
+tier = "village"
+cost = { gold = 3 }
+items = { "minecraft:bowl" = 8, "minecraft:book" = 2 }
+days = 2
+mult = { kitchen = 1.10 }
+
+[[study]]
+id = "herb_lore"
+title = "Herb lore"
+family = "craft"
+tier = "village"
+cost = { gold = 4 }
+items = { "tensura:hipokute_grass" = 8, "minecraft:book" = 2 }
+days = 2
+mult = { herbs = 1.10 }
+
+[[study]]
+id = "guild_methods"
+title = "Guild methods"
+family = "craft"
+tier = "city"
+requires = ["forestry", "bloomery", "cookery"]
+cost = { gold = 10 }
+items = { "minecraft:book" = 8, "minecraft:emerald" = 4 }
+days = 4
+mult = { fields = 1.05, timber = 1.05, stone = 1.05, metal = 1.05, kitchen = 1.05, herbs = 1.05 }
+
+[[study]]
+id = "watch_fires"
+title = "Watch fires"
+family = "defence"
+tier = "hamlet"
+cost = { gold = 2 }
+items = { "minecraft:coal" = 16, "minecraft:torch" = 16 }
+days = 1
+warning = 30
+
+[[study]]
+id = "signal_horns"
+title = "Signal horns"
+family = "defence"
+tier = "village"
+requires = ["watch_fires"]
+cost = { gold = 4 }
+items = { "minecraft:bell" = 1, "minecraft:copper_ingot" = 8 }
+days = 2
+warning = 60
+
+[[study]]
+id = "road_scouts"
+title = "Road scouts"
+family = "defence"
+tier = "town"
+requires = ["signal_horns"]
+cost = { gold = 6 }
+items = { "minecraft:compass" = 2, "minecraft:paper" = 16 }
+days = 3
+warning = 60
+
+# PETITIONS (COLONY_LITE §1.1 "colony quests"; rule R12: a system, not a chapter): the residents post jobs on the Build Desk's
+# board. The `petitions` step of world_day (order 25) drops petitions nobody took within expire_days and posts per_day new ones
+# (at most max_open open per settlement, only in a settlement with at least one registered building; a row's `tier` = the
+# settlement tier at least). A member takes one at a desk of the settlement (`/ttl settle petition take <n>`): it runs as a
+# TtlSide job (sidequests/side.js; kind fetch: hand the items in with `/ttl settle petition turnin` or `/ttl sidequest
+# turnin`; kind cull: kill `count` of `entity`), one taker at a time. Done: the settlement + happiness for happiness_days (all
+# petitions together at most happiness_cap), the taker + merit (economy.toml [merit] weekly cap) and + guild points. Never
+# coins, never power. A failed or abandoned petition goes back on the board.
+[petitions]
+per_day = 1
+max_open = 3
+expire_days = 3
+happiness_days = 3
+happiness_cap = 10
+
+[[petition]]
+id = "firewood"
+kind = "fetch"
+title = "Firewood for the hearths"
+text = "The nights are cold. Bring 16 oak logs to the Town Hall."
+items = { "minecraft:oak_log" = 16 }
+reward = { happiness = 3, merit = 5, guild = 3 }
+
+[[petition]]
+id = "bread"
+kind = "fetch"
+title = "Bread for the sick"
+text = "The healer asks for 8 loaves of bread."
+items = { "minecraft:bread" = 8 }
+reward = { happiness = 3, merit = 5, guild = 3 }
+
+[[petition]]
+id = "wool"
+kind = "fetch"
+title = "Wool for blankets"
+text = "The children need blankets: 8 white wool."
+items = { "minecraft:white_wool" = 8 }
+reward = { happiness = 3, merit = 5, guild = 3 }
+
+[[petition]]
+id = "lanterns"
+kind = "fetch"
+title = "Lanterns for the lanes"
+text = "The lanes are dark at night. Six lanterns, please."
+items = { "minecraft:lantern" = 6 }
+tier = "village"
+reward = { happiness = 4, merit = 8, guild = 4 }
+
+[[petition]]
+id = "zombies"
+kind = "cull"
+title = "The dead walk at night"
+text = "Zombies prowl the fields. Put six of them down."
+entity = "minecraft:zombie"
+count = 6
+reward = { happiness = 4, merit = 5, guild = 5 }
+
+[[petition]]
+id = "spiders"
+kind = "cull"
+title = "Spiders in the barns"
+text = "Clear out four spiders."
+entity = "minecraft:spider"
+count = 4
+reward = { happiness = 3, merit = 5, guild = 4 }
+
+# REGIONAL FOOD (COLONY_LITE §1.2 "regional crops"): a settlement's canon region (the letter at its Town Hall, pack/config/
+# ttl/canon_regions.json) sets what some jobs yield there: [food.region.<letter>] <job id> = { item = per day } replaces that
+# job's `output` (other regions keep the [[job]] row's). FOOD DIVERSITY: at the `workers` step the distinct [[upkeep.food]]
+# items in the settlement's Granary are counted; happiness + variety[kinds] (the last value for more kinds), so settlements
+# trade food by road.
+[food]
+variety = [0, 0, 2, 4, 6, 8, 10]
+
+[food.region.J]
+title = "the Jura forest"
+farmer = { "minecraft:wheat" = 5, "minecraft:sweet_berries" = 4 }
+
+[food.region.W]
+title = "the Lake Siss marsh"
+farmer = { "minecraft:beetroot" = 6 }
+fisher = { "minecraft:cod" = 6, "minecraft:salmon" = 3 }
+
+[food.region.D]
+title = "the Dwargon foothills"
+farmer = { "minecraft:potato" = 8 }
+
+[food.region.R]
+title = "the Blumund plain"
+farmer = { "minecraft:wheat" = 6, "minecraft:carrot" = 4 }
+
+[food.region.F]
+title = "the Falmuth fields"
+farmer = { "minecraft:wheat" = 8, "minecraft:beetroot" = 2 }
+
+# COACH RIDES (COLONY_LITE §1.1 Colony Connections, adapted): from a Build Desk of one of your nation's settlements to a
+# settlement of your nation or an allied one (`/ttl settle coach <settlement>`), only along a real road: both Town Halls lie
+# within the road graph's link radius of roads that join (EP3, life/road_charter.js: the static roads and laid charters).
+# Both settlements are at least min_tier. Fare = base + per_100 for every 100 blocks of road (x a study's `coach`), paid from
+# the purse on arrival (a sink); the coach leaves after delay_seconds if the rider stays within max_move blocks.
+[coach]
+min_tier = "village"
+base = { silver = 5 }
+per_100 = { bronze = 5 }
+delay_seconds = 20
+max_move = 3

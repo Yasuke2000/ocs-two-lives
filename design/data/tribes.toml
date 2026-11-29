@@ -1,0 +1,178 @@
+# Tribes of the Jura (GD-T2: world/build/GRAND_DESIGN.md §4 T2; pack/kubejs/server_scripts/ttl/tribes/tribes.js +
+# tribes/commands.js; the chief's right-click is one +line in story/cast.js). Edit, then run `python tools/gen_data.py`
+# (check_tribes). Test: tests/ingame/tribes.rcon, restart pair tribes_a/_b.rcon.
+#
+# A TRIBE is a record (server persistentData `ttl.tribes`), not a build: its chief is a tame, NoAI statue of the tribe's own
+# Tensura entity standing at the tribe's own-world spot (design/data/own/spots.toml, role `tribe`, ref = the tribe id;
+# life/own_spots.js TtlOwnSpots.tribe). A tribe without a spot (pending) is dormant: no chief, nothing to visit. Nothing is
+# built in the world for a tribe.
+# Right-click the chief -> the tribe menu:
+#   GIFT food (the stack in your main hand): attitude + the food's points (only foods the kind likes), at most
+#        [gift] max_per_gift a gift, halved for every earlier gift of your nation to that tribe the same day; x famine_mult
+#        while any market has a famine (EP2). Gifts of a sworn nation also FEED the tribe.
+#   DUEL the champion: one of your subordinates against the tribe's champion (the battle formula's odds, a seeded draw,
+#        context safe: the loser is injured 1 h); a win is + [duel] win attitude. Once a day per tribe.
+#   OFFER PROTECTION (the nation owner) at attitude >= protect_at with free housing (beds of the nation's registered
+#        buildings, settle.toml `housing`, minus the residents it already shelters) >= housing_min: the tribe SWEARS.
+#   CONTRACT (the owner of the sworn nation): food (the hunters bring [contract] food_items to the larder each week:
+#        `/ttl tribe larder`), guards (+1 garrison unit of the tribe's kind for live fights: TtlTribes.guards, GD-B4),
+#        scouts (intel reports cost x scout_mult at the shops).
+# A sworn tribe sends PETITIONERS to the nation's capital Town Hall every [petition] every_days world_day runs: 1, or 2 at
+# attitude >= two_at. A petitioner is a real entity (tags ttl.petitioner, ttl.tribe.<id>, ttl.pet.<n>) that waits
+# [petition] hours: NAME it (`/ttl tribe name <n> <name> [low|medium|high]`: Tensura's own naming, so it takes a name slot
+# and enlists through the Name Ledger) or SETTLE it as a resident (`/ttl tribe settle <n>`: abstract, takes a housing bed;
+# CL3 counts residents_per_worker of them as one worker). Unanswered, it goes home.
+# A sworn tribe must be FED: unfed for [tribes] unfed_days world_day runs it leaves (attitude + leave_attitude).
+# Every week_days runs the tribe re-decides: a rival nation with an offer, free housing and attitude court_margin above the
+# sworn one takes it over; a sworn nation that fell below protect_at loses it.
+# The Boastful Envoy (director event tribe_envoy): a tribe's champion visits an online member's nation and demands fealty:
+# `/ttl tribe envoy accept` (the duel; win + [envoy] win attitude and a petitioner, lose loyalty lose_loyalty on every
+# subordinate of the soul who accepted) or `refuse` ([envoy] refuse attitude); unanswered after answer_minutes = refused.
+# Gates: a tribe with `milestone` stays closed (no chief, no dealings) until world.toml's milestone is reached
+# (TtlChronicle): goblins and wolves at launch, lizardmen from lizard_pact, orcs after act 3 (tempest_town).
+
+[tribes]
+attitude_min = -100
+attitude_max = 100
+protect_at = 50              # attitude needed to offer protection
+housing_min = 2              # free housing beds needed to offer protection
+unfed_days = 14              # world_day runs without food before a sworn tribe leaves
+leave_attitude = -30         # what leaving costs the nation's attitude
+week_days = 7                # world_day runs between re-decisions
+court_margin = 10            # a rival's attitude must be this much higher to take a sworn tribe over
+reach = 6                    # a soul deals with a chief within this many blocks
+chief_check_ticks = 400      # the chief and petitioner loop
+rep_per_attitude = 5         # 1 reputation with the tribe's faction per this much attitude gained (lizardmen, orc_horde)
+rep_cap = 3                  # at most this much reputation from one gift or duel
+
+[gift]
+max_items = 16               # at most this many items of the stack are taken
+max_per_gift = 20            # attitude from one gift at most (before halving and famine)
+famine_mult = 2
+# Food points per item, by what the kind likes.
+goblin = { "minecraft:bread" = 2, "minecraft:cooked_beef" = 3, "minecraft:cooked_porkchop" = 3, "minecraft:cooked_mutton" = 3, "minecraft:cooked_chicken" = 2, "minecraft:baked_potato" = 1, "minecraft:apple" = 1, "minecraft:sweet_berries" = 1 }
+direwolf = { "minecraft:beef" = 3, "minecraft:porkchop" = 3, "minecraft:mutton" = 3, "minecraft:chicken" = 2, "minecraft:rabbit" = 2, "minecraft:cooked_beef" = 2, "minecraft:bone" = 1 }
+lizardman = { "minecraft:cod" = 2, "minecraft:salmon" = 3, "minecraft:cooked_cod" = 2, "minecraft:cooked_salmon" = 3, "minecraft:bread" = 1 }
+orc = { "minecraft:bread" = 3, "minecraft:baked_potato" = 2, "minecraft:cooked_beef" = 3, "minecraft:cooked_porkchop" = 3, "minecraft:potato" = 1, "minecraft:carrot" = 1, "minecraft:wheat" = 1 }
+
+[duel]
+win = 15
+champion_lvl = 3             # the champion's level on the sheet of its type (battle.toml [samples] or the sample cache)
+champion_loy = 60
+
+[petition]
+every_days = 7               # world_day runs between petitioner visits of a sworn tribe
+two_at = 80                  # attitude for a second petitioner
+hours = 48                   # how long a petitioner waits
+residents_per_worker = 5     # CL3: this many residents count as one worker
+
+[contract]
+kinds = ["food", "guards", "scouts"]
+food_items = { "minecraft:cooked_beef" = 8 }   # the food contract's weekly delivery to the larder (direwolf/lizardman tribes: their own catch below)
+food_by_kind = { direwolf = { "minecraft:cooked_mutton" = 8 }, lizardman = { "minecraft:cooked_salmon" = 8 }, orc = { "minecraft:baked_potato" = 12 } }
+larder_max = 64              # items kept for the nation at most
+guards = 1                   # garrison units of the tribe's kind
+scout_mult = 0.9             # intel reports at the shops
+
+[envoy]
+win = 25
+refuse = -10
+lose_loyalty = -3
+answer_minutes = 10
+
+# The tribes. kind = goblin | direwolf | lizardman | orc (the gift table and the chief kind); type = the Tensura entity of
+# the chief, the champion and the petitioners; chief = the npcs.toml [[kind]] (a statue kind) whose name and colour the
+# chief wears; faction = factions.toml id whose reputation follows attitude ("" = none); milestone = world.toml milestone
+# that opens the tribe ("" = launch); size = members (flavour, the larder and envoy texts).
+[[tribe]]
+id = "hamlet_goblins"
+title = "the goblins of the forest hamlet"
+kind = "goblin"
+type = "tensura:goblin"
+chief = "tribe_chief_goblin"
+faction = ""
+milestone = ""
+size = 24
+
+[[tribe]]
+id = "riverbend_goblins"
+title = "the goblins of the river bend"
+kind = "goblin"
+type = "tensura:goblin"
+chief = "tribe_chief_goblin"
+faction = ""
+milestone = ""
+size = 18
+
+[[tribe]]
+id = "stoneford_goblins"
+title = "the goblins of the stone ford"
+kind = "goblin"
+type = "tensura:goblin"
+chief = "tribe_chief_goblin"
+faction = ""
+milestone = ""
+size = 20
+
+[[tribe]]
+id = "thornwood_goblins"
+title = "the goblins of the thornwood"
+kind = "goblin"
+type = "tensura:goblin"
+chief = "tribe_chief_goblin"
+faction = ""
+milestone = ""
+size = 15
+
+[[tribe]]
+id = "east_hills_pack"
+title = "the direwolf pack of the eastern hills"
+kind = "direwolf"
+type = "tensura:direwolf"
+chief = "tribe_chief_direwolf"
+faction = ""
+milestone = ""
+size = 12
+
+[[tribe]]
+id = "north_wood_pack"
+title = "the direwolf pack of the northern wood"
+kind = "direwolf"
+type = "tensura:direwolf"
+chief = "tribe_chief_direwolf"
+faction = ""
+milestone = ""
+size = 10
+
+[[tribe]]
+id = "siss_lizardmen"
+title = "the lizardmen of the Siss stilt village"
+kind = "lizardman"
+type = "tensura:lizardman"
+chief = "tribe_chief_lizardman"
+faction = "lizardmen"
+milestone = "lizard_pact"
+size = 40
+
+[[tribe]]
+id = "bivouac_orcs"
+title = "the orc survivors at the old bivouac"
+kind = "orc"
+type = "tensura:orc"
+chief = "tribe_chief_orc"
+faction = "orc_horde"
+milestone = "tempest_town"
+size = 30
+
+# The test tribe: no spot, opened and placed only by the test hook (`ttl tribe test <id> chief <x y z>`); never listed to
+# players while it has no test position.
+[[tribe]]
+id = "test_goblins"
+title = "the test goblins"
+kind = "goblin"
+type = "tensura:goblin"
+chief = "tribe_chief_goblin"
+faction = ""
+milestone = ""
+size = 8
+test = true

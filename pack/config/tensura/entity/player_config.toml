@@ -35,7 +35,7 @@
 	#The maximum amount of Magicule that the namer can lose from naming a target.
 	maxCost = 3000000.0
 	#Random names for Subordinate Naming.
-	randomNames = ["Subordinate", "Pet", "MinhEragon", "Arthur", "Chris", "Nightishaman", "Gen", "Burack", "JustSomebody", "Noii", "Stewy", "Leo", "Onyx", "Nie", "Hunter", "Gold", "Alex", "Steve", "Viciel", "Sen", "Remkes", "Welt", "R.E", "Borniuus", "Romance", "Memoires", "Dranyas", "SunWine", "Slime", "Kiziro", "AxelDude", "3xMike", "Noxus", "Gwum", "Issimat", "Cipher", "Geld", "Benimaru", "Shion", "Shuna", "Rimuru", "Veldora", "Hakurou", "Milim", "Gabiru", "Souei", "Ranga", "Gobta", "Rigurd", "Beretta", "Clayman", "Leon", "Ifrit", "Mjurran", "Carrion", "Zegion", "Apito", "Luminous", "Dino", "Frey", "Dagruel", "Leon", "Guy", "Diablo", "Carrera", "Testarossa", "Ultima", "Misery", "Rain"]
+	randomNames = ["Subordinate", "Pet", "MinhEragon", "Arthur", "Chris", "Nightishaman", "Gen", "Burack", "JustSomebody", "Noii", "Stewy", "Leo", "Onyx", "Nie", "Hunter", "Gold", "Alex", "Steve", "Viciel", "Sen", "Remkes", "Welt", "R.E", "Borniuus", "Romance", "Memoires", "Dranyas", "SunWine", "Slime", "Kiziro", "AxelDude", "3xMike", "Noxus", "Gwum", "Issimat", "Cipher", "Grubnak", "Snagrot", "Tavik", "Morra", "Bruk", "Kesh", "Ulga", "Fenn", "Dorrik", "Vasha", "Rook", "Tamsin", "Okko", "Brann", "Ysolde", "Garrow"]
 
 [Reputation]
 	#The maximum amount of reputation the player can get from dwarves.

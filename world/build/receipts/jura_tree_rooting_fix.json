@@ -1,0 +1,13 @@
+{
+ "id": "jura_tree_rooting_fix",
+ "title": "Worldgen trees floating 1-3 blocks above plated ground",
+ "status": "BUILT",
+ "interpretation": "gaps under the lowest trunk log filled with the same log",
+ "job_ids": [
+  "fix_tempest_ring_trees_* (63 jobs, 4068 cells)",
+  "j20261124-005317-510 (ogre area, 600 cells)"
+ ],
+ "checks": {
+  "note": "pattern likely on other plated sites in all regions"
+ }
+}

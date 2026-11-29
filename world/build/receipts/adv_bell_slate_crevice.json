@@ -1,0 +1,129 @@
+{
+ "id": "bell_slate_crevice",
+ "title": "Bell-Slate Crevice",
+ "status": "BUILT",
+ "note": "host biome minecraft:wooded_badlands road 176m; trail 227 blocks",
+ "anchor_xyz": [
+  3259,
+  62,
+  -29
+ ],
+ "rotation": "W",
+ "habitat_contract": "dry_rock",
+ "entrance_xyz": [
+  3259,
+  62,
+  -18
+ ],
+ "jobs": [
+  "j20261124-002631-60",
+  "j20261124-002714-63",
+  "j20261124-002716-65",
+  "j20261124-003601-266"
+ ],
+ "trail_len": 227,
+ "junction_signs": [
+  [
+   3132,
+   70,
+   -117
+  ],
+  [
+   3130,
+   71,
+   -117
+  ],
+  [
+   3133,
+   70,
+   -117
+  ]
+ ],
+ "lectern_book_xyz": [
+  3260,
+  63,
+  -19
+ ],
+ "rumor": "“Three knocks mean a buried bell. Follow the loudest.”",
+ "rumor_speaker": "Slate splitter who hears a ringing after rain",
+ "clue": "The loud opening reflects a distant loose slab; a wet stripe points to the actual resonant fin.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     3259,
+     -18
+    ],
+    "top": 64,
+    "ground_out": 63,
+    "diff": -1
+   },
+   "exit": {
+    "pos": [
+     3281,
+     -18
+    ],
+    "top": 64,
+    "ground_out": 64,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     3259,
+     -18
+    ],
+    "top": 64,
+    "ground_out": 63,
+    "diff": -1
+   },
+   "exit": {
+    "pos": [
+     3281,
+     -18
+    ],
+    "top": 64,
+    "ground_out": 64,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-003601-266"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "hay_bale",
+   "job": "j20261124-003601-266"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-003601-266"
+  }
+ ],
+ "programs": "world/build/programs/adventures/bell_slate_crevice_*.json",
+ "after_render": "build\\forge\\region\\heightmap_3229_-59_3319_31.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:plains",
+  "ocean_dist_blocks_raster": 124,
+  "water_dist_blocks_raster": 124,
+  "road_dist_m": 175,
+  "compromises": [
+   "flat host minecraft:plains (no real rock/ridge/slope; building provides the rock)"
+  ]
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

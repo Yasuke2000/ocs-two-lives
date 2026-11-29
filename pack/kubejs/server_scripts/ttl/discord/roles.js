@@ -81,7 +81,7 @@ const TtlDiscordRoles = {
       if (!TtlDiscord.isBot(acc.getInGameName()) && acc.getDiscordID()) links[String(acc.getUuid())] = String(acc.getDiscordID())
     }
     // Unlike the read-only nation displays, deletion needs a successful parse, even on a damaged save.
-    var all = JSON.parse(String(server.persistentData.getString(TtlNations.KEY)) || '{}')
+    var all = JSON.parse(TtlStore.getRaw(server.persistentData, TtlNations.KEY) || '{}')
     if (!all || typeof all !== 'object' || Array.isArray(all)) throw new Error('invalid nation records')
     var keys = Object.keys(all).sort((a, b) => Number(all[a].founded) - Number(all[b].founded) || a.localeCompare(b))
     var wanted = {}
@@ -114,8 +114,8 @@ const TtlDiscordRoles = {
     var plan = this.nationPlan(server)
     if (!plan) return
     var storage = 'ttl.discord.nationroles.' + guild.getId()
-    var state = JSON.parse(String(server.persistentData.getString(storage)) || '{}')
-    var save = () => server.persistentData.putString(storage, JSON.stringify(state))
+    var state = JSON.parse(TtlStore.getRaw(server.persistentData, storage) || '{}')
+    var save = () => TtlStore.putJSON(server.persistentData, storage, state)
     var pending = 1
     var finish = () => { if (--pending === 0) this.nationBusy = false }
     var request = (action, success, failure) => {

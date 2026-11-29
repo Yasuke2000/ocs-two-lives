@@ -1,0 +1,52 @@
+{
+ "id": "eastern_border_fort",
+ "title": "Small border fort at the foot of the imperial pass",
+ "status": "EXTRA",
+ "anchor_xyz": [
+  3105,
+  70,
+  -1025
+ ],
+ "boxes_placed": [
+  {
+   "what": "18x15 stone-brick fort with crenels, NW keep with inner stair and lookout, andesite barracks shed, east gate + 3-wide path to imperial_volcano_road; 115 surface lava cells south of it turned to water",
+   "from": [
+    3094,
+    61,
+    -1034
+   ],
+   "to": [
+    3140,
+    95,
+    -998
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-004709-437",
+  "j20261124-004725-440",
+  "j20261124-004748-441",
+  "j20261124-005412-513"
+ ],
+ "sources": [
+  {
+   "url": "owner instruction (coordinator message, 24/11/2026)",
+   "what": "add fitting extras in the region"
+  }
+ ],
+ "literal": "none (not a canon location)",
+ "interpretation": "EXTRA: our interpretation (no primary source); placed sparse, away from canon sites, per owner instruction 24/11/2026. Pre-war, unmanned, no faction banner claims.",
+ "checks": {
+  "walkable_in_out": "gate <-> road",
+  "no_floating": "filled to ground",
+  "roads_water_kept": "road untouched; lava pool -> pond"
+ },
+ "ref_images": [],
+ "after_render": null,
+ "programs": [
+  "world/build/programs/extras/eastern_border_fort.json",
+  "world/build/programs/extras/border_fort_path.json",
+  "world/build/programs/extras/fort_lava_pond.json",
+  "world/build/programs/extras/cleanup_fort.json"
+ ]
+}

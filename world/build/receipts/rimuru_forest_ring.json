@@ -1,0 +1,137 @@
+{
+ "id": "rimuru_forest_ring",
+ "title": "Great Forest of Jura ring around Rimuru Village (Tempest clearing)",
+ "status": "BUILT",
+ "anchor": [
+  0,
+  70,
+  0
+ ],
+ "boxes": [
+  {
+   "from": [
+    -236,
+    60,
+    -246
+   ],
+   "to": [
+    236,
+    96,
+    226
+   ],
+   "note": "81 tiles, none touching protected box -47..47/-59..35"
+  }
+ ],
+ "job_ids": [
+  "j20261124-002524-36",
+  "j20261124-002527-37",
+  "j20261124-002531-39",
+  "j20261124-002534-40",
+  "j20261124-002537-42",
+  "j20261124-002543-45",
+  "j20261124-002546-46",
+  "j20261124-002547-47",
+  "j20261124-002550-48",
+  "j20261124-002555-49",
+  "j20261124-002559-50",
+  "j20261124-002602-51",
+  "j20261124-002605-54",
+  "j20261124-002608-56",
+  "j20261124-002612-57",
+  "j20261124-002615-58",
+  "j20261124-002619-59",
+  "j20261124-002637-61",
+  "j20261124-002713-62",
+  "j20261124-002715-64",
+  "j20261124-002719-66",
+  "j20261124-002719-68",
+  "j20261124-002722-71",
+  "j20261124-002726-75",
+  "j20261124-002730-78",
+  "j20261124-002735-80",
+  "j20261124-002739-82",
+  "j20261124-002742-85",
+  "j20261124-002748-87",
+  "j20261124-002752-90",
+  "j20261124-002756-91",
+  "j20261124-002800-92",
+  "j20261124-002803-93",
+  "j20261124-002808-94",
+  "j20261124-002812-95",
+  "j20261124-002816-96",
+  "j20261124-002820-97",
+  "j20261124-002827-98",
+  "j20261124-002836-100",
+  "j20261124-002849-102",
+  "j20261124-002903-103",
+  "j20261124-002911-105",
+  "j20261124-002920-107",
+  "j20261124-002924-109",
+  "j20261124-002924-111",
+  "j20261124-002932-112",
+  "j20261124-002937-113",
+  "j20261124-002942-114",
+  "j20261124-002947-117",
+  "j20261124-002949-118",
+  "j20261124-002953-120",
+  "j20261124-002957-122",
+  "j20261124-003001-124",
+  "j20261124-003005-127",
+  "j20261124-003009-129",
+  "j20261124-003013-131",
+  "j20261124-003016-133",
+  "j20261124-003020-135",
+  "j20261124-003024-137",
+  "j20261124-003028-139",
+  "j20261124-003031-141",
+  "j20261124-003035-143",
+  "j20261124-003039-146",
+  "j20261124-003044-148",
+  "j20261124-003048-150",
+  "j20261124-003052-151",
+  "j20261124-003056-153",
+  "j20261124-003100-156",
+  "j20261124-003104-158",
+  "j20261124-003107-160",
+  "j20261124-003111-163",
+  "j20261124-003115-166",
+  "j20261124-003118-169",
+  "j20261124-003122-172",
+  "j20261124-003123-173",
+  "j20261124-003126-175",
+  "j20261124-003129-178",
+  "j20261124-003132-180",
+  "j20261124-003136-181",
+  "j20261124-003139-183",
+  "j20261124-003142-186"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no6",
+   "what": "ep6 stills: bright broadleaf Jura forest, tall straight trunks, rounded light-green crowns (refs/rimuru_forest/ep06_img2.jpg)"
+  },
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no10",
+   "what": "ep10 page (timeframe)"
+  },
+  {
+   "url": "C:/ttl/r2-handover/02-kaart-en-terrein/terrain/roads.json",
+   "what": "road corridors kept open"
+  }
+ ],
+ "literal": "Tempest's early village stands in a clearing inside the Great Forest of Jura; forest is dense, broadleaf, tall trunks.",
+ "interpretation": "Programmatic ring (forest_gen.py, seed 2611): 2857 trees (oak, birch, Jura giant 2x2 oaks with root flare and branches, dark oak, spruce, bushes/azalea), ferns/large ferns, moss, podzol, coarse dirt, mushrooms, hipokute grass, 2 fallen logs. Empty within ~36 blocks of the village box, sparse 36-70, dense 70+ until it meets the existing worldgen forest (~190 out). Leaves persistent. Scale is our interpretation.",
+ "checks": {
+  "rooted": "every trunk column filled down to its own ground; footprint slope <=1; only on grass/dirt/podzol/moss",
+  "roads": "no trunk within 7+canopy (near village) / 3+canopy (outer) of road blocks or roads.json corridors; no canopy over roads near village - sight lines to the village kept",
+  "water_lava": "no trunks within 2 of water, 10 of surface lava",
+  "village": "nothing within protected box + 3 margin; tiles never touch it",
+  "verify": "world heightmap after placement (refs/rimuru_forest/after_heightmap_world.png); trunk bases read back as log on grass/podzol"
+ },
+ "ref_images": [
+  "refs/rimuru_forest/ep06_img2.jpg",
+  "refs/rimuru_forest/ep06_img1.jpg"
+ ],
+ "after_render": "refs/rimuru_forest/after_heightmap_world.png",
+ "programs": "programs/rimuru_forest/ (forest_gen.py, tile_*.json, plan.json, trees.json)"
+}

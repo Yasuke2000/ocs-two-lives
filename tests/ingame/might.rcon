@@ -1,0 +1,100 @@
+# Threat ratings (GD-T7a: battle/might.js; design/data/battle.toml [might]; formula v2 26/11/2026). A real nation on the Wave 0
+# probe platform: TtlBotMigA (owner) and TtlBotMigB. Rosters of known CP (stowed fixture records, `ttl sub test fake`):
+#   A: three "Gobtas" (CP 168) and "Ranga" (181)            B: two Gobtas, one Ranga, two wild goblins (34)
+# Might = the 8 highest of the 9 (181 181 168 168 168 168 168 34 = 1,236; v2 has no numbers bonus): Hazard
+# (Minor < 800 <= Hazard < 3,300). A member unseen for more than a week does not count (X13: TtlAway.factor 0): with B away
+# 200 h only A's four count: 3 x 168 + 181 = 685, Minor. A soul's own Might is the same rule over its roster.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotMigA
+ttlbot spawn TtlBotMigB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotMigA drop
+ttl nation test TtlBotMigB leaveparty
+ttl nation test TtlBotMigA leaveparty
+ttl nation test TtlBotMigA life2
+ttl nation test TtlBotMigB life2
+ttl away test TtlBotMigA reset
+ttl away test TtlBotMigB reset
+execute in minecraft:overworld run tp TtlBotMigA 2 150 -2995
+execute in minecraft:overworld run tp TtlBotMigB 3 150 -2995
+ttl as TtlBotMigA ftbteams party create TtlBotMigParty
+ttl as TtlBotMigA ftbteams party invite TtlBotMigB
+ttl as TtlBotMigB ftbteams party join TtlBotMigA
+ttl nation test TtlBotMigA boss1
+ttl econ give TtlBotMigA 5000
+ttl nation expect TtlBotMigA try_found_TtlBotMight ok
+ttl sub test TtlBotMigA wipe
+ttl sub test TtlBotMigB wipe
+ttl sub test TtlBotMigA fake Gobtaone tensura:goblin 20 7 11 1750 3 60 infantry
+ttl sub test TtlBotMigA fake Gobtatwo tensura:goblin 20 7 11 1750 3 60 infantry
+ttl sub test TtlBotMigA fake Gobtathree tensura:goblin 20 7 11 1750 3 60 infantry
+ttl sub test TtlBotMigA fake Ranga tensura:direwolf 45 8 0 9875 2 80 beast
+ttl sub test TtlBotMigB fake Gobtafour tensura:goblin 20 7 11 1750 3 60 infantry
+ttl sub test TtlBotMigB fake Gobtafive tensura:goblin 20 7 11 1750 3 60 infantry
+ttl sub test TtlBotMigB fake Rangatwo tensura:direwolf 45 8 0 9875 2 80 beast
+ttl sub test TtlBotMigB fake Grubone tensura:goblin 12 1 0 700 1 50 infantry
+ttl sub test TtlBotMigB fake Grubtwo tensura:goblin 12 1 0 700 1 50 infantry
+ttl sub expect TtlBotMigB cp last 34
+# The nation: the top 8 of 9 units x COH 1.30.
+ttl might expect TtlBotMight might 1236
+ttl might expect TtlBotMight class Hazard
+ttl might expect TtlBotMight units 8
+ttl might expect soul TtlBotMigA might 685
+ttl might expect soul TtlBotMigA class Minor
+execute as TtlBotMigA run ttl might
+ttl might TtlBotMight
+# X13: B unseen for 200 h does not count.
+ttl away test TtlBotMigB offline 200
+ttl might expect TtlBotMight might 685
+ttl might expect TtlBotMight class Minor
+ttl away test TtlBotMigB reset
+ttl might expect TtlBotMight might 1236
+# GD-T7b (world/notice.js): the class change is public (#world-news, the class only) and lands in the members' ledger; a
+# Calamity registers a challenger party (also in the Notice queue) and, with the founding grace pinned past, the Notice
+# step puts the nation on tier 4, where the Church's mood is one band worse (GD-T12a church_mood, the wary column: T7's
+# shift). Eight knight-spider-like fixtures (CP 444 each: Might 3,552) make it Calamity.
+ttl might notice test wipe
+ttl might notice test hold on
+ttl notice test TtlBotMigA reset
+ttl might notice test refresh
+ttl sub test TtlBotMigA fake Spidone tensura:knight_spider 90 22 8 10000 1 50 beast
+ttl sub test TtlBotMigA fake Spidtwo tensura:knight_spider 90 22 8 10000 1 50 beast
+ttl sub test TtlBotMigA fake Spidthree tensura:knight_spider 90 22 8 10000 1 50 beast
+ttl sub test TtlBotMigA fake Spidfour tensura:knight_spider 90 22 8 10000 1 50 beast
+ttl sub test TtlBotMigB fake Spidfive tensura:knight_spider 90 22 8 10000 1 50 beast
+ttl sub test TtlBotMigB fake Spidsix tensura:knight_spider 90 22 8 10000 1 50 beast
+ttl sub test TtlBotMigB fake Spidseven tensura:knight_spider 90 22 8 10000 1 50 beast
+ttl sub test TtlBotMigB fake Spideight tensura:knight_spider 90 22 8 10000 1 50 beast
+ttl sub expect TtlBotMigB cp last 444
+ttl might expect TtlBotMight might 3552
+ttl might expect TtlBotMight class Calamity
+ttl might notice expect TtlBotMight challenge none
+ttl might notice test refresh
+ttl news expect world_news TtlBotMight is now rated Calamity
+ttl away expect TtlBotMigB lines threat 1
+ttl might notice expect TtlBotMight challenge queued
+ttl might notice expect TtlBotMight queued 1
+ttl notice test TtlBotMigA age 30
+ttl notice test TtlBotMigA step
+ttl notice expect TtlBotMigA tier 4
+ttl notice expect TtlBotMigA stance church wary
+ttl notice expect TtlBotMigA mood holy_church -1
+# And back down: B unseen, only A's eight count (4 x 444 + 181 + 3 x 168 = 2,461): Hazard, the falling line.
+ttl away test TtlBotMigB offline 200
+ttl might notice test refresh
+ttl news expect world_news TtlBotMight is no longer rated Calamity: Hazard now
+ttl away test TtlBotMigB reset
+ttl might notice test wipe
+ttl notice test TtlBotMigA reset
+# Clean up.
+ttl sub test TtlBotMigA wipe
+ttl sub test TtlBotMigB wipe
+ttl nation test TtlBotMigA drop
+ttl nation test TtlBotMigB leaveparty
+ttl nation test TtlBotMigA leaveparty
+ttl probe cleanup
+ttlbot remove TtlBotMigA
+ttlbot remove TtlBotMigB
+ttlbot remove TtlBotProbe

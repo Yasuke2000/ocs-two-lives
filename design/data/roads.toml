@@ -144,3 +144,40 @@ chaos = 3
 balance = "dark_deed"
 renown = -1
 story = "A soul in {region} has cut down people who meant it no harm."
+
+# ---- caravans (EP4, market/caravan.js): escorting a caravan to its market, or raiding it on the road ---------------------
+# caravan.escort good: an escort when the caravan arrives; `victim` goes to the caravan's faction (its origin market's).
+# caravan.raid dark: a soul killed the caravan master or its pack animal; the caravan's faction -20, the Orc Horde and the
+# Outcast +10 (its good route is letting it pass: nothing is paid for that).
+[[choice]]
+id = "caravan.escort"
+label = "Escort a caravan to its market"
+fair = "good"
+[choice.good]
+order = 1
+balance = "light_deed"
+victim = 2
+
+[[choice]]
+id = "caravan.raid"
+label = "Raid a caravan on the road"
+fair = "good"
+[choice.good]
+balance = "none"
+[choice.dark]
+chaos = 3
+balance = "dark_deed"
+rep = { orc_horde = 10, outcast = 10 }
+victim = -20
+renown = -1
+story = "A caravan was cut down on the road in {region}; its cargo is gone."
+
+# ---- Laplace's errand (EP1b, market/laplace.js): carrying a sealed case for the masked jester, no questions asked -------
+[[choice]]
+id = "laplace.errand"
+label = "Carry Laplace's sealed case"
+fair = "grey"
+[choice.grey]
+chaos = 1
+balance = "none"
+rep = { outcast = 1 }

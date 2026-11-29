@@ -130,7 +130,7 @@ ServerEvents.commandRegistry(event => {
     var server = srv(ctx)
     var f = TtlNecroCmd.facts(server, p)
     say(ctx, `necro ${p.username}: ${Object.keys(f).sort().map(k => `${k}=${f[k]}`).join(' ')}`)
-    say(ctx, `necro ${p.username}: ${String(p.persistentData.getString(TtlNecro.KEY))}`)
+    say(ctx, `necro ${p.username}: ${TtlStore.getRaw(p.persistentData, TtlNecro.KEY)}`)
     return 1
   }
   var points = ctx => {

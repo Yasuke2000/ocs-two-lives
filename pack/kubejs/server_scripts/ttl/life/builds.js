@@ -34,6 +34,10 @@
 //    tools/verify_build.py reads the corner from that line (non-overworld builds: --dimension <dim>).
 // A column that is void (no terrain at all, e.g. the Spirit Corridor) is left alone: ground = "fixed" builds
 // float in a void dimension exactly as the blueprint says.
+// Own world (life/own_world.js, ttl.world.own): the overworld builds are hand-built there, so they are never queued (the
+// boot queue and `place all` leave them out; a named `place` still works) and `list` says "hand-built (own world)"; the
+// builds in our own dimensions (Mortal Realm, Spirit Domain, Walpurgis, Spirit Corridor) are placed as on any world, and
+// no build waits for Tempest or Dwargon, whose placers are off there.
 const TtlBuilds = {
   START_DELAY: 1800, // after Tempest (300), Dwargon (200) and the landmarks (900 + their own queue)
   GAP: 100, // ticks between two builds
@@ -55,6 +59,11 @@ const TtlBuilds = {
 
   all() {
     return TtlData.builds || []
+  },
+
+  // true for a build the own world has hand-built (its overworld builds): never queued by the boot queue or `place all`.
+  ownSkip(server, b) {
+    return typeof TtlOwnWorld !== 'undefined' && TtlOwnWorld.on(server) && b.dimension === TtlLife.OVERWORLD
   },
 
   find(name) {
@@ -552,6 +561,7 @@ const TtlBuilds = {
   othersBusy(server) {
     try {
       if (typeof TtlLandmarks !== 'undefined' && (TtlLandmarks.busy || TtlLandmarks.queue.length > 0)) return true
+      if (typeof TtlOwnWorld !== 'undefined' && TtlOwnWorld.on(server)) return false // their placers are off there
       var data = server.persistentData
       var waiting = (typeof TTL_TEMPEST_VERSION !== 'undefined' && data.getInt('ttl.tempest.version') !== TTL_TEMPEST_VERSION) ||
         (typeof TTL_DWARGON_VERSION !== 'undefined' && data.getInt('ttl.dwargon.version') !== TTL_DWARGON_VERSION)
@@ -676,7 +686,7 @@ const TtlBuilds = {
     var data = server.persistentData
     var self = this
     return this.all().filter(b => data.getInt(self.key(b, 'version')) !== b.version &&
-      data.getInt(self.key(b, 'fails')) < self.BOOT_ATTEMPTS)
+      data.getInt(self.key(b, 'fails')) < self.BOOT_ATTEMPTS && !self.ownSkip(server, b))
   },
 
   schedule(server) {
@@ -704,6 +714,7 @@ const TtlBuilds = {
     var at = this.str(server, b, 'at')
     var state = v === b.version ? `placed at ${at}` : v ? `placed v${v} at ${at}, v${b.version} pending` :
       data.getInt(this.key(b, 'fails')) ? `FAILED ${data.getInt(this.key(b, 'fails'))}x` : 'pending'
+    if (v !== b.version && this.ownSkip(server, b)) state = 'hand-built (own world)'
     if (this.current === b.name) state += ' (placing)'
     else if (this.queue.some(q => q.name === b.name)) state += ' (queued)'
     return `${b.name}: ${b.title}, near ${b.x} ${b.z} in ${b.dimension}, ${state}`
@@ -758,6 +769,7 @@ const TtlBuilds = {
 }
 
 ServerEvents.loaded(event => {
+  TtlOwnWorld.skip(event.server, 'the canon overworld builds') // pending() leaves them out; the other dimensions' go on
   TtlBuilds.schedule(event.server)
   if (TtlBuilds.all().length > 0) TtlBuilds.watch(event.server)
 })
@@ -793,10 +805,12 @@ ServerEvents.commandRegistry(event => {
     one: (server, b) => request(ctx, server, b, force),
     all: server => {
       var n = 0
+      var own = 0
       TtlBuilds.all().forEach(b => {
-        n += request(ctx, server, b, force)
+        if (TtlBuilds.ownSkip(server, b)) own++
+        else n += request(ctx, server, b, force)
       })
-      say(ctx, `${n} of ${TtlBuilds.all().length} builds queued, one by one`)
+      say(ctx, `${n} of ${TtlBuilds.all().length} builds queued, one by one${own ? ` (${own} overworld builds left out: own world, hand-built)` : ''}`)
       return n
     }
   })

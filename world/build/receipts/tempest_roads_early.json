@@ -1,0 +1,74 @@
+{
+ "id": "tempest_roads_early",
+ "title": "Early Tempest roads: tempest_dwargon and tempest_blumund narrowed 5 -> 3 wide",
+ "status": "BUILT",
+ "anchor_xyz": [
+  0,
+  70,
+  -110
+ ],
+ "boxes_placed": [
+  {
+   "what": "~7500 outer-edge road cells (offset 2) turned back into surrounding ground (mostly grass_block); ~250 centre cobblestone cells -> dirt_path/coarse_dirt",
+   "from": [
+    -1450,
+    40,
+    -1340
+   ],
+   "to": [
+    780,
+    150,
+    -60
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-094801-1456",
+  "j20261124-094801-1457",
+  "j20261124-094802-1458",
+  "j20261124-094802-1459",
+  "j20261124-094803-1460",
+  "j20261124-094804-1461",
+  "j20261124-094804-1462",
+  "j20261124-094805-1463",
+  "j20261124-094805-1464",
+  "j20261124-094806-1465",
+  "j20261124-094807-1466",
+  "j20261124-094807-1467",
+  "j20261124-094808-1468",
+  "j20261124-094809-1469",
+  "j20261124-094809-1470",
+  "j20261124-094810-1471",
+  "j20261124-094810-1472",
+  "j20261124-094811-1473",
+  "j20261124-094812-1474",
+  "j20261124-094812-1475",
+  "j20261124-094813-1476",
+  "j20261124-094814-1477",
+  "j20261124-094814-1478",
+  "j20261124-094815-1479",
+  "j20261124-094815-1480",
+  "j20261124-094816-1481",
+  "j20261124-094817-1482",
+  "j20261124-094817-1483",
+  "j20261124-094818-1484",
+  "j20261124-094819-1485",
+  "j20261124-094819-1486",
+  "j20261124-094820-1487",
+  "j20261124-094820-1488"
+ ],
+ "job_files": [
+  "world/build/programs/tempest_roads_early/jobs.json"
+ ],
+ "sources": [
+  {
+   "url": "world/build/CHATGPT_REVIEW.md",
+   "what": "early-tempest-trails: both roads main -> trail"
+  }
+ ],
+ "literal": "ChatGPT: kind main -> trail (half 1, corridor 4).",
+ "interpretation": "We narrow the placed surface only; roads.json untouched. Kept: bridges (only road-material blocks were touched), junctions (cells within 6 of any other road), Tempest box + receipt boxes + 3, and the last ~60 blocks (z <= -1276) of tempest_dwargon at the Dwargon end ('z > -1340' in the task read as the gate approach).",
+ "checks": {
+  "after": "re-scan found 0 outer-edge road cells left outside the exclusions"
+ }
+}

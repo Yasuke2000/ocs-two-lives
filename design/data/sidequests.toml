@@ -77,6 +77,10 @@ rev = 3
 #   landmark  the placed landmark (ttl.landmark.<landmark>.at, else its planned x/z from landmarks.toml, surface y)
 #   world     at = "<design/data/anchors.toml id>" (gen_data writes its x/z), standing on the surface (heightmap) once
 #             the chunk is loaded; y = 0
+#   own       the place exists only on an own world (`/ttl world own` on): its day spot and its inn are the place / inn spots
+#             of design/data/own/spots.toml (gen_data checks they exist); no x/y/z. Elsewhere it never resolves: no
+#             adventurers, quests that name it are refused there ("place not found"). `inn = [0, 0, 0]` marks that it has an
+#             inn (the spot of role inn).
 # `cap` = ambient adventurers kept there (0 = a quest target only), `kinds` = who may appear, `radius` = their stroll
 # (Easy NPC RANDOM_STROLL_AROUND_HOME wanders about 10 blocks from home whatever this says; `radius` only spreads the
 # spawn on surface places), `inn` = where they go at night (same anchor), `discover` = gives the stage
@@ -152,6 +156,18 @@ y = 4
 z = 41
 cap = 2
 kinds = ["rookie_swordsman", "merchant", "bard", "scout"]
+discover = true
+
+# Laura, Eurazania's capital (owner decision 26/11/2026: a quest place). Own world only: the hand-built city quarter and
+# its inn "The Golden Fang" are registered in design/data/own/spots.toml (site laura); the generated worlds have no
+# surveyed position there, and a guess is worse than no place.
+[[place]]
+id = "laura_plaza"
+title = "the fountain plaza of Laura"
+anchor = "own"
+inn = [0, 0, 0]              # The Golden Fang's taproom (spots.toml site laura, role inn)
+cap = 3
+kinds = ["hunter", "veteran_knight", "merchant", "bard", "scout"]
 discover = true
 
 # Road stops (open ground: the adventurers camp there; surface spawn spread over `radius`).
@@ -716,3 +732,50 @@ giver = ""
 to = "englassia_guild"
 radius = 32
 text = "The Free Guild's headquarters stands in Englassia, far to the west of Blumund."
+
+[[quest]]
+id = "road_to_laura"
+title = "The Beast King's City"
+kind = "travel"
+giver = ""
+to = "laura_plaza"
+radius = 32
+text = "Laura, the capital of Eurazania, lies far to the south-east beneath the sacred massif. Its fountain plaza is where travellers meet."
+
+[[quest]]
+id = "mail_tempest_laura"
+title = "A Letter for the Beast Kingdom"
+kind = "deliver"
+giver = "tempest_green"
+parcel = "Sealed Letter of Tempest (to Laura)"
+to = "laura_plaza"
+repeat_hours = 168
+text = "Tempest writes to the Beast Kingdom. Carry the letter to the fountain plaza of Laura; the city's clerks wait there."
+
+[[quest]]
+id = "laura_hides"
+title = "Hides for the Warriors' Hall"
+kind = "fetch"
+giver = "laura_plaza"
+items = { "minecraft:leather" = 16 }
+at = "laura_plaza"
+repeat_hours = 168
+text = "The warriors of Laura wear out their training leathers faster than the tanners can make them. Bring sixteen hides to the plaza."
+
+# Laplace's shady errand (EP1b, market/laplace.js): started from his menu ("A shady errand", `/ttl laplace errand`) with
+# `to` and the job key set per visit; paid on delivery from his coffer plus the grey route roads.toml laplace.errand.
+[[quest]]
+id = "laplace_errand"
+title = "A Sealed Case"
+kind = "deliver"
+giver = ""
+parcel = "A Sealed Case (do not open)"
+to = "old_well"
+minutes = 90
+repeat_hours = 1
+text = "The masked jester's case is heavier than it looks. Something inside ticks. Do not open it."
+
+# Investigation tokens (SO-M4, intel/intel.js): the first discovery of one of these places gives an Intelligence Token
+# (tradeable paper; `/ttl intel token <nation>` spends it on a normal report that always shows secret treaties).
+[intel]
+token_places = ["old_well", "blumund_road", "englassia_road", "dwarf_road", "rim_camp"]

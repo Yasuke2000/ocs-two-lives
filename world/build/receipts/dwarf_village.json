@@ -1,0 +1,83 @@
+{
+ "id": "dwarf_village",
+ "title": "Dwarven mining hamlet (our interpretation)",
+ "status": "BUILT",
+ "anchor": [
+  1000,
+  72,
+  -1030
+ ],
+ "boxes": [
+  {
+   "from": [
+    953,
+    70,
+    -1100
+   ],
+   "to": [
+    1025,
+    83,
+    -1005
+   ]
+  },
+  {
+   "from": [
+    955,
+    71,
+    -1004
+   ],
+   "to": [
+    1025,
+    76,
+    -973
+   ]
+  },
+  {
+   "from": [
+    1026,
+    71,
+    -1060
+   ],
+   "to": [
+    1048,
+    82,
+    -1005
+   ]
+  },
+  {
+   "from": [
+    1026,
+    71,
+    -1004
+   ],
+   "to": [
+    1043,
+    74,
+    -980
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-010741-621",
+  "j20261124-010744-622",
+  "j20261124-010747-623",
+  "j20261124-010750-624"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no4",
+   "what": "Dwargon society/crafts"
+  },
+  {
+   "url": "C:/ttl/tensura-structures/data/tensura/structure/dwarf_village/",
+   "what": "Tensura mod structures (C:/ttl/tensura-structures, referenced by path; jigsaws replaced)"
+  }
+ ],
+ "literal": "Dwargon has a country; this map point is not canon-verified.",
+ "interpretation": "Small hamlet from mod dwarf_village pieces (2 large + 3 small houses, smithy, shepherd, guard house, library, butcher, 2 market stalls, fountain, mine building, merchant cart, 3 fields, farm hut) along a cobble/tuff street; no arena (that is inside Dwargon).",
+ "checks": {
+  "walkable": "street joins the dwargon_dwarf_village road end (1000,-1100)"
+ },
+ "ref_images": [],
+ "after_render": "refs/dwarf_village_after_top.png"
+}

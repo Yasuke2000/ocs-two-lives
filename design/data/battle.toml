@@ -1,0 +1,394 @@
+# The one stat model (GD-B3a, battle/formula.js -> TtlBattleFormula; world/build/GRAND_DESIGN.md §3.2 + §3.5; formula v2
+# 26/11/2026, v2.1 27/11/2026 (Easy NPC knobs), calibrated against live spars: world/build/receipts/cp_calibration.json). CP is computed from a unit's own
+# attributes and Tensura EP; the live fight and the auto-resolve read the same sheet (GR4).
+# battle/formula.js DEFAULTS mirror [cp] (tests/test_battle_formula.py checks it); the golden vectors are §3.3 and the
+# examples of §3.5-3.6 (tests/battle_formula.js). [fate] is GD-B2's downed rule (subs/guard.js); [resolve], [samples] and
+# [[force]] are GD-B3's engine (battle/battle.js); [might] is GD-T7a (battle/might.js); [hybrid] is GD-B4 (battle/hybrid.js);
+# [spar] is GD-B5's calibration (battle/spar.js, tools/calibrate_cp.py).
+# Edit, then run `python tools/gen_data.py`.
+
+[cp]
+level_step = 0.04         # hp and attack x (1 + level_step x (lvl - 1))      modifier ttl:sub_level
+morale_base = 0.8         # attack x (morale_base + morale_step x loyalty)     modifier ttl:sub_morale (0.80-1.20)
+morale_step = 0.004
+# Vanilla armour (toughness 0): a blow of dmg loses cut = clamp(armour - dmg / armour_pierce, armour x armour_floor,
+# armour_cap) x armour_per of itself: weak blows lose more (probed live 26/11/2026: a lizardman's 6 armour takes 22% of a
+# 1-damage blow, 12% of a 6, 5% of a 10).
+armour_per = 0.04
+armour_cap = 20
+armour_floor = 0.2
+armour_pierce = 2
+cp_ref_atk = 4            # CP (the rating) counts armour against a blow of this size: EHP = hp / (1 - cut(armour, cp_ref_atk))
+aura_exp = 0.05           # AURA = clamp((EP / 1000) ^ aura_exp, aura_min, aura_max). v2: Tensura already turns EP into hp,
+                          # attack and armour (attribute_config: per 10,000 EP), so EP on top counts little (spars: 0.05)
+aura_min = 0.8
+aura_max = 4.0
+scale = 10                # CP = round(scale x sqrt(EHP x DPS) x AURA); a force's S = scale x sqrt(HP x D) (v2, below)
+default_ep = 1000         # Easy NPC enemies have no EP
+rates = { infantry = 1.0, cavalry = 1.0, ranged = 0.8, beast = 0.6, npc = 0.3 }   # v2 spars: beasts (direwolf, knight spider)
+                          # land fewer of their blows than their attack says (slower swings: 10-30 ticks against the 5 of goblin,
+                          # orc, lizardman). v2.1 (Wave 7b spars, 27/11/2026): a melee Easy NPC enemy (battle.js npcSheet role
+                          # `npc`: bandit, deserter, rogue adventurer, temple knight) swings every 2-4 s: 0.3
+# v2.1: a unit's blow x (enemies per unit of its side, at least 1) ^ -focus[role]. An Easy NPC turns on whoever hit it last and
+# loses its swing: one bandit beats one goblin 19-1 and loses to three 0-20 (Wave 7b). Tensura types: 0 (one orc beats three
+# goblins 30-0).
+focus = { npc = 1.5 }
+# Stances (GD-B2, subs/stance.js): the modifier ttl:sub_stance on the live entity, the same numbers in CP. Line is the
+# baseline (no modifier, GD-B2 decision 26/11: the worked sheets of §3.3 and the examples of §3.5 carry no Line bonus).
+stances = { line = { atk = 1.0, arm = 0 }, wedge = { atk = 1.15, arm = -2 }, guard = { atk = 0.9, arm = 4 }, skirmish = { atk = 0.85, arm = 0 } }
+# CP below -> letter. Formula v2 (26/11/2026) rescaled the upper bounds so each canonical type keeps its Guild danger rank
+# under the new CP (goblin F 34, orc E 67, lizardman D 83, direwolf C 120, knight spider A 444, Orc Lord Special A 967).
+# v2.1 (27/11/2026): the bandit is D 86 (was C 156: its npc rate 0.3), a fair letter for an enemy that beats one orc 15 of 20
+# and loses to one direwolf 17 of 20; the Tensura types keep theirs.
+ranks = [[40, "F"], [75, "E"], [110, "D"], [200, "C"], [400, "B"], [800, "A"], [1600, "Special A"]]
+rank_top = "S"            # boss only in this era
+# Formula v2: S_A = scale x sqrt(HP_A x D_A) x LEAD x GROUND x SUPPLY against a given enemy B. HP_A = sum of current hp x
+# AURA. D_A = A's damage per swing window on B: e = min(nA, nB) of B's units are engaged; A's units (strongest blow first) are
+# dealt over them round-robin; per target the best blow counts in full and every further attacker adds crowd_extra of its
+# blow (a target is immune for 10 ticks after a hit and Tensura's melee mobs swing every 5-10 ticks, so one attacker already
+# lands nearly every blow it can take). A crowd adds bodies, hardly damage. v1's numbers bonus (COH) is gone.
+crowd_extra = 0.0         # spars: a second attacker on one target adds nothing measurable (the i-frames take it)
+lead = 1.1                # a General in the force or a player leading
+supply_paid = 1.0
+supply_unpaid = 0.8
+supply_logout = 0.9       # after a combat logout (§3.6)
+p_exp = 32                # p_A = S_A^p_exp / (S_A^p_exp + S_B^p_exp), clamped to [p_min, p_max]. v2: live fights are close to
+                          # deterministic (16 of 20 matchups went 29-1 or better): 5% more S is 83%, 10% more is 95%
+# v2.1: a fight with a unit of a role listed here uses the softer exponent p_exp_role x (units in the fight / 2) ^
+# p_exp_role_size, never above p_exp. Easy NPC duels are erratic (a rogue adventurer beats an orc 5 of 20, a bandit 15 of 20,
+# a temple knight a direwolf 13 of 20), their group fights are not (three bandits beat three orcs 20-0, four beat six goblins
+# 20-0). Tensura-only fights keep p_exp.
+p_exp_role = { npc = 3 }
+p_exp_role_size = 2
+p_min = 0.02
+p_max = 0.98
+lw_k = 0.3                # winner's hp lost: clamp(lw_k x q^2, lw_min, lw_max) x (lw_base + lw_span x u2), q = S_loser / S_winner
+lw_min = 0.03
+lw_max = 0.6
+lw_base = 0.85
+lw_span = 0.3
+ll_base = 0.8             # loser's hp lost: clamp(ll_base - ll_k x q, ll_min, ll_max)
+ll_k = 0.3
+ll_min = 0.45
+ll_max = 0.8
+ex_base = 0.5             # a job that is not a fight: ex_base + ex_level x (lvl - job lvl) + ex_office + ex_loyalty x (loy - 50) / 50
+ex_level = 0.06
+ex_office = 0.1
+ex_loyalty = 0.05
+ex_min = 0.05
+ex_max = 0.95
+
+# ---- downed, not dead (GD-B2 subs/guard.js, §3.4; the auto resolver rolls the same table) -----------------------------
+# A blow that would kill a subordinate is cancelled; it is stowed with smoke and the context decides: `fallen` = the chance it
+# dies (0-1), else it is injured for `hours`. safe: sparring, arenas, the dojo · normal: wild mobs, camps, raids, patrols,
+# escorts, ordinary jobs · dangerous: war hours against the enemy nation, bosses (ttl.boss), an active calamity, jobs marked
+# dangerous (G1).
+[fate]
+safe = { fallen = 0.0, hours = 1 }
+normal = { fallen = 0.0, hours = 24 }
+dangerous = { fallen = 0.2, hours = 72 }
+calamity_events = ["calamity_rising"]   # director events that make a fight dangerous while active
+
+# ---- the auto resolver (GD-B3 battle/battle.js, §3.5) -----------------------------------------------------------------
+[resolve]
+supply_per_unit_hour = 2   # bronze per unit and hour of the force (a sink at commit; unpaid = [cp] supply_unpaid)
+hours = 1                  # a force's duration when its row names none
+routed_hours = 12          # a beaten camp sleeps this long
+xp_k = 10                  # xp per survivor: xp_k x clamp(S_enemy / S_own, xp_min, xp_max), 0 when the preview was above xp_cut
+xp_min = 0.2
+xp_max = 2.0
+xp_cut = 0.9
+xp_base = 50               # xp to the next level: xp_base x lvl ^ xp_exp (subs.toml [level] caps the level)
+xp_exp = 1.5
+skirmish_cap = 0.65        # Skirmish: a unit loses at most this share of its hp, then leaves the fight
+log_size = 200             # ttl.battle.log ring
+loyalty = { won = 2, injured = -5, mate_fell = -10 }
+# Attack bonus of an Easy NPC archetype's main hand (enemies.toml `main`): the sheet is health, damage + this, armour, EP
+# [cp] default_ep. Same values as the item's own attack modifier (an iron axe is 9 = 1 base + 8).
+weapons = { "minecraft:iron_axe" = 8, "minecraft:iron_sword" = 5, "minecraft:stone_axe" = 8, "minecraft:bow" = 0, "tensura:iron_short_sword" = 4 }
+
+# ---- hybrid fights (GD-B4 battle/hybrid.js, §3.6) ----------------------------------------------------------------------
+# A fight against a soul's garrison: LIVE when a member of the side is within live_radius of the post at the start; a HORN
+# when a member is online but farther (horn_seconds to arrive, else AUTO); nobody online: a raid does not start. A live fight
+# CONVERTS to auto from the current hp (supplies [cp] supply_logout) when every member logs out, stays beyond leave_radius
+# for leave_seconds, the post unloads, or it runs max_seconds.
+[hybrid]
+live_radius = 64           # blocks from the post
+horn_seconds = 180         # the horn: time to arrive
+banner_radius = 48         # SO-W2 banners: a garrison is roused when an enemy enters this radius (Wave 6)
+garrison_live = 6          # garrison units standing at once (GR7; subs.toml [caps] garrison_live caps it too); the rest is the reserve
+garrison_ground = 1.10     # a garrison's GROUND (+0.10 with a Guard post, +0.20 with Walls and gate: CL4 passes its own)
+leave_radius = 96          # a live fight converts when every member is farther than this ...
+leave_seconds = 15         # ... for this long
+max_seconds = 900          # a live fight longer than this converts
+spawn_spread = 3           # blocks between units at the post
+enemy_gap = 8              # the enemy force spawns this far south of the post
+poll_ticks = 20            # the horn and live check
+log_size = 50              # fights kept in ttl.hybrid
+
+# ---- calibration spars (GD-B5 battle/spar.js, tools/calibrate_cp.py, §3.8) -------------------------------------------
+# `/ttl battle spar <A> <B> <n>` runs n real fights in the closed probe cell; each fight logs its predicted p and result into
+# ttl.battle.calib (tools/calibrate_cp.py drives the matchups and writes world/build/receipts/cp_calibration.json).
+[spar]
+cell = [0, 150, -3000]     # the glass-walled Wave 0 probe platform (open sea, off the continent): `ttl probe setup` first
+gap = 8                    # the two sides spawn this far apart
+max_seconds = 60           # both sides still standing after this long: a draw (scored 0.5)
+max_fights = 50            # n at most per command
+calib_size = 2000          # rows kept in ttl.battle.calib
+
+# Fallback sheets of Tensura types until the sample cache (ttl.battle.samples, `/ttl battle sample <type>`: 5 summoned in the
+# probe cell, read, discarded) holds a live one: base attributes and the midpoint EP read from the jar (§1.1, §3.3).
+[samples]
+"tensura:goblin" = { hp = 12, atk = 1, arm = 0, ep = 750 }
+"tensura:orc" = { hp = 28, atk = 1.5, arm = 0, ep = 2000 }
+"tensura:lizardman" = { hp = 24, atk = 2, arm = 6, ep = 6500 }   # armour 6: its scales (tensura:scale_armor), read live
+"tensura:direwolf" = { hp = 35, atk = 6, arm = 0, ep = 3950 }
+"tensura:knight_spider" = { hp = 90, atk = 22, arm = 8, ep = 10000 }
+"tensura:falmuth_knight" = { hp = 50, atk = 10, arm = 20, ep = 2650 }
+"tensura:orc_lord" = { hp = 200, atk = 30, arm = 0, ep = 85000 }
+
+# Forces: used to rate an auto fight (and to spawn a live one, GD-B4). Fields:
+#   id, title      the row and what players read
+#   units          [{ npc = "<enemies.toml archetype>" | type = "<entity type>", n = count }]
+#   camp           an enemies.toml camp: the units are its mix scaled to its current stock, losses take its stock
+#   stock          an abstract camp of this row (no enemies.toml camp): its own stock (ttl.battle.stock), full again after
+#                  routed_hours
+#   ground         the defender's ground factor (1.10 in its own camp)
+#   hours          the march (supplies = supply_per_unit_hour x units x hours)
+#   context        safe | normal | dangerous (the fate table for the subordinates who go down)
+#   boss = true    never auto-resolved (X14: bosses, story fights, arena matches)
+[[force]]
+id = "bandit_camp_5"
+title = "a bandit camp"
+units = [{ npc = "bandit", n = 5 }]
+stock = 5
+ground = 1.10
+hours = 2
+context = "normal"
+
+[[force]]
+id = "dwarven_road_south"
+title = "the bandit camp south of the Dwarven Road"
+camp = "dwarven_road_south"
+ground = 1.10
+hours = 2
+context = "normal"
+
+[[force]]
+id = "orc_band"
+title = "an orc band"
+units = [{ type = "tensura:orc", n = 6 }]
+hours = 1
+context = "normal"
+
+# The Forest Mandate's patrols (GD-T6, world/mandate.js): the force a patrol meets is the region's band at dispatch,
+# mandate_t0 (Calm) .. mandate_t3 (Overrun). mandate_t2 is also the wolf hunt of expedition.toml.
+[[force]]
+id = "mandate_t0"
+title = "a few stray goblins"
+units = [{ type = "tensura:goblin", n = 3 }]
+hours = 2
+context = "normal"
+
+[[force]]
+id = "mandate_t1"
+title = "goblin raiders with a wolf"
+units = [{ type = "tensura:goblin", n = 4 }, { type = "tensura:direwolf", n = 1 }]
+hours = 2
+context = "normal"
+
+[[force]]
+id = "mandate_t2"
+title = "a wolf pack with goblin outriders"
+units = [{ type = "tensura:direwolf", n = 3 }, { type = "tensura:goblin", n = 4 }]
+hours = 2
+context = "normal"
+
+[[force]]
+id = "mandate_t3"
+title = "an orc war band loose in the forest"
+units = [{ type = "tensura:orc", n = 6 }, { type = "tensura:direwolf", n = 2 }]
+hours = 2
+context = "normal"
+
+[[force]]
+id = "orc_lord"
+title = "the Orc Lord"
+units = [{ type = "tensura:orc_lord", n = 1 }]
+boss = true
+context = "dangerous"
+
+# Expeditions (SO-S2, expedition.toml): a knight spider nest (dangerous: "may die") and the raiders a caravan escort meets.
+[[force]]
+id = "spider_nest"
+title = "a knight spider nest"
+units = [{ type = "tensura:knight_spider", n = 2 }]
+ground = 1.10
+hours = 6
+context = "dangerous"
+
+[[force]]
+id = "caravan_raiders"
+title = "raiders on the caravan road"
+units = [{ npc = "bandit", n = 4 }]
+hours = 4
+context = "normal"
+
+# Hybrid tests (GD-B4 battle_hybrid.rcon): a pair of knight spiders (2 x CP 444, formula v2) against a garrison.
+[[force]]
+id = "spider_pair"
+title = "two knight spiders"
+units = [{ type = "tensura:knight_spider", n = 2 }]
+hours = 1
+context = "normal"
+
+# Standing orders (GD-T13b, requests.toml [delegate]): a delegated guild cull of rank F, E, D or C fights one of these
+# (a unit of about the rank's CP, formula v2: goblin F 34, orc E 67, lizardman D 83, direwolf C 120). Context normal: injured, never
+# fallen. Ranks B and up have no row, so they are not delegable.
+[[force]]
+id = "req_cull_f"
+title = "a rank F cull"
+units = [{ type = "tensura:goblin", n = 4 }]
+hours = 2
+context = "normal"
+
+[[force]]
+id = "req_cull_e"
+title = "a rank E cull"
+units = [{ type = "tensura:orc", n = 4 }]
+hours = 3
+context = "normal"
+
+[[force]]
+id = "req_cull_d"
+title = "a rank D cull"
+units = [{ type = "tensura:lizardman", n = 3 }]
+hours = 4
+context = "normal"
+
+[[force]]
+id = "req_cull_c"
+title = "a rank C cull"
+units = [{ type = "tensura:direwolf", n = 3 }]
+hours = 4
+context = "normal"
+
+# Settlement raids (CL4, settle/defence.js; settle.toml [raid] forces): one row per settlement tier, Tensura raiders only.
+# Wave 6a spars (world/build/WAVE_PROGRESS.md "Wave 6a"): Easy NPC enemies land few blows on Tensura mobs (one bandit
+# beat one goblin 6-0 but lost 0-6 to three goblins and to one direwolf; one deserter lost 0-6 to one orc; the formula
+# said 98% each time), so a live raid by bandits would not match the horn's odds (GR4). Goblins, orcs and direwolves are
+# the calibrated fit set (formula v2: MAE 3.1). Context normal: injured, never fallen.
+[[force]]
+id = "raid_hamlet"
+title = "goblin raiders"
+units = [{ type = "tensura:goblin", n = 3 }]
+hours = 1
+context = "normal"
+
+[[force]]
+id = "raid_village"
+title = "goblin raiders with a wolf"
+units = [{ type = "tensura:goblin", n = 4 }, { type = "tensura:direwolf", n = 1 }]
+hours = 1
+context = "normal"
+
+[[force]]
+id = "raid_town"
+title = "an orc war party"
+units = [{ type = "tensura:orc", n = 6 }]
+hours = 1
+context = "normal"
+
+[[force]]
+id = "raid_city"
+title = "an orc war band with wolves"
+units = [{ type = "tensura:orc", n = 6 }, { type = "tensura:direwolf", n = 2 }]
+hours = 1
+context = "normal"
+
+[[force]]
+id = "raid_kingdom"
+title = "a horde at the gates"
+units = [{ type = "tensura:orc", n = 8 }, { type = "tensura:direwolf", n = 3 }]
+hours = 1
+context = "normal"
+
+# The World's Notice (GD-T7b, world/notice.js): a Calamity nation's weekly challengers. Easy NPC adventurers: CL4 resolves
+# every force with an `npc` unit by the numbers (the formula, no live AI: see the raid rows above).
+[[force]]
+id = "rogue_party"
+title = "a rogue adventurer party"
+units = [{ npc = "rogue_adventurer", n = 2 }]
+hours = 1
+context = "normal"
+
+# The watchers act (GD-T12b, notice/events.js): forces named by the Notice ladder (§4b.1), fought by CL4 against the capital's
+# garrison. Easy NPC units (rogue adventurers, Temple Knights) go by the numbers at once (Wave 6a: their live AI collapses
+# against more than one attacker); `nolive = true` does the same for a Tensura type outside the calibrated fit set (the Falmuth
+# knight: one [samples] sheet, never sparred). Context normal: injured, never fallen (NG1).
+[[force]]
+id = "guild_challengers_t3"
+title = "guild challengers"
+units = [{ npc = "rogue_adventurer", n = 2 }]
+hours = 1
+context = "normal"
+
+[[force]]
+id = "guild_challengers_t4"
+title = "a strong guild challenger party"
+units = [{ npc = "rogue_adventurer", n = 3 }]
+hours = 1
+context = "normal"
+
+[[force]]
+id = "guild_challengers_t5"
+title = "a veteran guild challenger party"
+units = [{ npc = "rogue_adventurer", n = 4 }]
+hours = 1
+context = "normal"
+
+[[force]]
+id = "falmuth_patrol"
+title = "a Falmuth patrol"
+units = [{ type = "tensura:falmuth_knight", n = 2 }]
+nolive = true
+hours = 1
+context = "normal"
+
+[[force]]
+id = "temple_sortie"
+title = "a Temple Knight sortie"
+units = [{ npc = "temple_knight", n = 3 }]
+hours = 1
+context = "normal"
+
+# The majin envoy's retinue (the fealty duel): a knight spider, a calibrated Tensura type (live when a member stands near).
+[[force]]
+id = "majin_envoy"
+title = "a majin envoy's retinue"
+units = [{ type = "tensura:knight_spider", n = 1 }]
+hours = 1
+context = "normal"
+
+# ---- Threat ratings (GD-T7a battle/might.js, §4 T7) -------------------------------------------------------------------
+# Might of a nation = the sum of the `top` highest CP of its members' subordinates and legionnaires (members seen within the
+# away ledger's half_days, X13: TtlAway.factor > 0); formula v2 (26/11/2026): no numbers bonus. The class is public when it changes
+# (G11, the news line is GD-T7b); the number is intel. The scoreboard ttl.might mirrors it on online members.
+[might]
+top = 8
+classes = [[800, "Minor"], [3300, "Hazard"]]   # Might below -> class (v2 26/11/2026: x0.55 with the new CP, same classes)
+class_top = "Calamity"
+
+# The World's Notice (GD-T7b, world/notice.js; §4 T7, §5.1: the bridge from Might to the Notice ladder of GD-T12a). A class
+# change is public: a #world-news line with the class only (G11) and a `threat` ledger line for every member. Calamity: the
+# Church's band shift is GD-T12a's `church_mood` row (wary column, tier 4+); a challenger party is registered in the Notice
+# queue at once and then every challenge_days while the nation stays Calamity, and fought (CL4, settle/defence.js) against the
+# capital's garrison once a member is online. Win: renown + win_renown to the owner, at most win_renown_week a week.
+[might.notice]
+news_up = "{nation} is now rated {class}."
+news_down = "{nation} is no longer rated {old}: {class} now."
+challenge_days = 7
+challenge_force = "rogue_party"
+challenge_lapse_days = 7     # a registered challenge nobody could meet (no member online, no garrison) lapses after this
+win_renown = 1
+win_renown_week = 2

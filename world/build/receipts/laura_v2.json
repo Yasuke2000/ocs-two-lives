@@ -1,0 +1,376 @@
+{
+ "id": "laura_v2",
+ "title": "Laura, capital of Eurazania: Carrion's palace on the sacred massif's flank, gate stairs, capital town at its foot, warriors' hall and training yard, farm belt",
+ "status": "BUILT",
+ "anchor_xyz": [
+  1335,
+  140,
+  1115
+ ],
+ "date": "25/11/2026",
+ "boxes_placed": [
+  {
+   "what": "palace: handover Lion Court model (programs/laura_v2/palace.json = programs/laura/palace.json + the 3 review fixes: 184 eave cells, 24 wing posts, 73 floating hall-ceiling cells removed), gate south, deck y 140; podium fit (71,240 stone-brick cells from the live ground to the deck underside)",
+   "from": [
+    1287,
+    130,
+    1060
+   ],
+   "to": [
+    1383,
+    179,
+    1169
+   ]
+  },
+  {
+   "what": "retaining terraces cut into the slope behind and west of the palace: walkway y 140, three masonry walls of up to 16 (2 thick, parapets) with 3-deep grass terraces, then a 2:1 rocky slope to the live ground (the summit is not touched)",
+   "from": [
+    1240,
+    140,
+    1020
+   ],
+   "to": [
+    1383,
+    196,
+    1149
+   ]
+  },
+  {
+   "what": "gate landing y 133 and two flights (stone-brick stairs, balustrade, lantern posts) down the bastion front to the west foot (1291,101) and the east foot (1381,99)",
+   "from": [
+    1291,
+    99,
+    1153
+   ],
+   "to": [
+    1383,
+    136,
+    1174
+   ]
+  },
+  {
+   "what": "pond: the 30-deep sink hole in front of the gate filled and turned into a pond, water y 80..82",
+   "from": [
+    1318,
+    42,
+    1176
+   ],
+   "to": [
+    1372,
+    86,
+    1210
+   ]
+  },
+  {
+   "what": "market plaza y 85 (Towns and Towers Iberian meeting point + 4 Mediterranean stalls, lantern posts)",
+   "from": [
+    1357,
+    85,
+    1191
+   ],
+   "to": [
+    1398,
+    92,
+    1227
+   ]
+  },
+  {
+   "what": "capital town: 46 houses (12 Towns and Towers Iberian, 22 Towns and Towers Mediterranean, 12 our stone-house kit), streets, door paths, terrace retaining walls, lantern posts",
+   "from": [
+    1233,
+    62,
+    1150
+   ],
+   "to": [
+    1401,
+    121,
+    1426
+   ]
+  },
+  {
+   "what": "training yard 30 x 20 (our interpretation: a warrior people) and the warriors' hall (Towns and Towers Iberian temple; our interpretation: the Beast Warrior Corps' muster hall, the canon great hall stays inside the palace)",
+   "from": [
+    1337,
+    68,
+    1233
+   ],
+   "to": [
+    1369,
+    84,
+    1268
+   ]
+  },
+  {
+   "what": "farm belt: 9 Tensura dwarf-village plots (8 fields + the farm hut) along the 3-wide farm lane, 2 fenced orchards (oak + flowering azalea)",
+   "from": [
+    1231,
+    62,
+    1291
+   ],
+   "to": [
+    1300,
+    76,
+    1449
+   ]
+  },
+  {
+   "what": "laura_gate_road: eurazania_road (1341,1276) -> plaza (1380,1228), 3 wide, Tempest trail surface (dirt_path 70 % / coarse dirt 20 % / gravel 10 %, cobblestone-slab half steps); in roads.json",
+   "from": [
+    1339,
+    69,
+    1227
+   ],
+   "to": [
+    1382,
+    86,
+    1277
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261125-000403-1",
+  "j20261125-000405-8",
+  "j20261125-000407-14",
+  "j20261125-000412-33",
+  "j20261125-000413-39",
+  "j20261125-000415-45",
+  "j20261125-000416-52",
+  "j20261125-000418-58",
+  "j20261125-000403-2",
+  "j20261125-000405-9",
+  "j20261125-000407-15",
+  "j20261125-000408-21",
+  "j20261125-000410-27",
+  "j20261125-000412-34",
+  "j20261125-000414-40",
+  "j20261125-000415-46",
+  "j20261125-000404-3",
+  "j20261125-000405-10",
+  "j20261125-000407-16",
+  "j20261125-000409-22",
+  "j20261125-000410-28",
+  "j20261125-000413-35",
+  "j20261125-000414-41",
+  "j20261125-000415-47",
+  "j20261125-000417-53",
+  "j20261125-000418-59",
+  "j20261125-000404-4",
+  "j20261125-000406-11",
+  "j20261125-000407-17",
+  "j20261125-000409-23",
+  "j20261125-000411-29",
+  "j20261125-000413-36",
+  "j20261125-000414-42",
+  "j20261125-000415-48",
+  "j20261125-000417-54",
+  "j20261125-000404-5",
+  "j20261125-000406-12",
+  "j20261125-000408-18",
+  "j20261125-000409-24",
+  "j20261125-000411-30",
+  "j20261125-000413-37",
+  "j20261125-000414-43",
+  "j20261125-000416-49",
+  "j20261125-000417-55",
+  "j20261125-000404-6",
+  "j20261125-000408-19",
+  "j20261125-000410-25",
+  "j20261125-000412-31",
+  "j20261125-000413-38",
+  "j20261125-000415-44",
+  "j20261125-000416-50",
+  "j20261125-000417-56",
+  "j20261125-000405-7",
+  "j20261125-000406-13",
+  "j20261125-000408-20",
+  "j20261125-000410-26",
+  "j20261125-000412-32",
+  "j20261125-000416-51",
+  "j20261125-000417-57",
+  "j20261125-000418-60"
+ ],
+ "job_files": [
+  "world/build/programs/laura_v2/state.json (key jobs.town: 60 tile jobs, 48 x 48 columns)"
+ ],
+ "reused_structures": {
+  "palace": "programs/laura/palace.json (handover Lion Court, 46 .nbt stamps from C:/ttl/r2-handover/05-canonlocaties/Eurazania)",
+  "towns_and_towers_1.13.11": [
+   "corner_med_small_house_1",
+   "corner_med_small_house_2",
+   "iberian_large_house_1",
+   "iberian_large_house_2",
+   "iberian_medium_house_1",
+   "iberian_medium_house_2",
+   "iberian_medium_house_3",
+   "iberian_medium_house_4",
+   "iberian_medium_house_5",
+   "iberian_medium_house_6",
+   "iberian_meeting_point_1",
+   "iberian_small_house_1",
+   "iberian_small_house_2",
+   "iberian_temple_1",
+   "med_small_stall_1 (lantern on a chain)",
+   "regular_med_armorer_and_weaponsmith_1",
+   "regular_med_cartographer_1",
+   "regular_med_farmer_and_mason_1",
+   "regular_med_fisher_1",
+   "regular_med_fletcher_and_toolsmith_1",
+   "regular_med_large_house_1",
+   "regular_med_large_house_2",
+   "regular_med_large_house_3",
+   "regular_med_leatherworker_1",
+   "regular_med_library_1",
+   "regular_med_small_house_1",
+   "regular_med_small_house_2",
+   "regular_med_small_house_3",
+   "regular_med_small_house_4",
+   "regular_med_small_house_5"
+  ],
+  "tensura_2.0.1.5": [
+   "dwarf_field_beetroot_1",
+   "dwarf_field_beetroot_2",
+   "dwarf_field_carrot_1",
+   "dwarf_field_carrot_2",
+   "dwarf_field_potato_1",
+   "dwarf_field_potato_2",
+   "dwarf_field_wheat_1",
+   "dwarf_field_wheat_2",
+   "dwarf_village_farm_hut"
+  ],
+  "our_kit": [
+   "kit_house_01",
+   "kit_house_02",
+   "kit_house_03",
+   "kit_house_04",
+   "kit_house_05",
+   "kit_house_06",
+   "kit_house_09",
+   "kit_house_10",
+   "kit_house_11",
+   "kit_house_12",
+   "kit_house_13",
+   "kit_house_14",
+   "programs/laura/town.json house groups"
+  ],
+  "extraction": "world/build/programs/laura_v2/templates.py: .nbt from the jars into templates/ (gitignored), jigsaw -> final_state, structure_void and entities dropped; Iberian roofs spruce slab/stairs -> brick slab/stairs (our interpretation: the set was 52-64 % wood, the owner rule rejects mostly-wood houses; geometry kept 1:1)",
+  "lanterns": "street and plaza lanterns sit on andesite-wall posts; the stall lanterns and 11 template lanterns with head room now hang from a chain; 91 template lanterns hang straight under a ceiling block (attached, none floating)"
+ },
+ "counts": {
+  "cells_changed": 411437,
+  "houses": 46,
+  "houses_by_kind": {
+   "Towns and Towers Iberian": 12,
+   "Towns and Towers Mediterranean": 22,
+   "our stone-house kit": 12
+  },
+  "stalls": 4,
+  "warriors_hall": 1,
+  "farm_plots": 9,
+  "orchards": 2,
+  "lantern_posts": 19,
+  "biome_quarts": 4077
+ },
+ "sources": [
+  {
+   "url": "https://gcnovels.jp/reading/slime5.htm",
+   "what": "LN vol. 5 sample: 「カリオンの居城」 Carrion's residence castle; 「城の背後に聳える霊峰を見上げ」 the sacred peak towers behind the castle and he looks up at it; 「城だけではなくその麓に広がる町並み」 the town spreads at the castle's foot; 「自然と調和する素朴な石造りの町並み」 a simple stone-built town in harmony with nature; 「大広間」 the great hall where the Three Beast Warriors and the Beast Warrior Corps assemble; 「国民の大半が戦士」 most citizens are warriors; 「数万の避難民」 tens of thousands of evacuees (capital scale)"
+  },
+  {
+   "url": "https://www.ten-sura.com/map",
+   "what": "official world guide: warm climate, many orchards (「温暖な気候で果実園が多い」)"
+  },
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no28",
+   "what": "anime #26: Eurazania's agricultural know-how (farm belt)"
+  },
+  {
+   "url": "world/build/programs/laura_v2/PLAN.md",
+   "what": "owner-approved apply plan (Yasuke, 24/11/2026)"
+  },
+  {
+   "url": "world/build/BUILD_AUDIT.md",
+   "what": "E2 (sacred peak not behind the castle), E7 (scale), E-B fix plan"
+  }
+ ],
+ "literal": "Castle with the sacred peak towering right behind it; a simple stone-built town spreading at its foot; a great hall for the Three Beast Warriors and the Beast Warrior Corps; a warrior people; a great power with rich land, warm, many orchards; capital scale (tens of thousands of evacuees). Intact (our era is before Milim's attack).",
+ "interpretation": "Our interpretation throughout (no canon source shows Laura's architecture): the palace geometry is the handover model; the double flight down the bastion, the pond, the terraces, the market square, the warriors' hall + training yard, the house mix (Towns and Towers Iberian/Mediterranean houses, our kit), streets and farm belt are ours. The summit (1268,235,996) is ~96 blocks behind the rear terrace and ~95 higher, inside view-distance 8.",
+ "deviations_from_plan": [
+  "town layout follows the live terrain, not 4 straight terraces: the plan's raster heights were 10-40 blocks off (front of the palace y 95-125 live, not 140; a 30-deep sink hole in front of the gate); houses sit on graded pads with dry-stone retaining walls (9,664 cells) on every step of 2+",
+  "grand stair: two flights along the bastion front (west / east) instead of one straight 9-wide stair south, which would have run into the sink hole; the hole became a pond",
+  "46 houses (12 Iberian, 22 Mediterranean, 12 kit) instead of 44 + 4 stalls, hall and 9 farm plots as planned; 2 orchards instead of 3 (no third flat free spot west of the lane)",
+  "rear retaining walls: 3 tiers of up to 16 + a 2:1 slope (a 1:1 slope from the plan's 2 walls would have cut 30+ blocks into the summit's flank)",
+  "Iberian roofs stone (brick slab/stairs) instead of spruce (owner rule: no mostly-wood houses)",
+  "anchors.toml moved, but generated anchors.js/data.js NOT regenerated: tools/gen_data.py stops on the working-tree canon_regions.json (no 'lerfing' key since the own-world source sync); regenerate once that is fixed"
+ ],
+ "checks": {
+  "transfer_1to1": "live capture (bridge read of x1180..1470, z1000..1460, y14..252, after all jobs) vs every edited cell with tools/verify_build.py's compare: 100.00 % of 411,513 cells, 0 unexpected fluids; palace solid cells 100.00 % of 96,683; 62 structures min 98.86 % (the only differences to the raw templates are the lantern-on-chain swaps)",
+  "no_floating": "26-connected ground flood fill of the live capture: 0 floating cells within 1 block of any edit (support pass removed 703 orphan leaves, 512 vines, 133 plants, 12 lanterns; 1,517 log + 15,708 leaf cells of disturbed trees felled whole)",
+  "doors": "56 placed doors, 0 with both sides blocked, 56 reached by the walk test",
+  "walk_test": "3D walk from eurazania_road (1341,70,1276), climbs <= 1: plaza 107 steps, gate landing 207, great hall 278, rear terrace 337, training yard 43; all 56 doors reached",
+  "view_test": "rear terrace (1335,141,1065) -> summit (1268,235,996): 96 blocks horizontal, 94 higher (view-distance 8 = 128)",
+  "terrain": "graded pads with euclidean 1:1 blends run out on the live ground; steps of 2+ are dry-stone walls, rear cut is masonry + rocky 2:1 slope; 3 exposed lava pools next to the works turned to water (189 cells); 0 lava open to the sky",
+  "biomes": "4,077 of fix_eurazania's 4,078 deferred quarts painted to the F1 biome.png targets (1 skipped: live biome matched neither old nor target); old biomes in programs/laura_v2/biomes_old_quarts.json (set_biome has no undo)",
+  "other_builds": "no cell of another job's snapshot touched (hamlets north/west, the old town, cottages, treyni_eurazania_link checked); 108 terrain-blend cells (grass/dirt/air) lie on natural ground at the west edge of the eurazania_hamlet_north receipt box, none of its built cells; the 9 protected sites and Heaven Tower untouched",
+  "old_worldgen": "a Tensura worldgen thatch-hut cluster stood in the palace footprint (1300..1330, 1080..1110); cleared by the palace program's clear (no receipt owned it)"
+ },
+ "undo": "bridge undo of the 60 tile jobs in jobs_ids, any order (tiles are disjoint); biomes from biomes_old_quarts.json",
+ "before_capture": "programs/laura_v2/before_blocks.npz + before_site.pkl (gitignored, local)",
+ "programs": [
+  "world/build/programs/laura_v2/PLAN.md",
+  "world/build/programs/laura_v2/lv.py",
+  "world/build/programs/laura_v2/fetch.py",
+  "world/build/programs/laura_v2/readall.py",
+  "world/build/programs/laura_v2/templates.py",
+  "world/build/programs/laura_v2/kit.py",
+  "world/build/programs/laura_v2/palace_prep.py",
+  "world/build/programs/laura_v2/engine.py",
+  "world/build/programs/laura_v2/gen.py",
+  "world/build/programs/laura_v2/gen2.py",
+  "world/build/programs/laura_v2/check_model.py",
+  "world/build/programs/laura_v2/apply.py",
+  "world/build/programs/laura_v2/verify.py",
+  "world/build/programs/laura_v2/walk.py",
+  "world/build/programs/laura_v2/lava_check.py",
+  "world/build/programs/laura_v2/biomes.py",
+  "world/build/programs/laura_v2/farm.py",
+  "world/build/programs/laura_v2/make_receipts.py",
+  "world/build/programs/laura_v2/render.py",
+  "world/build/programs/laura_v2/render_plan.py"
+ ],
+ "bluemap": {
+  "server": "http://localhost:8101",
+  "look_at": {
+   "palace + gate stairs": [
+    1335,
+    140,
+    1115
+   ],
+   "market plaza": [
+    1377,
+    86,
+    1209
+   ],
+   "town / main street": [
+    1290,
+    85,
+    1225
+   ],
+   "training yard + warriors' hall": [
+    1352,
+    69,
+    1250
+   ],
+   "farm belt": [
+    1284,
+    68,
+    1380
+   ],
+   "summit behind the palace": [
+    1268,
+    235,
+    996
+   ]
+  },
+  "render": "bluemap update/force-update tensura round (1330,1240) r 250"
+ }
+}

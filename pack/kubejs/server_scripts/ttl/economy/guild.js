@@ -188,7 +188,7 @@ const TtlGuild = {
   // ---- the board ----
 
   board(server) {
-    var raw = String(server.persistentData.getString(this.BOARD) || '')
+    var raw = TtlStore.getRaw(server.persistentData, this.BOARD)
     var b = raw ? JSON.parse(raw) : {}
     return {
       date: b.date || '', week: b.week || '', daily: b.daily || [], weekly: b.weekly || [],
@@ -198,7 +198,7 @@ const TtlGuild = {
   },
 
   saveBoard(server, b) {
-    server.persistentData.putString(this.BOARD, JSON.stringify(b))
+    TtlStore.putJSON(server.persistentData, this.BOARD, b)
   },
 
   draw(period, n, giver) {
@@ -326,7 +326,7 @@ const TtlGuild = {
   // ---- player records ----
 
   read(player) {
-    var raw = String(player.persistentData.getString(this.KEY) || '')
+    var raw = TtlStore.getRaw(player.persistentData, this.KEY)
     var g = raw ? JSON.parse(raw) : {}
     g.points = g.points || 0
     g.done = g.done || 0
@@ -337,7 +337,7 @@ const TtlGuild = {
 
   write(player, g) {
     g.hist = g.hist.slice(-80)
-    player.persistentData.putString(this.KEY, JSON.stringify(g))
+    TtlStore.putJSON(player.persistentData, this.KEY, g)
   },
 
   // Accepted bounties of a period that has rolled over are gone.
@@ -440,6 +440,8 @@ const TtlGuild = {
           if (delta > 0) {
             if (b.region && region === null) region = self.regionOf(player) || ''
             if (!b.region || region === String(b.region)) t.got += delta
+            if (typeof TtlMarket !== 'undefined') try { TtlMarket.safety(server, self.regionOf(player) || '', delta) } catch (e) { console.error(`[ttl] guild: market safety failed: ${e}`) } // EP2
+            if (typeof TtlMandate !== 'undefined') try { TtlMandate.kills(server, player.getX(), player.getZ(), delta) } catch (e) { console.error(`[ttl] guild: mandate kills failed: ${e}`) } // GD-T6: guild kills quiet a Jura region
           }
         }
       } else if (b.kind === 'visit' && !t.got && self.near(server, player, b.target)) {
@@ -493,6 +495,7 @@ const TtlGuild = {
   complete(server, player, g, key, b) {
     var rw = b.reward
     var coins = TtlEcon.pay(server, player, rw.coins, `bounty:${b.id}`)
+    if (b.funded_by && typeof TtlMarket !== 'undefined') try { TtlMarket.cityPaid(server, b.id, coins) } catch (e) { console.error(`[ttl] guild: city coffer failed: ${e}`) } // EP2
     var rep = rw.rep || {}
     Object.keys(rep).forEach(f => {
       try {
@@ -512,6 +515,7 @@ const TtlGuild = {
     console.info(`[ttl] guild: ${player.username} completed ${b.id}: ${coins} bronze, +${b.points} points (${g.points}, rank ${this.rankOf(g).id})`)
     player.tell(Text.green(`Free Guild: "${b.title}" complete. Paid ${TtlEcon.text(rw.coins)}.`))
     if (after > before) this.rankUp(server, player, after)
+    if (typeof TtlReq !== 'undefined') try { TtlReq.guildDone(server, player, b) } catch (e) { console.error(`[ttl] guild: request hook failed: ${e}`) } // GD-T13a
   },
 
   rankUp(server, player, index) {
@@ -622,7 +626,7 @@ const TtlGuild = {
   // ---- interim desks ----
 
   desks(server) {
-    var raw = String(server.persistentData.getString(this.DESKS) || '')
+    var raw = TtlStore.getRaw(server.persistentData, this.DESKS)
     return raw ? JSON.parse(raw) : []
   },
 

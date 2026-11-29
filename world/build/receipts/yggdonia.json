@@ -1,0 +1,65 @@
+{
+ "id": "yggdonia",
+ "title": "Yggdonia - hamlet with watchtower",
+ "status": "BUILT",
+ "anchor_xyz": [
+  -2150,
+  76,
+  -80
+ ],
+ "boxes_placed": [
+  {
+   "what": "modest settlement program",
+   "from": [
+    -2190,
+    59,
+    -120
+   ],
+   "to": [
+    -2110,
+    120,
+    -40
+   ]
+  },
+  {
+   "what": "trail to the nearest road",
+   "job": "j20261124-004935-480"
+  }
+ ],
+ "job_ids": [
+  "j20261124-004810-449",
+  "j20261124-004935-480"
+ ],
+ "programs": [
+  "world/build/programs/belt/gen_belt.py",
+  "world/build/programs/yggdonia/yggdonia.json",
+  "world/build/programs/yggdonia/road_link.json"
+ ],
+ "sources": [
+  {
+   "url": "(none)",
+   "what": "No primary source for this pin: our interpretation (no primary source)"
+  },
+  {
+   "url": "https://www.ten-sura.com/map",
+   "what": "Official world guide: western nations geography (later states separated)"
+  }
+ ],
+ "literal": "Map pin only. Our interpretation (no primary source).",
+ "interpretation": "Watchtower, well, houses; trail east to the belt road. Our interpretation (no primary source).",
+ "checks": {
+  "walkable_in_out": "well -> belt road: 111 steps, 0 blocked",
+  "no_floating": "foundations to lowest terrain column",
+  "roads_water_kept": "kept; houses avoid road corridors",
+  "lerfing_or_paulzero": "none"
+ },
+ "ref_images": [],
+ "after_render": "world/build/refs/yggdonia/after_heightmap.png",
+ "removed": [
+  {
+   "job": "j20261124-004827-457",
+   "status": "REMOVED",
+   "why": "first trail crossed a house/farm; undone (j20261124-004920-475) and re-routed"
+  }
+ ]
+}

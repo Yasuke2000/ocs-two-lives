@@ -1,0 +1,25 @@
+{
+ "id": "shizu_spawn",
+ "title": "Shizu spawn spot (hide_and_disable)",
+ "status": "SKIPPED",
+ "anchor": [
+  -420,
+  72,
+  -80
+ ],
+ "boxes": [],
+ "job_ids": [],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no10",
+   "what": "timeframe: just after the Kijin naming"
+  }
+ ],
+ "literal": "Later-event trigger; not active at E10.",
+ "interpretation": "Left as ordinary dark forest; nothing built, no trigger.",
+ "checks": {
+  "checked": "heightmap: forest canopy, no clearing"
+ },
+ "ref_images": [],
+ "after_render": null
+}

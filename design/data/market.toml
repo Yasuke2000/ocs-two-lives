@@ -1,0 +1,383 @@
+# Markets (ECONOMY_POLITICS_DESIGN §5; market/shop.js and market/market.js read it as TtlData.market). A market is keyed to
+# an anchors.toml id and a faction (factions.toml; "" = none). Its prosperity P (0-200, starts at `base`; 100 = price x1.0)
+# moves on Market Day (EP2, market/market.js header). Specialities sell at x spec, imports at x import (§4.2); its wants are
+# goods of its imports.
+# Edit, then run `python tools/gen_data.py`.
+
+[settings]
+spec = 0.8
+import = 1.3
+
+[prosperity]
+revert_pct = 0.10              # P drifts back toward base by this share each Market Day
+trade_k = 3                    # + trade_k x ln(1 + bronze spent in its shops since the last Market Day / 100)
+safety_per = 10                # + safety_step per safety_per kills in its faction's region (guild bounties, enemy camps) ...
+safety_step = 0.5
+safety_cap = 5                 # ... at most this much a day
+merit_per = 100                # + 1 per merit_per Public Works merit placed in the region, at most merit_cap a day
+merit_cap = 4
+want_filled = 1                # + this per want handed in
+bands = { desperate = 50, struggling = 85, steady = 115, thriving = 150 }   # Golden above thriving
+
+[wants]
+per_day = 3                    # wants posted per market each Market Day (goods of its imports and of its active events)
+min_mult = 1.2                 # want price = base x a multiplier from min_mult (Steady and up) to max_mult (P 0) ...
+max_mult = 2.0                 # ... event goods (a famine's bread) always pay max_mult
+cap = 8                        # units per want per day
+max_tier = 2                   # only goods up to this tier are wanted
+
+[coffer]
+cap = { gold = 50 }            # above this the coffer burns the excess on Market Day (stays a sink)
+
+[city_bounty]
+below = 85                     # a market below this P posts one of its city bounties (economy.toml funded_by = <market>)
+
+# The road graph (EP3, tools/market_graph.py -> generated/market_graph.js; ECONOMY_POLITICS_DESIGN §6.1). A market is linked
+# to a road when its anchor lies within link_radius of the polyline (160, not the design's 96: Dwargo's anchor lies in the
+# cavern 154 blocks from the end of its road); two roads join when an end of one lies within `junction` of the other; a
+# hub town joins every road that reaches it. Chartered roads join the graph by the same rules at runtime
+# (life/road_charter.js). Connectivity = sum over reachable markets of 1 / (1 + road distance / 2000).
+[graph]
+link_radius = 160
+junction = 24
+step = 8                       # one polyline point kept every 8 blocks (runtime corridor and road haste test)
+hubs = ["tempest"]             # Tempest has no market, but the Jura's roads meet in its streets
+link_bonus = 0                 # P target + link_bonus x connectivity on Market Day (§6.1); 0 until tuned (tests pin P 100)
+
+# Road Charter (EP3, life/road_charter.js; §6.2). A nation member places Survey Stakes (ttl:survey_stake) at most
+# max_stake_gap apart; `/ttl road charter quote` builds the line from the stakes in order and checks it: each end inside
+# the nation's (or an ally's) claims, within market_end of a market or hub, or within end_radius of a road; no column in a
+# canon domain, another (non-allied) nation's claims, a placed build / landmark / keepout box, within anchor_clear of a
+# build, settlement or landmark anchor (the hand-built towns of the own world) or within spawn_clear of Tempest. The owner
+# confirms (`/ttl road charter confirm`): the cost leaves the TREASURY (a sink; x0.9 with a Builder in office), rank
+# min_rank or higher, one charter building per nation, cooldown_days between two. The crew lays it one stretch (48
+# blocks) at a time through the works runner (life/works.js kind `charter`), x1.25 faster with a Builder.
+[road_charter]
+per_block = { bronze = 2 }
+per_bridge_block = { bronze = 6 }
+max_length = 1200
+max_stake_gap = 48
+min_rank = "village"
+merit_per_block = 0.5          # merit to the confirming owner when it is laid (economy.toml [merit] weekly cap applies)
+cooldown_days = 3
+end_radius = 16
+market_end = 160
+anchor_clear = 40
+spawn_clear = 160
+max_grade = 0.5                # blocks of rise per block of road (the profile is smoothed to it)
+half = 2                       # half width: a 5-wide road
+lantern_every = 16
+gap_ticks = 20                 # between two stretches (divided by the Builder's charter_speed)
+
+# Surface blocks of a chartered road (weights) and its bridges (wet stretches: deck 2 above the water, railings, pillars).
+[road_charter.surface]
+"minecraft:dirt_path" = 6
+"minecraft:gravel" = 2
+"minecraft:coarse_dirt" = 1
+"minecraft:cobblestone" = 1
+
+[road_charter.bridge]
+deck = "minecraft:spruce_planks"
+railing = "minecraft:spruce_fence"
+pillar = "minecraft:spruce_log"
+
+# Caravans and haul contracts (EP4, market/caravan.js; ECONOMY_POLITICS_DESIGN §5.5). An NPC caravan (the director event
+# `caravan`, events.toml, or `/ttl caravan start`) walks the shortest road path between two road-linked markets in `minutes`;
+# its position is a function of time, its entities (master_preset, guards x guard_preset, the pack animal `pack`) exist
+# only while a Life 2 soul is within spawn_radius. A soul within escort_radius in at least escort_deciles tenths of the road
+# is an escort. Arrival: P + arrive_p at both markets, the destination restocks, escort_pay to each escort FROM THE
+# DESTINATION COFFER (never more than it holds) and the good route roads.toml caravan.escort. Killing the master or the pack
+# animal: the dark route caravan.raid (by a Life 2 soul), the cargo to the raider, the guards turn on it, P + raid_p (< 0)
+# at both markets; killed by anything else: lost (raid_p, no route).
+[caravan]
+minutes = [45, 60]
+max_on_road = 2                # caravans on the road at once (the director waits when they are)
+poll_ticks = 40                # position, entities and escorts are updated this often
+spawn_radius = 64              # entities only while a Life 2 soul is this close (despawned 32 blocks farther out)
+escort_radius = 32
+escort_deciles = 3             # tenths of the road a soul must ride with it to count as an escort
+escort_pay = { bronze = 25 }
+arrive_p = 4
+raid_p = -6
+guards = 2
+guard_linger_seconds = 60      # after a raid the guards fight on this long, then they go
+master_preset = "ttl_client_caravan_master"   # Easy NPC presets (config/easy_npc/preset/<id>.npc.snbt)
+guard_preset = "ttl_adv_dwarf_axe"
+pack = "minecraft:mule"
+test_y = 150                   # the probe platform's floor (test routes, `ttl caravan test start ... probe`)
+cargo = [{ item = "minecraft:iron_ingot", count = [2, 6] }, { item = "minecraft:bread", count = [4, 12] }, { item = "minecraft:leather", count = [1, 4] }]
+
+# Haul contracts: a sealed trade crate bought at a keeper of market A (`/ttl caravan haul <B>`) for `value` (a sink; the
+# market's coffer keeps its shops.toml coffer_pct, as a purchase), delivered to a keeper of B within minutes_base +
+# minutes_per_100 x road distance (straight line x offroad_mult when no road joins them): B's coffer pays value x (1 + margin
+# + road_margin when road-linked + want_margin when B wants a good of A's specialities), never more than it holds; P + p at
+# both markets. One crate at a time, per_day a day.
+[caravan.haul]
+value = { bronze = 60 }
+margin = 0.15
+road_margin = 0.10
+want_margin = 0.15
+minutes_base = 20
+minutes_per_100 = 2
+offroad_mult = 1.5
+per_day = 2
+p = 1
+
+# Road haste (market/road_haste.js): a Life 2 soul standing on a road surface block inside a road corridor (a world road or
+# a chartered one, within its half width + 2) gets Speed I for `seconds`, refreshed every `ticks`.
+[road_haste]
+enabled = true
+ticks = 40
+seconds = 3
+blocks = ["minecraft:dirt_path", "minecraft:gravel", "minecraft:coarse_dirt", "minecraft:cobblestone", "minecraft:stone",
+  "minecraft:andesite", "minecraft:tuff", "minecraft:spruce_planks", "minecraft:cobblestone_slab", "minecraft:andesite_slab",
+  "minecraft:stone_bricks", "minecraft:mud_bricks", "minecraft:packed_mud"]
+
+
+# Nation markets (EP6, ECONOMY_POLITICS_DESIGN §6.3, §5.6; market/market.js `nation` part). A nation of rank min_rank or
+# higher with a registered `building` (settle.toml market_hall, a town-tier building) founds its market there:
+# `/ttl nation market found` (the owner, at a Build Desk of that settlement; found_cost from the treasury, a sink). The market
+# is a node of the road graph (`n:<nation>`, life/road_charter.js +line) with its own prosperity P (0-200), recomputed on
+# Market Day: it drifts toward base_offset + the settlement's happiness by revert_pct, + trade_k x ln(1 + the Lightman's
+# Currency trade volume in the nation's claims since the last Market Day / volume_div) (market/lightman.js), + link_p per
+# canon market it reaches by road (at most link_cap), + war_p while the nation is at war, + debuff_p[stage] while upkeep is
+# unpaid. A market that reaches at least dues_links canon markets by road gets a CARAVAN VISIT each Market Day: visit_p and
+# dues per canon market reached; the dues are a faucet (`dues:<nation>`) capped at dues_cap a week: coffer_pct of them stay
+# in the market's coffer (the Steward's nations.toml nation_coffer replaces it), the rest goes to the treasury. The coffer
+# pays the trade-pact income (EP5) and is capped at coffer_cap. P feeds the nation's value (+ P / value_div, + golden_value
+# when Golden) and its upkeep (x 1 - upkeep_k x (P - 100) / 100, between upkeep_min and upkeep_max; nations.js +lines).
+[nation_market]
+min_rank = "town"
+building = "market_hall"
+found_cost = { gold = 20 }
+base_offset = 50               # base P = this + the settlement's happiness (happiness 50 -> P 100)
+revert_pct = 0.10
+trade_k = 3
+volume_div = 200
+link_p = 3
+link_cap = 12
+war_p = -2
+debuff_p = [0, -2, -4]         # by the unpaid-upkeep stage (nations.toml [upkeep.debuff])
+dues_links = 2
+dues = { bronze = 20 }         # per canon market reached, per Market Day visit
+dues_cap = { gold = 5 }        # a week, per nation
+visit_p = 2
+coffer_pct = 0.40
+coffer_cap = { gold = 50 }
+value_div = 10
+golden_value = 5
+upkeep_k = 0.2
+upkeep_min = 0.8
+upkeep_max = 1.1
+
+# Market politics (EP5, ECONOMY_POLITICS_DESIGN §5.6, §5.7, §5.10 E1; market/politics.js, market/lightman.js).
+# TARIFF at canon markets, for members of a player nation only (solo souls pay none): base x a relation step of `steps`:
+# favoured (0: the nation's owner is favoured_band or better with the market's faction and it is the nation's home faction,
+# or the nation is the vassal of such a nation), Friendly+ (0.5), neutral (1), Unfriendly or worse (2), read from the owner's
+# standing (the recognition snapshot while the owner is offline). The Envoy office moves one step toward favoured; a council
+# trade_sanction (arena/council.js) multiplies the tariff; markets of [politics.neutral] factions always charge `base` x 1 with
+# no modifier. A market without a faction charges the neutral step.
+[politics.tariff]
+base = 0.05
+steps = [0, 0.5, 1, 2]
+favoured_band = "honored"
+
+[politics.neutral]
+factions = ["dwargon"]         # canon: Dwargon trades with all; never embargoed, war does not lower its P
+
+# WAR DEMAND: while any war between player nations is active, goods of these categories cost x mult at every market and
+# are added to every market's wants. The declaration fee is economy.toml [fees] war_declare (nations/war.js +line).
+[politics.war]
+categories = ["smithing", "potions"]
+mult = 1.25
+
+# The CHURCH (Lubelius and Church chapels; no Church market exists yet: EP7 adds Lubelius): at the listed markets souls with
+# the Church's Sense above 0 are refused, and souls of `monster_races` pay x monster_mult tariff below Friendly. A holy tithe
+# of tithe_pct of the day's purchases at tithe_markets leaves their coffers each Market Day while the world's tide is light
+# (a sink).
+[politics.church]
+markets = []
+faction = "holy_church"
+monster_races = ["goblin", "hobgoblin", "lizardman", "dragonewt", "orc", "high_orc", "ogre", "kijin", "wight", "ghoul",
+  "slime", "demon_slime", "harpy", "beastfolk", "majin", "daemon", "vampire"]
+monster_mult = 1.5
+tithe_pct = 0.05
+tithe_markets = ["blumund", "englassia"]
+
+# EMBARGO: a member of a nation at active war with another nation is refused at that nation's stalls (Lightman traders in its
+# claims: PreTradeEvent denial, market/lightman.js). Dwargon (neutral) is never embargoed.
+[politics.embargo]
+enabled = true
+
+# TRADE PACT (SOCIETY E1): a `trade` treaty needs both nations recognised and their nation markets joined by road. Each
+# Monday's world_day pays each nation pact_k x ln(1 + volume / volume_div) bronze, volume = what its members traded at the
+# other nation's stalls that week; paid from the OTHER nation's market coffer (recycled money, never more than it holds),
+# at most pact_cap a week. Nothing is paid while the two are at war.
+[politics.pact]
+pact_k = 20
+volume_div = 100
+pact_cap = { gold = 5 }
+
+# NATION TAX: Lightman's Tax Collector (lightmanscurrency:tax_block) may be placed only by a nation's owner inside the
+# nation's own claims (the placement is cancelled otherwise). Its rate is capped by Lightman's server config
+# [taxes] maxTaxRate (pack/config/lightmanscurrency-server.txt: 10).
+[politics.tax]
+block = "lightmanscurrency:tax_block"
+max_tax_pct = 10
+
+# PLAYER SHOPS near a canon market (within domain_radius of its graph node) add + ln(1 + volume / volume_div) to its P.
+[politics.shops]
+domain_radius = 96
+volume_div = 200
+
+# The tithe of a ruled canon market waits for thrones (WP-W16).
+[politics.tithe]
+pct = 0.10
+requires_thrones = true
+
+[[market]]
+id = "blumund"
+anchor = "blumund"
+faction = "blumund"
+base = 100
+specialities = ["provisions", "adventurer", "maps"]
+imports = ["magic", "smithing"]
+
+[[market]]
+id = "dwargo"
+anchor = "dwargo"
+faction = "dwargon"
+base = 100
+specialities = ["smithing", "schematics", "crystals"]
+imports = ["provisions"]
+
+[[market]]
+id = "englassia"
+anchor = "englassia"
+faction = ""
+base = 100
+specialities = ["magic", "potions"]
+imports = ["smithing"]
+
+# Laplace's travelling stall (EP1b): a roving market has no anchor and no faction (every soul is "Neutral" with him) and
+# its prosperity never moves; its coffer is his purse (the errand pays from it).
+[[market]]
+id = "laplace"
+roving = true
+faction = ""
+base = 100
+specialities = []
+imports = []
+
+# Market events (§5.8): `mult` multiplies prices by good id or category (or `all`), `wants` adds goods the market wants,
+# p_per_day moves P each Market Day while active, `days` is the default length, `markets` limits where it starts by
+# default (empty = every market), `chance` = the famine roll on a Struggling market each Market Day, `news` = a #world-news
+# line when it starts ({market}).
+[[event]]
+id = "famine"
+label = "Famine: food +50%"
+mult = { bread4 = 1.5, meat4 = 1.5 }
+wants = ["bread4", "meat4"]
+p_per_day = -2
+days = 3
+chance = 0.10
+markets = ["blumund"]
+news = "Bread is dear in {market}: the granaries are empty."
+
+[[event]]
+id = "monster_wave"
+label = "Monster wave"
+mult = { adventurer = 1.2, potions = 1.2 }
+p_per_day = -3
+days = 1
+
+[[event]]
+id = "market_fair"
+label = "Market fair: everything -15%"
+mult = { all = 0.85 }
+p_per_day = 2
+days = 1
+news = "A market fair opens in {market}: every stall sells cheap today."
+
+[[event]]
+id = "harvest"
+label = "Harvest: food -20%"
+mult = { bread4 = 0.8, meat4 = 0.8 }
+p_per_day = 1
+days = 2
+
+# ---- Export contracts (GD-T9: market/contracts.js; INSPIRATION X10) ----------------------------------------------------------
+# At a canon market (by a keeper of one of its shops; "Export contracts" in the shop screen) a nation's owner signs "N units a
+# week for `weeks` weeks": `/ttl contract sign <market> <good> <units>` (units within units_min..units_max; the nation needs a
+# Warehouse). The unit price is the good's `price` x price_mult, fixed at signing. The `contracts` step of world_day (order 40)
+# counts each contract's days; every days_per_week days it ships the units from the nation's Warehouse (settle/workers.js;
+# also while every member is away): delivered -> the market's coffer pays units x price x (1 + bonus_max x reliability / 100)
+# (x famine_mult for provisions while a famine runs there) into the treasury, never more than the coffer holds; reliability
+# + reliability_week and + rep_week reputation with the market's faction for every member. Short -> reliability +
+# reliability_miss (negative); misses_void misses void the contract and void_fee is taken from the treasury (a sink, what it
+# holds). Reliability is per nation (0-100, from reliability_start). Contracts open at once per nation: per_rank, + steward_extra
+# while the Steward counts. A contract shipped `weeks` weeks counts for the SO-M3 objective `contract`.
+[contract]
+weeks = 4
+days_per_week = 7
+price_mult = 1.1
+units_min = 4
+units_max = 64
+reliability_start = 50
+reliability_week = 5
+reliability_miss = -15
+bonus_max = 0.15
+rep_week = 1
+misses_void = 2
+void_fee = { gold = 5 }
+famine_mult = 2
+steward_extra = 1
+per_rank = { hamlet = 1, village = 2, town = 3, city = 4, kingdom = 4 }
+
+# Goods a contract may name: `item` (what the Warehouse ships), `price` (a unit, before price_mult), `markets` (the canon
+# markets that sign it, by their imports), `category` (provisions double in a famine), `signature` (the settle.toml
+# [signature.kinds] that makes it).
+[[contract.good]]
+id = "grain"
+title = "Grain"
+item = "minecraft:wheat"
+price = { bronze = 2 }
+markets = ["dwargo"]
+category = "provisions"
+signature = "provisions"
+
+[[contract.good]]
+id = "bread"
+title = "Bread"
+item = "minecraft:bread"
+price = { bronze = 6 }
+markets = ["dwargo"]
+category = "provisions"
+signature = "provisions"
+
+[[contract.good]]
+id = "pickaxes"
+title = "Iron pickaxes"
+item = "minecraft:iron_pickaxe"
+price = { silver = 3 }
+markets = ["blumund", "englassia"]
+category = "smithing"
+signature = "arms"
+
+[[contract.good]]
+id = "potions"
+title = "Low potions"
+item = "tensura:low_potion"
+price = { silver = 2 }
+markets = ["blumund"]
+category = "magic"
+signature = "potions"
+
+[[contract.good]]
+id = "stone_bricks"
+title = "Stone bricks"
+item = "minecraft:stone_bricks"
+price = { bronze = 1 }
+markets = ["dwargo"]
+category = "building"
+signature = "stone"

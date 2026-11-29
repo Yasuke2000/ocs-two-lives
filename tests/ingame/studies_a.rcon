@@ -1,0 +1,51 @@
+# Studies, restart pair part A (CL5; GRAND_DESIGN §5.4 step 4): TtlBotStdR's nation (with TtlBotProbe) founds a settlement on
+# the probe platform (a village) with a Library (12 bookshelves, a lectern and a chest at 2..9 150 -3006), puts the materials
+# in its chest and starts the study Dwarven stonework (a day on a TtlDay timer); a firewood petition is posted. Then the bots
+# are removed and everything stays: restart the server (tools/local.sh restart) and run studies_b.rcon, which finds the study
+# still under way, finishes it with the op hook, checks the template it opens and the petition, and cleans up.
+# Also passes with a /reload instead of the restart.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotStdR
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl settle study test TtlBotStdR wipe
+ttl settle test TtlBotStdR wipe
+ttl nation test TtlBotStdR drop
+ttl nation test TtlBotProbe leaveparty
+ttl nation test TtlBotStdR leaveparty
+ttl nation test TtlBotStdR life2
+ttl nation test TtlBotProbe life2
+ttl away test TtlBotStdR reset
+ttl away test TtlBotProbe reset
+clear TtlBotStdR
+execute in minecraft:overworld run tp TtlBotStdR 6 150 -2994
+execute as TtlBotStdR at TtlBotStdR run ftbchunks unclaim
+ttl as TtlBotStdR ftbteams party create TtlBotStdRParty
+ttl as TtlBotStdR ftbteams party invite TtlBotProbe
+ttl as TtlBotProbe ftbteams party join TtlBotStdR
+ttl nation test TtlBotStdR boss1
+ttl econ give TtlBotStdR 8000
+ttl nation expect TtlBotStdR try_found_TtlBotStudiesR ok
+execute as TtlBotStdR at TtlBotStdR run ftbchunks claim
+ttl settle test TtlBotStdR desk
+execute as TtlBotStdR run ttl nation deposit gold 30
+ttl settle expect TtlBotStdR tryfound TtlBotStdRTown ok
+ttl settle test TtlBotStdR infra 200
+execute in minecraft:overworld run fill 2 150 -3006 7 151 -3006 minecraft:bookshelf
+execute in minecraft:overworld run setblock 8 150 -3006 minecraft:lectern
+execute in minecraft:overworld run setblock 9 150 -3006 minecraft:chest
+ttl settle expect TtlBotStdR tryregister library 2 150 -3006 9 151 -3006 scanning
+@until 10 ttl settle expect TtlBotStdR building library 1
+execute in minecraft:overworld run item replace block 9 150 -3006 container.0 with minecraft:stone_bricks 32
+execute in minecraft:overworld run item replace block 9 150 -3006 container.1 with minecraft:book 2
+ttl settle study expect TtlBotStdR trystart masonry ok
+ttl settle study expect TtlBotStdR open 1
+ttl settle study expect TtlBotStdR done masonry no
+ttl nation expect TtlBotStdR treasury 2200
+ttl settle petition test TtlBotStdR clear
+ttl settle petition test TtlBotStdR post firewood
+ttl settle petition expect TtlBotStdR open 1
+clear TtlBotStdR
+ttlbot remove TtlBotStdR
+ttlbot remove TtlBotProbe

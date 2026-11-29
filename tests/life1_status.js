@@ -6,6 +6,7 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 const vm = require('node:vm')
+const { loadStore } = require('./store_mock')
 
 const TTL = path.join(__dirname, '..', 'pack', 'kubejs', 'server_scripts', 'ttl')
 const ctx = vm.createContext({
@@ -13,6 +14,7 @@ const ctx = vm.createContext({
   ServerEvents: { commandRegistry () {} },
   PlayerEvents: { loggedIn () {} }
 })
+loadStore(ctx)
 for (const f of ['generated/data.js', 'karma/karma.js', 'karma/life1_status.js']) {
   vm.runInContext(fs.readFileSync(path.join(TTL, f), 'utf8'), ctx, { filename: f })
 }
@@ -41,6 +43,8 @@ const soul = (phase, extra) => {
       d,
       putString (k, v) { d[k] = v },
       getString (k) { return d[k] === undefined ? '' : String(d[k]) },
+      contains (k) { return d[k] !== undefined },
+      getTagType (k) { return d[k] === undefined ? 0 : typeof d[k] === 'string' ? 8 : 1 },
       putBoolean (k, v) { d[k] = !!v },
       getBoolean (k) { return !!d[k] }
     }

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "tensura_guild:adventurer_guild",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 62917241,
+    "spacing": 4096,
+    "separation": 2048
+  }
+}

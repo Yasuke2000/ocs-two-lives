@@ -7,7 +7,8 @@
 // every build and landmark that has no anchor of its own (the Mortal Realm builds, the Spirit Domain, the Walpurgis
 // Hall ...) once it has a recorded placement. Where the place really stands: the placement the placers recorded
 // (builds `ttl.build.<name>.at`, landmarks `ttl.landmark.<name>.at`, Tempest `ttl.tempest.arrival`, Dwargon
-// `ttl.dwargon.gate`: the same lookup as /ttl build where and /ttl landmark where); the anchor until then.
+// `ttl.dwargon.gate`: the same lookup as /ttl build where and /ttl landmark where); the anchor until then. On an own world
+// Tempest's is its registered arrival spot (design/data/own/spots.toml, life/own_spots.js).
 // The players' list leaves out what is internal (spots, map = false, the arrival).
 const TtlLocate = {
   PLAYER_KINDS: ['settlement', 'build', 'landmark', 'pin'],
@@ -39,7 +40,7 @@ const TtlLocate = {
 
   // The recorded placement of an anchored place, or null.
   placedAt(server, id, a) {
-    if (id === 'tempest') return this.stored(server, 'ttl.tempest.arrival')
+    if (id === 'tempest') return typeof TtlOwnSpots !== 'undefined' ? this.parse(TtlOwnSpots.arrivalText(server)) : this.stored(server, 'ttl.tempest.arrival')
     if (id === 'dwargon') return this.stored(server, 'ttl.dwargon.gate')
     if (a.build && typeof TtlBuilds !== 'undefined') {
       var b = TtlBuilds.find(a.build)

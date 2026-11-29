@@ -1,5 +1,30 @@
 # Handoff — current state of the work (update this when you stop)
 
+## 23/11 — own world: map adopted, paint layers, first real generation, `own-world-switch` (Claude, for Yasuke)
+
+**Map**: ChatGPT's `chatgpt/world-map` continent is `world/map.svg` (0 errors, 56/56 relations). **Paint**:
+`tools/world/paint.py` + `world/paint/` (template, layers, brushes; README "Painting on top of the map"); nothing painted.
+**Generated for the first time in the full pack** on a local server here: three worldgen defects (sea level 65, missing
+`ttl:canon_sites` wrappers, design overrides only on `own-world-pack`), fixed on **`own-world-switch`**; then
+`/ttlsite check all` 38/38, `compare_design.py` ground 0-2 blocks at 36/38 sites, every build and landmark placed.
+**Do not merge `own-world-switch` before the reset night.** Look at it, pregenerate and upload: `docs/own-world-local.md`
+(`tools/import_world.sh --src <world> --manifest` now takes the own world: seed and map checks). Open there: WP-W9 text (quests, wiki EN/NL, guide book name
+Lerfing's distances; `chapter_11_mask_and_blade` three_witnesses is now sea), `test_dwargon_carve` (Lerfing ground
+sample), `tools/local.sh test all` on the switched world, then W11/W12 (Homelab volume, ttl-reset, pregen). The bridge
+fix (chunk preload) is on `ccr-92df5619-1ronqe` with the paint and compare tools.
+
+## 22/11 — AI build bridge (branch `ccr-92df5619-1ronqe`, Claude, for Yasuke)
+
+Claude can now read terrain, preview, place and undo builds on a running server: ttl-portals `bridge/` (HTTP on
+127.0.0.1, token, off by default) + the MCP sidecar `tools/forge/mcp_server.py` (`.mcp.json`, server `ttl-forge`).
+Guide: `docs/dev/build-bridge.md`. **Verified** on a NeoForge 21.1.266 dev server with only the bridge loaded (Tensura
+and Iron's are not on the dev classpath): every MCP tool end to end, undo after a restart, a 1.44M-cell job at ≤ 5.1 ms
+average tick; `tests/test_forge.py` (offline, fake bridge). **Not verified**: the real pack. **Next**: release ttl-portals
+(`python tools/release_mod.py`), `tools/local.sh test build_bridge`. To use it, set `"enabled": true` plus a zone in the
+local server's `config/ttl/bridge.json`, then `get_registry refresh=true` (commit that dump: it is the first real
+`design/dumps/` registry with the `tensura:` ids). Hooks in `.claude/settings.json` now use `$CLAUDE_PROJECT_DIR` (a `cd mod`
+used to make every tool call fail).
+
 ## 22/11 — owner calls on #145 and #70 (branch `life1-occultism-soulbound`, Claude)
 
 **#145** Occultism allowed in Life 1, ritual items banned per item/tag in `mortal_banned.toml` (list and reasons in the file

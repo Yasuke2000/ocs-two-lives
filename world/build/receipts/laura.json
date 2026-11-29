@@ -1,0 +1,120 @@
+{
+ "id": "laura",
+ "title": "Eurazania (Beast Kingdom) - Carrion's palace, stone town, fields and orchards",
+ "status": "SUPERSEDED",
+ "anchor_xyz": [
+  1500,
+  65,
+  1600
+ ],
+ "boxes_placed": [
+  {
+   "what": "palace (handover Lion Court model, 48 shards, rotated 180 so the gate faces the town; podium of stone bricks to real ground; 9-wide front stair)",
+   "from": [
+    1462,
+    60,
+    1508
+   ],
+   "to": [
+    1558,
+    109,
+    1617
+   ]
+  },
+  {
+   "what": "town: 15 small stone houses, plaza + well, cobble main/cross streets, 5 fenced fields with irrigation rows, two orchards flanking the palace, rear stair from eurazania_road end, gravel ring path",
+   "from": [
+    1420,
+    60,
+    1495
+   ],
+   "to": [
+    1604,
+    79,
+    1704
+   ]
+  },
+  {
+   "what": "handover field-mason cottage",
+   "from": [
+    1439,
+    64,
+    1629
+   ],
+   "to": [
+    1449,
+    74,
+    1641
+   ]
+  },
+  {
+   "what": "handover orchard-keeper cottage",
+   "from": [
+    1569,
+    65,
+    1613
+   ],
+   "to": [
+    1577,
+    73,
+    1623
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-001741-1",
+  "j20261124-002047-5",
+  "j20261124-002118-7",
+  "j20261124-002120-9",
+  "j20261124-005226-506"
+ ],
+ "sources": [
+  {
+   "url": "https://gcnovels.jp/reading/slime5.htm",
+   "what": "LN vol.5 sample: Carrion's castle (居城) with a sacred peak (霊峰) towering behind it; a simple stone-built townscape in harmony with nature spreading at the castle's foot (麓に広がる町並み / 素朴な石造りの町並み); a great hall (大広間) where the Three Beast Warriors and the Beast King Warrior Corps gather"
+  },
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no28",
+   "what": "Anime #26 'Trade with the Beast Kingdom': Eurazania supplies agricultural know-how (farming realm). Stills are character close-ups (no architecture)"
+  },
+  {
+   "url": "https://www.ten-sura.com/map",
+   "what": "Official world guide (via sites.tsv audit): warm, orchard-rich beast kingdom of Carrion"
+  },
+  {
+   "url": "C:/ttl/r2-handover/05-canonlocaties/Eurazania",
+   "what": "Handover design: 97x67 palace (Lion Court), great hall, throne dais, galleries; two modest cottages"
+  }
+ ],
+ "literal": "Castle on the land with a sacred peak behind; plain stone town at its foot; great hall large enough for an assembly of warriors; agriculture-rich, warm, orchards.",
+ "interpretation": "Palace geometry is the handover's original model (not canon-supplied), rotated so its gate faces south toward the town; the palace stands on a 4-6 block stone podium so the town is literally 'at its foot'. House count, colours, field crops and orchard layout are ours. The only real high ground (escarpment to Y224 around z850-1000, with the river's source lake) lies due north, i.e. behind the palace as seen from the town; no fake peak was added (handover rule), so the 'sacred peak' is the existing escarpment ~600 blocks away and is only visible at high render distance / on BlueMap. Scale to Minecraft is our interpretation. Timeframe: intact, undamaged capital, no NPCs, no later destruction/evacuation.",
+ "checks": {
+  "walkable_in_out": "eurazania_road ends at (1503,1500) -> stone-brick apron -> 11-wide rear stair (z1504-1508, y65-69) -> open rear terrace y70; front: gate opening x1506-1514 -> 9-wide stair z1613-1616 down to ground y64 -> cobble main street; gravel ring path west/east of palace links road end and town",
+  "no_floating": "podium filled from y61 to deck underside under every deck column; houses on 1-block foundations on flat y64 ground",
+  "roads_water_kept": "river west of the site (x~1395) untouched; eurazania_road end preserved and extended; small surface lava pool at (1517,1577) is now sealed under the podium",
+  "lava": "sealed"
+ },
+ "ref_images": [
+  "world/build/refs/laura/ep28_img1.jpg",
+  "world/build/refs/laura/ep28_img2.jpg",
+  "world/build/refs/laura/ep28_img3.jpg",
+  "world/build/refs/laura/ep28_img4.jpg",
+  "world/build/refs/laura/ep28_img5.jpg"
+ ],
+ "after_render": "world/build/refs/laura/after_laura_heightmap.png",
+ "programs": [
+  "world/build/programs/laura/palace.json",
+  "world/build/programs/laura/town.json",
+  "world/build/programs/laura/cottage_mason.json",
+  "world/build/programs/laura/cottage_orchard.json",
+  "world/build/programs/extras/cleanup_laura.json"
+ ],
+ "notes": [
+  "645 floating jungle-tree parts left by ring path/house clears removed."
+ ],
+ "superseded_by": {
+  "date": "25/11/2026",
+  "palace_and_capital": "receipts/laura_v2.json (palace re-placed on the sacred massif at (1287,130,1060))",
+  "old_site": "receipts/laura_farm_village.json (the palace part removed from its own undo snapshot; town, fields, orchards and cottages kept as an EXTRA farm village)"
+ }
+}

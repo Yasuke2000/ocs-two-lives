@@ -1,0 +1,69 @@
+# War banners (SO-W2), restart pair part A (then a restart, then banners_b.rcon): two nations at war, a banner planted at the
+# probe (test hook), one guard posted, one calm tick in war hours scored (1 : 0). Part B checks the banner, its garrison
+# record and the war score survived, and that the next tick scores again. The banner loop is held across the restart. Also
+# passes with a /reload between them.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotBanA
+ttlbot spawn TtlBotBanB
+ttlbot spawn TtlBotBanC
+ttlbot spawn TtlBotBanD
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl council test reset
+ttl nation banner test wipe
+ttl nation banner test hold on
+ttl nation test TtlBotBanA drop
+ttl nation test TtlBotBanC drop
+ttl nation test TtlBotBanB leaveparty
+ttl nation test TtlBotBanD leaveparty
+ttl nation test TtlBotBanA leaveparty
+ttl nation test TtlBotBanC leaveparty
+ttl nation test TtlBotBanA life2
+ttl nation test TtlBotBanB life2
+ttl nation test TtlBotBanC life2
+ttl nation test TtlBotBanD life2
+clear TtlBotBanA
+clear TtlBotBanC
+execute in minecraft:overworld run forceload add 0 -2800
+execute in minecraft:overworld run setblock 4 149 -2800 minecraft:barrier
+execute in minecraft:overworld run setblock 6 149 -2800 minecraft:barrier
+execute in minecraft:overworld run tp TtlBotBanA 2.5 150 -3005.5
+execute in minecraft:overworld run tp TtlBotBanB 3.5 150 -3005.5
+execute in minecraft:overworld run tp TtlBotBanC 4.5 150 -2799.5
+execute in minecraft:overworld run tp TtlBotBanD 6.5 150 -2799.5
+ttl as TtlBotBanA ftbteams party create TtlBotBanParty1
+ttl as TtlBotBanA ftbteams party invite TtlBotBanB
+ttl as TtlBotBanB ftbteams party join TtlBotBanA
+ttl nation test TtlBotBanA boss1
+ttl econ give TtlBotBanA 5000
+ttl nation expect TtlBotBanA try_found_TtlBotBanNatX ok
+ttl as TtlBotBanC ftbteams party create TtlBotBanParty2
+ttl as TtlBotBanC ftbteams party invite TtlBotBanD
+ttl as TtlBotBanD ftbteams party join TtlBotBanC
+ttl nation test TtlBotBanC boss1
+ttl econ give TtlBotBanC 5000
+ttl nation expect TtlBotBanC try_found_TtlBotBanNatY ok
+ttl nation war test TtlBotBanA reset
+ttl nation war test TtlBotBanC reset
+ttl nation war test TtlBotBanA waive on
+ttl nation war expect TtlBotBanA trydeclare TtlBotBanNatY ok
+ttl nation war test TtlBotBanA activate
+ttl sub test TtlBotBanA wipe
+ttl sub test TtlBotBanA fast on
+ttl nation banner test TtlBotBanA plant 2 150 -3005
+ttl sub test TtlBotBanA fake Bangob tensura:goblin 20 3 6 1750 3 60 infantry
+ttl nation banner test TtlBotBanA guard last first
+ttl pvp test hours on
+ttl nation banner test tick
+ttl nation war expect TtlBotBanA score TtlBotBanNatY 1 0
+ttl nation banner expect TtlBotBanA last guards 1
+ttlbot remove TtlBotBanA
+ttlbot remove TtlBotBanB
+ttlbot remove TtlBotBanC
+ttlbot remove TtlBotBanD
+execute in minecraft:overworld run setblock 4 149 -2800 minecraft:air
+execute in minecraft:overworld run setblock 6 149 -2800 minecraft:air
+execute in minecraft:overworld run forceload remove 0 -2800
+ttl probe cleanup
+ttlbot remove TtlBotProbe

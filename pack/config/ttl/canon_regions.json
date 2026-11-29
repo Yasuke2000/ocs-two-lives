@@ -1,499 +1,1345 @@
 {
-  "_doc": ["The canon continent of the Tensura world (Life 2) is Lerfing's map, imported 1:1 as the overworld of world-ttl (design/architecture/lerfing-import.md; map by Lerfing, giant trees by Paulzero). World 0, 0 = Lerfing's 0, 0. canon_map.txt holds one character per chunk of his inner tiles; this file says what each letter is. Lore per region: design/lore/world.md. Every canon place, with its coordinates: design/data/anchors.toml.", "lerfing.inner: the imported inner tiles [x0, z0, x1, z1] (blocks; 1,016 x 784 chunks). lerfing.polygons: one or more polygons per region letter, [[x, z], ...] in world blocks, tried in listed order; tools/lerfing_grid.py gives every land cell the first polygon holding its centre, else the nearest polygon's letter, and regenerates canon_map.txt (run it after an edit, then python tools/gen_map.py).", "Imported chunks are never generated, so inside the inner tiles the climate knobs (temperature, vegetation, erosion, strength), the 'biomes' palettes, replace_peaks and peaks shape nothing: Lerfing's stored biomes rule (WP-L1 repaints the Nether/End ones offline). They stay as documentation and for CanonBiomes' fallback. RegionTitles, /ttlregion, factions and nations read name, colour and banner_*.", "zones (J only): rings by radius from Tempest (owner decision Q4, 19/11/2026): core r 200 +- fade tensura:ancient_forest (20,000 magicule), dark band r 600 +- fade minecraft:dark_forest (2,000), the rest keeps Lerfing's own biome (safe, 500). The offline import repaints the land cells by these rings; /ttlregion and the arrival self-check read them here. centre = tempest in anchors.toml.", "landmarks: named canon places for the map and the data (gen_data.py, gen_map.py); `at` = world [x, z] and must equal the anchors.toml anchor that names it (canon = ...).", "ring: open sea around the land bbox (blocks) before the free, non-canon lands; blend: blocks over which the sea fades into them. The generated ring starts at the edge of the inner tiles (476-696 blocks beyond the land).", "sites: none. They only shaped chunks the generator makes, and no canon build stands on a generated chunk any more; builds are fitted by the placer (survey, fit, repair.js). The key stays so every reader parses the file."],
-  "ring": 2000,
+  "_doc": [
+    "two-lives-native-loader-recovery-r3 (NEW offline recovery config); no Lerfing import. Previous r2 canon_regions.json bytes were not recovered.",
+    "Landmark coordinates are taken from the exact supplied new anchors. Other region/zone fallback settings are untouched from Git 80cee8d.",
+    "Design raster generator consumes real flat sites; keep legacy sites empty. Ocean ring 2000 blocks; outside fade 800.",
+    "F1 24/11/2026 (world/build/programs/source_sync/f1.py): J zones centred on Tempest (0,0); Laura landmark at the planned palace on the sacred massif (laura_v2); Heaven Tower stays where it is (owner rule).",
+    "F4 25/11/2026 (world/build/programs/source_sync/f4.py): Laura landmark at the built palace anchor (1335,1115) (laura_v2); the six F4 anchor builds excluded from worldgen structures.",
+    "damargania_east 25/11/2026 (world/build/programs/source_sync/damargania_east.py): Dagruel's wasteland (V) moved ~250-350 blocks east along its whole length (edge x -5100..-4880 in the north, cap x -4730); a 160-230 block forest belt (region L in z -1100..-330) separates it from Lubelius; Heaven Tower untouched (owner rule).",
+    "lubelius_v2 25/11/2026 (world/build/programs/source_sync/lubelius_v2.py): the Holy Capital of Lubelius is a walled city round the church precinct (outer ring x -4026..-3688, z -848..-639, inner ring round the central plaza, West Gate toward the Sacred Mountain, South Gate, north postern); site lubelius r 160 at (-3857,-744); the landmark stays on the precinct anchor (-3736,-790).",
+    "laura_v3 25/11/2026 (world/build/programs/source_sync/laura_v3.py): Laura as the anime shows it: the palace at the foot of the needle cliffs (1340,1180), the waterfall cleft behind it; landmark moved there.",
+    "elmine_tree 25/11/2026 (world/build/programs/source_sync/elmine_tree.py): Elmine is the Divine Tree capital of Sarion (receipt elmine_world_tree): trunk at (-1478,1618), four rock terraces y 85..112 (r 77..25), canopy y 172..242 about 138 across, a lake in front (north) with the bridge of elmine_tree_path, paths to the hub, ulgracia_south_road and the Sainte trail; the landmark stays on the anchor (-1456,1588), the site plate is unchanged.",
+    "sacred_mountain_v2 25/11/2026 (world/build/programs/source_sync/sacred_mountain_v2.py): the Sacred Mountain is a solitary jagged rock peak (anime look) instead of the y 174 mesa: summit plateau first air y 264 at (-4374,-882) with the white temple complex and the Inner Sanctum, the pilgrims' stair from the trail end (-4213,-857), site sacred_mountain r 20 on the plateau; the landmark stays on the anchor (-4370,-902) on the plateau rim.",
+    "laura_quarter 26/11/2026 (world/build/programs/source_sync/laura_quarter.py): Laura's city quarter on the gate road below the palace, x 1302..1341, z 1299..1466: market plaza with fountain (1321,1309), warriors' hall, training arena, 11 houses; height.png / rugged.png carry its terraces, exclude.png its build boxes; the landmark stays at the palace."
+  ],
   "blend": 800,
-  "lerfing": {
-    "inner": [-8064, -6016, 8192, 6528],
-    "polygons": {
-      "I": [[-4400, -6016], [2700, -6016], [2700, -2700], [-4400, -2700]],
-      "X": [[[-5300, 3250], [-1300, 3250], [-1300, 6000], [-5300, 6000]], [[-3300, 2800], [-2700, 2800], [-2700, 3250], [-3300, 3250]]],
-      "D": [[450, -2700], [3850, -2700], [3850, -1050], [3950, -1050], [3950, 300], [2420, 300], [2400, 80], [1920, 60], [1880, -270], [1300, -290], [900, -350], [650, -800], [450, -1000]],
-      "P": [[5300, -1100], [7900, -1100], [7900, -300], [5300, -300]],
-      "E": [[3600, -3900], [7900, -3900], [7900, -1050], [3600, -1050]],
-      "W": [[2420, 300], [3950, 300], [4300, 560], [4300, 1000], [3880, 1320], [2400, 1320]],
-      "B": [[2400, 1320], [3880, 1320], [3900, 1500], [4000, 1750], [4300, 2000], [4550, 2150], [4600, 2300], [4800, 5500], [1500, 5500], [1500, 2250], [2400, 2250]],
-      "M": [[3950, -1050], [5300, -1050], [5300, -300], [7900, -300], [7900, 3200], [3800, 3200], [3800, 300], [3950, 300]],
-      "J": [[-150, -900], [650, -900], [900, -350], [1300, -290], [1880, -270], [1920, 60], [2400, 80], [2400, 2250], [-320, 2250], [-330, 1400], [-420, 1000], [-150, 820]],
-      "S": [[-800, 2250], [1500, 2250], [1500, 3900], [-800, 3900]],
-      "R": [[-1450, -750], [-150, -750], [-150, 820], [-420, 1000], [-480, 600], [-1300, 600], [-1300, 0], [-1450, 0]],
-      "Q": [[-1500, 0], [-1300, 0], [-1300, 600], [-1500, 600]],
-      "U": [[-1500, 600], [-480, 600], [-420, 1000], [-330, 1400], [-320, 2250], [-800, 2250], [-800, 2500], [-1550, 2500], [-1550, 1050], [-1500, 1050]],
-      "G": [[-2450, -750], [-1450, -750], [-1450, 0], [-1500, 0], [-1500, 500], [-2450, 500]],
-      "F": [
-        [[-2700, -2400], [-1150, -2400], [-1150, -750], [-2700, -750]],
-        [[-1150, -2300], [250, -2300], [250, -1000], [-1150, -1000]]
+  "landmarks": [
+    {
+      "at": [
+        0,
+        0
       ],
-      "L": [[-4400, -2400], [-2700, -2400], [-2700, -750], [-2450, -750], [-2450, 300], [-3250, 300], [-3250, -750], [-4400, -750]],
-      "O": [[-2600, 500], [-2250, 500], [-2250, 1050], [-2600, 1050]],
-      "A": [[-2250, 500], [-1950, 500], [-1950, 1050], [-2250, 1050]],
-      "N": [[-1950, 500], [-1650, 500], [-1650, 1050], [-1950, 1050]],
-      "Y": [[-1650, 500], [-1500, 500], [-1500, 1050], [-1650, 1050]],
-      "H": [[-3950, 1050], [-1550, 1050], [-1550, 2700], [-3950, 2700]],
-      "V": [[-8064, -2400], [-4400, -2400], [-4400, -750], [-3250, -750], [-3250, 300], [-2600, 300], [-2600, 1050], [-3950, 1050], [-3950, 3000], [-8064, 3000]]
+      "kind": "capital",
+      "name": "Tempest (Rimuru, capital of the Federation)"
+    },
+    {
+      "at": [
+        -120,
+        -400
+      ],
+      "kind": "cave",
+      "name": "Sealed Cave (Veldora's prison, Rimuru's birthplace)"
+    },
+    {
+      "at": [
+        -530,
+        -220
+      ],
+      "kind": "village",
+      "name": "Old goblin village (Rigurd's tribe)"
+    },
+    {
+      "at": [
+        1100,
+        -100
+      ],
+      "kind": "lake",
+      "name": "Lake Siss"
+    },
+    {
+      "at": [
+        1300,
+        520
+      ],
+      "kind": "cave",
+      "name": "Lizardmen's caverns (Gabiru, Avalos)"
+    },
+    {
+      "at": [
+        1750,
+        550
+      ],
+      "kind": "battlefield",
+      "name": "Orc War battlefield (Lake Siss marsh)"
+    },
+    {
+      "at": [
+        200,
+        -1240
+      ],
+      "kind": "river",
+      "name": "Great Ameld River source (Canaat foothills)"
+    },
+    {
+      "at": [
+        2161,
+        1205
+      ],
+      "kind": "river",
+      "name": "Great Ameld River mouth"
+    },
+    {
+      "at": [
+        500,
+        300
+      ],
+      "kind": "ruin",
+      "name": "Hidden ogre village (Kijin homeland, burned)"
+    },
+    {
+      "at": [
+        320,
+        470
+      ],
+      "kind": "forest",
+      "name": "Treyni's grove (Dryad sanctuary)"
+    },
+    {
+      "at": [
+        780,
+        -1490
+      ],
+      "kind": "capital",
+      "name": "Dwargo (Dwargon cavern capital)"
+    },
+    {
+      "at": [
+        780,
+        -1390
+      ],
+      "kind": "gate",
+      "name": "Dwargon main gate"
+    },
+    {
+      "at": [
+        596,
+        -1908
+      ],
+      "kind": "mountain",
+      "name": "Dragon's Nest (highest peak of the Great Canaat Mountains)"
+    },
+    {
+      "at": [
+        -2116,
+        -1498
+      ],
+      "kind": "capital",
+      "name": "Marris (Falmuth capital)"
+    },
+    {
+      "at": [
+        -2434,
+        -1508
+      ],
+      "kind": "city",
+      "name": "Siltrosso"
+    },
+    {
+      "at": [
+        -1500,
+        -620
+      ],
+      "kind": "capital",
+      "name": "Blumund capital (Londo)"
+    },
+    {
+      "at": [
+        -2450,
+        -450
+      ],
+      "kind": "town",
+      "name": "Ballachia"
+    },
+    {
+      "at": [
+        -2900,
+        -550
+      ],
+      "kind": "capital",
+      "name": "Englassia capital (Lura): Freedom Academy, Free Guild HQ"
+    },
+    {
+      "at": [
+        -3736,
+        -790
+      ],
+      "kind": "capital",
+      "name": "Holy City Lubelius (Lune)"
+    },
+    {
+      "at": [
+        -4370,
+        -902
+      ],
+      "kind": "mountain",
+      "name": "Sacred Mountain (Inner Sanctum, Luminous)"
+    },
+    {
+      "at": [
+        -3520,
+        -860
+      ],
+      "kind": "town",
+      "name": "Coleus"
+    },
+    {
+      "at": [
+        -3200,
+        330
+      ],
+      "kind": "capital",
+      "name": "Morgdahl"
+    },
+    {
+      "at": [
+        -2550,
+        330
+      ],
+      "kind": "capital",
+      "name": "Nostraille"
+    },
+    {
+      "at": [
+        -3200,
+        -300
+      ],
+      "kind": "town",
+      "name": "Ghastone"
+    },
+    {
+      "at": [
+        -2780,
+        200
+      ],
+      "kind": "town",
+      "name": "Rostia"
+    },
+    {
+      "at": [
+        -2350,
+        300
+      ],
+      "kind": "capital",
+      "name": "Yuzalgh"
+    },
+    {
+      "at": [
+        -2150,
+        -80
+      ],
+      "kind": "capital",
+      "name": "Yggdonia"
+    },
+    {
+      "at": [
+        -1112,
+        2152
+      ],
+      "kind": "town",
+      "name": "Filtwood"
+    },
+    {
+      "at": [
+        -2850,
+        360
+      ],
+      "kind": "capital",
+      "name": "Raja"
+    },
+    {
+      "at": [
+        -2427,
+        1651
+      ],
+      "kind": "harbour town",
+      "name": "Sainte Malukshure"
+    },
+    {
+      "at": [
+        -1456,
+        1588
+      ],
+      "kind": "capital",
+      "name": "Elmine (Sarion capital in the Divine Tree)"
+    },
+    {
+      "at": [
+        -784,
+        2260
+      ],
+      "kind": "capital",
+      "name": "Galut / Ulgr Nature Park (Ulgracia)"
+    },
+    {
+      "at": [
+        -4200,
+        -200
+      ],
+      "kind": "capital",
+      "name": "Heaven Tower (Dagruel's seat)"
+    },
+    {
+      "at": [
+        -4940,
+        3164
+      ],
+      "kind": "capital",
+      "name": "Golden City of El Dorado (Leon)"
+    },
+    {
+      "at": [
+        -4450,
+        3390
+      ],
+      "kind": "volcano",
+      "name": "El Dorado volcano"
+    },
+    {
+      "at": [
+        -2736,
+        -3914
+      ],
+      "kind": "palace",
+      "name": "Frost Palace (Guy Crimson)"
+    },
+    {
+      "at": [
+        3200,
+        -1800
+      ],
+      "kind": "capital",
+      "name": "Nasca (Eastern Empire capital)"
+    },
+    {
+      "at": [
+        3350,
+        -1350
+      ],
+      "kind": "volcano",
+      "name": "Great Holy Mountain (Velgrynd)"
+    },
+    {
+      "at": [
+        3476,
+        -644
+      ],
+      "kind": "capital",
+      "name": "Amrita (Jistav capital)"
+    },
+    {
+      "at": [
+        3128,
+        -596
+      ],
+      "kind": "palace",
+      "name": "Clayman's Castle"
+    },
+    {
+      "at": [
+        2650,
+        800
+      ],
+      "kind": "capital",
+      "name": "City of the Forgotten Dragon (Milim)"
+    },
+    {
+      "at": [
+        1340,
+        1180
+      ],
+      "kind": "capital",
+      "name": "Laura (Eurazania capital)"
+    },
+    {
+      "at": [
+        200,
+        2450
+      ],
+      "kind": "capital",
+      "name": "Jia (Fulbrosia capital, Frey)"
     }
-  },
+  ],
   "regions": {
+    "A": {
+      "banner_subtitle": "A small Western state of hills and old mines on the Jura border",
+      "biomes": [
+        [
+          "minecraft:plains",
+          2
+        ],
+        [
+          "minecraft:forest",
+          1
+        ],
+        [
+          "minecraft:meadow",
+          1
+        ],
+        [
+          "minecraft:windswept_hills",
+          1
+        ]
+      ],
+      "colour": [
+        135,
+        218,
+        68
+      ],
+      "erosion": 0.4,
+      "name": "Raja",
+      "strength": 0.4,
+      "temperature": 0.3,
+      "vegetation": 0.1,
+      "label_at": [
+        -2840,
+        312
+      ]
+    },
+    "B": {
+      "banner_subtitle": "\u7363\u738b\u56fd\u30e6\u30fc\u30e9\u30b6\u30cb\u30a2",
+      "biomes": [
+        [
+          "minecraft:sparse_jungle",
+          3
+        ],
+        [
+          "minecraft:savanna",
+          3
+        ],
+        [
+          "minecraft:jungle",
+          2
+        ],
+        [
+          "minecraft:plains",
+          1
+        ],
+        [
+          "minecraft:bamboo_jungle",
+          1
+        ],
+        [
+          "minecraft:savanna_plateau",
+          1
+        ]
+      ],
+      "colour": [
+        135,
+        220,
+        69
+      ],
+      "erosion": 0.4,
+      "name": "Beast Kingdom of Eurazania",
+      "peaks": [
+        [
+          "minecraft:stony_peaks",
+          2
+        ],
+        [
+          "minecraft:windswept_savanna",
+          1
+        ]
+      ],
+      "replace_peaks": true,
+      "strength": 0.75,
+      "temperature": 0.7,
+      "vegetation": 0.35,
+      "label_at": [
+        1352,
+        1576
+      ]
+    },
+    "D": {
+      "banner_subtitle": "\u6b66\u88c5\u56fd\u5bb6\u30c9\u30ef\u30eb\u30b4\u30f3",
+      "biomes": [
+        [
+          "minecraft:meadow",
+          3
+        ],
+        [
+          "minecraft:windswept_hills",
+          2
+        ],
+        [
+          "minecraft:windswept_forest",
+          2
+        ],
+        [
+          "minecraft:taiga",
+          2
+        ],
+        [
+          "minecraft:old_growth_spruce_taiga",
+          1
+        ],
+        [
+          "minecraft:grove",
+          1
+        ],
+        [
+          "minecraft:windswept_gravelly_hills",
+          1
+        ]
+      ],
+      "colour": [
+        209,
+        204,
+        59
+      ],
+      "erosion": -0.72,
+      "name": "Armed Nation of Dwargon",
+      "strength": 0.85,
+      "temperature": -0.3,
+      "vegetation": null,
+      "label_at": [
+        904,
+        -1544
+      ]
+    },
+    "E": {
+      "banner_subtitle": "\u6771\u306e\u5e1d\u56fd \u2014 \u6771\u65b9\u9023\u5408\u7d71\u4e00\u5e1d\u56fd",
+      "biomes": [
+        [
+          "minecraft:plains",
+          3
+        ],
+        [
+          "minecraft:forest",
+          2
+        ],
+        [
+          "minecraft:taiga",
+          2
+        ],
+        [
+          "minecraft:birch_forest",
+          1
+        ],
+        [
+          "minecraft:meadow",
+          1
+        ],
+        [
+          "minecraft:sunflower_plains",
+          1
+        ],
+        [
+          "minecraft:windswept_hills",
+          1
+        ],
+        [
+          "minecraft:old_growth_pine_taiga",
+          1
+        ]
+      ],
+      "colour": [
+        135,
+        217,
+        68
+      ],
+      "erosion": 0.45,
+      "name": "Eastern Empire",
+      "strength": 0.6,
+      "temperature": 0.1,
+      "vegetation": 0.0,
+      "label_at": [
+        3688,
+        -1688
+      ]
+    },
+    "F": {
+      "banner_subtitle": "\u30d5\u30a1\u30eb\u30e0\u30b9\u738b\u56fd",
+      "biomes": [
+        [
+          "minecraft:plains",
+          3
+        ],
+        [
+          "minecraft:forest",
+          2
+        ],
+        [
+          "minecraft:birch_forest",
+          1
+        ],
+        [
+          "minecraft:sunflower_plains",
+          1
+        ],
+        [
+          "minecraft:meadow",
+          1
+        ],
+        [
+          "minecraft:windswept_hills",
+          1
+        ],
+        [
+          "minecraft:taiga",
+          1
+        ]
+      ],
+      "colour": [
+        129,
+        215,
+        66
+      ],
+      "erosion": 0.6,
+      "name": "Kingdom of Falmuth",
+      "strength": 0.5,
+      "temperature": 0.1,
+      "vegetation": -0.1,
+      "label_at": [
+        -1880,
+        -1544
+      ]
+    },
+    "G": {
+      "banner_subtitle": "\u30a4\u30f3\u30b0\u30e9\u30b7\u30a2\u738b\u56fd",
+      "biomes": [
+        [
+          "minecraft:plains",
+          4
+        ],
+        [
+          "minecraft:forest",
+          2
+        ],
+        [
+          "minecraft:sunflower_plains",
+          1
+        ],
+        [
+          "minecraft:flower_forest",
+          1
+        ],
+        [
+          "minecraft:birch_forest",
+          1
+        ],
+        [
+          "minecraft:meadow",
+          1
+        ]
+      ],
+      "colour": [
+        209,
+        167,
+        71
+      ],
+      "erosion": 0.5,
+      "name": "Kingdom of Englassia",
+      "strength": 0.5,
+      "temperature": 0.0,
+      "vegetation": 0.0,
+      "label_at": [
+        -2840,
+        -440
+      ]
+    },
+    "H": {
+      "banner_subtitle": "\u5929\u7ffc\u56fd\u30d5\u30eb\u30d6\u30ed\u30b8\u30a2",
+      "biomes": [
+        [
+          "minecraft:windswept_hills",
+          3
+        ],
+        [
+          "minecraft:windswept_forest",
+          2
+        ],
+        [
+          "minecraft:meadow",
+          2
+        ],
+        [
+          "minecraft:old_growth_pine_taiga",
+          2
+        ],
+        [
+          "minecraft:grove",
+          1
+        ],
+        [
+          "minecraft:snowy_slopes",
+          1
+        ]
+      ],
+      "colour": [
+        221,
+        150,
+        104
+      ],
+      "erosion": -0.6,
+      "name": "Harpy Queendom of Fulbrosia",
+      "strength": 0.75,
+      "temperature": -0.3,
+      "vegetation": 0.3,
+      "label_at": [
+        248,
+        2440
+      ]
+    },
+    "I": {
+      "banner_subtitle": "\u6c37\u306e\u5927\u9678 \u2014 \u767d\u6c37\u5bae",
+      "biomes": [
+        [
+          "minecraft:snowy_plains",
+          3
+        ],
+        [
+          "minecraft:ice_spikes",
+          2
+        ],
+        [
+          "minecraft:snowy_slopes",
+          2
+        ],
+        [
+          "minecraft:snowy_taiga",
+          1
+        ],
+        [
+          "minecraft:grove",
+          1
+        ]
+      ],
+      "colour": [
+        211,
+        165,
+        73
+      ],
+      "erosion": -0.4,
+      "name": "Ice Continent",
+      "strength": 0.95,
+      "temperature": -0.95,
+      "vegetation": null,
+      "label_at": [
+        -1592,
+        -3800
+      ]
+    },
     "J": {
+      "banner_subtitle": "\u30b8\u30e5\u30e9\u30fb\u30c6\u30f3\u30da\u30b9\u30c8\u9023\u90a6\u56fd",
+      "biomes": [
+        [
+          "minecraft:forest",
+          4
+        ],
+        [
+          "minecraft:birch_forest",
+          3
+        ],
+        [
+          "minecraft:old_growth_birch_forest",
+          2
+        ],
+        [
+          "minecraft:flower_forest",
+          2
+        ],
+        [
+          "minecraft:plains",
+          2
+        ],
+        [
+          "minecraft:swamp",
+          1
+        ]
+      ],
+      "colour": [
+        228,
+        114,
+        210
+      ],
+      "erosion": 0.3,
       "name": "Jura-Tempest Federation",
-      "colour": [228, 114, 210],
+      "peaks": [
+        [
+          "minecraft:stony_peaks",
+          2
+        ],
+        [
+          "minecraft:windswept_forest",
+          1
+        ]
+      ],
+      "replace_peaks": true,
+      "strength": 0.85,
       "temperature": 0.0,
       "vegetation": 0.45,
-      "erosion": 0.3,
-      "strength": 0.85,
-      "banner_subtitle": "ジュラ・テンペスト連邦国",
-      "biomes": [["minecraft:forest", 4], ["minecraft:birch_forest", 3], ["minecraft:old_growth_birch_forest", 2], ["minecraft:flower_forest", 2], ["minecraft:plains", 2], ["minecraft:swamp", 1]],
       "zones": {
-        "centre": [1720, 900],
+        "centre": [
+          0,
+          0
+        ],
         "fade": 50,
         "rings": [
           {
+            "biomes": [
+              [
+                "tensura:ancient_forest",
+                1
+              ]
+            ],
             "name": "core",
-            "radius": 200,
-            "biomes": [["tensura:ancient_forest", 1]]
+            "radius": 200
           },
           {
+            "biomes": [
+              [
+                "minecraft:dark_forest",
+                1
+              ]
+            ],
             "name": "band",
-            "radius": 600,
-            "biomes": [["minecraft:dark_forest", 1]]
+            "radius": 600
           },
           {
-            "name": "rim",
-            "biomes": [["minecraft:forest", 4], ["minecraft:birch_forest", 3], ["minecraft:old_growth_birch_forest", 2], ["minecraft:flower_forest", 2], ["minecraft:plains", 2], ["minecraft:swamp", 1]]
+            "biomes": [
+              [
+                "minecraft:forest",
+                4
+              ],
+              [
+                "minecraft:birch_forest",
+                3
+              ],
+              [
+                "minecraft:old_growth_birch_forest",
+                2
+              ],
+              [
+                "minecraft:flower_forest",
+                2
+              ],
+              [
+                "minecraft:plains",
+                2
+              ],
+              [
+                "minecraft:swamp",
+                1
+              ]
+            ],
+            "name": "rim"
           }
         ]
       },
-      "replace_peaks": true,
-      "peaks": [["minecraft:stony_peaks", 2], ["minecraft:windswept_forest", 1]]
-    },
-    "W": {
-      "name": "Lizardmen's Marsh of Lake Siss",
-      "colour": [70, 140, 110],
-      "temperature": 0.35,
-      "vegetation": 0.4,
-      "erosion": 0.75,
-      "strength": 0.9,
-      "banner_subtitle": "シス湖 — 蜥蜴人族の湿地帯",
-      "biomes": [["minecraft:mangrove_swamp", 4], ["minecraft:swamp", 4]]
-    },
-    "D": {
-      "name": "Armed Nation of Dwargon",
-      "colour": [209, 204, 59],
-      "temperature": -0.3,
-      "vegetation": null,
-      "erosion": -0.72,
-      "strength": 0.85,
-      "banner_subtitle": "武装国家ドワルゴン",
-      "biomes": [["minecraft:meadow", 3], ["minecraft:windswept_hills", 2], ["minecraft:windswept_forest", 2], ["minecraft:taiga", 2], ["minecraft:old_growth_spruce_taiga", 1], ["minecraft:grove", 1], ["minecraft:windswept_gravelly_hills", 1]]
-    },
-    "E": {
-      "name": "Eastern Empire",
-      "colour": [135, 217, 68],
-      "temperature": 0.1,
-      "vegetation": 0.0,
-      "erosion": 0.45,
-      "strength": 0.6,
-      "banner_subtitle": "東の帝国 — 東方連合統一帝国",
-      "biomes": [["minecraft:plains", 3], ["minecraft:forest", 2], ["minecraft:taiga", 2], ["minecraft:birch_forest", 1], ["minecraft:meadow", 1], ["minecraft:sunflower_plains", 1], ["minecraft:windswept_hills", 1], ["minecraft:old_growth_pine_taiga", 1]]
-    },
-    "P": {
-      "name": "Puppet Nation of Jistav",
-      "colour": [215, 165, 70],
-      "temperature": 0.0,
-      "vegetation": 0.2,
-      "erosion": -0.3,
-      "strength": 0.65,
-      "banner_subtitle": "傀儡国ジスターヴ",
-      "biomes": [["minecraft:dark_forest", 3], ["minecraft:taiga", 2], ["minecraft:windswept_hills", 2], ["tensura:miasmic_plains", 2], ["minecraft:old_growth_spruce_taiga", 1], ["minecraft:swamp", 1]]
-    },
-    "M": {
-      "name": "Milim's Domain",
-      "colour": [226, 205, 164],
-      "temperature": 0.6,
-      "vegetation": -0.2,
-      "erosion": -0.1,
-      "strength": 0.8,
-      "banner_subtitle": "ミリム領 — 忘れられた竜の都",
-      "biomes": [["minecraft:savanna", 3], ["minecraft:savanna_plateau", 2], ["minecraft:plains", 2], ["minecraft:badlands", 1], ["minecraft:wooded_badlands", 1], ["minecraft:windswept_savanna", 1], ["minecraft:sunflower_plains", 1]]
-    },
-    "B": {
-      "name": "Beast Kingdom of Eurazania",
-      "colour": [135, 220, 69],
-      "temperature": 0.7,
-      "vegetation": 0.35,
-      "erosion": 0.4,
-      "strength": 0.75,
-      "banner_subtitle": "獣王国ユーラザニア",
-      "biomes": [["minecraft:sparse_jungle", 3], ["minecraft:savanna", 3], ["minecraft:jungle", 2], ["minecraft:plains", 1], ["minecraft:bamboo_jungle", 1], ["minecraft:savanna_plateau", 1]],
-      "replace_peaks": true,
-      "peaks": [["minecraft:stony_peaks", 2], ["minecraft:windswept_savanna", 1]]
-    },
-    "H": {
-      "name": "Harpy Queendom of Fulbrosia",
-      "colour": [221, 150, 104],
-      "temperature": -0.3,
-      "vegetation": 0.3,
-      "erosion": -0.6,
-      "strength": 0.75,
-      "banner_subtitle": "天翼国フルブロジア",
-      "biomes": [["minecraft:windswept_hills", 3], ["minecraft:windswept_forest", 2], ["minecraft:meadow", 2], ["minecraft:old_growth_pine_taiga", 2], ["minecraft:grove", 1], ["minecraft:snowy_slopes", 1]]
-    },
-    "S": {
-      "name": "Sorcerous Dynasty of Sarion",
-      "colour": [203, 201, 55],
-      "temperature": 0.15,
-      "vegetation": 0.45,
-      "erosion": 0.3,
-      "strength": 0.65,
-      "banner_subtitle": "魔導王朝サリオン",
-      "biomes": [["tensura:ancient_forest", 3], ["minecraft:forest", 2], ["minecraft:flower_forest", 2], ["minecraft:birch_forest", 2], ["minecraft:old_growth_birch_forest", 2], ["minecraft:cherry_grove", 1], ["minecraft:plains", 1]]
-    },
-    "U": {
-      "name": "Republic of Ulgracia",
-      "colour": [212, 173, 83],
-      "temperature": 0.25,
-      "vegetation": 0.2,
-      "erosion": 0.3,
-      "strength": 0.5,
-      "banner_subtitle": "ウルグレイシア共和国",
-      "biomes": [["minecraft:plains", 3], ["minecraft:flower_forest", 2], ["minecraft:sunflower_plains", 1], ["minecraft:forest", 1], ["minecraft:meadow", 1], ["minecraft:cherry_grove", 1]]
-    },
-    "R": {
-      "name": "Kingdom of Blumund",
-      "colour": [226, 170, 69],
-      "temperature": 0.05,
-      "vegetation": 0.15,
-      "erosion": 0.45,
-      "strength": 0.4,
-      "banner_subtitle": "ブルムンド王国",
-      "biomes": [["minecraft:plains", 3], ["minecraft:forest", 3], ["minecraft:birch_forest", 2], ["minecraft:flower_forest", 1], ["minecraft:sunflower_plains", 1]]
-    },
-    "F": {
-      "name": "Kingdom of Falmuth",
-      "colour": [129, 215, 66],
-      "temperature": 0.1,
-      "vegetation": -0.1,
-      "erosion": 0.6,
-      "strength": 0.5,
-      "banner_subtitle": "ファルムス王国",
-      "biomes": [["minecraft:plains", 3], ["minecraft:forest", 2], ["minecraft:birch_forest", 1], ["minecraft:sunflower_plains", 1], ["minecraft:meadow", 1], ["minecraft:windswept_hills", 1], ["minecraft:taiga", 1]]
-    },
-    "G": {
-      "name": "Kingdom of Englassia",
-      "colour": [209, 167, 71],
-      "temperature": 0.0,
-      "vegetation": 0.0,
-      "erosion": 0.5,
-      "strength": 0.5,
-      "banner_subtitle": "イングラシア王国",
-      "biomes": [["minecraft:plains", 4], ["minecraft:forest", 2], ["minecraft:sunflower_plains", 1], ["minecraft:flower_forest", 1], ["minecraft:birch_forest", 1], ["minecraft:meadow", 1]]
+      "label_at": [
+        -360,
+        136
+      ]
     },
     "L": {
+      "banner_subtitle": "\u795e\u8056\u6cd5\u7687\u56fd\u30eb\u30d9\u30ea\u30aa\u30b9",
+      "biomes": [
+        [
+          "minecraft:meadow",
+          3
+        ],
+        [
+          "minecraft:forest",
+          2
+        ],
+        [
+          "minecraft:plains",
+          2
+        ],
+        [
+          "minecraft:taiga",
+          1
+        ],
+        [
+          "minecraft:windswept_forest",
+          1
+        ],
+        [
+          "minecraft:flower_forest",
+          1
+        ],
+        [
+          "minecraft:grove",
+          1
+        ]
+      ],
+      "colour": [
+        229,
+        154,
+        107
+      ],
+      "erosion": -0.4,
       "name": "Holy Empire of Lubelius",
-      "colour": [229, 154, 107],
+      "strength": 0.65,
       "temperature": -0.15,
       "vegetation": 0.1,
-      "erosion": -0.4,
-      "strength": 0.65,
-      "banner_subtitle": "神聖法皇国ルベリオス",
-      "biomes": [["minecraft:meadow", 3], ["minecraft:forest", 2], ["minecraft:plains", 2], ["minecraft:taiga", 1], ["minecraft:windswept_forest", 1], ["minecraft:flower_forest", 1], ["minecraft:grove", 1]]
+      "label_at": [
+        -3656,
+        -1512
+      ]
     },
-    "V": {
-      "name": "Holy Void of Damargania",
-      "colour": [224, 204, 165],
-      "temperature": 0.85,
-      "vegetation": -0.8,
-      "erosion": 0.5,
-      "strength": 0.9,
-      "banner_subtitle": "聖虚ダマルガニア",
-      "biomes": [["tensura:desert_of_death", 4], ["tensura:barren_land", 3], ["minecraft:desert", 2], ["minecraft:badlands", 1], ["minecraft:eroded_badlands", 1]]
-    },
-    "O": {
-      "name": "Morgdahl",
-      "colour": [150, 70, 175],
-      "temperature": 0.15,
-      "vegetation": 0.1,
-      "erosion": 0.4,
-      "strength": 0.4,
-      "banner_subtitle": "A river-mouth realm on the southern coast of the Western Nations",
-      "biomes": [["minecraft:plains", 3], ["minecraft:forest", 2], ["minecraft:birch_forest", 1], ["minecraft:swamp", 1], ["minecraft:savanna", 1]]
+    "M": {
+      "banner_subtitle": "\u30df\u30ea\u30e0\u9818 \u2014 \u5fd8\u308c\u3089\u308c\u305f\u7adc\u306e\u90fd",
+      "biomes": [
+        [
+          "minecraft:savanna",
+          3
+        ],
+        [
+          "minecraft:savanna_plateau",
+          2
+        ],
+        [
+          "minecraft:plains",
+          2
+        ],
+        [
+          "minecraft:badlands",
+          1
+        ],
+        [
+          "minecraft:wooded_badlands",
+          1
+        ],
+        [
+          "minecraft:windswept_savanna",
+          1
+        ],
+        [
+          "minecraft:sunflower_plains",
+          1
+        ]
+      ],
+      "colour": [
+        226,
+        205,
+        164
+      ],
+      "erosion": -0.1,
+      "name": "Milim's Domain",
+      "strength": 0.8,
+      "temperature": 0.6,
+      "vegetation": -0.2,
+      "label_at": [
+        3176,
+        424
+      ]
     },
     "N": {
+      "banner_subtitle": "A quiet hill kingdom of the Western Nations",
+      "biomes": [
+        [
+          "minecraft:plains",
+          2
+        ],
+        [
+          "minecraft:meadow",
+          2
+        ],
+        [
+          "minecraft:forest",
+          2
+        ],
+        [
+          "minecraft:windswept_hills",
+          1
+        ]
+      ],
+      "colour": [
+        224,
+        154,
+        108
+      ],
+      "erosion": 0.4,
       "name": "Nostraille",
-      "colour": [224, 154, 108],
+      "strength": 0.4,
       "temperature": 0.1,
       "vegetation": 0.0,
-      "erosion": 0.4,
-      "strength": 0.4,
-      "banner_subtitle": "A quiet hill kingdom of the Western Nations",
-      "biomes": [["minecraft:plains", 2], ["minecraft:meadow", 2], ["minecraft:forest", 2], ["minecraft:windswept_hills", 1]]
+      "label_at": [
+        -2536,
+        280
+      ]
     },
-    "Y": {
-      "name": "Yuzalgh",
-      "colour": [190, 80, 140],
+    "O": {
+      "banner_subtitle": "A river-mouth realm on the southern coast of the Western Nations",
+      "biomes": [
+        [
+          "minecraft:plains",
+          3
+        ],
+        [
+          "minecraft:forest",
+          2
+        ],
+        [
+          "minecraft:birch_forest",
+          1
+        ],
+        [
+          "minecraft:swamp",
+          1
+        ],
+        [
+          "minecraft:savanna",
+          1
+        ]
+      ],
+      "colour": [
+        150,
+        70,
+        175
+      ],
+      "erosion": 0.4,
+      "name": "Morgdahl",
+      "strength": 0.4,
       "temperature": 0.15,
       "vegetation": 0.1,
-      "erosion": 0.4,
-      "strength": 0.4,
-      "banner_subtitle": "A lakeside kingdom on the road between Englassia and Jura",
-      "biomes": [["minecraft:forest", 2], ["minecraft:plains", 2], ["minecraft:birch_forest", 2], ["minecraft:flower_forest", 1]]
+      "label_at": [
+        -2872,
+        1032
+      ]
+    },
+    "P": {
+      "banner_subtitle": "\u5080\u5121\u56fd\u30b8\u30b9\u30bf\u30fc\u30f4",
+      "biomes": [
+        [
+          "minecraft:dark_forest",
+          3
+        ],
+        [
+          "minecraft:taiga",
+          2
+        ],
+        [
+          "minecraft:windswept_hills",
+          2
+        ],
+        [
+          "tensura:miasmic_plains",
+          2
+        ],
+        [
+          "minecraft:old_growth_spruce_taiga",
+          1
+        ],
+        [
+          "minecraft:swamp",
+          1
+        ]
+      ],
+      "colour": [
+        215,
+        165,
+        70
+      ],
+      "erosion": -0.3,
+      "name": "Puppet Nation of Jistav",
+      "strength": 0.65,
+      "temperature": 0.0,
+      "vegetation": 0.2,
+      "label_at": [
+        3672,
+        -696
+      ]
     },
     "Q": {
+      "banner_subtitle": "A small birchwood realm on Blumund's southern border",
+      "biomes": [
+        [
+          "minecraft:old_growth_birch_forest",
+          2
+        ],
+        [
+          "minecraft:birch_forest",
+          2
+        ],
+        [
+          "minecraft:flower_forest",
+          1
+        ]
+      ],
+      "colour": [
+        226,
+        160,
+        110
+      ],
+      "erosion": 0.4,
       "name": "Yggdonia",
-      "colour": [226, 160, 110],
+      "strength": 0.4,
       "temperature": 0.1,
       "vegetation": 0.2,
-      "erosion": 0.4,
-      "strength": 0.4,
-      "banner_subtitle": "A small birchwood realm on Blumund's southern border",
-      "biomes": [["minecraft:old_growth_birch_forest", 2], ["minecraft:birch_forest", 2], ["minecraft:flower_forest", 1]]
+      "label_at": [
+        -2152,
+        -72
+      ]
     },
-    "A": {
-      "name": "Raja",
-      "colour": [135, 218, 68],
-      "temperature": 0.3,
-      "vegetation": 0.1,
-      "erosion": 0.4,
+    "R": {
+      "banner_subtitle": "\u30d6\u30eb\u30e0\u30f3\u30c9\u738b\u56fd",
+      "biomes": [
+        [
+          "minecraft:plains",
+          3
+        ],
+        [
+          "minecraft:forest",
+          3
+        ],
+        [
+          "minecraft:birch_forest",
+          2
+        ],
+        [
+          "minecraft:flower_forest",
+          1
+        ],
+        [
+          "minecraft:sunflower_plains",
+          1
+        ]
+      ],
+      "colour": [
+        226,
+        170,
+        69
+      ],
+      "erosion": 0.45,
+      "name": "Kingdom of Blumund",
       "strength": 0.4,
-      "banner_subtitle": "A small Western state of hills and old mines on the Jura border",
-      "biomes": [["minecraft:plains", 2], ["minecraft:forest", 1], ["minecraft:meadow", 1], ["minecraft:windswept_hills", 1]]
+      "temperature": 0.05,
+      "vegetation": 0.15,
+      "label_at": [
+        -1784,
+        72
+      ]
     },
-    "I": {
-      "name": "Ice Continent",
-      "colour": [211, 165, 73],
-      "temperature": -0.95,
-      "vegetation": null,
-      "erosion": -0.4,
-      "strength": 0.95,
-      "banner_subtitle": "氷の大陸 — 白氷宮",
-      "biomes": [["minecraft:snowy_plains", 3], ["minecraft:ice_spikes", 2], ["minecraft:snowy_slopes", 2], ["minecraft:snowy_taiga", 1], ["minecraft:grove", 1]]
+    "S": {
+      "banner_subtitle": "\u9b54\u5c0e\u738b\u671d\u30b5\u30ea\u30aa\u30f3",
+      "biomes": [
+        [
+          "tensura:ancient_forest",
+          3
+        ],
+        [
+          "minecraft:forest",
+          2
+        ],
+        [
+          "minecraft:flower_forest",
+          2
+        ],
+        [
+          "minecraft:birch_forest",
+          2
+        ],
+        [
+          "minecraft:old_growth_birch_forest",
+          2
+        ],
+        [
+          "minecraft:cherry_grove",
+          1
+        ],
+        [
+          "minecraft:plains",
+          1
+        ]
+      ],
+      "colour": [
+        203,
+        201,
+        55
+      ],
+      "erosion": 0.3,
+      "name": "Sorcerous Dynasty of Sarion",
+      "strength": 0.65,
+      "temperature": 0.15,
+      "vegetation": 0.45,
+      "label_at": [
+        -1352,
+        1704
+      ]
+    },
+    "U": {
+      "banner_subtitle": "\u30a6\u30eb\u30b0\u30ec\u30a4\u30b7\u30a2\u5171\u548c\u56fd",
+      "biomes": [
+        [
+          "minecraft:plains",
+          3
+        ],
+        [
+          "minecraft:flower_forest",
+          2
+        ],
+        [
+          "minecraft:sunflower_plains",
+          1
+        ],
+        [
+          "minecraft:forest",
+          1
+        ],
+        [
+          "minecraft:meadow",
+          1
+        ],
+        [
+          "minecraft:cherry_grove",
+          1
+        ]
+      ],
+      "colour": [
+        212,
+        173,
+        83
+      ],
+      "erosion": 0.3,
+      "name": "Republic of Ulgracia",
+      "strength": 0.5,
+      "temperature": 0.25,
+      "vegetation": 0.2,
+      "label_at": [
+        -968,
+        2888
+      ]
+    },
+    "V": {
+      "banner_subtitle": "\u8056\u865a\u30c0\u30de\u30eb\u30ac\u30cb\u30a2",
+      "biomes": [
+        [
+          "tensura:barren_land",
+          6
+        ],
+        [
+          "minecraft:badlands",
+          1
+        ]
+      ],
+      "colour": [
+        224,
+        204,
+        165
+      ],
+      "erosion": 0.5,
+      "name": "Holy Void of Damargania",
+      "strength": 0.9,
+      "temperature": 0.85,
+      "vegetation": -0.8,
+      "label_at": [
+        -5536,
+        -920
+      ]
+    },
+    "W": {
+      "banner_subtitle": "\u30b7\u30b9\u6e56 \u2014 \u8725\u8734\u4eba\u65cf\u306e\u6e7f\u5730\u5e2f",
+      "biomes": [
+        [
+          "minecraft:mangrove_swamp",
+          4
+        ],
+        [
+          "minecraft:swamp",
+          4
+        ]
+      ],
+      "colour": [
+        70,
+        140,
+        110
+      ],
+      "erosion": 0.75,
+      "name": "Lizardmen's Marsh of Lake Siss",
+      "strength": 0.9,
+      "temperature": 0.35,
+      "vegetation": 0.4,
+      "label_at": [
+        1336,
+        152
+      ]
     },
     "X": {
+      "banner_subtitle": "\u9ec4\u91d1\u90f7\u30a8\u30eb\u30c9\u30e9\u30c9",
+      "biomes": [
+        [
+          "minecraft:sparse_jungle",
+          2
+        ],
+        [
+          "minecraft:jungle",
+          2
+        ],
+        [
+          "minecraft:savanna",
+          2
+        ],
+        [
+          "minecraft:wooded_badlands",
+          2
+        ],
+        [
+          "minecraft:badlands",
+          1
+        ],
+        [
+          "minecraft:bamboo_jungle",
+          1
+        ],
+        [
+          "minecraft:windswept_savanna",
+          1
+        ]
+      ],
+      "colour": [
+        225,
+        218,
+        66
+      ],
+      "erosion": 0.1,
       "name": "El Dorado",
-      "colour": [225, 218, 66],
+      "strength": 0.8,
       "temperature": 0.7,
       "vegetation": 0.6,
-      "erosion": 0.1,
-      "strength": 0.8,
-      "banner_subtitle": "黄金郷エルドラド",
-      "biomes": [["minecraft:sparse_jungle", 2], ["minecraft:jungle", 2], ["minecraft:savanna", 2], ["minecraft:wooded_badlands", 2], ["minecraft:badlands", 1], ["minecraft:bamboo_jungle", 1], ["minecraft:windswept_savanna", 1]]
+      "label_at": [
+        -4120,
+        2952
+      ]
+    },
+    "Y": {
+      "banner_subtitle": "A lakeside kingdom on the road between Englassia and Jura",
+      "biomes": [
+        [
+          "minecraft:forest",
+          2
+        ],
+        [
+          "minecraft:plains",
+          2
+        ],
+        [
+          "minecraft:birch_forest",
+          2
+        ],
+        [
+          "minecraft:flower_forest",
+          1
+        ]
+      ],
+      "colour": [
+        190,
+        80,
+        140
+      ],
+      "erosion": 0.4,
+      "name": "Yuzalgh",
+      "strength": 0.4,
+      "temperature": 0.15,
+      "vegetation": 0.1,
+      "label_at": [
+        -2344,
+        280
+      ]
     }
   },
-  "landmarks": [
-    {
-      "name": "Tempest (Rimuru, capital of the Federation)",
-      "kind": "capital",
-      "at": [1720, 900]
-    },
-    {
-      "name": "Sealed Cave (Veldora's prison, Rimuru's birthplace)",
-      "kind": "cave",
-      "at": [1380, 560]
-    },
-    {
-      "name": "Old goblin village (Rigurd's tribe)",
-      "kind": "village",
-      "at": [1390, 710]
-    },
-    {
-      "name": "Lake Siss",
-      "kind": "lake",
-      "at": [3050, 750]
-    },
-    {
-      "name": "Lizardmen's caverns (Gabiru, Avalos)",
-      "kind": "cave",
-      "at": [3300, 1200]
-    },
-    {
-      "name": "Orc War battlefield (Lake Siss marsh)",
-      "kind": "battlefield",
-      "at": [3600, 1250]
-    },
-    {
-      "name": "Great Ameld River source (Canaat foothills)",
-      "kind": "river",
-      "at": [2500, -200]
-    },
-    {
-      "name": "Great Ameld River mouth",
-      "kind": "river",
-      "at": [4580, 2300]
-    },
-    {
-      "name": "Hidden ogre village (Kijin homeland, burned)",
-      "kind": "ruin",
-      "at": [2150, 400]
-    },
-    {
-      "name": "Treyni's grove (Dryad sanctuary)",
-      "kind": "forest",
-      "at": [1920, 1540]
-    },
-    {
-      "name": "Dwargo (Dwargon cavern capital)",
-      "kind": "capital",
-      "at": [1878, -644]
-    },
-    {
-      "name": "Dwargon main gate",
-      "kind": "gate",
-      "at": [1878, -544]
-    },
-    {
-      "name": "Dragon's Nest (highest peak of the Great Canaat Mountains)",
-      "kind": "mountain",
-      "at": [2420, -1536]
-    },
-    {
-      "name": "Marris (Falmuth capital)",
-      "kind": "capital",
-      "at": [-2000, -1450]
-    },
-    {
-      "name": "Siltrosso",
-      "kind": "city",
-      "at": [-2450, -1650]
-    },
-    {
-      "name": "Blumund capital (Londo)",
-      "kind": "capital",
-      "at": [-450, 150]
-    },
-    {
-      "name": "Ballachia",
-      "kind": "town",
-      "at": [-1660, -460]
-    },
-    {
-      "name": "Englassia capital (Lura): Freedom Academy, Free Guild HQ",
-      "kind": "capital",
-      "at": [-2150, -410]
-    },
-    {
-      "name": "Holy City Lubelius (Lune)",
-      "kind": "capital",
-      "at": [-2550, -700]
-    },
-    {
-      "name": "Sacred Mountain (Inner Sanctum, Luminous)",
-      "kind": "mountain",
-      "at": [-2980, -900]
-    },
-    {
-      "name": "Coleus",
-      "kind": "town",
-      "at": [-3080, 600]
-    },
-    {
-      "name": "Morgdahl",
-      "kind": "capital",
-      "at": [-2440, 740]
-    },
-    {
-      "name": "Nostraille",
-      "kind": "capital",
-      "at": [-1780, 550]
-    },
-    {
-      "name": "Ghastone",
-      "kind": "town",
-      "at": [-2000, 300]
-    },
-    {
-      "name": "Rostia",
-      "kind": "town",
-      "at": [-2100, 1000]
-    },
-    {
-      "name": "Yuzalgh",
-      "kind": "capital",
-      "at": [-1580, 650]
-    },
-    {
-      "name": "Yggdonia",
-      "kind": "capital",
-      "at": [-1400, 300]
-    },
-    {
-      "name": "Filtwood",
-      "kind": "town",
-      "at": [-900, 700]
-    },
-    {
-      "name": "Raja",
-      "kind": "capital",
-      "at": [-2050, 760]
-    },
-    {
-      "name": "Sainte Malukshure",
-      "kind": "town",
-      "at": [-2500, 1300]
-    },
-    {
-      "name": "Elmine (Sarion capital in the Divine Tree)",
-      "kind": "capital",
-      "at": [1100, 2760]
-    },
-    {
-      "name": "Galut / Ulgr Nature Park (Ulgracia)",
-      "kind": "capital",
-      "at": [-1040, 1060]
-    },
-    {
-      "name": "Heaven Tower (Dagruel, Damargania)",
-      "kind": "capital",
-      "at": [-4500, 560]
-    },
-    {
-      "name": "Golden City of El Dorado (Leon)",
-      "kind": "capital",
-      "at": [-3300, 4300]
-    },
-    {
-      "name": "El Dorado volcano",
-      "kind": "volcano",
-      "at": [-2850, 4600]
-    },
-    {
-      "name": "Frost Palace (Guy Crimson)",
-      "kind": "palace",
-      "at": [-1980, -4300]
-    },
-    {
-      "name": "Nasca (Eastern Empire capital)",
-      "kind": "capital",
-      "at": [5100, -2680]
-    },
-    {
-      "name": "Great Holy Mountain (Velgrynd)",
-      "kind": "volcano",
-      "at": [5120, -1860]
-    },
-    {
-      "name": "Amrita (Jistav capital)",
-      "kind": "capital",
-      "at": [6100, -650]
-    },
-    {
-      "name": "Clayman's Castle",
-      "kind": "palace",
-      "at": [5620, -900]
-    },
-    {
-      "name": "City of the Forgotten Dragon (Milim)",
-      "kind": "capital",
-      "at": [4680, 840]
-    },
-    {
-      "name": "Laura (Eurazania capital, rebuilt)",
-      "kind": "capital",
-      "at": [3300, 2600]
-    },
-    {
-      "name": "Jia (Fulbrosia capital, Frey)",
-      "kind": "capital",
-      "at": [-2700, 1500]
-    }
-  ],
-  "sites": []
+  "ring": 2000,
+  "sites": [],
+  "map_label_order": "JWDEPMBHSURFGLVONYQAIX"
 }

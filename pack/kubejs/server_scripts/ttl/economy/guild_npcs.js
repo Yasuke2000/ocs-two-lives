@@ -22,6 +22,8 @@
 //                             `unless_build`; a spot anchored to a build (`anchor = "build"`) waits for
 //                             `ttl.build.<name>.corner` from life/builds.js and stands at corner + blueprint offset; a world spot with
 //                             `surface = true` stands on the highest solid block at x, z once that chunk is loaded)
+// On an own world (life/own_world.js) a spot registered in design/data/own/spots.toml stands there instead (TtlOwnSpots,
+// life/own_spots.js): the hand-built towns have no placer records; an unregistered build/Tempest spot stays pending.
 // Server persistentData `ttl.npc.state` = {<spot id>: {sig}}.
 //
 // Staff: /ttl guild npc list | ensure [spot] | spawn <spot> | remove <spot> | goto <player> <spot> | expect <field> <value>
@@ -78,12 +80,12 @@ const TtlGuildNpc = {
   },
 
   state(server) {
-    var raw = String(server.persistentData.getString(this.STATE) || '')
+    var raw = TtlStore.getRaw(server.persistentData, this.STATE)
     return raw ? JSON.parse(raw) : {}
   },
 
   saveState(server, st) {
-    server.persistentData.putString(this.STATE, JSON.stringify(st))
+    TtlStore.putJSON(server.persistentData, this.STATE, st)
   },
 
   // The world corner (blueprint 0,0,0) of a build placed by life/builds.js, or null while it is not placed. The key is
@@ -97,15 +99,22 @@ const TtlGuildNpc = {
     return p.length === 3 && p.every(n => !isNaN(n)) ? p : null
   },
 
-  // A stand-in spot (unless_build) is only active while that build is not placed.
+  // A stand-in spot (unless_build) is only active while that build is not placed (on an own world: while the own world
+  // registers no spot for that site, life/own_spots.js).
   active(server, spot) {
     if (spot.enabled !== true) return false
-    return !(spot.unless_build && this.corner(server, String(spot.unless_build)))
+    if (!spot.unless_build) return true
+    var b = String(spot.unless_build)
+    if (typeof TtlOwnSpots !== 'undefined' && TtlOwnSpots.hasSite(server, b)) return false
+    return !this.corner(server, b)
   },
 
   // {dim, x, y, z, yaw} with the NPC standing in the middle of its block, or null while an anchor is not ready
   // (Tempest or the build not placed yet).
   resolve(server, spot) {
+    // The own world: the spot registered in the hand-built town (design/data/own/spots.toml) instead of the placers' records.
+    var own = typeof TtlOwnSpots !== 'undefined' ? TtlOwnSpots.npc(server, spot.id) : null
+    if (own) return own
     var x = Number(spot.x)
     var y = Number(spot.y)
     var z = Number(spot.z)
@@ -396,10 +405,18 @@ const TtlGuildNpc = {
   }
 }
 
-ServerEvents.loaded(event => {
+// The loop starts on the first tick after a (re)load, with a stamp so the older loop stops (a /reload does not fire
+// ServerEvents.loaded; bosses/boss.js, 25/11). Loops started by scripts from before this change have no stamp and run
+// until the next restart.
+ServerEvents.tick(event => {
+  if (TtlGuildNpc.started) return
+  TtlGuildNpc.started = true
   var server = event.server
+  var stamp = String(Date.now())
+  server.persistentData.putString('ttl.npc.loop', stamp)
   var every = Math.max(100, Number(TtlGuildNpc.conf().settings.check_ticks))
   var check = () => {
+    if (String(server.persistentData.getString('ttl.npc.loop')) !== stamp) return
     try {
       if (Date.now() >= TtlGuildNpc.holdUntil) TtlGuildNpc.ensureAll(server)
     } catch (e) {

@@ -1,0 +1,40 @@
+{
+ "id": "blumund_road",
+ "title": "Blumund road merchant halt",
+ "status": "BUILT",
+ "anchor": [
+  -1340,
+  65,
+  -520
+ ],
+ "boxes": [
+  {
+   "from": [
+    -1345,
+    63,
+    -527
+   ],
+   "to": [
+    -1334,
+    66,
+    -512
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-010645-617"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no10",
+   "what": "timeframe: just after the Kijin naming"
+  }
+ ],
+ "literal": "Project original; Blumund borders Jura.",
+ "interpretation": "Red canvas tent, trade counters, barrel, hay, lit fire ring, sign, off the road edge.",
+ "checks": {
+  "walkable": "next to tempest_blumund road"
+ },
+ "ref_images": [],
+ "after_render": "refs/blumund_road_after_top.png"
+}

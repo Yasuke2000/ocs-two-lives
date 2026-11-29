@@ -80,7 +80,7 @@ const TtlSide = {
   // ---- records ----
 
   read(player) {
-    var raw = String(player.persistentData.getString(this.KEY) || '')
+    var raw = TtlStore.getRaw(player.persistentData, this.KEY)
     var d = {}
     try {
       d = raw ? JSON.parse(raw) : {}
@@ -95,7 +95,7 @@ const TtlSide = {
   },
 
   write(player, d) {
-    player.persistentData.putString(this.KEY, JSON.stringify(d))
+    TtlStore.putJSON(player.persistentData, this.KEY, d)
   },
 
   active(player) {
@@ -610,6 +610,7 @@ const TtlSide = {
       if (!pos || !TtlSidePlaces.near(player, pos, r)) return
       player.stages.add(stage)
       player.tell(Text.aqua(`Discovered: ${p.title}.`))
+      if (typeof TtlIntel !== 'undefined') try { TtlIntel.onDiscover(server, player, p.id) } catch (e) { console.error(`[ttl] side: intel token failed: ${e}`) } // SO-M4
     })
   },
 

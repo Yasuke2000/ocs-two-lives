@@ -1,0 +1,61 @@
+{
+ "id": "eurazania_hamlet_west",
+ "title": "Beastfolk hamlet west of the Eurazania river",
+ "status": "EXTRA",
+ "anchor_xyz": [
+  1290,
+  66,
+  1610
+ ],
+ "boxes_placed": [
+  {
+   "what": "5 cobble/hay-thatch houses around a well, orchard trees, foundations to real ground",
+   "from": [
+    1264,
+    54,
+    1584
+   ],
+   "to": [
+    1316,
+    100,
+    1636
+   ]
+  },
+  {
+   "what": "3-wide cobble lane east to Laura's west ring path with a plank bridge over the river (x~1395)",
+   "from": [
+    1292,
+    57,
+    1610
+   ],
+   "to": [
+    1453,
+    82,
+    1614
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-004441-425",
+  "j20261124-004535-435"
+ ],
+ "sources": [
+  {
+   "url": "owner instruction (coordinator message, 24/11/2026)",
+   "what": "add fitting extras in the region"
+  }
+ ],
+ "literal": "none (not a canon location)",
+ "interpretation": "EXTRA: our interpretation (no primary source); placed sparse, away from canon sites, per owner instruction 24/11/2026. Program file was regenerated after placement with a road-avoidance tweak; the placed trees may differ slightly from the file.",
+ "checks": {
+  "walkable_in_out": "lane + bridge to Laura",
+  "no_floating": "foundations to ground; cut trees cleaned (cleanup_hamlets)",
+  "roads_water_kept": "river kept, bridge at water level"
+ },
+ "ref_images": [],
+ "after_render": null,
+ "programs": [
+  "world/build/programs/extras/eurazania_hamlet_west.json",
+  "world/build/programs/extras/hamlet_west_path.json"
+ ]
+}

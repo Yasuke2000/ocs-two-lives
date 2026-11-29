@@ -1,0 +1,40 @@
+{
+ "id": "wayfarers_camp",
+ "title": "Wayfarers' camp",
+ "status": "BUILT",
+ "anchor": [
+  15,
+  72,
+  -985
+ ],
+ "boxes": [
+  {
+   "from": [
+    3,
+    67,
+    -991
+   ],
+   "to": [
+    22,
+    74,
+    -979
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-010618-612"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no10",
+   "what": "timeframe: just after the Kijin naming"
+  }
+ ],
+ "literal": "Jura is an established forest region (project original).",
+ "interpretation": "Two canvas tents, lit campfire ring, log benches, barrel, sign, path to the Tempest-Dwargon road.",
+ "checks": {
+  "walkable": "path to tempest_dwargon road (2,-984)"
+ },
+ "ref_images": [],
+ "after_render": "refs/wayfarers_camp_after_top.png"
+}

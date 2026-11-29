@@ -125,18 +125,27 @@ subs = [
   ["expect", "test", "Assert a soul field, or how many stacks of an item the body holds."],
 ]
 
+[bedspawn]
+group = "life"
+who = "test"
+does = "Test hook for the respawn-point rule (life/bed_spawn.js): Life 1 only in the Mortal dimensions, Life 2 never in ttl: dimensions."
+subs = [
+  ["try", "test", "`<target> try`: try a respawn point at a dimension and x y z and assert it is `set` or `refused`."],
+]
+
 [stash]
 group = "life"
 who = "staff"
 does = "The Life 1 strip: banned items kept in the soul stash and soulbound stacks kept for rebirth. Without a subcommand: what the soul holds."
 subs = [
-  ["sweep", "staff", "Run the banned-item sweep now (Life 1 in the Mortal dimensions)."],
-  ["clear", "staff", "Empty the soul stash and the kept list (a /ttl reset leaves them)."],
-  ["equip", "test", "Put one item into the first free Curios slot."],
-  ["soulbound", "test", "Treat that item id as soulbound until the next script reload."],
-  ["spell", "test", "Assert whether a cast of an Iron's Spells school is refused where the player stands."],
+  ["<target>", "staff", "What the soul holds in the stash and the kept list."],
+  ["<target> sweep", "staff", "Run the banned-item sweep now (Life 1 in the Mortal dimensions)."],
+  ["<target> clear", "staff", "Empty the soul stash and the kept list (a /ttl reset leaves them)."],
+  ["<target> equip", "test", "Put one item into the first free Curios slot."],
+  ["<target> soulbound", "test", "Treat that item id as soulbound until the next script reload."],
+  ["<target> spell", "test", "Assert whether a cast of an Iron's Spells school is refused where the player stands."],
   ["check", "test", "Assert that every item id and tag in mortal_banned.toml exists (a typo would ban nothing)."],
-  ["expect", "test", "Assert a stash field."],
+  ["<target> expect", "test", "Assert a stash field."],
 ]
 
 [spells]
@@ -186,6 +195,7 @@ subs = [
   ["legendcap", "test", "Replace max_holders and slots_per_era for a test; `reset` puts them back."],
   ["seen", "test", "Pretend a soul was last seen `days` days ago."],
   ["legacy", "test", "Write a name-keyed legacy record for the migrate test."],
+  ["testclear", "test", "Drop every test bot's registry record (real players untouched)."],
   ["expect", "test", "Assert counts, holders, rarity, the last transfer or pending returns."],
 ]
 
@@ -355,6 +365,20 @@ subs = [
   ["testrestore", "test", "Put the saved world back."],
   ["testthreshold", "test", "Replace the milestone threshold until testrestore; `reset` undoes it."],
   ["expect", "test", "Assert continent, milestone, phase, tide, balance, unlocked event, mood, conflict, rule, first boss or a dotted path."],
+  ["own", "staff", "Whether this world is an own world (ttl.world.own: the Lerfing-era placers stay off); `on` / `off` from the next start."],
+]
+
+[spots]
+group = "world"
+who = "staff"
+does = "The own world's registered spots (design/data/own/spots.toml, life/own_spots.js): where NPCs, Tempest's residents and quest places stand in the hand-built towns. Only read on an own world."
+subs = [
+  ["list", "staff", "Every site and spot (or one site), and whether the spots are in force in this world."],
+  ["verify", "test", "Check every spot in a loaded chunk (or one site's): solid ground, feet and head free. Passes on a world that is not an own world."],
+  ["load", "test", "Force-load the chunk of every registered spot (own world only)."],
+  ["unload", "test", "Release those chunks again."],
+  ["mark", "test", "Summon a marker (tags `ttl.spot`, `ttl.spot.<kind>.<ref>`) where an npc, place, inn, resident, arrival or tribe chief resolves in this world, through the feature's own lookup."],
+  ["unmark", "test", "Remove every ttl.spot marker."],
 ]
 
 [domain]
@@ -486,9 +510,9 @@ who = "staff"
 does = "Canon builds (design/builds/*.toml, blueprints/*.py): the placer puts each one on its canon spot once per version."
 subs = [
   ["<name>", "staff", "Place the blueprint `name` with its corner at your feet (a build tool, not the canon placer)."],
-  ["list", "staff", "Every build and whether it is placed."],
+  ["list", "staff", "Every build and whether it is placed (an own world's overworld builds read `hand-built (own world)`)."],
   ["where", "staff", "Where a build was placed (corner, anchor, version)."],
-  ["place", "staff", "Place a build, or all; `force` places it again even when the version is current."],
+  ["place", "staff", "Place a build, or all; `force` places it again even when the version is current. On an own world `all` leaves the overworld builds out (hand-built there)."],
   ["expect", "test", "Assert that a build is placed, how much the terrain repair filled, or the block at a cell."],
 ]
 
@@ -500,6 +524,7 @@ subs = [
   ["list", "staff", "Every landmark and its state."],
   ["place", "staff", "Place a landmark, or all."],
   ["where", "staff", "Where a landmark was placed."],
+  ["remove", "staff", "Take out the copy this world has now, block for block (recorded spot); `place` puts it back. For testing and moving one by hand."],
 ]
 
 [works]
@@ -509,8 +534,93 @@ does = "One-time world works on Lerfing's map: the planted forests (Tempest, Tre
 subs = [
   ["list", "staff", "Every forest and road with its state (planted / laid, or the piece it resumes at)."],
   ["run", "staff", "Queue a forest or road (`<kind> <id>`); with force, again over what is there."],
-  ["expect", "test", "Assert a forest planted (at least n giants), a road laid, or the road surface at an arc length."],
+  ["expect", "test", "Assert a forest planted (at least n giants), a road laid, the road surface at an arc length, or a chartered road laid (`charter <id|last.<player>> laid`, EP3)."],
   ["where", "staff", "Position and tp command of a road at an arc length."],
+  ["probe", "staff", "What the works read at a column x z (loads its chunk): ground, the blocks under and on it, soil, wet, a trunk."],
+]
+
+[road]
+group = "nations"
+who = "player"
+does = "The Road Charter (life/road_charter.js, EP3): a nation stakes a road with Survey Stakes, the owner pays from the treasury and a crew lays it stretch by stretch; it joins the market road graph."
+subs = [
+  ["charter", "player", "Your stakes and charters; `quote` (any member), `confirm` (the owner pays), `clear` (forget the stakes); ops `charter test` (stakes, test nodes, cooldown, finish, forget) and `charter expect` (quote, cost, length, links, haste, ...)."],
+]
+
+[settle]
+group = "nations"
+who = "player"
+does = "Settlements (settle/settle.js, CL1): found one at a Build Desk, buy infrastructure for improvement slots, register your own buildings; tier and happiness."
+subs = [
+  ["types", "player", "The building types and what each needs."],
+  ["found", "player", "The owner founds a settlement `<name>` at a Build Desk in the nation's claims (5 gold from the treasury)."],
+  ["infra", "player", "The owner buys `[steps]` x 50 infrastructure at a desk of the settlement (treasury; one slot per step)."],
+  ["register", "player", "Register your own build `<type> <x1 y1 z1> <x2 y2 z2>` at a desk: scanned, checked against the type's needs, one slot."],
+  ["unregister", "player", "The owner frees a building's slot `<n|type>`."],
+  ["templates", "player", "Construction-site templates (settle/site.js, CL2): building, level, style, tier, cost, box and bill of materials."],
+  ["site", "player", "Your nation's open construction sites: progress, what stalls them, the Site Chest."],
+  ["site preview", "player", "The particle outline of a `<template>` box at `<x> <y> <z>` for 30 s."],
+  ["site start", "player", "The owner starts a `<template>` site at `<x> <y> <z>` at a desk: a slot, the tier, a clear box in the claims, the cost from the treasury; a Site Chest and a fence frame are set."],
+  ["site upgrade", "player", "The owner starts the next level `<template>` of a registered `<building>` on its box (only what differs is built)."],
+  ["site bom", "player", "What site `<n|last>` still needs: the next layer and the rest."],
+  ["site cancel", "player", "The owner gives site `<n|last>` up: the frame goes, what stands stays, the slot frees."],
+  ["site test", "test", "Request stages for a player's nation, the world_day path for it, hold the live stage loop."],
+  ["site expect", "test", "Assert open sites, a site's progress, stall, chest items and frame, a building's level, a block, or try start/upgrade."],
+  ["workers", "player", "Workers (settle/workers.js, CL3): each production building's worker, level, the last day's output and what waits in its buffer."],
+  ["needs", "player", "The Needs board: what each worker lacked at the last run (food, a tool, inputs, room)."],
+  ["worker assign", "player", "Post your own subordinate `<id>` to production `<building>` at a desk (post `worker:<settlement>.<building>`, stowed while at work)."],
+  ["worker hire", "player", "The owner hires a hand for `<building>` at a desk (hire cost from the treasury, then a weekly wage)."],
+  ["worker clear", "player", "The owner (or the subordinate's own soul) frees the worker of `<building>` at a desk."],
+  ["worker test", "test", "Run the workers step, bill the weekly wages now, set a worker's days worked."],
+  ["worker expect", "test", "Assert a building's worker, last output, chest/warehouse/granary items, buffer, tool wear, lack, fed/unfed, level, granary days, needs, or try assign/hire."],
+  ["specialist", "player", "Craftsmen of Dwargon (settle/specialists.js, GD-T8): your nation's masters and the kinds to hire."],
+  ["specialist hire", "player", "The owner, at the Dwargo market, hires a master `<specialist> <building>` (Friendly with Dwargon, a free bed; 15 gold, 2 gold a week): a dwarf arrives in 24 h and the building's job works x1.5."],
+  ["specialist test", "test", "atmarket on|off (at the Dwargo market), arrive (finish the arrival timers), wages (bill the weekly wage now), keep (the keeper pass)."],
+  ["specialist expect", "test", "Assert masters (count, here), dwarf entities, unpaid weeks, the arrival timer, tryhire reasons, or the hire fee now (`fee <kind> <bronze>`: a Dwargon pact halves it)."],
+  ["signature", "player", "Signature industries (settle/signature.js, GD-T9): your settlements' signature and the kinds."],
+  ["signature set", "player", "The owner, at a Build Desk of a village or larger, declares `<kind>`: its buildings work x1.25 (a change costs 10 gold and 7 days without the bonus)."],
+  ["signature test", "test", "since `<days>`: the first settlement's bonus counts in that many days."],
+  ["signature expect", "test", "Assert the signature kind, a building's multiplier, or tryset reasons."],
+  ["defence", "player", "Defence (settle/defence.js, CL4): each settlement's guards, fighting garrison, ground, raid weight, idle buildings, the last raid, and the neutral sites your nation holds."],
+  ["guard assign", "player", "Post your own subordinate `<id>` as a guard at a Build Desk of the settlement (post `guard:<n>`, stowed: the garrison is a record). Raids come only while a member is online, after 7 days, and resolve through the horn / live / auto layer."],
+  ["guard clear", "player", "Your guard `<id>` leaves its post (back to the retinue)."],
+  ["defence test", "test", "age `<days>`, start a raid now (force, kind, horn, still, auto), cooldown off, a fake building record, hold/free a neutral site, let test bots count for the director, wipe."],
+  ["defence expect", "test", "Assert raid weight, guards, garrison, ground, idle buildings, the last raid (held/lost, kind, infra lost), open raids, director candidacy, the refusal reason, the garrison duty, a site's holder, or try guard/raid."],
+  ["survey", "player", "Magicule survey (settle/density.js, GD-T10): the band of the ground around you (thin, normal, rich, saturated) for 5 silver from your purse; at a Build Desk it is recorded for that settlement."],
+  ["density", "player", "Your settlements' magicule bands and what they change (Apothecary x1.25/x1.5 when rich/saturated, Farm x1.1 when thin, the raid weight)."],
+  ["density test", "test", "Pin (or unpin) the first settlement's band, or re-read its chunks now."],
+  ["density expect", "test", "Assert the band, a building type's multiplier, the raid factor, the band read where the player stands, or try a survey."],
+  ["study", "player", "Studies (settle/studies.js, CL5): your nation's finished studies, the ones under way and what can start (cost, effect)."],
+  ["study start", "player", "The owner starts study `<id>` at a Build Desk of a settlement with a Library: coins from the treasury, items from the Library's chests then the Warehouse, real days on a timer."],
+  ["study cancel", "player", "The owner gives study `<id>` up (nothing is refunded)."],
+  ["study finish", "test", "Finish a player's nation's study now (`<player> [id]`, through its timer)."],
+  ["study test", "test", "wipe a nation's studies, mark one done, undo one."],
+  ["study expect", "test", "Assert a study done, studies under way, a job's multiplier, the raid warning, a template's gate, the coach factor, or try start."],
+  ["petition", "player", "Petitions (CL5): the board of the desk's settlement: what the residents ask for and the rewards (happiness, merit, guild points)."],
+  ["petition take", "player", "Take petition `<n>` at a desk of the settlement: a side job (fetch or cull), one taker at a time."],
+  ["petition turnin", "player", "Hand in the items of every petition you carry them for, at a desk of your nation."],
+  ["petition test", "test", "Post a petition row, roll the day's board for a nation, clear the board."],
+  ["petition expect", "test", "Assert open petitions, a taker, the petition happiness, or try take."],
+  ["food test", "test", "Pin the first settlement's canon region (regional crops, CL5)."],
+  ["food expect", "test", "Assert the settlement's region, the Granary's food kinds, the variety happiness, or a job's regional output."],
+  ["coach", "player", "Coach rides (CL5): from a Build Desk, where the coach runs (your nation's and allied settlements along a road), the road distance and the fare."],
+  ["coach <args>", "player", "Book a ride to the settlement `<args>` (its name): only along a road, both settlements villages or larger; leaves after 20 s if you stay close, the fare paid on arrival."],
+  ["coach test", "test", "A fixture settlement record, a test road between two points, no road, set every rider down now, wipe."],
+  ["coach expect", "test", "Assert a road link, a fare, a ride waiting, or try a ride."],
+  ["test", "test", "A virtual desk at a player, no desk, the daily step, wipe, set infra."],
+  ["expect", "test", "Assert settlements, tier, infra, slots, buildings, happiness, value, the last scan, or try found/infra/register."],
+]
+
+[pvp]
+group = "nations"
+who = "player"
+does = "The PvP rules (pvp/pvp.js, WP-W4): in Life 2 only arenas, declared wars in war hours, quest windows and duel pacts allow PvP; Life 1 stays open."
+subs = [
+  ["why", "staff", "The verdict for a blow of `<a>` on `<b>` and why."],
+  ["simulate", "test", "The same verdict as a test step."],
+  ["test", "test", "War hours always on / never / back; a player's quest window stage."],
+  ["expect", "test", "Assert allowed or refused (and the reason word) for a blow of a on b."],
+  ["log", "staff", "The last cancelled blows."],
 ]
 
 [chunks]
@@ -526,6 +636,25 @@ subs = [
 group = "builds"
 who = "staff"
 does = "Where Life 1 starts: Wayfarer's Rest in the Mortal Realm, and its version."
+
+[spawns]
+group = "builds"
+who = "staff"
+does = "The overworld spawn zones round the towns (life/mortal_spawns.js): no hostiles in a town, fewer in the band round it, an animal cap."
+subs = [
+  ["zone", "staff", "The band and zone at x z, and the natural spawns refused or kept since the start."],
+  ["expect", "test", "Assert the spawn band at x z."],
+]
+
+[drops]
+group = "builds"
+who = "staff"
+does = "Test hooks for the cleared-block drops (life/drops.js): what a scripted clearing leaves on the ground."
+subs = [
+  ["test", "test", "Build a test column at x y z and clear it the way the placers do."],
+  ["expect", "test", "Assert no item entities or falling blocks round x y z (`clean`)."],
+  ["sweep", "test", "Sweep young items and falling blocks in a 9 x 9 square round x z."],
+]
 
 [wayfarer]
 group = "builds"
@@ -600,6 +729,22 @@ group = "nations"
 who = "player"
 does = "Nations: an FTB party that its owner founds (create and fill the party with /ftbteams first). Logic in nations/nations.js, claims in nations/claims.js."
 subs = [
+  ["treaty", "player", "Treaties (nations/treaties.js, SO-P1/I3): offer, sign, break, list; ops expect and test."],
+  ["office", "player", "Nation offices (nations/offices.js, SO-S1): the list; the owner's appoint `<office> <id>` and dismiss; ops test and expect."],
+  ["envoy", "player", "Envoy missions (nations/envoy.js, SO-M1): your nation's envoy and favoured trade; `send <court>` buys the gift at the court's market and gives you the sealed letter, `present` at the court (rep, the Envoy office and one seeded draw decide); ops `test <player> reset` and `expect <player> open|standing|favoured|last`."],
+  ["recognition", "player", "Recognition by the World (nations/recognition.js, SO-P2): checks and shows your nation's standing (rank village+ and 3 canon factions Friendly or with a received envoy); ops `check` (every nation now) and `expect <player> yes|no|factions <n>`."],
+  ["market", "player", "Nation markets (market/market.js TtlNationMarket, EP6): your market's P, coffer, road links and dues; the owner's `found` (rank town+, at a Build Desk of a settlement with a registered Market Hall, 20 gold from the treasury), `close` and `fund <bronze>` (treasury to the market coffer); ops `test <player> link|unlink|p|coffer|volume|day|fixture|drop` and `expect <player> node|p|coffer|links|dues|value|upkeep|linked|tryfound`."],
+  ["objectives", "player", "Nation weekly objectives (nations/objectives.js, SO-M3): this week's three shared goals and their progress (every member's deeds count; rewards to the treasury and renown); ops `test <player> roll [ids]|count <type> <n>|check|reset|renown|age` and `expect <player> count|has|got|done|target|paid|pending|pendingof`."],
+  ["duties", "player", "Nation duties (nations/duties.js, GD-T13c): today's duties of your nation (real shortages: an empty Granary, a stalled site, a worker's need, the ward's patrols, next Monday's bill, an unfed sworn tribe, a short export contract), `take <n|duty>` (at most 2 held), `done` (a held duty whose shortage is gone: service points and the owner's stipend), `drop`; ops `test <player> roll|daily|fake <duty> on|off|reset|svc <n>` and `expect <player> count|listed|state|held|svc|stipend|title|trytake|trydone|trystipend`."],
+  ["stipend", "player", "The treasury stipend per service point of a nation duty (nations/duties.js, GD-T13c): shows it; the owner sets `<bronze>` (0 = off; a rate above 20% of the treasury is refused; paid at most 20% of the treasury a week, a transfer)."],
+  ["banner", "player", "War banners (nations/banners.js, SO-W2): your nation's standing banners, their guards, points and capture, and the Alliance of the Jura titles (SO-W4)."],
+  ["banner sites", "player", "The neutral sites a war banner can take (settle.toml [[war_site]]), who holds each and what it delivers a day."],
+  ["banner plant", "player", "In an active war, plant a war banner where you stand (your settlement or a neutral site; `[<enemy nation>]` when at war with several). In war hours it scores points while no enemy is near, rouses its garrison when an enemy member comes within 48 blocks, and falls after 3 ticks with an enemy near and no defender: +5 for them, infra damage in a settlement, the site changes hands."],
+  ["banner guard", "player", "Post your own subordinate `<id>` to banner `<banner>`'s garrison (post `banner:<id>`, stowed)."],
+  ["banner unguard", "player", "Your subordinate `<id>` leaves its banner (back to the retinue)."],
+  ["banner lower", "player", "Take your nation's banner `<banner>` down (its guards return to the retinue)."],
+  ["banner test", "test", "Plant at coordinates (site/settlement), guard/unguard, a banner tick now, calm a garrison, hold the loop, tally and close a test calamity (SO-W4), wipe."],
+  ["banner expect", "test", "Assert a banner's state, roused, garrison entities, capture, points, guards; the nation's standing banners; the alliance title; or try plant."],
   ["info", "player", "Your nation, or any nation by name: rank, value, members, land, treasury, allies, wars."],
   ["found", "player", "Found the nation of your party: the party owner, Life 2, in the overworld, with the boss stage and the charter fee."],
   ["dissolve", "player", "The owner ends the nation (the treasury is paid back; the party stays)."],
@@ -609,8 +754,12 @@ subs = [
   ["withdraw", "player", "The owner takes coins out of the treasury."],
   ["ally", "player", "Offer an alliance (mutual once the other owner does the same)."],
   ["unally", "player", "End an alliance."],
-  ["war", "player", "Declare war on a nation (counts after diplomacy.war_notice_hours)."],
-  ["peace", "player", "End a war."],
+  ["war", "player", "Declare war on a nation (nations/war.js, SO-W1/P4: rank village+, a fresh muster, the value band unless a casus belli; starts after diplomacy.war_notice_hours or when the defender accepts); `war accept <nation>` the defender's owner starts it now; `war status` scores, rebuilding, the army; ops `war test` and `war expect`."],
+  ["peace", "player", "Offer peace; the war ends once both owners have offered it (a draw)."],
+  ["muster", "player", "Count your nation's army from the members' rosters (named subordinates and legionnaires; the General's owner x1.5); valid 24 h for a declaration."],
+  ["surrender", "player", "The owner surrenders a war: a quarter of the treasury to the winner, Rebuilding for 7 days."],
+  ["reparations", "player", "A winning defender's owner demands `<nation> <gold>` within 48 h (at most half their treasury, plus two weeks of their upkeep; the rest is owed)."],
+  ["duel", "player", "A champion duel (SO-W3): `<nation> score|surrender|honour [champion]` offers it, `accept <nation> [champion]` takes it; the champions fight in an arena."],
   ["sync", "staff", "Reconcile nations with FTB Teams now (stages, claim allowance, disbanded parties)."],
   ["test", "test", "Test hooks: Life 2 stage, charter stage, leave party, drop the record, make wars active, run upkeep, clear extra claims."],
   ["expect", "test", "Assert a nation field or try a real action (found, war, withdraw) and read what refused it."],
@@ -743,6 +892,7 @@ subs = [
   ["act", "test", "Take a menu route as another player (bots)."],
   ["test", "test", "Scene test verbs (heal, free, feed, kill, owner ...) and fake skills for a soul."],
   ["testonline", "test", "Fake the number of Life 2 souls online for the scale."],
+  ["testonly", "test", "`on`: only test scenes count (30 min at most), so the world's own scenes do not disturb a test; `off` ends it."],
   ["clear", "staff", "End and clear every scene now (no costs, no chronicle)."],
   ["reset", "test", "Forget a soul's choice history, dark cap and test skills."],
   ["expect", "test", "Assert a scene, player or world field."],
@@ -827,9 +977,22 @@ does = "Run a command as the player typed it (for example FTB party commands for
 [ops]
 group = "ops"
 who = "test"
-does = "The command log of /ttl and the other ops commands (literal paths only, never free text, selectors or NBT)."
+does = "The command log of /ttl and the other ops commands (literal paths only, never free text, selectors or NBT), and the TtlStore test hooks."
 subs = [
   ["expect", "test", "Assert the last logged command path: `expect cmdlog last <path>`."],
+  ["store", "test", "TtlStore test hooks (ops/storetest.js, keys under ttl.store.test only): `fill <key> <kb> <seed> [player <name>]`, `legacy`, `clear`, `show`, `mark`, `nbtlog <n>`, `where`, `expect <key> kind|equal|legacy|chunks|minchunks|stale|maxchunk|disk ... [player <name>]` (disk: read back from the saved world or player file)."],
+]
+
+[probe]
+group = "ops"
+who = "test"
+does = "Wave 0 API probe (GD-V0, world/build/GRAND_DESIGN.md §5.2 and ECONOMY_POLITICS_DESIGN.md §8.4): asks Tensura, KubeJS and neighbouring mods one question per probe on a sea platform at x 0, z -3000 and writes the verdicts to local/ttl-probe/probe_tensura.json."
+subs = [
+  ["<name>", "test", "Start a probe (or print its result): `probe <name> ok verdict=pass|partial|fail|not_run`; `fresh` reruns it."],
+  ["setup", "test", "Build the glass-walled test platform (refused unless the volume is air) and make TtlBotProbe a creative Life 2 soul on it."],
+  ["cleanup", "test", "Discard every ttl.probe entity, remove the platform blocks and the forceload."],
+  ["list", "test", "Every probe and its last verdict."],
+  ["show", "test", "The stored result of one probe as JSON (evidence included)."],
 ]
 
 [useon]
@@ -896,3 +1059,366 @@ help_entries = 67
 # on main since that check, not yet on the live server: left out of the /help comparison and named in the text
 newer_than_help = ["where"]
 newer_note = "`/ttl where` and `/locate place` came to main after that check and are not on that server yet"
+
+# ---------------------------------------------------------------------------------------------------------------
+# Wave 1 (GRAND_DESIGN §5.3): the clock, the away ledger and report, news and rumours, shops, the guild jar
+# ---------------------------------------------------------------------------------------------------------------
+
+[audit]
+group = "ops"
+who = "staff"
+does = "The audit (ops/audit.js, GD-Q1, the wave gate): one ok/FAIL line per part (subordinates, ttl-tagged entities against their caps, sinks at least 80% of faucets, every stored ttl.* NBT string under the TtlStore chunk limit, no [ttl] error and no failed NBT string write in the log). Every part by default."
+subs = [
+  ["subs", "staff", "The roster: awake records against the retinue and server caps, orphan bodies, duplicate bodies, awake records of souls long offline."],
+  ["entities", "staff", "Loaded ttl-tagged entities per kind against its cap (subordinates, legion, enemies, hybrid units, envoys, specialists)."],
+  ["econ", "staff", "Faucets and sinks since the mark (else this economy week), staff tools left out: sinks must be at least 80% of faucets."],
+  ["keys", "staff", "Every server and online player ttl.* key as saved: every stored NBT string (plain value or TtlStore chunk) at most TtlStore.LIMIT bytes of modified UTF-8; logical sizes, chunk counts, the largest; a value over 1 MB is a growth warning."],
+  ["errors", "staff", "logs/latest.log since the mark (else since start): no [ttl] error, no other KubeJS script error and no \"Failed to write NBT String\" (a string saved empty)."],
+  ["mark", "staff", "Start the window econ and errors count from (`clear` drops it)."],
+]
+
+[day]
+group = "ops"
+who = "staff"
+does = "The tick spine (world/day.js): world_day at [day] utc_hour, its steps, timers. Status by default."
+subs = [
+  ["status", "staff", "Clock, steps in order, the last run (day done steps=N broken=F), timers."],
+  ["run", "staff", "Run every world_day step now (does not use up the day's scheduled run)."],
+  ["tick", "staff", "One clock pass now: due runs (catch-up capped) and due timers."],
+  ["timer", "staff", "List, finish or cancel a timer; `test` starts a logging test timer (`<id>` `<seconds>`)."],
+  ["test", "test", "missed `<n>`: the stored last run moves n days back."],
+  ["expect", "test", "steps, broken (failed), why, catchup, timers, timer `<id>` yes|no."],
+]
+
+[away]
+group = "ops"
+who = "staff"
+does = "The away ledger (world/away.js): what happened while a soul was offline. Test hooks only."
+subs = [
+  ["note", "test", "One line of `<kind>` for a player, its `<bronze>` into the purse."],
+  ["test", "test", "reset (forget the soul's ledger) | offline `<hours>` (last seen that long ago)."],
+  ["expect", "test", "lines [kind], unread [kind], purse, factor, count `<kind>`."],
+]
+
+[report]
+group = "life"
+who = "player"
+does = "The return report read by the Great Sage: what your nation, people and realm did while you were away, and the world's rumours."
+subs = [
+  ["menu", "player", "The report screen: one icon per line, claim, mark read."],
+  ["claim", "player", "Collect the coins that waited in your purse (once)."],
+  ["read", "player", "Mark every line read."],
+  ["login", "test", "Run the login path for a player now."],
+  ["expect", "test", "groups, unread, lines."],
+]
+
+[news]
+group = "ops"
+who = "staff"
+does = "News feeds (discord/news.js): #world-news and #rumours posts, notifications only."
+subs = [
+  ["test", "test", "Post a [news.kinds] template with test nations (logged, muted in tests)."],
+  ["log", "staff", "The last 10 posts and whether they reached Discord."],
+  ["expect", "test", "The newest post of a channel contains a text."],
+]
+
+[gazette]
+group = "ops"
+who = "staff"
+does = "The Sunday gazette on #world-news (treasuries, upkeep, wars, new charters, coin minted and burned)."
+subs = [
+  ["preview", "staff", "Print this week's gazette."],
+  ["now", "staff", "Post it now and start a new comparison."],
+]
+
+[rumour]
+group = "ops"
+who = "staff"
+does = "The rumour mill (world/rumours.js): vague, true, never naming a soul."
+subs = [
+  ["roll", "staff", "Roll 1 (or n) rumours now and post them."],
+  ["list", "staff", "The last 10 rumours."],
+  ["expect", "test", "noname | last `<n>`."],
+]
+
+[shop]
+group = "social"
+who = "player"
+does = "Shops (market/shop.js): store NPCs sell provisions, gear, potions, magic and Tensura items, priced by rank and reputation."
+subs = [
+  ["open", "player", "Open a shop's screen (stand by its keeper)."],
+  ["buy", "player", "Buy a good (what a click in the screen runs; everything is checked again)."],
+  ["wants", "player", "Sell to the city: the market's wants today, paid from its coffer (EP2)."],
+  ["sell", "player", "Hand in one unit of a want (what a click in the wants screen runs)."],
+  ["list", "staff", "Shops, goods count, market coffers."],
+  ["restock", "staff", "Refill today's stock and halve demand (world_day does this)."],
+  ["reset", "staff", "Reset a player's weekly counts."],
+  ["test", "test", "keeper `<shop>` | nokeeper: a stand-in keeper at the player."],
+  ["expect", "test", "open, price, refused, stock, bought, items."],
+]
+
+[laplace]
+group = "world"
+who = "player"
+runtime_ops = true
+does = "Laplace visits (market/laplace.js, EP1b): the masked jester-merchant's visits, his shady errand, and the checks of the TenSura Guild jar (compat/tensura_guild.js)."
+subs = [
+  ["errand", "player", "Take his sealed-case errand (the button of his menu; within reach of him)."],
+  ["visit", "staff", "Start a visit at a `<stop>` now."],
+  ["here", "test", "`<player>`: a test visit beside the player (stop \"test\")."],
+  ["end", "staff", "End the open visit."],
+  ["status", "staff", "The open visit or the next one."],
+  ["reset", "test", "`<player>`: clear the soul's weekly Church mark."],
+  ["rumour", "test", "`<player> <topic>`: the rumour text a soul would get (no purchase)."],
+  ["expect", "test", "at, entity ok|none, rares, customers, errand, natural | yuuki | jar `<n>`."],
+]
+
+[intel]
+group = "nations"
+who = "player"
+does = "Intelligence reports (intel/intel.js, SO-I1/M4): Fuze's desk, the nation chooser, Intelligence Tokens."
+subs = [
+  ["pick", "player", "The nation chooser of a report (what the shop menu runs)."],
+  ["token", "player", "Spend an Intelligence Token on a `[nation]` (no nation: a chooser)."],
+  ["test", "test", "`<player>` token | discover `<place>` | reset."],
+  ["expect", "test", "today, tokens, last, told, has `<word>`."],
+]
+
+[market]
+group = "world"
+who = "player"
+does = "Living markets (market/market.js, EP2): prosperity bands, events and wants of every market."
+subs = [
+  ["set", "staff", "`<market>` prosperity|coffer `<n>`."],
+  ["event", "staff", "Start `<id> [market] [days]` or `end <id> [market]` a market event."],
+  ["test", "test", "sold, safety, want, wants."],
+  ["log", "staff", "P, coffer, spent, wants and events per market."],
+  ["expect", "test", "prosperity (min/max), band, coffer, event, wants, city."],
+]
+
+[politics]
+group = "nations"
+who = "player"
+does = "Market politics (market/politics.js, market/lightman.js, EP5): the tariff your nation pays at each canon market and why, war demand, your trade pacts' volume this week."
+subs = [
+  ["test", "test", "`church <market> on|off` (treat a market as the Church's), `trade <buyer> <x> <z> <bronze>` (the PostTradeEvent body: nation market volume, trade pact volume), `home <player> <faction|none>`, `pact` (pay the weekly pact income now), `reset`."],
+  ["expect", "test", "`<player> tariff <market> <n>` · `trade <x> <z> ok|refused` (the embargo) · `taxplace <x> <z> ok|<reason>` · `pact <player> <n>`; `waractive yes|no`, `hooks ok` (the Lightman listeners registered)."],
+]
+
+[req]
+group = "world"
+who = "player"
+does = "Standing Requests (quests/requests.js, GD-T13a): city orders paid from a market's coffer (supply, parcel, cull, the weekly drive) and the guild board through one layer; your requests and caps."
+subs = [
+  ["status", "player", "Your requests, the day's and week's caps (the same as /ttl req)."],
+  ["board", "player", "A board: `guild [desk|fuze]`, `city <market|shop>` (at a shop also the chest menu \"Work for the city\"), `nation` (your nation's weekly objectives, SO-M3; GD-T13c adds duties), `survey` (the guild's survey jobs near other watched nations, GD-T12b) or `desk` (public duties on other nations' guild boards)."],
+  ["take", "player", "Take city order `<n|rid> [shop]` at a keeper of its market, `guild <slot|id> [giver]`, `survey <id>` or `desk <id>`."],
+  ["turnin", "player", "Hand in at a keeper `[shop]` (goods, parcels, drive units), `guild [giver]`, `survey` (at the survey point) or `desk` (the duty's shortage is gone)."],
+  ["drop", "player", "Drop a held city order (it cannot be taken again this period)."],
+  ["roll", "staff", "Roll today's city orders now; `week` also settles and rolls the drives."],
+  ["test", "test", "Reset a soul, pin a supply/parcel row or a drive, mark the faucet counter."],
+  ["expect", "test", "board daily/drive, drive got/met, faucet_delta, a soul's held, paid, coins, taken, stage, guild_lines_min, try_take."],
+]
+
+[sub]
+group = "nations"
+who = "player"
+does = "The roster (subs/subs.js, GD-B1): named subordinates, their CP, stow and rouse."
+subs = [
+  ["list", "player", "The roster in chat."],
+  ["card", "player", "One subordinate's card (rouse, stow, release)."],
+  ["rouse", "player", "Call `<id|all>` to your side."],
+  ["stow", "player", "Send `<id|all>` to rest."],
+  ["release", "player", "Release `<id>` from the roster (the slot frees after a day)."],
+  ["enlist", "player", "Enlist the nearest monster you named (6 blocks)."],
+  ["order", "player", "An order to your awake subordinates near you (subs/orders.js, GD-B2): `follow`, `hold`, `guard` (here), `protect`, `standdown`, `neutral` [a|b|all]; attack is the baton's."],
+  ["squad", "player", "Put `<id|all>` in squad `a` or `b`."],
+  ["stance", "player", "A squad's stance (`line`, `wedge`, `guard`, `skirmish`) [a|b|all]: attribute modifiers, the same numbers in CP."],
+  ["table", "player", "The War Table (also the baton, sneaking): squads, the orders, the stances, rouse and stow."],
+  ["pair", "player", "Goblin Riders (subs/pair.js, GD-T3): `<rider> <mount>` (a named goblin, orc or lizardman and a saddled named mount) ride as one unit: one CP, one awake slot, expedition time x0.75."],
+  ["unpair", "player", "Split `<id>`'s pair."],
+  ["standing", "player", "Standing orders (subs/standing.js, GD-T13b): your orders; `<id> city <market>` or `guild [rank]` makes it work that board by itself once a day (also while you are away), `<id> clear`, `<id> menu`."],
+  ["test", "test", "`<player>` fast, slots, enlist, cycle, wipe, fake (a stowed fixture record), fall, fate, loy/lvl/post/stance/squad, baton, raw, nosaddle, sweep, sweephold (the sweep loop waits)."],
+  ["expect", "test", "count, used, slots, unsustained, awake, fallen, injured, cp, cpmin, entities, st, name, tryrouse, behaviour, order, attack, armor, hp, maxhp, until, post, squad, stance, loy, lvl, xp, hpnow, sheet, tryattack, units, riding, paired."],
+]
+
+[exped]
+group = "nations"
+who = "player"
+does = "Expeditions (subs/expedition.js, SO-S2): send subordinates on timed jobs (scout, hunt, trade run, envoy, escort, gather, patrol) from the board; the odds are the battle engine's; pay from a market coffer into your purse."
+subs = [
+  ["status", "player", "Your nation's jobs on the road (the same as /ttl exped)."],
+  ["board", "player", "The jobs that can run now, with their hours, pay and danger."],
+  ["menu", "player", "The board as a screen for subordinate `<id>` (also the roster card's \"Send on a job\")."],
+  ["preview", "player", "`<job> <id,...>`: the win or success chance, hours, supplies and fate context, nothing committed."],
+  ["send", "player", "`<job> <id,...>`: dispatch (supplies charged, the subordinates away until the timer)."],
+  ["test", "test", "`<player>` finish `<last|n>`, hist, reset."],
+  ["expect", "test", "`<player>` open, preview, trysend, timer, last p|hours, ledger, hist."],
+]
+
+[caravan]
+group = "world"
+who = "player"
+does = "Caravans and haul contracts (market/caravan.js, EP4): caravans on the road between road-linked markets; buy a sealed trade crate at one market and deliver it to another."
+subs = [
+  ["haul", "player", "Buy a trade crate for `<market>` at a keeper (pays more on a road and for a wanted good)."],
+  ["deliver", "player", "Hand your crate to a keeper of its market within the time limit."],
+  ["start", "staff", "Send a caravan `<from> <to>` along the road now."],
+  ["test", "test", "start `<from> <to> probe` (a test route on the probe platform), `<id|last>` at/raid/arrive, poll, clear, haulreset."],
+  ["expect", "test", "`<id|last>` state, escorts, entities; count; haul `<player>`; quote `<from> <to>`."],
+]
+
+[standing]
+group = "nations"
+who = "test"
+does = "Test hooks of the standing orders (subs/standing.js, GD-T13b); players use /ttl sub standing."
+subs = [
+  ["test", "test", "`<player>` nextday, period, reset."],
+  ["expect", "test", "`<player>` count, runs, has, tryset."],
+]
+
+[dojo]
+group = "nations"
+who = "player"
+does = "Hakurou's Dojo (subs/dojo.js, GD-T4): post subordinates to train at your nation's training yard (xp every world_day, more with an instructor), spar them safely, earn a promotion bout."
+subs = [
+  ["train", "player", "Post `<id>` to training (a yard slot)."],
+  ["instructor", "player", "Post `<id>` (level 5 or more) as your instructor: trainees gain x1.5."],
+  ["leave", "player", "Take `<id>` off the yard (post rest)."],
+  ["spar", "player", "A safe bout at your yard: `<id>` `<id>` (two of yours) or `<id>` `<player>` `<their id>` (an ally's, by invitation)."],
+  ["accept", "player", "Accept an ally's invitation to a bout."],
+  ["test", "test", "`<player>` strike `<winner>` `<loser>` (a killing blow, the downed rule decides), end (a draw), reset."],
+  ["expect", "test", "A soul's trainees/slots/instructor/bouts/promo, a bout's win/ctx/p/state, the last dojo calibration row."],
+]
+
+[council]
+group = "nations"
+who = "player"
+does = "The Walpurgis council (arena/council.js, SO-P3): once a month the owners of recognised nations and the Ten sit; a seat tables a motion (trade sanction, sanction, pardon, world law) and every seat votes within 48 h; results are applied and posted to #world-news."
+subs = [
+  ["propose", "player", "A seat tables a motion: `trade_sanction|sanction|pardon <nation>` or `world_law <law>` (one per seat a session)."],
+  ["vote", "player", "A seat votes `<n> yes|no|abstain` on an open motion (once, final)."],
+  ["open", "staff", "Open the month's session now (`nodraw`: no drawn world law)."],
+  ["test", "test", "reset (wipe the ledger and its timers), close `<n|last>` (close a motion now), oath `<nation>` (mark an oathbreaker), seats nations|all (nation seats only, for tests)."],
+  ["expect", "test", "The session, seats, a seat, open motions, a motion's state/votes/type, a nation's effect (tariff/upkeep), a law, a law knob, trypropose/tryvote reasons."],
+]
+
+[feast]
+group = "nations"
+who = "player"
+does = "Feasts, Promotion rites and Honours (events/feast.js, GD-T11) and the festival (SO-E3): the owner lays a feast at a Town Hall or Inn (meals from the Granary, 2 gold): loyalty, happiness, guests; during it the rite and honours; a festival adds a tournament with a prize."
+subs = [
+  ["hold", "player", "The owner, at a Build Desk (Town Hall) or in an Inn of a settlement: a 20-minute feast (2 meals a head from the Granary, 2 gold)."],
+  ["festival", "player", "The owner: a 60-minute festival (a feast plus a tournament; the 10 gold fee holds a 5 gold prize); every nation is invited."],
+  ["rite", "player", "The Promotion rite of `<id>` during your nation's feast: a subordinate the dojo marked ready may grow to level 10."],
+  ["honour", "player", "One honour `<id> <honour>` (subs.toml [[honour]]) for a subordinate during your nation's feast: a title and +5 loyalty."],
+  ["enter", "player", "Your champion `<id> [host]` for a running festival's tournament (one per soul)."],
+  ["test", "test", "end (the feast now), guest `<host player>`, pot on|off|force|clear (Shion's pot), nocd on|off (no cooldown), ready `<id>` (a promotion flag), xp `<id> <n>` (the shared xp path)."],
+  ["expect", "test", "Assert an open feast, its mode, guests, entrants, the happiness part, try hold/rite/honour/enter reasons, a rite, an honour, the last winner."],
+]
+
+[link]
+group = "nations"
+who = "player"
+does = "Thought Link (subs/link.js, GD-T5): with an Envoy in office your nation's alerts reach members anywhere and expeditions are recalled from the roster; without it alerts wait for the report outside your claims."
+subs = [
+  ["recall", "player", "Call expedition `<job|last>` back: home in a quarter of the time left, with no result or pay (the Link, else at a Build Desk)."],
+  ["expect", "test", "Assert the Link, tryrecall reasons, a job's minutes until due."],
+]
+
+[notice]
+group = "nations"
+who = "player"
+does = "The World's Notice (notice/notice.js, GD-T12a; notice/events.js, GD-T12b): your nation's tier (Unremarked .. Calamity-rated), the four score parts (Might class, rank, standing, heat), each watcher's stance (the guild, the west, the Church, Dwargon, the Demon Lords), the rules in force (intel prices, rumours, tariffs, the Church's mood, export slots, the western embargo, raid weight, envoys, tribute, challengers), waiting envoys, tribute, court pacts and the cheapest way down. Solo souls have no Notice."
+subs = [
+  ["envoy", "player", "The waiting envoy's menu (GD-T12b): what it asks, each answer with its result, the days left (also a right-click on the envoy at your Town Hall)."],
+  ["answer", "player", "The owner answers the waiting envoy: `<choice> [id]` (tribute: pay|counter|refuse; examiner: host|ignore|expel; fealty: duel|bow|refuse; pact: accept|decline; clerk: cooperate|decline; observer: receive|ignore)."],
+  ["credit", "player", "The owner lets a champion take the credit for the nation's last calamity kill (within 48 h, 2 gold from the treasury): that event's heat is halved."],
+  ["hearing", "player", "A warm tier 4+ owner tables one council motion of their own a month: `<type> [target]` (sanction rule, warm column)."],
+  ["desk open", "player", "The owner, at a Build Desk: the Free Guild registers a board in that settlement (guild_desk: a warm guild, or a guild pact)."],
+  ["desk post", "player", "The owner posts nation duty `<n|id> <bronze>` on the guild board for souls of other nations: the bounty escrowed from the treasury plus a 10% desk fee (a sink)."],
+  ["test", "test", "`class minor|hazard|calamity|off` (a pin), `age <days>|off`, `heat <kind>`, heatclear, step (the notice step for that nation now), `shift <watcher> <-1|0|1> [days]`, `tier <n>`, reset; GD-T12b: `envoy <kind> [now] [nolimit]`, challenge, `force <id> [raid|challenge]`, runforce, `treasury <bronze>`, `coffer <market> <bronze>`, `pact <watcher> on|off`, tend, day, poll, `hold on|off`, evclear, `age_ev <days>`, survey, seen."],
+  ["expect", "test", "Assert tier, score, heat, below, a score part, a watcher's stance, a rule's value (or null), the mood with a faction, the embargo at a market, or whether a rule is in force; GD-T12b: the newest event of a kind, events in a state, why an envoy may not come, a pact, a coffer, the treasury, envoy NPCs, tariff steps, tribute weeks paid, survey jobs, the counter check, a director fire's result."],
+]
+
+[mandate]
+group = "world"
+who = "player"
+does = "The Forest Mandate (world/mandate.js, GD-T6): the Jura's regions and their threat; a nation of village rank asks the dryad warden at Treyni's shrine for a ward and keeps it with two won patrols a week (expedition jobs patrol_jura_*)."
+subs = [
+  ["menu", "player", "The dryad warden's screen (also a right-click on her): regions, threat, wardens."],
+  ["ask", "player", "The owner, at the shrine, asks for the ward of `<region>`."],
+  ["release", "player", "The owner gives up the ward of `<region>`."],
+  ["set", "staff", "Set `<region> <threat>`; the band's effects run at once."],
+  ["test", "test", "shrine on|off, grant `<region>`, week (the duty check now), daily, won `<region>`, kills `<region> <n>`, isolate on|off (only the day, patrols and guild kills move threats), reset."],
+  ["expect", "test", "Assert a region's threat, band, warden, patrols, calm streak or market event, a nation's ward value or count, or tryask reasons."],
+]
+
+[contract]
+group = "nations"
+who = "player"
+does = "Export contracts (market/contracts.js, GD-T9): weekly deliveries from your Warehouse to a canon market, paid from its coffer; reliability raises the price, two missed weeks void it."
+subs = [
+  ["offers", "player", "What canon `<market>` signs: goods, unit prices, weeks."],
+  ["sign", "player", "The owner, by one of the market's shopkeepers: `<market> <good> <units a week>` for 4 weeks."],
+  ["cancel", "player", "The owner gives contract `<n|last>` up (void: the fee)."],
+  ["test", "test", "atmarket on|off, week (the next world_day ships), ship (ship now), reset (the nation's contracts and reliability)."],
+  ["expect", "test", "Assert open contracts, reliability, the newest contract's shipped/misses/state/paid, or trysign reasons."],
+]
+
+[tribe]
+group = "nations"
+who = "player"
+does = "Tribes of the Jura (tribes/tribes.js, GD-T2): win goblin, wolf, lizardman and orc tribes with food, duels and protection; sworn tribes send petitioners to your Town Hall to name or settle and take a standing contract."
+subs = [
+  ["menu", "player", "The chief's menu of `<tribe>` (also a right-click on the chief)."],
+  ["gift", "player", "At the chief: give the food in your main hand; attitude rises, a second gift the same day counts half."],
+  ["duel", "player", "At the chief: one subordinate (`<sub>` or the first) against the tribe's champion, once a day; a safe bout."],
+  ["protect", "player", "At the chief, the nation owner: the tribe swears at attitude 50 with free housing."],
+  ["contract", "player", "The owner of the sworn nation: `<kind>` food, guards, scouts or none."],
+  ["name", "player", "Name a waiting petitioner `<pet>` with Tensura's own naming (`<naming>` low, medium or high): a name slot."],
+  ["settle", "player", "Settle a waiting petitioner as a resident (a housing bed)."],
+  ["larder", "player", "Take what the tribes' food contracts brought."],
+  ["envoy", "player", "Answer the Boastful Envoy: accept (a duel) or refuse."],
+  ["test", "test", "`<tribe>` chief, gate, att, unfed, petruns, weekruns, petition, envoy, reset; loop."],
+  ["expect", "test", "A tribe's attitude, sworn, contract, chief, unfed, residents, named, open, try; pets, petentities, housing, guards, intel, larder, envoy."],
+]
+
+[battle]
+group = "nations"
+who = "player"
+does = "The auto resolver (battle/battle.js, GD-B3): rate your roster against a force, read your battle log."
+subs = [
+  ["forces", "player", "The forces that can be rated, with a camp's stock."],
+  ["preview", "player", "Your odds against `<force>` [a|b|all] [nosupply]: win chance, downed range, supplies, fate context."],
+  ["log", "player", "Your last battles, or one `<id>` in full."],
+  ["sample", "staff", "Sample a Tensura `<type>` live into the sheet cache (5 summoned in the probe cell, read, discarded)."],
+  ["test", "test", "seed (the next draws), reset (samples and stocks), `<player>` fight `<force>`, replay `<id|last>`."],
+  ["expect", "test", "A preview, a logged battle's win/downed/fallen/killed/p/supply, a force's stock."],
+  ["horn", "player", "Hybrid fights (battle/hybrid.js, GD-B4): your garrison's open fights: the horn with its odds and time left, or the live fight."],
+  ["hybrid start", "test", "Start a hybrid fight: `<player>` `<force>` `<x>` `<y>` `<z>` [ground `<g>`] [horn `<s>`] [still] [auto] [ids `<a,b>`] [place `<name>`]: live, horn or auto by who is near."],
+  ["hybrid list", "staff", "The last hybrid fights: mode, odds, live units, the battle of the auto part."],
+  ["hybrid test", "test", "wipe, hornnow `<ref>` (the horn runs out now), hp `<ref>` a|b `<n>` `<hp>`, poll."],
+  ["hybrid expect", "test", "A fight's mode/state/result/garrison/enemies/reserve/p/pconv, its battle's win/p/supply, a soul's open fights."],
+  ["spar", "test", "Calibration spars (battle/spar.js, GD-B5): `<A>` `<B>` `<n>` [src] real fights in the probe cell, logged into ttl.battle.calib; status, stop, calib [n] [src], clear `<src>`, expect last state|done|p|rows."],
+]
+
+[might]
+group = "nations"
+who = "player"
+does = "Threat ratings (battle/might.js, GD-T7a): your nation's Might and class; another nation's class only."
+subs = [
+  ["<nation>", "player", "The class of a nation (the exact Might is intelligence)."],
+  ["expect", "test", "A nation's or a soul's might, class or units counted."],
+  ["notice test", "test", "The World's Notice (world/notice.js, GD-T7b): run the might refresh (class-change lines), register or fight a challenge for `<nation>`, hold the challenge poll, let test bots count, wipe."],
+  ["notice expect", "test", "Assert a nation's challenge state, whether it was held, or the challenges in its Notice queue."],
+]
+
+[naming]
+group = "ops"
+who = "test"
+does = "The Name Ledger (subs/naming.js, GD-T1): test hooks around Tensura's own naming."
+subs = [
+  ["test", "test", "`<player>` name `<type> <name>` (Tensura names the nearest unnamed entity) | forget `<name>`."],
+  ["expect", "test", "refused, ledger, renownweek, enlisted."],
+]

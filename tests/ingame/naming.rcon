@@ -1,0 +1,60 @@
+# The Name Ledger (GD-T1: subs/naming.js on Tensura's NAMING_EVENT; design/data/subs.toml [naming] [names]). On the Wave 0
+# probe platform (x 0, y 150, z -3000, open sea). `ttl naming test <bot> name <type> <name>` makes Tensura itself name the
+# nearest unnamed Tensura entity for the bot (RequestNamingMenuPacket.name, what the naming screen sends), so the real
+# listener decides. A reserved name (rule R1), a duplicate and a soul over its name slots are vetoed; an Evolve (medium)
+# naming enlists the goblin with loyalty 60, renown +2, a #world-news line and the ledger row. This is the Wave 2 exit:
+# a named goblin is on a roster with a CP.
+# Expect in the log: "[ttl] naming: TtlBotProbe refused "Benimaru": ...", "[ttl] naming: TtlBotProbe named the goblin
+# Gruzzle (medium), #<n>, renown +2", "[ttl] news world_news: In **the wilds**, a subordinate received a name: ...".
+ttlbot spawn TtlBotProbe
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl sub test TtlBotProbe wipe
+ttl sub test TtlBotProbe slots 3
+ttl naming test TtlBotProbe forget Gruzzle
+ttl naming test TtlBotProbe forget Ozzrik
+ttl nation treaty test renown TtlBotProbe 0
+kill @e[tag=ttl.test.name]
+execute in minecraft:overworld run summon tensura:goblin 3 150 -3005 {Tags:["ttl.test.name"],PersistenceRequired:1b,NoAI:1b}
+execute in minecraft:overworld run summon tensura:goblin -3 150 -3005 {Tags:["ttl.test.name"],PersistenceRequired:1b,NoAI:1b}
+@sleep 1
+# A canon name is refused (vetoed: the goblin stays unnamed, nothing enlists).
+ttl naming expect TtlBotProbe refused Benimaru yes
+ttl naming test TtlBotProbe name medium Benimaru
+@sleep 1
+ttl naming expect TtlBotProbe enlisted Benimaru no
+ttl naming expect TtlBotProbe ledger Benimaru no
+# An Evolve naming: on the roster with a CP, in the ledger, renown +2, news.
+ttl naming expect TtlBotProbe refused Gruzzle no
+ttl naming test TtlBotProbe name medium Gruzzle
+@until 10 ttl naming expect TtlBotProbe enlisted Gruzzle yes
+ttl naming expect TtlBotProbe ledger Gruzzle yes
+ttl naming expect TtlBotProbe renownweek 2
+ttl rep expect TtlBotProbe renown bonus 2
+ttl news expect world_news names the goblin Gruzzle
+ttl sub expect TtlBotProbe count 1
+ttl sub expect TtlBotProbe name first Gruzzle
+ttl sub expect TtlBotProbe cpmin first 20
+ttl sub expect TtlBotProbe st first awake
+# A name already given is refused.
+ttl naming expect TtlBotProbe refused Gruzzle yes
+ttl naming test TtlBotProbe name low Gruzzle
+@sleep 1
+ttl sub expect TtlBotProbe count 1
+# Over the name slots (1 slot, 1 used): refused with the slot count.
+ttl sub test TtlBotProbe slots 1
+ttl naming expect TtlBotProbe refused Ozzrik yes
+ttl naming test TtlBotProbe name low Ozzrik
+@sleep 1
+ttl naming expect TtlBotProbe ledger Ozzrik no
+ttl sub expect TtlBotProbe count 1
+# Clean up.
+ttl sub test TtlBotProbe wipe
+kill @e[tag=ttl.test.name]
+ttl naming test TtlBotProbe forget Gruzzle
+ttl naming test TtlBotProbe forget Ozzrik
+ttl nation treaty test renown TtlBotProbe 0
+ttl sub test TtlBotProbe slots clear
+ttl probe cleanup
+ttlbot remove TtlBotProbe

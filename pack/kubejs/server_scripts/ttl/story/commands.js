@@ -238,7 +238,7 @@ ServerEvents.commandRegistry(event => {
       .then(Commands.literal('testunlock').requires(ops)
         .then(Commands.literal('mark').executes(logged(ctx => {
           var d = server(ctx).persistentData
-          if (!d.contains(`${TtlStory.UNLOCKED}.testmark`)) d.putString(`${TtlStory.UNLOCKED}.testmark`, JSON.stringify(TtlStory.unlocked(server(ctx))))
+          if (!d.contains(`${TtlStory.UNLOCKED}.testmark`)) TtlStore.putJSON(d, `${TtlStory.UNLOCKED}.testmark`, TtlStory.unlocked(server(ctx)))
           say(ctx, 'story: unlocked bosses marked')
           return 1
         })))
@@ -246,7 +246,7 @@ ServerEvents.commandRegistry(event => {
           var d = server(ctx).persistentData
           var key = `${TtlStory.UNLOCKED}.testmark`
           if (d.contains(key)) {
-            d.putString(TtlStory.UNLOCKED, String(d.getString(key)))
+            TtlStore.putRaw(d, TtlStory.UNLOCKED, TtlStore.getRaw(d, key))
             d.remove(key)
           }
           say(ctx, `story: unlocked bosses restored (${TtlStory.unlocked(server(ctx)).join(', ') || 'none'})`)
@@ -256,7 +256,7 @@ ServerEvents.commandRegistry(event => {
         .then(Commands.literal('drop').then(strArg('boss').executes(logged(ctx => {
           var id = word(ctx, 'boss')
           var list = TtlStory.unlocked(server(ctx)).filter(b => b !== id)
-          server(ctx).persistentData.putString(TtlStory.UNLOCKED, JSON.stringify(list))
+          TtlStore.putJSON(server(ctx).persistentData, TtlStory.UNLOCKED, list)
           console.info(`[ttl] story: ${id} dropped from the unlocked bosses by an op`)
           say(ctx, `story: unlocked bosses now ${list.join(', ') || 'none'}`)
           return 1

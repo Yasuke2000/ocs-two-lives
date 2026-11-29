@@ -1,0 +1,380 @@
+{
+ "id": "lubelius_capital_v2",
+ "title": "Holy Capital of Lubelius (神聖法皇国ルベリオス; map: Holy City Lubelius (Lune)): walled great-power city at the foot of the Sacred Mountain round the church precinct",
+ "status": "BUILT",
+ "date": "25/11/2026",
+ "requested_by": "Yasuke (owner)",
+ "anchor_xyz": [
+  -3736,
+  68,
+  -790
+ ],
+ "naming": "Ruberios = Lubelius (GC Novels' English rendering of ルベリオス). On our map: region L 'Holy Empire of Lubelius' (banner 神聖法皇国ルベリオス); landmark/anchor 'Holy City Lubelius (Lune)' (LOCATIONS.md, anchors.toml lubelius).",
+ "size": {
+  "outer_ring": "x -4026..-3688 (338 blocks E-W), z -848..-639 (209 N-S), oval; its east front is the existing Church HQ + Holy Gate",
+  "inner_ring": "oval 136 x 88 round (-3900,-772)",
+  "walled_area_m2": 57675,
+  "centre_plaza": "x -3924..-3876, z -806..-776 (48 x 30, y 69): Towns and Towers Iberian meeting point (fountain) + 4 gold-capped white obelisks"
+ },
+ "boxes_placed": [
+  {
+   "what": "outer ring wall (3 thick, walkway 10 above the smoothed ground, calcite/diorite on a stone-brick footing, crenellated outer parapet) + 18 round towers with orange-terracotta cone roofs and gold finials",
+   "from": [
+    -4030,
+    60,
+    -852
+   ],
+   "to": [
+    -3684,
+    92,
+    -634
+   ]
+  },
+  {
+   "what": "gatehouses: West Gate [-4021, -791] (faces the Sacred Mountain), South Gate [-3851, -638], north postern [-3800, -845] on the precinct's road_west; inner-ring gates E/W/S/N; gold lintels, lanterns on chains under the arches",
+   "from": [
+    -4035,
+    58,
+    -856
+   ],
+   "to": [
+    -3790,
+    92,
+    -628
+   ]
+  },
+  {
+   "what": "inner ring wall (2 thick, walkway 7 above ground) round the central plaza district",
+   "from": [
+    -3970,
+    60,
+    -818
+   ],
+   "to": [
+    -3830,
+    80,
+    -726
+   ]
+  },
+  {
+   "what": "streets: 5-wide central avenue on the precinct axis z -791 (Holy Temple west gate -> inner ring -> plaza -> West Gate), 5-wide cross street plaza -> South Gate, 3-wide ring streets (inside the outer wall, round the inner wall, a middle ring, a lane inside the inner ring), radials, the postern lane; 56 lantern posts",
+   "from": [
+    -4022,
+    60,
+    -846
+   ],
+   "to": [
+    -3700,
+    80,
+    -640
+   ]
+  },
+  {
+   "what": "137 houses: Towns and Towers Mediterranean (110) and Iberian (27 incl. the temple as a chapel in the inner district; roofs brick per the laura_v2 kit), terracotta/brick roofs, each with a door path to its street",
+   "from": [
+    -4020,
+    60,
+    -846
+   ],
+   "to": [
+    -3700,
+    90,
+    -640
+   ]
+  },
+  {
+   "what": "gate roads (3 wide, trail surface): lubelius_west_gate_road West Gate -> sacred_mountain_trail (-4080,-855); lubelius_south_gate_road South Gate -> blumund_englassia_lubelius (-3690,-629); farm lanes",
+   "from": [
+    -4085,
+    60,
+    -860
+   ],
+   "to": [
+    -3686,
+    75,
+    -525
+   ]
+  },
+  {
+   "what": "farm belt south-west of the walls: 27 Tensura dwarf-village field plots and farm huts along farm_lane_w and the south gate road (the anime's green farmland)",
+   "from": [
+    -4045,
+    60,
+    -640
+   ],
+   "to": [
+    -3790,
+    75,
+    -560
+   ]
+  }
+ ],
+ "kept_unchanged": [
+  "church precinct (receipts/lubelius.json: Holy Gate, HQ square + wings, great cathedral, domed Holy Temple, west gate, road_west, east road): 0 of its blocks changed (before/after capture: 0 non-natural cells changed anywhere in x -4120..-3630, z -880..-480); the outer wall abuts the HQ wings, the north postern spans road_west without touching its paving",
+  "Sacred Mountain builds (receipts/sacred_mountain.json: pilgrims' stair tower, lodge, sealed court, summit Inner Sanctum)",
+  "sacred_mountain_trail and blumund_englassia_lubelius (locked in the generator)"
+ ],
+ "reused_structures": {
+  "inventory": "checked: Towns and Towers 1.13.11 jar (village exclusives mediterranean / iberian / classic / rustic / tudor / swedish / nilotic / piglin, outposts, towers: no cathedral or city-wall pieces; mediterranean + iberian have terracotta/brick roofs), Tensura 2.0.1.5 jar and C:/ttl/tensura-structures (dwarf / goblin / orc / lizardman villages, ruins, nests, labyrinth: only the dwarf-village field plots fit), the existing Lubelius precinct + Sacred Mountain builds (kept as they are), the repo kit (programs/laura_v2: engine.py, kit.py, gen2.py, the extracted T&T templates; its stone-house kit was left out for its grey roofs). Third-party .nbt stay out of git (laura_v2/templates is gitignored).",
+  "towns_and_towers_1.13.11": [
+   "corner_med_small_house_1",
+   "corner_med_small_house_2",
+   "regular_med_armorer_and_weaponsmith_1",
+   "regular_med_cartographer_1",
+   "regular_med_farmer_and_mason_1",
+   "regular_med_fisher_1",
+   "regular_med_fletcher_and_toolsmith_1",
+   "regular_med_large_house_1",
+   "regular_med_large_house_2",
+   "regular_med_large_house_3",
+   "regular_med_leatherworker_1",
+   "regular_med_library_1",
+   "regular_med_small_house_1",
+   "regular_med_small_house_2",
+   "regular_med_small_house_3",
+   "regular_med_small_house_4",
+   "regular_med_small_house_5",
+   "iberian_large_house_1",
+   "iberian_large_house_2",
+   "iberian_medium_house_1",
+   "iberian_medium_house_2",
+   "iberian_medium_house_3",
+   "iberian_medium_house_4",
+   "iberian_medium_house_5",
+   "iberian_medium_house_6",
+   "iberian_meeting_point_1",
+   "iberian_small_house_1",
+   "iberian_small_house_2",
+   "iberian_temple_1"
+  ],
+  "tensura_2.0.1.5": [
+   "dwarf_field_beetroot_1",
+   "dwarf_field_beetroot_2",
+   "dwarf_field_carrot_1",
+   "dwarf_field_carrot_2",
+   "dwarf_field_potato_1",
+   "dwarf_field_potato_2",
+   "dwarf_field_wheat_1",
+   "dwarf_field_wheat_2",
+   "dwarf_village_farm_hut"
+  ],
+  "repo": [
+   "world/build/programs/laura_v2/engine.py (site model, pads, terrain solve, felling, support pass)",
+   "laura_v2/kit.py + templates/",
+   "laura_v2/walk.py and verify.py (tools/verify_build.py compare), adapted copies in programs/lubelius_v2"
+  ],
+  "template_counts": {
+   "iberian_meeting_point_1": 1,
+   "iberian_temple_1": 1,
+   "regular_med_small_house_1": 7,
+   "regular_med_armorer_and_weaponsmith_1": 6,
+   "regular_med_library_1": 5,
+   "regular_med_small_house_4": 8,
+   "iberian_medium_house_6": 4,
+   "iberian_small_house_1": 4,
+   "regular_med_fisher_1": 9,
+   "regular_med_large_house_3": 8,
+   "corner_med_small_house_1": 7,
+   "regular_med_small_house_5": 7,
+   "regular_med_leatherworker_1": 5,
+   "regular_med_cartographer_1": 8,
+   "iberian_medium_house_3": 2,
+   "regular_med_fletcher_and_toolsmith_1": 6,
+   "regular_med_farmer_and_mason_1": 4,
+   "regular_med_small_house_3": 7,
+   "corner_med_small_house_2": 6,
+   "iberian_large_house_2": 2,
+   "regular_med_large_house_1": 4,
+   "iberian_small_house_2": 4,
+   "regular_med_small_house_2": 6,
+   "iberian_medium_house_1": 2,
+   "iberian_large_house_1": 2,
+   "regular_med_large_house_2": 7,
+   "iberian_medium_house_2": 2,
+   "iberian_medium_house_5": 2,
+   "iberian_medium_house_4": 2,
+   "dwarf_field_wheat_1": 3,
+   "dwarf_field_carrot_1": 3,
+   "dwarf_field_potato_1": 3,
+   "dwarf_field_beetroot_1": 3,
+   "dwarf_field_wheat_2": 3,
+   "dwarf_field_carrot_2": 3,
+   "dwarf_field_potato_2": 3,
+   "dwarf_field_beetroot_2": 3,
+   "dwarf_village_farm_hut": 3
+  }
+ },
+ "counts": {
+  "cells_changed": 183249,
+  "placements": 165,
+  "houses": 137,
+  "towers": 18,
+  "gatehouses_outer": 3,
+  "gates_inner": 4,
+  "lantern_posts": 56,
+  "field_plots_and_huts": 27
+ },
+ "sources": [
+  {
+   "url": "https://gcnovels.jp/reading/slime6.htm",
+   "what": "LN vol. 6 sample (official): 「神聖法皇国ルベリオスにその本拠地を置き」 (the Western Holy Church is based in Ruberios); 「西方聖教会の本部敷地を抜け、真っ直ぐ進むと聖神殿がある」 (past the HQ grounds, straight on, is the Holy Temple, with the 法皇庁 inside); the 大聖堂; 「霊峰の頂上に向かえば…〝奥の院〟」 (the Inner Sanctum on the sacred peak's summit); 「石階段が設えられた山道」 (a stone-stair mountain path) to the summit shrine, smaller than the cathedral but far more splendid"
+  },
+  {
+   "url": "https://tensura.fandom.com/wiki/Holy_Empire_of_Lubelius",
+   "what": "fan wiki, search snippet only (the page answers HTTP 402): capital Lune, one of the most developed human cities, a city-wide barrier round the capital; the Sacred Mountain's Inner Sanctum is Luminous Valentine's main base and the Holy Empire's holiest site"
+  },
+  {
+   "url": "https://tensura.fandom.com/wiki/Western_Holy_Church",
+   "what": "fan wiki, search snippet: Lubelius is the Western Holy Church's theocratic seat, recognised as holy land; Luminous rules behind the Pope"
+  },
+  {
+   "url": "https://www.tvmaze.com/seasons/165414/that-time-i-got-reincarnated-as-a-slime-season-3/episodeguide",
+   "what": "anime season 3 episode guide: Hinata's war council in the Holy Empire of Lubelius (the arc of the owner's establishing shot)"
+  },
+  {
+   "url": "owner reference screenshot (anime, title card 神聖法皇国ルベリオス)",
+   "what": "a huge solitary rocky mountain with a white temple complex on the summit; at its foot a large oval walled city with concentric ring walls, dense buildings with terracotta/orange roofs, a central avenue and plaza toward the mountain, a gate; green farmland and rolling hills"
+  }
+ ],
+ "literal": "LN 6: the Holy Temple with the Pope's chancery past the HQ grounds; a cathedral; a stone-stair mountain path to the Inner Sanctum on the sacred peak's summit. Anime shot: an oval walled city with concentric rings, orange roofs, an avenue and plaza toward the mountain, a gate, farmland. Fan wiki: capital Lune, very developed, city-wide barrier.",
+ "interpretation": "Our interpretation throughout: the oval outer and inner rings, the wall materials (white calcite/diorite to match the precinct), the tower cone roofs, the 5-wide avenue on the existing precinct axis, the plaza with the Towns and Towers fountain and obelisks, the house mix, the gates (West Gate faces the Sacred Mountain; South Gate to the farmland and the Englassia road; a north postern on the pilgrims' road), the field belt. No barrier effect, no NPCs, no Luminous/Hinata/later events (timeframe ep. 10). Scale ours (338 x 209 walled, 137 houses).",
+ "deviations": [
+  "the city wraps the existing precinct instead of putting the temple district at the far (mountain) end: the precinct is kept unchanged and its Holy Gate is the city's east front",
+  "the Sacred Mountain is not reshaped into the anime's peaked rock: it stays the flat y 174 mesa with the summit Inner Sanctum (sacred_mountain receipt), ~190 blocks west of the West Gate; reshaping would mean ~1M terrain cells and rebuilding the mountain builds",
+  "density: 137 houses on the street fronts with green lots between them; the anime shot is denser (a later fill pass can add houses on the free lots without touching the rest)",
+  "Iberian houses keep the laura_v2 roof swap (brick slabs/stairs, reddish) instead of spruce",
+  "the generator could not lay a door path for 3 houses within 14 blocks; the walk test still reaches all 137 doors"
+ ],
+ "checks": {
+  "transfer_1to1_percent": 100.0,
+  "transfer_1to1": "live capture (bridge read of x -4120..-3630, z -880..-480, y 20..140 after all jobs) vs every edited cell with tools/verify_build.py's compare: 100.00 % of 183249 cells, 0 unexpected fluids; 166 structures (each template + walls/gates/towers) min 100.00 %",
+  "floating_built": 0,
+  "floating": "26-connected ground flood over the after capture (y 55..105): 0 floating built cells",
+  "doors": 137,
+  "doors_reached": 137,
+  "walk": "3D walk from blumund_englassia_lubelius (-3688,70,-660): every gate, the plaza, the Holy Temple's west gate and 137/137 doors reached (steps: South Gate 197, plaza 361, West Gate 470)",
+  "existing_builds": "0 non-natural cells changed anywhere in the capture (precinct, roads, other builds)",
+  "lanterns": "only on posts (diorite-wall posts) or on chains (gate arches, template lanterns re-hung on chains)",
+  "roads": "gate roads 3 wide, joined to sacred_mountain_trail and blumund_englassia_lubelius; inside the city a 5-wide avenue and cross street, 3-wide lanes",
+  "sources": "python tools/world/check_sync.py green (lubelius_v2 section): gate roads in roads.json + road.png surface, exclude.png site bit over the walled city and the 27 field plots, site lubelius r 160 at (-3857,-744), canon_regions note"
+ },
+ "job_ids": [
+  "j20261125-012118-664",
+  "j20261125-012118-665",
+  "j20261125-012118-666",
+  "j20261125-012119-667",
+  "j20261125-012119-668",
+  "j20261125-012119-669",
+  "j20261125-012119-670",
+  "j20261125-012119-671",
+  "j20261125-012120-672",
+  "j20261125-012120-673",
+  "j20261125-012120-674",
+  "j20261125-012121-675",
+  "j20261125-012121-676",
+  "j20261125-012121-677",
+  "j20261125-012121-678",
+  "j20261125-012121-679",
+  "j20261125-012122-680",
+  "j20261125-012122-681",
+  "j20261125-012122-682",
+  "j20261125-012122-683",
+  "j20261125-012123-684",
+  "j20261125-012123-685",
+  "j20261125-012123-686",
+  "j20261125-012123-687",
+  "j20261125-012123-688",
+  "j20261125-012124-689",
+  "j20261125-012124-690",
+  "j20261125-012124-691",
+  "j20261125-012124-692",
+  "j20261125-012125-693",
+  "j20261125-012125-694",
+  "j20261125-012125-695",
+  "j20261125-012125-696",
+  "j20261125-012125-697",
+  "j20261125-012126-698",
+  "j20261125-012126-699",
+  "j20261125-012126-700",
+  "j20261125-012126-701",
+  "j20261125-012126-702",
+  "j20261125-012127-703",
+  "j20261125-012127-704",
+  "j20261125-012127-705",
+  "j20261125-012127-706",
+  "j20261125-012127-707",
+  "j20261125-012128-708",
+  "j20261125-012128-709",
+  "j20261125-012128-710",
+  "j20261125-012128-711",
+  "j20261125-012129-712",
+  "j20261125-012129-713",
+  "j20261125-012129-714",
+  "j20261125-012129-715"
+ ],
+ "job_files": [
+  "world/build/programs/lubelius_v2/state.json (key jobs.main: 52 tile jobs, 48 x 48 columns)"
+ ],
+ "undo": "bridge undo of the tile jobs (disjoint tiles, any order); before_blocks.npz holds every block of the area before",
+ "before_capture": "programs/lubelius_v2/before_blocks.npz + survey.pkl (local, not in git); after_blocks.npz",
+ "programs": [
+  "world/build/programs/lubelius_v2/lb.py",
+  "survey.py",
+  "readall.py",
+  "inspect_precinct.py",
+  "gen.py",
+  "check_plan.py",
+  "apply.py",
+  "verify.py",
+  "walk.py",
+  "floating.py",
+  "make_receipt.py",
+  "sources.json",
+  "world/build/programs/source_sync/lubelius_v2.py"
+ ],
+ "images": [
+  "world/build/refs/lubelius_v2/plan_top.png",
+  "world/build/refs/lubelius_v2/bluemap_city.png"
+ ],
+ "bluemap": {
+  "server": "http://localhost:8101",
+  "look_at": {
+   "central plaza": [
+    -3900,
+    70,
+    -791
+   ],
+   "West Gate (mountain side)": [
+    -4021,
+    66,
+    -791
+   ],
+   "South Gate": [
+    -3851,
+    68,
+    -638
+   ],
+   "north postern": [
+    -3800,
+    68,
+    -845
+   ],
+   "Holy Gate / church precinct": [
+    -3736,
+    68,
+    -790
+   ],
+   "field belt": [
+    -3950,
+    68,
+    -590
+   ],
+   "Sacred Mountain summit": [
+    -4455,
+    215,
+    -810
+   ]
+  },
+  "render": "bluemap update tensura round (-3856,-742) r 260 after the jobs"
+ }
+}

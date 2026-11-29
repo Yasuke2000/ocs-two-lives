@@ -173,7 +173,7 @@ const TtlEvents = {
 
   read(server, key, empty) {
     try {
-      var raw = String(server.persistentData.getString(key))
+      var raw = TtlStore.getRaw(server.persistentData, key)
       return raw ? JSON.parse(raw) : empty
     } catch (e) {
       console.warn(`[ttl] events: ${key} unreadable, starting over (${e})`)
@@ -182,7 +182,7 @@ const TtlEvents = {
   },
 
   write(server, key, value) {
-    server.persistentData.putString(key, JSON.stringify(value))
+    TtlStore.putJSON(server.persistentData, key, value)
   },
 
   // Events with a schedule and no entry yet get their first start; entries of vanished events are dropped.

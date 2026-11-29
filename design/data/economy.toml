@@ -613,6 +613,7 @@ reward = { coins = { gold = 9 }, rep = { blumund = 6 } }
 upkeep_per_chunk_week = { silver = 1 }
 altar = { silver = 5 }
 core_identify = { gold = 2 }
+war_declare = { gold = 10 }      # EP5: a declaration of war, from the declaring nation's treasury (nations/war.js)
 
 # Merit-lite (O5): placing infrastructure blocks inside a Public Works chunk earns merit; 100 merit = rep_per_100 rep
 # with the faction whose canon region the chunk lies in, and total merit >= builder_at gives the Builder title.
@@ -631,3 +632,35 @@ blocks = [
   "minecraft:smooth_stone_slab", "minecraft:bell", "minecraft:barrel", "minecraft:composter",
   "ttl:workshop_bench",   # a public workshop (paths §3.5, WP-A1)
 ]
+
+# City bounties (EP2, market/market.js): weight 0 (never drawn by the board), posted by a market below market.toml
+# [city_bounty] below on its Market Day; `funded_by` = the market whose coffer pays for it (economy/guild.js +line).
+[[bounty]]
+id = "city_blumund_patrol"
+title = "Blumund's Watch Asks for Help"
+giver = "desk"
+kind = "kill"
+target = "minecraft:zombie"
+count = 6
+period = "daily"
+min_rank = "F"
+region = "blumund"
+points = 1
+weight = 0
+funded_by = "blumund"
+reward = { coins = { silver = 4 }, rep = { blumund = 1 } }
+
+[[bounty]]
+id = "city_dwargo_patrol"
+title = "Dwargo's Tunnels Need Clearing"
+giver = "desk"
+kind = "kill"
+target = "minecraft:skeleton"
+count = 6
+period = "daily"
+min_rank = "F"
+region = "dwargon"
+points = 1
+weight = 0
+funded_by = "dwargo"
+reward = { coins = { silver = 4 }, rep = { dwargon = 1 } }

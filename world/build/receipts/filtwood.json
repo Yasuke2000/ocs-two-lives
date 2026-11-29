@@ -1,0 +1,66 @@
+{
+ "id": "filtwood",
+ "title": "Filtwood - forest village (our interpretation, no primary source)",
+ "status": "BUILT",
+ "anchor_xyz": [
+  -1112,
+  68,
+  2152
+ ],
+ "boxes_placed": [
+  {
+   "what": "8 spruce-plank houses with dark-oak roofs around a well, each on a cobble foundation to real ground, 14 small trees",
+   "from": [
+    -1139,
+    59,
+    2125
+   ],
+   "to": [
+    -1085,
+    95,
+    2179
+   ]
+  },
+  {
+   "what": "2-wide dirt path (cobble stairs on climbs) NE through the forest to ulgracia_south_road at (-992,2049)",
+   "from": [
+    -1105,
+    57,
+    2047
+   ],
+   "to": [
+    -990,
+    81,
+    2142
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-004025-359",
+  "j20261124-004112-367",
+  "j20261124-005227-507"
+ ],
+ "sources": [
+  {
+   "url": "C:/ttl/r2-handover/06-lore-en-bronnen/sites.tsv",
+   "what": "filtwood: nonbuild_reserve, hold_unreviewed_primary (E76); owner instruction 24/11/2026: build a modest plausible place"
+  }
+ ],
+ "literal": "No primary site/description assessed.",
+ "interpretation": "Our interpretation (no primary source): a small woodland village at the R2 pin; no border or city claims.",
+ "checks": {
+  "walkable_in_out": "path to road; doors face the well",
+  "no_floating": "foundations filled to real ground (logs masked)",
+  "roads_water_kept": "road joined"
+ },
+ "ref_images": [],
+ "after_render": "world/build/refs/filtwood/after_heightmap.png",
+ "programs": [
+  "world/build/programs/filtwood/village.json",
+  "world/build/programs/filtwood/road.json",
+  "world/build/programs/extras/cleanup_filtwood.json"
+ ],
+ "notes": [
+  "176 floating tree parts left by house/path clears removed."
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "khusha",
+ "title": "Khusha - Long-nose (tengu) mountain terraces",
+ "status": "BUILT",
+ "anchor_xyz": [-1000, 197, 948],
+ "boxes_placed": [
+  {"what": "handover Khusha shared hall (A) on a stone-brick-faced terrace, floor Y197; handover twin dwellings (B) on a second terrace, floor Y193 (both shifted +4x/+4z from the handover planning origin to the least-slope fit on the real mountain)", "from": [-1012, 173, 934], "to": [-973, 217, 973]},
+  {"what": "own 3-wide spruce-plank stepped link A->B (descends 4, the handover 'rising link' could not fit real terrain)", "from": [-998, 187, 940], "to": [-984, 203, 953]},
+  {"what": "2-wide cobble mountain path from the terraces down to southern_royal_road at (-945,993,~162), terrain-following, max 1-block steps", "from": [-985, 161, 944], "to": [-943, 200, 995]}
+ ],
+ "job_ids": ["j20261124-003414-227", "j20261124-003415-229", "j20261124-003415-230"],
+ "sources": [
+  {"url": "https://www.ten-sura.com/anime/tensura/story/no68", "what": "Anime #64 'Benimaru's Ordeal': the long-nosed tribe (長鼻族, tengu) of Momiji and Kaede lives in the Kusha mountain range; still img2 shows a mountain meadow with pink/red autumn trees and purple peaks; img1/img3 show Japanese-styled clothing (tengu)"},
+  {"url": "https://www.ten-sura.com/map", "what": "Official world guide (per handover README): the Khusha range (クシャ山脈) runs between Jura and Sarion"},
+  {"url": "C:/ttl/r2-handover/05-canonlocaties/Khusha", "what": "Handover design: shared hall + two dwellings + link on two ridge plates"}
+ ],
+ "literal": "The tengu/long-nose tribe lives in the Kusha mountains; Japanese-styled people; mountain setting with pink/red trees.",
+ "interpretation": "Handover positions were planned on the raster (Y184-190) but the real ground under them is Y185-203, so we searched +/-70 blocks for the least-slope pair of 12x12 pads and kept the closest good fit (+4,+4). Each pad stands on a stone terrace filled from real ground up to the floor (max 4-5 blocks on the downhill side) - our 'mountain terraces'. Japanese-style roofs/timber from the handover fit the anime look. No tunnel, no Benimaru visit, no NPCs (opening timeframe). Scale ours.",
+ "checks": {"walkable_in_out": "road -> B entry -> stepped link -> A threshold; back the same way", "no_floating": "terraces filled from real ground; checked on heightmap render", "roads_water_kept": "southern_royal_road untouched, joined at (-945,993)"},
+ "ref_images": ["world/build/refs/khusha/ep64_img1.jpg", "world/build/refs/khusha/ep64_img2.jpg", "world/build/refs/khusha/ep64_img3.jpg"],
+ "after_render": "world/build/refs/khusha/after_heightmap.png",
+ "programs": ["world/build/programs/khusha/terraces.json", "world/build/programs/khusha/link.json", "world/build/programs/khusha/road.json"]
+}

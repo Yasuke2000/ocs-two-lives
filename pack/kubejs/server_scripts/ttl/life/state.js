@@ -65,7 +65,8 @@ const TtlLife = {
     } catch (e) {
       console.error(`[ttl] arrival teleport failed for ${player.username}, using Tempest's green: ${e}`)
     }
-    var arrival = String(server.persistentData.getString('ttl.tempest.arrival'))
+    // Tempest's arrival: the placer's record, or on an own world the registered spot (life/own_spots.js).
+    var arrival = typeof TtlOwnSpots !== 'undefined' ? TtlOwnSpots.arrivalText(server) : String(server.persistentData.getString('ttl.tempest.arrival'))
     if (arrival) {
       server.runCommandSilent(`execute in ${this.OVERWORLD} run tp ${player.username} ${arrival} 180 0`)
       return

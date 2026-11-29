@@ -1,0 +1,40 @@
+{
+ "id": "treyni_shrine",
+ "title": "Woodland marker (optional original)",
+ "status": "BUILT",
+ "anchor": [
+  500,
+  72,
+  600
+ ],
+ "boxes": [
+  {
+   "from": [
+    494,
+    70,
+    594
+   ],
+   "to": [
+    506,
+    77,
+    620
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-010613-611"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no10",
+   "what": "timeframe: just after the Kijin naming"
+  }
+ ],
+ "literal": "E12: Treyni is the forest caretaker; no dedicated shrine is documented.",
+ "interpretation": "Original, small and inert: 8 mossy standing stones around a young flowering-azalea oak, moss/flower bed, stone lantern, sign. Not a Treyni audience or pact.",
+ "checks": {
+  "walkable": "eurazania_road 6 blocks away + trail link"
+ },
+ "ref_images": [],
+ "after_render": "refs/treyni_shrine_after_top.png"
+}

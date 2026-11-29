@@ -29,9 +29,8 @@ ttl companion clear TtlBotCompC
 ttl companion clear TtlBotCompD
 clear TtlBotCompA
 clear TtlBotCompB
-ttl sidequest goto TtlBotCompA tempest_green
-ttl sidequest goto TtlBotCompB tempest_green
-ttl sidequest goto TtlBotCompL tempest_green
+# (Until 25/11 the bots were sent to `tempest_green` first; that place needs Tempest placed by life/tempest.js, which the own
+# world's hand-built Tempest is not, and nothing below depends on where the bots stand: they stay at the world spawn.)
 @sleep 3
 # Who may hire: Life 1 never; no coins, no companion; 2 gold buys the C-rank knight.
 ttl companion expect TtlBotCompL can_hire "rookie_swordsman:life"

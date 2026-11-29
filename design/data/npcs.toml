@@ -351,6 +351,83 @@ description = "Treyni, the dryad who keeps the Great Jura Forest (story NPC)."
 [kind.dialog]
 text = "Treyni stands in the moss, quite still, with leaves in her hair that are not part of any tree you can see."
 
+# The dryad warden at Treyni's shrine (GD-T6, world/mandate.js): right-click opens the Forest Mandate (story/cast.js +line
+# TtlMandate.onClick on the spot tag ttl.npc.dryad_warden); its preset's Talk button is the story line. Not Treyni (owner
+# decision 26/11/2026: Treyni stays out of the shrine).
+[[kind]]
+id = "dryad_warden"
+name = "Dryad Warden"
+name_color = "#3CB371"
+model = "humanoid_slim"
+skin = "ZURI"
+talk = "dryad_warden"
+description = "A dryad of the Jura who gives wardenships of the forest (the Forest Mandate)."
+[kind.dialog]
+text = "A dryad with bark-brown skin and moss at her shoulders watches the edge of the stone ring. She is not Treyni, and says so before you ask."
+
+# The World's Notice (GD-T12b, notice/events.js): an envoy of a watcher stands at a watched nation's Town Hall for 3 days. No
+# spot: notice/events.js spawns one from the preset when an envoy opens (tags ttl.npc, ttl.notice.envoy, ttl.notice.e.<event>)
+# and removes it when the envoy is answered or leaves. Generic names (rule R1). A right-click opens the answer menu.
+[[kind]]
+id = "notice_envoy_guild"
+name = "Guild Clerk"
+name_color = "#C9A34A"
+model = "humanoid"
+skin = "ttl:textures/entity/npc/look_guild_veteran_1.png"
+variant = "KNIGHT_01"
+talk = "notice_envoy_guild"
+description = "A clerk of the Free Guild who keeps the guild's file on a watched nation (the World's Notice)."
+[kind.dialog]
+text = "A clerk of the Free Guild leafs through a thick ledger with your nation's name on it. He wants a word with whoever rules here."
+
+[[kind]]
+id = "notice_envoy_west"
+name = "Western Envoy"
+name_color = "#B0B8C8"
+model = "humanoid"
+skin = "ttl:textures/entity/npc/look_scholar_1.png"
+variant = "PROFESSOR_01"
+talk = "notice_envoy_west"
+description = "An envoy of the western nations (Blumund and Falmuth) who brings their demands or their friendship (the World's Notice)."
+[kind.dialog]
+text = "An envoy in the colours of the western nations waits with a sealed letter. His smile does not reach his eyes."
+
+[[kind]]
+id = "notice_envoy_church"
+name = "Temple Knight"
+name_color = "#E8E8EA"
+model = "humanoid"
+skin = "ttl:textures/entity/npc/look_holy_knight_1.png"
+variant = "KNIGHT_02"
+talk = "notice_envoy_church"
+description = "A Temple Knight of the Western Holy Church sent to examine a watched nation (the World's Notice)."
+[kind.dialog]
+text = "A Temple Knight in white plate stands very still and watches everyone who passes. He is here to examine you."
+
+[[kind]]
+id = "notice_envoy_dwargon"
+name = "Dwarven Envoy"
+name_color = "#C0603A"
+model = "humanoid"
+skin = "ttl:textures/entity/npc/look_dwarf_warrior_1.png"
+variant = "KNIGHT_01"
+talk = "notice_envoy_dwargon"
+description = "An envoy of the Armed Nation of Dwargon: an observer or King Gazel's offer of a pact (the World's Notice)."
+[kind.dialog]
+text = "A dwarf in good mail looks over your walls with a builder's eye. King Gazel likes to know his neighbours."
+
+[[kind]]
+id = "notice_envoy_lords"
+name = "Majin Envoy"
+name_color = "#8A2BE2"
+model = "humanoid"
+skin = "ttl:textures/entity/npc/look_kijin_1.png"
+variant = "JAYJASONBO"
+talk = "notice_envoy_lords"
+description = "A majin envoy of a Demon Lord who demands fealty or offers a pact (the World's Notice)."
+[kind.dialog]
+text = "A majin with a heavy aura leans on your Town Hall as if he owned it. Perhaps his master thinks he does."
+
 [[kind]]
 id = "milim"
 name = "Milim Nava"
@@ -504,6 +581,36 @@ name_color = "#3498DB"
 statue = "tensura:kirara_mizutani"
 talk = "kirara"
 description = "Kirara Mizutani, a summoned otherworlder in Falmuth's service."
+
+# Shopkeepers (EP1, market/shop.js; ECONOMY_POLITICS_DESIGN §4.1). `shop = "<shops.toml shop id>"`: the preset greets with
+# story.toml [shop.greeting] and has "Browse wares" (`/ttl shop open <shop>`). Generic looks, no canon character (rule R1).
+# A shop's reach check counts the spot tag (ttl.npc.<kind>) of every kind with that shop.
+[[kind]]
+id = "shop_blumund_general"
+name = "Blumund Grocer"
+name_color = "#E67E22"
+skin = "FARMER_01"
+shop = "blumund_general"
+description = "The general store on Blumund's market square: provisions, adventurer gear, maps, low potions."
+dialog = { title = "Blumund General Store", browse = "Browse wares", leave = "Goodbye" }
+
+[[kind]]
+id = "shop_dwargo_smith"
+name = "Dwargo Weaponsmith"
+name_color = "#95A5A6"
+skin = "KNIGHT_02"
+shop = "dwargo_smith"
+description = "A weaponsmith's stall in Dwargo: blades, crystals and gear schematics."
+dialog = { title = "Dwargo Weaponsmith", browse = "Browse wares", leave = "Goodbye" }
+
+[[kind]]
+id = "shop_englassia_books"
+name = "Academy Bookseller"
+name_color = "#8E44AD"
+skin = "PROFESSOR_01"
+shop = "englassia_books"
+description = "The bookseller of Englassia's academy: inks, spell books, scrolls and potions."
+dialog = { title = "Academy Bookseller", browse = "Browse wares", leave = "Goodbye" }
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Cast spots. Blueprint coordinates, y = the walking layer (the block layer the NPC stands in). Tempest offsets are blueprint
@@ -733,6 +840,21 @@ x = 20
 y = 5
 z = 16
 yaw = 90
+
+# The dryad warden (GD-T6): on Lerfing/staging beside the shrine's dais (blueprint coordinates, south of the centre); on the own
+# world the registered spot treyni_shrine/warden (design/data/own/spots.toml) places her.
+[[spot]]
+id = "dryad_warden"
+kind = "dryad_warden"
+tag = "ttl.npc.dryad_warden"
+enabled = true
+dim = "minecraft:overworld"
+anchor = "build"
+build = "treyni_shrine"
+x = 16
+y = 5
+z = 22
+yaw = 180
 
 # City of the Forgotten Dragon (blueprints/forgotten_dragon_city.py): Milim's bone throne on the dais at the back of the
 # distribution hall (z 22-25, throne at z 22-23); she stands on the dais in front of it.
@@ -981,3 +1103,85 @@ id = "gobta"
 tag = "ttl_tempest_resident"
 name = "Gobta"
 talk = "gobta"
+
+# Shopkeepers (EP1). Blumund: behind the counter of the first market stall east of the fountain (blueprints/blumund.py
+# market(): stall corner (69, 57), facing south, counter z 59). Englassia: in the academy's main hall (x 45-83, z 9-27,
+# walk y 5) by the west wall shelves. Dwargo: TtlDwargon places Dwargon without a design/builds file, so its keeper needs an
+# absolute spot checked in a world where Dwargon stands; on the own world (24/11) the Dwargon anchors are still open snowy
+# slopes (bridge read at kaijin_smithy y 195-201), so the dwargo_smith kind has no spot yet (WAVE_PROGRESS.md, EP1).
+[[spot]]
+id = "shop_blumund_general"
+kind = "shop_blumund_general"
+tag = "ttl.npc.shop_blumund_general"
+enabled = true
+dim = "minecraft:overworld"
+anchor = "build"
+build = "blumund"
+x = 71
+y = 5
+z = 58
+yaw = 0
+
+# The Dwargo weaponsmith (EP1 follow-up, Wave 2): inside the hand-built Dwargon cavern city (receipts dwargon.json /
+# dwargo.json), on the stone-brick strip in front of Kaijin's former smithy (anvil 766 151 -1471), facing east onto the main
+# street (polished andesite, x 777-783). World coordinates: Dwargon is not a design/builds blueprint. Floor 773 150 -1470 is
+# stone bricks, 151-152 air (read through the build bridge 25/11/2026); no block of the build is changed.
+[[spot]]
+id = "shop_dwargo_smith"
+kind = "shop_dwargo_smith"
+tag = "ttl.npc.shop_dwargo_smith"
+enabled = true
+dim = "minecraft:overworld"
+anchor = "world"
+x = 773
+y = 151
+z = -1470
+yaw = -90
+
+[[spot]]
+id = "shop_englassia_books"
+kind = "shop_englassia_books"
+tag = "ttl.npc.shop_englassia_books"
+enabled = true
+dim = "minecraft:overworld"
+anchor = "build"
+build = "englassia"
+x = 47
+y = 5
+z = 18
+yaw = -90
+
+# Tribe chiefs (GD-T2, tribes/tribes.js; design/data/tribes.toml `chief`): tame NoAI statues of the tribe's own Tensura
+# entity, kept by the tribes loop at the tribe's own-world spot (design/data/own/spots.toml role `tribe`), not by a [[spot]]
+# here. Right-click opens the tribe menu (story/cast.js +line); the greeting is the story.toml [[npc]] of `talk`.
+[[kind]]
+id = "tribe_chief_goblin"
+name = "Goblin chief"
+name_color = "#7DAA4A"
+statue = "tensura:goblin"
+talk = "tribe_chief_goblin"
+description = "The elder of a goblin tribe of the Jura forest."
+
+[[kind]]
+id = "tribe_chief_direwolf"
+name = "Pack leader"
+name_color = "#5D6D7E"
+statue = "tensura:direwolf"
+talk = "tribe_chief_direwolf"
+description = "The leader of a direwolf pack of the Jura forest."
+
+[[kind]]
+id = "tribe_chief_lizardman"
+name = "Lizardman headman"
+name_color = "#1E8449"
+statue = "tensura:lizardman"
+talk = "tribe_chief_lizardman"
+description = "The headman of the lizardmen's stilt village on Lake Siss (no late canon names)."
+
+[[kind]]
+id = "tribe_chief_orc"
+name = "Orc elder"
+name_color = "#A04000"
+statue = "tensura:orc"
+talk = "tribe_chief_orc"
+description = "The eldest of the orc survivors who stayed after the Orc War."

@@ -1,0 +1,55 @@
+{
+ "id": "lake_siss_cleanup",
+ "title": "Removal of the Iron's Spellbooks stilt house in Lake Siss (owner decision 2, 24/11/2026)",
+ "status": "DONE",
+ "anchor": [
+  1293,
+  65,
+  88
+ ],
+ "found": {
+  "structure_box": {
+   "from": [
+    1280,
+    60,
+    81
+   ],
+   "to": [
+    1306,
+    86,
+    96
+   ]
+  },
+  "blocks": "1,857 structure blocks (spruce planks/stairs/slabs, mud bricks, packed mud, oak-log stilts down to the lakebed at y60, brown mushroom blocks, glass panes, chains, alchemist_cauldron, bell, 2 black beds, inscription tables, chests/barrels, pots, candles, lanterns) plus 19 decor cells (hanging roots, cave vines, persistent acacia leaves)",
+  "terrain": "a rectangular structure mound (beardifier) under the house: lakebed raised to y60 over x1277..1310 z76..100, 5-6 blocks above the natural bed (y54-56)",
+  "entities": "1 irons_spellbooks:apothecarist (spawn_type STRUCTURE, no CustomName) and 23 dropped items in the house box; 1 tensura Lizardman at (1328,42,67) outside the house, left alone"
+ },
+ "removed": {
+  "cells_changed": 6511,
+  "lowered_columns": 715,
+  "bed": "bed lowered to an inverse-distance interpolation of the surrounding natural bed (y54-56); top block sand 53% / gravel 31% / clay 16% (the measured mix of the surrounding bed), dirt below; water sources up to the lake surface y65; ~12% seagrass",
+  "entities_killed": {
+   "irons_spellbooks:apothecarist": 1,
+   "minecraft:item": 119,
+   "note": "83 item entities after the block job (the 23 found + drops), then 36 = the apothecarist's death drops; all inside x1272..1314 y55..90 z74..104; nothing with a CustomName touched"
+  },
+  "also": "4 underwater stone/dirt stubs (y59-62) with submerged lily pads inside the work box at (1282,103), (1311,80), (1314,75), (1314,103) replaced by water"
+ },
+ "job_ids": [
+  "j20261124-192039-3434",
+  "j20261124-192152-3435"
+ ],
+ "undo_order": [
+  "j20261124-192152-3435",
+  "j20261124-192039-3434"
+ ],
+ "checks": {
+  "structure_blocks_left_in_x1255..1335_z55..125": 0,
+  "air_holes_below_y66_in_work_box": 0,
+  "water_surface": "65 everywhere in the work box (lily pads at 66)",
+  "non_player_entities_in_x1264..1327_y40..100_z64..111": "1 (the Lizardman at y42, not part of the house)",
+  "render": "world/build/forge/read_region-192209-1.png (open water)"
+ },
+ "not_done": "Similar 4-block stone stubs with submerged lily pads (y59-62) exist elsewhere in Lake Siss, outside the house area (e.g. (1263,84), (1265,78), (1297,64), (1324,81)): a worldgen leftover of the lake carving, not part of the house, left as is.",
+ "programs": "programs/lake_siss_cleanup/ (read.py, gen.py, prog_cleanup.json, prog_leftovers.json, before.pkl, after2.pkl)"
+}

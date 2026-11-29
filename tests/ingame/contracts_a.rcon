@@ -1,0 +1,53 @@
+# Export contracts, restart pair part A (GD-T9; GRAND_DESIGN §5.4 step 4): TtlBotCtrR's nation (with TtlBotProbe) founds a
+# settlement on the probe platform with a Warehouse (8 barrels at 6..9 150 -2999..-2998, 8 wheat), signs 8 grain a week at
+# Dwargo and ships the first week (`ttl contract test week`, then a world_day): shipped 1, reliability 55. 8 more wheat go
+# into the Warehouse and the contract is brought to the day before its second shipment. Then the bots are removed and
+# everything stays: restart the server (tools/local.sh restart) and run contracts_b.rcon, which checks the contract record
+# survived and ships the second week from the stock left here. Also passes with a /reload instead of the restart.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotCtrR
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl settle test TtlBotCtrR wipe
+ttl nation test TtlBotCtrR drop
+ttl nation test TtlBotProbe leaveparty
+ttl nation test TtlBotCtrR leaveparty
+ttl nation test TtlBotCtrR life2
+ttl nation test TtlBotProbe life2
+ttl away test TtlBotCtrR reset
+ttl away test TtlBotProbe reset
+clear TtlBotCtrR
+execute in minecraft:overworld run tp TtlBotCtrR 6 150 -2994
+execute as TtlBotCtrR at TtlBotCtrR run ftbchunks unclaim
+ttl as TtlBotCtrR ftbteams party create TtlBotCtrRParty
+ttl as TtlBotCtrR ftbteams party invite TtlBotProbe
+ttl as TtlBotProbe ftbteams party join TtlBotCtrR
+ttl nation test TtlBotCtrR boss1
+ttl econ give TtlBotCtrR 8000
+ttl nation expect TtlBotCtrR try_found_TtlBotCtrRNation ok
+execute as TtlBotCtrR at TtlBotCtrR run ftbchunks claim
+ttl settle test TtlBotCtrR desk
+execute as TtlBotCtrR run ttl nation deposit gold 30
+ttl settle expect TtlBotCtrR tryfound TtlBotCtrRTown ok
+ttl settle test TtlBotCtrR infra 100
+ttl contract test TtlBotCtrR reset
+ttl nation objectives test TtlBotCtrR roll road haul envoy
+execute in minecraft:overworld run fill 6 150 -2999 9 150 -2998 minecraft:barrel
+ttl settle expect TtlBotCtrR tryregister warehouse 6 150 -2999 9 150 -2998 scanning
+@until 10 ttl settle expect TtlBotCtrR building warehouse 1
+execute in minecraft:overworld run item replace block 6 150 -2999 container.0 with minecraft:wheat 8
+ttl contract test TtlBotCtrR atmarket on
+ttl contract expect TtlBotCtrR trysign dwargo grain 8 ok
+ttl market set dwargo coffer 5000
+ttl contract test TtlBotCtrR week
+ttl events fire world_day
+ttl contract expect TtlBotCtrR shipped 1
+ttl contract expect TtlBotCtrR reliability 55
+ttl contract expect TtlBotCtrR open 1
+execute in minecraft:overworld run item replace block 6 150 -2999 container.0 with minecraft:wheat 8
+ttl contract test TtlBotCtrR week
+ttl contract test TtlBotCtrR atmarket off
+clear TtlBotCtrR
+ttlbot remove TtlBotCtrR
+ttlbot remove TtlBotProbe

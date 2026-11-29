@@ -1,0 +1,46 @@
+{
+ "id": "harpy_perch",
+ "title": "Harpy perch on the Jia plateau",
+ "status": "EXTRA",
+ "anchor_xyz": [
+  251,
+  235,
+  2421
+ ],
+ "boxes_placed": [
+  {
+   "what": "3x3 polished-tuff pillar ~19 high with ladder, railed spruce nest platform with hay nest and copper canopy",
+   "from": [
+    246,
+    232,
+    2416
+   ],
+   "to": [
+    256,
+    258,
+    2426
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-004710-438"
+ ],
+ "sources": [
+  {
+   "url": "owner instruction (coordinator message, 24/11/2026)",
+   "what": "add fitting extras in the region"
+  }
+ ],
+ "literal": "none (not a canon location)",
+ "interpretation": "EXTRA: our interpretation (no primary source); placed sparse, away from canon sites, per owner instruction 24/11/2026. Lookout for a winged folk; climbable for players.",
+ "checks": {
+  "walkable_in_out": "ladder up/down",
+  "no_floating": "pillar from ground",
+  "roads_water_kept": "n/a"
+ },
+ "ref_images": [],
+ "after_render": null,
+ "programs": [
+  "world/build/programs/extras/harpy_perch.json"
+ ]
+}

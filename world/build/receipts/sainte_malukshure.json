@@ -1,0 +1,61 @@
+{
+ "id": "sainte_malukshure",
+ "title": "Sainte Malukshure - roadside trading post (our interpretation, no primary source)",
+ "status": "BUILT",
+ "anchor_xyz": [
+  112,
+  64,
+  1980
+ ],
+ "boxes_placed": [
+  {
+   "what": "6 brick/spruce buildings (one long hall) around a well, foundations to real ground",
+   "from": [
+    83,
+    43,
+    1951
+   ],
+   "to": [
+    141,
+    100,
+    2009
+   ]
+  },
+  {
+   "what": "3-wide cobble road with stair steps climbing east to the raised fulbrosia_stair at (183,1980,~102)",
+   "from": [
+    118,
+    58,
+    1978
+   ],
+   "to": [
+    185,
+    108,
+    1982
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-004032-360",
+  "j20261124-004112-365"
+ ],
+ "sources": [
+  {
+   "url": "C:/ttl/r2-handover/06-lore-en-bronnen/sites.tsv",
+   "what": "sainte_malukshure: nonbuild_reserve; 'do not silently install a coastal city at inland R2 pin' (E76); owner asked for a modest coastal port"
+  }
+ ],
+ "literal": "No exact coast/capital/port primary established.",
+ "interpretation": "Our interpretation (no primary source). The R2 pin is inland (no sea or lake within ~300 blocks), so a port would be fake; we built a modest trading post and flag it. A port needs a coastal coordinate from the owner.",
+ "checks": {
+  "walkable_in_out": "stair road to fulbrosia_stair",
+  "no_floating": "foundations to real ground",
+  "roads_water_kept": "fulbrosia_stair untouched"
+ },
+ "ref_images": [],
+ "after_render": "world/build/refs/sainte_malukshure/after_heightmap.png",
+ "programs": [
+  "world/build/programs/sainte_malukshure/waystation.json",
+  "world/build/programs/sainte_malukshure/road.json"
+ ]
+}

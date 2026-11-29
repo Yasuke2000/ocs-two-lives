@@ -1,0 +1,33 @@
+# Workers, restart pair part B (after workers_a.rcon and a restart): the hired hand, the farm's buffered 4 wheat and the
+# Granary survived; a chest in the farm takes the buffer and the next day's 4 wheat. Then it cleans up everything part A
+# left. Also passes with a /reload instead of the restart.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotWrkR
+@sleep 3
+ttl nation test TtlBotWrkR life2
+execute in minecraft:overworld run tp TtlBotWrkR 6 150 -2994
+@sleep 1
+ttl settle worker expect TtlBotWrkR worker 1 hired
+ttl settle worker expect TtlBotWrkR buffer 1 minecraft:wheat 4
+ttl settle worker expect TtlBotWrkR granary minecraft:bread 9
+execute in minecraft:overworld run setblock 2 150 -3007 minecraft:chest
+ttl events fire world_day
+ttl settle worker expect TtlBotWrkR buffer 1 minecraft:wheat 0
+ttl settle worker expect TtlBotWrkR chest 1 minecraft:wheat 8
+ttl settle worker expect TtlBotWrkR granary minecraft:bread 8
+# Clean up.
+execute in minecraft:overworld run fill 2 150 -3008 9 151 -3001 minecraft:air
+kill @e[type=minecraft:item,x=-11,y=148,z=-3011,dx=22,dy=8,dz=22]
+ttl settle test TtlBotWrkR wipe
+execute in minecraft:overworld run tp TtlBotWrkR 6 150 -2994
+execute as TtlBotWrkR at TtlBotWrkR run ftbchunks unclaim
+ttl nation test TtlBotWrkR drop
+ttl nation test TtlBotProbe leaveparty
+ttl nation test TtlBotWrkR leaveparty
+execute as TtlBotWrkR at TtlBotWrkR run ftbchunks unclaim
+ttl away test TtlBotWrkR reset
+ttl away test TtlBotProbe reset
+clear TtlBotWrkR
+ttl probe cleanup
+ttlbot remove TtlBotWrkR
+ttlbot remove TtlBotProbe

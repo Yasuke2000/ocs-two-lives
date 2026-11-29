@@ -1,0 +1,53 @@
+{
+ "id": "extra_west_ruined_wizard_tower",
+ "title": "Ruined wizard tower (Tensura mod structure) south of the Blumund road",
+ "status": "EXTRA",
+ "anchor_xyz": [
+  -2587,
+  72,
+  -611
+ ],
+ "boxes_placed": [
+  {
+   "what": "tensura ruin/tower/ruined_wizard_tower.nbt pasted unchanged on a mossy footing (no jigsaw blocks in this piece; chest is empty, no loot NBT carried); coarse-dirt footpath to the road",
+   "origin": [
+    -2613,
+    61,
+    -637
+   ]
+  },
+  {
+   "what": "link to nearest road",
+   "job": "j20261124-010456-608"
+  }
+ ],
+ "job_ids": [
+  "j20261124-010448-604",
+  "j20261124-010456-608"
+ ],
+ "programs": [
+  "world/build/programs/extras/gen_extras.py",
+  "world/build/programs/extras/ruin_wizard_tower.json",
+  "world/build/programs/extras/road_ruin_link.json"
+ ],
+ "sources": [
+  {
+   "url": "(none)",
+   "what": "Owner request for setting-fitting extras; our interpretation (no primary source)"
+  },
+  {
+   "url": "C:/ttl/tensura-structures/data/tensura/structure/ruin/tower/ruined_wizard_tower.nbt",
+   "what": "Tensura mod structure (mod asset, referenced by path, not copied into the repo)"
+  }
+ ],
+ "literal": "none (extra)",
+ "interpretation": "Grounded, sparse addition placed off road corridors and >= 60 blocks from adventure sites; plot chosen by free-plot search (dry, <= 3 slope, no trees).",
+ "checks": {
+  "walkable_in_out": "road -> ruin footpath laid (45 blocks)",
+  "no_floating": "foundations to lowest terrain column",
+  "roads_water_kept": "road untouched except the link",
+  "lerfing_or_paulzero": "none"
+ },
+ "ref_images": [],
+ "after_render": "world/build/refs/extras/ruin_wizard_tower_after.png"
+}

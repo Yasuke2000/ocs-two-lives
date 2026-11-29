@@ -1,0 +1,72 @@
+{
+ "id": "goblin_village",
+ "title": "Old goblin village (residents moved to Tempest)",
+ "status": "BUILT",
+ "anchor": [
+  -530,
+  72,
+  -220
+ ],
+ "boxes": [
+  {
+   "from": [
+    -578,
+    70,
+    -268
+   ],
+   "to": [
+    -483,
+    87,
+    -173
+   ]
+  },
+  {
+   "from": [
+    -564,
+    71,
+    -172
+   ],
+   "to": [
+    -522,
+    74,
+    -172
+   ]
+  },
+  {
+   "from": [
+    -482,
+    72,
+    -260
+   ],
+   "to": [
+    -482,
+    74,
+    -193
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-005949-584",
+  "j20261124-005952-585",
+  "j20261124-005955-586"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no2",
+   "what": "ep2-3: Rimuru meets the goblins in their poor village and helps fence it against the direwolves"
+  },
+  {
+   "url": "C:/ttl/tensura-structures/data/tensura/structure/goblin_village/oak/",
+   "what": "Tensura mod structures (C:/ttl/tensura-structures, referenced by path; jigsaws replaced)"
+  }
+ ],
+ "literal": "A poor goblin village of crude huts in a forest clearing; the goblins later move to the new site (Tempest).",
+ "interpretation": "Clearing (r26) in the dark forest with stumps; mod goblin_village oak pieces: chief's hut (Rigurd's old hut), 9 thatch tents, medical tent, 4 watchtowers, campfire, arch gate (south, toward Tempest); stake palisade. Residents gone: no NPCs, no duplicate Rigurd.",
+ "checks": {
+  "walkable": "south arch gate + dirt path",
+  "no_floating": "pieces ground-fitted, worldgen trees rooted",
+  "roads": "new trail goblin village -> Tempest NW road start (-65,-101), ~480 blocks, 5 segments"
+ },
+ "ref_images": [],
+ "after_render": "forge/read_region-010001-1.png (iso read back)"
+}

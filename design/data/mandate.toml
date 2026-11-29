@@ -1,0 +1,82 @@
+# The Forest Mandate (GD-T6, world/build/GRAND_DESIGN.md §4 T6; world/mandate.js -> TtlMandate, commands in
+# world/commands.js; the shrine NPC is the npcs.toml kind `dryad_warden` at the own-world spot treyni_shrine/warden).
+# Edit, then run `python tools/gen_data.py` (check_mandate). Test: tests/ingame/mandate.rcon (+ mandate_a/_b).
+#
+# The Great Jura Forest (canon letter J on the own map) is cut into REGIONS around anchors. Each keeps a THREAT 0-100
+# (server `ttl.mandate`), moved once a day by the `mandate` step of world_day (order 30). Bands: Calm < bands[0], Restless
+# < bands[1], Dangerous < bands[2], Overrun. A nation of rank `min_rank` or more may ask the dryad warden at Treyni's shrine
+# for a WARDENSHIP of one region (more at a higher rank): its duty is `patrols_week` won patrols a week (an expedition job
+# of kind `mandate`, subs/expedition.js, against battle.toml [[force]] mandate_t<band>); a week with them pays the reward,
+# a week without them ends the wardenship and nothing else. Treyni herself is not at the shrine (owner decision 26/11).
+
+[threat]
+start = 20                    # a region's threat before its first day
+per_day = 1                   # every world_day
+dark_tide = 1                 # + this while the world's tide is dark (TtlChronicle.tide)
+camp_full = 1                 # + this per enemies.toml camp in the region at full stock
+calamity = 10                 # + this while calamity_rising or blood_moon is active (director events)
+famine = 3                    # + this while a famine runs at the region's market
+patrol_won = -6               # per won patrol there (any nation's: a warden's counts for the duty)
+guild_kills = 10              # -1 per this many guild kills counted there (economy/guild.js +line)
+camp_cleared = -3             # per camp in the region that fell to 0 stock (or was routed) since the last day
+sworn_tribe = -1              # per tribe sworn to a nation whose chief stands in the region (tribes.toml)
+bands = [25, 50, 75]          # Calm < 25 · Restless < 50 · Dangerous < 75 · Overrun
+band_names = ["Calm", "Restless", "Dangerous", "Overrun"]
+
+# What a band does (once a day, and at once when a test or staff sets a threat).
+[effects]
+overrun_event = "monster_wave"   # market.toml [[event]] started at the region's market while it is Overrun
+tribe_attitude = -1              # Overrun: every nation's attitude with each tribe of the region, a day
+calm_safety = 1                  # Calm: + this to the market safety driver (EP2) of the region's market faction, a day
+
+[ward]
+min_rank = "village"          # nations.toml rank a nation needs to ask
+max = { village = 1, town = 1, city = 2, kingdom = 2 }   # wardenships a nation may hold by rank (missing rank: 0)
+patrols_week = 2              # won patrols a week (the duty)
+ask_radius = 16               # blocks from the dryad warden (or the shrine's anchor) to ask
+rep_faction = "tempest"       # a week with the duty met: + rep with this faction for every member
+rep = 2
+stipend = { silver = 30 }     # into the treasury from the region market's coffer (never more than it holds)
+value = 5                     # + nation value while a ward is held (nations.js +line)
+title = "Warden of {region}"
+calm_days = 7                 # a ward Calm this many days running meets the objective "keep your ward Calm" (SO-M3)
+
+# Patrols: expedition.toml [[job]] rows of kind "mandate" name the region (`region = "<id>"`); the force is the region's
+# band at dispatch: mandate_t0 (Calm) .. mandate_t3 (Overrun) in battle.toml.
+[patrol]
+force_prefix = "mandate_t"
+
+# Regions: `anchor` (anchors.toml, in the Jura) and `radius` (blocks); a column belongs to the nearest region anchor
+# within its radius (and only on canon letter J when the own map is readable). `market` = the canon market whose coffer
+# pays the stipend and where an Overrun region starts its event; `faction` = whose safety a Calm region feeds.
+[[region]]
+id = "jura_north"
+title = "the northern Jura"
+anchor = "sealed_cave"
+radius = 600
+market = "dwargo"
+faction = "dwargon"
+
+[[region]]
+id = "jura_west"
+title = "the western Jura"
+anchor = "goblin_village"
+radius = 600
+market = "blumund"
+faction = "blumund"
+
+[[region]]
+id = "jura_south"
+title = "the southern Jura"
+anchor = "treyni_grove"
+radius = 600
+market = "blumund"
+faction = "blumund"
+
+[[region]]
+id = "jura_east"
+title = "the eastern Jura"
+anchor = "ogre_village_ruin"
+radius = 600
+market = "dwargo"
+faction = "dwargon"

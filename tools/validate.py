@@ -102,12 +102,18 @@ def check_config_text() -> None:
             if not data.startswith(header) or not served.is_file() or data != served.read_bytes():
                 errors.append(f"invalid BlueMap marker or mismatched webroot copy: {p.name}")
             continue
+        if p.parent == PACK / "config/ttl/world" and p.suffix == ".png":
+            # The own world's design rasters (tools/world/build.py --apply; design/architecture/own-world.md §3.8).
+            if not data.startswith(bytes.fromhex("89504e470d0a1a0a")):
+                errors.append(f"not a PNG: {p.relative_to(ROOT)}")
+            continue
         if bytes([0]) in data[:4096]:
             errors.append(f"binary file in pack/config (a mod database?): {p.relative_to(ROOT)}")
 
 
 def check_generated() -> None:
-    for tool in ("gen_data.py", "gen_npcs.py", "gen_quests.py", "quest_graph.py", "config_index.py", "build_structures.py", "gen_placements.py"):
+    for tool in ("gen_data.py", "gen_npcs.py", "gen_quests.py", "quest_graph.py", "config_index.py", "build_structures.py", "gen_placements.py",
+                 "gen_guild_overrides.py", "gen_modlist.py", "civic_bom.py"):
         r = subprocess.run([sys.executable, "-I", str(ROOT / "tools" / tool), "--check"], capture_output=True, text=True)
         if r.returncode != 0:
             errors.append(r.stdout.strip() or r.stderr.strip())

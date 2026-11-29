@@ -158,7 +158,7 @@ ServerEvents.commandRegistry(event => {
         // the optional third player
       }
     }
-    server.persistentData.putString('ttl.boss.testparty', JSON.stringify({ members: uuids }))
+    TtlStore.putJSON(server.persistentData, 'ttl.boss.testparty', { members: uuids })
     say(ctx, `boss: ${uuids.length} players now share boss credit as one test party`)
     return 1
   }
@@ -252,7 +252,7 @@ ServerEvents.commandRegistry(event => {
     } else if (field === 'defeated') {
       got = yesno(target.stages.has(`ttl.defeated.${a}`))
     } else if (field === 'kills') {
-      var kills = JSON.parse(String(target.persistentData.getString('ttl.boss.kills')) || '{}')
+      var kills = JSON.parse(TtlStore.getRaw(target.persistentData, 'ttl.boss.kills') || '{}')
       got = String(kills[a] || 0)
     } else if (field === 'active') {
       var active = TtlBoss.load(server)

@@ -1,0 +1,68 @@
+{
+ "id": "f4_treyni_grove",
+ "anchor_id": "treyni_grove",
+ "title": "Treyni's grove: dryad oak in a moss clearing",
+ "status": "BUILT-interpretation",
+ "canon": "Treyni's grove (Dryad sanctuary)",
+ "era": "just after the Kijin naming (anime ep. 10)",
+ "anchor_xyz": [
+  320,
+  72,
+  470
+ ],
+ "bluemap": "http://127.0.0.1:8101/#tensura:320:72:470:60:0:0:0:0:perspective",
+ "boxes_placed": [
+  {
+   "what": "Treyni's grove: dryad oak in a moss clearing",
+   "from": [
+    306,
+    71,
+    458
+   ],
+   "to": [
+    329,
+    85,
+    478
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261125-005507-76",
+  "j20261125-005647-133"
+ ],
+ "undo": "undo j20261125-005647-133 then j20261125-005507-76 (newest first); before-state also in world/build/programs/f4_anchors/before_treyni_grove.pkl",
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no12",
+   "what": "Anime #12: \"リムルの前に現れた樹妖精（ドライアド）のトレイニー\" ... \"大森林の管理者である彼女\" (Treyni is a dryad, the caretaker of the Great Forest); she asks Rimuru to defeat the Orc Lord. Later than the opening (ep. 10). No grove or tree is shown in the synopsis."
+  },
+  {
+   "url": "C:/ttl/r2-handover/06-lore-en-bronnen/sites.tsv",
+   "what": "treyni_grove: conditional_mod_build, inert_natural_context; \"Forest grove is an authored possibility; tree model/coordinates not sourced\"; off: forced Treyni audience, pact or Orc Lord mission in the opening"
+  }
+ ],
+ "literal": "Treyni is a dryad and the Great Forest's caretaker (E12); no grove is shown or described.",
+ "interpretation": "Our interpretation: a dryad grove in the dark forest 520 blocks SE of Tempest: one broad oak (2x2 trunk, root flares, four branches, ~15 high) whose crown mixes oak with flowering-azalea leaves, in a moss clearing (r 6.5) ringed by ten azalea / flowering-azalea bushes, lily of the valley, allium, pink petals. Inert: no Treyni NPC, no audience, no pact. The forest round it stays (canopy in the 8..20 ring 76.2 % before and after); no trail (a hidden sanctuary; the nearest trail, treyni_marsh_trail, is 96 blocks north through dense forest). Distinct from treyni_shrine (standing stones, 220 blocks east).",
+ "inventory": "landmarks.toml treyni_grove names tensura:ancient_forest/tree; the six ancient_forest_tree_*.nbt are 36-51 blocks wide with five leaf species mixed (oak/jungle/dark oak/mangrove/acacia), out of scale for a modest build and clashing with the dark forest; not used (auto-placement is off on the own world, TtlOwnWorld.skip). Own build.",
+ "checks": {
+  "transfer_1to1": "live read of the box after the job(s) vs every planned cell with tools/verify_build.py's compare: 100.00 % of 989 cells (577 solid build cells 100.00 %), 0 unexpected fluids",
+  "floating": "26-connected ground flood fill over the box: 0 floating build cells; natural blocks newly floating after felling: 0 (orphan leaves removed by the cleanup job where listed)",
+  "walk": "walk points (solid floor + 2 free above, at ground level): [[324, 467, 71], [317, 467, 71], [318, 473, 71]]",
+  "forest": "canopy columns in the 8..20 ring round the anchor: 76.2 % before, 76.2 % after",
+  "lanterns": "on a post or a chain only",
+  "notes": [
+   "felled 284 log/stem/cap cells near (320,470) r7 grove clearing",
+   "cleanup: 4 orphaned leaf cells of felled trees removed (second job)"
+  ]
+ },
+ "transfer_1to1": "100.00 % of 989",
+ "ref_images": [
+  "world/build/forge/f4_treyni_grove_preview_1.png"
+ ],
+ "after_render": null,
+ "programs": [
+  "world/build/programs/f4_anchors/sites.py",
+  "world/build/programs/f4_anchors/treyni_grove_program.json"
+ ],
+ "source_sync": "world/build/programs/source_sync/f4.py (exclude site bit; trails where built); tools/world/check_sync.py F4 checks"
+}

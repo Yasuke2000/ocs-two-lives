@@ -1,0 +1,127 @@
+{
+ "id": "three_weights_yard",
+ "title": "Three Weights Yard",
+ "status": "BUILT",
+ "note": "host biome minecraft:plains road 22m; trail 13 blocks",
+ "anchor_xyz": [
+  2987,
+  70,
+  -33
+ ],
+ "rotation": "S",
+ "habitat_contract": "open_dry",
+ "entrance_xyz": [
+  2998,
+  70,
+  -11
+ ],
+ "jobs": [
+  "j20261124-003353-219",
+  "j20261124-003355-221",
+  "j20261124-003357-222",
+  "j20261124-003659-299"
+ ],
+ "trail_len": 13,
+ "junction_signs": [
+  [
+   3004,
+   70,
+   -3
+  ],
+  [
+   3004,
+   71,
+   -5
+  ],
+  [
+   3004,
+   70,
+   -2
+  ]
+ ],
+ "lectern_book_xyz": [
+  3005,
+  71,
+  -15
+ ],
+ "rumor": "“The heavy one is always marked on the left, even if it looks small.”",
+ "rumor_speaker": "Farmhand who says a counterweight is cursed",
+ "clue": "The notch pattern matches three proportioned stone samples; old labels are deliberately out of order.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     2998,
+     -11
+    ],
+    "top": 70,
+    "ground_out": 70,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     2998,
+     -33
+    ],
+    "top": 70,
+    "ground_out": 69,
+    "diff": -1
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     2998,
+     -11
+    ],
+    "top": 70,
+    "ground_out": 70,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     2998,
+     -33
+    ],
+    "top": 70,
+    "ground_out": 69,
+    "diff": -1
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-003659-299"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "hay_bale",
+   "job": "j20261124-003659-299"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-003659-299"
+  }
+ ],
+ "programs": "world/build/programs/adventures/three_weights_yard_*.json",
+ "after_render": "build\\forge\\region\\heightmap_2957_-63_3047_27.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:plains",
+  "ocean_dist_blocks_raster": 124,
+  "water_dist_blocks_raster": 124,
+  "road_dist_m": 23,
+  "compromises": []
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

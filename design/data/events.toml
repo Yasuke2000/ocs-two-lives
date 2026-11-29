@@ -61,6 +61,51 @@ capped = false
 announce = { title = "A quiet omen", subtitle = "Test event", chat = "A quiet omen passes over the world (director test event).", end_chat = "The omen fades.", sound = "minecraft:block.bell.use", color = "gray", story = "" }
 action = { gamerule = { spectatorsGenerateChunks = false }, restore = { spectatorsGenerateChunks = true } }
 
+# The daily tick (GD-A1, world/day.js): world/day.js keeps its own UTC clock ([day] utc_hour in away.toml, catch-up capped),
+# so this entry has no `every`; `ttl events fire world_day` runs every world_day step now. Silent: start() sends the
+# announcement to nobody and nothing goes to Discord.
+[[event]]
+id = "world_day"
+label = "World day"
+duration_minutes = 0
+scope = "world"
+capped = false
+announce = { title = "A new day", chat = "A new day begins.", story = "" }
+
+# Laplace visits (EP1b, market/laplace.js): the visit clock is Laplace's own ([laplace] interval_hours in shops.toml, polled
+# by the director); this entry has no `every`. `ttl events fire laplace_visit` starts a visit now at a weighted stop. Silent:
+# start() announces to nobody; the sighting goes to #rumours rumour_minutes later.
+[[event]]
+id = "laplace_visit"
+label = "Laplace visits"
+duration_minutes = 0
+scope = "world"
+capped = false
+announce = { title = "A masked jester", chat = "A masked jester is on the road.", story = "" }
+
+# Market Day (EP2, market/market.js): a step of world_day (the `shops` step, order 50); this entry has no `every`.
+# `ttl events fire market_day` runs Market Day now. Silent.
+[[event]]
+id = "market_day"
+label = "Market Day"
+duration_minutes = 0
+scope = "world"
+capped = false
+announce = { title = "Market Day", chat = "The markets reckon their day.", story = "" }
+
+# Caravans (EP4, market/caravan.js): every 8 hours a caravan sets out between two road-linked markets, only while a Life 2
+# soul (not a test bot) is online (canStart) and fewer than [caravan] max_on_road are on the road. `ttl events fire caravan`
+# sends one now; `/ttl caravan start <from> <to>` picks the route. Its arrival or raid moves the markets' prosperity.
+[[event]]
+id = "caravan"
+label = "A caravan sets out"
+every = { hours = 8 }
+duration_minutes = 0
+scope = "world"
+audience = "life2"
+capped = false
+announce = { title = "A caravan", subtitle = "sets out on the road", chat = "A caravan sets out from {from} for {to}.", story = "" }
+
 # ---------------------------------------------------------------------------------------------------------------------
 # World's Favor: weekly, one struggling but active Life 2 player picks 1 of `offer_count` blessings drawn from `choices`.
 # Eligible = online, Life 2, at least `min_hours` played this week (ttl.play.week, counted in Life 2 only), no Favor in
@@ -149,3 +194,57 @@ scope = "world"
 audience = "life2"
 boss_id = "charybdis"
 announce = { title = "Calamity Rising", subtitle = "{boss}", chat = "{boss} has begun roaming {region} from x {x}, z {z}.", sound = "minecraft:entity.ender_dragon.growl", color = "red", story = "{boss} is roaming {region} from x {x}, z {z}." }
+
+# Settlement raids (CL4, settle/defence.js; settle.toml [raid]): raiders strike one settlement picked by its raid weight
+# among those that keep a garrison, are older than the grace and out of cooldown, and whose nation has a member online who
+# is not a test bot (GR5). The fight itself is GD-B4's horn / live / auto. canStart refuses while no settlement qualifies.
+# Only that nation's online members see the line.
+[[event]]
+id = "settle_raid"
+label = "A settlement raid"
+every = { hours = 12 }
+duration_minutes = 0
+scope = "player"
+audience = "life2"
+capped = true
+announce = { title = "Raiders", subtitle = "{settlement}", chat = "Raiders strike at {settlement}: {force}. Your garrison stands.", sound = "minecraft:event.raid.horn", color = "red", story = "" }
+
+# The Boastful Envoy (GD-T2, tribes/tribes.js): a tribe's champion visits the nation of an online Life 2 soul (test bots do
+# not count) that has a Town Hall and demands fealty. Only that nation's online members see it; the answer is
+# `/ttl tribe envoy accept [subordinate]` (a duel) or `refuse`. canStart refuses while no soul qualifies.
+[[event]]
+id = "tribe_envoy"
+label = "A tribe's envoy"
+every = { hours = 72 }
+duration_minutes = 0
+scope = "player"
+audience = "life2"
+capped = true
+announce = { title = "An envoy", subtitle = "demands fealty", chat = "The champion of {tribe} stands before your Town Hall and demands fealty: /ttl tribe envoy accept [subordinate] or /ttl tribe envoy refuse.", story = "" }
+
+# The World's Notice (GD-T12b, notice/events.js): a watcher's envoy comes to a watched nation (tier 2+, past its 14-day grace)
+# with a member online who is not a test bot, when the `envoys` rule says one is due (one per 14 days at tier 2, 7 at tier 3,
+# two per 7 at tiers 4-5). NG3: inside 3 days of the last reaction (or the second of a week) it queues instead. Only that
+# nation's online members see the line when it opens. Not capped: the cadence is the Notice's own.
+[[event]]
+id = "notice_envoy"
+label = "A watcher's envoy"
+every = { hours = 6 }
+duration_minutes = 0
+scope = "player"
+audience = "life2"
+capped = false
+announce = { title = "An envoy", subtitle = "{envoy}", chat = "{envoy} waits at the Town Hall of {region}. The owner answers with /ttl notice envoy.", story = "" }
+
+# The guild's challengers (GD-T12b): the `challenge` rule's parties a week (counting GD-T7b's weekly rogue party) against the
+# capital's garrison; fought once a member who is not a test bot is online.
+[[event]]
+id = "notice_challenge"
+label = "Guild challengers"
+every = { hours = 12 }
+duration_minutes = 0
+scope = "player"
+audience = "life2"
+capped = false
+announce = { title = "Challengers", subtitle = "{region}", chat = "The Free Guild sends challengers to test the garrison of {region}.", story = "" }
+

@@ -1,0 +1,50 @@
+# Tribes, restart pair part A (GD-T2; GRAND_DESIGN §5.4 step 4): TtlBotTribe's nation (with TtlBotProbe) founds a capital
+# with a registered house on the probe platform, the test tribe swears to it (attitude 55, 2 free beds), takes a food
+# contract, and one petitioner waits at the Town Hall (a real entity). Then the bots are removed and everything stays: restart
+# the server (tools/local.sh restart) and run tribes_b.rcon, which checks the sworn tribe, its contract, the petitioner record
+# and its entity, and cleans up (the beds, the settlement, the nation). Also passes with a /reload instead of the restart.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotTribe
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl tribe test test_goblins reset
+ttl settle test TtlBotTribe wipe
+ttl nation test TtlBotTribe drop
+ttl nation test TtlBotProbe leaveparty
+ttl nation test TtlBotTribe leaveparty
+ttl nation test TtlBotTribe life2
+ttl nation test TtlBotProbe life2
+clear TtlBotTribe
+execute in minecraft:overworld run tp TtlBotTribe 4 150 -2996
+ttl as TtlBotTribe ftbteams party create TtlBotTribeParty
+ttl as TtlBotTribe ftbteams party invite TtlBotProbe
+ttl as TtlBotProbe ftbteams party join TtlBotTribe
+ttl nation test TtlBotTribe boss1
+ttl econ give TtlBotTribe 8000
+ttl nation expect TtlBotTribe try_found_TtlBotTribes ok
+execute as TtlBotTribe at TtlBotTribe run ftbchunks claim
+ttl settle test TtlBotTribe desk
+execute as TtlBotTribe run ttl nation deposit gold 30
+ttl settle expect TtlBotTribe tryfound TtlBotTribeTown ok
+ttl settle expect TtlBotTribe tryinfra 1 ok
+setblock 0 150 -3000 minecraft:red_bed[facing=south,part=foot]
+setblock 0 150 -2999 minecraft:red_bed[facing=south,part=head]
+setblock 2 150 -3000 minecraft:red_bed[facing=south,part=foot]
+setblock 2 150 -2999 minecraft:red_bed[facing=south,part=head]
+ttl settle expect TtlBotTribe tryregister house 0 150 -3000 2 151 -2999 scanning
+@until 10 ttl settle expect TtlBotTribe building house 1
+ttl tribe test test_goblins gate open
+ttl tribe test test_goblins chief 1 150 -2994
+ttl tribe test test_goblins att TtlBotTribe 55
+ttl tribe expect test_goblins try protect TtlBotTribe ok
+execute as TtlBotTribe run ttl tribe contract test_goblins food
+ttl tribe test test_goblins petition TtlBotTribe
+ttl tribe test loop
+ttl tribe expect test_goblins sworn TtlBotTribe yes
+ttl tribe expect test_goblins contract food
+ttl tribe expect pets TtlBotTribe 1
+ttl tribe expect petentities TtlBotTribe 1
+clear TtlBotTribe
+ttlbot remove TtlBotTribe
+ttlbot remove TtlBotProbe

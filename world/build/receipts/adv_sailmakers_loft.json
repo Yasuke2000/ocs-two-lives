@@ -1,0 +1,129 @@
+{
+ "id": "sailmakers_loft",
+ "title": "Sailmaker’s Loft",
+ "status": "BUILT",
+ "note": "host biome minecraft:forest road 203m; trail 207 blocks",
+ "anchor_xyz": [
+  -873,
+  66,
+  -677
+ ],
+ "rotation": "S",
+ "habitat_contract": "coast_highbank",
+ "entrance_xyz": [
+  -860,
+  66,
+  -655
+ ],
+ "jobs": [
+  "j20261124-004140-375",
+  "j20261124-004143-376",
+  "j20261124-004145-377",
+  "j20261124-005158-497"
+ ],
+ "trail_len": 207,
+ "junction_signs": [
+  [
+   -844,
+   70,
+   -469
+  ],
+  [
+   -846,
+   71,
+   -469
+  ],
+  [
+   -843,
+   70,
+   -469
+  ]
+ ],
+ "lectern_book_xyz": [
+  -861,
+  67,
+  -658
+ ],
+ "rumor": "“Canvas with red thread is the strongest, so use the loft hatch.”",
+ "rumor_speaker": "Ground runner following a cloth sample",
+ "clue": "Seam lap and thread direction show windward side; ladder hatch is not needed for the rail.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     -860,
+     -655
+    ],
+    "top": 66,
+    "ground_out": 66,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -860,
+     -677
+    ],
+    "top": 66,
+    "ground_out": 66,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     -860,
+     -655
+    ],
+    "top": 66,
+    "ground_out": 66,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -860,
+     -677
+    ],
+    "top": 66,
+    "ground_out": 66,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-005158-497"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "hay_bale",
+   "job": "j20261124-005158-497"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-005158-497"
+  }
+ ],
+ "programs": "world/build/programs/adventures/sailmakers_loft_*.json",
+ "after_render": "build\\forge\\region\\heightmap_-903_-707_-813_-617.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:forest",
+  "ocean_dist_blocks_raster": 76,
+  "water_dist_blocks_raster": 124,
+  "road_dist_m": 204,
+  "compromises": [
+   "ocean ~76+ blocks away (coast fit weak)"
+  ]
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

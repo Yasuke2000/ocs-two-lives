@@ -1,0 +1,92 @@
+{
+ "id": "el_dorado",
+ "title": "El Dorado - Leon's older seat (modest, qualified)",
+ "status": "BUILT",
+ "anchor_xyz": [
+  -4940,
+  71,
+  3164
+ ],
+ "boxes_placed": [
+  {
+   "what": "white walled court with gilded gate, processional court, seat hall with flat terrace roof and gold dome, throne, two garden basins, 6 houses outside",
+   "from": [
+    -5022,
+    52,
+    3082
+   ],
+   "to": [
+    -4858,
+    140,
+    3246
+   ]
+  },
+  {
+   "what": "diorite road east gate -> start of el_dorado_volcanic_way",
+   "from": [
+    -4911,
+    61,
+    3159
+   ],
+   "to": [
+    -4836,
+    75,
+    3169
+   ]
+  },
+  {
+   "what": "removed one natural oak tree standing inside the court by the gate (logs/leaves only)",
+   "from": [
+    -4917,
+    71,
+    3155
+   ],
+   "to": [
+    -4909,
+    80,
+    3163
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-005121-488",
+  "j20261124-005126-489",
+  "j20261124-010720-620"
+ ],
+ "programs": [
+  "world/build/programs/el_dorado/gen_el_dorado.py",
+  "world/build/programs/el_dorado/el_dorado.json",
+  "world/build/programs/el_dorado/road_east.json"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/intro/3rd",
+   "what": "Official later-season intro: Kingdom of Siltrosso / Rosso family; El Dorado identity"
+  },
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no8",
+   "what": "Ep. 8: Shizu's backstory (Leon exists before E10)"
+  },
+  {
+   "url": "C:/ttl/r2-handover/06-lore-en-bronnen/sites.tsv",
+   "what": "Handover site row: action/scope for this anchor"
+  }
+ ],
+ "literal": "Official intro names El Dorado (Leon's realm); Leon exists before E10. No appearance or plan.",
+ "interpretation": "Kept modest: white/gold seat court, not a golden city; no ritual, no Shizu, no visitors.",
+ "checks": {
+  "walkable_in_out": "volcanic way walked from its start: 1532 steps, 0 blocked; court reachable via east gate",
+  "no_floating": "foundations to terrain",
+  "roads_water_kept": "volcanic way kept; a 6-deep dip on the link was embanked",
+  "lerfing_or_paulzero": "none"
+ },
+ "ref_images": [],
+ "after_render": "world/build/refs/el_dorado/after_heightmap.png",
+ "removed": [
+  {
+   "job": "j20261124-010720-620",
+   "status": "REMOVED",
+   "why": "removed one natural oak tree standing inside the court by the gate (logs/leaves only)"
+  }
+ ]
+}

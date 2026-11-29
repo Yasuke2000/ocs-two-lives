@@ -1,0 +1,122 @@
+# Treaties (SO-P1 + SO-I3: nations/treaties.js, +lines in nations.js and market/shop.js; nations.toml [treaty]). Two real
+# nations on the Wave 0 probe platform (x 0, y 150, z -3000): TtlBotPactA (A owner, B) and TtlBotPactC (C owner, D).
+# Offer, sign, break -> renown cost (break_renown 10) and oathbreaker (one band worse at every canon market: low_potion 21
+# at Neutral, with the 5% nation tariff of EP5, becomes 25 at Unfriendly); a secret treaty is absent from `nation info`; a tribute moves coins treasury to
+# treasury; the old ally/unally commands use the ledger.
+# Expect in the log: "[ttl] treaties: TtlBotPactA offers nap to TtlBotPactC", "... signed nap", "... broke nap #<n> with
+# TtlBotPactC (by hand)", "[ttl] news world_news: A treaty was signed: ...", no news line for the secret alliance.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotTreA
+ttlbot spawn TtlBotTreB
+ttlbot spawn TtlBotTreC
+ttlbot spawn TtlBotTreD
+@sleep 3
+# The Forest Mandate (GD-T6) starts monster_wave (potions x1.2) at a market whose Jura region is Overrun; earlier tests'
+# world_days may have pushed one there: reset the threats so the prices below are the plain ones.
+ttl mandate test TtlBotProbe reset
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotTreA drop
+ttl nation test TtlBotTreC drop
+ttl nation test TtlBotTreB leaveparty
+ttl nation test TtlBotTreD leaveparty
+ttl nation test TtlBotTreA leaveparty
+ttl nation test TtlBotTreC leaveparty
+ttl nation test TtlBotTreA life2
+ttl nation test TtlBotTreB life2
+ttl nation test TtlBotTreC life2
+ttl nation test TtlBotTreD life2
+clear TtlBotTreA
+clear TtlBotTreC
+execute in minecraft:overworld run tp TtlBotTreA 2 150 -2995
+execute in minecraft:overworld run tp TtlBotTreB 3 150 -2995
+execute in minecraft:overworld run tp TtlBotTreC -3 150 -2995
+execute in minecraft:overworld run tp TtlBotTreD -4 150 -2995
+effect give TtlBotTreA minecraft:resistance 900 4 true
+effect give TtlBotTreC minecraft:resistance 900 4 true
+ttl as TtlBotTreA ftbteams party create TtlBotTreParty1
+ttl as TtlBotTreA ftbteams party invite TtlBotTreB
+ttl as TtlBotTreB ftbteams party join TtlBotTreA
+ttl nation test TtlBotTreA boss1
+ttl econ give TtlBotTreA 5000
+ttl nation expect TtlBotTreA try_found_TtlBotPactA ok
+ttl as TtlBotTreC ftbteams party create TtlBotTreParty2
+ttl as TtlBotTreC ftbteams party invite TtlBotTreD
+ttl as TtlBotTreD ftbteams party join TtlBotTreC
+ttl nation test TtlBotTreC boss1
+ttl econ give TtlBotTreC 5000
+ttl nation expect TtlBotTreC try_found_TtlBotPactC ok
+ttl rep set TtlBotTreA blumund 0
+ttl nation treaty test renown TtlBotTreA 50
+ttl nation treaty test renown TtlBotTreC 0
+# A non-aggression pact: offered, signed (public: a #world-news line), in nation info.
+execute as TtlBotTreA run ttl nation treaty offer TtlBotPactC nap 30
+ttl nation treaty expect TtlBotPactA TtlBotPactC nap offered
+execute as TtlBotTreB run ttl nation treaty sign TtlBotPactA nap
+ttl nation treaty expect TtlBotPactA TtlBotPactC nap offered
+execute as TtlBotTreC run ttl nation treaty sign TtlBotPactA nap
+ttl nation treaty expect TtlBotPactA TtlBotPactC nap active
+ttl news expect world_news TtlBotPactA
+ttl nation treaty expect info TtlBotPactA has nap
+# Broken: the breaker's owner pays renown, the nation is an oathbreaker (dearer at canon markets), the victim has a cause.
+ttl shop test TtlBotTreA keeper blumund_general
+ttl shop expect TtlBotTreA price blumund_general:low_potion 21
+execute as TtlBotTreA run ttl nation treaty break TtlBotPactC nap
+ttl nation treaty expect TtlBotPactA TtlBotPactC nap none
+ttl rep expect TtlBotTreA renown bonus 40
+ttl nation treaty expect oathbreaker TtlBotPactA yes
+ttl nation treaty expect oathbreaker TtlBotPactC no
+ttl nation treaty expect casus TtlBotPactC TtlBotPactA yes
+ttl nation treaty expect casus TtlBotPactA TtlBotPactC no
+ttl shop expect TtlBotTreA price blumund_general:low_potion 25
+ttl nation treaty expect info TtlBotPactA has OATHBREAKER
+# A secret alliance: no news, absent from nation info, allied all the same (no war between them).
+execute as TtlBotTreC run ttl nation treaty offer TtlBotPactA alliance secret
+execute as TtlBotTreA run ttl nation treaty sign TtlBotPactC alliance
+ttl nation treaty expect TtlBotPactA TtlBotPactC alliance secret
+ttl nation treaty expect info TtlBotPactC lacks alliance
+ttl nation treaty expect info TtlBotPactA lacks alliance
+ttl nation expect TtlBotTreA ally_TtlBotPactC yes
+ttl nation expect TtlBotTreA try_war_TtlBotPactC allied
+# Breaking it brings it to light ("A secret pact comes to light").
+execute as TtlBotTreC run ttl nation treaty break TtlBotPactA alliance
+ttl nation treaty expect TtlBotPactA TtlBotPactC alliance none
+ttl news expect world_news comes to light
+ttl nation treaty expect oathbreaker TtlBotPactC yes
+# Tribute: weekly coins from the offering nation's treasury to the other's (a transfer).
+ttl econ give TtlBotTreA 300
+execute as TtlBotTreA run ttl nation deposit gold 3
+execute as TtlBotTreA run ttl nation treaty offer TtlBotPactC tribute 28 100
+execute as TtlBotTreC run ttl nation treaty sign TtlBotPactA tribute
+ttl nation treaty test tribute
+ttl nation expect TtlBotTreA treasury 200
+ttl nation expect TtlBotTreC treasury 100
+# A trade pact is not possible yet (nation markets, EP6).
+execute as TtlBotTreA run ttl nation treaty offer TtlBotPactC trade
+ttl nation treaty expect TtlBotPactA TtlBotPactC trade none
+# The old alliance commands go through the ledger.
+execute as TtlBotTreA run ttl nation ally TtlBotPactC
+ttl nation treaty expect TtlBotPactA TtlBotPactC alliance offered
+execute as TtlBotTreC run ttl nation ally TtlBotPactA
+ttl nation treaty expect TtlBotPactA TtlBotPactC alliance active
+ttl nation expect TtlBotTreC ally_TtlBotPactA yes
+execute as TtlBotTreA run ttl nation unally TtlBotPactC
+ttl nation expect TtlBotTreC ally_TtlBotPactA no
+# Clean up.
+ttl shop test TtlBotTreA nokeeper
+ttl nation treaty test renown TtlBotTreA 0
+ttl nation treaty test renown TtlBotTreC 0
+ttl nation test TtlBotTreA drop
+ttl nation test TtlBotTreC drop
+ttl nation test TtlBotTreB leaveparty
+ttl nation test TtlBotTreD leaveparty
+ttl nation test TtlBotTreA leaveparty
+ttl nation test TtlBotTreC leaveparty
+clear TtlBotTreA
+clear TtlBotTreC
+ttl probe cleanup
+ttlbot remove TtlBotTreA
+ttlbot remove TtlBotTreB
+ttlbot remove TtlBotTreC
+ttlbot remove TtlBotTreD
+ttlbot remove TtlBotProbe

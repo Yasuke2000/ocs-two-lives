@@ -1,0 +1,51 @@
+# Spirit domain with its gate (life/spirit_domain.js, builds spirit_gate + spirit_dwelling, dimension ttl:spirit_domain).
+# Needs the placer to have run (~1 min after start): `ttl spiritdomain where` must list both builds as placed. The gate is
+# an overworld build of life/builds.js: on an own world it is hand-built (an inert arch, F4) and never placed by the
+# script, so the test is skipped there (@placers); spirit_domain.rcon checks the Dwelling alone. Stays @placers with the
+# own-world spots (26/11): the arch is inert on purpose (receipt f4_spirit_gate.json: no portal blocks, no teleport, the
+# repo's spirit_gate.nbt deliberately not used), so a doorway there is an owner decision about the build, not a spot. Each
+# `expect` throws "ttl: expected ..." on a wrong answer, which `server.sh test-all` counts as a failure.
+# 1. A Life 1 bot is refused: it is put in the gate's doorway and the log says "[ttl] spirit domain: refused
+#    TtlBotSpiritL1 (life1)" (confine.js may bounce it to the Mortal Realm afterwards; either way it is not inside).
+# The sleeps after a walk outlast the gate's 4 second cooldown, so the next doorway answers.
+# 2. A Life 2 bot enters by `tp`, and by walking into the doorway, and returns through the arch.
+@placers
+ttl spiritdomain where
+ttlbot spawn TtlBotSpiritL1
+@sleep 2
+ttl spiritdomain walk TtlBotSpiritL1 gate
+@sleep 2
+ttl spiritdomain expect TtlBotSpiritL1 out
+ttlbot spawn TtlBotSpirit
+@sleep 2
+# A fresh bot is in Life 1: the reset makes a leftover bot fresh too, the kill sends it to the Corridor.
+ttl reset TtlBotSpirit
+@sleep 3
+kill TtlBotSpirit
+@sleep 2
+execute as TtlBotSpirit run ttl wish knowledge
+execute as TtlBotSpirit run ttl choose slime
+@sleep 3
+ttl karma TtlBotSpirit expect phase life2
+# The gate stands in the dangerous Jura forest (owner decision: deadly for a fresh soul; a Direwolf killed the bot there
+# on 18/11/2026), and this test is about the gates, not survival: creative keeps the bot alive (removed below).
+gamemode creative TtlBotSpirit
+ttl spiritdomain expect TtlBotSpirit out
+ttl spiritdomain tp TtlBotSpirit
+@sleep 2
+ttl spiritdomain expect TtlBotSpirit in
+# back through the return arch (the real trigger), then in again by the gate's doorway
+ttl spiritdomain walk TtlBotSpirit back
+@sleep 5
+ttl spiritdomain expect TtlBotSpirit out
+ttl spiritdomain walk TtlBotSpirit gate
+@sleep 5
+ttl spiritdomain expect TtlBotSpirit in
+ttl spiritdomain walk TtlBotSpirit back
+@sleep 5
+ttl spiritdomain expect TtlBotSpirit out
+gamemode survival TtlBotSpirit
+ttl reset TtlBotSpiritL1
+ttl reset TtlBotSpirit
+ttlbot remove TtlBotSpiritL1
+ttlbot remove TtlBotSpirit

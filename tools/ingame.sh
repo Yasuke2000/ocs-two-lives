@@ -103,8 +103,12 @@ ingame_test_all() {
       want=passed; [[ $name == *_fail ]] && want=failed
       [ "$result" = "$want" ] || verdict="expected $want, got ${result:-nothing}"
     fi
-    # `@import` tests (lerfing*.rcon) skip themselves on a world that is not Lerfing's import: not a failure.
-    if [ "$verdict" = ok ] && grep -q '^skipped: ' <<<"$out"; then verdict="skipped (not Lerfing's import)"; fi
+    # `@import` tests (lerfing*.rcon) skip themselves on a world that is not Lerfing's import, `@placers` tests on an own
+    # world (tools/test_lib.sh): not a failure.
+    if [ "$verdict" = ok ] && grep -q '^skipped: ' <<<"$out"; then
+      if grep -q '^skipped: own world' <<<"$out"; then verdict="skipped (own world: placers off)"
+      else verdict="skipped (not Lerfing's import)"; fi
+    fi
     case "$verdict" in
       ok) passed=$((passed + 1)) ;;
       skipped*) skipped=$((skipped + 1)) ;;

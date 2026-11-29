@@ -1,0 +1,73 @@
+{
+ "id": "lizardmen_caverns",
+ "title": "Lizardmen caverns (independent, pre-alliance)",
+ "status": "BUILT",
+ "anchor": [
+  1300,
+  71,
+  507
+ ],
+ "boxes": [
+  {
+   "from": [
+    1277,
+    69,
+    457
+   ],
+   "to": [
+    1331,
+    98,
+    531
+   ]
+  },
+  {
+   "from": [
+    1292,
+    70,
+    532
+   ],
+   "to": [
+    1308,
+    76,
+    534
+   ]
+  },
+  {
+   "from": [
+    1332,
+    93,
+    468
+   ],
+   "to": [
+    1340,
+    107,
+    472
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-010330-596",
+  "j20261124-010333-597",
+  "j20261124-010336-598",
+  "j20261124-010412-599 (door fix)"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no11",
+   "what": "ep11: the lizardmen's cave home (chief's hall)"
+  },
+  {
+   "url": "C:/ttl/tensura-structures/data/tensura/structure/lizardman_village/underground/",
+   "what": "Tensura mod structures (C:/ttl/tensura-structures, referenced by path; jigsaws replaced)"
+  }
+ ],
+ "literal": "Many caves in the Siss area; the chief rules from a cave hall (no late names).",
+ "interpretation": "Natural sinkhole (1298,70,463) leads into our dripstone/calcite/packed-mud gallery (y71) with 6 mod rooms opening onto it: throne room under the anchor, mess hall, living room, thatch room, smithy, hay room; pool, glow lichen, hanging lanterns; climbable vines in the sinkhole; 32-step stair tunnel to the surface at (1340,103,470).",
+ "checks": {
+  "walkable": "flood-fill from the surface mouth reaches every room and the throne room (walk.py)",
+  "exit": "stair tunnel + sinkhole",
+  "roads": "trail link mouth -> siss_cavern_and_orc_trail (1295,508)"
+ },
+ "ref_images": [],
+ "after_render": "refs/lizardmen_caverns_after_slice.png"
+}

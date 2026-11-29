@@ -1,0 +1,58 @@
+# The Walpurgis council, restart pair part B (after council_a.rcon and a restart): the session, its two seats, the open
+# motion with both votes and its timer survived; finishing the timer applies the trade sanction. Then it cleans up everything
+# part A left. Also passes with a /reload instead of the restart.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotCouA
+ttlbot spawn TtlBotCouB
+ttlbot spawn TtlBotCouC
+ttlbot spawn TtlBotCouA2
+ttlbot spawn TtlBotCouB2
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotCouA life2
+ttl nation test TtlBotCouB life2
+ttl nation test TtlBotCouC life2
+ttl council expect session open
+ttl council expect seats 2
+ttl council expect seat TtlBotCouA yes
+ttl council expect motion 1 state open
+ttl council expect motion 1 votes 2
+ttl day expect timer council.1 yes
+ttl council expect TtlBotCouB tryvote 1 no voted
+ttl day timer finish council.1
+ttl council expect motion 1 state passed
+ttl council expect effect TtlBotCouNatC tariff 1.5
+ttl news expect world_news The Walpurgis council passes motion #1
+# Clean up.
+ttl council test reset
+ttl council test seats all
+ttl council expect law walpurgis_truce no
+ttl rep set TtlBotCouA dwargon 0
+ttl rep set TtlBotCouA blumund 0
+ttl rep set TtlBotCouA lizardmen 0
+ttl rep set TtlBotCouB dwargon 0
+ttl rep set TtlBotCouB blumund 0
+ttl rep set TtlBotCouB lizardmen 0
+ttl away test TtlBotCouA reset
+ttl away test TtlBotCouB reset
+ttl away test TtlBotCouC reset
+ttl nation test TtlBotCouA drop
+ttl nation test TtlBotCouB drop
+ttl nation test TtlBotCouC drop
+ttl nation test TtlBotCouA leaveparty
+ttl nation test TtlBotCouB leaveparty
+ttl nation test TtlBotCouC leaveparty
+ttl nation test TtlBotCouA2 leaveparty
+ttl nation test TtlBotCouB2 leaveparty
+ttl nation test TtlBotProbe leaveparty
+clear TtlBotCouA
+clear TtlBotCouB
+clear TtlBotCouC
+ttl probe cleanup
+ttlbot remove TtlBotCouA
+ttlbot remove TtlBotCouB
+ttlbot remove TtlBotCouC
+ttlbot remove TtlBotCouA2
+ttlbot remove TtlBotCouB2
+ttlbot remove TtlBotProbe

@@ -1,0 +1,115 @@
+{
+  PresetMetadata:{
+    access:"PUBLIC",
+    author:"OCS Two Lives",
+    category:"Enemy",
+    created:1790000000000L,
+    description:"enemy: Temple Knight (design/data/enemies.toml), look holy_knight #2",
+    entityTypeId:"easy_npc:humanoid",
+    modified:1790000000000L,
+    name:"Temple Knight",
+    variantType:"STEVE",
+    version:"1.0.0"
+  },
+  data:{
+    ActionData:{
+      ActionEventSet:{
+        ON_HURT:[
+          {
+            ConditionDataSet:{
+              ConditionDataSet:[
+                {
+                  Type:"CHANCE",
+                  Value:20
+                }
+              ]
+            },
+            Msg:{
+              T:4b,
+              Texts:[
+                "In the name of Luminus: stand aside.",
+                "Monsters have no nation.",
+                "The Church has examined you and found you wanting."
+              ]
+            },
+            Type:"MESSAGE"
+          }
+        ],
+        ON_INTERACTION:[
+          {
+            Msg:{
+              T:4b,
+              Texts:[
+                "In the name of Luminus: stand aside.",
+                "Monsters have no nation.",
+                "The Church has examined you and found you wanting."
+              ]
+            },
+            Type:"MESSAGE"
+          }
+        ]
+      }
+    },
+    ArmorDropChances:[0.0f,0.0f,0.0f,0.0f],
+    CustomName:'{"color":"#C0392B","text":"Temple Knight"}',
+    CustomNameVisible:1b,
+    DeathLootTable:"ttl:entities/enemy_temple_knight",
+    EasyNPCVersion:3,
+    EntityAttribute:{
+      IsAttackableByMonsters:1b,
+      IsAttackableByPlayers:1b,
+      IsInvulnerable:0b
+    },
+    HandDropChances:[0.0f,0.0f],
+    HandItems:[
+      {
+        id:"minecraft:iron_sword",
+        count:1
+      },
+      {
+        id:"minecraft:shield",
+        count:1
+      }
+    ],
+    Invulnerable:0b,
+    ObjectiveData:{
+      ObjectiveDataSet:[
+        {
+          Type:"FLOAT"
+        },
+        {
+          SpeedModifier:1.0d,
+          Type:"MELEE_ATTACK"
+        },
+        {
+          Type:"HURT_BY_TARGET"
+        },
+        {
+          Type:"ATTACK_PLAYER"
+        },
+        {
+          SpeedModifier:0.6d,
+          Type:"MOVE_BACK_TO_HOME"
+        },
+        {
+          SpeedModifier:0.5d,
+          Type:"RANDOM_STROLL_AROUND_HOME"
+        },
+        {
+          Type:"LOOK_AT_PLAYER"
+        },
+        {
+          Type:"LOOK_RANDOM_AROUND"
+        }
+      ]
+    },
+    PersistenceRequired:1b,
+    PresetUUID:[I;1280756363,-1499115198,-1320214035,1054000385],
+    SkinData:{
+      Texture:"ttl:textures/entity/npc/look_holy_knight_2.png",
+      Type:"RESOURCE_LOCATION"
+    },
+    VariantType:"STEVE",
+    id:"easy_npc:humanoid"
+  }
+}

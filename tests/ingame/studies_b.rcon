@@ -1,0 +1,36 @@
+# Studies, restart pair part B (CL5): run after studies_a.rcon and a server restart (or a /reload). The study Dwarven
+# stonework is still under way (its TtlDay timer and the ttl.studies record survived), the treasury still 2,200, the firewood
+# petition still on the board; the op hook finishes the study through its timer: done, the house_dwarven template opens.
+# Then everything is cleaned up.
+# Expect in the log: "[ttl] studies: TtlBotStudiesR finished masonry (ops)" (the timer's handler, why = ops).
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotStdR
+@sleep 3
+ttl nation test TtlBotStdR life2
+execute in minecraft:overworld run tp TtlBotStdR 6 150 -2994
+@sleep 1
+ttl settle study expect TtlBotStdR open 1
+ttl settle study expect TtlBotStdR done masonry no
+ttl settle study expect TtlBotStdR template house_dwarven study
+ttl nation expect TtlBotStdR treasury 2200
+ttl settle petition expect TtlBotStdR open 1
+ttl settle study finish TtlBotStdR masonry
+ttl settle study expect TtlBotStdR open 0
+ttl settle study expect TtlBotStdR done masonry yes
+ttl settle study expect TtlBotStdR template house_dwarven ok
+execute as TtlBotStdR run ttl settle study
+execute in minecraft:overworld run fill 2 150 -3006 9 151 -3006 minecraft:air
+kill @e[type=minecraft:item,x=-11,y=148,z=-3011,dx=22,dy=8,dz=22]
+ttl settle petition test TtlBotStdR clear
+ttl settle study test TtlBotStdR wipe
+ttl settle test TtlBotStdR wipe
+execute as TtlBotStdR at TtlBotStdR run ftbchunks unclaim
+ttl nation test TtlBotStdR drop
+ttl nation test TtlBotProbe leaveparty
+ttl nation test TtlBotStdR leaveparty
+ttl away test TtlBotStdR reset
+ttl away test TtlBotProbe reset
+clear TtlBotStdR
+ttl probe cleanup
+ttlbot remove TtlBotStdR
+ttlbot remove TtlBotProbe

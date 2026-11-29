@@ -271,7 +271,7 @@ ServerEvents.commandRegistry(event => {
 
   var info = ctx => {
     var p = target(ctx)
-    say(ctx, `artifice ${p.username}: ${p.persistentData.getString(TtlArtifice.KEY) || '{}'}`)
+    say(ctx, `artifice ${p.username}: ${TtlStore.getRaw(p.persistentData, TtlArtifice.KEY) || '{}'}`)
     TtlArtificeCmd.status(server(ctx), p).forEach(l => say(ctx, l))
     return 1
   }

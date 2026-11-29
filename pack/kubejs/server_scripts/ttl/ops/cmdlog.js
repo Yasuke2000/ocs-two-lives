@@ -4,7 +4,7 @@ const TtlCmdLog = {
   key: 'ttl.ops.cmdlog',
 
   entries(server) {
-    var raw = String(server.persistentData.getString(this.key))
+    var raw = TtlStore.getRaw(server.persistentData, this.key)
     return raw ? JSON.parse(raw) : []
   },
 
@@ -31,7 +31,7 @@ const TtlCmdLog = {
     var server = event.server
     var rows = this.entries(server)
     rows.push({at: Date.now(), actor: actor, path: path})
-    server.persistentData.putString(this.key, JSON.stringify(rows.slice(-cfg.capacity)))
+    TtlStore.putJSON(server.persistentData, this.key, rows.slice(-cfg.capacity))
     // The runner issues "mute on" before the mute has taken effect in this pre-execution hook.
     if (path === 'ttl discord mute' || path.startsWith('ttl discord mute ')) return
     if (TtlDiscord.isBot(actor) || TtlDiscord.muted(server)) return

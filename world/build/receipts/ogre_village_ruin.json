@@ -1,0 +1,53 @@
+{
+ "id": "ogre_village_ruin",
+ "title": "Burned Ogre village (ruin)",
+ "status": "BUILT",
+ "anchor": [
+  500,
+  105,
+  300
+ ],
+ "boxes": [
+  {
+   "from": [
+    461,
+    103,
+    261
+   ],
+   "to": [
+    539,
+    117,
+    339
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-005141-491",
+  "j20261124-005213-504",
+  "j20261124-005243-508",
+  "j20261124-005317-510 (rooting fix of worldgen trees)"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no10",
+   "what": "ep10 still: the ogre village burning during the orc attack (refs/ogre_village_ruin/ep10_img2.jpg)"
+  },
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no9",
+   "what": "ep9: the six ogre survivors meet Rimuru after their village was destroyed"
+  }
+ ],
+ "literal": "The ogres' village was burned by the orc army; six survivors fled (before the naming).",
+ "interpretation": "Our interpretation of a burned mountain-forest village: canopy burned away in a ~34-block clearing, charred snags (stripped dark oak, basalt) mostly at the rim, ash ground (coarse dirt, gravel, soul soil, gray carpet drifts), 7 burned house plinths with charred posts, wall stubs, fallen beams and collapsed tile heaps, a larger chief's hall, broken palisade with a fallen west gate, toppled stone lanterns, a well, three smouldering campfires. No bodies, no orc trophies, no NPCs.",
+ "checks": {
+  "walkable": "west gate gap + dirt path from the ogre_foothill trail side to the hall; open ground all round",
+  "no_floating": "logs removed per whole column; worldgen trees around the site floated 1 block above plated ground - 600 gap cells rooted",
+  "roads": "existing dirt_path kept",
+  "hazard": "natural surface lava pool ~ (470,104,298) 30 blocks west in the forest; fire tick is on - not touched, flagged"
+ },
+ "ref_images": [
+  "refs/ogre_village_ruin/ep10_img2.jpg"
+ ],
+ "after_render": "refs/ogre_village_ruin/after_iso.png",
+ "programs": "programs/ogre_village_ruin/ogre_gen.py"
+}

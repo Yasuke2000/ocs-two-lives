@@ -1,0 +1,40 @@
+{
+ "id": "ameld_source",
+ "title": "Ameld spring (our interpretation)",
+ "status": "BUILT",
+ "anchor": [
+  200,
+  82,
+  -1240
+ ],
+ "boxes": [
+  {
+   "from": [
+    197,
+    76,
+    -1244
+   ],
+   "to": [
+    204,
+    83,
+    -1237
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-010628-615"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no10",
+   "what": "timeframe: just after the Kijin naming"
+  }
+ ],
+ "literal": "Map anchor only.",
+ "interpretation": "Rock-fringed spring pool with gravel bed, cairn and sign.",
+ "checks": {
+  "walkable": "trail link to tempest_dwargon road (200,-1119), 155 blocks"
+ },
+ "ref_images": [],
+ "after_render": "refs/ameld_source_after_top.png"
+}

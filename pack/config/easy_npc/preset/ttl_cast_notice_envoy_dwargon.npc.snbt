@@ -1,0 +1,88 @@
+{
+  PresetMetadata:{
+    access:"PUBLIC",
+    author:"OCS Two Lives",
+    category:"Story",
+    created:1790000000000L,
+    description:"An envoy of the Armed Nation of Dwargon: an observer or King Gazel's offer of a pact (the World's Notice).",
+    entityTypeId:"easy_npc:humanoid",
+    modified:1790000000000L,
+    name:"Dwarven Envoy",
+    variantType:"KNIGHT_01",
+    version:"1.0.0"
+  },
+  data:{
+    ActionData:{
+      ActionEventSet:{
+        ON_INTERACTION:[
+          {
+            Type:"OPEN_DEFAULT_DIALOG"
+          }
+        ]
+      }
+    },
+    CustomName:'{"color":"#C0603A","text":"Dwarven Envoy"}',
+    CustomNameVisible:1b,
+    DialogData:{
+      DialogDataSet:[
+        {
+          Buttons:[
+            {
+              Actions:[
+                {
+                  Cmd:"/ttl story talk notice_envoy_dwargon",
+                  ExecAsUser:1b,
+                  PermLevel:0,
+                  Type:"COMMAND"
+                },
+                {
+                  Type:"CLOSE_DIALOG"
+                }
+              ],
+              Label:"button_talk",
+              Name:"Talk"
+            },
+            {
+              Actions:[
+                {
+                  Type:"CLOSE_DIALOG"
+                }
+              ],
+              Label:"button_leave",
+              Name:"Goodbye"
+            }
+          ],
+          Label:"default",
+          Name:"Dwarven Envoy",
+          Priority:5,
+          Texts:[
+            {
+              Text:"A dwarf in good mail looks over your walls with a builder's eye. King Gazel likes to know his neighbours."
+            }
+          ]
+        }
+      ],
+      Type:"STANDARD"
+    },
+    EasyNPCVersion:3,
+    Invulnerable:1b,
+    ObjectiveData:{
+      ObjectiveDataSet:[
+        {
+          Type:"LOOK_AT_PLAYER"
+        },
+        {
+          Type:"LOOK_AT_RESET"
+        }
+      ]
+    },
+    PersistenceRequired:1b,
+    PresetUUID:[I;-331580312,1353472638,-1417097128,1780303607],
+    VariantType:"KNIGHT_01",
+    SkinData:{
+      Texture:"ttl:textures/entity/npc/look_dwarf_warrior_1.png",
+      Type:"RESOURCE_LOCATION"
+    },
+    id:"easy_npc:humanoid"
+  }
+}

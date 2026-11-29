@@ -1,0 +1,58 @@
+{
+ "id": "nostraille",
+ "title": "Nostraille - original wool hall only",
+ "status": "BUILT",
+ "anchor_xyz": [
+  -2550,
+  76,
+  330
+ ],
+ "boxes_placed": [
+  {
+   "what": "settlement program (terrain-aware, houses skip road corridors)",
+   "from": [
+    -2596,
+    63,
+    284
+   ],
+   "to": [
+    -2504,
+    120,
+    376
+   ]
+  },
+  {
+   "what": "trail to the western belt road",
+   "job": "j20261124-004821-454"
+  }
+ ],
+ "job_ids": [
+  "j20261124-004807-445",
+  "j20261124-004821-454"
+ ],
+ "programs": [
+  "world/build/programs/belt/gen_belt.py",
+  "world/build/programs/nostraille/nostraille.json",
+  "world/build/programs/nostraille/road_link.json"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no81",
+   "what": "Ep. 76: Council of the West geography/context only"
+  },
+  {
+   "url": "C:/ttl/r2-handover/06-lore-en-bronnen/sites.tsv",
+   "what": "Handover site row: action/scope for this anchor"
+  }
+ ],
+ "literal": "Later Council context only; no documentary architecture.",
+ "interpretation": "Wool market hall (looms, wool bales), sheep pen, three houses; a project proposal, not canon industry.",
+ "checks": {
+  "walkable_in_out": "belt road -> hall door: link 6 steps",
+  "no_floating": "every house founded to the lowest terrain column of its plot",
+  "roads_water_kept": "western belt road kept; houses placed only off its corridor",
+  "lerfing_or_paulzero": "none"
+ },
+ "ref_images": [],
+ "after_render": "world/build/refs/nostraille/after_heightmap.png"
+}

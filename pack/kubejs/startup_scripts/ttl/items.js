@@ -32,6 +32,26 @@ StartupEvents.registry('item', event => {
     console.warn(`[ttl] items: skill_core rarity skipped: ${e}`)
   }
 
+  // ttl:command_baton (GD-B2, world/build/GRAND_DESIGN.md §3.4): orders for named subordinates. What it does lives in
+  // server_scripts/ttl/subs/orders.js (right-click an entity = attack that, a block = guard here, sneak = the War Table),
+  // the recipe too (a stick and a low-quality magic crystal). Texture: tools/gen_item_textures.py (PATH_ITEMS).
+  var baton = event.create('ttl:command_baton')
+    .displayName('Command Baton')
+    .maxStackSize(1)
+    .texture('ttl:item/command_baton')
+  try {
+    baton.rarity('uncommon')
+  } catch (e) {
+    console.warn(`[ttl] items: command_baton rarity skipped: ${e}`)
+  }
+
+  // ttl:trade_crate (EP3/EP4, world/build/ECONOMY_POLITICS_DESIGN.md §8.1): the sealed crate of a haul contract. Caravans and
+  // haul contracts (EP4, market/caravan.js) hand it out and take it in; until then it is a plain item.
+  var crate = event.create('ttl:trade_crate')
+    .displayName('Trade Crate')
+    .maxStackSize(1)
+    .texture('ttl:item/trade_crate')
+
   // Player paths (design/architecture/paths-necro-artificer.md §7, WP-N0). Plain items: what they do lives in the server
   // scripts of each path (necro/, artifice/, events/choices.js). Every one of them is in the item tag ttl:paths
   // (data/ttl/tags/item/paths.json), which mortal_banned.toml bans in Life 1. The blocks are in blocks.js. Textures are

@@ -110,7 +110,7 @@ const TtlArtifice = {
   // ---- the record ------------------------------------------------------------------------------------------------
 
   read(player) {
-    var raw = String(player.persistentData.getString(this.KEY))
+    var raw = TtlStore.getRaw(player.persistentData, this.KEY)
     var s = {}
     try {
       s = raw ? JSON.parse(raw) : {}
@@ -137,7 +137,7 @@ const TtlArtifice = {
   },
 
   write(player, s) {
-    player.persistentData.putString(this.KEY, JSON.stringify(s))
+    TtlStore.putJSON(player.persistentData, this.KEY, s)
   },
 
   record(player) {
@@ -525,7 +525,7 @@ const TtlArtifice = {
       var firsts = this.firsts(server)
       if (!firsts[metal]) {
         firsts[metal] = { name: String(player.username), at: Date.now() }
-        server.persistentData.putString(this.FIRSTS, JSON.stringify(firsts))
+        TtlStore.putJSON(server.persistentData, this.FIRSTS, firsts)
         serverFirst = true
         this.addPoints(server, player, 'metal', Number(pts.metal_first_server || 0), `server first ${metal}`)
         this.chronicle(server, 'first_craft', player, { metal: metal, first: `craft.${metal}` })
@@ -541,7 +541,7 @@ const TtlArtifice = {
 
   firsts(server) {
     try {
-      return JSON.parse(String(server.persistentData.getString(this.FIRSTS)) || '{}')
+      return JSON.parse(TtlStore.getRaw(server.persistentData, this.FIRSTS) || '{}')
     } catch (e) {
       return {}
     }
@@ -591,7 +591,7 @@ const TtlArtifice = {
 
   benches(server) {
     try {
-      return JSON.parse(String(server.persistentData.getString(this.BENCHES)) || '{}')
+      return JSON.parse(TtlStore.getRaw(server.persistentData, this.BENCHES) || '{}')
     } catch (e) {
       return {}
     }
@@ -606,7 +606,7 @@ const TtlArtifice = {
     var key = this.benchKey(dim, x, y, z)
     if (placed) all[key] = { by: player ? TtlLife.uuid(player) : '', name: player ? String(player.username) : '', at: Date.now() }
     else delete all[key]
-    server.persistentData.putString(this.BENCHES, JSON.stringify(all))
+    TtlStore.putJSON(server.persistentData, this.BENCHES, all)
   },
 
   // ---- the curse on hit ----------------------------------------------------------------------------------------------

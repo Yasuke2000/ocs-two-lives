@@ -39,7 +39,7 @@ const TtlCompanion = {
   },
 
   read(player) {
-    var raw = String(player.persistentData.getString(this.KEY) || '')
+    var raw = TtlStore.getRaw(player.persistentData, this.KEY)
     try {
       return raw ? JSON.parse(raw) : null
     } catch (e) {
@@ -48,7 +48,7 @@ const TtlCompanion = {
   },
 
   write(player, rec) {
-    if (rec) player.persistentData.putString(this.KEY, JSON.stringify(rec))
+    if (rec) TtlStore.putJSON(player.persistentData, this.KEY, rec)
     else player.persistentData.remove(this.KEY)
   },
 

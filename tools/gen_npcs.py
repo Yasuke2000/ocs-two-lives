@@ -261,6 +261,50 @@ def build_talk(kind: dict) -> str:
     return snbt({"PresetMetadata": meta, "data": data}) + "\n"
 
 
+def build_shop(kind: dict, story: dict) -> str:
+    """A shopkeeper preset (EP1): the greeting of story.toml [shop.greeting] with "Browse wares" (`/ttl shop open <shop>`, the
+    chest screen of market/shop.js) and Leave. A right-click without sneaking opens the shop directly (story/cast.js)."""
+    d = kind.get("dialog", {})
+    greeting = story["shop"]["greeting"][kind["shop"]]
+    default = {
+        "Buttons": [
+            button("button_browse", d.get("browse", "Browse wares"), command(f"/ttl shop open {kind['shop']}"), CLOSE),
+            button("button_leave", d.get("leave", "Goodbye"), CLOSE),
+        ],
+        "Label": "default",
+        "Name": d.get("title", kind["name"]),
+        "Priority": 5,
+        "Texts": [{"Text": greeting.replace("\n", "\\n")}],
+    }
+    custom_name = '{"color":"%s","text":"%s"}' % (kind["name_color"], kind["name"])
+    data = {
+        "ActionData": {"ActionEventSet": {"ON_INTERACTION": [{"Type": "OPEN_DEFAULT_DIALOG"}]}},
+        "CustomName": Raw("'" + custom_name + "'"),
+        "CustomNameVisible": True,
+        "DialogData": {"DialogDataSet": [default], "Type": "STANDARD"},
+        "EasyNPCVersion": 3,
+        "Invulnerable": True,
+        "ObjectiveData": {"ObjectiveDataSet": [{"Type": "LOOK_AT_PLAYER"}, {"Type": "LOOK_AT_RESET"}]},
+        "PersistenceRequired": True,
+        "PresetUUID": preset_uuid(kind["id"]),
+        **look(kind),
+        "id": entity_id(kind),
+    }
+    meta = {
+        "access": "PUBLIC",
+        "author": "OCS Two Lives",
+        "category": "Shops",
+        "created": Raw("1790000000000L"),
+        "description": kind["description"],
+        "entityTypeId": entity_id(kind),
+        "modified": Raw("1790000000000L"),
+        "name": kind["name"],
+        "variantType": variant_of(kind),
+        "version": "1.0.0",
+    }
+    return snbt({"PresetMetadata": meta, "data": data}) + "\n"
+
+
 SIDE_PREFIXES = {"adventurer": "ttl_adv_", "companion": "ttl_comp_", "client": "ttl_client_"}
 
 
@@ -529,8 +573,13 @@ def check_npcs(npcs: dict, eco: dict, story: dict) -> None:
                 raise SystemExit(f"{w}: talk = {k['talk']!r} is not an [[npc]] of story.toml ({', '.join(sorted(talk_ids))})")
             if "giver" in k:
                 raise SystemExit(f"{w}: a story kind (talk) has no giver")
+        elif "shop" in k:
+            if "giver" in k or not re.fullmatch(r"[a-z0-9_]+", str(k["shop"])):
+                raise SystemExit(f"{w}: a shop kind has shop = \"<shops.toml shop id>\" and no giver")
+            if k["shop"] not in story.get("shop", {}).get("greeting", {}):
+                raise SystemExit(f"{w}: story.toml [shop.greeting] needs a line for {k['shop']!r}")
         elif k.get("giver") not in ("desk", "fuze"):
-            raise SystemExit(f"{w}: giver is desk or fuze (or give the kind a talk id)")
+            raise SystemExit(f"{w}: giver is desk or fuze (or give the kind a talk id or a shop id)")
         if "statue" in k:
             if "talk" not in k or not re.fullmatch(r"[a-z0-9_]+:[a-z0-9_/]+", k["statue"]):
                 raise SystemExit(f'{w}: statue = "<namespace:entity>" needs a talk id')
@@ -556,7 +605,7 @@ def check_npcs(npcs: dict, eco: dict, story: dict) -> None:
             path = ASSETS / "ttl" / texture.split(":", 1)[1]
             if png_size(path) not in ((64, 64), (128, 128)):
                 raise SystemExit(f"{path.relative_to(ROOT)} must be a 64x64 Minecraft skin, is {png_size(path)}")
-        if "talk" not in k:
+        if "talk" not in k and "shop" not in k:
             for key in guild_keys:
                 if not k.get("dialog", {}).get(key):
                     raise SystemExit(f"{w}: dialog.{key} missing")
@@ -692,6 +741,8 @@ def render() -> dict:
             continue
         if "talk" in k:
             out[TARGET / f"{npcs['settings']['cast_prefix']}{k['id']}.npc.snbt"] = build_talk(k)
+        elif "shop" in k:
+            out[TARGET / f"{npcs['settings']['preset_prefix']}{k['id']}.npc.snbt"] = build_shop(k, story)
         else:
             out[TARGET / f"{npcs['settings']['preset_prefix']}{k['id']}.npc.snbt"] = build(k, eco["guild"])
     out.update(render_side())

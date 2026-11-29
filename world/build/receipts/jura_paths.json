@@ -1,0 +1,70 @@
+{
+ "id": "jura_paths",
+ "title": "Connector trails (router.py: A*, max 1-block steps, stair on 2-steps, trees felled on the line)",
+ "status": "BUILT",
+ "job_ids": {
+  "ameld_source_link": [
+   "j20261124-011349-642",
+   "j20261124-011352-643",
+   "j20261124-011355-644",
+   "j20261124-011358-645"
+  ],
+  "border_post_link": [
+   "j20261124-011909-671"
+  ],
+  "caverns_link": [
+   "j20261124-011301-635"
+  ],
+  "farmstead_link": [
+   "j20261124-011913-672"
+  ],
+  "goblin_hamlet_link": [
+   "j20261124-011902-669"
+  ],
+  "goblin_tempest_1": [
+   "j20261124-011442-648",
+   "j20261124-011445-649"
+  ],
+  "goblin_tempest_2": [
+   "j20261124-011453-650",
+   "j20261124-011456-651"
+  ],
+  "goblin_tempest_3": [
+   "j20261124-011504-652",
+   "j20261124-011507-653"
+  ],
+  "goblin_tempest_4": [
+   "j20261124-011514-654",
+   "j20261124-011517-655"
+  ],
+  "goblin_tempest_5": [
+   "j20261124-011522-656"
+  ],
+  "hunters_camp_link": [
+   "j20261124-011905-670"
+  ],
+  "ogre_link": [
+   "j20261124-011256-634"
+  ],
+  "old_well_link": [
+   "j20261124-011333-640",
+   "j20261124-011336-641"
+  ],
+  "rookie_link": [
+   "j20261124-011319-637",
+   "j20261124-011322-638",
+   "j20261124-011325-639"
+  ],
+  "sealed_cave_link": [
+   "j20261124-011422-646",
+   "j20261124-011425-647"
+  ],
+  "treyni_link": [
+   "j20261124-011305-636"
+  ]
+ },
+ "interpretation": "dirt path/coarse dirt in Jura, gravel near Blumund; 1-2 wide; terrain-following",
+ "checks": {
+  "worldgen_road_audit": "tempest_dwargon, dwargon_dwarf_village, tempest_blumund, treyni_marsh, siss_cavern_and_orc, ogre_foothill, southern_royal, tempest footpaths: 0 gaps/blocks; canaat_high_pass snow-covered near the peak"
+ }
+}

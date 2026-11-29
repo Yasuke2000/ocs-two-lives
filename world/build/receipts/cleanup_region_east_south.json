@@ -1,0 +1,33 @@
+{
+ "id": "cleanup_region_east_south",
+ "title": "Cleanup: floating tree parts left by road/site clears",
+ "status": "EXTRA",
+ "anchor_xyz": null,
+ "boxes_placed": [],
+ "job_ids": [
+  "j20261124-005141-492",
+  "j20261124-005226-506",
+  "j20261124-005227-507",
+  "j20261124-005249-509",
+  "j20261124-005335-511",
+  "j20261124-005336-512",
+  "j20261124-005412-513",
+  "j20261124-005412-514"
+ ],
+ "sources": [],
+ "literal": "",
+ "interpretation": "Connected log/leaf groups with no log standing on solid ground, near my edits only: clayman roads 182, laura 645, filtwood 176, elmine 59, jistav watch-post 114, hamlets 71, fort 23, FDC 1 blocks set to air.",
+ "checks": {},
+ "ref_images": [],
+ "after_render": null,
+ "programs": [
+  "world/build/programs/extras/cleanup_clayman.json",
+  "world/build/programs/extras/cleanup_laura.json",
+  "world/build/programs/extras/cleanup_filtwood.json",
+  "world/build/programs/extras/cleanup_elmine.json",
+  "world/build/programs/extras/cleanup_jistavwatch.json",
+  "world/build/programs/extras/cleanup_hamlets.json",
+  "world/build/programs/extras/cleanup_fort.json",
+  "world/build/programs/extras/cleanup_fdc.json"
+ ]
+}

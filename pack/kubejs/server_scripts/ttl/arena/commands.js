@@ -102,7 +102,7 @@ ServerEvents.commandRegistry(event => {
       ;[`ttl.arena.test.${id}`, `ttl.arena.cd.${id}`].forEach(k => s.persistentData.remove(k))
       var last = TtlArenas.last(s)
       delete last[id]
-      s.persistentData.putString(TtlArenas.LAST, JSON.stringify(last))
+      TtlStore.putJSON(s.persistentData, TtlArenas.LAST, last)
     })
     if (all) s.persistentData.remove('ttl.arena.testmode')
     TtlArenas.save(s)

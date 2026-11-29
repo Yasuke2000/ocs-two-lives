@@ -249,7 +249,7 @@ const TtlEcon = {
   },
 
   load(server) {
-    var raw = String(server.persistentData.getString(this.KEY) || '')
+    var raw = TtlStore.getRaw(server.persistentData, this.KEY)
     var data = raw ? JSON.parse(raw) : { week: this.weekKey(), faucet: 0, sink: 0, by: {}, hist: [] }
     var week = this.weekKey()
     if (data.week !== week) {
@@ -265,7 +265,7 @@ const TtlEcon = {
   },
 
   save(server, data) {
-    server.persistentData.putString(this.KEY, JSON.stringify(data))
+    TtlStore.putJSON(server.persistentData, this.KEY, data)
   },
 
   note(server, kind, n, why) {
@@ -290,6 +290,7 @@ const TtlEcon = {
     this.save(server, data)
     var by = Object.keys(data.by).sort().map(k => `${k}=${data.by[k]}`).join(' ') || 'nothing yet'
     var out = [`week ${data.week}: ${this.line(data)}`, `by reason: ${by}`]
+    if (typeof TtlMarket !== 'undefined') try { out.push(TtlMarket.econLine(server)) } catch (e) { console.error(`[ttl] econ: markets line failed: ${e}`) } // EP2
     data.hist.slice().reverse().forEach(h => out.push(`week ${h.week}: faucet ${h.faucet}, sink ${h.sink}`))
     return out
   }

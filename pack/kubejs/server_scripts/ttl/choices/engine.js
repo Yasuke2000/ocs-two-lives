@@ -153,7 +153,7 @@ const TtlChoices = {
 
   readJson(server, key, empty) {
     try {
-      var raw = String(server.persistentData.getString(key))
+      var raw = TtlStore.getRaw(server.persistentData, key)
       return raw ? JSON.parse(raw) : empty
     } catch (e) {
       console.warn(`[ttl] choices: ${key} unreadable, starting over (${e})`)
@@ -162,7 +162,7 @@ const TtlChoices = {
   },
 
   writeJson(server, key, value) {
-    server.persistentData.putString(key, JSON.stringify(value))
+    TtlStore.putJSON(server.persistentData, key, value)
   },
 
   // The active scenes, held in memory between writes so a poll, a click and a hit all change the same objects.
@@ -222,7 +222,7 @@ const TtlChoices = {
   pread(player) {
     var s = {}
     try {
-      var raw = String(player.persistentData.getString(this.P_KEY))
+      var raw = TtlStore.getRaw(player.persistentData, this.P_KEY)
       s = raw ? JSON.parse(raw) : {}
     } catch (e) {
       s = {}
@@ -233,7 +233,7 @@ const TtlChoices = {
   },
 
   pwrite(player, s) {
-    player.persistentData.putString(this.P_KEY, JSON.stringify(s))
+    TtlStore.putJSON(player.persistentData, this.P_KEY, s)
   },
 
   // ---- players ---------------------------------------------------------------------------------------------------

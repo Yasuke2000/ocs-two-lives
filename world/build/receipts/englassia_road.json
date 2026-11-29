@@ -1,0 +1,82 @@
+{
+ "id": "englassia_road",
+ "title": "Englassia road shelter (project original)",
+ "status": "BUILT",
+ "anchor_xyz": [
+  -2650,
+  73,
+  -520
+ ],
+ "boxes_placed": [
+  {
+   "what": "timber roadside shelter, benches, hay, well, signpost",
+   "from": [
+    -2662,
+    67,
+    -532
+   ],
+   "to": [
+    -2638,
+    110,
+    -508
+   ]
+  },
+  {
+   "what": "trail north to the Blumund road",
+   "from": [
+    -2656,
+    66,
+    -667
+   ],
+   "to": [
+    -2644,
+    85,
+    -522
+   ]
+  },
+  {
+   "what": "trail east to Ballachia",
+   "from": [
+    -2647,
+    64,
+    -523
+   ],
+   "to": [
+    -2451,
+    80,
+    -474
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-004241-393",
+  "j20261124-004243-394",
+  "j20261124-004244-395"
+ ],
+ "programs": [
+  "world/build/programs/englassia_road/gen_englassia_road.py",
+  "world/build/programs/englassia_road/shelter.json",
+  "world/build/programs/englassia_road/road_north.json",
+  "world/build/programs/englassia_road/road_east.json"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/map",
+   "what": "Official world guide: western nations geography (later states separated)"
+  },
+  {
+   "url": "C:/ttl/r2-handover/06-lore-en-bronnen/sites.tsv",
+   "what": "Handover site row: action/scope for this anchor"
+  }
+ ],
+ "literal": "Project-original pin; no canon claim.",
+ "interpretation": "Small open shelter on the new Englassia-Ballachia link; no sovereignty claim.",
+ "checks": {
+  "walkable_in_out": "Blumund road -> shelter: 156 steps, 0 blocked (only a test line into a tree trunk)",
+  "no_floating": "posts on cobble footings",
+  "roads_water_kept": "new trails only",
+  "lerfing_or_paulzero": "none"
+ },
+ "ref_images": [],
+ "after_render": "world/build/refs/englassia_road/after_heightmap.png"
+}

@@ -1,4 +1,4 @@
 {
   "replace": false,
-  "values": ["minecraft:ender_dragon", "minecraft:wither", "minecraft:allay", "#ttl:boss"]
+  "values": ["minecraft:ender_dragon", "minecraft:wither", "minecraft:allay", "#ttl:boss", {"id": "tensura_guild:laplace", "required": false}, {"id": "tensura_guild:yuuki_kagurazaka", "required": false}]
 }

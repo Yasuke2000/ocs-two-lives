@@ -1,0 +1,119 @@
+{
+ "id": "breaker_steps",
+ "title": "Breaker Steps",
+ "status": "BUILT",
+ "note": "host biome minecraft:plains road 42m; trail 46 blocks",
+ "anchor_xyz": [
+  -193,
+  64,
+  1331
+ ],
+ "rotation": "W",
+ "habitat_contract": "coast_highbank",
+ "entrance_xyz": [
+  -193,
+  64,
+  1343
+ ],
+ "jobs": [
+  "j20261124-002719-67",
+  "j20261124-002721-69",
+  "j20261124-002721-70",
+  "j20261124-003603-268"
+ ],
+ "trail_len": 46,
+ "junction_signs": [
+  [
+   -218,
+   63,
+   1363
+  ],
+  [
+   -220,
+   63,
+   1363
+  ]
+ ],
+ "lectern_book_xyz": [
+  -191,
+  65,
+  1342
+ ],
+ "rumor": "“Run when the waves stop, before the low gap closes.”",
+ "rumor_speaker": "Fisher describing spray at flood stage",
+ "clue": "An old splash line and an inland stair show a continuous safe way; no actual timing mandatory.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     -193,
+     1343
+    ],
+    "top": 64,
+    "ground_out": 64,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -171,
+     1343
+    ],
+    "top": 64,
+    "ground_out": 65,
+    "diff": 1
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     -193,
+     1343
+    ],
+    "top": 64,
+    "ground_out": 64,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -171,
+     1343
+    ],
+    "top": 64,
+    "ground_out": 65,
+    "diff": 1
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-003603-268"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-003603-268"
+  }
+ ],
+ "programs": "world/build/programs/adventures/breaker_steps_*.json",
+ "after_render": "build\\forge\\region\\heightmap_-223_1301_-133_1391.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:plains",
+  "ocean_dist_blocks_raster": 80,
+  "water_dist_blocks_raster": 124,
+  "road_dist_m": 42,
+  "compromises": [
+   "ocean ~80+ blocks away (coast fit weak)"
+  ]
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

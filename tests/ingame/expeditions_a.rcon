@@ -1,0 +1,24 @@
+# Expeditions, restart pair part A (SO-S2; GRAND_DESIGN §5.4 step 4): TtlBotExpA sends its fixture subordinate on
+# gather_herbs (a 4 h check job) and is removed with the job on the road. Restart the server (tools/local.sh restart), then
+# run expeditions_b.rcon: the open job (server persistentData ttl.exped), its TtlDay timer (ttl.day.timers) and the roster
+# record (ttl.subs: the subordinate `away`) must survive, and the timer must resolve after the restart.
+ttlbot spawn TtlBotExpA
+@sleep 3
+ttl nation test TtlBotExpA leaveparty
+ttl nation test TtlBotExpA life2
+ttl exped test TtlBotExpA reset
+ttl sub test TtlBotExpA wipe
+ttl away test TtlBotExpA reset
+ttl sub test TtlBotExpA fast on
+clear TtlBotExpA
+ttl market set englassia coffer 5000
+ttl sub test TtlBotExpA fake Herbgob tensura:goblin 20 7 11 1750 3 60 infantry
+ttl econ give TtlBotExpA 10
+execute as TtlBotExpA run ttl exped send gather_herbs first
+ttl econ expect TtlBotExpA balance 2
+ttl exped expect TtlBotExpA open 1
+ttl exped expect TtlBotExpA timer gather_herbs yes
+ttl sub expect TtlBotExpA st first away
+ttl sub test TtlBotExpA fast off
+clear TtlBotExpA
+ttlbot remove TtlBotExpA

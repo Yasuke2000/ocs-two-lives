@@ -1,0 +1,53 @@
+# War banners (SO-W2), restart pair part B (after banners_a.rcon and a restart): the standing banner, its guard record and the
+# war score (1 : 0) survived; the next calm tick in war hours scores again (2 : 0). Also passes with a /reload instead of the
+# restart.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotBanA
+ttlbot spawn TtlBotBanB
+ttlbot spawn TtlBotBanC
+ttlbot spawn TtlBotBanD
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotBanA life2
+ttl nation test TtlBotBanC life2
+execute in minecraft:overworld run forceload add 0 -2800
+execute in minecraft:overworld run setblock 4 149 -2800 minecraft:barrier
+execute in minecraft:overworld run setblock 6 149 -2800 minecraft:barrier
+execute in minecraft:overworld run tp TtlBotBanC 4.5 150 -2799.5
+execute in minecraft:overworld run tp TtlBotBanD 6.5 150 -2799.5
+ttl nation banner expect TtlBotBanA banners 1
+ttl nation banner expect TtlBotBanA last state standing
+ttl nation banner expect TtlBotBanA last guards 1
+ttl nation banner expect TtlBotBanA last pts 1
+ttl nation war expect TtlBotBanA score TtlBotBanNatY 1 0
+ttl pvp test hours on
+ttl nation banner test tick
+ttl nation war expect TtlBotBanA score TtlBotBanNatY 2 0
+ttl nation banner expect TtlBotBanA last pts 2
+# Clean up.
+ttl nation banner test wipe
+ttl pvp test hours off
+ttl sub test TtlBotBanA wipe
+ttl sub test TtlBotBanA fast off
+ttl nation war test TtlBotBanA reset
+ttl nation war test TtlBotBanC reset
+ttl notice test TtlBotBanA reset
+ttl notice test TtlBotBanC reset
+execute in minecraft:overworld run setblock 4 149 -2800 minecraft:air
+execute in minecraft:overworld run setblock 6 149 -2800 minecraft:air
+execute in minecraft:overworld run forceload remove 0 -2800
+ttl nation test TtlBotBanA drop
+ttl nation test TtlBotBanC drop
+ttl nation test TtlBotBanB leaveparty
+ttl nation test TtlBotBanD leaveparty
+ttl nation test TtlBotBanA leaveparty
+ttl nation test TtlBotBanC leaveparty
+clear TtlBotBanA
+clear TtlBotBanC
+ttl probe cleanup
+ttlbot remove TtlBotBanA
+ttlbot remove TtlBotBanB
+ttlbot remove TtlBotBanC
+ttlbot remove TtlBotBanD
+ttlbot remove TtlBotProbe

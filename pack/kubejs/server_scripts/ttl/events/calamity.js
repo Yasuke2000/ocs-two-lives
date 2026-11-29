@@ -2,6 +2,10 @@
 // Start at the configured arena, then let the threat roam under the boss core's wild cap and cooldown.
 TtlEvents.register({
   id: 'calamity_rising',
+  // SO-W4 (nations/banners.js TtlAlliance): tally each nation's part in a roaming calamity and award the joint title when it is gone.
+  poll(server, ctx) {
+    if (typeof TtlAlliance !== 'undefined') TtlAlliance.poll(server)
+  },
   start(server) {
     var why = text => {
       console.info(`[ttl] events: calamity_rising cannot start: ${text}`)

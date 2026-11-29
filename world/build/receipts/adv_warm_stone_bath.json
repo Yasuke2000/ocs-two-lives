@@ -1,0 +1,107 @@
+{
+ "id": "warm_stone_bath",
+ "title": "Warm Stone Bath",
+ "status": "BUILT",
+ "note": "host biome tensura:barren_land road 167m; trail 206 blocks",
+ "anchor_xyz": [
+  637,
+  70,
+  893
+ ],
+ "rotation": "N",
+ "habitat_contract": "dry_rock",
+ "entrance_xyz": [
+  648,
+  70,
+  893
+ ],
+ "jobs": [
+  "j20261124-005142-493",
+  "j20261124-005146-494",
+  "j20261124-005147-495"
+ ],
+ "trail_len": 206,
+ "junction_signs": [
+  [
+   720,
+   80,
+   760
+  ],
+  [
+   720,
+   80,
+   761
+  ]
+ ],
+ "lectern_book_xyz": [
+  649,
+  71,
+  895
+ ],
+ "rumor": "“The warm steps only accept travelers carrying silver.”",
+ "rumor_speaker": "Travel healer who heard upper stair stones warm at midday",
+ "clue": "Sunlight stripe aligns on dark rock; the reserved route is based on depth and sunlight, not payment.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     648,
+     893
+    ],
+    "top": 70,
+    "ground_out": 70,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     648,
+     915
+    ],
+    "top": 70,
+    "ground_out": 70,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     648,
+     893
+    ],
+    "top": 70,
+    "ground_out": 70,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     648,
+     915
+    ],
+    "top": 70,
+    "ground_out": 70,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [],
+ "programs": "world/build/programs/adventures/warm_stone_bath_*.json",
+ "after_render": "build\\forge\\region\\heightmap_607_863_697_953.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:plains",
+  "ocean_dist_blocks_raster": 124,
+  "water_dist_blocks_raster": 124,
+  "road_dist_m": 166,
+  "compromises": [
+   "flat host minecraft:plains (no real rock/ridge/slope; building provides the rock)"
+  ]
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

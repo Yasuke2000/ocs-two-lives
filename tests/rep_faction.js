@@ -7,6 +7,7 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 const vm = require('node:vm')
+const { loadStore } = require('./store_mock')
 
 const TTL = path.join(__dirname, '..', 'pack', 'kubejs', 'server_scripts', 'ttl')
 const logs = { warn: [], error: [] }
@@ -14,6 +15,8 @@ const logs = { warn: [], error: [] }
 class Data { // persistentData of a player or the server
   constructor () { this.m = {} }
   getString (k) { return k in this.m ? this.m[k] : '' }
+  contains (k) { return k in this.m }
+  getTagType (k) { return k in this.m ? 8 : 0 }
   putString (k, v) { this.m[k] = String(v) }
   getBoolean () { return false }
   remove (k) { delete this.m[k] }
@@ -31,6 +34,7 @@ const ctx = vm.createContext({
   TtlEcon: { weekKey: () => '2026-W47' },
   TtlGuild: { requireLife2 () {} }
 })
+loadStore(ctx)
 for (const f of ['generated/data.js', 'rep/rep.js', 'economy/merit.js']) {
   vm.runInContext(fs.readFileSync(path.join(TTL, f), 'utf8'), ctx, { filename: f })
 }

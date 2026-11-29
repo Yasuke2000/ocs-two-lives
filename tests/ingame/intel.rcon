@@ -1,0 +1,121 @@
+# Intelligence (SO-I1 + SO-M4: intel/intel.js, intel/commands.js; shops.toml [intel], the intel goods, [[shop]] fuze_intel;
+# sidequests.toml [intel] token_places). Two real nations (FTB parties that paid the charter, as in nations.rcon) on the
+# Wave 0 probe platform (x 0, y 150, z -3000, open sea): TtlBotSpyland (A owner, B) and TtlBotMarkland (C owner, D).
+# Fuze is a stand-in keeper (`ttl shop test <bot> keeper fuze_intel`). Prices pin shops.toml: intel_normal 80, intel_cheap
+# 40 at Blumund at Neutral (no speciality); A owns a nation, so it pays the 5% nation tariff of EP5 (84). Markland's treasury of 30 gold is "comfortable" ([intel] treasury_bands).
+# Expect in the log: "[ttl] intel: TtlBotIntA bought a normal report on TtlBotMarkland", "... (token) report ...",
+# "[ttl] intel: TtlBotIntB found an intelligence token (discovered old_well)".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotIntA
+ttlbot spawn TtlBotIntB
+ttlbot spawn TtlBotIntC
+ttlbot spawn TtlBotIntD
+@sleep 3
+ttl probe setup
+@sleep 1
+# Clean slate: forget the nations, members leave their parties first, then the owners.
+ttl nation test TtlBotIntA drop
+ttl nation test TtlBotIntC drop
+ttl nation test TtlBotIntB leaveparty
+ttl nation test TtlBotIntD leaveparty
+ttl nation test TtlBotIntA leaveparty
+ttl nation test TtlBotIntC leaveparty
+ttl nation test TtlBotIntA life2
+ttl nation test TtlBotIntB life2
+ttl nation test TtlBotIntC life2
+ttl nation test TtlBotIntD life2
+clear TtlBotIntA
+clear TtlBotIntB
+clear TtlBotIntC
+execute in minecraft:overworld run tp TtlBotIntA 2 150 -2995
+execute in minecraft:overworld run tp TtlBotIntB 3 150 -2995
+execute in minecraft:overworld run tp TtlBotIntC -3 150 -2995
+execute in minecraft:overworld run tp TtlBotIntD -4 150 -2995
+# A fresh bot stands at the Life 2 arrival for a few seconds, 18 blocks from rim_camp (a token place): the discovery poll may
+# hand B a token before the teleport (26/11, flaky). Forget it, so the token count below starts at 0.
+ttl intel test TtlBotIntB reset
+# Repeated runs on one day raise Blumund's demand for the intel goods (price 80 -> 85): restock halves it, three times clears it.
+ttl shop restock
+ttl shop restock
+ttl shop restock
+effect give TtlBotIntA minecraft:resistance 900 4 true
+effect give TtlBotIntB minecraft:resistance 900 4 true
+effect give TtlBotIntC minecraft:resistance 900 4 true
+effect give TtlBotIntD minecraft:resistance 900 4 true
+ttl as TtlBotIntA ftbteams party create TtlBotIntParty1
+ttl as TtlBotIntA ftbteams party invite TtlBotIntB
+ttl as TtlBotIntB ftbteams party join TtlBotIntA
+ttl nation test TtlBotIntA boss1
+ttl econ give TtlBotIntA 5000
+ttl nation expect TtlBotIntA try_found_TtlBotSpyland ok
+ttl as TtlBotIntC ftbteams party create TtlBotIntParty2
+ttl as TtlBotIntC ftbteams party invite TtlBotIntD
+ttl as TtlBotIntD ftbteams party join TtlBotIntC
+ttl nation test TtlBotIntC boss1
+ttl econ give TtlBotIntC 5000
+ttl nation expect TtlBotIntC try_found_TtlBotMarkland ok
+ttl econ give TtlBotIntC 3000
+execute as TtlBotIntC run ttl nation deposit gold 30
+ttl nation expect TtlBotIntC treasury 3000
+# The buyer: A by Fuze's desk, Neutral with Blumund, no report today.
+ttl intel test TtlBotIntA reset
+ttl intel test TtlBotIntB reset
+ttl shop reset TtlBotIntA
+ttl rep set TtlBotIntA blumund 0
+# Blumund's prosperity drifts with every world_day an earlier test fires (Market Day): the prices below are at P 100.
+ttl market set blumund prosperity 100
+ttl shop test TtlBotIntA keeper fuze_intel
+ttl shop test TtlBotIntA keeper laplace
+ttl econ give TtlBotIntA 1000
+ttl shop expect TtlBotIntA open fuze_intel yes
+ttl shop expect TtlBotIntA price fuze_intel:intel_normal 84
+# Buy: a sink, the report names the treasury band.
+execute as TtlBotIntA run ttl shop buy fuze_intel intel_normal TtlBotMarkland
+ttl econ expect TtlBotIntA balance 916
+ttl intel expect TtlBotIntA today 1
+ttl intel expect TtlBotIntA last TtlBotMarkland
+ttl intel expect TtlBotIntA has treasury: comfortable
+ttl intel expect TtlBotIntA has members:
+# A second report the same day is refused (either broker), nothing is taken.
+execute as TtlBotIntA run ttl shop buy fuze_intel intel_cheap TtlBotMarkland
+ttl econ expect TtlBotIntA balance 916
+ttl intel expect TtlBotIntA today 1
+ttl shop expect TtlBotIntA refused fuze_intel:intel_cheap yes
+# Own nation: refused.
+ttl intel test TtlBotIntA reset
+ttl shop expect TtlBotIntA refused fuze_intel:intel_cheap no
+execute as TtlBotIntA run ttl shop buy fuze_intel intel_cheap TtlBotSpyland
+ttl econ expect TtlBotIntA balance 916
+ttl intel expect TtlBotIntA today 0
+# Tokens (SO-M4): the first discovery of a token place gives one; spending it is a report that does not use up the day.
+ttl intel test TtlBotIntB discover old_well
+ttl intel expect TtlBotIntB tokens 1
+ttl intel test TtlBotIntB discover tempest_green
+ttl intel expect TtlBotIntB tokens 1
+execute as TtlBotIntB run ttl intel token TtlBotSpyland
+ttl intel expect TtlBotIntB tokens 1
+execute as TtlBotIntB run ttl intel token TtlBotMarkland
+ttl intel expect TtlBotIntB tokens 0
+ttl intel expect TtlBotIntB today 0
+ttl intel expect TtlBotIntB last TtlBotMarkland
+ttl intel expect TtlBotIntB told no
+# Clean up: the nations go, the parties go.
+ttl shop test TtlBotIntA nokeeper
+ttl shop reset TtlBotIntA
+ttl intel test TtlBotIntA reset
+ttl intel test TtlBotIntB reset
+ttl nation test TtlBotIntA drop
+ttl nation test TtlBotIntC drop
+ttl nation test TtlBotIntB leaveparty
+ttl nation test TtlBotIntD leaveparty
+ttl nation test TtlBotIntA leaveparty
+ttl nation test TtlBotIntC leaveparty
+clear TtlBotIntA
+clear TtlBotIntB
+clear TtlBotIntC
+ttl probe cleanup
+ttlbot remove TtlBotIntA
+ttlbot remove TtlBotIntB
+ttlbot remove TtlBotIntC
+ttlbot remove TtlBotIntD
+ttlbot remove TtlBotProbe

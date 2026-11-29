@@ -1,0 +1,49 @@
+# TtlStore (store.js): Minecraft 1.21 saves an NBT string of more than 65,535 bytes (modified UTF-8) as an EMPTY string
+# ("Failed to write NBT String"), so long JSON keys are kept in chunks. A 200 kB value with non-ASCII text (umlauts,
+# § codes, CJK, an astral symbol) reads back exactly, every stored string is under the limit, a smaller value leaves no
+# stale chunk behind, a short one is a plain string again, and a plain string written the old way still reads. The save
+# path itself: after `save-all flush` the server file on disk holds the value, and a player's file holds theirs after
+# the player left (ops/storetest.js reads both files back).
+ttl ops store mark
+ttl ops store clear ttl.store.test.big
+ttl ops store clear ttl.store.test.legacy
+ttl ops store fill ttl.store.test.big 200 1
+ttl ops store expect ttl.store.test.big kind chunked
+ttl ops store expect ttl.store.test.big minchunks 4
+ttl ops store expect ttl.store.test.big maxchunk
+ttl ops store expect ttl.store.test.big equal 200 1
+ttl ops store expect ttl.store.test.big stale 0
+# Shrink: fewer chunks, the old ones gone.
+ttl ops store fill ttl.store.test.big 100 2
+ttl ops store expect ttl.store.test.big kind chunked
+ttl ops store expect ttl.store.test.big minchunks 2
+ttl ops store expect ttl.store.test.big stale 0
+ttl ops store expect ttl.store.test.big maxchunk
+ttl ops store expect ttl.store.test.big equal 100 2
+# Short again: a plain string.
+ttl ops store fill ttl.store.test.big 10 3
+ttl ops store expect ttl.store.test.big kind plain
+ttl ops store expect ttl.store.test.big equal 10 3
+# A legacy plain string (written with tag.putString, as before TtlStore) reads.
+ttl ops store legacy ttl.store.test.legacy
+ttl ops store expect ttl.store.test.legacy kind plain
+ttl ops store expect ttl.store.test.legacy legacy
+# The save path: the server file, then a player's file.
+ttl ops store fill ttl.store.test.big 150 4
+save-all flush
+@sleep 2
+@until 15 ttl ops store expect ttl.store.test.big disk equal 150 4
+ttl ops store expect ttl.store.test.legacy disk legacy
+ttlbot spawn TtlBotStore
+@sleep 2
+ttl ops store fill ttl.store.test.p 120 5 player TtlBotStore
+ttl ops store expect ttl.store.test.p kind chunked player TtlBotStore
+ttl ops store expect ttl.store.test.p equal 120 5 player TtlBotStore
+ttlbot remove TtlBotStore
+@sleep 1
+@until 10 ttl ops store expect ttl.store.test.p disk equal 120 5 player TtlBotStore
+ttl ops store expect ttl.store.test.p disk kind chunked player TtlBotStore
+# No string failed to save since the mark (any key, not only these).
+ttl ops store nbtlog 0
+ttl ops store clear ttl.store.test.big
+ttl ops store clear ttl.store.test.legacy

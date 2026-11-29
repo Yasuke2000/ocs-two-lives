@@ -23,7 +23,8 @@
 //        <field>_max. Fields: member, owner (yes|no), name, rank, rankstage_<id> (yes|no), members, value, chunks, builds,
 //        treasury (bronze), owed, home (faction id | none), claims (chunks the player's team claimed), maxclaims (its limit),
 //        extra (the extra chunks FTB Chunks reports for the player), score (scoreboard ttl.nation.value), nations (how many
-//        exist), ally_<name> (yes|no), war_<name> (none|pending|active), life2 (yes|no)
+//        exist), ally_<name> (yes|no), war_<name> (none|pending|active), life2 (yes|no), svc (the player's duty service points),
+//        stipend (bronze per service point; GD-T13c, nations/duties.js: /ttl nation duties, /ttl nation stipend)
 //        try_found_<name>, try_war_<name> and try_withdraw_<coin>_<n> run the real action as the player and answer ok (it went
 //        through, for real) or what refused it: life2only, overworld, noparty, notowner, exists, members, stage, name, fee,
 //        funds, allied, war, other: ...
@@ -273,6 +274,7 @@ ServerEvents.commandRegistry(event => {
     if (field === 'treasury') return String(Number(rec.treasury || 0))
     if (field === 'owed') return String(Number(rec.owed || 0))
     if (field === 'owedweeks') return String(Number(rec.owedWeeks || 0))
+    if (field === 'svc' || field === 'stipend') return String(field === 'svc' ? Number((rec.svc || {})[TtlLife.uuid(p)] || 0) : Number(rec.stipend || 0)) // GD-T13c: service points, the stipend
     if (field === 'debuff') return String(Number(rec.debuff || 0))
     if (field === 'debuff_here' || field === 'yield_here' || field === 'growth_here') {
       var here = typeof TtlUpkeepDebuff !== 'undefined' ? TtlUpkeepDebuff.at(s, TtlLife.dimensionOf(p), Number(p.x), Number(p.z)) : null

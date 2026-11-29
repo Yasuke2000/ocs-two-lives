@@ -1,0 +1,37 @@
+# Export contracts, restart pair part B (after contracts_a.rcon and a restart): the open contract (8 grain a week at Dwargo,
+# shipped 1, reliability 55, a day before its second week) and the Warehouse's 8 wheat survived; the next world_day ships the
+# second week: shipped 2, reliability 60, the Warehouse empty. Then it cleans up everything part A left (and resets the
+# mandate's threats the world_days moved). Also passes with a /reload instead of the restart.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotCtrR
+@sleep 3
+ttl nation test TtlBotCtrR life2
+execute in minecraft:overworld run tp TtlBotCtrR 6 150 -2994
+@sleep 1
+ttl contract expect TtlBotCtrR open 1
+ttl contract expect TtlBotCtrR shipped 1
+ttl contract expect TtlBotCtrR reliability 55
+ttl settle worker expect TtlBotCtrR warehouse minecraft:wheat 8
+ttl market set dwargo coffer 5000
+ttl events fire world_day
+ttl contract expect TtlBotCtrR shipped 2
+ttl contract expect TtlBotCtrR reliability 60
+ttl settle worker expect TtlBotCtrR warehouse minecraft:wheat 0
+# Clean up.
+ttl contract test TtlBotCtrR reset
+ttl mandate test TtlBotCtrR reset
+execute in minecraft:overworld run fill 6 150 -2999 9 150 -2998 minecraft:air
+kill @e[type=minecraft:item,x=-11,y=148,z=-3011,dx=22,dy=8,dz=22]
+ttl settle test TtlBotCtrR wipe
+execute in minecraft:overworld run tp TtlBotCtrR 6 150 -2994
+execute as TtlBotCtrR at TtlBotCtrR run ftbchunks unclaim
+ttl nation test TtlBotCtrR drop
+ttl nation test TtlBotProbe leaveparty
+ttl nation test TtlBotCtrR leaveparty
+execute as TtlBotCtrR at TtlBotCtrR run ftbchunks unclaim
+ttl away test TtlBotCtrR reset
+ttl away test TtlBotProbe reset
+clear TtlBotCtrR
+ttl probe cleanup
+ttlbot remove TtlBotCtrR
+ttlbot remove TtlBotProbe

@@ -1,0 +1,122 @@
+{
+ "id": "caravan_parley_yard",
+ "title": "Caravan Parley Yard",
+ "status": "BUILT",
+ "note": "host biome minecraft:desert road 20m; trail 3 blocks",
+ "anchor_xyz": [
+  -3347,
+  68,
+  -609
+ ],
+ "rotation": "N",
+ "habitat_contract": "warm_dry",
+ "entrance_xyz": [
+  -3335,
+  68,
+  -609
+ ],
+ "jobs": [
+  "j20261124-002727-76",
+  "j20261124-002729-77",
+  "j20261124-002730-79",
+  "j20261124-003610-271"
+ ],
+ "trail_len": 3,
+ "junction_signs": [
+  [
+   -3334,
+   69,
+   -612
+  ],
+  [
+   -3336,
+   69,
+   -612
+  ],
+  [
+   -3333,
+   69,
+   -612
+  ]
+ ],
+ "lectern_book_xyz": [
+  -3334,
+  69,
+  -607
+ ],
+ "rumor": "“The west yard was closed because the east caravan cheated.”",
+ "rumor_speaker": "Cart marshal who keeps both families' versions",
+ "clue": "Two chalk curves show their carts simply couldn't turn past each other at the same time.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     -3335,
+     -609
+    ],
+    "top": 68,
+    "ground_out": 68,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -3335,
+     -585
+    ],
+    "top": 68,
+    "ground_out": 68,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     -3335,
+     -609
+    ],
+    "top": 68,
+    "ground_out": 68,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -3335,
+     -585
+    ],
+    "top": 68,
+    "ground_out": 68,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "campfire(unlit)",
+   "job": "j20261124-003610-271"
+  },
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-003610-271"
+  }
+ ],
+ "programs": "world/build/programs/adventures/caravan_parley_yard_*.json",
+ "after_render": "build\\forge\\region\\heightmap_-3377_-639_-3287_-549.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:desert",
+  "ocean_dist_blocks_raster": 124,
+  "water_dist_blocks_raster": 52,
+  "road_dist_m": 18,
+  "compromises": []
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

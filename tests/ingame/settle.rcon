@@ -1,0 +1,95 @@
+# Settlements (CL1: settle/settle.js, settle/commands.js, +line nations/nations.js (value); design/data/settle.toml). A real
+# nation on the Wave 0 probe platform (x 0, y 150, z -3000, open sea): TtlBotSetA (owner) and TtlBotSetB, chunk 0,-188 under A
+# claimed. The Build Desk is the test hook's (a desk record at A's feet: the ttl:build_desk block needs a restart and a
+# setblock fires no place event). Found (5 gold from the treasury), 4 steps of infrastructure = 100 + 283 + 520 + 800 = 1,703
+# bronze -> infra 200, village, 4 slots, value + 20. A smithy built on the platform floor (anvil, furnace, 2 chests in the box
+# 2 150 -3000 .. 6 152 -2996) registers after its scan; an empty box as a farm is refused ("needs farmland"); a box in an
+# unclaimed chunk, an overlapping box and a type above the tier are refused at once. Happiness 50 (base, no amenity, road
+# or war). Every placed block is removed at the end.
+# Expect in the log: "[ttl] settle: TtlBotSetTown is founded, the capital of TtlBotSettle.", "[ttl] settle: TtlBotSetTown bought
+# 200 infra for 1703 bronze (now 200, village)", "[ttl] settle: TtlBotSetA registered a smithy in TtlBotSetTown",
+# "[ttl] settle: TtlBotSetA could not register a farm in TtlBotSetTown: needs: Farm needs farmland (0 of 48)".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotSetA
+ttlbot spawn TtlBotSetB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl settle test TtlBotSetA wipe
+ttl nation test TtlBotSetA drop
+ttl nation test TtlBotSetB leaveparty
+ttl nation test TtlBotSetA leaveparty
+ttl nation test TtlBotSetA life2
+ttl nation test TtlBotSetB life2
+clear TtlBotSetA
+execute in minecraft:overworld run tp TtlBotSetA 6 150 -2994
+execute in minecraft:overworld run tp TtlBotSetB 5 150 -2994
+ttl as TtlBotSetA ftbteams party create TtlBotSetParty
+ttl as TtlBotSetA ftbteams party invite TtlBotSetB
+ttl as TtlBotSetB ftbteams party join TtlBotSetA
+ttl nation test TtlBotSetA boss1
+ttl econ give TtlBotSetA 5000
+ttl nation expect TtlBotSetA try_found_TtlBotSettle ok
+execute as TtlBotSetA at TtlBotSetA run ftbchunks claim
+ttl nation expect TtlBotSetA claims 1
+# No desk yet: refused. The desk: found needs the fee in the treasury and the owner.
+ttl settle expect TtlBotSetA tryfound TtlBotSetTown desk
+ttl settle test TtlBotSetA desk
+ttl settle expect TtlBotSetA tryfound TtlBotSetTown funds
+ttl econ give TtlBotSetA 3000
+execute as TtlBotSetA run ttl nation deposit gold 30
+ttl settle expect TtlBotSetB tryfound TtlBotSetTown notowner
+ttl settle expect TtlBotSetA tryfound TtlBotSetTown ok
+ttl settle expect TtlBotSetA settlements 1
+ttl settle expect TtlBotSetA tier hamlet
+ttl settle expect TtlBotSetA slots 0
+ttl nation expect TtlBotSetA treasury 2500
+ttl settle expect TtlBotSetA tryfound TtlBotSetTwo exists
+# No slot yet: refused.
+ttl settle expect TtlBotSetA tryregister house 2 150 -3000 6 152 -2996 slots
+# Infrastructure: 4 steps, 1,703 bronze; infra 200 = a village with 4 slots; the member may not buy.
+ttl settle expect TtlBotSetB tryinfra 4 notowner
+ttl settle expect TtlBotSetA tryinfra 4 ok
+ttl settle expect TtlBotSetA infra 200
+ttl settle expect TtlBotSetA tier village
+ttl settle expect TtlBotSetA slots 4
+ttl nation expect TtlBotSetA treasury 797
+ttl settle expect TtlBotSetA value 20
+# A smithy of their own: an anvil, a furnace and two chests in the box (the member registers it).
+setblock 3 150 -2999 minecraft:anvil
+setblock 4 150 -2999 minecraft:furnace
+setblock 5 150 -2999 minecraft:chest
+setblock 5 150 -2997 minecraft:chest
+ttl settle expect TtlBotSetB tryregister smithy 2 150 -3000 6 152 -2996 scanning
+@until 10 ttl settle expect TtlBotSetA building smithy 1
+ttl settle expect TtlBotSetA lastscan ok
+# An empty box as a farm: scanned, refused for want of farmland.
+ttl settle expect TtlBotSetA tryregister farm 7 150 -3000 9 152 -2996 scanning
+@until 10 ttl settle expect TtlBotSetA lastscan needs
+ttl settle expect TtlBotSetA buildings 1
+# Refused at once: an unclaimed chunk, an overlap, a type above the tier, a box too big.
+ttl settle expect TtlBotSetA tryregister house -5 150 -3000 -3 152 -2996 claims
+ttl settle expect TtlBotSetA tryregister house 4 150 -2998 8 152 -2996 overlap
+ttl settle expect TtlBotSetA tryregister shrine 7 150 -3000 9 152 -2996 tier
+ttl settle expect TtlBotSetA tryregister house 0 150 -3007 40 152 -2994 size
+# Happiness from the daily step: the base, nothing else.
+ttl settle test TtlBotSetA daily
+ttl settle expect TtlBotSetA happiness 50
+execute as TtlBotSetA run ttl settle
+execute as TtlBotSetA run ttl nation info
+# Clean up.
+setblock 3 150 -2999 minecraft:air
+setblock 4 150 -2999 minecraft:air
+setblock 5 150 -2999 minecraft:air
+setblock 5 150 -2997 minecraft:air
+kill @e[type=minecraft:item,x=-11,y=148,z=-3011,dx=22,dy=8,dz=22]
+ttl settle test TtlBotSetA wipe
+execute as TtlBotSetA at TtlBotSetA run ftbchunks unclaim
+ttl nation test TtlBotSetA drop
+ttl nation test TtlBotSetB leaveparty
+ttl nation test TtlBotSetA leaveparty
+clear TtlBotSetA
+ttl probe cleanup
+ttlbot remove TtlBotSetA
+ttlbot remove TtlBotSetB
+ttlbot remove TtlBotProbe

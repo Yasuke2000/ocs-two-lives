@@ -1,0 +1,71 @@
+{
+ "id": "frost_palace",
+ "title": "White Ice Palace of Guy Crimson - exterior vista only",
+ "status": "BUILT",
+ "anchor_xyz": [
+  -2736,
+  102,
+  -3955
+ ],
+ "boxes_placed": [
+  {
+   "what": "snow/ice terraces, sealed hall with ice buttresses and glass lancets, stepped ice roof, central and four corner spires, sealed ice door, forecourt pylons and steps",
+   "from": [
+    -2790,
+    95,
+    -3990
+   ],
+   "to": [
+    -2682,
+    190,
+    -3918
+   ]
+  },
+  {
+   "what": "packed-ice link from forecourt steps to the forecourt road",
+   "from": [
+    -2743,
+    95,
+    -3930
+   ],
+   "to": [
+    -2729,
+    110,
+    -3908
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-005042-487",
+  "j20261124-005136-490"
+ ],
+ "programs": [
+  "world/build/programs/frost_palace/gen_frost_palace.py",
+  "world/build/programs/frost_palace/frost_palace.json",
+  "world/build/programs/frost_palace/road_link.json"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/map",
+   "what": "Official world guide: western nations geography (later states separated)"
+  },
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no51",
+   "what": "Ep. 48: Octagram/Guy context (no palace exterior)"
+  },
+  {
+   "url": "C:/ttl/r2-handover/06-lore-en-bronnen/sites.tsv",
+   "what": "Handover site row: action/scope for this anchor"
+  }
+ ],
+ "literal": "Official guide: frozen northern continent and Guy's White Ice Palace; no published plan.",
+ "interpretation": "Exterior landmark only (frozen_inland_no_visit): no door, no interior, no Walpurgis or entourage. Architecture is ours.",
+ "checks": {
+  "walkable_in_out": "forecourt road -> steps -> forecourt and back; palace itself sealed by design",
+  "no_floating": "on the y101 plate",
+  "roads_water_kept": "forecourt road kept; mountains behind untouched",
+  "lerfing_or_paulzero": "none"
+ },
+ "ref_images": [],
+ "after_render": "world/build/refs/frost_palace/after_heightmap.png"
+}

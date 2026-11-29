@@ -31,6 +31,8 @@ const TtlWorks = {
     if (typeof TtlTradeRoads !== 'undefined') out.road = TtlTradeRoads
     if (typeof TtlForests !== 'undefined') out.forest = TtlForests
     if (typeof TtlWorldFixes !== 'undefined') out.fix = TtlWorldFixes
+    if (typeof TtlRoadCharter !== 'undefined') out.charter = TtlRoadCharter // EP3: chartered roads (life/road_charter.js)
+    if (typeof TtlSite !== 'undefined') out.site = TtlSite // CL2: construction sites (settle/site.js)
     return out
   },
   queue: [],
@@ -313,7 +315,10 @@ const TtlWorks = {
   }
 }
 
-ServerEvents.loaded(event => TtlWorks.schedule(event.server))
+ServerEvents.loaded(event => {
+  if (TtlOwnWorld.skip(event.server, 'forests, trade roads and world fixes')) return
+  TtlWorks.schedule(event.server)
+})
 
 ServerEvents.commandRegistry(event => {
   var { commands: Commands, arguments: Arguments } = event

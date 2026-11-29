@@ -203,7 +203,7 @@ const TtlChronicle = {
 
   readJson(holder, key, fallback) {
     try {
-      var raw = String(holder.getString(key))
+      var raw = TtlStore.getRaw(holder, key)
       if (!raw) return fallback
       var parsed = JSON.parse(raw)
       return parsed && typeof parsed === 'object' ? parsed : fallback
@@ -218,7 +218,7 @@ const TtlChronicle = {
   },
 
   testMode(server) {
-    return String(server.persistentData.getString(this.K_MARK)) !== ''
+    return TtlStore.getRaw(server.persistentData, this.K_MARK) !== ''
   },
 
   uid(player) {
@@ -295,7 +295,7 @@ const TtlChronicle = {
     var text = JSON.stringify(w)
     var max = Number(this.chron().max_json)
     if (text.length > max) console.error(`[ttl] world: ttl.world is ${text.length} characters (over max_json ${max}): trim counts.armies or firsts`)
-    server.persistentData.putString(this.K, text)
+    TtlStore.putRaw(server.persistentData, this.K, text)
     this.world = w
   },
 
@@ -337,7 +337,7 @@ const TtlChronicle = {
     var box = this.soulBox(server)
     if (!box.contains(uuid)) return null
     try {
-      var s = JSON.parse(String(box.getString(uuid)))
+      var s = JSON.parse(TtlStore.getRaw(box, uuid))
       if (!s.k) s.k = {}
       return s
     } catch (e) {
@@ -348,7 +348,7 @@ const TtlChronicle = {
 
   putSoul(server, uuid, s) {
     var box = this.soulBox(server)
-    box.putString(uuid, JSON.stringify(s))
+    TtlStore.putJSON(box, uuid, s)
     server.persistentData.put(this.K_SOULS, box)
   },
 
@@ -358,7 +358,7 @@ const TtlChronicle = {
     box.getAllKeys().forEach(k => keys.push(String(k)))
     keys.forEach(k => {
       try {
-        var s = JSON.parse(String(box.getString(k)))
+        var s = JSON.parse(TtlStore.getRaw(box, k))
         if (!s.k) s.k = {}
         fn(k, s)
       } catch (e) {
@@ -612,8 +612,8 @@ const TtlChronicle = {
 
   storeEffects(server, w) {
     var fx = this.effects(w)
-    server.persistentData.putString(this.K_UNLOCKED, JSON.stringify(fx.unlocked))
-    server.persistentData.putString(this.K_MOOD, JSON.stringify(fx.mood))
+    TtlStore.putJSON(server.persistentData, this.K_UNLOCKED, fx.unlocked)
+    TtlStore.putJSON(server.persistentData, this.K_MOOD, fx.mood)
     this.unlockedCache = fx.unlocked
     this.moodCache = fx.mood
   },
@@ -666,7 +666,7 @@ const TtlChronicle = {
         list.shift()
         text = JSON.stringify(list)
       }
-      server.persistentData.putString(this.K_LOG, text)
+      TtlStore.putRaw(server.persistentData, this.K_LOG, text)
     } catch (e) {
       console.warn(`[ttl] world: could not write the log: ${e}`)
     }
@@ -759,7 +759,7 @@ const TtlChronicle = {
         seenChanged = true
       }
     })
-    if (seenChanged) player.persistentData.putString(this.P_SEEN, JSON.stringify(seen))
+    if (seenChanged) TtlStore.putJSON(player.persistentData, this.P_SEEN, seen)
     this.ensureBoards(server)
     server.runCommandSilent(`scoreboard players set ${name} ttl.world.balance ${Math.round(this.num(w.balance))}`)
     Object.keys(places).forEach(place => server.runCommandSilent(`scoreboard players set ${name} ttl.world.phase.${place} ${Math.max(0, this.phaseIndex(place, w.phases[place]))}`))
@@ -1154,7 +1154,7 @@ const TtlChronicle = {
     })
     if (!gone.length) return 0
     gone.forEach(id => { delete parties[id] })
-    server.persistentData.putString('ttl.story.parties', JSON.stringify(parties))
+    TtlStore.putJSON(server.persistentData, 'ttl.story.parties', parties)
     console.info(`[ttl] world: pruned ${gone.length} party record(s) FTB no longer has: ${gone.join(', ')}`)
     return gone.length
   },
@@ -1175,7 +1175,7 @@ const TtlChronicle = {
 
   // era.js `next`: one snapshot per finished era; balance and tide start again, phases, milestones, firsts, rule stay.
   archive(server, oldEra, newEra) {
-    if (String(server.persistentData.getString('ttl.era.testmark'))) {
+    if (TtlStore.getRaw(server.persistentData, 'ttl.era.testmark')) {
       console.info(`[ttl] world: era ${oldEra} -> ${newEra} under an era test mark: the chronicle is not archived`)
       return false
     }
@@ -1191,7 +1191,7 @@ const TtlChronicle = {
       list.shift()
       text = JSON.stringify(list)
     }
-    server.persistentData.putString(this.K_ARCHIVE, text)
+    TtlStore.putRaw(server.persistentData, this.K_ARCHIVE, text)
     w.era = Number(newEra)
     w.since = Date.now()
     w.balance = 0
@@ -1217,9 +1217,9 @@ const TtlChronicle = {
       return false
     }
     var keys = { world: this.K, log: this.K_LOG, archive: this.K_ARCHIVE, unlocked: this.K_UNLOCKED, mood: this.K_MOOD }
-    this.MARK_PARTS.forEach(part => d.putString(`${this.K_MARK}.${part}`, String(d.getString(keys[part]))))
+    this.MARK_PARTS.forEach(part => TtlStore.putRaw(d, `${this.K_MARK}.${part}`, TtlStore.getRaw(d, keys[part])))
     d.put(`${this.K_MARK}.souls`, this.soulBox(server).copy())
-    d.putString(this.K_MARK, JSON.stringify({ at: Date.now() }))
+    TtlStore.putJSON(d, this.K_MARK, { at: Date.now() })
     ;[this.K, this.K_LOG, this.K_UNLOCKED, this.K_MOOD, this.K_SOULS].forEach(k => d.remove(k))
     this.world = null
     this.moodCache = null
@@ -1237,8 +1237,8 @@ const TtlChronicle = {
     if (!this.testMode(server)) return false
     var keys = { world: this.K, log: this.K_LOG, archive: this.K_ARCHIVE, unlocked: this.K_UNLOCKED, mood: this.K_MOOD }
     this.MARK_PARTS.forEach(part => {
-      var v = String(d.getString(`${this.K_MARK}.${part}`))
-      if (v) d.putString(keys[part], v)
+      var v = TtlStore.getRaw(d, `${this.K_MARK}.${part}`)
+      if (v) TtlStore.putRaw(d, keys[part], v)
       else d.remove(keys[part])
       d.remove(`${this.K_MARK}.${part}`)
     })
@@ -1254,7 +1254,7 @@ const TtlChronicle = {
 
   testThreshold(server, souls, pct) {
     if (souls === null) server.persistentData.remove(this.K_TEST_THRESHOLD)
-    else server.persistentData.putString(this.K_TEST_THRESHOLD, JSON.stringify({ souls: Number(souls), pct: Number(pct) }))
+    else TtlStore.putJSON(server.persistentData, this.K_TEST_THRESHOLD, { souls: Number(souls), pct: Number(pct) })
   },
 
   // ---- views ---------------------------------------------------------------------------------------------------

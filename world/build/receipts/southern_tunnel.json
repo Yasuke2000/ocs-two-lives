@@ -1,0 +1,69 @@
+{
+ "id": "southern_tunnel",
+ "title": "Southern Royal Road tunnel (Tempest - Sarion, under the Khusha ridge)",
+ "status": "BUILT",
+ "anchor_xyz": [
+  -822,
+  73,
+  870
+ ],
+ "owner_request": "24/11/2026: the road between the Sorcerous Dynasty and Tempest goes under the mountain in a tunnel so the Tengu never find it; digging through the mountain is OK.",
+ "boxes_placed": [
+  {
+   "what": "straight lined bore t 46..400 along the road leg (-790,838)->(-1096,1144): 5 wide, 5 high with arch shoulders, stone/mossy/cracked stone bricks, dirt-path centre, cobble edges, hanging lantern every 12, one slab half-step at mid length",
+   "from": [
+    -1083,
+    71,
+    836
+   ],
+   "to": [
+    -787,
+    172,
+    1146
+   ]
+  },
+  {
+   "what": "stone portals (chiseled keystone, slab cap) and open approach cuts with retaining walls at both ends, floor level with the existing road"
+  },
+  {
+   "what": "old trail over the pass (dirt_path/coarse_dirt/gravel/cobble slabs, ~2850 cells within 4.5 of the line) replaced with the surrounding ground (grass, some stone) plus short grass"
+  }
+ ],
+ "job_ids": [
+  "j20261124-092759-923",
+  "j20261124-092800-924",
+  "j20261124-092801-925",
+  "j20261124-092802-926",
+  "j20261124-092804-927",
+  "j20261124-092805-928",
+  "j20261124-092806-929",
+  "j20261124-092807-930",
+  "j20261124-092809-931",
+  "j20261124-092810-932",
+  "j20261124-092811-933",
+  "j20261124-092812-934",
+  "j20261124-092814-935",
+  "j20261124-092815-936",
+  "j20261124-092816-937",
+  "j20261124-092817-938",
+  "j20261124-092818-939",
+  "j20261124-092820-940",
+  "j20261124-092821-941",
+  "j20261124-092915-942",
+  "j20261124-092916-943",
+  "j20261124-092917-944"
+ ],
+ "undo": "undo the job ids newest first",
+ "checks": {
+  "walkable": "centre line walked t 0..432: floor solid, 2 headroom everywhere (one slab step at t 216)",
+  "dry": "no water/lava/sand in the bore",
+  "old_road": "road blocks over the pass 2846 -> 0"
+ },
+ "interpretation": "Owner request; no canon claim for the tunnel's form. Design rasters (roads.json/road.png) still describe the old pass route: a regeneration of those chunks would bring it back.",
+ "programs": [
+  "world/build/programs/southern_tunnel/gen.py",
+  "seg_*.json",
+  "verify.py"
+ ],
+ "after_render": "world/build/forge/read_region-092948-1.png"
+}

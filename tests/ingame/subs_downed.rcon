@@ -1,0 +1,92 @@
+# Downed, not dead; the owner's PvP rule (GD-B2: subs/guard.js, TtlSub.afterDown / fall; design/data/battle.toml [fate],
+# [resolve] loyalty). On the Wave 0 probe platform (x 0, y 150, z -3000). Three named goblins of TtlBotProbe:
+#   Testdown  a stranger's blow (TtlBotSubB) does nothing (X11); a mob's blow lands; a killing blow is cancelled: stowed,
+#             injured 24 h (context normal), loyalty 50 - 5
+#   Testboss  killed by an entity tagged ttl.boss: context dangerous, injured 72 h (the 20% death roll held to "injured" by
+#             the test hook `fate injured`)
+#   Testfall  no stow within 10 s of a blow (X2); then `fate fallen`: the killing blow makes it fallen, and its squadmates lose
+#             10 loyalty
+# Expect in the log: "[ttl] subs: #<n> Testdown stowed (downed (minecraft:... or a blow))", "... downed by a blow (normal):
+# injured 24 h", "... (dangerous): injured 72 h", "[ttl] subs: #<n> Testfall has fallen (downed: ..., normal)".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotSubB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotSubB life2
+ttl sub test TtlBotProbe wipe
+ttl sub test TtlBotProbe fast on
+ttl sub test TtlBotProbe slots 3
+ttl sub test TtlBotProbe fate clear
+ttl naming test TtlBotProbe forget Testdown
+ttl naming test TtlBotProbe forget Testboss
+ttl naming test TtlBotProbe forget Testfall
+kill @e[tag=ttl.test.sub]
+execute in minecraft:overworld run tp TtlBotSubB 6 150 -2998
+execute in minecraft:overworld run summon tensura:goblin 3 150 -2995 {Tags:["ttl.test.sub","ttl.test.sub1"],PersistenceRequired:1b,NoAI:1b}
+@sleep 1
+tensura edit owner @e[tag=ttl.test.sub1,limit=1] permanent set TtlBotProbe
+tensura edit owner @e[tag=ttl.test.sub1,limit=1] name set Testdown
+@until 25 ttl sub expect TtlBotProbe count 1
+ttl sub expect TtlBotProbe hp first 12 0.01
+# X11: a stranger's blow does not land; a mob's does (a second apart: a cancelled blow still starts the hurt cooldown).
+damage @e[tag=ttl.test.sub1,limit=1] 4 minecraft:player_attack by TtlBotSubB
+ttl sub expect TtlBotProbe hp first 12 0.01
+@sleep 1
+damage @e[tag=ttl.test.sub1,limit=1] 4 minecraft:mob_attack
+ttl sub expect TtlBotProbe hp first 8 0.01
+# The killing blow: not dead, stowed, injured 24 h, loyalty -5; it cannot be called while injured.
+@sleep 1
+damage @e[tag=ttl.test.sub1,limit=1] 999 minecraft:mob_attack
+@sleep 1
+ttl sub expect TtlBotProbe st first injured
+ttl sub expect TtlBotProbe entities first 0
+ttl sub expect TtlBotProbe fallen 0
+ttl sub expect TtlBotProbe until first 24 0.1
+ttl sub expect TtlBotProbe loy first 45
+ttl sub expect TtlBotProbe tryrouse first injured
+# A boss's blow: dangerous, injured 72 h.
+ttl sub test TtlBotProbe fate injured
+execute in minecraft:overworld run summon tensura:goblin -3 150 -2995 {Tags:["ttl.test.sub","ttl.test.sub2"],PersistenceRequired:1b,NoAI:1b}
+execute in minecraft:overworld run summon minecraft:husk -5 150 -2995 {Tags:["ttl.test.sub","ttl.boss"],NoAI:1b,PersistenceRequired:1b,Silent:1b}
+@sleep 1
+tensura edit owner @e[tag=ttl.test.sub2,limit=1] permanent set TtlBotProbe
+tensura edit owner @e[tag=ttl.test.sub2,limit=1] name set Testboss
+@until 25 ttl sub expect TtlBotProbe count 2
+damage @e[tag=ttl.test.sub2,limit=1] 999 minecraft:mob_attack by @e[tag=ttl.boss,tag=ttl.test.sub,limit=1]
+@sleep 1
+ttl sub expect TtlBotProbe st last injured
+ttl sub expect TtlBotProbe until last 72 0.1
+kill @e[tag=ttl.boss,tag=ttl.test.sub]
+# X2: no stow within 10 s of a blow; then the fate table's death: fallen, squadmates mourn (-10).
+ttl sub test TtlBotProbe fate fallen
+execute in minecraft:overworld run summon tensura:goblin 0 150 -2993 {Tags:["ttl.test.sub","ttl.test.sub3"],PersistenceRequired:1b,NoAI:1b}
+@sleep 1
+tensura edit owner @e[tag=ttl.test.sub3,limit=1] permanent set TtlBotProbe
+tensura edit owner @e[tag=ttl.test.sub3,limit=1] name set Testfall
+@until 25 ttl sub expect TtlBotProbe count 3
+ttl sub test TtlBotProbe fast off
+damage @e[tag=ttl.test.sub3,limit=1] 2 minecraft:mob_attack
+execute as TtlBotProbe run ttl sub stow all
+ttl sub expect TtlBotProbe st last awake
+ttl sub test TtlBotProbe fast on
+@sleep 1
+damage @e[tag=ttl.test.sub3,limit=1] 999 minecraft:mob_attack
+@sleep 1
+ttl sub expect TtlBotProbe st last fallen
+ttl sub expect TtlBotProbe fallen 1
+ttl sub expect TtlBotProbe loy first 35
+ttl sub expect TtlBotProbe cp last 0
+ttl sub expect TtlBotProbe used 2
+# Clean up.
+ttl sub test TtlBotProbe fate clear
+ttl sub test TtlBotProbe wipe
+kill @e[tag=ttl.test.sub]
+ttl naming test TtlBotProbe forget Testdown
+ttl naming test TtlBotProbe forget Testboss
+ttl naming test TtlBotProbe forget Testfall
+ttl sub test TtlBotProbe slots clear
+ttl sub test TtlBotProbe fast off
+ttl probe cleanup
+ttlbot remove TtlBotSubB
+ttlbot remove TtlBotProbe

@@ -13,7 +13,7 @@ const TtlDiscordBugs = {
 
   queue(server) {
     try {
-      var raw = String(server.persistentData.getString(this.KEY))
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       return raw ? JSON.parse(raw) : []
     } catch (e) {
       return []
@@ -46,7 +46,7 @@ const TtlDiscordBugs = {
     var list = this.queue(server)
     list.push({ n: name, d: discord, t: text, at: Date.now() })
     while (list.length > 20) list.shift()
-    server.persistentData.putString(this.KEY, JSON.stringify(list))
+    TtlStore.putJSON(server.persistentData, this.KEY, list)
     console.info(`[ttl] discord bug report from ${name} (@${discord}) queued until they join`)
     return `Thanks, ${name}! Saved: it becomes a GitHub issue the next time you join the server.`
   },
@@ -56,7 +56,7 @@ const TtlDiscordBugs = {
     var list = this.queue(server)
     var mine = list.filter(r => r.n.toLowerCase() === name.toLowerCase())
     if (!mine.length) return
-    server.persistentData.putString(this.KEY, JSON.stringify(list.filter(r => mine.indexOf(r) < 0)))
+    TtlStore.putJSON(server.persistentData, this.KEY, list.filter(r => mine.indexOf(r) < 0))
     // /bug allows one report a minute per player.
     mine.forEach((r, i) => server.scheduleInTicks(1 + i * 1300, () => this.file(server, name, r.d, r.t)))
   }

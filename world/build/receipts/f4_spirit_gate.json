@@ -1,0 +1,71 @@
+{
+ "id": "f4_spirit_gate",
+ "anchor_id": "spirit_gate",
+ "title": "Moss-grown stone arch (Spirit Gate pin, inert)",
+ "status": "BUILT-interpretation",
+ "canon": "Spirit Gate pin (held: Ramiris' entrance belongs in Ulgr Nature Park)",
+ "era": "just after the Kijin naming (anime ep. 10)",
+ "anchor_xyz": [
+  -286,
+  70,
+  350
+ ],
+ "bluemap": "http://127.0.0.1:8101/#tensura:-286:70:350:60:0:0:0:0:perspective",
+ "boxes_placed": [
+  {
+   "what": "Moss-grown stone arch (Spirit Gate pin, inert)",
+   "from": [
+    -292,
+    69,
+    339
+   ],
+   "to": [
+    -274,
+    78,
+    356
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261125-005503-74"
+ ],
+ "undo": "undo j20261125-005503-74 (newest first); before-state also in world/build/programs/f4_anchors/before_spirit_gate.pkl",
+ "sources": [
+  {
+   "url": "C:/ttl/r2-handover/06-lore-en-bronnen/sites.tsv",
+   "what": "spirit_gate: official_geography_conflict, hold_canonical_jura_gateway: \"The entrance to Ramiris's Dwelling of Spirits is in Ulgr Nature Park, north of Ulgracia\"; \"The unchanged Jura J pin can remain inert internal compatibility data or become a neutral local arch only\"; off: Ramiris doorway label, teleport, #22 event"
+  },
+  {
+   "url": "https://www.ten-sura.com/map",
+   "what": "official World Guide (as quoted in sites.tsv and ulgr_nature_park): the Dwelling of Spirits entrance is in Ulgr Nature Park"
+  },
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no22",
+   "what": "Anime #22: Ramiris and the Dwelling (later than the opening)"
+  }
+ ],
+ "literal": "The canon entrance is in Ulgr Nature Park (built there); nothing canon stands at this Jura pin.",
+ "interpretation": "Our interpretation: a neutral, inert moss-grown stone arch (two 2x2 pillars, 3-wide x 4-high opening, inverted-stair arch, chiseled keystone, broken crown, vines, three fallen stones) in a 5.5-block moss glade, on a 3-wide spur from southern_royal_road (spirit_gate_spur). No portal blocks, no sign, no label, no teleport. The repo's spirit_gate.nbt (doorway to ttl:spirit_domain) was deliberately NOT used.",
+ "inventory": "Repo kit spirit_gate.nbt (a working doorway into ttl:spirit_domain: excluded by the hold), Tensura hell gates (Hell theme), goblin arches (wooden village gate), Iron's Spellbooks room_origin_arch (dungeon interior). Own build.",
+ "checks": {
+  "transfer_1to1": "live read of the box after the job(s) vs every planned cell with tools/verify_build.py's compare: 100.00 % of 651 cells (216 solid build cells 100.00 %), 0 unexpected fluids",
+  "floating": "26-connected ground flood fill over the box: 0 floating build cells; natural blocks newly floating after felling: 0 (orphan leaves removed by the cleanup job where listed)",
+  "walk": "walk points (solid floor + 2 free above, at ground level): [[-286, 341, 69], [-286, 342, 69], [-286, 343, 69], [-286, 344, 69], [-286, 345, 69], [-286, 346, 69], [-286, 347, 69], [-286, 348, 69], [-286, 349, 69], [-286, 350, 69], [-286, 351, 69], [-286, 352, 69], [-286, 353, 69]]",
+  "forest": "canopy columns in the 8..20 ring round the anchor: 74.9 % before, 74.4 % after",
+  "lanterns": "on a post or a chain only",
+  "notes": [
+   "felled 120 log/stem/cap cells near (-286,351) r6 arch glade",
+   "felled 48 log/stem/cap cells near (-285,341) r0 spur corridor"
+  ]
+ },
+ "transfer_1to1": "100.00 % of 651",
+ "ref_images": [
+  "world/build/forge/f4_spirit_gate_preview_1.png"
+ ],
+ "after_render": null,
+ "programs": [
+  "world/build/programs/f4_anchors/sites.py",
+  "world/build/programs/f4_anchors/spirit_gate_program.json"
+ ],
+ "source_sync": "world/build/programs/source_sync/f4.py (exclude site bit; trails where built); tools/world/check_sync.py F4 checks"
+}

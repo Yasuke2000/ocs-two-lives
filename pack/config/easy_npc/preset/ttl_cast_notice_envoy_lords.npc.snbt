@@ -1,0 +1,88 @@
+{
+  PresetMetadata:{
+    access:"PUBLIC",
+    author:"OCS Two Lives",
+    category:"Story",
+    created:1790000000000L,
+    description:"A majin envoy of a Demon Lord who demands fealty or offers a pact (the World's Notice).",
+    entityTypeId:"easy_npc:humanoid",
+    modified:1790000000000L,
+    name:"Majin Envoy",
+    variantType:"JAYJASONBO",
+    version:"1.0.0"
+  },
+  data:{
+    ActionData:{
+      ActionEventSet:{
+        ON_INTERACTION:[
+          {
+            Type:"OPEN_DEFAULT_DIALOG"
+          }
+        ]
+      }
+    },
+    CustomName:'{"color":"#8A2BE2","text":"Majin Envoy"}',
+    CustomNameVisible:1b,
+    DialogData:{
+      DialogDataSet:[
+        {
+          Buttons:[
+            {
+              Actions:[
+                {
+                  Cmd:"/ttl story talk notice_envoy_lords",
+                  ExecAsUser:1b,
+                  PermLevel:0,
+                  Type:"COMMAND"
+                },
+                {
+                  Type:"CLOSE_DIALOG"
+                }
+              ],
+              Label:"button_talk",
+              Name:"Talk"
+            },
+            {
+              Actions:[
+                {
+                  Type:"CLOSE_DIALOG"
+                }
+              ],
+              Label:"button_leave",
+              Name:"Goodbye"
+            }
+          ],
+          Label:"default",
+          Name:"Majin Envoy",
+          Priority:5,
+          Texts:[
+            {
+              Text:"A majin with a heavy aura leans on your Town Hall as if he owned it. Perhaps his master thinks he does."
+            }
+          ]
+        }
+      ],
+      Type:"STANDARD"
+    },
+    EasyNPCVersion:3,
+    Invulnerable:1b,
+    ObjectiveData:{
+      ObjectiveDataSet:[
+        {
+          Type:"LOOK_AT_PLAYER"
+        },
+        {
+          Type:"LOOK_AT_RESET"
+        }
+      ]
+    },
+    PersistenceRequired:1b,
+    PresetUUID:[I;397654498,299914376,-1483230604,1998008813],
+    VariantType:"JAYJASONBO",
+    SkinData:{
+      Texture:"ttl:textures/entity/npc/look_kijin_1.png",
+      Type:"RESOURCE_LOCATION"
+    },
+    id:"easy_npc:humanoid"
+  }
+}

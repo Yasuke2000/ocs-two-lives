@@ -1,0 +1,55 @@
+# The tick spine and the away ledger (GD-A1: world/day.js, world/away.js, design/data/away.toml; GRAND_DESIGN §2.1-2.4, §2.7).
+# `ttl day|away expect ...` print "ttl: ..." when a value is wrong. Test hooks shift stored stamps, never the clock (A4).
+# Expect in the log: "[ttl] day <n> done steps=... broken=0 (fire" and "(catchup", "[ttl] day: test timer away_due fired",
+# "[ttl] away: TtlBotAway claimed 46 bronze", and no "[ttl] day <step> failed".
+ttlbot spawn TtlBotAway
+@sleep 2
+ttl guild test TtlBotAway life2
+ttl away test TtlBotAway reset
+clear TtlBotAway
+# One line with 46 bronze in the purse; the same kind + key merges (A9): one line, count 2, purse 92.
+ttl away note TtlBotAway exped gobta_road 46
+ttl away expect TtlBotAway lines exped 1
+ttl away expect TtlBotAway purse 46
+ttl away note TtlBotAway exped gobta_road 46
+ttl away expect TtlBotAway lines exped 1
+ttl away expect TtlBotAway count exped 2
+ttl away expect TtlBotAway purse 92
+ttl away note TtlBotAway market blumund 0
+ttl away expect TtlBotAway lines 2
+# Away factor (A1): 100 h away -> 0.5, 200 h -> dormant.
+ttl away test TtlBotAway offline 100
+ttl away expect TtlBotAway factor 0.5
+ttl away test TtlBotAway offline 200
+ttl away expect TtlBotAway factor 0
+ttl away test TtlBotAway offline 1
+ttl away expect TtlBotAway factor 1
+# The claim pays the purse once, as a faucet; a second claim pays nothing.
+execute as TtlBotAway run ttl report claim
+ttl econ expect TtlBotAway balance 92
+ttl away expect TtlBotAway purse 0
+execute as TtlBotAway run ttl report claim
+ttl econ expect TtlBotAway balance 92
+# world_day through the director: every step runs, none fails.
+ttl events fire world_day
+ttl day expect why fire
+ttl day expect failed 0
+# Catch-up after downtime: 5 missed days replay only max_catchup_days (2), 5 s apart.
+ttl day test missed 5
+ttl day tick
+ttl day expect catchup 2
+@sleep 7
+ttl day expect why catchup
+ttl day expect failed 0
+# Timers: finished by hand, and by the clock pass once due.
+ttl day timer test away_t 3600
+ttl day expect timer away_t yes
+ttl day timer finish away_t
+ttl day expect timer away_t no
+ttl day timer test away_due 0
+ttl day tick
+ttl day expect timer away_due no
+ttl day status
+ttl away test TtlBotAway reset
+clear TtlBotAway
+ttlbot remove TtlBotAway

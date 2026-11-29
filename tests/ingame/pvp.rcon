@@ -1,0 +1,61 @@
+# The PvP rules pass (WP-W4: pvp/pvp.js, pvp/commands.js; design/data/pvp.toml). Two Life 2 bots on the Wave 0 probe
+# platform (x 0, y 150, z -3000), in no nation. A real blow (`damage ... by`) outside arenas, wars and quests is cancelled
+# (the victim keeps 20 health); a shared quest window (stage ttl.quest.pvp.t1 on both) lets it land; a staff war flag
+# (/ttl absorb war) allows it only inside war hours (forced on and off by the test hook); the legion and the subordinates ask
+# the same pass (`ttl pvp simulate` prints the verdict their owner rule gets).
+# Expect in the log: "[ttl] pvp: TtlBotPvpE -> TtlBotPvpF: refused (outside arenas, wars and quests)", "... allowed (quest)",
+# "... allowed (war)", "... refused (war, but outside war hours (19-23 Brussels))".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotPvpE
+ttlbot spawn TtlBotPvpF
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotPvpE life2
+ttl nation test TtlBotPvpF life2
+ttl pvp test stage TtlBotPvpE t1 off
+ttl pvp test stage TtlBotPvpF t1 off
+ttl pvp test hours off
+ttl absorb war clear
+gamemode survival TtlBotPvpE
+gamemode survival TtlBotPvpF
+execute in minecraft:overworld run tp TtlBotPvpE 2 150 -3006
+execute in minecraft:overworld run tp TtlBotPvpF 3 150 -3006
+effect give TtlBotPvpF minecraft:resistance 60 0 true
+effect give TtlBotPvpF minecraft:instant_health 1 5 true
+@sleep 1
+ttl pvp
+# Outside arenas, wars and quests: refused, the blow does nothing.
+ttl pvp expect TtlBotPvpE TtlBotPvpF refused outside
+ttl pvp simulate TtlBotPvpE TtlBotPvpF
+damage TtlBotPvpF 4 minecraft:player_attack by TtlBotPvpE
+execute if data entity TtlBotPvpF {Health:20.0f}
+# A quest window on both: allowed, the blow lands.
+ttl pvp test stage TtlBotPvpE t1 on
+ttl pvp test stage TtlBotPvpF t1 on
+ttl pvp expect TtlBotPvpE TtlBotPvpF allowed quest
+@sleep 1
+damage TtlBotPvpF 4 minecraft:player_attack by TtlBotPvpE
+execute unless data entity TtlBotPvpF {Health:20.0f}
+ttl pvp test stage TtlBotPvpE t1 off
+ttl pvp test stage TtlBotPvpF t1 off
+ttl pvp expect TtlBotPvpE TtlBotPvpF refused outside
+# A war (the staff flag; nations at war read the same TtlAbsorb.atWar): only inside war hours.
+ttl absorb war TtlBotPvpE TtlBotPvpF
+ttl pvp test hours on
+ttl pvp expect TtlBotPvpE TtlBotPvpF allowed war
+ttl pvp test hours never
+ttl pvp expect TtlBotPvpE TtlBotPvpF refused war
+ttl pvp simulate TtlBotPvpE TtlBotPvpF
+ttl pvp test hours off
+ttl absorb war clear
+ttl pvp expect TtlBotPvpE TtlBotPvpF refused outside
+ttl pvp log
+# Clean up.
+effect clear TtlBotPvpF
+gamemode creative TtlBotPvpE
+gamemode creative TtlBotPvpF
+ttl probe cleanup
+ttlbot remove TtlBotPvpE
+ttlbot remove TtlBotPvpF
+ttlbot remove TtlBotProbe

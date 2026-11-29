@@ -1,0 +1,30 @@
+# EP0: the TenSura Guild jar for the Laplace entity only (ECONOMY_POLITICS_DESIGN §3.2; compat/tensura_guild.js, datapack
+# overrides in pack/kubejs/data/tensura_guild/, tools/gen_guild_overrides.py). `ttl laplace expect` prints "ttl: ..." when wrong.
+# Expect in the log: "[ttl] tensura_guild: Yuuki refused at ...", "[ttl] tensura_guild: an untagged Laplace refused at ...",
+# and the two Wave 0 reruns "probe dwarf_click ok verdict=pass", "probe statue ok verdict=pass" (results in
+# <server>/local/ttl-probe/probe_tensura.json, copied to world/build/receipts/).
+ttl laplace expect jar 1
+ttl laplace expect natural 0
+ttl laplace expect yuuki 0
+ttlbot spawn TtlBotProbe
+@sleep 3
+ttl probe setup
+@sleep 1
+# L3 Yuuki and a stray (untagged) Laplace are refused on the probe platform (open sea, far from every build).
+execute in minecraft:overworld run summon tensura_guild:yuuki_kagurazaka 0 151 -3000
+execute in minecraft:overworld run summon tensura_guild:laplace 1 151 -3000
+@sleep 1
+ttl laplace expect yuuki 0
+ttl laplace expect natural 0
+# L7: the guild advancements are never granted by play and have no display (granting by hand shows nothing).
+advancement grant TtlBotProbe only tensura_guild:free_guild
+advancement revoke TtlBotProbe only tensura_guild:free_guild
+# Wave 0 reruns with the jar: the dwarf keeps Tensura's trade menu (L5 overrides), the Laplace statue refuses naming.
+ttl probe dwarf_click fresh
+@sleep 12
+ttl probe dwarf_click
+ttl probe statue fresh
+@sleep 6
+ttl probe statue
+ttl probe cleanup
+ttlbot remove TtlBotProbe

@@ -1,0 +1,2483 @@
+{
+ "what": "Own-world generator rasters (tools/world/svg2rasters.py, design/architecture/own-world.md).",
+ "version": 1,
+ "source_sha256": "31cc04812f2ba6d67502aa5c3e4d5aef97bfb1243e3f53b552121551f16deaf2",
+ "seed": 2026,
+ "box": {
+  "x0": -7680,
+  "z0": -6144,
+  "x1": 5120,
+  "z1": 5120,
+  "width_px": 3200,
+  "height_px": 2816,
+  "content": [
+   -6256,
+   -4800,
+   3720,
+   3896
+  ],
+  "sea_margin": 1200,
+  "region": 512
+ },
+ "pixel": {
+  "blocks": 4,
+  "sample": "centre",
+  "rows": "north to south (+z)",
+  "world_to_px": "u = (x - x0) / 4 - 0.5, v = (z - z0) / 4 - 0.5 (pixel centres)"
+ },
+ "sea_level": 63,
+ "files": {
+  "height": {
+   "file": "height.png",
+   "format": "gray16",
+   "value": "round((H + 64) * 16)",
+   "scale": 16,
+   "offset": 64,
+   "meaning": "H = designed surface = y of the first air block; offset = (H-128)/128"
+  },
+  "rugged": {
+   "file": "rugged.png",
+   "format": "gray8",
+   "value": "round(rugged * 255)",
+   "classes": [
+    [
+     "flat",
+     0.0,
+     0.1,
+     8.0
+    ],
+    [
+     "rolling",
+     0.1,
+     0.45,
+     5.0
+    ],
+    [
+     "hills",
+     0.45,
+     0.75,
+     3.0
+    ],
+    [
+     "alpine",
+     0.75,
+     1.0,
+     1.5
+    ]
+   ],
+   "factor": [
+    [
+     0.0,
+     8.0
+    ],
+    [
+     0.1,
+     8.0
+    ],
+    [
+     0.3,
+     5.0
+    ],
+    [
+     0.6,
+     3.0
+    ],
+    [
+     0.8,
+     1.5
+    ],
+    [
+     1.0,
+     1.5
+    ]
+   ],
+   "jaggedness": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.8,
+     0.0
+    ],
+    [
+     1.0,
+     0.6
+    ]
+   ]
+  },
+  "water": {
+   "file": "water.png",
+   "format": "gray16",
+   "value": "0 = dry, else level + 64",
+   "offset": 64,
+   "meaning": "level = y of the first air above the water; fill sources from the bed to level - 1"
+  },
+  "road": {
+   "file": "road.png",
+   "format": "gray8",
+   "classes": {
+    "none": 0,
+    "corridor": 1,
+    "trail": 2,
+    "main": 3,
+    "trail_bridge": 4,
+    "main_bridge": 5
+   }
+  },
+  "biome": {
+   "file": "biome.png",
+   "format": "palette8",
+   "biomes": [
+    "#ocean",
+    "minecraft:beach",
+    "minecraft:birch_forest",
+    "minecraft:dark_forest",
+    "minecraft:desert",
+    "minecraft:forest",
+    "minecraft:frozen_peaks",
+    "minecraft:jagged_peaks",
+    "minecraft:jungle",
+    "minecraft:meadow",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:plains",
+    "minecraft:river",
+    "minecraft:snowy_plains",
+    "minecraft:snowy_slopes",
+    "minecraft:sparse_jungle",
+    "minecraft:stony_peaks",
+    "minecraft:stony_shore",
+    "minecraft:swamp",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:windswept_hills",
+    "minecraft:wooded_badlands",
+    "tensura:ancient_forest",
+    "tensura:barren_land",
+    "tensura:desert_of_death",
+    "minecraft:taiga",
+    "minecraft:badlands",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:windswept_savanna"
+   ],
+   "auto": {
+    "#ocean": "vanilla's ocean biome by depth and temperature"
+   }
+  },
+  "sites": {
+   "file": "sites.png",
+   "format": "gray8",
+   "value": "1-based index into sites (plated, inside r)"
+  },
+  "exclude": {
+   "file": "exclude.png",
+   "format": "gray8",
+   "bits": {
+    "site": 1,
+    "road": 2,
+    "cavity": 4
+   },
+   "margins": {
+    "site": 48,
+    "road": 8,
+    "cavity": 8
+   }
+  }
+ },
+ "jura": {
+  "core": 200,
+  "band": 600,
+  "core_biome": "tensura:ancient_forest",
+  "band_biome": "minecraft:dark_forest"
+ },
+ "sites": [
+  {
+   "id": "tempest",
+   "kind": "clearing",
+   "x": 0,
+   "z": 0,
+   "r": 148,
+   "plated": true,
+   "y": 70,
+   "index": 1,
+   "fade": 74,
+   "biome": "minecraft:plains",
+   "margin": 64.0
+  },
+  {
+   "id": "arrival",
+   "kind": "clearing",
+   "x": 0,
+   "z": -1000,
+   "r": 60,
+   "plated": true,
+   "y": 71,
+   "index": 2,
+   "fade": 30,
+   "biome": "minecraft:plains",
+   "margin": 48.0
+  },
+  {
+   "id": "wayfarers_camp",
+   "kind": "clearing",
+   "x": 15,
+   "z": -985,
+   "r": 8,
+   "plated": false,
+   "y": 71
+  },
+  {
+   "id": "sealed_cave",
+   "kind": "carve",
+   "x": -120,
+   "z": -400,
+   "r": 75,
+   "plated": true,
+   "y": 77,
+   "index": 3,
+   "fade": 38,
+   "biome": null,
+   "margin": 48.0,
+   "cover": 6
+  },
+  {
+   "id": "goblin_village",
+   "kind": "village",
+   "x": -530,
+   "z": -220,
+   "r": 56,
+   "plated": true,
+   "y": 72,
+   "index": 4,
+   "fade": 28,
+   "biome": "minecraft:plains",
+   "margin": 48.0
+  },
+  {
+   "id": "spirit_gate",
+   "kind": "lakeside",
+   "x": -285,
+   "z": 350,
+   "r": 70,
+   "plated": true,
+   "y": 70,
+   "index": 5,
+   "fade": 35,
+   "biome": "minecraft:plains",
+   "margin": 48.0
+  },
+  {
+   "id": "shizu_spawn",
+   "kind": "clearing",
+   "x": -420,
+   "z": -80,
+   "r": 8,
+   "plated": false,
+   "y": 72
+  },
+  {
+   "id": "outcast_road",
+   "kind": "clearing",
+   "x": 0,
+   "z": 52,
+   "r": 8,
+   "plated": false,
+   "y": 70
+  },
+  {
+   "id": "treyni_grove",
+   "kind": "village",
+   "x": 320,
+   "z": 470,
+   "r": 56,
+   "plated": true,
+   "y": 72,
+   "index": 6,
+   "fade": 28,
+   "biome": null,
+   "margin": 48.0
+  },
+  {
+   "id": "treyni_shrine",
+   "kind": "clearing",
+   "x": 500,
+   "z": 600,
+   "r": 36,
+   "plated": true,
+   "y": 71,
+   "index": 7,
+   "fade": 24,
+   "biome": "minecraft:meadow",
+   "margin": 48.0
+  },
+  {
+   "id": "ogre_village_ruin",
+   "kind": "village",
+   "x": 500,
+   "z": 300,
+   "r": 32,
+   "plated": true,
+   "y": 105,
+   "index": 8,
+   "fade": 24,
+   "biome": "minecraft:windswept_forest",
+   "margin": 48.0
+  },
+  {
+   "id": "dwargon",
+   "kind": "carve",
+   "x": 780,
+   "z": -1390,
+   "r": 127,
+   "plated": true,
+   "y": 146,
+   "index": 9,
+   "fade": 64,
+   "biome": null,
+   "margin": 48.0,
+   "cover": 6
+  },
+  {
+   "id": "dwargo",
+   "kind": "clearing",
+   "x": 780,
+   "z": -1490,
+   "r": 8,
+   "plated": false,
+   "y": 188
+  },
+  {
+   "id": "dwargon_throne",
+   "kind": "clearing",
+   "x": 780,
+   "z": -1496,
+   "r": 8,
+   "plated": false,
+   "y": 182
+  },
+  {
+   "id": "kaijin_smithy",
+   "kind": "clearing",
+   "x": 768,
+   "z": -1474,
+   "r": 8,
+   "plated": false,
+   "y": 198
+  },
+  {
+   "id": "dwarf_village",
+   "kind": "village",
+   "x": 1000,
+   "z": -1000,
+   "r": 124,
+   "plated": true,
+   "y": 72,
+   "index": 10,
+   "fade": 62,
+   "biome": "minecraft:meadow",
+   "margin": 64.0
+  },
+  {
+   "id": "dwarven_arena",
+   "kind": "clearing",
+   "x": 1100,
+   "z": -980,
+   "r": 58,
+   "plated": true,
+   "y": 72,
+   "index": 11,
+   "fade": 29,
+   "biome": "minecraft:meadow",
+   "margin": 48.0
+  },
+  {
+   "id": "dragons_nest",
+   "kind": "clearing",
+   "x": 596,
+   "z": -1908,
+   "r": 85,
+   "plated": true,
+   "y": 272,
+   "index": 12,
+   "fade": 42,
+   "biome": "minecraft:stony_peaks",
+   "margin": 48.0
+  },
+  {
+   "id": "ameld_source",
+   "kind": "clearing",
+   "x": 200,
+   "z": -1240,
+   "r": 8,
+   "plated": false,
+   "y": 82
+  },
+  {
+   "id": "ameld_mouth",
+   "kind": "coast",
+   "x": 2161,
+   "z": 1205,
+   "r": 8,
+   "plated": false,
+   "y": 61
+  },
+  {
+   "id": "lake_siss",
+   "kind": "lakeside",
+   "x": 1100,
+   "z": -100,
+   "r": 96,
+   "plated": false,
+   "y": 66
+  },
+  {
+   "id": "lizardmen_village",
+   "kind": "lakeside",
+   "x": 1100,
+   "z": 265,
+   "r": 60,
+   "plated": true,
+   "y": 65,
+   "index": 13,
+   "fade": 30,
+   "biome": "minecraft:swamp",
+   "margin": 48.0
+  },
+  {
+   "id": "lizardmen_caverns",
+   "kind": "carve",
+   "x": 1300,
+   "z": 520,
+   "r": 64,
+   "plated": true,
+   "y": 102,
+   "index": 14,
+   "fade": 32,
+   "biome": "minecraft:swamp",
+   "margin": 48.0,
+   "cover": 6
+  },
+  {
+   "id": "orc_camp",
+   "kind": "village",
+   "x": 1750,
+   "z": 550,
+   "r": 60,
+   "plated": true,
+   "y": 69,
+   "index": 15,
+   "fade": 30,
+   "biome": "minecraft:plains",
+   "margin": 48.0
+  },
+  {
+   "id": "blumund",
+   "kind": "clearing",
+   "x": -1500,
+   "z": -620,
+   "r": 97,
+   "plated": true,
+   "y": 65,
+   "index": 16,
+   "fade": 48,
+   "biome": null,
+   "margin": 48.0
+  },
+  {
+   "id": "ballachia",
+   "kind": "clearing",
+   "x": -2450,
+   "z": -450,
+   "r": 68,
+   "plated": true,
+   "y": 72,
+   "index": 17,
+   "fade": 34,
+   "biome": null,
+   "margin": 48.0
+  },
+  {
+   "id": "englassia",
+   "kind": "clearing",
+   "x": -2900,
+   "z": -550,
+   "r": 124,
+   "plated": true,
+   "y": 76,
+   "index": 18,
+   "fade": 62,
+   "biome": null,
+   "margin": 48.0
+  },
+  {
+   "id": "marris",
+   "kind": "clearing",
+   "x": -2116,
+   "z": -1498,
+   "r": 101,
+   "plated": true,
+   "y": 67,
+   "index": 19,
+   "fade": 50,
+   "biome": null,
+   "margin": 48.0
+  },
+  {
+   "id": "siltrosso",
+   "kind": "coast",
+   "x": -2434,
+   "z": -1508,
+   "r": 66,
+   "plated": true,
+   "y": 65,
+   "index": 20,
+   "fade": 33,
+   "biome": null,
+   "margin": 48.0
+  },
+  {
+   "id": "lubelius",
+   "kind": "plateau",
+   "x": -3857,
+   "z": -744,
+   "r": 160,
+   "plated": true,
+   "y": 67,
+   "index": 21,
+   "fade": 48,
+   "biome": null,
+   "margin": 48.0
+  },
+  {
+   "id": "sacred_mountain",
+   "kind": "plateau",
+   "x": -4374,
+   "z": -882,
+   "r": 20,
+   "plated": true,
+   "y": 264,
+   "index": 22,
+   "fade": 8,
+   "biome": null,
+   "margin": 48.0
+  },
+  {
+   "id": "coleus",
+   "kind": "clearing",
+   "x": -3520,
+   "z": -860,
+   "r": 73,
+   "plated": true,
+   "y": 69,
+   "index": 23,
+   "fade": 36,
+   "biome": "minecraft:desert",
+   "margin": 48.0
+  },
+  {
+   "id": "heaven_tower",
+   "kind": "clearing",
+   "x": -4200,
+   "z": -200,
+   "r": 84,
+   "plated": true,
+   "y": 73,
+   "index": 24,
+   "fade": 42,
+   "biome": "minecraft:desert",
+   "margin": 48.0
+  },
+  {
+   "id": "morgdahl",
+   "kind": "clearing",
+   "x": -3200,
+   "z": 330,
+   "r": 61,
+   "plated": true,
+   "y": 72,
+   "index": 25,
+   "fade": 30,
+   "biome": null,
+   "margin": 48.0
+  },
+  {
+   "id": "raja",
+   "kind": "lakeside",
+   "x": -2850,
+   "z": 360,
+   "r": 71,
+   "plated": true,
+   "y": 74,
+   "index": 26,
+   "fade": 36,
+   "biome": null,
+   "margin": 48.0
+  },
+  {
+   "id": "nostraille",
+   "kind": "clearing",
+   "x": -2550,
+   "z": 330,
+   "r": 66,
+   "plated": true,
+   "y": 76,
+   "index": 27,
+   "fade": 33,
+   "biome": null,
+   "margin": 48.0
+  },
+  {
+   "id": "yuzalgh",
+   "kind": "clearing",
+   "x": -2350,
+   "z": 300,
+   "r": 8,
+   "plated": false,
+   "y": 76
+  },
+  {
+   "id": "yggdonia",
+   "kind": "clearing",
+   "x": -2150,
+   "z": -80,
+   "r": 8,
+   "plated": false,
+   "y": 75
+  },
+  {
+   "id": "filtwood",
+   "kind": "clearing",
+   "x": -1112,
+   "z": 2152,
+   "r": 8,
+   "plated": false,
+   "y": 66
+  },
+  {
+   "id": "ghastone",
+   "kind": "clearing",
+   "x": -3200,
+   "z": -300,
+   "r": 8,
+   "plated": false,
+   "y": 72
+  },
+  {
+   "id": "rostia",
+   "kind": "clearing",
+   "x": -2780,
+   "z": 200,
+   "r": 8,
+   "plated": false,
+   "y": 73
+  },
+  {
+   "id": "sainte_malukshure",
+   "kind": "clearing",
+   "x": -2427,
+   "z": 1651,
+   "r": 8,
+   "plated": false,
+   "y": 64
+  },
+  {
+   "id": "ulgr_nature_park",
+   "kind": "plateau",
+   "x": -784,
+   "z": 2260,
+   "r": 63,
+   "plated": true,
+   "y": 111,
+   "index": 28,
+   "fade": 32,
+   "biome": null,
+   "margin": 48.0
+  },
+  {
+   "id": "elmine",
+   "kind": "clearing",
+   "x": -1456,
+   "z": 1588,
+   "r": 100,
+   "plated": true,
+   "y": 76,
+   "index": 29,
+   "fade": 50,
+   "biome": null,
+   "margin": 64.0
+  },
+  {
+   "id": "jia",
+   "kind": "plateau",
+   "x": 200,
+   "z": 2450,
+   "r": 68,
+   "plated": true,
+   "y": 235,
+   "index": 30,
+   "fade": 34,
+   "biome": null,
+   "margin": 48.0
+  },
+  {
+   "id": "laura",
+   "kind": "plateau",
+   "x": 1340,
+   "z": 1180,
+   "r": 60,
+   "plated": true,
+   "y": 68,
+   "index": 31,
+   "fade": 32,
+   "biome": "minecraft:savanna_plateau",
+   "margin": 64.0
+  },
+  {
+   "id": "forgotten_dragon_city",
+   "kind": "clearing",
+   "x": 2650,
+   "z": 800,
+   "r": 100,
+   "plated": true,
+   "y": 69,
+   "index": 32,
+   "fade": 50,
+   "biome": null,
+   "margin": 64.0
+  },
+  {
+   "id": "clayman_castle",
+   "kind": "clearing",
+   "x": 3128,
+   "z": -596,
+   "r": 90,
+   "plated": true,
+   "y": 70,
+   "index": 33,
+   "fade": 45,
+   "biome": null,
+   "margin": 48.0
+  },
+  {
+   "id": "amrita",
+   "kind": "carve",
+   "x": 3476,
+   "z": -644,
+   "r": 63,
+   "plated": true,
+   "y": 83,
+   "index": 34,
+   "fade": 32,
+   "biome": null,
+   "margin": 48.0,
+   "cover": 6
+  },
+  {
+   "id": "nasca",
+   "kind": "plateau",
+   "x": 3200,
+   "z": -1800,
+   "r": 90,
+   "plated": true,
+   "y": 70,
+   "index": 35,
+   "fade": 45,
+   "biome": null,
+   "margin": 48.0
+  },
+  {
+   "id": "great_holy_mountain",
+   "kind": "clearing",
+   "x": 3350,
+   "z": -1350,
+   "r": 80,
+   "plated": true,
+   "y": 244,
+   "index": 36,
+   "fade": 40,
+   "biome": null,
+   "margin": 48.0
+  },
+  {
+   "id": "el_dorado",
+   "kind": "clearing",
+   "x": -4940,
+   "z": 3164,
+   "r": 100,
+   "plated": true,
+   "y": 71,
+   "index": 37,
+   "fade": 50,
+   "biome": null,
+   "margin": 64.0
+  },
+  {
+   "id": "el_dorado_volcano",
+   "kind": "clearing",
+   "x": -4450,
+   "z": 3390,
+   "r": 8,
+   "plated": false,
+   "y": 206
+  },
+  {
+   "id": "frost_palace",
+   "kind": "clearing",
+   "x": -2736,
+   "z": -3914,
+   "r": 89,
+   "plated": true,
+   "y": 102,
+   "index": 38,
+   "fade": 44,
+   "biome": "minecraft:snowy_plains",
+   "margin": 48.0
+  },
+  {
+   "id": "blumund_road",
+   "kind": "clearing",
+   "x": -1340,
+   "z": -520,
+   "r": 8,
+   "plated": false,
+   "y": 64
+  },
+  {
+   "id": "englassia_road",
+   "kind": "clearing",
+   "x": -2650,
+   "z": -520,
+   "r": 8,
+   "plated": false,
+   "y": 73
+  },
+  {
+   "id": "old_well",
+   "kind": "clearing",
+   "x": -1000,
+   "z": -340,
+   "r": 8,
+   "plated": false,
+   "y": 73
+  },
+  {
+   "id": "rookie_camp",
+   "kind": "clearing",
+   "x": -120,
+   "z": -560,
+   "r": 8,
+   "plated": false,
+   "y": 71
+  },
+  {
+   "id": "laura_farm_village",
+   "kind": "village",
+   "x": 1500,
+   "z": 1600,
+   "r": 100,
+   "plated": true,
+   "y": 65,
+   "index": 39,
+   "fade": 50,
+   "biome": null,
+   "margin": 64.0
+  }
+ ],
+ "lakes": [
+  {
+   "id": "tempest-west-lake",
+   "level": 68,
+   "depth": 6
+  },
+  {
+   "id": "lake-siss",
+   "level": 66,
+   "depth": 12
+  },
+  {
+   "id": "raja-lake",
+   "level": 72,
+   "depth": 4
+  },
+  {
+   "id": "coleus-oasis",
+   "level": 75,
+   "depth": 5
+  },
+  {
+   "id": "ulgr-spring",
+   "level": 92,
+   "depth": 4
+  },
+  {
+   "id": "clayman-moat",
+   "level": 76,
+   "depth": 5
+  },
+  {
+   "id": "laura-headwater-basin",
+   "level": 139,
+   "depth": 5
+  },
+  {
+   "id": "elmine-root-lake",
+   "level": 68,
+   "depth": 6
+  },
+  {
+   "id": "imperial-unnamed-basin",
+   "level": 68,
+   "depth": 5
+  },
+  {
+   "id": "el-dorado-eastern-lake",
+   "level": 68,
+   "depth": 5
+  },
+  {
+   "id": "englassia-capital-lake",
+   "level": 70,
+   "depth": 5
+  },
+  {
+   "id": "western-unnamed-basin",
+   "level": 68,
+   "depth": 5
+  },
+  {
+   "id": "southeastern-unnamed-basin",
+   "level": 68,
+   "depth": 4
+  }
+ ],
+ "rivers": [
+  {
+   "id": "great-ameld-headwaters",
+   "width": 10.0,
+   "reaches": [
+    {
+     "level": 91,
+     "from": [
+      195,
+      -1221
+     ],
+     "to": [
+      185,
+      -1180
+     ],
+     "length": 48
+    },
+    {
+     "level": 89,
+     "from": [
+      184,
+      -1176
+     ],
+     "to": [
+      173,
+      -1134
+     ],
+     "length": 48
+    },
+    {
+     "level": 87,
+     "from": [
+      172,
+      -1130
+     ],
+     "to": [
+      162,
+      -1079
+     ],
+     "length": 60
+    },
+    {
+     "level": 85,
+     "from": [
+      162,
+      -1075
+     ],
+     "to": [
+      160,
+      -1038
+     ],
+     "length": 44
+    },
+    {
+     "level": 83,
+     "from": [
+      160,
+      -1034
+     ],
+     "to": [
+      162,
+      -996
+     ],
+     "length": 44
+    },
+    {
+     "level": 81,
+     "from": [
+      162,
+      -992
+     ],
+     "to": [
+      168,
+      -948
+     ],
+     "length": 48
+    },
+    {
+     "level": 79,
+     "from": [
+      168,
+      -945
+     ],
+     "to": [
+      178,
+      -897
+     ],
+     "length": 56
+    },
+    {
+     "level": 77,
+     "from": [
+      179,
+      -894
+     ],
+     "to": [
+      191,
+      -851
+     ],
+     "length": 52
+    },
+    {
+     "level": 75,
+     "from": [
+      192,
+      -847
+     ],
+     "to": [
+      211,
+      -795
+     ],
+     "length": 64
+    },
+    {
+     "level": 73,
+     "from": [
+      212,
+      -791
+     ],
+     "to": [
+      230,
+      -756
+     ],
+     "length": 44
+    },
+    {
+     "level": 71,
+     "from": [
+      232,
+      -753
+     ],
+     "to": [
+      256,
+      -726
+     ],
+     "length": 44
+    },
+    {
+     "level": 69,
+     "from": [
+      259,
+      -724
+     ],
+     "to": [
+      289,
+      -704
+     ],
+     "length": 44
+    },
+    {
+     "level": 68,
+     "from": [
+      293,
+      -703
+     ],
+     "to": [
+      1060,
+      -251
+     ],
+     "length": 952
+    },
+    {
+     "level": 66,
+     "from": [
+      1063,
+      -248
+     ],
+     "to": [
+      1084,
+      -223
+     ],
+     "length": 40
+    }
+   ]
+  },
+  {
+   "id": "great-ameld-outlet",
+   "width": 18.0,
+   "reaches": [
+    {
+     "level": 66,
+     "from": [
+      1569,
+      -42
+     ],
+     "to": [
+      2021,
+      679
+     ],
+     "length": 956
+    },
+    {
+     "level": 65,
+     "from": [
+      2021,
+      683
+     ],
+     "to": [
+      2008,
+      733
+     ],
+     "length": 60
+    },
+    {
+     "level": 64,
+     "from": [
+      2007,
+      737
+     ],
+     "to": [
+      1994,
+      786
+     ],
+     "length": 56
+    },
+    {
+     "level": 63,
+     "from": [
+      1993,
+      790
+     ],
+     "to": [
+      2155,
+      1187
+     ],
+     "length": 472
+    }
+   ]
+  },
+  {
+   "id": "tempest-brook-upper",
+   "width": 7.0,
+   "reaches": [
+    {
+     "level": 63,
+     "from": [
+      -708,
+      -700
+     ],
+     "to": [
+      -703,
+      -711
+     ],
+     "length": 16
+    },
+    {
+     "level": 68,
+     "from": [
+      -598,
+      -713
+     ],
+     "to": [
+      -349,
+      -42
+     ],
+     "length": 828
+    }
+   ]
+  },
+  {
+   "id": "jura-sarion-river",
+   "width": 10.0,
+   "reaches": [
+    {
+     "level": 68,
+     "from": [
+      -341,
+      256
+     ],
+     "to": [
+      -144,
+      1162
+     ],
+     "length": 1120
+    },
+    {
+     "level": 67,
+     "from": [
+      -144,
+      1166
+     ],
+     "to": [
+      -138,
+      1214
+     ],
+     "length": 56
+    },
+    {
+     "level": 65,
+     "from": [
+      -136,
+      1218
+     ],
+     "to": [
+      -30,
+      1361
+     ],
+     "length": 192
+    },
+    {
+     "level": 64,
+     "from": [
+      -28,
+      1364
+     ],
+     "to": [
+      -1,
+      1405
+     ],
+     "length": 56
+    },
+    {
+     "level": 63,
+     "from": [
+      0,
+      1409
+     ],
+     "to": [
+      -91,
+      1705
+     ],
+     "length": 336
+    }
+   ]
+  },
+  {
+   "id": "western-trade-river",
+   "width": 14.0,
+   "reaches": [
+    {
+     "level": 80,
+     "from": [
+      -3348,
+      -1048
+     ],
+     "to": [
+      -3343,
+      -1026
+     ],
+     "length": 28
+    },
+    {
+     "level": 78,
+     "from": [
+      -3343,
+      -1022
+     ],
+     "to": [
+      -3335,
+      -989
+     ],
+     "length": 40
+    },
+    {
+     "level": 76,
+     "from": [
+      -3334,
+      -985
+     ],
+     "to": [
+      -3326,
+      -951
+     ],
+     "length": 40
+    },
+    {
+     "level": 74,
+     "from": [
+      -3325,
+      -947
+     ],
+     "to": [
+      -3318,
+      -913
+     ],
+     "length": 40
+    },
+    {
+     "level": 72,
+     "from": [
+      -3317,
+      -909
+     ],
+     "to": [
+      -3311,
+      -876
+     ],
+     "length": 40
+    },
+    {
+     "level": 70,
+     "from": [
+      -3310,
+      -872
+     ],
+     "to": [
+      -3306,
+      -839
+     ],
+     "length": 40
+    },
+    {
+     "level": 70,
+     "from": [
+      -3337,
+      -716
+     ],
+     "to": [
+      -3364,
+      -668
+     ],
+     "length": 60
+    },
+    {
+     "level": 68,
+     "from": [
+      -3366,
+      -665
+     ],
+     "to": [
+      -3325,
+      364
+     ],
+     "length": 1164
+    },
+    {
+     "level": 67,
+     "from": [
+      -3325,
+      368
+     ],
+     "to": [
+      -3205,
+      1045
+     ],
+     "length": 824
+    },
+    {
+     "level": 66,
+     "from": [
+      -3206,
+      1049
+     ],
+     "to": [
+      -3343,
+      1231
+     ],
+     "length": 244
+    },
+    {
+     "level": 65,
+     "from": [
+      -3344,
+      1235
+     ],
+     "to": [
+      -3350,
+      1272
+     ],
+     "length": 44
+    },
+    {
+     "level": 63,
+     "from": [
+      -3350,
+      1275
+     ],
+     "to": [
+      -3340,
+      1457
+     ],
+     "length": 196
+    }
+   ]
+  },
+  {
+   "id": "raja-stream",
+   "width": 6.0,
+   "reaches": [
+    {
+     "level": 78,
+     "from": [
+      -2720,
+      60
+     ],
+     "to": [
+      -2730,
+      98
+     ],
+     "length": 44
+    },
+    {
+     "level": 76,
+     "from": [
+      -2731,
+      102
+     ],
+     "to": [
+      -2742,
+      140
+     ],
+     "length": 44
+    },
+    {
+     "level": 74,
+     "from": [
+      -2743,
+      143
+     ],
+     "to": [
+      -2741,
+      183
+     ],
+     "length": 48
+    },
+    {
+     "level": 72,
+     "from": [
+      -2739,
+      186
+     ],
+     "to": [
+      -2785,
+      427
+     ],
+     "length": 292
+    }
+   ]
+  },
+  {
+   "id": "ulgr-spring-brook",
+   "width": 6.0,
+   "reaches": [
+    {
+     "level": 92,
+     "from": [
+      -567,
+      2324
+     ],
+     "to": [
+      -569,
+      2313
+     ],
+     "length": 16
+    },
+    {
+     "level": 91,
+     "from": [
+      -587,
+      2192
+     ],
+     "to": [
+      -593,
+      2165
+     ],
+     "length": 32
+    },
+    {
+     "level": 89,
+     "from": [
+      -594,
+      2161
+     ],
+     "to": [
+      -603,
+      2127
+     ],
+     "length": 40
+    },
+    {
+     "level": 87,
+     "from": [
+      -604,
+      2123
+     ],
+     "to": [
+      -613,
+      2089
+     ],
+     "length": 40
+    },
+    {
+     "level": 85,
+     "from": [
+      -614,
+      2086
+     ],
+     "to": [
+      -628,
+      2053
+     ],
+     "length": 40
+    },
+    {
+     "level": 83,
+     "from": [
+      -630,
+      2050
+     ],
+     "to": [
+      -646,
+      2017
+     ],
+     "length": 40
+    },
+    {
+     "level": 81,
+     "from": [
+      -648,
+      2014
+     ],
+     "to": [
+      -663,
+      1982
+     ],
+     "length": 40
+    },
+    {
+     "level": 79,
+     "from": [
+      -665,
+      1978
+     ],
+     "to": [
+      -676,
+      1945
+     ],
+     "length": 40
+    },
+    {
+     "level": 77,
+     "from": [
+      -677,
+      1941
+     ],
+     "to": [
+      -685,
+      1906
+     ],
+     "length": 40
+    },
+    {
+     "level": 75,
+     "from": [
+      -686,
+      1902
+     ],
+     "to": [
+      -693,
+      1868
+     ],
+     "length": 40
+    },
+    {
+     "level": 73,
+     "from": [
+      -694,
+      1864
+     ],
+     "to": [
+      -690,
+      1830
+     ],
+     "length": 40
+    },
+    {
+     "level": 71,
+     "from": [
+      -689,
+      1826
+     ],
+     "to": [
+      -680,
+      1792
+     ],
+     "length": 40
+    },
+    {
+     "level": 69,
+     "from": [
+      -679,
+      1788
+     ],
+     "to": [
+      -668,
+      1756
+     ],
+     "length": 40
+    },
+    {
+     "level": 67,
+     "from": [
+      -665,
+      1755
+     ],
+     "to": [
+      -632,
+      1739
+     ],
+     "length": 40
+    },
+    {
+     "level": 65,
+     "from": [
+      -629,
+      1737
+     ],
+     "to": [
+      -595,
+      1730
+     ],
+     "length": 40
+    },
+    {
+     "level": 63,
+     "from": [
+      -591,
+      1730
+     ],
+     "to": [
+      -555,
+      1727
+     ],
+     "length": 40
+    }
+   ]
+  },
+  {
+   "id": "laura-mountain-falls",
+   "width": 8.0,
+   "reaches": [
+    {
+     "level": 115,
+     "from": [
+      1474,
+      1078
+     ],
+     "to": [
+      1473,
+      1082
+     ],
+     "length": 8
+    },
+    {
+     "level": 113,
+     "from": [
+      1472,
+      1085
+     ],
+     "to": [
+      1462,
+      1119
+     ],
+     "length": 40
+    },
+    {
+     "level": 111,
+     "from": [
+      1461,
+      1123
+     ],
+     "to": [
+      1451,
+      1156
+     ],
+     "length": 40
+    },
+    {
+     "level": 109,
+     "from": [
+      1450,
+      1160
+     ],
+     "to": [
+      1439,
+      1194
+     ],
+     "length": 40
+    },
+    {
+     "level": 107,
+     "from": [
+      1438,
+      1198
+     ],
+     "to": [
+      1426,
+      1231
+     ],
+     "length": 40
+    },
+    {
+     "level": 105,
+     "from": [
+      1425,
+      1235
+     ],
+     "to": [
+      1414,
+      1269
+     ],
+     "length": 40
+    },
+    {
+     "level": 103,
+     "from": [
+      1412,
+      1272
+     ],
+     "to": [
+      1396,
+      1303
+     ],
+     "length": 40
+    },
+    {
+     "level": 101,
+     "from": [
+      1394,
+      1307
+     ],
+     "to": [
+      1376,
+      1337
+     ],
+     "length": 40
+    },
+    {
+     "level": 99,
+     "from": [
+      1374,
+      1340
+     ],
+     "to": [
+      1356,
+      1370
+     ],
+     "length": 40
+    },
+    {
+     "level": 97,
+     "from": [
+      1354,
+      1373
+     ],
+     "to": [
+      1350,
+      1408
+     ],
+     "length": 40
+    },
+    {
+     "level": 95,
+     "from": [
+      1350,
+      1412
+     ],
+     "to": [
+      1350,
+      1447
+     ],
+     "length": 40
+    },
+    {
+     "level": 93,
+     "from": [
+      1350,
+      1451
+     ],
+     "to": [
+      1350,
+      1487
+     ],
+     "length": 40
+    },
+    {
+     "level": 91,
+     "from": [
+      1350,
+      1491
+     ],
+     "to": [
+      1350,
+      1526
+     ],
+     "length": 40
+    },
+    {
+     "level": 89,
+     "from": [
+      1350,
+      1530
+     ],
+     "to": [
+      1363,
+      1563
+     ],
+     "length": 40
+    },
+    {
+     "level": 87,
+     "from": [
+      1364,
+      1567
+     ],
+     "to": [
+      1377,
+      1601
+     ],
+     "length": 40
+    },
+    {
+     "level": 85,
+     "from": [
+      1378,
+      1604
+     ],
+     "to": [
+      1390,
+      1638
+     ],
+     "length": 40
+    },
+    {
+     "level": 83,
+     "from": [
+      1392,
+      1642
+     ],
+     "to": [
+      1404,
+      1675
+     ],
+     "length": 40
+    },
+    {
+     "level": 81,
+     "from": [
+      1406,
+      1679
+     ],
+     "to": [
+      1429,
+      1704
+     ],
+     "length": 40
+    },
+    {
+     "level": 79,
+     "from": [
+      1432,
+      1706
+     ],
+     "to": [
+      1461,
+      1726
+     ],
+     "length": 40
+    },
+    {
+     "level": 77,
+     "from": [
+      1465,
+      1728
+     ],
+     "to": [
+      1493,
+      1749
+     ],
+     "length": 40
+    },
+    {
+     "level": 75,
+     "from": [
+      1497,
+      1751
+     ],
+     "to": [
+      1525,
+      1772
+     ],
+     "length": 40
+    },
+    {
+     "level": 73,
+     "from": [
+      1529,
+      1774
+     ],
+     "to": [
+      1558,
+      1794
+     ],
+     "length": 40
+    },
+    {
+     "level": 71,
+     "from": [
+      1561,
+      1796
+     ],
+     "to": [
+      1587,
+      1819
+     ],
+     "length": 40
+    },
+    {
+     "level": 69,
+     "from": [
+      1589,
+      1823
+     ],
+     "to": [
+      1611,
+      1851
+     ],
+     "length": 40
+    },
+    {
+     "level": 67,
+     "from": [
+      1613,
+      1854
+     ],
+     "to": [
+      1634,
+      1883
+     ],
+     "length": 40
+    },
+    {
+     "level": 65,
+     "from": [
+      1637,
+      1886
+     ],
+     "to": [
+      1658,
+      1914
+     ],
+     "length": 40
+    },
+    {
+     "level": 63,
+     "from": [
+      1660,
+      1917
+     ],
+     "to": [
+      1682,
+      1946
+     ],
+     "length": 40
+    }
+   ]
+  },
+  {
+   "id": "western-basin-outlet",
+   "width": 8.0,
+   "reaches": [
+    {
+     "level": 68,
+     "from": [
+      -2178,
+      556
+     ],
+     "to": [
+      -2447,
+      1124
+     ],
+     "length": 724
+    },
+    {
+     "level": 67,
+     "from": [
+      -2448,
+      1127
+     ],
+     "to": [
+      -2467,
+      1175
+     ],
+     "length": 60
+    },
+    {
+     "level": 65,
+     "from": [
+      -2468,
+      1179
+     ],
+     "to": [
+      -2478,
+      1211
+     ],
+     "length": 40
+    },
+    {
+     "level": 64,
+     "from": [
+      -2479,
+      1214
+     ],
+     "to": [
+      -2491,
+      1250
+     ],
+     "length": 44
+    },
+    {
+     "level": 63,
+     "from": [
+      -2493,
+      1253
+     ],
+     "to": [
+      -2608,
+      1453
+     ],
+     "length": 248
+    }
+   ]
+  }
+ ],
+ "roads": [
+  {
+   "id": "tempest_dwargon",
+   "kind": "main",
+   "half": 2,
+   "corridor": 5,
+   "margin": 24.0,
+   "bridges": [
+    [
+     1116,
+     12
+    ]
+   ],
+   "surface_kind": "trail",
+   "surface_half": 1,
+   "surface_note": "tempest_roads_early (24/11/2026): surface narrowed to 3 wide (road.png trail class); kind/half stay main/2 so the lantern posts keep their places; still 5 wide at junctions, bridges, the Tempest box and the last ~60 blocks at Dwargon (z <= -1276)"
+  },
+  {
+   "id": "tempest_blumund",
+   "kind": "main",
+   "half": 2,
+   "corridor": 5,
+   "margin": 24.0,
+   "bridges": [
+    [
+     528,
+     4
+    ]
+   ],
+   "surface_kind": "trail",
+   "surface_half": 1,
+   "surface_note": "tempest_roads_early (24/11/2026): surface narrowed to 3 wide (road.png trail class); kind/half stay main/2 so the lantern posts keep their places; still 5 wide at junctions, bridges, the Tempest box and the last ~60 blocks at Dwargon (z <= -1276)"
+  },
+  {
+   "id": "blumund_englassia_lubelius",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 16.0,
+   "bridges": [
+    [
+     1844,
+     16
+    ]
+   ]
+  },
+  {
+   "id": "dwargon_dwarf_village",
+   "kind": "main",
+   "half": 2,
+   "corridor": 5,
+   "margin": 24.0,
+   "bridges": []
+  },
+  {
+   "id": "sacred_mountain_trail",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 16.0,
+   "bridges": [],
+   "surface_note": "sacred_mountain_v2 (25/11/2026): ends at the pilgrims' stair foot (-4213,-857); the stair to the summit temple is a build (world/build/receipts/sacred_mountain_v2.json)"
+  },
+  {
+   "id": "treyni_marsh_trail",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 16.0,
+   "bridges": []
+  },
+  {
+   "id": "siss_cavern_and_orc_trail",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 16.0,
+   "bridges": []
+  },
+  {
+   "id": "ogre_foothill_trail",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 16.0,
+   "bridges": []
+  },
+  {
+   "id": "canaat_high_pass",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 16.0,
+   "bridges": []
+  },
+  {
+   "id": "falmuth_road",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 16.0,
+   "bridges": []
+  },
+  {
+   "id": "western_belt_road",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 16.0,
+   "bridges": [
+    [
+     1180,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "western_desert_caravan",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 16.0,
+   "bridges": [
+    [
+     92,
+     16
+    ]
+   ]
+  },
+  {
+   "id": "fulbrosia_stair",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 16.0,
+   "bridges": [
+    [
+     1652,
+     16
+    ],
+    [
+     1700,
+     12
+    ]
+   ]
+  },
+  {
+   "id": "southern_royal_road",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 16.0,
+   "bridges": [
+    [
+     416,
+     20
+    ]
+   ],
+   "tunnels": [
+    [
+     1069,
+     354
+    ]
+   ]
+  },
+  {
+   "id": "ulgracia_south_road",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 16.0,
+   "bridges": []
+  },
+  {
+   "id": "eurazania_road",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 16.0,
+   "bridges": [
+    [
+     1164,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "milim_river_road",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 16.0,
+   "bridges": [
+    [
+     332,
+     28
+    ]
+   ]
+  },
+  {
+   "id": "jistav_border_road",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 16.0,
+   "bridges": []
+  },
+  {
+   "id": "imperial_volcano_road",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 16.0,
+   "bridges": []
+  },
+  {
+   "id": "el_dorado_volcanic_way",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 16.0,
+   "bridges": []
+  },
+  {
+   "id": "frost_palace_forecourt",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 16.0,
+   "bridges": []
+  },
+  {
+   "id": "englassia_coleus_royal_approach",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 16.0,
+   "bridges": [
+    [
+     516,
+     16
+    ]
+   ]
+  },
+  {
+   "id": "tempest_east_north_footpath",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 6.0,
+   "bridges": []
+  },
+  {
+   "id": "tempest_nw_footpath",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 6.0,
+   "bridges": []
+  },
+  {
+   "id": "sainte_malukshure_trail",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "sainte_malukshure_harbour"
+  },
+  {
+   "id": "siss_landing_trail",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [
+    [
+     628,
+     24
+    ]
+   ],
+   "receipt": "trails_siss_ameld"
+  },
+  {
+   "id": "ameld_mouth_trail",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "trails_siss_ameld"
+  },
+  {
+   "id": "treyni_eurazania_link",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "fix_eurazania (planned, F1 source sync)",
+   "surface_note": "F1 (24/11/2026): planned link treyni_marsh_trail -> eurazania_road start (BUILD_AUDIT E8/E-C); build it live with world/build/programs/fix_eurazania/PLAN.md"
+  },
+  {
+   "id": "tempest_south_footpath",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "f4_outcast_road",
+   "surface_note": "F4 (25/11/2026): built live, world/build/receipts/f4_outcast_road.json"
+  },
+  {
+   "id": "spirit_gate_spur",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "f4_spirit_gate",
+   "surface_note": "F4 (25/11/2026): built live, world/build/receipts/f4_spirit_gate.json"
+  },
+  {
+   "id": "lubelius_west_gate_road",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "lubelius_v2",
+   "surface_note": "lubelius_v2 (25/11/2026): West Gate -> sacred_mountain_trail, 3 wide trail surface, built live (world/build/receipts/lubelius_capital_v2.json)"
+  },
+  {
+   "id": "lubelius_south_gate_road",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "lubelius_v2",
+   "surface_note": "lubelius_v2 (25/11/2026): South Gate -> blumund_englassia_lubelius, 3 wide trail surface, built live (world/build/receipts/lubelius_capital_v2.json)"
+  },
+  {
+   "id": "laura_gate_road",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "laura_v3",
+   "surface_note": "laura_v3 (25/11/2026): Laura's straight sandy approach, 9 wide live (sand / dirt path / gravel / coarse dirt), (1340,1336) -> eurazania_road junction (1340,1268) -> the palace stair foot (1340,1223); road.png keeps the trail class (world/build/receipts/laura_v3.json)"
+  },
+  {
+   "id": "elmine_tree_path",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "elmine_world_tree",
+   "surface_note": "elmine_tree (25/11/2026): 3-wide quartz/calcite path, built live (world/build/receipts/elmine_world_tree.json)"
+  },
+  {
+   "id": "elmine_east_path",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "elmine_world_tree",
+   "surface_note": "elmine_tree (25/11/2026): 3-wide quartz/calcite path, built live (world/build/receipts/elmine_world_tree.json)"
+  },
+  {
+   "id": "elmine_west_path",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "elmine_world_tree",
+   "surface_note": "elmine_tree (25/11/2026): 3-wide quartz/calcite path, built live (world/build/receipts/elmine_world_tree.json)"
+  }
+ ],
+ "warnings": [],
+ "source_sync": {
+  "date": "24/11/2026",
+  "what": "hand edits on top of the svg2rasters output, to match the live world (world/build/programs/source_sync/apply.py)",
+  "receipts": [
+   "southern_tunnel",
+   "tempest_roads_early",
+   "sainte_malukshure_harbour",
+   "trails_siss_ameld",
+   "lake_siss_cleanup",
+   "lore_west"
+  ],
+  "f1": "PLANNED fixes of world/build/BUILD_AUDIT.md, not yet live (Eurazania rebiome, treyni_eurazania_link, Lubelius forest, Laura v2 site + laura_farm_village, canon_regions E13; Heaven Tower stays): source_sync/f1.py; live plans programs/fix_eurazania/PLAN.md and programs/laura_v2/PLAN.md",
+  "f4": "the six map anchors that had no build (BUILD_AUDIT section 3), built live 25/11/2026: trails tempest_south_footpath + spirit_gate_spur, exclude site bit over the build boxes, Laura landmark (1335,1115): source_sync/f4.py; receipts world/build/receipts/f4_*.json",
+  "damargania_east": "Dagruel's wasteland moved ~250-350 blocks east (live 25/11/2026): biome.png from its set_biome rectangles + live_damargania.npz, canon_map V/L: source_sync/damargania_east.py; receipt world/build/receipts/damargania_east.json",
+  "lubelius_v2": "the walled Holy Capital of Lubelius (live 25/11/2026): gate roads, exclude site bit over the city and fields, site lubelius r 160: source_sync/lubelius_v2.py; receipt world/build/receipts/lubelius_capital_v2.json",
+  "laura_v3": "Laura as the anime shows it (live 25/11/2026): straight laura_gate_road to the palace stair, site laura (1340,1180) r 60 y 68, exclude site bit over the basin and the needle face, landmark (1340,1180): source_sync/laura_v3.py; receipt world/build/receipts/laura_v3.json",
+  "elmine_tree": "Elmine's Divine Tree (live 25/11/2026): elmine_tree_path (hub -> lake bridge -> north stair), elmine_east_path, elmine_west_path, exclude site bit over the build boxes; site plate and landmark unchanged: source_sync/elmine_tree.py; receipt world/build/receipts/elmine_world_tree.json",
+  "sacred_mountain_v2": "the Sacred Mountain as the anime's jagged rock peak with the white summit temple (live 25/11/2026): height.png + rugged.png over the mountain box from the live terrain, site sacred_mountain on the summit plateau (-4374,-882) r 20 y 264, sacred_mountain_trail ends at the stair foot, exclude site bit over temple / stair / lodge: source_sync/sacred_mountain_v2.py; receipt world/build/receipts/sacred_mountain_v2.json",
+  "laura_quarter": "Laura's city quarter on the gate road below the palace (live 26/11/2026): market plaza, warriors' hall, training arena, 11 houses; exclude site bit over the build boxes, height.png + rugged.png over its terraces (x 1302..1341, z 1299..1466); sites and roads unchanged: source_sync/laura_quarter.py; receipt world/build/receipts/laura_quarter.json",
+  "note": "world/map.svg does not have these yet: a svg2rasters/build.py --apply run would undo them"
+ }
+}

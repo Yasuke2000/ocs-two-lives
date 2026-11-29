@@ -1,0 +1,40 @@
+{
+ "id": "rookie_camp",
+ "title": "Rookie camp (abandoned)",
+ "status": "BUILT",
+ "anchor": [
+  -120,
+  72,
+  -560
+ ],
+ "boxes": [
+  {
+   "from": [
+    -130,
+    62,
+    -570
+   ],
+   "to": [
+    -110,
+    80,
+    -551
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-010619-613"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no10",
+   "what": "timeframe: just after the Kijin naming"
+  }
+ ],
+ "literal": "Project original; no documentary missing party.",
+ "interpretation": "Abandoned beginners' camp: one tent, one collapsed canvas, cold fire, chest with bread/torches/paper, cobweb, sign. No bodies, no attack staging.",
+ "checks": {
+  "walkable": "trail link to tempest_dwargon road (17,-560), 143 blocks"
+ },
+ "ref_images": [],
+ "after_render": "refs/rookie_camp_after_top.png"
+}

@@ -1,0 +1,23 @@
+# The PvP rules pass (WP-W4, design/architecture/world-state.md §6.2; pack/kubejs/server_scripts/ttl/pvp/pvp.js and
+# pvp/commands.js). DECIDED scope: special quests, arenas, declared wars. Edit, then run `python tools/gen_data.py`
+# (check_pvp). Test: tests/ingame/pvp.rcon.
+#
+# One EntityEvents.beforeHurt handler (priority 71: before absorb.js at 70; a cancel stops the later handlers) decides every
+# blow a player deals another player in Life 2: it is allowed inside an arena, in a declared war inside war hours, in a
+# quest that opened a PvP window for both, between the two sides of an event, or under an open duel pact; anything else is
+# cancelled with a rate-limited line. Life 1 (the ttl:mortal_* dimensions) is never touched (owner decision 18/11/2026:
+# Life 1 PvP stays open). The legion's and the subordinates' owner rules ask the same pass (TtlPvp.allowed).
+[pvp]
+mode = "rules"                 # rules | always | never
+warn_seconds = 10              # the refusal line at most this often per attacker
+
+[pvp.allow]
+war = true                     # both in nations at ACTIVE war (nations/war.js; staff war flags of /ttl absorb war too)
+war_hours = [19, 23]           # Brussels time, from the first hour to the end of the second; [] = any hour
+arenas = ["tensura:labyrinth"] # whole dimensions that are arenas
+arena_builds = ["clayman_castle", "spirit_dwelling"]   # build boxes (ttl.build.<name>.box) that are arenas (the Walpurgis hall, Ramiris' arena)
+event_sides = true             # opposite sides of a raid or uprising inside its zone (events later: TtlRaid.opposed when it exists)
+quest_flags = true             # a quest may open a PvP window for two souls: the same stage ttl.quest.pvp.<id> on both
+# An open /ttl absorb duel or challenge pact: "anywhere" (owner decision 18/11/2026, decisions.md: duels anywhere in Life 2
+# with damage liability; world-state.md §6.2 had "arenas") or "arenas" (only inside an arena, where it is allowed anyway).
+duel_pact = "anywhere"

@@ -86,7 +86,7 @@ const TtlStory = {
 
   readJson(holder, key, fallback) {
     try {
-      var raw = String(holder.getString(key))
+      var raw = TtlStore.getRaw(holder, key)
       if (!raw) return fallback
       var parsed = JSON.parse(raw)
       return parsed && typeof parsed === 'object' ? parsed : fallback
@@ -161,7 +161,7 @@ const TtlStory = {
         list.shift()
         text = JSON.stringify(list)
       }
-      server.persistentData.putString(this.LOG, text)
+      TtlStore.putRaw(server.persistentData, this.LOG, text)
     } catch (e) {
       console.warn(`[ttl] story: could not write the log: ${e}`)
     }
@@ -345,7 +345,7 @@ const TtlStory = {
     if (info && info.id) {
       var parties = this.serverJson(server, this.PARTIES, {})
       parties[info.id] = { path: lane, oathBy: swearer, at: Date.now() }
-      server.persistentData.putString(this.PARTIES, JSON.stringify(parties))
+      TtlStore.putJSON(server.persistentData, this.PARTIES, parties)
     }
     var line = choice === 'unaligned' ? 'chose to walk unaligned at the crossroads of Tempest.' : oath[lane].line
     if (sworn > 1) line += ` (${sworn - 1} party member${sworn > 2 ? 's' : ''} swore with them.)`
@@ -437,7 +437,7 @@ const TtlStory = {
     if (this.rules().sequential_acts && n > 1 && !opts.force && !this.hasAct(player, n - 1)) return `finish act ${n - 1} first`
     var acts = this.actsOf(player)
     acts[String(n)] = Date.now()
-    player.persistentData.putString(this.K_ACTS, JSON.stringify(acts))
+    TtlStore.putJSON(player.persistentData, this.K_ACTS, acts)
     this.syncScoreboard(server, player)
     this.rep(server, player, path === 'dark' ? def.dark_rep : def.light_rep, `story act ${n} ${path}`)
     this.renown(server, player, def.renown, `story act ${n}`)
@@ -449,7 +449,7 @@ const TtlStory = {
         added.push(b)
       }
     })
-    if (added.length) server.persistentData.putString(this.UNLOCKED, JSON.stringify(list))
+    if (added.length) TtlStore.putJSON(server.persistentData, this.UNLOCKED, list)
     this.note(server, player, `completed act ${n} (${def.key}, ${path})${added.length ? `, unlocked ${added.join(',')}` : ''}`)
     try { if (typeof TtlChronicle !== 'undefined') TtlChronicle.note(server, 'act', player, { act: Number(n), path: path, catchup: !!opts.catchup }) } catch (e) { console.error(`[ttl] story: chronicle note (act) failed: ${e}`) }
     if (!opts.quiet) {
@@ -469,7 +469,7 @@ const TtlStory = {
     if (this.hasFlag(player, id)) return null
     var flags = this.flagsOf(player)
     flags[id] = Date.now()
-    player.persistentData.putString(this.K_FLAGS, JSON.stringify(flags))
+    TtlStore.putJSON(player.persistentData, this.K_FLAGS, flags)
     this.syncScoreboard(server, player)
     this.rep(server, player, def.rep, `story flag ${id}`)
     this.renown(server, player, Number(def.renown || 0), `story flag ${id}`)
@@ -486,7 +486,7 @@ const TtlStory = {
     var flags = this.flagsOf(player)
     if (flags[id] === undefined) return null
     delete flags[id]
-    player.persistentData.putString(this.K_FLAGS, JSON.stringify(flags))
+    TtlStore.putJSON(player.persistentData, this.K_FLAGS, flags)
     this.syncScoreboard(server, player)
     this.note(server, player, `flag ${id} removed`)
     return null

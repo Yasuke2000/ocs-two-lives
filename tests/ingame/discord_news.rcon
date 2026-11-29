@@ -1,0 +1,18 @@
+# News feeds, gazette and rumour mill (SO-E2 + SO-I2: discord/news.js, discord/gazette.js, world/rumours.js;
+# design/data/discord.toml [channels] world_news, rumours, [news], [gazette]; design/data/rumours.toml). Tests never reach
+# Discord (the test mute): every post is still logged "[ttl] news <channel>: ..." and kept in the news ring, which the
+# expect lines read. A bot is online while rumours roll, so its name is on the "never name" list.
+# Expect in the log: "[ttl] news world_news: A treaty was signed: **Test Hold**", "[ttl] rumour <id>: ...",
+# "[ttl] news rumours: ...", "[ttl] gazette: preview".
+ttlbot spawn TtlBotNews
+@sleep 2
+ttl news test treaty
+ttl news expect world_news A treaty was signed: **Test Hold** and **Test Watch**
+ttl news test war
+ttl news expect world_news has declared war on
+ttl rumour roll
+ttl rumour roll 3
+ttl rumour expect noname
+ttl gazette preview
+ttl news log
+ttlbot remove TtlBotNews

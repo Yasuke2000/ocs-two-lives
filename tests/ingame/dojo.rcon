@@ -1,0 +1,136 @@
+# Hakurou's Dojo (GD-T4: subs/dojo.js, +line subs/guard.js (a bout is context safe), +lines settle/settle.js (min_size,
+# entity needs); design/data/subs.toml [training], settle.toml building training_yard). A real nation on the Wave 0 probe
+# platform (as settle.rcon): TtlBotDojA (owner) and TtlBotDojB, chunk 0,-188 claimed, a settlement with one improvement slot.
+# The yard: an oak fence ring 0 150 -3004 .. 8 150 -2996 (32 fences) with two armour stands, registered as a training_yard
+# (a box narrower than 9 is refused at once): 2 trainee slots. The roster is fixture records (`ttl sub test <bot> fake`).
+#   Training: 2 trainees; a third is refused (no slot); world_day -> +6 xp each; a level 1 instructor is refused, the level 5
+#   Sensei instructs -> world_day +9 (6 x 1.5): Traineeone 15 xp.
+#   Bouts: Traineeone (CP 155) vs Traineetwo (CP 34): 98% (formula v2); the killing blow (`strike`, a real `damage ... by` of one fighter on
+#   the other) is the downed rule with context safe: Traineetwo injured 1 h, a dojo row in ttl.battle.calib. Sensei (level 5,
+#   CP 40) beats Traineeone (CP 155, equal or higher): ready for the Promotion rite; Traineeone is not. A last bout (Sensei vs
+#   Extra) runs live without a hook until one of them is downed.
+# Every block and entity is removed at the end.
+# Expect in the log: "[ttl] dojo: 2 trainees of <uuid> +6 xp", "[ttl] dojo: 2 trainees of <uuid> +9 xp (instructor Sensei)",
+# "[ttl] subs: #<n> Traineetwo downed by a blow (safe): injured 1 h", "[ttl] dojo: bout #<n> Traineeone vs Traineetwo ->
+# Traineeone wins (p 98%, <s> s, safe)", "[ttl] dojo: #<n> Sensei won a promotion bout: ready for the rite".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotDojA
+ttlbot spawn TtlBotDojB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl settle test TtlBotDojA wipe
+ttl nation test TtlBotDojA drop
+ttl nation test TtlBotDojB leaveparty
+ttl nation test TtlBotDojA leaveparty
+ttl nation test TtlBotDojA life2
+ttl nation test TtlBotDojB life2
+ttl sub test TtlBotDojA wipe
+ttl sub test TtlBotDojA fast on
+ttl dojo test TtlBotDojA reset
+clear TtlBotDojA
+execute in minecraft:overworld run tp TtlBotDojA 6 150 -2994
+execute in minecraft:overworld run tp TtlBotDojB 5 150 -2994
+ttl as TtlBotDojA ftbteams party create TtlBotDojParty
+ttl as TtlBotDojA ftbteams party invite TtlBotDojB
+ttl as TtlBotDojB ftbteams party join TtlBotDojA
+ttl nation test TtlBotDojA boss1
+ttl econ give TtlBotDojA 8000
+ttl nation expect TtlBotDojA try_found_TtlBotDojo ok
+execute as TtlBotDojA at TtlBotDojA run ftbchunks claim
+ttl nation expect TtlBotDojA claims 1
+ttl settle test TtlBotDojA desk
+execute as TtlBotDojA run ttl nation deposit gold 30
+ttl settle expect TtlBotDojA tryfound TtlBotDojTown ok
+ttl settle expect TtlBotDojA tryinfra 1 ok
+ttl settle expect TtlBotDojA slots 1
+# No yard yet: no training.
+ttl sub test TtlBotDojA fake Traineeone tensura:goblin 20 7 11 1750 1 60 infantry
+ttl sub test TtlBotDojA fake Traineetwo tensura:goblin 12 1 0 750 1 50 infantry
+ttl sub test TtlBotDojA fake Sensei tensura:goblin 12 1 0 750 5 60 infantry
+ttl sub test TtlBotDojA fake Extra tensura:goblin 12 1 0 750 1 50 infantry
+ttl dojo expect TtlBotDojA slots 0
+execute as TtlBotDojA run ttl dojo train @1
+ttl dojo expect TtlBotDojA trainees 0
+# The yard: a fence ring and two armour stands; too narrow a box is refused at once.
+execute in minecraft:overworld run fill 0 150 -3004 8 150 -3004 minecraft:oak_fence
+execute in minecraft:overworld run fill 0 150 -2996 8 150 -2996 minecraft:oak_fence
+execute in minecraft:overworld run fill 0 150 -3003 0 150 -2997 minecraft:oak_fence
+execute in minecraft:overworld run fill 8 150 -3003 8 150 -2997 minecraft:oak_fence
+execute in minecraft:overworld run summon minecraft:armor_stand 2.5 150 -3001.5 {Tags:["ttl.dojo.test"]}
+execute in minecraft:overworld run summon minecraft:armor_stand 6.5 150 -3001.5 {Tags:["ttl.dojo.test"]}
+ttl settle expect TtlBotDojA tryregister training_yard 0 150 -3004 5 152 -2996 size
+ttl settle expect TtlBotDojA tryregister training_yard 0 150 -3004 8 152 -2996 scanning
+@until 10 ttl settle expect TtlBotDojA building training_yard 1
+ttl dojo expect TtlBotDojA slots 2
+# Training: two trainees, a third finds no slot; a level 1 instructor is refused.
+execute as TtlBotDojA run ttl dojo train @1
+execute as TtlBotDojA run ttl dojo train @2
+execute as TtlBotDojA run ttl dojo train @4
+ttl dojo expect TtlBotDojA trainees 2
+execute as TtlBotDojA run ttl dojo instructor @4
+ttl dojo expect TtlBotDojA instructor no
+ttl events fire world_day
+ttl sub expect TtlBotDojA xp @1 6
+ttl sub expect TtlBotDojA xp @2 6
+ttl sub expect TtlBotDojA xp @4 0
+# With the level 5 instructor: x1.5 = 9.
+execute as TtlBotDojA run ttl dojo instructor @3
+ttl dojo expect TtlBotDojA instructor yes
+ttl events fire world_day
+ttl sub expect TtlBotDojA xp @1 15
+ttl sub expect TtlBotDojA xp @3 0
+execute as TtlBotDojA run ttl dojo
+# A bout: live, safe; the loser is injured 1 h; a calibration row.
+execute as TtlBotDojA run ttl dojo spar @1 @2
+ttl dojo expect bout last state on
+ttl dojo expect bout last p 98
+ttl sub expect TtlBotDojA awake 2
+ttl dojo test TtlBotDojA strike @1 @2
+@until 5 ttl dojo expect bout last state done
+ttl dojo expect bout last win a
+ttl dojo expect bout last ctx safe
+ttl sub expect TtlBotDojA st @2 injured
+ttl sub expect TtlBotDojA until @2 1 0.1
+ttl sub expect TtlBotDojA st @1 stowed
+ttl sub expect TtlBotDojA awake 0
+ttl dojo expect calib last win 1
+ttl dojo expect calib last ctx safe
+ttl dojo expect TtlBotDojA bouts 1
+# An injured one cannot spar.
+execute as TtlBotDojA run ttl dojo spar @2 @4
+ttl dojo expect bout last win a
+ttl sub expect TtlBotDojA awake 0
+# The promotion bout: level 5 Sensei beats a stronger opponent.
+execute as TtlBotDojA run ttl dojo spar @3 @1
+ttl dojo test TtlBotDojA strike @3 @1
+@until 5 ttl dojo expect bout last state done
+ttl dojo expect bout last win a
+ttl dojo expect TtlBotDojA promo @3 ready
+ttl dojo expect TtlBotDojA promo @1 no
+ttl dojo expect TtlBotDojA bouts 2
+# A live bout without a hook: two of one owner cannot hurt each other in Tensura, so the dojo lands their blows (each one's
+# effective attack, about once a second within 3 blocks) until the downed rule ends it.
+execute as TtlBotDojA run ttl dojo spar @3 @4
+ttl dojo expect bout last state on
+@until 90 ttl dojo expect bout last state done
+ttl dojo expect bout last ctx safe
+ttl dojo expect TtlBotDojA bouts 3
+ttl sub expect TtlBotDojA awake 0
+# Clean up.
+ttl sub test TtlBotDojA fast off
+ttl sub test TtlBotDojA wipe
+ttl dojo test TtlBotDojA reset
+kill @e[type=minecraft:armor_stand,tag=ttl.dojo.test]
+execute in minecraft:overworld run fill 0 150 -3004 8 150 -2996 minecraft:air replace minecraft:oak_fence
+kill @e[type=minecraft:item,x=-11,y=148,z=-3011,dx=22,dy=8,dz=22]
+ttl settle test TtlBotDojA wipe
+execute as TtlBotDojA at TtlBotDojA run ftbchunks unclaim
+ttl nation test TtlBotDojA drop
+ttl nation test TtlBotDojB leaveparty
+ttl nation test TtlBotDojA leaveparty
+clear TtlBotDojA
+ttl probe cleanup
+ttlbot remove TtlBotDojA
+ttlbot remove TtlBotDojB
+ttlbot remove TtlBotProbe

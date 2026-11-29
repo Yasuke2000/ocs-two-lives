@@ -1,0 +1,117 @@
+{
+ "id": "root_culvert",
+ "title": "Root Culvert",
+ "status": "BUILT",
+ "note": "host biome minecraft:old_growth_birch_forest road 31m; trail 26 blocks",
+ "anchor_xyz": [
+  -1305,
+  74,
+  1811
+ ],
+ "rotation": "N",
+ "habitat_contract": "forest_highbank",
+ "entrance_xyz": [
+  -1294,
+  74,
+  1811
+ ],
+ "jobs": [
+  "j20261124-003414-228",
+  "j20261124-003417-231",
+  "j20261124-003417-232",
+  "j20261124-003637-292"
+ ],
+ "trail_len": 26,
+ "junction_signs": [
+  [
+   -1281,
+   75,
+   1799
+  ],
+  [
+   -1281,
+   75,
+   1797
+  ],
+  [
+   -1281,
+   75,
+   1800
+  ]
+ ],
+ "lectern_book_xyz": [
+  -1293,
+  75,
+  1813
+ ],
+ "rumor": "“The drain points straight to the road; crawl through if you're late.”",
+ "rumor_speaker": "Forester guarding a washout",
+ "clue": "Flow grooves and trapped leaves point away from road; a raised root-side service ledge is public.",
+ "checks": {
+  "foundation_floating_cells": 0,
+  "wet_pad_cells": 0,
+  "ends": {
+   "entrance": {
+    "pos": [
+     -1294,
+     1811
+    ],
+    "top": 74,
+    "ground_out": 74,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -1294,
+     1833
+    ],
+    "top": 74,
+    "ground_out": 74,
+    "diff": 0
+   }
+  },
+  "trail_to_road": true,
+  "tool": "forge read_region blocks/heightmap",
+  "floating_cells_final": 0,
+  "wet_cells_final": 0,
+  "end_profile": {
+   "entrance": {
+    "pos": [
+     -1294,
+     1811
+    ],
+    "top": 74,
+    "ground_out": 74,
+    "diff": 0
+   },
+   "exit": {
+    "pos": [
+     -1294,
+     1833
+    ],
+    "top": 74,
+    "ground_out": 74,
+    "diff": 0
+   }
+  },
+  "cold_reopen_test": "NOT DONE (server must not be restarted by this agent)"
+ },
+ "sources": "original project adventure, not canon (04-avonturen contract + model NBT); terrain rasters 02-kaart-en-terrein",
+ "extras": [
+  {
+   "tag": "EXTRA",
+   "what": "lantern_post",
+   "job": "j20261124-003637-292"
+  }
+ ],
+ "programs": "world/build/programs/adventures/root_culvert_*.json",
+ "after_render": "build\\forge\\region\\heightmap_-1335_1781_-1245_1871.png",
+ "habitat_fit": {
+  "biome_raster": "minecraft:old_growth_birch_forest",
+  "ocean_dist_blocks_raster": 124,
+  "water_dist_blocks_raster": 76,
+  "road_dist_m": 31,
+  "compromises": []
+ },
+ "extras_note": "EXTRA = campfire(unlit)/hay bale/lantern post, own blocks; Lerfing Build Gen kit (owner licence) not pasted: outside_decor pieces are 11x24x11 terrain slabs that would carve the ground"
+}

@@ -1,0 +1,59 @@
+# The auto resolver (GD-B3: battle/battle.js, battle/commands.js; design/data/battle.toml [cp] [resolve] [fate] [samples]
+# [[force]]). The golden numbers of world/build/GRAND_DESIGN.md §3.5 example 1 (formula v2.1, 27/11/2026), live: TtlBotBattle's
+# roster holds two "Gobtas" with clubs (hp 20, attack 3, armour 6, EP 1,750, level 3, loyalty 60: CP 96) and "Ranga" (a
+# direwolf: hp 45, attack 8, EP 9,875, level 2, loyalty 80: CP 181) as stowed fixture records (`ttl sub test <bot> fake`, no
+# entity). Against the abstract camp bandit_camp_5 (5 bandits of enemies.toml: 24 hp, 2 + iron axe 8, armour 2, EP 1,000,
+# Easy NPC role npc: rate 0.3, CP 86; ground 1.10): S_A = 355, S_B = 357 -> 44%; with the General leading 94%; supplies
+# unpaid 2%. With the draws u1 0.31, u2 0.5 (`ttl battle test seed`): a win; q 1.007, L_win 0.304 of 90 hp = 27.4, handed
+# out highest armour first: the first Gobta (21.6) is downed -> injured 24 h (normal), the second keeps 15.8; L_los 0.498 ->
+# the camp loses 2 of 5 and is routed; survivors +10 xp (10 x 1.007), loyalty +2. The log replays to the same result (X3),
+# also for a fight rolled from its own seed; the Orc Lord is never auto-resolved (X14).
+# Expect in the log: "[ttl] battle: #<n> TtlBotBattle vs bandit_camp_5: S 355 vs 357, p 0.4433, draws 0.31/0.5 (test) ->
+# win, 1 down, 0 fallen, killed 2, supply paid", "[ttl] subs: #<n> Gobtaone downed by battle vs bandit_camp_5 (normal):
+# injured 24 h".
+ttlbot spawn TtlBotBattle
+@sleep 3
+ttl nation test TtlBotBattle life2
+ttl sub test TtlBotBattle wipe
+ttl battle test reset
+ttl sub test TtlBotBattle fake Gobtaone tensura:goblin 20 3 6 1750 3 60 infantry
+ttl sub test TtlBotBattle fake Gobtatwo tensura:goblin 20 3 6 1750 3 60 infantry
+ttl sub test TtlBotBattle fake Ranga tensura:direwolf 45 8 0 9875 2 80 beast
+ttl sub expect TtlBotBattle cp first 96
+ttl sub expect TtlBotBattle cp last 181
+# The preview: closed form, nothing committed.
+ttl battle expect TtlBotBattle preview bandit_camp_5 44
+ttl battle expect TtlBotBattle preview bandit_camp_5 94 lead
+ttl battle expect TtlBotBattle preview bandit_camp_5 2 nosupply
+ttl battle expect TtlBotBattle preview orc_lord refused
+ttl battle expect stock bandit_camp_5 5
+execute as TtlBotBattle run ttl battle preview bandit_camp_5
+execute as TtlBotBattle run ttl battle forces
+# Committed with the example's draws: supplies paid (2 bronze x 3 units x 2 h), a win, one down, the camp -2 and routed.
+ttl econ give TtlBotBattle 100
+ttl battle test seed 0.31 0.5
+ttl battle test TtlBotBattle fight bandit_camp_5
+ttl battle expect last win yes
+ttl battle expect last p 44
+ttl battle expect last supply paid
+ttl battle expect last downed 1
+ttl battle expect last fallen 0
+ttl battle expect last killed 2
+ttl battle expect stock bandit_camp_5 3
+ttl sub expect TtlBotBattle st first injured
+ttl sub expect TtlBotBattle until first 24 0.1
+ttl sub expect TtlBotBattle loy first 55
+ttl sub expect TtlBotBattle hpnow @2 15.8
+ttl sub expect TtlBotBattle hpnow @3 full
+ttl sub expect TtlBotBattle xp last 10
+ttl sub expect TtlBotBattle loy last 82
+ttl battle test replay last
+# X3: a fight rolled from its own seed replays to the same result; unpaid supplies are logged so.
+ttl battle test TtlBotBattle fight bandit_camp_5 nosupply
+ttl battle expect last supply unpaid
+ttl battle test replay last
+execute as TtlBotBattle run ttl battle log
+# Clean up.
+ttl sub test TtlBotBattle wipe
+ttl battle test reset
+ttlbot remove TtlBotBattle

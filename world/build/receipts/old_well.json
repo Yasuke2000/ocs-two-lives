@@ -1,0 +1,40 @@
+{
+ "id": "old_well",
+ "title": "Old well waystop",
+ "status": "BUILT",
+ "anchor": [
+  -1000,
+  74,
+  -340
+ ],
+ "boxes": [
+  {
+   "from": [
+    -1007,
+    67,
+    -348
+   ],
+   "to": [
+    -992,
+    80,
+    -332
+   ]
+  }
+ ],
+ "job_ids": [
+  "j20261124-010623-614"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ten-sura.com/anime/tensura/story/no10",
+   "what": "timeframe: just after the Kijin naming"
+  }
+ ],
+ "literal": "Project original, inert.",
+ "interpretation": "Covered cobblestone well with water, roof on posts, chain, cauldron trough, log bench, sign.",
+ "checks": {
+  "walkable": "trail link to tempest_blumund road (-1001,-449), 124 blocks"
+ },
+ "ref_images": [],
+ "after_render": "refs/old_well_after_top.png"
+}

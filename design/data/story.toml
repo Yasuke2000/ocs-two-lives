@@ -368,6 +368,66 @@ path = "dark"
 act = 2
 text = "I warned you. The trees will say no more to you."
 
+# The dryad warden at Treyni's shrine (GD-T6, world/mandate.js; npcs.toml kind dryad_warden). Treyni herself is not there.
+[[npc]]
+id = "dryad_warden"
+name = "Dryad warden"
+color = "dark_green"
+
+[[npc.talk]]
+act = 1
+text = "Treyni keeps the heart of the forest. We keep its edges, and we cannot keep them all. Take a ward, if you are strong enough."
+
+[[npc.talk]]
+act = 2
+text = "The forest grows restless where nobody walks it. A warden's patrols quiet it; an empty ward runs wild."
+
+# The World's Notice envoys (GD-T12b, notice/events.js; npcs.toml kinds notice_envoy_<watcher>). Generic, no canon names (R1).
+[[npc]]
+id = "notice_envoy_guild"
+name = "Guild clerk"
+color = "gold"
+
+[[npc.talk]]
+act = 1
+text = "The guild keeps a file on every nation that grows teeth. Yours is getting thick. Answer me at your Town Hall, and the file may say kinder things."
+
+[[npc]]
+id = "notice_envoy_west"
+name = "Western envoy"
+color = "gray"
+
+[[npc.talk]]
+act = 1
+text = "Blumund and Falmuth watch their roads and their neighbours. What I bring, your ruler should hear: there is a menu for that."
+
+[[npc]]
+id = "notice_envoy_church"
+name = "Temple Knight"
+color = "white"
+
+[[npc.talk]]
+act = 1
+text = "The Church has questions about what you are and whom you shelter. I will stay, and I will watch."
+
+[[npc]]
+id = "notice_envoy_dwargon"
+name = "Dwarven envoy"
+color = "gold"
+
+[[npc.talk]]
+act = 1
+text = "His Majesty sends his regards and his eyes. Good walls, these. Who built them?"
+
+[[npc]]
+id = "notice_envoy_lords"
+name = "Majin envoy"
+color = "dark_purple"
+
+[[npc.talk]]
+act = 1
+text = "My master has heard your name. That is rarely good news for anyone. Your ruler will answer me."
+
 [[npc]]
 id = "gazel"
 name = "Gazel Dwargo"
@@ -774,3 +834,145 @@ text = "A summoned girl in Falmuth's court, perfectly polite, perfectly watchful
 [[npc.talk]]
 act = 5
 text = "She curtsies, which does not mean she is on your side. Falmuth's otherworlders are loyal to the crown that feeds them."
+
+# ---------------------------------------------------------------------------------------------------------------------
+# The return report (world/report.js, GRAND_DESIGN §2.5) and the away ledger's line texts (world/away.js, §2.4).
+# Slots: {name} (who: a subordinate, a nation), {place}, {n} (count, merged lines add up), {coins} (the sum in coins),
+# {what} (free text a caller passes). A kind without a line here prints "<kind>: <what>".
+# ---------------------------------------------------------------------------------------------------------------------
+# Tribe chiefs (GD-T2, tribes/tribes.js): the greeting told before the tribe menu opens. Generic names only (no canon chief
+# before his time: Avalos and Gabiru stay out).
+[[npc]]
+id = "tribe_chief_goblin"
+name = "Goblin chief"
+color = "green"
+
+[[npc.talk]]
+act = 1
+text = "The old goblin leans on his staff and squints at you. Food is short and the wolves are bold this year. A strong neighbour would be welcome, if the neighbour is kind."
+
+[[npc]]
+id = "tribe_chief_direwolf"
+name = "Pack leader"
+color = "gray"
+
+[[npc.talk]]
+act = 1
+text = "The great wolf does not growl. It watches you, then the meat at your belt, then you again. A pack follows the strong and the generous."
+
+[[npc]]
+id = "tribe_chief_lizardman"
+name = "Lizardman headman"
+color = "dark_green"
+
+[[npc.talk]]
+act = 1
+text = "The headman's tongue flicks. The marsh feeds us, but the forest is restless and the horde is said to be hungry. Speak, outsider, and speak plainly."
+
+[[npc]]
+id = "tribe_chief_orc"
+name = "Orc elder"
+color = "gold"
+
+[[npc.talk]]
+act = 1
+text = "The old orc bows his head. We ate until there was nothing left, and then we marched. Now we only ask for work and bread, and a name to carry."
+
+[report]
+clip = "kakunin_shimashita"          # Great Sage world-voice clip played with the report (TtlCorridor.CLIPS)
+title = "Report. You were away {away}."
+empty = "Report. Nothing happened that needs you."
+claim_hint = "Claim {coins}"
+claimed = "Report. {coins} were added to your purse."
+nothing = "Report. There is nothing to claim."
+groups = { nation = "Nation", legion = "Legion", realm = "Realm", world = "World" }
+
+[[away.line]]
+kind = "upkeep"
+text = "{place} paid its upkeep ({coins})"
+
+[[away.line]]
+kind = "treaty"
+text = "{what}"
+
+[[away.line]]
+kind = "council"
+text = "The Walpurgis council: {what}"
+
+[[away.line]]
+kind = "war"
+text = "War: {what}"
+
+[[away.line]]
+kind = "raid"
+text = "Raid at {place}: {what}"
+
+[[away.line]]
+kind = "intel"
+text = "{who} bought intelligence on {place}"
+
+[[away.line]]
+kind = "name"
+text = "{what}"
+
+[[away.line]]
+kind = "exped"
+text = "{name} returned from {place}: {what} (+{coins})"
+
+[[away.line]]
+kind = "battle"
+text = "{name}: {what}"
+
+[[away.line]]
+kind = "office"
+text = "{place}: {what}"
+
+[[away.line]]
+kind = "sub"
+text = "{name}: {what}"
+
+[[away.line]]
+kind = "output"
+text = "{place}: {what}"
+
+[[away.line]]
+kind = "market"
+text = "{place}: {what}"
+
+[[away.line]]
+kind = "news"
+text = "{what}"
+
+[[away.line]]
+kind = "request"
+text = "{place}: {what}"
+
+[[away.line]]
+kind = "site"
+text = "{place}: {what}"
+
+[[away.line]]
+kind = "tribe"
+text = "{name}: {what}"
+
+[[away.line]]
+kind = "feast"
+text = "{place}: {what}"
+
+[[away.line]]
+kind = "threat"
+text = "The Forest Mandate, {place}: {what}"
+
+[[away.line]]
+kind = "pact"
+text = "{place}: {what}"
+
+[[away.line]]
+kind = "notice"
+text = "{what}"
+
+# Shopkeepers' greetings (EP1: tools/gen_npcs.py writes them into the shop presets; market/shop.js runs the screen).
+[shop.greeting]
+blumund_general = "Fresh bread, good rope, honest prices. Well, prices."
+dwargo_smith = "Dwarven steel, stranger. Mind the edge, and mind your purse."
+englassia_books = "Inks, books and scrolls. The academy's seal is on every one. Please do not read the spells aloud in here."
