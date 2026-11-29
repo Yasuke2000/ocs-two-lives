@@ -29,10 +29,11 @@ reward for all: 40 bronze coins on reaching the clue spot, +20 when the player r
 reporter comes from (a guild board errand); none of these sites has an NPC. The structures were not judged one by one
 in this pass (see "left" below).
 
+**Removed 29/11 (owner decision, part 2):** `adv_breaker_steps`, `adv_six_waymark_walk` and `adv_split_oak_nursery` are gone from the world (see "Adventure sites removed" below); their rows were dropped from this table. Code side: do not wire them.
+
 | place id | title | centre (x y z) | radius | rumour | clue | junction sign now |
 | --- | --- | --- | --- | --- | --- | --- |
 | `adv_bell_slate_crevice` | Bell-Slate Crevice | 3259 62 -29 | 16 | Three knocks mean a buried bell. Follow the loudest. | The loud opening reflects a distant loose slab; a wet stripe points to the actual resonant fin. | Bell-Slate / Crevice / Reported by / Slate splitter |
-| `adv_breaker_steps` | Breaker Steps | -193 64 1331 | 16 | Run when the waves stop, before the low gap closes. | An old splash line and an inland stair show a continuous safe way; no actual timing mandatory. | Breaker Steps / Reported by / Fisher |
 | `adv_brine_furnace` | Brine Furnace | -1949 66 -1021 | 16 | The tall furnace still burns under its cap. We shouldn't go inside. | Cold ash groove, raked smoke marks and capped empty pit show retired workings. | Brine Furnace / Reported by / Old pan tender |
 | `adv_broken_cable_platform` | Broken Cable Platform | -2061 65 -1134 | 16 | The axle will take you to the far tower if you crank hard. | Frayed rope ends and missing coupling make cable unusable; service steps remain supported. | no junction sign (none built) |
 | `adv_cairn_of_crosswinds` | Cairn of Crosswinds | 343 69 2151 | 16 | The round stone tells north. The flat one is just a seat. | A double notch and distant paired silhouettes give bearing; the circular disc is a time marker. | Cairn of / Crosswinds / Reported by / Traveller |
@@ -55,8 +56,6 @@ in this pass (see "left" below).
 | `adv_seam_market_court` | Seam Market Court | 3129 69 -925 | 16 | They measure cloth by how many colored bolts you can carry. | Seam tally and marked ruler show lengths, not color or count. | Seam Market / Court / Reported by / Patcher |
 | `adv_shutters_watch` | Shutters Watch | 483 64 2395 | 16 | Close the top shutter to wake the lookout beacon. | Wind scores on a dry hinge show shutter angle only; beacon is a fixed viewing feature. | Shutters Watch / Reported by / Hill tender |
 | `adv_silt_gate_chamber` | Silt Gate Chamber | -3185 76 -707 | 16 | Someone bricked up the upstream gate. There's a switch to drain it all. | A clean overflow line shows normal silting; the switching bench is a diagram, not a real dam control. | Silt Gate / Chamber / Reported by / Canal worker |
-| `adv_six_waymark_walk` | Six Waymarks | -757 70 823 | 16 | Six stones mark a straight road. The painted one points to shelter. | The paint faces east on both sides; cut notches agree with downhill drainage. | Six Waymarks / Reported by / Herbalist |
-| `adv_split_oak_nursery` | Split-Oak Nursery | -727 66 -445 | 16 | Knock on the split oak for hidden seed; they buried it under the roots. | Watering marks lead to a side rack; roots are living and should not be dug. | Split-Oak / Nursery / Reported by / Woodcutter |
 | `adv_three_weights_yard` | Three Weights Yard | 2987 70 -33 | 16 | The heavy one is always marked on the left, even if it looks small. | The notch pattern matches three proportioned stone samples; old labels are deliberately out of order. | Three Weights / Yard / Reported by / Farmhand |
 | `adv_tide_mark_cellar` | Tide-Mark Cellar | -103 63 1477 | 16 | Goods below the black line stay dry. | Shell residue sits above the dark line in the unused lower bay; current stores are above both lines. | Tide-Mark / Cellar / Reported by / Salt carrier |
 | `adv_trembling_bridge_house` | Trembling Bridge House | -1085 68 1577 | 16 | Half the bridge shakes. Don't cross any suspended route. | Movement is the short inspection-house plank; pinned dry substitute walk never spans water. | Trembling / Bridge House / Reported by / Bridge-minder |
@@ -196,3 +195,29 @@ The eleven "weak" sites are listed for Yasuke: rebuild bespoke (each needs its o
 sites, water for the bridge / gate / ferry sites) or remove cleanly (model cells to terrain, sign and lectern out,
 hook dropped). Recommendation: remove breaker_steps, six_waymark_walk and split_oak_nursery (nothing to see, clue
 works without them only as text) and rebuild the other eight when there is time for proper designs.
+
+## Owner decisions 29/11 (part 2)
+
+### Adventure sites removed: breaker_steps, six_waymark_walk, split_oak_nursery
+Removed cleanly (captures `adv_rm_<id>/before|after`, `adv_rm_signs/before_*|after_*`): every cell of the stamped model
+footprint (anchor .. anchor + model size, the model's corner sits on the anchor) set back to terrain: ground height per
+column interpolated (inverse distance) from the natural ground 2-5 blocks outside the footprint, grass over three dirt,
+stone below where the model had put build blocks, air above; natural trees and plants standing in the footprint kept.
+That also took out the lectern with its clue book and the site signs. The extras round each site (unlit campfire,
+hay bale, lantern post with its fence) and the junction sign with its fence post went too.
+
+| Site | Footprint | Cells | Junction sign removed | Read-back |
+| --- | --- | --- | --- | --- |
+| breaker_steps | -193..-170, 1331..1356 | 866 (+1 extra) | -220 63..64 1363 | 866/866, sign 2/2 |
+| six_waymark_walk | -757..-734, 823..846 | 338 (+5 extras) | -769 71..72 824 | 338/338, sign 2/2 |
+| split_oak_nursery | -727..-704, -445..-422 | 877 (+2 extras) | -716 69..70 -460 | 877/877, sign 2/2 |
+
+Left: the three trails (dirt path from the road to the old entrance) were not touched (trail cells). **Roads agent:**
+take out or let fade the trails to -193 1343, -757 834 and -716 -445; they now end in grass. Their rows are dropped from
+the hook table above.
+
+### Amrita anchor moved
+`design/data/anchors.toml` `amrita` 3476 93 -644 -> **3479 85 -634** (the stair head of the Buried Gallery), and the
+matching `pack/config/ttl/canon_regions.json` landmark `at`; `python tools/gen_data.py` run, `--check` clean
+(commit a52a38ab). Both layers stay: the visible gallery at the anchor, the sealed R2 vault under Clayman's castle as a
+hidden layer. No spot referred to Amrita.
