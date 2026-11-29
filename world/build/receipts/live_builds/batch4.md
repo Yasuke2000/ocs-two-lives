@@ -86,3 +86,16 @@ sheet (stone to air, one command per 32k cells) once whoever placed it confirms;
 Scripts (scratch, not in git): `b4/b4lib.py` (capture world view, terrain level, tree removal, gable house, piece
 writer with block entities, preview render) and one script per site (`sandglass.py`, `cairn.py`, `culvert.py`,
 `siltgate.py`, `bridge.py`, `ferry.py`, `icecache.py`, `lantern.py`, `laura.py` + fixes).
+
+## Follow-up (29/11): stone sheet and scripts
+
+- **Stone sheet at y 150: still in place.** The coordinator relayed that no owner exists and that it may go; the
+  removal (every non-air cell of `b4_laura_farm_village/sky_before` to air, ~5,020 cells, then read-back) was blocked
+  by the session's permission check, so nothing was changed. It needs a go-ahead from Yasuke in person, or a session
+  with that permission. Because the crops cannot survive in its shadow, the north strip of the big field
+  (x 1458..1498, z 1506..1513) stays a hay meadow for now; the four north-fence lanterns stay (they also keep mobs off
+  the green). Once the sheet is gone: farmland + wheat / carrots back in the strip, water channel at z 1509, keep two
+  hay ricks.
+- **Scripts saved** to `C:\ttl\scratch\build-tools\b4\` (`b4lib.py`, one script per site, the Laura scripts and
+  fixes, `run.sh`, survey / heightmap helpers). They expect to run from the session scratchpad (`b4lib.S` and the
+  `sys.path` entries point there); adjust `S` when running them elsewhere.
