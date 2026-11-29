@@ -72,7 +72,7 @@ ServerEvents.commandRegistry(event => {
       return 1
     }))))
     .then(Commands.literal('log').requires(ops).executes(logged(ctx => {
-      var raw = String(server(ctx).persistentData.getString('ttl.pvp.log') || '[]')
+      var raw = String(TtlStore.getRaw(server(ctx).persistentData, 'ttl.pvp.log') || '[]')
       JSON.parse(raw).forEach(r => say(ctx, `${new Date(r.t).toISOString().slice(11, 19)} ${r.a} -> ${r.b}: ${r.why}`))
       return 1
     })))))

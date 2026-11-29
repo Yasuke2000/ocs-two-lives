@@ -63,7 +63,7 @@ const TtlWild = {
   state(server, now) {
     var st = { day: '', n: 0, last: 0, per: {} }
     try {
-      var raw = String(server.persistentData.getString('ttl.boss.wild') || '')
+      var raw = TtlStore.getRaw(server.persistentData, 'ttl.boss.wild')
       if (raw) st = JSON.parse(raw)
     } catch (e) {
       console.warn(`[ttl] boss: ttl.boss.wild unreadable, starting over (${e})`)
@@ -87,7 +87,7 @@ const TtlWild = {
     per.n++
     per.t = now
     st.per[def.id] = per
-    server.persistentData.putString('ttl.boss.wild', JSON.stringify(st))
+    TtlStore.putJSON(server.persistentData, 'ttl.boss.wild', st)
   },
 
   // ---- rules ------------------------------------------------------------------------------------------------------

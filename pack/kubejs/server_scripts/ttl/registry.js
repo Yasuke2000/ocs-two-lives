@@ -192,7 +192,7 @@ const TtlRegistry = {
   },
 
   load(server, key, empty) {
-    var raw = String(server.persistentData.getString(key))
+    var raw = TtlStore.getRaw(server.persistentData, key)
     if (!raw) return empty
     try {
       return JSON.parse(raw)
@@ -203,7 +203,7 @@ const TtlRegistry = {
   },
 
   store(server, key, value) {
-    server.persistentData.putString(key, JSON.stringify(value))
+    TtlStore.putJSON(server.persistentData, key, value)
   },
 
   names(server) {
@@ -294,7 +294,7 @@ const TtlRegistry = {
 
   // {skill: [uuid | legacy name]}; what the registry itself works on.
   records(server) {
-    var raw = String(server.persistentData.getString('ttl.reg.holders'))
+    var raw = TtlStore.getRaw(server.persistentData, 'ttl.reg.holders')
     return raw ? JSON.parse(raw) : {}
   },
 

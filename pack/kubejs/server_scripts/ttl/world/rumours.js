@@ -20,7 +20,7 @@ const TtlRumours = {
 
   ring(server) {
     try {
-      var raw = String(server.persistentData.getString(this.KEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       var v = raw ? JSON.parse(raw) : []
       return Array.isArray(v) ? v : []
     } catch (e) {
@@ -175,7 +175,7 @@ const TtlRumours = {
       out.push({ t: Date.now(), id: String(def.id), text: text })
     }
     var ring = this.ring(server).concat(out)
-    server.persistentData.putString(this.KEY, JSON.stringify(ring.slice(-Math.max(5, Number(this.conf().ring || 40)))))
+    TtlStore.putJSON(server.persistentData, this.KEY, ring.slice(-Math.max(5, Number(this.conf().ring || 40))))
     out.forEach(e => {
       console.info(`[ttl] rumour ${e.id}: ${e.text}`)
       if (post !== false && typeof TtlNews !== 'undefined') TtlNews.post(server, 'rumours', `*${e.text}*`)

@@ -67,7 +67,7 @@ const TtlSub = {
   record(server, uuid) {
     var raw = ''
     try {
-      raw = String(server.persistentData.getCompound(this.KEY).getString(String(uuid)) || '')
+      raw = TtlStore.getRaw(server.persistentData.getCompound(this.KEY), String(uuid))
     } catch (e) {
       raw = ''
     }
@@ -85,7 +85,7 @@ const TtlSub = {
   save(server, uuid, r) {
     var data = server.persistentData
     var c = data.getCompound(this.KEY)
-    c.putString(String(uuid), JSON.stringify(r))
+    TtlStore.putJSON(c, String(uuid), r)
     data.put(this.KEY, c)
   },
 
@@ -217,7 +217,7 @@ const TtlSub = {
 
   testSlots(server) {
     try {
-      var raw = String(server.persistentData.getString('ttl.subs.testslots') || '')
+      var raw = TtlStore.getRaw(server.persistentData, 'ttl.subs.testslots')
       return raw ? JSON.parse(raw) : {}
     } catch (e) {
       return {}
@@ -701,7 +701,7 @@ const TtlSub = {
 
   queue(server) {
     try {
-      var raw = String(server.persistentData.getString(this.QUEUE) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.QUEUE)
       var q = raw ? JSON.parse(raw) : []
       return Array.isArray(q) ? q : []
     } catch (e) {
@@ -710,7 +710,7 @@ const TtlSub = {
   },
 
   saveQueue(server, q) {
-    server.persistentData.putString(this.QUEUE, JSON.stringify(q))
+    TtlStore.putJSON(server.persistentData, this.QUEUE, q)
   },
 
   drain(server) {

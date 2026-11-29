@@ -42,6 +42,8 @@ Karma score per axis = `100 × ln(1 + raw / k)`; total = sum + 0.5 × best axis.
 ## KubeJS 1.21 conventions
 
 - `player.persistentData.getInt/putInt/getString/putString/getCompound` — never assign properties directly.
+- JSON or any string that can grow: `TtlStore.putJSON/getJSON/putRaw/getRaw(tag, key, ...)` (`ttl/store.js`), never
+  `putString` — Minecraft saves an NBT string over 65,535 bytes as empty (data-schema.md).
 - Commands from scripts: `server.runCommandSilent(...)`. Delays: `server.scheduleInTicks(n, cb)`.
 - `Java.loadClass` only inside try/catch, with a logged fallback.
 - One feature per file under `server_scripts/ttl/<area>/`. Log with the prefix `[ttl]`.

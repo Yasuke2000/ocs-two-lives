@@ -66,7 +66,7 @@ const TtlDefence = {
 
   load(server) {
     try {
-      var raw = String(server.persistentData.getString(this.KEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       var v = raw ? JSON.parse(raw) : {}
       if (!Array.isArray(v.open)) v.open = []
       if (!Array.isArray(v.hist)) v.hist = []
@@ -82,7 +82,7 @@ const TtlDefence = {
   save(server, v) {
     var max = this.num(this.conf().log_size, 30)
     if (v.hist.length > max) v.hist = v.hist.slice(-max)
-    server.persistentData.putString(this.KEY, JSON.stringify(v))
+    TtlStore.putJSON(server.persistentData, this.KEY, v)
   },
 
   // The settlement n of nation key inside a fresh read: {all, s} (s null when gone).

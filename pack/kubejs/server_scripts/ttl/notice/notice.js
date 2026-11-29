@@ -94,7 +94,7 @@ const TtlNotice = {
   peek(server) {
     var raw = ''
     try {
-      raw = String(server.persistentData.getString(this.KEY) || '')
+      raw = TtlStore.getRaw(server.persistentData, this.KEY)
     } catch (e) {
       raw = ''
     }
@@ -119,7 +119,7 @@ const TtlNotice = {
 
   save(server, all) {
     var raw = JSON.stringify(all)
-    server.persistentData.putString(this.KEY, raw)
+    TtlStore.putRaw(server.persistentData, this.KEY, raw)
     this.cacheRaw = raw
     this.cacheObj = JSON.parse(raw)
   },

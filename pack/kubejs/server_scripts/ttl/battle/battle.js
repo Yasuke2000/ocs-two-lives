@@ -69,7 +69,7 @@ const TtlBattle = {
 
   json(server, key, dflt) {
     try {
-      var raw = String(server.persistentData.getString(key) || '')
+      var raw = TtlStore.getRaw(server.persistentData, key)
       return raw ? JSON.parse(raw) : dflt
     } catch (e) {
       console.error(`[ttl] battle: ${key} unreadable, starting over: ${e}`)
@@ -78,7 +78,7 @@ const TtlBattle = {
   },
 
   put(server, key, v) {
-    server.persistentData.putString(key, JSON.stringify(v))
+    TtlStore.putJSON(server.persistentData, key, v)
   },
 
   // ---- enemy sheets ---------------------------------------------------------------------------------------------------
@@ -356,7 +356,7 @@ const TtlBattle = {
   testDraws(server) {
     var d = this.json(server, this.TESTDRAWS, null)
     if (d && d.length) {
-      server.persistentData.putString(this.TESTDRAWS, '')
+      TtlStore.putRaw(server.persistentData, this.TESTDRAWS, '')
       return d.map(Number)
     }
     return null

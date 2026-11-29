@@ -185,14 +185,14 @@ const TtlSanctum = {
 
   all(server) {
     try {
-      return JSON.parse(String(server.persistentData.getString(this.KEY)) || '{}')
+      return JSON.parse(TtlStore.getRaw(server.persistentData, this.KEY) || '{}')
     } catch (e) {
       return {}
     }
   },
 
   saveAll(server, all) {
-    server.persistentData.putString(this.KEY, JSON.stringify(all))
+    TtlStore.putJSON(server.persistentData, this.KEY, all)
   },
 
   cached(server, key) {

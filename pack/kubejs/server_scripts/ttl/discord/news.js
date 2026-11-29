@@ -22,7 +22,7 @@ const TtlNews = {
 
   ring(server) {
     try {
-      var raw = String(server.persistentData.getString(this.KEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       var v = raw ? JSON.parse(raw) : []
       return Array.isArray(v) ? v : []
     } catch (e) {
@@ -68,7 +68,7 @@ const TtlNews = {
     }
     var ring = this.ring(server)
     ring.push({ t: Date.now(), ch: channel, text: text, sent: sent ? 1 : 0 })
-    server.persistentData.putString(this.KEY, JSON.stringify(ring.slice(-Math.max(5, Number(this.conf().log_size || 50)))))
+    TtlStore.putJSON(server.persistentData, this.KEY, ring.slice(-Math.max(5, Number(this.conf().log_size || 50))))
     var note = sent ? '' : why ? ` (not sent: ${why})` : key ? ' (not sent: Discord not connected)' : ' (in game only: no channel id)'
     console.info(`[ttl] news ${channel}: ${text.split('\n')[0]}${note}`)
     return sent

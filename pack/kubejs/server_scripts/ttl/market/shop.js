@@ -98,7 +98,7 @@ const TtlShop = {
   sread(server) {
     var v = {}
     try {
-      var raw = String(server.persistentData.getString(this.SKEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.SKEY)
       v = raw ? JSON.parse(raw) : {}
       v = v && typeof v === 'object' ? v : {}
     } catch (e) {
@@ -109,13 +109,13 @@ const TtlShop = {
   },
 
   swrite(server, v) {
-    server.persistentData.putString(this.SKEY, JSON.stringify(v))
+    TtlStore.putJSON(server.persistentData, this.SKEY, v)
   },
 
   pread(player) {
     var week = TtlEcon.weekKey()
     try {
-      var raw = String(player.persistentData.getString(this.PKEY) || '')
+      var raw = TtlStore.getRaw(player.persistentData, this.PKEY)
       var v = raw ? JSON.parse(raw) : {}
       if (v && v.week === week && v.bought) return v
     } catch (e) {
@@ -125,7 +125,7 @@ const TtlShop = {
   },
 
   pwrite(player, v) {
-    player.persistentData.putString(this.PKEY, JSON.stringify(v))
+    TtlStore.putJSON(player.persistentData, this.PKEY, v)
   },
 
   // ---- standing -------------------------------------------------------------------------------------------------------

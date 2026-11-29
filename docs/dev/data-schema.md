@@ -4,6 +4,18 @@ Every persistentData key, scoreboard, stage, tag and item component the pack scr
 introduces a key; `.claude/agents/kubejs-reviewer.md` checks scripts against this table. Moved out of `CLAUDE.md`
 (22/11/2026) so it is read when needed instead of on every Claude turn.
 
+**Long strings go through `TtlStore` (`server_scripts/ttl/store.js`, 28/11/2026).** Minecraft 1.21 writes an NBT string with
+`DataOutput.writeUTF`: at most 65,535 bytes of modified UTF-8 (U+0000 and U+0080-U+07FF count 2 bytes, U+0800-U+FFFF 3, so
+§ codes and non-ASCII text count extra). A longer string is logged as `[net.minecraft.Util/]: Failed to write NBT String` and
+**saved as an empty string**: the key is lost at the next restart. Every JSON value below (and the growing comma lists
+`ttl.l1.cells`, `ttl.guide.seen`) is written with `TtlStore.putJSON/putRaw(tag, key, v)` and read with
+`TtlStore.getJSON/getRaw(tag, key)`, never `tag.getString/putString` (that reads the chunked form as ""). A value of at most
+`TtlStore.LIMIT` (60,000) bytes stays a plain string under its key, exactly as before; a longer one becomes a compound under
+the same key, `{"ttl.store": 1, n, len, c0, c1, ...}`, every chunk at most `LIMIT` bytes. Old plain strings read unchanged,
+a shrinking value drops its old chunks, `tag.contains(key)` / `tag.remove(key)` work on both forms. There is no fixed size
+cap on a logical value; `/ttl audit keys` fails when any stored string is over `LIMIT` and warns when a logical value passes
+1 MB (`TtlStore.CAP`). Short fixed scalars (stamps, coordinates, steps, salts, ids) still use plain `getString/putString`.
+
 | Where | Keys | Holds |
 | --- | --- | --- |
 | Player persistentData | `ttl.life`, `ttl.l1.start`, `ttl.l1.days`, `ttl.l2.arrived` | Which life, Life 1 timing, rebirth time (arrival grace, `life/mortal_immunity.js`) |
@@ -126,6 +138,7 @@ introduces a key; `.claude/agents/kubejs-reviewer.md` checks scripts against thi
 | Player persistentData | `ttl.side` (CL5 petitions) | A taken petition is a TtlSide job (`sidequests/side.js`) keyed `pet_<first 8 of the nation key>_<settlement n>_<petition n>`, id `petition_<row id>` (non-authored, no stage) |
 | Server persistentData | `ttl.roadcharter` (CL5 test) | `/ttl settle coach test <player> road ...` adds a laid road `coach_test_<first 8 of the nation key>` (`test: true`) for the coach tests; `noroad` / `wipe` remove it |
 | Server persistentData | `ttl.audit.mark` | The audit window (`ops/audit.js`, GD-Q1): JSON `{at, week (economy week), faucet, sink, by (the ttl.econ.mint counters then), line (logs/latest.log lines then)}`; set by `/ttl audit mark`, dropped by `/ttl audit mark clear` |
+| Server persistentData | `ttl.store.test.*`, `ttl.store.test.mark`, `ttl.store.test.who` | TtlStore test hooks (`ops/storetest.js`, `/ttl ops store ...`; tests store, store_a, store_b): generated test values (plain or chunked), the log line `nbtlog` counts from (int), JSON `{name: uuid}` of players filled (for the saved-file check after they leave). Player persistentData `ttl.store.test.*` likewise. |
 | Generated | `generated/civic.js` (`TtlCivic`), `pack/kubejs/data/ttl/structure/civic/<name>.nbt` | `tools/civic_bom.py` from `blueprints/civic/*.py` (also rendered by `gen_data.py`): `{templates: {<blueprint>: {size, from, layers: [[[x, y, z, state]]], need: [{item: n}] (per layer), bom, blocks}}}`; the structures for `/place template ttl:civic/<name>` and Create schematics |
 | Server persistentData | `ttl.roadcharter`, `ttl.roadcharter.stakes.<nationKey>`, `ttl.roadcharter.testnodes`, `ttl.troad.charter_<id>.*`, `ttl.roadhaste.loop` | Road Charter (`life/road_charter.js`, EP3): JSON `{seq, roads: {c<n>: {nation, name, by, byId, at, pts: [[x, z]], profile: [y], bridges: [[i0, i1]], len, land, bridge, cost, ends, stakes: [[x, y, z, block]], state (building, laid), done, merit}}, last: {nationKey: ms}}`; a nation's Survey Stakes `[{x, y, z, b, at, by}]`; test graph nodes `{id: [x, z]}`; the works runner's progress (version, pversion, piece, counts) per charter; the road haste poll stamp (`market/road_haste.js`) |
 | Generated script | `generated/market_graph.js` (`TtlMarketGraph`) | The world road graph (`tools/market_graph.py` via gen_data): `{roads: {id: {kind, half, len, pts}}, joins, links: {market: [road]}, nodes: {market: [x, z]}, hubs, hub_links, link_radius, junction, step}` |

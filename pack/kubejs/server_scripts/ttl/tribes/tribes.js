@@ -70,7 +70,7 @@ const TtlTribes = {
   read(server) {
     var all = {}
     try {
-      var raw = String(server.persistentData.getString(this.KEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       all = raw ? JSON.parse(raw) : {}
     } catch (e) {
       console.error(`[ttl] tribes: records unreadable, starting over: ${e}`)
@@ -86,7 +86,7 @@ const TtlTribes = {
   },
 
   save(server, all) {
-    server.persistentData.putString(this.KEY, JSON.stringify(all))
+    TtlStore.putJSON(server.persistentData, this.KEY, all)
   },
 
   rec(all, id) {

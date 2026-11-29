@@ -43,15 +43,15 @@ const TtlGuide = {
   },
 
   seen(player, set) {
-    return String(player.persistentData.getString(this.SEEN)).split(',').indexOf(set) >= 0
+    return TtlStore.getRaw(player.persistentData, this.SEEN).split(',').indexOf(set) >= 0
   },
 
   // Shows the set unless this player has seen it before; true when it was shown.
   once(server, player, set, then) {
     if (this.seen(player, set) || !this.available(server)) return false
     var data = player.persistentData
-    var seen = String(data.getString(this.SEEN))
-    data.putString(this.SEEN, seen ? `${seen},${set}` : set)
+    var seen = TtlStore.getRaw(data, this.SEEN)
+    TtlStore.putRaw(data, this.SEEN, seen ? `${seen},${set}` : set)
     return this.show(server, player, set, then)
   },
 

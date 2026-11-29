@@ -81,7 +81,7 @@ const TtlRoads = {
   // ---- player state ----------------------------------------------------------------------------------------------
 
   read(player) {
-    var raw = String(player.persistentData.getString(this.KEY))
+    var raw = TtlStore.getRaw(player.persistentData, this.KEY)
     var s = {}
     try {
       s = raw ? JSON.parse(raw) : {}
@@ -95,7 +95,7 @@ const TtlRoads = {
   },
 
   write(player, s) {
-    player.persistentData.putString(this.KEY, JSON.stringify(s))
+    TtlStore.putJSON(player.persistentData, this.KEY, s)
   },
 
   axes() {
@@ -129,13 +129,13 @@ const TtlRoads = {
     var led = this.ledger(player)
     var hist = []
     try {
-      hist = JSON.parse(String(data.getString(this.SPENT)) || '[]')
+      hist = JSON.parse(TtlStore.getRaw(data, this.SPENT) || '[]')
     } catch (e) {
       hist = []
     }
     hist.push({ at: Date.now(), ledger: led })
     while (hist.length > 10) hist.shift()
-    data.putString(this.SPENT, JSON.stringify(hist))
+    TtlStore.putJSON(data, this.SPENT, hist)
     this.axes().forEach(a => data.remove(this.LEDGER + a))
     console.info(`[ttl] roads: ${player.username} karma ledger judged and spent (${JSON.stringify(led)})`)
   },
@@ -338,13 +338,13 @@ const TtlRoads = {
       var data = server.persistentData
       var ring = []
       try {
-        ring = JSON.parse(String(data.getString(this.LOG)) || '[]')
+        ring = JSON.parse(TtlStore.getRaw(data, this.LOG) || '[]')
       } catch (e) {
         ring = []
       }
       ring.push({ t: Date.now(), p: name, id: id, road: road, w: witnesses })
       while (ring.length > 200) ring.shift()
-      data.putString(this.LOG, JSON.stringify(ring))
+      TtlStore.putJSON(data, this.LOG, ring)
     } catch (e) {
       console.warn(`[ttl] roads: log write failed: ${e}`)
     }
@@ -352,7 +352,7 @@ const TtlRoads = {
 
   log(server) {
     try {
-      return JSON.parse(String(server.persistentData.getString(this.LOG)) || '[]')
+      return JSON.parse(TtlStore.getRaw(server.persistentData, this.LOG) || '[]')
     } catch (e) {
       return []
     }

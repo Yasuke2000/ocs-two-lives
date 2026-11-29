@@ -159,7 +159,7 @@ const TtlNations = {
 
   all(server) {
     try {
-      var raw = String(server.persistentData.getString(this.KEY))
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       var parsed = raw ? JSON.parse(raw) : {}
       return parsed && typeof parsed === 'object' ? parsed : {}
     } catch (e) {
@@ -169,7 +169,7 @@ const TtlNations = {
   },
 
   save(server, all) {
-    server.persistentData.putString(this.KEY, JSON.stringify(all))
+    TtlStore.putJSON(server.persistentData, this.KEY, all)
   },
 
   byName(server, name) {

@@ -38,7 +38,7 @@ const TtlStanding = {
 
   read(server) {
     try {
-      var raw = String(server.persistentData.getString(this.KEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       var v = raw ? JSON.parse(raw) : {}
       return v && typeof v === 'object' ? v : {}
     } catch (e) {
@@ -48,7 +48,7 @@ const TtlStanding = {
   },
 
   write(server, v) {
-    server.persistentData.putString(this.KEY, JSON.stringify(v))
+    TtlStore.putJSON(server.persistentData, this.KEY, v)
   },
 
   orders(server, uuid) {

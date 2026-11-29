@@ -80,12 +80,12 @@ const TtlGuildNpc = {
   },
 
   state(server) {
-    var raw = String(server.persistentData.getString(this.STATE) || '')
+    var raw = TtlStore.getRaw(server.persistentData, this.STATE)
     return raw ? JSON.parse(raw) : {}
   },
 
   saveState(server, st) {
-    server.persistentData.putString(this.STATE, JSON.stringify(st))
+    TtlStore.putJSON(server.persistentData, this.STATE, st)
   },
 
   // The world corner (blueprint 0,0,0) of a build placed by life/builds.js, or null while it is not placed. The key is

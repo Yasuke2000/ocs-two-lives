@@ -52,7 +52,7 @@ const TtlRoadCharter = {
 
   readJson(server, key, empty) {
     try {
-      var raw = String(server.persistentData.getString(key) || '')
+      var raw = TtlStore.getRaw(server.persistentData, key)
       var v = raw ? JSON.parse(raw) : empty
       return v && typeof v === 'object' ? v : empty
     } catch (e) {
@@ -70,7 +70,7 @@ const TtlRoadCharter = {
   },
 
   write(server, v) {
-    server.persistentData.putString(this.KEY, JSON.stringify(v))
+    TtlStore.putJSON(server.persistentData, this.KEY, v)
   },
 
   stakes(server, key) {
@@ -79,7 +79,7 @@ const TtlRoadCharter = {
   },
 
   saveStakes(server, key, list) {
-    server.persistentData.putString(this.STAKES + key, JSON.stringify(list))
+    TtlStore.putJSON(server.persistentData, this.STAKES + key, list)
   },
 
   testNodes(server) {
@@ -786,7 +786,7 @@ ServerEvents.commandRegistry(event => {
     } else if (a[1] === 'node') {
       var tn = TtlRoadCharter.testNodes(s)
       tn[a[2]] = [Number(a[3]), Number(a[4])]
-      s.persistentData.putString(TtlRoadCharter.TESTNODES, JSON.stringify(tn))
+      TtlStore.putJSON(s.persistentData, TtlRoadCharter.TESTNODES, tn)
     } else if (a[1] === 'nodes') s.persistentData.remove(TtlRoadCharter.TESTNODES)
     else if (a[1] === 'finish') TtlRoadCharter.finish(s, TtlRoadCharter.resolveId(s, a[2]))
     else if (a[1] === 'forget') {

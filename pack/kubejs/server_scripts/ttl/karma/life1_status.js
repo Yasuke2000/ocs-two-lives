@@ -33,7 +33,7 @@ const TtlLife1Status = {
   },
 
   stamps(player) {
-    var raw = String(player.persistentData.getString(this.KEY))
+    var raw = TtlStore.getRaw(player.persistentData, this.KEY)
     if (!raw) return []
     try {
       var v = JSON.parse(raw)
@@ -45,7 +45,7 @@ const TtlLife1Status = {
 
   stamp(player, by, what) {
     var list = this.stamps(player).concat([{ by: by, what: what, at: Date.now() }]).slice(-10)
-    player.persistentData.putString(this.KEY, JSON.stringify(list))
+    TtlStore.putJSON(player.persistentData, this.KEY, list)
   },
 
   // What each tier above the verdict's still needs: [{tier, title, missing: ['score 671/1000', ...]}] (empty = reached).

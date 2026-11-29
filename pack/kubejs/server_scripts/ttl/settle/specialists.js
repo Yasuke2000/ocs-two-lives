@@ -62,7 +62,7 @@ const TtlSpecialists = {
 
   testState(server) {
     try {
-      var raw = String(server.persistentData.getString(this.TEST) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.TEST)
       var v = raw ? JSON.parse(raw) : {}
       if (!v.atmarket) v.atmarket = {}
       return v
@@ -437,7 +437,7 @@ ServerEvents.commandRegistry(event => {
       var st = TtlSpecialists.testState(s)
       if (a[2] === 'off') delete st.atmarket[String(TtlLife.uuid(p))]
       else st.atmarket[String(TtlLife.uuid(p))] = 1
-      s.persistentData.putString(TtlSpecialists.TEST, JSON.stringify(st))
+      TtlStore.putJSON(s.persistentData, TtlSpecialists.TEST, st)
     } else {
       var n = TtlNations.require(s, p)
       if (a[1] === 'arrive') all(s, n.key).filter(x => x.sp.st === 'coming').forEach(x => { if (!TtlDay.finish(s, x.sp.tid, 'test')) TtlSpecialists.arrive(s, n.key, x.s.n, x.sp.n) })

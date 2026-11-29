@@ -80,7 +80,7 @@ const TtlSide = {
   // ---- records ----
 
   read(player) {
-    var raw = String(player.persistentData.getString(this.KEY) || '')
+    var raw = TtlStore.getRaw(player.persistentData, this.KEY)
     var d = {}
     try {
       d = raw ? JSON.parse(raw) : {}
@@ -95,7 +95,7 @@ const TtlSide = {
   },
 
   write(player, d) {
-    player.persistentData.putString(this.KEY, JSON.stringify(d))
+    TtlStore.putJSON(player.persistentData, this.KEY, d)
   },
 
   active(player) {

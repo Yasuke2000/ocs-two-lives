@@ -41,7 +41,7 @@ const TtlNaming = {
 
   ledger(server) {
     try {
-      var raw = String(server.persistentData.getString(this.KEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       var v = raw ? JSON.parse(raw) : {}
       return v && typeof v === 'object' ? v : {}
     } catch (e) {
@@ -51,7 +51,7 @@ const TtlNaming = {
   },
 
   saveLedger(server, v) {
-    server.persistentData.putString(this.KEY, JSON.stringify(v))
+    TtlStore.putJSON(server.persistentData, this.KEY, v)
   },
 
   reserved() {
@@ -119,7 +119,7 @@ const TtlNaming = {
     var week = TtlEcon.weekKey()
     var w = {}
     try {
-      w = JSON.parse(String(player.persistentData.getString(this.WEEK) || '{}'))
+      w = JSON.parse(String(TtlStore.getRaw(player.persistentData, this.WEEK) || '{}'))
     } catch (e) {
       w = {}
     }
@@ -127,7 +127,7 @@ const TtlNaming = {
     var gain = Math.max(0, Math.min(want, Number(c.renown_week || 6) - Number(w.n || 0)))
     if (gain > 0) {
       w.n = Number(w.n || 0) + gain
-      player.persistentData.putString(this.WEEK, JSON.stringify(w))
+      TtlStore.putJSON(player.persistentData, this.WEEK, w)
       TtlRep.addRenown(server, player, gain, `named ${name}`)
     }
     var kind = String(entity.type).replace(/^.*:/, '').replace(/_/g, ' ')
@@ -308,7 +308,7 @@ ServerEvents.commandRegistry(event => {
     else if (a[0] === 'renownweek') {
       var w = {}
       try {
-        w = JSON.parse(String(p.persistentData.getString(TtlNaming.WEEK) || '{}'))
+        w = JSON.parse(String(TtlStore.getRaw(p.persistentData, TtlNaming.WEEK) || '{}'))
       } catch (e) {
         w = {}
       }

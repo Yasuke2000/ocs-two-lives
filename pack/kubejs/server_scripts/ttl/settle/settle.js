@@ -59,7 +59,7 @@ const TtlSettle = {
 
   readAll(server) {
     try {
-      var raw = String(server.persistentData.getString(this.KEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       var v = raw ? JSON.parse(raw) : {}
       return v && typeof v === 'object' ? v : {}
     } catch (e) {
@@ -69,7 +69,7 @@ const TtlSettle = {
   },
 
   saveAll(server, all) {
-    server.persistentData.putString(this.KEY, JSON.stringify(all))
+    TtlStore.putJSON(server.persistentData, this.KEY, all)
   },
 
   rec(all, key) {
@@ -87,7 +87,7 @@ const TtlSettle = {
 
   desks(server) {
     try {
-      var raw = String(server.persistentData.getString(this.DESKS) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.DESKS)
       var v = raw ? JSON.parse(raw) : []
       return Array.isArray(v) ? v : []
     } catch (e) {
@@ -96,7 +96,7 @@ const TtlSettle = {
   },
 
   saveDesks(server, list) {
-    server.persistentData.putString(this.DESKS, JSON.stringify(list))
+    TtlStore.putJSON(server.persistentData, this.DESKS, list)
   },
 
   log(s, text) {

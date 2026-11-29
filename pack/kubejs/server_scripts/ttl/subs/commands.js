@@ -96,7 +96,7 @@ ServerEvents.commandRegistry(event => {
       var t = TtlSub.testSlots(s)
       if (a[1] === 'clear') delete t[uuid]
       else t[uuid] = Number(a[1])
-      s.persistentData.putString('ttl.subs.testslots', JSON.stringify(t))
+      TtlStore.putJSON(s.persistentData, 'ttl.subs.testslots', t)
     } else if (a[0] === 'enlist') {
       var e = nearestNamed(s, p, 32, false)
       if (!e) throw `no named entity owned by ${p.username} within 32 blocks`

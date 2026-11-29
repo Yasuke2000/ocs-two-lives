@@ -109,7 +109,7 @@ const TtlKarma = {
   },
 
   base(player) {
-    var raw = String(player.persistentData.getString('ttl.karma.base'))
+    var raw = TtlStore.getRaw(player.persistentData, 'ttl.karma.base')
     return raw ? JSON.parse(raw) : {}
   },
 
@@ -224,7 +224,7 @@ const TtlKarma = {
       data.putInt(this.TRACKED.active, 0)
       this.tiers().forEach(t => player.stages.remove(`ttl.tier.${t.id}`))
       player.stages.remove('ttl.tier.dark')
-      data.putString('ttl.karma.base', JSON.stringify(this.snapshot(server, player)))
+      TtlStore.putJSON(data, 'ttl.karma.base', this.snapshot(server, player))
     } catch (e) {
       console.error(`[ttl] karma: starting Life 1 for ${player.username} failed: ${e}`)
     }
@@ -243,7 +243,7 @@ const TtlKarma = {
       verdict.deeds = kept
       verdict.at = Date.now()
       if (verdict.carry && typeof TtlRoads !== 'undefined') TtlRoads.spent(player)
-      data.putString('ttl.karma.life1', JSON.stringify(verdict))
+      TtlStore.putJSON(data, 'ttl.karma.life1', verdict)
       Object.keys(verdict.raw).forEach(a => data.putInt(`ttl.karma.${a}`, Math.round(verdict.raw[a])))
       data.putInt('ttl.karma.score', verdict.score)
       data.putBoolean('ttl.karma.dark', verdict.dark)
@@ -261,7 +261,7 @@ const TtlKarma = {
 
   // The stored Life 1 verdict, or null (still in Life 1, or died before karma existed).
   record(player) {
-    var raw = String(player.persistentData.getString('ttl.karma.life1'))
+    var raw = TtlStore.getRaw(player.persistentData, 'ttl.karma.life1')
     return raw ? JSON.parse(raw) : null
   },
 

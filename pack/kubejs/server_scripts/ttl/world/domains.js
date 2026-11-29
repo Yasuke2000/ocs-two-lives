@@ -93,7 +93,7 @@ const TtlDomains = {
   },
 
   pd(server, key) {
-    return String(server.persistentData.getString(key) || '')
+    return TtlStore.getRaw(server.persistentData, key)
   },
 
   // ---- where the domains lie ----------------------------------------------------------------------------------------
@@ -379,7 +379,7 @@ const TtlDomains = {
   },
 
   saveMissing(server, m) {
-    server.persistentData.putString(this.K_MISSING, JSON.stringify(m))
+    TtlStore.putJSON(server.persistentData, this.K_MISSING, m)
   },
 
   isAnchor(name) {

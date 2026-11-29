@@ -176,7 +176,7 @@ const TtlParty = {
   writeRecord(server, info, path, by) {
     var parties = this.records(server)
     parties[info.id] = { path: path, oathBy: by, at: Date.now() }
-    server.persistentData.putString(TtlStory.PARTIES, JSON.stringify(parties))
+    TtlStore.putJSON(server.persistentData, TtlStory.PARTIES, parties)
   },
 
   // ---- removing a member -------------------------------------------------------------------------------------
@@ -262,7 +262,7 @@ const TtlParty = {
 
   loadRoster(server) {
     try {
-      var raw = String(server.persistentData.getString(this.K_ROSTER) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.K_ROSTER)
       var r = raw ? JSON.parse(raw) : {}
       return r && typeof r === 'object' && !Array.isArray(r) ? r : {}
     } catch (e) {
@@ -335,7 +335,7 @@ const TtlParty = {
       }
     })
     var text = JSON.stringify(roster)
-    if (text !== before) server.persistentData.putString(this.K_ROSTER, text)
+    if (text !== before) TtlStore.putRaw(server.persistentData, this.K_ROSTER, text)
     if (out.kicked || out.inherited || out.recorded) console.info(`[ttl] party: pass checked ${out.checked}, turned away ${out.kicked}, took the party's Oath ${out.inherited}, set the party's Oath ${out.recorded}`)
     return out
   },

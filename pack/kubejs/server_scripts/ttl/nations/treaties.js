@@ -38,7 +38,7 @@ const TtlTreaty = {
   read(server) {
     var v = {}
     try {
-      var raw = String(server.persistentData.getString(this.KEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       v = raw ? JSON.parse(raw) : {}
     } catch (e) {
       console.error(`[ttl] treaties: ledger unreadable, starting empty: ${e}`)
@@ -52,7 +52,7 @@ const TtlTreaty = {
   },
 
   write(server, v) {
-    server.persistentData.putString(this.KEY, JSON.stringify(v))
+    TtlStore.putJSON(server.persistentData, this.KEY, v)
   },
 
   // Expired treaties and offers, and those of nations that no longer exist, drop out.

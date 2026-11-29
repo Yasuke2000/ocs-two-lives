@@ -145,7 +145,7 @@ const TtlKarmaTrack = {
     var data = player.persistentData
     var keys = TtlKarma.TRACKED
     var cell = `${Math.floor(x / ex.cell_size)}.${Math.floor(z / ex.cell_size)}`
-    var seen = String(data.getString('ttl.l1.cells'))
+    var seen = TtlStore.getRaw(data, 'ttl.l1.cells')
     var list = seen ? seen.split(',') : []
     if (list.indexOf(cell) >= 0) return false
     var today = Math.floor(Date.now() / 86400000)
@@ -155,7 +155,7 @@ const TtlKarmaTrack = {
     }
     var n = data.getInt('ttl.l1.cellsToday')
     if (n >= ex.daily_cap) return false
-    data.putString('ttl.l1.cells', seen ? `${seen},${cell}` : cell)
+    TtlStore.putRaw(data, 'ttl.l1.cells', seen ? `${seen},${cell}` : cell)
     data.putInt('ttl.l1.cellsToday', n + 1)
     data.putInt(keys.far, data.getInt(keys.far) + ex.cell_value)
     return true

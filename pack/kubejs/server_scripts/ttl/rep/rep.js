@@ -112,7 +112,7 @@ const TtlRep = {
 
   read(player) {
     try {
-      var raw = String(player.persistentData.getString(this.KEY))
+      var raw = TtlStore.getRaw(player.persistentData, this.KEY)
       var parsed = raw ? JSON.parse(raw) : {}
       return parsed && typeof parsed === 'object' ? parsed : {}
     } catch (e) {
@@ -122,7 +122,7 @@ const TtlRep = {
   },
 
   write(player, map) {
-    player.persistentData.putString(this.KEY, JSON.stringify(map))
+    TtlStore.putJSON(player.persistentData, this.KEY, map)
   },
 
   // `/ttl reset`: forget every reputation, the renown bonus and the decay clock, then rewrite the mirrors at zero
@@ -280,7 +280,7 @@ const TtlRep = {
 
   log(server) {
     try {
-      var raw = String(server.persistentData.getString('ttl.rep.log'))
+      var raw = TtlStore.getRaw(server.persistentData, 'ttl.rep.log')
       var list = raw ? JSON.parse(raw) : []
       return Array.isArray(list) ? list : []
     } catch (e) {
@@ -301,7 +301,7 @@ const TtlRep = {
         list.shift()
         text = JSON.stringify(list)
       }
-      server.persistentData.putString('ttl.rep.log', text)
+      TtlStore.putRaw(server.persistentData, 'ttl.rep.log', text)
     } catch (e) {
       console.warn(`[ttl] rep: could not write the log: ${e}`)
     }

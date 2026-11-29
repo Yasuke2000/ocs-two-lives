@@ -31,16 +31,16 @@ const TtlMerit = {
   },
 
   works(server) {
-    var raw = String(server.persistentData.getString(this.WORKS) || '')
+    var raw = TtlStore.getRaw(server.persistentData, this.WORKS)
     return raw ? JSON.parse(raw) : {}
   },
 
   saveWorks(server, w) {
-    server.persistentData.putString(this.WORKS, JSON.stringify(w))
+    TtlStore.putJSON(server.persistentData, this.WORKS, w)
   },
 
   read(player) {
-    var raw = String(player.persistentData.getString(this.KEY) || '')
+    var raw = TtlStore.getRaw(player.persistentData, this.KEY)
     var m = raw ? JSON.parse(raw) : {}
     m.total = m.total || 0
     m.paid = m.paid || 0
@@ -57,7 +57,7 @@ const TtlMerit = {
   },
 
   write(player, m) {
-    player.persistentData.putString(this.KEY, JSON.stringify(m))
+    TtlStore.putJSON(player.persistentData, this.KEY, m)
   },
 
   // The faction ID of the canon region at x, z ('' for none). TtlRep.factionAt returns the faction table, not the id.

@@ -36,7 +36,7 @@ const TtlSpar = {
 
   json(server, key, d) {
     try {
-      var raw = String(server.persistentData.getString(key) || '')
+      var raw = TtlStore.getRaw(server.persistentData, key)
       return raw ? JSON.parse(raw) : d
     } catch (e) {
       return d
@@ -44,7 +44,7 @@ const TtlSpar = {
   },
 
   put(server, key, v) {
-    server.persistentData.putString(key, v === null ? '' : JSON.stringify(v))
+    TtlStore.putRaw(server.persistentData, key, v === null ? '' : JSON.stringify(v))
   },
 
   // ---- sides ----------------------------------------------------------------------------------------------------------

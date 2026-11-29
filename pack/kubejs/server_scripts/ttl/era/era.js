@@ -134,11 +134,11 @@ const TtlEra = {
     var mark = {
       season: this.number(server),
       started: String(d.getString('ttl.era.started')),
-      titles: String(d.getString('ttl.era.titles')),
-      archive: String(d.getString('ttl.era.archive')),
-      slots: String(d.getString('ttl.reg.legendarySlots'))
+      titles: TtlStore.getRaw(d, 'ttl.era.titles'),
+      archive: TtlStore.getRaw(d, 'ttl.era.archive'),
+      slots: TtlStore.getRaw(d, 'ttl.reg.legendarySlots')
     }
-    d.putString(this.MARK, JSON.stringify(mark))
+    TtlStore.putJSON(d, this.MARK, mark)
     console.info(`[ttl] era: test mark at era ${mark.season}`)
     return mark.season
   },
@@ -149,7 +149,7 @@ const TtlEra = {
     var mark = TtlRegistry.load(server, this.MARK, null)
     if (!mark) return 0
     d.putInt('ttl.season', Number(mark.season))
-    var put = (k, v) => { if (v) d.putString(k, v); else d.remove(k) }
+    var put = (k, v) => { if (v) TtlStore.putRaw(d, k, v); else d.remove(k) }
     put('ttl.era.started', mark.started)
     put('ttl.era.titles', mark.titles)
     put('ttl.era.archive', mark.archive)
@@ -322,7 +322,7 @@ ServerEvents.commandRegistry(event => {
 
   var legendCap = ctx => {
     var server = ctx.source.getServer()
-    server.persistentData.putString('ttl.reg.testcaps', JSON.stringify({ max: num(ctx, 'max'), slots: num(ctx, 'slots') }))
+    TtlStore.putJSON(server.persistentData, 'ttl.reg.testcaps', { max: num(ctx, 'max'), slots: num(ctx, 'slots') })
     say(ctx, `Legendary ceiling for tests: ${TtlEra.summary(server)}`)
     return 1
   }

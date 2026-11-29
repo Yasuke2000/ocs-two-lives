@@ -40,7 +40,7 @@ const TtlCommission = {
     var date = TtlArtifice.dateKey()
     var b = {}
     try {
-      b = JSON.parse(String(server.persistentData.getString(this.BOARD)) || '{}')
+      b = JSON.parse(TtlStore.getRaw(server.persistentData, this.BOARD) || '{}')
     } catch (e) {
       b = {}
     }
@@ -68,7 +68,7 @@ const TtlCommission = {
       tiers[String(t)] = picked
     })
     b = { date: date, tiers: tiers }
-    server.persistentData.putString(this.BOARD, JSON.stringify(b))
+    TtlStore.putJSON(server.persistentData, this.BOARD, b)
     console.info(`[ttl] artifice: commission board ${date}: ${JSON.stringify(tiers)}`)
     return b
   },

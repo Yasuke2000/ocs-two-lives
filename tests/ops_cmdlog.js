@@ -4,6 +4,7 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 const vm = require('node:vm')
+const { loadStore } = require('./store_mock')
 
 class Literal {
   constructor(text) { this.text = text }
@@ -14,6 +15,8 @@ const posts = []
 let observe
 let muted = false
 const server = {persistentData: {
+  contains: k => records.has(k),
+  getTagType: k => records.has(k) ? 8 : 0,
   getString: k => records.get(k) || '',
   putString: (k, v) => records.set(k, v)
 }}
@@ -28,6 +31,8 @@ const sandbox = {
   }},
   console
 }
+vm.createContext(sandbox)
+loadStore(sandbox)
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../pack/kubejs/server_scripts/ttl/ops/cmdlog.js'), 'utf8'), sandbox)
 function issue(words, privileged = true, sourceName = 'Rcon') {
   const ctx = {

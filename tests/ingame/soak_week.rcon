@@ -1,7 +1,8 @@
 # The soak week (GD-Q1: ops/audit.js; world/build/GRAND_DESIGN.md §5.3 Wave 7, §5.4 tier 5, the wave gate). Ten bots on the
 # Wave 0 probe platform in two nations, a week of world_day runs with the week's play in between, then `ttl audit`: every
 # part must say ok (subordinates within their caps and without orphans or duplicates, ttl-tagged entities within their caps,
-# sinks at least 80% of faucets over the week, every ttl.* key under 256 kB, no [ttl] error in the log since the mark).
+# sinks at least 80% of faucets over the week, every stored ttl.* NBT string under the TtlStore chunk limit, no [ttl] error
+# and no failed NBT string write in the log since the mark).
 #   Nation A (TtlBotSkA1 owner, A2..A5) claims chunk 0,-188 and founds TtlBotSkTown (a village): a Granary (6 barrels, bread),
 #   a Farm (48 farmland, a hoe, a hired hand), a Warehouse (8 barrels) and a Library (12 bookshelves, a lectern, a chest).
 #   It signs an export contract with Dwargo (8 grain a week). Nation B (TtlBotSkB1 owner, B2..B4) claims chunk -1,-188.

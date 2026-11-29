@@ -977,9 +977,10 @@ does = "Run a command as the player typed it (for example FTB party commands for
 [ops]
 group = "ops"
 who = "test"
-does = "The command log of /ttl and the other ops commands (literal paths only, never free text, selectors or NBT)."
+does = "The command log of /ttl and the other ops commands (literal paths only, never free text, selectors or NBT), and the TtlStore test hooks."
 subs = [
   ["expect", "test", "Assert the last logged command path: `expect cmdlog last <path>`."],
+  ["store", "test", "TtlStore test hooks (ops/storetest.js, keys under ttl.store.test only): `fill <key> <kb> <seed> [player <name>]`, `legacy`, `clear`, `show`, `mark`, `nbtlog <n>`, `where`, `expect <key> kind|equal|legacy|chunks|minchunks|stale|maxchunk|disk ... [player <name>]` (disk: read back from the saved world or player file)."],
 ]
 
 [probe]
@@ -1066,13 +1067,13 @@ newer_note = "`/ttl where` and `/locate place` came to main after that check and
 [audit]
 group = "ops"
 who = "staff"
-does = "The audit (ops/audit.js, GD-Q1, the wave gate): one ok/FAIL line per part (subordinates, ttl-tagged entities against their caps, sinks at least 80% of faucets, every ttl.* key under 256 kB, no [ttl] error in the log). Every part by default."
+does = "The audit (ops/audit.js, GD-Q1, the wave gate): one ok/FAIL line per part (subordinates, ttl-tagged entities against their caps, sinks at least 80% of faucets, every stored ttl.* NBT string under the TtlStore chunk limit, no [ttl] error and no failed NBT string write in the log). Every part by default."
 subs = [
   ["subs", "staff", "The roster: awake records against the retinue and server caps, orphan bodies, duplicate bodies, awake records of souls long offline."],
   ["entities", "staff", "Loaded ttl-tagged entities per kind against its cap (subordinates, legion, enemies, hybrid units, envoys, specialists)."],
   ["econ", "staff", "Faucets and sinks since the mark (else this economy week), staff tools left out: sinks must be at least 80% of faucets."],
-  ["keys", "staff", "Every server and online player ttl.* key: each at most 256 kB; the largest."],
-  ["errors", "staff", "logs/latest.log since the mark (else since start): no [ttl] error and no other KubeJS script error."],
+  ["keys", "staff", "Every server and online player ttl.* key as saved: every stored NBT string (plain value or TtlStore chunk) at most TtlStore.LIMIT bytes of modified UTF-8; logical sizes, chunk counts, the largest; a value over 1 MB is a growth warning."],
+  ["errors", "staff", "logs/latest.log since the mark (else since start): no [ttl] error, no other KubeJS script error and no \"Failed to write NBT String\" (a string saved empty)."],
   ["mark", "staff", "Start the window econ and errors count from (`clear` drops it)."],
 ]
 

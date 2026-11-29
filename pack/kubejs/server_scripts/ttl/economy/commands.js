@@ -147,7 +147,7 @@ ServerEvents.commandRegistry(event => {
     var at = list.indexOf(key)
     if (adding && at < 0) list.push(key)
     if (!adding && at >= 0) list.splice(at, 1)
-    s.persistentData.putString(TtlGuild.DESKS, JSON.stringify(list))
+    TtlStore.putJSON(s.persistentData, TtlGuild.DESKS, list)
     say(ctx, `guild desks (${list.length}): ${list.join('; ') || 'none'}`)
     return 1
   }

@@ -14,15 +14,18 @@
 //   econ      the faucet/sink counters (server ttl.econ.mint, economy/sinks.js): sinks >= 80% of faucets (TARGET), staff
 //             tools (`/ttl econ give|take`, reason `staff`) left out of both sides; since the mark when one is set (`/ttl
 //             audit mark`), else the current economy week. Lists the biggest reasons on each side.
-//   keys      every server persistentData key `ttl.*` (a compound's strings counted one by one too) and every online soul's
-//             player keys `ttl.*`: each at most 256 kB (LIMIT, UTF-8). Lists the largest.
-//   errors    logs/latest.log since the mark (else since the server started): no `[ttl]` line at ERROR level and no other
-//             KubeJS script error. Shows the first ones.
+//   keys      every server persistentData key `ttl.*` and every online soul's player keys `ttl.*`, counted the way they are
+//             saved: every NBT string actually stored (a plain value, each TtlStore chunk, the strings inside containers such
+//             as ttl.subs) at most TtlStore.LIMIT bytes of modified UTF-8 (writeUTF's hard limit is 65,535: a longer string
+//             is saved EMPTY), else FAIL. Reports each key's logical size (what a reader gets), the chunked keys with their
+//             chunk counts and the largest; a logical value over TtlStore.CAP (1 MB) is a growth warning (still ok).
+//   errors    logs/latest.log since the mark (else since the server started): no `[ttl]` line at ERROR level, no other
+//             KubeJS script error and no "[net.minecraft.Util/]: Failed to write NBT String" (data loss on save). Shows the
+//             first ones.
 // `/ttl audit` runs them all and returns 0 when one fails. `/ttl audit mark` stores the window start (econ counters, the log
 // line) in server persistentData `ttl.audit.mark`; `/ttl audit mark clear` drops it. Nothing else is written.
 const TtlAudit = {
   MARK: 'ttl.audit.mark',
-  LIMIT: 262144,
   TARGET: 0.8,
   PARTS: ['subs', 'entities', 'econ', 'keys', 'errors'],
 
@@ -33,7 +36,7 @@ const TtlAudit = {
 
   mark(server) {
     try {
-      var raw = String(server.persistentData.getString(this.MARK) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.MARK)
       return raw ? JSON.parse(raw) : null
     } catch (e) {
       return null
@@ -44,7 +47,7 @@ const TtlAudit = {
     var d = TtlEcon.load(server)
     TtlEcon.save(server, d)
     var m = { at: Date.now(), week: d.week, faucet: Number(d.faucet), sink: Number(d.sink), by: d.by || {}, line: this.logLines(server).n }
-    server.persistentData.putString(this.MARK, JSON.stringify(m))
+    TtlStore.putJSON(server.persistentData, this.MARK, m)
     return m
   },
 
@@ -84,12 +87,6 @@ const TtlAudit = {
       })
     })
     return out
-  },
-
-  bytes(s) {
-    var str = String(s)
-    var wide = str.replace(/[\x00-\x7f]/g, '').length
-    return str.length + wide
   },
 
   kb(n) {
@@ -233,57 +230,82 @@ const TtlAudit = {
 
   // ---- keys --------------------------------------------------------------------------------------------------------------
 
-  // [{key, bytes}] of a CompoundTag's ttl.* keys; a compound's strings are listed one by one as key/sub too.
-  sizes(tag, prefix, where) {
+  // Rows of a CompoundTag's ttl.* keys: {key, bytes (logical: the value a reader gets), chunks (TtlStore chunks; 1 for a
+  // plain string, 0 for other tags), compound (a container such as ttl.subs: its children are rows too, key/child)}.
+  // Every NBT string stored on the way (plain values, TtlStore chunks, strings inside containers) lands in `strings` as
+  // {key, bytes}: those are what writeUTF has to fit.
+  sizes(tag, prefix, where, strings, depth) {
     var out = []
     var self = this
     var it = tag.getAllKeys().iterator()
-    while (it.hasNext()) {
-      var k = String(it.next())
-      if (prefix && k.indexOf(prefix) !== 0) continue
+    var keys = []
+    while (it.hasNext()) keys.push(String(it.next()))
+    keys.forEach(k => {
+      if (prefix && k.indexOf(prefix) !== 0) return
+      var name = `${where}${k}`
       var type = Number(tag.getTagType(k))
-      if (type === 8) out.push({ key: `${where}${k}`, bytes: self.bytes(tag.getString(k)) })
-      else if (type === 10) {
+      if (type === 8) {
+        var b = TtlStore.bytes(tag.getString(k))
+        strings.push({ key: name, bytes: b })
+        out.push({ key: name, bytes: b, chunks: 1 })
+      } else if (type === 10 && TtlStore.isChunked(tag, k)) {
+        var info = TtlStore.info(tag, k)
         var c = tag.getCompound(k)
+        for (var i = 0; i < info.chunks; i++) strings.push({ key: `${name}#${i}`, bytes: TtlStore.bytes(c.getString(`c${i}`)) })
+        out.push({ key: name, bytes: info.bytes, chunks: info.chunks })
+      } else if (type === 10 && depth < 4) {
+        var sub = self.sizes(tag.getCompound(k), '', `${name}/`, strings, depth + 1)
         var total = 0
-        var it2 = c.getAllKeys().iterator()
-        while (it2.hasNext()) {
-          var k2 = String(it2.next())
-          var b = Number(c.getTagType(k2)) === 8 ? self.bytes(c.getString(k2)) : self.bytes(String(c.get(k2)))
-          total += b
-          out.push({ key: `${where}${k}/${k2}`, bytes: b, sub: true })
-        }
-        out.push({ key: `${where}${k}`, bytes: total, compound: true })
-      } else out.push({ key: `${where}${k}`, bytes: self.bytes(String(tag.get(k))) })
-    }
+        sub.forEach(r => {
+          if (!r.compound) total += r.bytes
+          r.sub = true
+          out.push(r)
+        })
+        out.push({ key: name, bytes: total, chunks: 0, compound: true })
+      } else {
+        out.push({ key: name, bytes: TtlStore.bytes(String(tag.get(k))), chunks: 0 })
+      }
+    })
     return out
   },
 
   keys(server) {
-    var rows = this.sizes(server.persistentData, 'ttl.', '')
+    var strings = []
+    var rows = this.sizes(server.persistentData, 'ttl.', '', strings, 0)
     var self = this
     server.getPlayerList().getPlayers().forEach(p => {
       try {
-        self.sizes(p.persistentData, 'ttl.', `${p.username}:`).forEach(r => rows.push(r))
+        self.sizes(p.persistentData, 'ttl.', `${p.username}:`, strings, 0).forEach(r => rows.push(r))
       } catch (e) {
         console.warn(`[ttl] audit: player keys of ${p.username} unreadable: ${e}`)
       }
     })
-    var single = rows.filter(r => !r.compound)
-    var over = single.filter(r => r.bytes > this.LIMIT)
+    var limit = TtlStore.LIMIT
+    var over = strings.filter(s => s.bytes > limit)
+    var top = rows.filter(r => !r.sub)
     var total = 0
-    rows.filter(r => !r.sub).forEach(r => { total += r.bytes })
-    var top = rows.filter(r => !r.sub).sort((a, b) => b.bytes - a.bytes).slice(0, 5).map(r => `${r.key} ${self.kb(r.bytes)}${r.compound ? ' (compound)' : ''}`)
-    var text = `${rows.filter(r => !r.sub).length} keys (${this.kb(total)} in all), each at most ${this.kb(this.LIMIT)} · largest: ${top.join(', ')}` +
-      `${over.length ? ` · over: ${over.map(r => `${r.key} ${self.kb(r.bytes)}`).join(', ')}` : ''}`
+    top.forEach(r => { if (!r.compound) total += r.bytes })
+    var values = rows.filter(r => !r.compound)
+    var chunked = values.filter(r => r.chunks > 1)
+    var growth = values.filter(r => r.bytes > TtlStore.CAP)
+    var biggest = 0
+    strings.forEach(s => { if (s.bytes > biggest) biggest = s.bytes })
+    var largest = values.slice().sort((a, b) => b.bytes - a.bytes).slice(0, 5)
+      .map(r => `${r.key} ${self.kb(r.bytes)}${r.chunks > 1 ? ` (${r.chunks} chunks)` : ''}`)
+    if (growth.length) console.warn(`[ttl] audit: keys over ${this.kb(TtlStore.CAP)} (growth): ${growth.map(r => `${r.key} ${self.kb(r.bytes)}`).join(', ')}`)
+    var text = `${top.length} keys (${this.kb(total)} in all), ${strings.length} stored strings, each at most ${this.kb(limit)} (largest ${this.kb(biggest)})` +
+      ` · chunked: ${chunked.length ? chunked.map(r => `${r.key} ${r.chunks}`).join(', ') : 'none'} · largest: ${largest.join(', ')}` +
+      `${growth.length ? ` · growth warning (over ${this.kb(TtlStore.CAP)}): ${growth.map(r => `${r.key} ${self.kb(r.bytes)}`).join(', ')}` : ''}` +
+      `${over.length ? ` · over: ${over.map(s => `${s.key} ${self.kb(s.bytes)}`).join(', ')}` : ''}`
     return this.line('keys', !over.length, text)
   },
 
   // ---- errors ------------------------------------------------------------------------------------------------------------
 
-  // {n, ttl: [lines], script: [lines]} of logs/latest.log from line `from` on (counted only when from >= 0).
+  // {n, ttl: [lines], script: [lines], nbt: [lines]} of logs/latest.log from line `from` on (counted only when from >= 0).
+  // nbt: Minecraft's "[net.minecraft.Util/]: Failed to write NBT String" (a string over 65,535 bytes, saved EMPTY: data loss).
   logLines(server, from) {
-    var out = { n: 0, ttl: [], script: [] }
+    var out = { n: 0, ttl: [], script: [], nbt: [] }
     var it = null
     try {
       var FU = Java.loadClass('org.apache.commons.io.FileUtils')
@@ -297,6 +319,7 @@ const TtlAudit = {
         if (l.indexOf('/ERROR]') < 0) continue
         if (l.indexOf('[ttl]') >= 0) out.ttl.push(l)
         else if (l.indexOf('[KubeJS Server/]') >= 0) out.script.push(l)
+        else if (l.indexOf('Failed to write NBT String') >= 0) out.nbt.push(l)
       }
     } catch (e) {
       out.err = String(e)
@@ -320,10 +343,10 @@ const TtlAudit = {
       r = this.logLines(server, 0)
     }
     var cut = l => l.replace(/^\[[^\]]*\] \[[^\]]*\] \[[^\]]*\]: /, '').slice(0, 160)
-    var show = r.ttl.concat(r.script).slice(0, 3).map(cut)
-    var text = `${m ? `since the mark (line ${from})` : 'since the server started'}, ${r.n - from} log lines: ${r.ttl.length} [ttl] errors, ${r.script.length} other KubeJS errors` +
-      `${show.length ? ` · first: ${show.join(' | ')}` : ''}`
-    return this.line('errors', !r.ttl.length && !r.script.length, text)
+    var show = r.nbt.slice(0, 1).concat(r.ttl).concat(r.script).slice(0, 3).map(cut)
+    var text = `${m ? `since the mark (line ${from})` : 'since the server started'}, ${r.n - from} log lines: ${r.ttl.length} [ttl] errors, ${r.script.length} other KubeJS errors, ` +
+      `${r.nbt.length} NBT strings too long to save${show.length ? ` · first: ${show.join(' | ')}` : ''}`
+    return this.line('errors', !r.ttl.length && !r.script.length && !r.nbt.length, text)
   },
 
   // ---- all ---------------------------------------------------------------------------------------------------------------

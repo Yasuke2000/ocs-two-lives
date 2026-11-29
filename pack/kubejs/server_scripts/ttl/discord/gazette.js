@@ -14,7 +14,7 @@ const TtlGazette = {
 
   state(server) {
     try {
-      var raw = String(server.persistentData.getString(this.KEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       var v = raw ? JSON.parse(raw) : {}
       return v && typeof v === 'object' ? v : {}
     } catch (e) {
@@ -77,7 +77,7 @@ const TtlGazette = {
     var all = typeof TtlNations !== 'undefined' ? TtlNations.all(server) : {}
     var nations = {}
     Object.keys(all).forEach(k => { nations[k] = { t: Number(all[k].treasury || 0), v: Number(all[k].value || 0) } })
-    server.persistentData.putString(this.KEY, JSON.stringify({ date: String(date), at: Date.now(), nations: nations }))
+    TtlStore.putJSON(server.persistentData, this.KEY, { date: String(date), at: Date.now(), nations: nations })
   },
 
   post(server, date) {

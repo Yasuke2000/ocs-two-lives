@@ -34,7 +34,7 @@ const TtlWorldNotice = {
 
   load(server) {
     try {
-      var raw = String(server.persistentData.getString(this.KEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       var v = raw ? JSON.parse(raw) : {}
       return v && typeof v === 'object' ? v : {}
     } catch (e) {
@@ -44,7 +44,7 @@ const TtlWorldNotice = {
   },
 
   save(server, v) {
-    server.persistentData.putString(this.KEY, JSON.stringify(v))
+    TtlStore.putJSON(server.persistentData, this.KEY, v)
   },
 
   rec(v, key) {
@@ -303,7 +303,7 @@ ServerEvents.commandRegistry(event => {
       v.bots = a[1] === 'on'
       TtlWorldNotice.save(s, v)
     } else if (a[0] === 'wipe') {
-      s.persistentData.putString(TtlWorldNotice.KEY, '')
+      TtlStore.putRaw(s.persistentData, TtlWorldNotice.KEY, '')
       s.persistentData.putBoolean('ttl.worldnotice.hold', false)
     } else {
       var n = nationOf(s, a[0])

@@ -68,7 +68,7 @@ const TtlContracts = {
   read(server) {
     var v = {}
     try {
-      var raw = String(server.persistentData.getString(this.KEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       v = raw ? JSON.parse(raw) : {}
     } catch (e) {
       console.error(`[ttl] contracts: records unreadable, starting over: ${e}`)
@@ -83,7 +83,7 @@ const TtlContracts = {
   },
 
   save(server, v) {
-    server.persistentData.putString(this.KEY, JSON.stringify(v))
+    TtlStore.putJSON(server.persistentData, this.KEY, v)
   },
 
   reliability(server, key) {

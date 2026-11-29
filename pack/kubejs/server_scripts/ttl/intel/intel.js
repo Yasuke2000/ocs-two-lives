@@ -33,7 +33,7 @@ const TtlIntel = {
     var day = TtlDay.index(Date.now())
     var v = {}
     try {
-      var raw = String(player.persistentData.getString(this.PKEY) || '')
+      var raw = TtlStore.getRaw(player.persistentData, this.PKEY)
       v = raw ? JSON.parse(raw) : {}
     } catch (e) {
       v = {}
@@ -47,7 +47,7 @@ const TtlIntel = {
   },
 
   write(player, v) {
-    player.persistentData.putString(this.PKEY, JSON.stringify(v))
+    TtlStore.putJSON(player.persistentData, this.PKEY, v)
   },
 
   // A nation key from a key or a (case-insensitive) name; '' when neither.

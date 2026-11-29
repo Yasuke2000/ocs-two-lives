@@ -1049,7 +1049,7 @@ const TtlNoticeEvents = {
 
   psv(player) {
     try {
-      var v = JSON.parse(String(player.persistentData.getString(this.PSV) || '{}'))
+      var v = JSON.parse(String(TtlStore.getRaw(player.persistentData, this.PSV) || '{}'))
       return v && v.rid ? v : null
     } catch (e) {
       return null
@@ -1081,7 +1081,7 @@ const TtlNoticeEvents = {
         x.name = String(player.username)
       })
     })
-    player.persistentData.putString(this.PSV, JSON.stringify({ rid: String(rid), key: hit.key, x: hit.row.x, z: hit.row.z, dim: hit.row.dim, at: Date.now() }))
+    TtlStore.putJSON(player.persistentData, this.PSV, { rid: String(rid), key: hit.key, x: hit.row.x, z: hit.row.z, dim: hit.row.dim, at: Date.now() })
     console.info(`[ttl] notice: ${player.username} takes survey job ${rid} near ${this.name(server, hit.key)}`)
     return hit
   },

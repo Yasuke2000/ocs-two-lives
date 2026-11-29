@@ -88,7 +88,7 @@ const TtlLegion = {
   record(server, uuid) {
     var raw = ''
     try {
-      raw = String(server.persistentData.getCompound(this.KEY).getString(String(uuid)) || '')
+      raw = TtlStore.getRaw(server.persistentData.getCompound(this.KEY), String(uuid))
     } catch (e) {
       raw = ''
     }
@@ -108,7 +108,7 @@ const TtlLegion = {
   save(server, uuid, r) {
     var data = server.persistentData
     var c = data.getCompound(this.KEY)
-    c.putString(String(uuid), JSON.stringify(r))
+    TtlStore.putJSON(c, String(uuid), r)
     data.put(this.KEY, c)
   },
 
@@ -237,14 +237,14 @@ const TtlLegion = {
 
   altars(server) {
     try {
-      return JSON.parse(String(server.persistentData.getString(this.ALTARS)) || '{}')
+      return JSON.parse(TtlStore.getRaw(server.persistentData, this.ALTARS) || '{}')
     } catch (e) {
       return {}
     }
   },
 
   saveAltars(server, all) {
-    server.persistentData.putString(this.ALTARS, JSON.stringify(all))
+    TtlStore.putJSON(server.persistentData, this.ALTARS, all)
   },
 
   // The soul's altars. An altar whose block is gone (an explosion, a piston, a command: BlockEvents.broken is for players
@@ -928,14 +928,14 @@ const TtlLegion = {
 
   queue(server) {
     try {
-      return JSON.parse(String(server.persistentData.getString(this.QUEUE)) || '[]')
+      return JSON.parse(TtlStore.getRaw(server.persistentData, this.QUEUE) || '[]')
     } catch (e) {
       return []
     }
   },
 
   saveQueue(server, q) {
-    server.persistentData.putString(this.QUEUE, JSON.stringify(q))
+    TtlStore.putJSON(server.persistentData, this.QUEUE, q)
   },
 
   enqueue(server, player, job, res) {
@@ -1185,7 +1185,7 @@ const TtlLegion = {
 
   victims(player) {
     try {
-      return JSON.parse(String(player.persistentData.getString(this.VICTIMS)) || '{}')
+      return JSON.parse(TtlStore.getRaw(player.persistentData, this.VICTIMS) || '{}')
     } catch (e) {
       return {}
     }
@@ -1224,7 +1224,7 @@ const TtlLegion = {
       Object.keys(seen).forEach(k => { if (Number(seen[k]) < cut) delete seen[k] })
       if (seen[vid]) return 'already today'
       seen[vid] = Date.now()
-      killer.persistentData.putString(this.VICTIMS, JSON.stringify(seen))
+      TtlStore.putJSON(killer.persistentData, this.VICTIMS, seen)
       killer.give(Item.of('ttl:soul_ash', 1))
     }
     var uuid = this.uid(killer)
@@ -1376,7 +1376,7 @@ const TtlLegion = {
 
   rested(server) {
     try {
-      return JSON.parse(String(server.persistentData.getString(this.RESTED)) || '{}')
+      return JSON.parse(TtlStore.getRaw(server.persistentData, this.RESTED) || '{}')
     } catch (e) {
       return {}
     }
@@ -1395,7 +1395,7 @@ const TtlLegion = {
     var cut = Date.now() - this.num(this.part('rest'), 'marker_hours', 24) * 3600000
     Object.keys(rested).forEach(k => { if (Number(rested[k]) < cut) delete rested[k] })
     rested[this.altarKey(dim, m.x, m.y, m.z)] = Date.now()
-    server.persistentData.putString(this.RESTED, JSON.stringify(rested))
+    TtlStore.putJSON(server.persistentData, this.RESTED, rested)
     var uuid = this.uid(player)
     var rec = this.record(server, uuid)
     var day = Math.floor(Date.now() / this.DAY_MS)

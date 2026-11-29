@@ -123,7 +123,7 @@ const TtlBoss = {
   },
 
   load(server) {
-    var raw = String(server.persistentData.getString('ttl.boss.active'))
+    var raw = TtlStore.getRaw(server.persistentData, 'ttl.boss.active')
     if (!raw) return {}
     try {
       return JSON.parse(raw)
@@ -134,7 +134,7 @@ const TtlBoss = {
   },
 
   save(server, active) {
-    server.persistentData.putString('ttl.boss.active', JSON.stringify(active))
+    TtlStore.putJSON(server.persistentData, 'ttl.boss.active', active)
   },
 
   uid(player) {
@@ -157,7 +157,7 @@ const TtlBoss = {
   },
 
   readJson(server, key, dflt) {
-    var raw = String(server.persistentData.getString(key) || '')
+    var raw = TtlStore.getRaw(server.persistentData, key)
     if (!raw) return dflt
     try {
       var v = JSON.parse(raw)
@@ -169,7 +169,7 @@ const TtlBoss = {
   },
 
   writeJson(server, key, v) {
-    server.persistentData.putString(key, JSON.stringify(v))
+    TtlStore.putJSON(server.persistentData, key, v)
   },
 
   // The old server-wide stamp; only cooldown_scope = "server" reads or writes it.
@@ -249,12 +249,12 @@ const TtlBoss = {
   stampKill(server, p, id, now) {
     var mine = {}
     try {
-      mine = JSON.parse(String(p.persistentData.getString('ttl.boss.lastkill')) || '{}')
+      mine = JSON.parse(TtlStore.getRaw(p.persistentData, 'ttl.boss.lastkill') || '{}')
     } catch (e) {
       mine = {}
     }
     mine[id] = now
-    p.persistentData.putString('ttl.boss.lastkill', JSON.stringify(mine))
+    TtlStore.putJSON(p.persistentData, 'ttl.boss.lastkill', mine)
     var all = this.readJson(server, 'ttl.boss.lastkill', {})
     var u = this.uid(p)
     all[u] = all[u] || {}
@@ -317,10 +317,10 @@ const TtlBoss = {
     server.getPlayerList().getPlayers().forEach(p => {
       if (botsOnly && !/^TtlBot/.test(String(p.username))) return
       try {
-        var mine = JSON.parse(String(p.persistentData.getString('ttl.boss.lastkill')) || '{}')
+        var mine = JSON.parse(TtlStore.getRaw(p.persistentData, 'ttl.boss.lastkill') || '{}')
         if (mine[id] === undefined) return
         delete mine[id]
-        p.persistentData.putString('ttl.boss.lastkill', JSON.stringify(mine))
+        TtlStore.putJSON(p.persistentData, 'ttl.boss.lastkill', mine)
       } catch (e) {
         p.persistentData.remove('ttl.boss.lastkill')
       }
@@ -1055,7 +1055,7 @@ const TtlBoss = {
   },
 
   testParty(server) {
-    var raw = String(server.persistentData.getString('ttl.boss.testparty') || '')
+    var raw = TtlStore.getRaw(server.persistentData, 'ttl.boss.testparty')
     if (!raw) return null
     try {
       var p = JSON.parse(raw)
@@ -1413,12 +1413,12 @@ const TtlBoss = {
     p.stages.add(`ttl.defeated.${def.id}`)
     var kills = {}
     try {
-      kills = JSON.parse(String(p.persistentData.getString('ttl.boss.kills')) || '{}')
+      kills = JSON.parse(TtlStore.getRaw(p.persistentData, 'ttl.boss.kills') || '{}')
     } catch (e) {
       kills = {}
     }
     kills[def.id] = (kills[def.id] || 0) + 1
-    p.persistentData.putString('ttl.boss.kills', JSON.stringify(kills))
+    TtlStore.putJSON(p.persistentData, 'ttl.boss.kills', kills)
     var r = def.rewards || {}
     var rep = r.rep || {}
     Object.keys(rep).forEach(f => {

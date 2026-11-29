@@ -58,7 +58,7 @@ const TtlDay = {
 
   read(server, key, empty) {
     try {
-      var raw = String(server.persistentData.getString(key) || '')
+      var raw = TtlStore.getRaw(server.persistentData, key)
       var v = raw ? JSON.parse(raw) : null
       return v && typeof v === 'object' ? v : empty
     } catch (e) {
@@ -68,7 +68,7 @@ const TtlDay = {
   },
 
   write(server, key, value) {
-    server.persistentData.putString(key, JSON.stringify(value))
+    TtlStore.putJSON(server.persistentData, key, value)
   },
 
   state(server) {

@@ -56,7 +56,7 @@ const TtlBanners = {
 
   load(server) {
     try {
-      var raw = String(server.persistentData.getString(this.KEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       var v = raw ? JSON.parse(raw) : {}
       if (!Array.isArray(v.list)) v.list = []
       if (!v.loss || typeof v.loss !== 'object') v.loss = {}
@@ -73,7 +73,7 @@ const TtlBanners = {
     var standing = v.list.filter(b => b.state === 'standing')
     var gone = v.list.filter(b => b.state !== 'standing').slice(-20)
     v.list = gone.concat(standing).sort((a, b) => a.id - b.id)
-    server.persistentData.putString(this.KEY, JSON.stringify(v))
+    TtlStore.putJSON(server.persistentData, this.KEY, v)
   },
 
   ref(v, ref) {
@@ -515,7 +515,7 @@ const TtlAlliance = {
 
   load(server) {
     try {
-      var raw = String(server.persistentData.getString(this.KEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       var v = raw ? JSON.parse(raw) : {}
       if (!v.open || typeof v.open !== 'object') v.open = {}
       if (!Array.isArray(v.hist)) v.hist = []
@@ -529,7 +529,7 @@ const TtlAlliance = {
 
   save(server, v) {
     v.hist = v.hist.slice(-20)
-    server.persistentData.putString(this.KEY, JSON.stringify(v))
+    TtlStore.putJSON(server.persistentData, this.KEY, v)
   },
 
   natOf(server, uuid) {
@@ -722,7 +722,7 @@ ServerEvents.commandRegistry(event => {
     else if (a[0] === 'wipe') {
       var v = TtlBanners.load(s)
       v.list.filter(b => b.state === 'standing').forEach(b => TtlBanners.lower(s, b.id, 'test wipe'))
-      s.persistentData.putString(TtlBanners.KEY, '')
+      TtlStore.putRaw(s.persistentData, TtlBanners.KEY, '')
       s.persistentData.putBoolean('ttl.banners.hold', false)
     } else if (a[0] === 'alliance') {
       if (a[1] === 'close') TtlAlliance.close(s, 'test')

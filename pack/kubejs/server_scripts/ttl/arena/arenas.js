@@ -239,7 +239,7 @@ const TtlArenas = {
   load(server) {
     if (this.mem) return this.mem
     try {
-      this.mem = JSON.parse(String(server.persistentData.getString(this.STATE)) || '{}')
+      this.mem = JSON.parse(TtlStore.getRaw(server.persistentData, this.STATE) || '{}')
     } catch (e) {
       this.mem = {}
     }
@@ -247,7 +247,7 @@ const TtlArenas = {
   },
 
   save(server) {
-    server.persistentData.putString(this.STATE, JSON.stringify(this.mem || {}))
+    TtlStore.putJSON(server.persistentData, this.STATE, this.mem || {})
   },
 
   live(server) {
@@ -278,7 +278,7 @@ const TtlArenas = {
 
   last(server) {
     try {
-      return JSON.parse(String(server.persistentData.getString(this.LAST)) || '{}')
+      return JSON.parse(TtlStore.getRaw(server.persistentData, this.LAST) || '{}')
     } catch (e) {
       return {}
     }
@@ -286,7 +286,7 @@ const TtlArenas = {
 
   json(player, key) {
     try {
-      return JSON.parse(String(player.persistentData.getString(key)) || '{}')
+      return JSON.parse(TtlStore.getRaw(player.persistentData, key) || '{}')
     } catch (e) {
       return {}
     }
@@ -786,7 +786,7 @@ const TtlArenas = {
     }
     var last = this.last(server)
     last[a.id] = { mode: m.mode, result: result, at: now }
-    server.persistentData.putString(this.LAST, JSON.stringify(last))
+    TtlStore.putJSON(server.persistentData, this.LAST, last)
     this.tell(server, m, this.summary(m, a, result), 'gold')
     console.info(`[ttl] arena: ${a.id} ${m.mode} settled: ${result}`)
     if (!short) this.story(server, m, a, result)
@@ -810,7 +810,7 @@ const TtlArenas = {
     var key = { win: 'w', lose: 'l', draw: 'd', clear: 'c', partial: 'p', fail: 'f' }[rank]
     r[key] = (r[key] || 0) + 1
     if (m.mode === 'duel') r.ds = rank === 'win' ? (r.ds || 0) + 1 : 0
-    p.persistentData.putString('ttl.arena.record', JSON.stringify(r))
+    TtlStore.putJSON(p.persistentData, 'ttl.arena.record', r)
   },
 
   cooldownLeft(p, arenaId, mode) {
@@ -837,7 +837,7 @@ const TtlArenas = {
     if (r.xp) server.runCommandSilent(`xp add ${name} ${r.xp} levels`)
     var cd = this.json(p, 'ttl.arena.cd')
     cd[`${a.id}.${mode}`] = Date.now() + this.num(a.cooldown_minutes[mode], 60) * 60000
-    p.persistentData.putString('ttl.arena.cd', JSON.stringify(cd))
+    TtlStore.putJSON(p.persistentData, 'ttl.arena.cd', cd)
     p.tell(TtlArenas.text(`Your ${rank === 'win' || rank === 'clear' ? 'prize' : 'share'} from ${a.title} is in your pack.`, 'gold'))
   },
 

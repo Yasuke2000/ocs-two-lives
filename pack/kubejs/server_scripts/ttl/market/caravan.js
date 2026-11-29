@@ -52,7 +52,7 @@ const TtlCaravan = {
   read(server) {
     var v = {}
     try {
-      var raw = String(server.persistentData.getString(this.KEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       v = raw ? JSON.parse(raw) : {}
     } catch (e) {
       console.error(`[ttl] caravan: state unreadable, starting empty: ${e}`)
@@ -67,7 +67,7 @@ const TtlCaravan = {
   },
 
   write(server, v) {
-    server.persistentData.putString(this.KEY, JSON.stringify(v))
+    TtlStore.putJSON(server.persistentData, this.KEY, v)
   },
 
   onRoad(server) {
@@ -533,7 +533,7 @@ const TtlCaravan = {
   pread(player) {
     var p = {}
     try {
-      var raw = String(player.persistentData.getString(this.PKEY) || '')
+      var raw = TtlStore.getRaw(player.persistentData, this.PKEY)
       p = raw ? JSON.parse(raw) : {}
     } catch (e) {
       p = {}
@@ -548,7 +548,7 @@ const TtlCaravan = {
   },
 
   pwrite(player, p) {
-    player.persistentData.putString(this.PKEY, JSON.stringify(p))
+    TtlStore.putJSON(player.persistentData, this.PKEY, p)
   },
 
   crateItem() {
@@ -798,7 +798,7 @@ ServerEvents.commandRegistry(event => {
       var hp = playerOf(s, a[1])
       var po = TtlCaravan.pread(hp)
       if (po.open) TtlCmd.run(s, `clear ${hp.username} ${TtlCaravan.cratePredicate(po.open)} 64`)
-      hp.persistentData.putString(TtlCaravan.PKEY, '')
+      TtlStore.putRaw(hp.persistentData, TtlCaravan.PKEY, '')
     } else {
       var id = cid(s, a[0])
       var v2 = TtlCaravan.read(s)

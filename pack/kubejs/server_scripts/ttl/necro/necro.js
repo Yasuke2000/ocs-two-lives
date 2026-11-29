@@ -81,7 +81,7 @@ const TtlNecro = {
   // ---- the record --------------------------------------------------------------------------------------------------
 
   read(player) {
-    var raw = String(player.persistentData.getString(this.KEY) || '')
+    var raw = TtlStore.getRaw(player.persistentData, this.KEY)
     var r = {}
     try {
       r = raw ? JSON.parse(raw) : {}
@@ -101,7 +101,7 @@ const TtlNecro = {
   },
 
   write(player, r) {
-    player.persistentData.putString(this.KEY, JSON.stringify(r))
+    TtlStore.putJSON(player.persistentData, this.KEY, r)
   },
 
   weekKey() {
@@ -590,20 +590,20 @@ const TtlNecro = {
     var data = server.persistentData
     var all = {}
     try {
-      all = JSON.parse(String(data.getString(this.MARKED)) || '{}')
+      all = JSON.parse(TtlStore.getRaw(data, this.MARKED) || '{}')
     } catch (e) {
       all = {}
     }
     var u = this.uid(player)
     if (on) all[u] = { n: String(player.username), at: Number(all[u] ? all[u].at : r.marked) || Date.now(), sense: r.sense }
     else delete all[u]
-    data.putString(this.MARKED, JSON.stringify(all))
+    TtlStore.putJSON(data, this.MARKED, all)
   },
 
   bounties(server) {
     var all = {}
     try {
-      all = JSON.parse(String(server.persistentData.getString(this.MARKED)) || '{}')
+      all = JSON.parse(TtlStore.getRaw(server.persistentData, this.MARKED) || '{}')
     } catch (e) {
       all = {}
     }

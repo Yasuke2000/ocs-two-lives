@@ -1,0 +1,13 @@
+# TtlStore restart pair, part A: a 150 kB JSON value with non-ASCII text (chunked: one plain NBT string could hold at most
+# 65,535 bytes and would be saved empty) and a legacy plain string, both saved with `save-all flush`. Restart the server
+# (tools/local.sh restart), then run store_b.rcon: both must read back exactly. Also passes with a /reload in between
+# (which proves nothing about the save path; store.rcon reads the saved file back for that).
+ttl ops store mark
+ttl ops store fill ttl.store.test.restart 150 7
+ttl ops store expect ttl.store.test.restart kind chunked
+ttl ops store expect ttl.store.test.restart equal 150 7
+ttl ops store legacy ttl.store.test.restartlegacy
+save-all flush
+@sleep 2
+@until 15 ttl ops store expect ttl.store.test.restart disk equal 150 7
+ttl ops store nbtlog 0

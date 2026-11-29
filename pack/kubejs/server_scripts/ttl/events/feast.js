@@ -62,7 +62,7 @@ const TtlFeast = {
   read(server) {
     var v = {}
     try {
-      var raw = String(server.persistentData.getString(this.KEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       v = raw ? JSON.parse(raw) : {}
     } catch (e) {
       console.error(`[ttl] feast: records unreadable, starting over: ${e}`)
@@ -75,7 +75,7 @@ const TtlFeast = {
   },
 
   save(server, v) {
-    server.persistentData.putString(this.KEY, JSON.stringify(v))
+    TtlStore.putJSON(server.persistentData, this.KEY, v)
   },
 
   active(server, key) {

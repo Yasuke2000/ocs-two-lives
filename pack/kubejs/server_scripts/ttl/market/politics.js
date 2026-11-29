@@ -52,7 +52,7 @@ const TtlPolitics = {
   read(server) {
     var v = {}
     try {
-      var raw = String(server.persistentData.getString(this.KEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       v = raw ? JSON.parse(raw) : {}
     } catch (e) {
       console.error(`[ttl] politics: state unreadable, starting empty: ${e}`)
@@ -67,7 +67,7 @@ const TtlPolitics = {
 
   write(server, v) {
     v.paid = v.paid.slice(-20)
-    server.persistentData.putString(this.KEY, JSON.stringify(v))
+    TtlStore.putJSON(server.persistentData, this.KEY, v)
   },
 
   // ---- standing ------------------------------------------------------------------------------------------------------

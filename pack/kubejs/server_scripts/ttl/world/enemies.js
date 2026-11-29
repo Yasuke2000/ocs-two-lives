@@ -63,7 +63,7 @@ const TtlEnemies = {
   // ---- state -----------------------------------------------------------------------------------------------------
 
   state(server) {
-    var raw = String(server.persistentData.getString(this.K_STATE) || '')
+    var raw = TtlStore.getRaw(server.persistentData, this.K_STATE)
     var st = {}
     try {
       st = raw ? JSON.parse(raw) : {}
@@ -83,7 +83,7 @@ const TtlEnemies = {
   },
 
   save(server, st) {
-    server.persistentData.putString(this.K_STATE, JSON.stringify(st))
+    TtlStore.putJSON(server.persistentData, this.K_STATE, st)
   },
 
   // ---- helpers ---------------------------------------------------------------------------------------------------

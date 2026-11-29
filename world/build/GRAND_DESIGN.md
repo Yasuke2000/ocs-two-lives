@@ -1295,7 +1295,7 @@ existing file.
 | Pkg | Files | Data | Test | Eff | Deps |
 | --- | --- | --- | --- | --- | --- |
 | CL5 | `settle/studies.js` | `settle.toml [[study]]` | `studies.rcon` | M | CL3, EP3 |
-| **GD-Q1** soak and audit | `ops/audit.js` (`/ttl audit subs\|entities\|econ\|keys`), `tests/ingame/soak_week.rcon` | — | 10 bots, 2 nations, 12 subordinates; `world_day` ×7 with expeditions, a horn fight, a feast, a contract → `ttl audit` all "ok", sinks ≥ 80% of faucets, awake entities ≤ caps, every `ttl.*` JSON under 256 kB, zero `[ttl]` errors | M | all |
+| **GD-Q1** soak and audit | `ops/audit.js` (`/ttl audit subs\|entities\|econ\|keys\|errors`), `tests/ingame/soak_week.rcon` | — | 10 bots, 2 nations, 12 subordinates; `world_day` ×7 with expeditions, a horn fight, a feast, a contract → `ttl audit` all "ok", sinks ≥ 80% of faucets, awake entities ≤ caps, every stored `ttl.*` NBT string at most the TtlStore chunk limit (60,000 bytes of modified UTF-8: Minecraft saves a string over 65,535 bytes as empty, so long JSON is chunked by `store.js`; a logical value over 1 MB is a growth warning), zero `[ttl]` errors and zero "Failed to write NBT String" in the log | M | all |
 | GD-B5 rerun | — | knobs | receipt refreshed | S | — |
 
 **Alongside (any time after its engine):**

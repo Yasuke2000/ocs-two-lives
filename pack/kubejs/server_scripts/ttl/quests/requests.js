@@ -89,7 +89,7 @@ const TtlReq = {
   read(server) {
     var v = {}
     try {
-      var raw = String(server.persistentData.getString(this.BOARD) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.BOARD)
       v = raw ? JSON.parse(raw) : {}
     } catch (e) {
       console.error(`[ttl] req: board unreadable, starting empty: ${e}`)
@@ -102,13 +102,13 @@ const TtlReq = {
   },
 
   write(server, v) {
-    server.persistentData.putString(this.BOARD, JSON.stringify(v))
+    TtlStore.putJSON(server.persistentData, this.BOARD, v)
   },
 
   pread(player) {
     var p = {}
     try {
-      var raw = String(player.persistentData.getString(this.PKEY) || '')
+      var raw = TtlStore.getRaw(player.persistentData, this.PKEY)
       p = raw ? JSON.parse(raw) : {}
     } catch (e) {
       p = {}
@@ -139,7 +139,7 @@ const TtlReq = {
   },
 
   pwrite(player, p) {
-    player.persistentData.putString(this.PKEY, JSON.stringify(p))
+    TtlStore.putJSON(player.persistentData, this.PKEY, p)
   },
 
   // Requests whose grace is over drop out (Q10); the dropped list keeps the current period only (Q3).

@@ -59,9 +59,9 @@ ServerEvents.commandRegistry(event => {
     var a = words(ctx)
     if (a[0] === 'seed') TtlBattle.put(s, TtlBattle.TESTDRAWS, a.slice(1).map(Number))
     else if (a[0] === 'reset') {
-      s.persistentData.putString(TtlBattle.SAMPLES, '')
-      s.persistentData.putString(TtlBattle.STOCK, '')
-      s.persistentData.putString(TtlBattle.TESTDRAWS, '')
+      TtlStore.putRaw(s.persistentData, TtlBattle.SAMPLES, '')
+      TtlStore.putRaw(s.persistentData, TtlBattle.STOCK, '')
+      TtlStore.putRaw(s.persistentData, TtlBattle.TESTDRAWS, '')
     } else if (a[0] === 'replay') {
       var diff = TtlBattle.replay(s, a[1] || 'last')
       if (diff) throw `battle ${a[1] || 'last'} not reproduced: ${diff}`

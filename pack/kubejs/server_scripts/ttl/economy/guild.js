@@ -188,7 +188,7 @@ const TtlGuild = {
   // ---- the board ----
 
   board(server) {
-    var raw = String(server.persistentData.getString(this.BOARD) || '')
+    var raw = TtlStore.getRaw(server.persistentData, this.BOARD)
     var b = raw ? JSON.parse(raw) : {}
     return {
       date: b.date || '', week: b.week || '', daily: b.daily || [], weekly: b.weekly || [],
@@ -198,7 +198,7 @@ const TtlGuild = {
   },
 
   saveBoard(server, b) {
-    server.persistentData.putString(this.BOARD, JSON.stringify(b))
+    TtlStore.putJSON(server.persistentData, this.BOARD, b)
   },
 
   draw(period, n, giver) {
@@ -326,7 +326,7 @@ const TtlGuild = {
   // ---- player records ----
 
   read(player) {
-    var raw = String(player.persistentData.getString(this.KEY) || '')
+    var raw = TtlStore.getRaw(player.persistentData, this.KEY)
     var g = raw ? JSON.parse(raw) : {}
     g.points = g.points || 0
     g.done = g.done || 0
@@ -337,7 +337,7 @@ const TtlGuild = {
 
   write(player, g) {
     g.hist = g.hist.slice(-80)
-    player.persistentData.putString(this.KEY, JSON.stringify(g))
+    TtlStore.putJSON(player.persistentData, this.KEY, g)
   },
 
   // Accepted bounties of a period that has rolled over are gone.
@@ -626,7 +626,7 @@ const TtlGuild = {
   // ---- interim desks ----
 
   desks(server) {
-    var raw = String(server.persistentData.getString(this.DESKS) || '')
+    var raw = TtlStore.getRaw(server.persistentData, this.DESKS)
     return raw ? JSON.parse(raw) : []
   },
 

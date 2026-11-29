@@ -57,7 +57,7 @@ const TtlCouncil = {
   read(server) {
     var v = {}
     try {
-      var raw = String(server.persistentData.getString(this.KEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       v = raw ? JSON.parse(raw) : {}
     } catch (e) {
       console.error(`[ttl] council: ledger unreadable, starting empty: ${e}`)
@@ -80,7 +80,7 @@ const TtlCouncil = {
       var drop = closed.slice(0, closed.length - 30)
       v.motions = v.motions.filter(m => drop.indexOf(m) < 0)
     }
-    server.persistentData.putString(this.KEY, JSON.stringify(v))
+    TtlStore.putJSON(server.persistentData, this.KEY, v)
   },
 
   listen(fn) {
@@ -514,7 +514,7 @@ ServerEvents.commandRegistry(event => {
     if (a[0] === 'reset') {
       var v = TtlCouncil.read(s)
       v.motions.forEach(m => TtlDay.cancel(s, `council.${m.n}`))
-      s.persistentData.putString(TtlCouncil.KEY, JSON.stringify({ seq: 0, sseq: 0, month: TtlCouncil.monthKey(Date.now()), session: null, motions: [], effects: [], laws: [] }))
+      TtlStore.putJSON(s.persistentData, TtlCouncil.KEY, { seq: 0, sseq: 0, month: TtlCouncil.monthKey(Date.now()), session: null, motions: [], effects: [], laws: [] })
     } else if (a[0] === 'close') {
       var m = TtlCouncil.motion(TtlCouncil.read(s), a[1])
       if (!m) throw `no motion ${a[1]}`

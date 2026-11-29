@@ -69,7 +69,7 @@ const TtlMight = {
 
   last(server, key) {
     try {
-      var raw = String(server.persistentData.getString(this.KEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       return (raw ? JSON.parse(raw) : {})[String(key)] || null
     } catch (e) {
       return null
@@ -83,7 +83,7 @@ const TtlMight = {
   refresh(server) {
     var all = {}
     try {
-      var raw = String(server.persistentData.getString(this.KEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       all = raw ? JSON.parse(raw) : {}
     } catch (e) {
       all = {}
@@ -105,7 +105,7 @@ const TtlMight = {
         if (p) TtlCmd.run(server, `scoreboard players set ${p.username} ${self.OBJ} ${r.might}`)
       })
     })
-    server.persistentData.putString(this.KEY, JSON.stringify(all))
+    TtlStore.putJSON(server.persistentData, this.KEY, all)
     if (typeof TtlNotice !== 'undefined') changed.forEach(k => { try { TtlNotice.touch(server, k) } catch (e) { console.error(`[ttl] might: notice touch failed: ${e}`) } }) // GD-T12a
     if (typeof TtlWorldNotice !== 'undefined') moves.forEach(m => { try { TtlWorldNotice.onClass(server, m.key, m.from, m.to) } catch (e) { console.error(`[ttl] might: world notice failed: ${e}`) } }) // GD-T7b
     return all

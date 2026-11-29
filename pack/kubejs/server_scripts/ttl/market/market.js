@@ -113,13 +113,13 @@ const TtlMarket = {
   log(server, m, p0, p, why) {
     var ring = []
     try {
-      var raw = String(server.persistentData.getString(this.LOG) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.LOG)
       ring = raw ? JSON.parse(raw) : []
     } catch (e) {
       ring = []
     }
     ring.push({ t: Date.now(), m: m, p0: p0, p: p, why: why })
-    server.persistentData.putString(this.LOG, JSON.stringify(ring.slice(-60)))
+    TtlStore.putJSON(server.persistentData, this.LOG, ring.slice(-60))
   },
 
   // ---- drivers (other packages call these) ---------------------------------------------------------------------------

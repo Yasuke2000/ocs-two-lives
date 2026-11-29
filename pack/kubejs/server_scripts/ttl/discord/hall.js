@@ -24,7 +24,7 @@ const TtlHall = {
 
   read(server, key, empty) {
     try {
-      var raw = String(server.persistentData.getString(key))
+      var raw = TtlStore.getRaw(server.persistentData, key)
       return raw ? JSON.parse(raw) : empty
     } catch (e) {
       console.warn(`[ttl] hall: ${key} unreadable, starting over (${e})`)
@@ -33,7 +33,7 @@ const TtlHall = {
   },
 
   write(server, key, value) {
-    server.persistentData.putString(key, JSON.stringify(value))
+    TtlStore.putJSON(server.persistentData, key, value)
   },
 
   week(server) {

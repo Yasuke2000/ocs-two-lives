@@ -153,13 +153,13 @@ const TtlPvp = {
   logCancel(server, a, b, why) {
     var ring = []
     try {
-      var raw = String(server.persistentData.getString('ttl.pvp.log') || '')
+      var raw = TtlStore.getRaw(server.persistentData, 'ttl.pvp.log')
       ring = raw ? JSON.parse(raw) : []
     } catch (e) {
       ring = []
     }
     ring.push({ t: Date.now(), a: String(a.username), b: String(b.username), why: String(why) })
-    server.persistentData.putString('ttl.pvp.log', JSON.stringify(ring.slice(-20)))
+    TtlStore.putJSON(server.persistentData, 'ttl.pvp.log', ring.slice(-20))
   },
 
   warn(a, why) {

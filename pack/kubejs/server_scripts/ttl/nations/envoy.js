@@ -50,7 +50,7 @@ const TtlEnvoy = {
   read(server) {
     var v = {}
     try {
-      var raw = String(server.persistentData.getString(this.KEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       v = raw ? JSON.parse(raw) : {}
     } catch (e) {
       console.error(`[ttl] envoy: state unreadable, starting empty: ${e}`)
@@ -64,7 +64,7 @@ const TtlEnvoy = {
   },
 
   write(server, v) {
-    server.persistentData.putString(this.KEY, JSON.stringify(v))
+    TtlStore.putJSON(server.persistentData, this.KEY, v)
   },
 
   // ---- reputation for souls who may be offline -----------------------------------------------------------------------
@@ -232,7 +232,7 @@ const TtlEnvoy = {
     var text = String(this.conf().insult || 'They say an envoy was sent away from {court} in disgrace.').replace('{court}', c.title)
     try {
       var ring = TtlRumours.ring(server).concat([{ t: Date.now(), id: 'envoy_insult', text: text }])
-      server.persistentData.putString(TtlRumours.KEY, JSON.stringify(ring.slice(-Math.max(5, Number(TtlRumours.conf().ring || 40)))))
+      TtlStore.putJSON(server.persistentData, TtlRumours.KEY, ring.slice(-Math.max(5, Number(TtlRumours.conf().ring || 40))))
       console.info(`[ttl] rumour envoy_insult: ${text}`)
       if (typeof TtlNews !== 'undefined') TtlNews.post(server, 'rumours', `*${text}*`)
     } catch (e) {

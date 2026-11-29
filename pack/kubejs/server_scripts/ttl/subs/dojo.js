@@ -37,7 +37,7 @@ const TtlDojo = {
 
   load(server) {
     try {
-      var raw = String(server.persistentData.getString(this.KEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       var v = raw ? JSON.parse(raw) : {}
       if (!Array.isArray(v.bouts)) v.bouts = []
       if (!v.invites || typeof v.invites !== 'object') v.invites = {}
@@ -51,7 +51,7 @@ const TtlDojo = {
 
   save(server, v) {
     while (v.bouts.length > 50) v.bouts.shift()
-    server.persistentData.putString(this.KEY, JSON.stringify(v))
+    TtlStore.putJSON(server.persistentData, this.KEY, v)
   },
 
   // ---- yards and slots ------------------------------------------------------------------------------------------------

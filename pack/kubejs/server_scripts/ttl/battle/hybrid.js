@@ -52,7 +52,7 @@ const TtlHybrid = {
 
   load(server) {
     try {
-      var raw = String(server.persistentData.getString(this.KEY) || '')
+      var raw = TtlStore.getRaw(server.persistentData, this.KEY)
       var v = raw ? JSON.parse(raw) : {}
       if (!Array.isArray(v.list)) v.list = []
       v.seq = Number(v.seq || 0)
@@ -69,7 +69,7 @@ const TtlHybrid = {
     var done = v.list.filter(f => f.state !== 'open')
     while (done.length + open.length > max && done.length) done.shift()
     v.list = done.concat(open).sort((a, b) => a.id - b.id)
-    server.persistentData.putString(this.KEY, JSON.stringify(v))
+    TtlStore.putJSON(server.persistentData, this.KEY, v)
   },
 
   fights(server) {
@@ -713,7 +713,7 @@ const TtlHybrid = {
     this.fights(server).forEach(f => {
       if (f.state === 'open') self.discard(server, f)
     })
-    server.persistentData.putString(this.KEY, '')
+    TtlStore.putRaw(server.persistentData, this.KEY, '')
   }
 }
 
