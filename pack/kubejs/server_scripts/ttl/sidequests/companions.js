@@ -125,6 +125,8 @@ const TtlCompanion = {
     if (!e) return null
     TtlSideNpc.cmd(server, e, `owner set {npc} ${player.username}`)
     TtlSideNpc.cmd(server, e, 'objective {npc} set follow owner')
+    // It walks after its owner; Easy NPC teleports it only at teleport_distance (its default of 12 made it hop, 29/11/2026).
+    if (typeof TtlWalk !== 'undefined') TtlWalk.tuneFollow(e, 'FOLLOW_OWNER', Number(this.conf().follow_speed || 0.55), Number(this.conf().teleport_distance))
     TtlSideNpc.health(server, e, Number(k.hire.hp))
     TtlCmd.run(server, `attribute ${TtlSideNpc.uuidOf(e)} minecraft:generic.attack_damage base set 2`)
     this.equip(server, e, k.hire, k)

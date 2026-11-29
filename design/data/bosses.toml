@@ -61,6 +61,8 @@ ids = [
 #                        kill (the most damage / presence first). Contributors always get their own core (tier 3+).
 #   proxy_bosses       = false switches every `proxy = true` boss off (summon refused, no wild roll). Owner decision O3
 #                        (recommendation: on): a character no mod ships (Clayman) is a lore-named proxy on a mob entity.
+#   leftover_minutes   = after a fight ends, the orphan sweep keeps discarding untagged `leftovers` in its area this long
+#                        (an Ifrit in a chunk that was unloaded at the cleanup)
 #
 # Instancing (design/architecture/world-state.md §7.1, WP-W2; owner decision O-W1: per-party cooldown + arena queue).
 # Nothing here is ever server-wide: one party's kill never locks another party out.
@@ -147,6 +149,15 @@ ids = [
 #   drops     = [{ item, count, chance }] extra loot on top of the entity's own table (bosses/loot.js, LootJS)
 #   cooldown_hours = a party may not summon the boss again this long after one of its members defeated it in a story
 #               fight (cooldown_scope; ops bypass it). Also the default hours between two wild starts of the boss.
+#   spawns    = entity ids the boss's OWN MOD spawns from it during a fight (Tensura's summons and transformations: Shizu
+#               becomes an Ifrit at 0 hp, the Ifrit splits into clones and calls salamanders). They carry none of our
+#               tags, so without this they outlive the fight (29/11/2026: 20 Ifrits and 9 clones from local tests burned
+#               the forest at the R2 spawn). One that joins the world inside the fight's area (the boss's range round its
+#               last position, and a bound arena's 2 x radius) while the fight is live, and carries no ttl tag yet, gets
+#               the fight's minion tags and is removed with it. Read the boss class in the jar for these ids.
+#   leftovers = the `spawns` that never live there on their own: when the fight ends (defeat, abort, idle), untagged ones
+#               in its area are discarded too, and the orphan sweep clears that area for leftover_minutes. Never a mob
+#               that also lives there naturally (orcs, dwarves, megalodons): those are only tagged through `spawns`.
 #
 # Wild odds are the owner-decision O7 starting values (T1 3 %/day ... T4 0.1 %/day, Hinata x3 for dark-path players); tune
 # them after two weeks of #story data. Spirits of the Dwelling, Gazel and Rimuru have no wild spawn (chance 0 or no table).
@@ -160,6 +171,7 @@ untame = true
 party_credit_range = 2.0
 core_per_party = 1
 proxy_bosses = true
+leftover_minutes = 30
 cooldown_scope = "party"
 arena_gap_minutes = 10
 max_instances = 4
@@ -196,6 +208,8 @@ hp_mult = 2.0
 per_player_mult = 0.5
 range = 48
 cooldown_hours = 24
+spawns = ["tensura:orc_disaster", "tensura:orc"]   # OrcLordEntity.evolveToDisaster, summonOrcRandomPos
+leftovers = ["tensura:orc_disaster"]
 phases = [
   { at_hp = 0.6, minions = "tensura:orc", count = 4, say = "The horde answers the Orc Lord's roar." },
   { at_hp = 0.3, enrage = 1, say = "Hunger drives the Orc Lord into a frenzy." },
@@ -234,6 +248,8 @@ hp_mult = 3.0
 per_player_mult = 0.75
 range = 56
 cooldown_hours = 48
+spawns = ["tensura:ifrit_clone", "tensura:salamander"]   # IfritEntity.summonClones, summonSalamanders
+leftovers = ["tensura:ifrit_clone"]
 phases = [
   { at_hp = 0.6, enrage = 1, say = "The air around Ifrit shimmers with heat." },
   { at_hp = 0.25, enrage = 2, say = "Ifrit burns without restraint." },
@@ -286,6 +302,7 @@ hp_mult = 3.0
 per_player_mult = 0.75
 range = 56
 cooldown_hours = 48
+spawns = ["tensura:falmuth_knight"]   # FolgenEntity.summonKnightsRandomPos
 phases = [
   { at_hp = 0.5, enrage = 1, say = "Folgen stops holding his men back." },
 ]
@@ -361,6 +378,8 @@ hp_mult = 3.0
 per_player_mult = 0.75
 range = 56
 cooldown_hours = 48
+spawns = ["tensura:ifrit", "tensura:ifrit_clone", "tensura:salamander"]   # ShizuEntity.die -> summonIfrit, then its clones and salamanders
+leftovers = ["tensura:ifrit", "tensura:ifrit_clone"]
 phases = [
   { at_hp = 0.6, enrage = 1, say = "Flames gather around Shizu." },
   { at_hp = 0.3, enrage = 2, say = "Shizu's mask slips; the Flame Tyrant fights for her life." },
@@ -378,6 +397,7 @@ hp_mult = 3.0
 per_player_mult = 0.75
 range = 56
 cooldown_hours = 48
+spawns = ["tensura:feathered_serpent"]   # SylphideEntity.summonFeatheredSerpent
 phases = [
   { at_hp = 0.5, enrage = 1, say = "The wind answers Sylphide." },
 ]
@@ -393,6 +413,7 @@ hp_mult = 3.0
 per_player_mult = 0.75
 range = 56
 cooldown_hours = 48
+spawns = ["tensura:aqua_frog"]   # UndineEntity.summonAquaFrog
 phases = [
   { at_hp = 0.5, enrage = 1, say = "The water rises around Undine." },
 ]
@@ -408,6 +429,7 @@ hp_mult = 3.0
 per_player_mult = 0.75
 range = 56
 cooldown_hours = 48
+spawns = ["tensura:winged_cat"]   # AkashEntity.summonWingedCat
 phases = [
   { at_hp = 0.5, enrage = 1, say = "Akash's presence presses down on the glade." },
 ]
@@ -428,6 +450,7 @@ hp_mult = 4.0
 per_player_mult = 1.0
 range = 64
 cooldown_hours = 72
+spawns = ["tensura:megalodon"]   # CharybdisEntity.summonMegalodons
 phases = [
   { at_hp = 0.6, enrage = 1, say = "The sea turns against you." },
   { at_hp = 0.3, enrage = 2, say = "Charybdis thrashes in a final rage." },
@@ -469,6 +492,7 @@ hp_mult = 4.0
 per_player_mult = 1.0
 range = 64
 cooldown_hours = 72
+spawns = ["tensura:ifrit", "tensura:sylphide", "tensura:undine", "tensura:war_gnome", "tensura:akash"]   # HinataSakaguchiEntity.summonSpirit
 phases = [
   { at_hp = 0.5, enrage = 1, say = "Hinata stops holding back." },
 ]
@@ -503,6 +527,8 @@ hp_mult = 4.0
 per_player_mult = 1.0
 range = 64
 cooldown_hours = 72
+spawns = ["tensura_neb:rimuru_clone"]   # RimuruOgreFightEntity.summonClones
+leftovers = ["tensura_neb:rimuru_clone"]
 phases = [
   { at_hp = 0.6, enrage = 1, say = "Rimuru stops testing you." },
   { at_hp = 0.3, enrage = 2, say = "The slime's true power rolls over Tempest." },

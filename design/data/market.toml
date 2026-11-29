@@ -107,6 +107,29 @@ pack = "minecraft:mule"
 test_y = 150                   # the probe platform's floor (test routes, `ttl caravan test start ... probe`)
 cargo = [{ item = "minecraft:iron_ingot", count = [2, 6] }, { item = "minecraft:bread", count = [4, 12] }, { item = "minecraft:leather", count = [1, 4] }]
 
+# The caravan WALKS (world/npc_walk.js; until 29/11/2026 the master was teleported along the road every poll and the
+# guards hopped after him). Each poll the master pathfinds to a waypoint `lead` blocks ahead of the record's place on the
+# road (at most `step` blocks along the road from where he stands, so every path stays short); the pack animal and the
+# guards walk to their places behind him. Speeds in blocks per second (npc_walk.js turns them into each mob's navigation
+# modifier; a player walks 4.3): `slow` while on time, `speed` when a little behind, `fast` when more than 8 blocks behind
+# (followers: `speed` + 1 beyond 4 blocks from their place, `fast` beyond 8). No progress for
+# stuck_ms: a short hop, `hops` times, then the entity is put in place (the last resort); so is a master `catchup` blocks
+# behind the record or a follower that far from him. A new path at most every repath_ms per entity, and only while a soul is
+# within spawn_radius (without one the entities are gone and the caravan is a record). enabled = false: the old teleports.
+[caravan.walk]
+enabled = true
+lead = 6
+step = 12
+slow = 2.2
+speed = 3.2
+fast = 4.8
+catchup = 48
+repath_ms = 2500
+stuck_ms = 5000
+hops = 2
+arrive = 1.5
+retarget = 2.5
+
 # Haul contracts: a sealed trade crate bought at a keeper of market A (`/ttl caravan haul <B>`) for `value` (a sink; the
 # market's coffer keeps its shops.toml coffer_pct, as a purchase), delivered to a keeper of B within minutes_base +
 # minutes_per_100 x road distance (straight line x offroad_mult when no road joins them): B's coffer pays value x (1 + margin

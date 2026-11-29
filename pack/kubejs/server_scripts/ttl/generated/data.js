@@ -1843,6 +1843,9 @@ const TtlData = {
         "entity": "tensura:orc_lord",
         "hp_mult": 2.0,
         "id": "orc_lord",
+        "leftovers": [
+          "tensura:orc_disaster"
+        ],
         "per_player_mult": 0.5,
         "phases": [
           {
@@ -1869,6 +1872,10 @@ const TtlData = {
         "spawn": {
           "kind": "altar"
         },
+        "spawns": [
+          "tensura:orc_disaster",
+          "tensura:orc"
+        ],
         "tier": 1,
         "title": "Geld, the Orc Lord",
         "wild": {
@@ -1923,6 +1930,9 @@ const TtlData = {
         "entity": "tensura:ifrit",
         "hp_mult": 3.0,
         "id": "ifrit",
+        "leftovers": [
+          "tensura:ifrit_clone"
+        ],
         "per_player_mult": 0.75,
         "phases": [
           {
@@ -1954,6 +1964,10 @@ const TtlData = {
           },
           "kind": "quest"
         },
+        "spawns": [
+          "tensura:ifrit_clone",
+          "tensura:salamander"
+        ],
         "tier": 2,
         "title": "Ifrit, the Flame Spirit",
         "wild": {
@@ -2078,6 +2092,9 @@ const TtlData = {
           },
           "kind": "event"
         },
+        "spawns": [
+          "tensura:falmuth_knight"
+        ],
         "tier": 2,
         "title": "Folgen, Field Commander of Falmuth",
         "wild": {
@@ -2201,6 +2218,10 @@ const TtlData = {
         "entity": "tensura:shizu",
         "hp_mult": 3.0,
         "id": "shizu",
+        "leftovers": [
+          "tensura:ifrit",
+          "tensura:ifrit_clone"
+        ],
         "per_player_mult": 0.75,
         "phases": [
           {
@@ -2226,6 +2247,11 @@ const TtlData = {
         "spawn": {
           "kind": "quest"
         },
+        "spawns": [
+          "tensura:ifrit",
+          "tensura:ifrit_clone",
+          "tensura:salamander"
+        ],
         "tier": 2,
         "title": "Shizu, the Flame Tyrant",
         "wild": {
@@ -2260,6 +2286,9 @@ const TtlData = {
           },
           "kind": "altar"
         },
+        "spawns": [
+          "tensura:feathered_serpent"
+        ],
         "tier": 2,
         "title": "Sylphide, the Wind Spirit"
       },
@@ -2288,6 +2317,9 @@ const TtlData = {
           },
           "kind": "altar"
         },
+        "spawns": [
+          "tensura:aqua_frog"
+        ],
         "tier": 2,
         "title": "Undine, the Water Spirit"
       },
@@ -2316,6 +2348,9 @@ const TtlData = {
           },
           "kind": "altar"
         },
+        "spawns": [
+          "tensura:winged_cat"
+        ],
         "tier": 2,
         "title": "Akash, the Greater Spirit"
       },
@@ -2353,6 +2388,9 @@ const TtlData = {
           },
           "kind": "quest"
         },
+        "spawns": [
+          "tensura:megalodon"
+        ],
         "tier": 3,
         "title": "Charybdis, the Whirlpool Calamity",
         "wild": {
@@ -2443,6 +2481,13 @@ const TtlData = {
             "ttl.defeated.shizu"
           ]
         },
+        "spawns": [
+          "tensura:ifrit",
+          "tensura:sylphide",
+          "tensura:undine",
+          "tensura:war_gnome",
+          "tensura:akash"
+        ],
         "tier": 3,
         "title": "Hinata Sakaguchi, the Saint",
         "wild": {
@@ -2507,6 +2552,9 @@ const TtlData = {
         "kill_rep": {
           "tempest": -40
         },
+        "leftovers": [
+          "tensura_neb:rimuru_clone"
+        ],
         "per_player_mult": 1.0,
         "phases": [
           {
@@ -2533,6 +2581,9 @@ const TtlData = {
         "spawn": {
           "kind": "quest"
         },
+        "spawns": [
+          "tensura_neb:rimuru_clone"
+        ],
         "tier": 3,
         "title": "Rimuru Tempest"
       },
@@ -2712,6 +2763,7 @@ const TtlData = {
       "echo_prefix": "Echo · ",
       "fight_estimate_minutes": 15,
       "idle_minutes": 30,
+      "leftover_minutes": 30,
       "max_instances": 4,
       "max_per_party": 1,
       "party_credit_range": 2.0,
@@ -7714,7 +7766,21 @@ const TtlData = {
       "poll_ticks": 40,
       "raid_p": -6,
       "spawn_radius": 64,
-      "test_y": 150
+      "test_y": 150,
+      "walk": {
+        "arrive": 1.5,
+        "catchup": 48,
+        "enabled": true,
+        "fast": 4.8,
+        "hops": 2,
+        "lead": 6,
+        "repath_ms": 2500,
+        "retarget": 2.5,
+        "slow": 2.2,
+        "speed": 3.2,
+        "step": 12,
+        "stuck_ms": 5000
+      }
     },
     "city_bounty": {
       "below": 85
@@ -15702,10 +15768,11 @@ const TtlData = {
     ],
     "companions": {
       "enabled": true,
+      "follow_speed": 0.55,
       "max_per_soul": 1,
       "offline_grace_minutes": 30,
       "party_cap": 5,
-      "teleport_distance": 32
+      "teleport_distance": 48
     },
     "intel": {
       "token_places": [
@@ -16278,6 +16345,7 @@ const TtlData = {
       "appear_radius": 24,
       "arrive_radius": 10,
       "client_hp": 30,
+      "client_speed": 0.5,
       "deliver_radius": 8,
       "discover_radius": 32,
       "leash": 48,

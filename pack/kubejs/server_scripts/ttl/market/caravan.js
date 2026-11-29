@@ -7,8 +7,11 @@
 //                markets: the route is the shortest road path (markets and hubs as nodes, roads as edges), a polyline,
 //                walked in [caravan] minutes (45-60). Its position is a function of time (the record is the truth, GR1);
 //                the entities exist only while a Life 2 soul is within spawn_radius of it ("spawned in pieces only near
-//                souls", like the enemy camps): the caravan master (an Easy NPC preset, no AI, carried along the road), a pack
-//                animal with the cargo and [caravan] guards guards that follow it. A Life 2 soul within escort_radius in at
+//                souls", like the enemy camps): the caravan master (an Easy NPC preset), a pack animal with the cargo and
+//                [caravan] guards guards. They WALK (world/npc_walk.js, [caravan.walk]; until 29/11 the master was teleported
+//                along the road every poll and the guards hopped after him): the master pathfinds to a waypoint a few blocks
+//                ahead of the record's position on the road polyline, the pack animal and the guards walk to their places
+//                behind him; a stuck one hops, and is put in place only as the last resort. A Life 2 soul within escort_radius in at
 //                least escort_deciles tenths of the road is an ESCORT. ARRIVAL: P +arrive_p at both markets, the destination's
 //                shops restock, every escort is paid escort_pay FROM THE DESTINATION COFFER (never more than it holds) and
 //                takes the good route caravan.escort (reputation with the caravan's faction). RAID: a Life 2 soul who kills
@@ -170,7 +173,13 @@ const TtlCaravan = {
   // The point at progress t (0-1) and the next point ahead (for facing).
   pos(c, t) {
     var total = c.cum[c.cum.length - 1] || 1
-    var at = Math.max(0, Math.min(1, t)) * total
+    return this.at(c, Math.max(0, Math.min(1, t)) * total)
+  },
+
+  // The point `at` blocks along the road (clamped to its ends) and the next road point ahead.
+  at(c, at) {
+    var total = c.cum[c.cum.length - 1] || 1
+    at = Math.max(0, Math.min(total, at))
     var i = 1
     while (i < c.cum.length - 1 && c.cum[i] < at) i++
     var seg = c.cum[i] - c.cum[i - 1] || 1
@@ -178,6 +187,32 @@ const TtlCaravan = {
     var a = c.pts[i - 1]
     var b = c.pts[i]
     return { x: Number(a[0]) + (Number(b[0]) - Number(a[0])) * f, z: Number(a[1]) + (Number(b[1]) - Number(a[1])) * f, nx: Number(b[0]), nz: Number(b[1]) }
+  },
+
+  // Blocks along the road of the point of the road nearest to (x, z). `hint` (the last answer) keeps the search on the
+  // stretch around it, so a road that doubles back does not snap the master onto its other leg.
+  along(c, x, z, hint) {
+    var best = 0
+    var bd = 1e18
+    for (var i = 1; i < c.pts.length; i++) {
+      var c0 = Number(c.cum[i - 1])
+      var c1 = Number(c.cum[i])
+      if (hint !== undefined && (c1 < hint - 48 || c0 > hint + 96)) continue
+      var ax = Number(c.pts[i - 1][0])
+      var az = Number(c.pts[i - 1][1])
+      var bx = Number(c.pts[i][0]) - ax
+      var bz = Number(c.pts[i][1]) - az
+      var l2 = bx * bx + bz * bz
+      var f = l2 > 0 ? Math.max(0, Math.min(1, ((x - ax) * bx + (z - az) * bz) / l2)) : 0
+      var px = ax + bx * f - x
+      var pz = az + bz * f - z
+      var d = px * px + pz * pz
+      if (d < bd) {
+        bd = d
+        best = c0 + (c1 - c0) * f
+      }
+    }
+    return bd < 1e18 ? best : (hint || 0)
   },
 
   progress(c, now) {
@@ -396,21 +431,143 @@ const TtlCaravan = {
       pos.y = mk ? Math.floor(mk.y) : 100
       TtlCmd.run(server, 'kill @e[tag=ttl.caravan.probe]')
     }
+    var walk = this.walking()
     var m = TtlSideNpc.spawn(server, pos, String(this.conf().master_preset || 'ttl_client_caravan_master'), tags.concat([`${this.TAG}.role.master`]))
-    if (m) TtlCmd.run(server, `data merge entity ${m.uuid} {NoAI:1b,PersistenceRequired:1b}`)
+    if (m) {
+      TtlCmd.run(server, `data merge entity ${m.uuid} {NoAI:${walk ? 0 : 1}b,PersistenceRequired:1b}`)
+      if (walk) TtlWalk.prepare(server, m)
+    }
     var n = this.num(this.conf().guards, 2)
     for (var i = 0; i < n; i++) {
       var gp = { dim: pos.dim, x: x + (i % 2 ? 2 : -2), y: pos.y, z: z + 1 }
       var g = TtlSideNpc.spawn(server, gp, String(this.conf().guard_preset || 'ttl_adv_dwarf_axe'), tags.concat([`${this.TAG}.role.guard`]))
-      if (g) TtlCmd.run(server, `data merge entity ${g.uuid} {PersistenceRequired:1b}`)
+      if (g) {
+        TtlCmd.run(server, `data merge entity ${g.uuid} {PersistenceRequired:1b}`)
+        // The guard preset is the town adventurer's: its stroll and back-to-home objectives would pull it to where it spawned.
+        if (walk) TtlWalk.prepare(server, g)
+      }
     }
     var pack = String(this.conf().pack || 'minecraft:mule')
     var ctags = tags.concat([`${this.TAG}.role.cargo`])
-    TtlCmd.run(server, `execute in minecraft:overworld run summon ${pack} ${x} ${pos.y} ${z - 2} {Tags:${JSON.stringify(ctags)},NoAI:1b,PersistenceRequired:1b,ChestedHorse:1b,Tame:1b,CustomName:'${JSON.stringify({ text: `${this.title(c.from)} caravan` })}'}`)
+    TtlCmd.run(server, `execute in minecraft:overworld run summon ${pack} ${x} ${pos.y} ${z - 2} {Tags:${JSON.stringify(ctags)},NoAI:${walk ? 0 : 1}b,PersistenceRequired:1b,ChestedHorse:1b,Tame:1b,CustomName:'${JSON.stringify({ text: `${this.title(c.from)} caravan` })}'}`)
+    this.ws[c.id] = { s: this.progress(c, Date.now()) * (c.cum[c.cum.length - 1] || 1) }
     console.info(`[ttl] caravan: ${c.id} spawned near a soul at ${Math.floor(x)} ${pos.y} ${Math.floor(z)} (master ${m ? 'yes' : 'no'})`)
   },
 
-  // Moves the caravan's entities to its place on the road; the guards follow when they fall behind.
+  // ---- walking (world/npc_walk.js) --------------------------------------------------------------------------------------
+
+  // In memory: caravan id -> {s} (the master's last place along the road, the projection's hint).
+  ws: {},
+
+  wconf() {
+    return this.conf().walk || {}
+  },
+
+  walking() {
+    return this.wconf().enabled !== false && typeof TtlWalk !== 'undefined'
+  },
+
+  // The caravan's entities: {master, cargo: [], guard: []}.
+  members(server, c) {
+    var tag = `${this.TAG}.${c.id}`
+    var out = { master: null, cargo: [], guard: [] }
+    var self = this
+    server.getLevel('minecraft:overworld').getEntities().forEach(e => {
+      if (!e.isAlive() || !e.getTags().contains(tag)) return
+      if (e.getTags().contains(`${self.TAG}.role.master`)) out.master = e
+      else if (e.getTags().contains(`${self.TAG}.role.cargo`)) out.cargo.push(e)
+      else if (e.getTags().contains(`${self.TAG}.role.guard`)) out.guard.push(e)
+    })
+    return out
+  },
+
+  groundY(server, c, x, z, dflt) {
+    return c.test ? this.num(this.conf().test_y, 150) : TtlWalk.ground(server, 'minecraft:overworld', x, z, dflt)
+  },
+
+  fighting(e) {
+    try {
+      var t = e.getTarget()
+      return !!t && t.isAlive()
+    } catch (x) {
+      return false
+    }
+  },
+
+  // One walking step of a caravan near a soul: the master to a waypoint just ahead of the record's place on the road (never
+  // more than `step` blocks along the road from where he is, so every path stays short), the pack animal and the guards to
+  // their places behind him. A master `catchup` blocks behind the record (or a follower that far from him) is put in place
+  // at once: the last resort, like a stuck one (TtlWalk.go).
+  walk(server, c, t) {
+    var w = this.wconf()
+    var mem = this.members(server, c)
+    var m = mem.master
+    if (!m) return
+    var total = c.cum[c.cum.length - 1] || 1
+    var sched = Math.max(0, Math.min(1, t)) * total
+    var ws = this.ws[c.id] || (this.ws[c.id] = { s: sched })
+    var sm = this.along(c, m.getX(), m.getZ(), ws.s)
+    ws.s = sm
+    var lag = sched - sm
+    var catchup = this.num(w.catchup, 48)
+    if (lag > catchup) {
+      var back = this.at(c, sched)
+      var by = this.groundY(server, c, back.x, back.z, m.getY())
+      m.teleportTo(back.x, by, back.z)
+      TtlWalk.noteTeleport(m)
+      ws.s = sched
+      sm = sched
+      console.info(`[ttl] caravan: ${c.id} master was ${Math.round(lag)} blocks behind the road record, put back on it (last resort)`)
+    } else if (!this.fighting(m)) {
+      var goal = Math.min(sched + this.num(w.lead, 6), sm + this.num(w.step, 12), total)
+      if (goal <= sm + 0.5) {
+        TtlWalk.stop(m)
+      } else {
+        var g = this.at(c, goal)
+        var speed = lag > 8 ? this.num(w.fast, 4.8) : lag > 2 ? this.num(w.speed, 3.2) : this.num(w.slow, 2.2)
+        TtlWalk.go(server, m, g.x, this.groundY(server, c, g.x, g.z, m.getY()), g.z, speed, { teleport: true })
+      }
+    }
+    // Places behind the master: the pack animal right behind, the guards in pairs left and right further back.
+    var here = this.at(c, sm)
+    var prev = this.at(c, sm - 3)
+    var dx = here.x - prev.x
+    var dz = here.z - prev.z
+    var dl = Math.sqrt(dx * dx + dz * dz)
+    if (dl < 0.01) {
+      var nx = this.at(c, sm + 3)
+      dx = nx.x - here.x
+      dz = nx.z - here.z
+      dl = Math.sqrt(dx * dx + dz * dz) || 1
+    }
+    dx /= dl
+    dz /= dl
+    var mx = m.getX()
+    var mz = m.getZ()
+    var self = this
+    var follow = (e, back, side) => {
+      var px = mx - dx * back - dz * side
+      var pz = mz - dz * back + dx * side
+      var ex = e.getX() - mx
+      var ez = e.getZ() - mz
+      var far = Math.sqrt(ex * ex + ez * ez)
+      if (self.fighting(e) && far < 24) return
+      var py = self.groundY(server, c, px, pz, m.getY())
+      if (far > catchup) {
+        e.teleportTo(px, py, pz)
+        TtlWalk.noteTeleport(e)
+        console.info(`[ttl] caravan: ${c.id} ${e.type} was ${Math.round(far)} blocks from its master, put back with him (last resort)`)
+        return
+      }
+      var sp = far > 8 ? self.num(w.fast, 4.8) : far > 4 ? self.num(w.speed, 3.2) + 1 : self.num(w.speed, 3.2)
+      TtlWalk.go(server, e, px, py, pz, sp, { teleport: true, arrive: 1.2 })
+    }
+    mem.cargo.forEach(e => follow(e, 2.5, 0))
+    mem.guard.forEach((e, i) => follow(e, 3 + 2 * Math.floor(i / 2), i % 2 ? 2 : -2))
+  },
+
+  // Moves the caravan's entities to its place on the road; the guards follow when they fall behind. The old way (walk.enabled
+  // = false): teleports every poll.
   move(server, c, p) {
     var tag = `${this.TAG}.${c.id}`
     var x = Math.floor(p.x * 10) / 10
@@ -453,7 +610,13 @@ const TtlCaravan = {
       var have = self.count(server, c.id, '') > 0
       if (near.length) {
         if (!have) self.spawn(server, c, p)
-        self.move(server, c, p)
+        if (self.walking()) {
+          try {
+            self.walk(server, c, t)
+          } catch (e) {
+            console.error(`[ttl] caravan: ${c.id} walking failed: ${e}`)
+          }
+        } else self.move(server, c, p)
         var dec = Math.floor(Math.max(0, Math.min(0.999, t)) * 10)
         self.souls(server, p, self.num(self.conf().escort_radius, 32)).forEach(pl => {
           var u = TtlLife.uuid(pl)
@@ -464,7 +627,11 @@ const TtlCaravan = {
           }
           c.names[u] = String(pl.username)
         })
-      } else if (have && !self.souls(server, p, sr + 32).length) self.despawn(server, c.id)
+      } else if (have && !self.souls(server, p, sr + 32).length) {
+        // No soul within reach: the entities go and the caravan travels on as a record (simulated, never walked unseen).
+        self.despawn(server, c.id)
+        delete self.ws[c.id]
+      }
     })
     if (changed) this.write(server, v)
     due.forEach(id => self.arrive(server, id))

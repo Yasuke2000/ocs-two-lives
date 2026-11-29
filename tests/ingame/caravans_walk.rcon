@@ -1,0 +1,32 @@
+# Caravans walk (world/npc_walk.js, market.toml [caravan.walk]; fix 29/11/2026: the master was teleported along the road
+# every poll and the guards hopped after him). A test route across the probe platform (x -8..8 at z -3002, 16 blocks):
+# the caravan spawns by the bot at 5% of its road, then its record jumps to 85%. The master must WALK there along the road
+# (pathfinding, a waypoint at most `lead` blocks past the record), the pack mule and both guards behind him: sampled every
+# 10 ticks, no entity moves more than 3 blocks between two samples (a teleport over the platform is 6 or more), each one
+# moves at least 6 blocks, no last-resort teleport happens, and the master ends near the road's end (x 8).
+# Every assertion prints "ttl: ..." when it does not hold.
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotCaravan
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotCaravan life2
+ttl caravan test clear
+execute in minecraft:overworld run tp TtlBotCaravan 0 150 -2998
+ttl caravan test start blumund dwargo probe 30
+ttl caravan test last at 0.05
+ttl caravan test poll
+ttl caravan expect last entities 4
+@sleep 2
+ttl walk track ttl.caravan 14
+ttl caravan test last at 0.85
+@sleep 14
+ttl walk expect ttl.caravan gait 3 6
+ttl walk expect ttl.caravan teleports 0
+ttl walk expect ttl.caravan.role.master near 7 -3002 3
+ttl caravan expect last state road
+# Clean up.
+ttl caravan test clear
+ttl probe cleanup
+ttlbot remove TtlBotCaravan
+ttlbot remove TtlBotProbe

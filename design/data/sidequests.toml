@@ -25,9 +25,12 @@ take_radius = 24
 discover_radius = 32
 # Escort: the client counts as arrived within arrive_radius of the destination; it is lost when the soul stays farther
 # than leash blocks away (or in another dimension) for leash_seconds; the client waiting at `from` appears when the soul
-# comes within appear_radius of it.
+# comes within appear_radius of it. The client WALKS after the soul (Easy NPC FOLLOW_PLAYER at client_speed, a modifier as
+# companions.follow_speed: 0.5 is ~5 blocks/s); Easy NPC
+# teleports it only when it is leash - 8 blocks behind (its default was 12: clients hopped after every soul who walked off).
 arrive_radius = 10
 leash = 48
+client_speed = 0.5
 leash_seconds = 60
 appear_radius = 24
 client_hp = 30
@@ -47,9 +50,12 @@ max_per_soul = 1
 party_cap = 5
 # Boss credit: companions are never credited (bosses/boss.js counts players only; a companion's last hit counts as "no
 # player credited", which shares the kill among the players in range as before). There is no knob to change that here.
-# A companion farther than this from its owner (same dimension) is brought to them; another dimension: it follows
-# through the next poll.
-teleport_distance = 32
+# A companion WALKS after its owner (Easy NPC's FOLLOW_OWNER at follow_speed, a navigation speed modifier: Easy NPCs have
+# movement_speed 0.6 and ground speed grows with its square, so 0.55 runs ~6 blocks/s, a sprint; Easy NPC's 0.7 is ~10); only farther
+# than this from its owner (same dimension) is it brought to them, the last resort (Easy NPC's own default was 12 blocks:
+# companions hopped after every player who walked off, fix 29/11/2026). Another dimension: it follows through the next poll.
+teleport_distance = 48
+follow_speed = 0.55
 # A soul that is offline this long loses the companion (contract over, no refund); a shorter absence keeps it (the
 # companion is put away at logout and summoned again at login).
 offline_grace_minutes = 30
