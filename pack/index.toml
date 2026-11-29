@@ -1578,7 +1578,7 @@ hash = "da74b9507464104c5dd26eeaffa0600f7ff4298c3dcdc3d7524e5aca6e7b9013"
 
 [[files]]
 file = "config/tensura_guild-common.toml"
-hash = "d80d056dd88209431e2fbcc86ea4ea562f12927b99579cd62a769f02c10275a1"
+hash = "76538254469f9675b9e088e1eef05749997f74c134bfb2a24f8511a526b05dca"
 
 [[files]]
 file = "config/terrablender.toml"
