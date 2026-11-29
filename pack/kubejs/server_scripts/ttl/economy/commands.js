@@ -61,7 +61,7 @@ ServerEvents.commandRegistry(event => {
     } catch (e) {
       if (typeof e === 'string') console.info(`[ttl] guild: ${ctx.source.getTextName()} refused: ${e}`)
       else console.error(`[ttl] economy command failed: ${e}`)
-      TtlCmd.refuse(ctx, plain(e))
+      TtlCmd.refuse(ctx, typeof e === 'string' ? plain(e) : String(e), typeof e !== 'string')
       return 0
     }
   }

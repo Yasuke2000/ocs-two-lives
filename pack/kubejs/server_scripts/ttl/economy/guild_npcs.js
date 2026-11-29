@@ -532,7 +532,7 @@ ServerEvents.commandRegistry(event => {
     var label = str(ctx, 'button')
     // On the next tick, outside this command: a command run from inside another one is only queued until that one ends
     // (1.21 Commands.performCommand), so the button's command would run after its CLOSE_DIALOG instead of before it, as it
-    // does for a real click (a network packet, no command running). The runner's next line comes 2+ ticks later.
+    // does for a real click (a network packet, no command running). Tests wait a second after a press.
     s.scheduleInTicks(1, () => {
       try {
         npc.getEasyNPCActionHandler().executeActions(button.actionDataSet(), ActionContext.of(p))

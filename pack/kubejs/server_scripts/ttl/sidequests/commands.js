@@ -43,7 +43,7 @@ ServerEvents.commandRegistry(event => {
       return fn(ctx)
     } catch (e) {
       console.error(`[ttl] side command failed: ${e}`)
-      TtlCmd.refuse(ctx, String(e))
+      TtlCmd.refuse(ctx, String(e), typeof e !== 'string')
       return 0
     }
   }

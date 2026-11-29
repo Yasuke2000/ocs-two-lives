@@ -24,7 +24,13 @@ const TtlLightman = {
 
   // {uuid, dim, x, z} of a trade event, or null (no player, a network trader without a place).
   where(ev) {
-    if (!ev.hasPlayerReference()) return null
+    // An event without a trade context (the Wave 0 probe `guild_jar` fires one, live log 29/11/2026) throws a
+    // NullPointerException here: it has no buyer, so there is nothing to refuse or count.
+    try {
+      if (!ev.hasPlayerReference()) return null
+    } catch (e) {
+      return null
+    }
     var t = ev.getTrader()
     if (!t || !t.hasWorldPosition()) return null
     var pos = t.getPos()

@@ -127,14 +127,11 @@ const TtlCmd = {
   // Test bots also keep their last lines in `heard` (`/ttl guild npc heard`, tests/ingame/npc_dialogs.rcon).
   heard: {},
 
+  // Only for player-facing commands: a silent player source is also an FTB command reward or `ttl as`, so a staff line sent
+  // through here would reach that player.
   reply(ctx, text) {
     var src = ctx.source
-    var p = null
-    try {
-      if (src.isSilent()) p = src.getPlayer()
-    } catch (e) {
-      p = null
-    }
+    var p = this.silentPlayer(ctx)
     if (!p) {
       src.sendSystemMessage(text)
       return
@@ -154,15 +151,22 @@ const TtlCmd = {
 
   // The refusal of a player-facing command: red and plain for a player behind a dialog button (reply), else the
   // "ttl: <text>" line the tests count.
-  refuse(ctx, text) {
-    var silent = false
-    try {
-      silent = !!(ctx.source.isSilent() && ctx.source.getPlayer())
-    } catch (e) {
-      silent = false
-    }
-    if (silent) this.reply(ctx, Text.red(String(text)))
+  // `internal` (a script error, not a refusal): the player reads a plain apology, the details stay in the log and on RCON.
+  refuse(ctx, text, internal) {
+    if (this.silentPlayer(ctx)) this.reply(ctx, Text.red(internal ? 'Something went wrong there. Tell an admin.' : String(text)))
     else ctx.source.sendSystemMessage(Text.red(`ttl: ${text}`))
+  },
+
+  // The player of a silent command source (an Easy NPC button), else null. Says once in the log when the check itself fails
+  // (then every answer above would vanish again).
+  silentPlayer(ctx) {
+    try {
+      return ctx.source.isSilent() ? ctx.source.getPlayer() : null
+    } catch (e) {
+      if (!this.warnedSilent) console.error(`[ttl] TtlCmd: cannot tell a silent command source (${e}): dialog answers may not reach players`)
+      this.warnedSilent = true
+      return null
+    }
   },
 
   // The same as `player` typed it. `execute as <p> run ...` is no substitute for player-only commands: Brigadier checks
