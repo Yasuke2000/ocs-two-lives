@@ -2786,9 +2786,9 @@ const TtlData = {
       ],
       "title": "Amrita — Buried Gallery of Jistav",
       "version": 1,
-      "x": 3476,
+      "x": 3479,
       "y": 89,
-      "z": -644
+      "z": -634
     },
     {
       "anchor": [
