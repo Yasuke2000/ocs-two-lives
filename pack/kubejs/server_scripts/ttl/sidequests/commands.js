@@ -35,6 +35,18 @@ ServerEvents.commandRegistry(event => {
     }
   }
   var say = (ctx, line) => ctx.source.sendSystemMessage(Text.of(line))
+  // Player-facing answers (the adventurers' and clients' dialog buttons run these): they reach a player behind an Easy NPC
+  // dialog too (TtlCmd.reply; Easy NPC suppresses a button command's output).
+  var answer = (ctx, line) => TtlCmd.reply(ctx, typeof line === 'string' ? Text.of(line) : line)
+  var plogged = fn => ctx => {
+    try {
+      return fn(ctx)
+    } catch (e) {
+      console.error(`[ttl] side command failed: ${e}`)
+      TtlCmd.refuse(ctx, String(e))
+      return 0
+    }
+  }
   var arg = (ctx, name) => String(Arguments.STRING.getResult(ctx, name))
   var opt = (ctx, name) => {
     try {
@@ -59,7 +71,7 @@ ServerEvents.commandRegistry(event => {
 
   var status = target => ctx => {
     var p = target ? who(ctx) : me(ctx)
-    TtlSide.statusLines(server(ctx), p).forEach(l => say(ctx, l))
+    TtlSide.statusLines(server(ctx), p).forEach(l => (target ? say(ctx, l) : answer(ctx, l)))
     return 1
   }
 
@@ -67,10 +79,10 @@ ServerEvents.commandRegistry(event => {
     var p = me(ctx)
     var list = TtlSide.offerLines(server(ctx), p)
     if (list.length === 0) {
-      say(ctx, 'Nobody here has work for you. Ask at a guild hall, a plaza or a road camp.')
+      answer(ctx, 'Nobody here has work for you. Ask at a guild hall, a plaza or a road camp.')
       return 1
     }
-    say(ctx, 'Work offered here:')
+    answer(ctx, 'Work offered here:')
     list.forEach(o => {
       var line = Text.of(`- ${o.text}${o.open ? ` (/ttl sidequest take ${o.id})` : ''}`)
       try {
@@ -78,7 +90,7 @@ ServerEvents.commandRegistry(event => {
       } catch (e) {
         // plain text
       }
-      ctx.source.sendSystemMessage(line)
+      answer(ctx, line)
     })
     return 1
   }
@@ -242,7 +254,7 @@ ServerEvents.commandRegistry(event => {
   // ---- /ttl companion ----
 
   var compStatus = ctx => {
-    say(ctx, TtlCompanion.statusLine(me(ctx)))
+    answer(ctx, TtlCompanion.statusLine(me(ctx)))
     return 1
   }
 
@@ -340,13 +352,13 @@ ServerEvents.commandRegistry(event => {
 
   event.register(Commands.literal('ttl')
     .then(Commands.literal('sidequest')
-      .executes(logged(status(false)))
-      .then(Commands.literal('status').executes(logged(status(false)))
+      .executes(plogged(status(false)))
+      .then(Commands.literal('status').executes(plogged(status(false)))
         .then(playerArg().requires(ops).executes(logged(status(true)))))
-      .then(Commands.literal('offers').executes(logged(offers)))
-      .then(Commands.literal('take').then(strArg('id').executes(logged(take))))
-      .then(Commands.literal('abandon').then(strArg('key').executes(logged(abandon))))
-      .then(Commands.literal('turnin').executes(logged(turnin)))
+      .then(Commands.literal('offers').executes(plogged(offers)))
+      .then(Commands.literal('take').then(strArg('id').executes(plogged(take))))
+      .then(Commands.literal('abandon').then(strArg('key').executes(plogged(abandon))))
+      .then(Commands.literal('turnin').executes(plogged(turnin)))
       .then(Commands.literal('start').requires(ops).then(playerArg().then(strArg('id').executes(logged(start)))))
       .then(Commands.literal('complete').requires(ops).then(playerArg().then(strArg('key').executes(logged(force(true))))))
       .then(Commands.literal('fail').requires(ops).then(playerArg().then(strArg('key').executes(logged(force(false))))))
@@ -359,10 +371,10 @@ ServerEvents.commandRegistry(event => {
         .then(playerArg().then(strArg('field').then(strArg('a').executes(logged(expect))
           .then(strArg('b').executes(logged(expect))))))))
     .then(Commands.literal('companion')
-      .executes(logged(compStatus))
-      .then(Commands.literal('status').executes(logged(compStatus)))
-      .then(Commands.literal('hire').executes(logged(hire)))
-      .then(Commands.literal('dismiss').executes(logged(dismiss)))
+      .executes(plogged(compStatus))
+      .then(Commands.literal('status').executes(plogged(compStatus)))
+      .then(Commands.literal('hire').executes(plogged(hire)))
+      .then(Commands.literal('dismiss').executes(plogged(dismiss)))
       .then(Commands.literal('grant').requires(ops).then(playerArg().then(strArg('kind').executes(logged(grant(false)))
         .then(Commands.argument('minutes', Arguments.INTEGER.create(event)).executes(logged(grant(true)))))))
       .then(Commands.literal('clear').requires(ops).then(playerArg().executes(logged(compClear))))

@@ -120,6 +120,51 @@ const TtlCmd = {
     }
   },
 
+  // A player-facing command's answer. An Easy NPC dialog button runs the player's command with its output suppressed
+  // (Easy NPC 7.19 CommandExecutor: withSuppressedOutput unless the action has Debug:1b), so `ctx.source.sendSystemMessage`
+  // shows the player nothing (29/11/2026: the guild board, bounty answers, side-job offers looked dead). A silent source
+  // that is a player gets the line straight away; everything else (typed, RCON, `execute as`) answers as before.
+  // Test bots also keep their last lines in `heard` (`/ttl guild npc heard`, tests/ingame/npc_dialogs.rcon).
+  heard: {},
+
+  reply(ctx, text) {
+    var src = ctx.source
+    var p = null
+    try {
+      if (src.isSilent()) p = src.getPlayer()
+    } catch (e) {
+      p = null
+    }
+    if (!p) {
+      src.sendSystemMessage(text)
+      return
+    }
+    p.tell(text)
+    this.hear(p, String(text.getString()))
+  },
+
+  // Keeps a line a test bot was shown (the last 40); real players keep nothing.
+  hear(player, line) {
+    var name = String(player.username)
+    if (name.indexOf('TtlBot') !== 0) return
+    var list = this.heard[name] || (this.heard[name] = [])
+    list.push(String(line))
+    if (list.length > 40) list.splice(0, list.length - 40)
+  },
+
+  // The refusal of a player-facing command: red and plain for a player behind a dialog button (reply), else the
+  // "ttl: <text>" line the tests count.
+  refuse(ctx, text) {
+    var silent = false
+    try {
+      silent = !!(ctx.source.isSilent() && ctx.source.getPlayer())
+    } catch (e) {
+      silent = false
+    }
+    if (silent) this.reply(ctx, Text.red(String(text)))
+    else ctx.source.sendSystemMessage(Text.red(`ttl: ${text}`))
+  },
+
   // The same as `player` typed it. `execute as <p> run ...` is no substitute for player-only commands: Brigadier checks
   // `requires` while parsing, against the ORIGINAL source (RCON, the server), so FTB Teams' `party create|invite|join|
   // leave` (requires: a player with / without a party) never parse that way. Returns {result, error}.

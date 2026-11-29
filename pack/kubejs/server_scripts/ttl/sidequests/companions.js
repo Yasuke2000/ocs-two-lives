@@ -192,6 +192,7 @@ const TtlCompanion = {
     this.write(player, rec)
     if (!player.stages.has('ttl.quest.side.hired')) player.stages.add('ttl.quest.side.hired')
     player.tell(Text.green(`${k.name}, ${k.title}, joins you for ${minutes} minutes.`))
+    TtlCmd.hear(player, `${k.name} joins you`)
     player.tell(Text.gray('A companion fights beside you but is no party member: no boss credit, no share of party rewards.'))
     console.info(`[ttl] companion: ${player.username} ${how} ${k.id} for ${minutes} min (${rec.npc})`)
     return ''
