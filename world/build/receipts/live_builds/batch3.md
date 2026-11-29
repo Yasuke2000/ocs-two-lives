@@ -70,3 +70,73 @@ in this pass (see "left" below).
   look at its build (programs `world/build/programs/adventures/<id>_*.json`).
 - **Amrita** (inside look underground) and the **receipt sites** (dwarf village, Lake Siss / lizardmen, orc camp, ogre
   ruin, sealed court, Wayfarer's and Rookie camps, old well, extras): not started in this batch.
+
+---
+
+# Batch 3, part 2 (29/11/2026): Amrita, receipt sites, adventure structure verdicts
+
+Same method (capture with `/ttlcapture` first, pieces of at most 32,768 cells, `place template` from
+`generated/ttlb1/structures/`, read back on a fresh capture; nobody online for every placement).
+
+## Amrita (Jistav) — old Buried Gallery PLACED at the Amrita anchor; the sealed R2 vault left as it is
+
+| Candidate | What it is | Verdict |
+| --- | --- | --- |
+| R2 vault (`programs/amrita/vault.json`, 3108 40 -614 .. 3148 55 -582, ~10 blocks under Clayman's keep) | a fully sealed 41 x 16 x 33 box: stone-brick / polished-andesite walls, a smooth-stone street, five roofless cobble cubes, iron-bar gate, 3 soul lanterns; no entrance on purpose | poor: nobody can ever see it, and inside it is a grey box (looked at from the region file: render `amrita_in` in the agent's scratch) |
+| Lerfing canon structure (`blueprints/amrita.py`, 69 x 32 x 75, `design/lore/amrita.md`) | a grassy mound over the old capital: broken column bases, an oculus with parapet, a sunken stair between two red stone ward-golems under three lintels into a tuff/deepslate vaulted gallery with eight memorial alcoves and a copper-inlaid sealed door | **winner**: explorable, purposeful, canon-adapted (golem defences, buried ancient capital) |
+| ChatGPT/Codex | no Amrita concept image | - |
+
+**Change.** The anchor `amrita` (3476 -644, "Amrita (Jistav capital)") sits on the R2 reserve plateau where the
+`jistav_border_road` ends at the Jistav watch-post (3424 -657). South-east of the post lies a flat forest floor at
+y 83-85 (x 3442..3516, z -636..-566). Captured `amrita/before_00..06` (box 3427 65 -658 .. 3531 120 -548). The old
+structure placed **rotated 180°** (computed per cell: facing flipped, nothing else in its palette rotates) with its
+corner at 3445 69 -640 (footprint x 3445..3513, z -640..-566, ground layer y 84, gallery floor y 69..), so the sunken
+stair opens **north**, towards the watch-post and the road end; stair head at 3479 85 -634. 94,932 cells, 9 pieces
+`b3amra_000..008`; no road cell in the footprint. Skirt (`skirt.py` with an exclusion for x <= 3437 so the watch-post,
+its path and the road stay untouched): 14,496 cells, 11 pieces `b2skamritb3_*`, from y 84 up to the plateau in the
+north (93-95) and to the forest floor elsewhere. Second pass + item sweep (13 items: dark-oak drops). Read back on
+`amrita/after_00..06`: 94,932 / 94,932 and 14,496 / 14,496 cells. Render of the after capture: one mound in a dark-oak
+clearing, golems at the stair, oculus, the watch-post beside it.
+
+The R2 vault under Clayman's castle was left in place: it is sealed in rock and invisible, removing it would only mean
+refilling rock. **Roads agent:** a short trail from the road end / watch-post path (3416..3433, -647) east along the
+plateau and down ~9 blocks to the stair head (3479 85 -634) is still needed. **Anchor:** `design/data/anchors.toml`
+`amrita` (3476 93 -644) lies 10 blocks north of the stair head, on the plateau edge; left unchanged (the map label
+points at the mound).
+
+## Receipt sites
+
+No Lerfing-era blueprint exists for any of these: Lerfing used Tensura mod structures (dwarf village, lizardmen
+water / underground villages, orc village, the burnt wizard tower for the ogres) or had nothing (Wayfarer's camp, Rookie
+camp, old well); the ChatGPT place pages describe the wanted look and were used as the yardstick. Each R2 build was
+rendered from fresh region files (iso + top) and, where it matters, walked with a BFS on the region data.
+
+| Site | What is there (live) | Verdict | Change |
+| --- | --- | --- | --- |
+| Dwarf village (1000 72 -1030) | Tensura dwarf-village pieces (houses, smithy, guard tower, library, butcher, stalls, fountain, mine building, cart, three fields, farm hut) along a cobble/tuff crossroads | keep: matches the place page (stone-and-timber houses and fields on the grass below the mountain), grounded | - |
+| Lake Siss landing (1105 66 -222) | jetty on stilts, lookout post, drying frames on the north shore | keep (small, purposeful landing) | - |
+| Lizardmen village (1100 66 265) | stilt village over the marsh pond: oak boardwalks, central platform with fire bowl, 10 thatch stilt houses, three towers, mangrove shore | keep: exactly the place page's "stilt huts on swamp water, walkways, reed roofs" | - |
+| Lizardmen caverns (1300 71 507) | two open sinkholes (floor y 70-72, surface ~78, vines) into the packed-mud/dripstone gallery with six mod rooms; stair tunnel to the surface at 1340 103 470 | keep: "little visible from above, as intended"; the sinkholes are open to the sky (checked per column) | - |
+| Orc camp (1750 69 550) | scouts' bivouac: three orc tents, cold fire rings, trampled path, warning stakes | keep (E10 timeframe: scouts, not the army; the huge war camp of the place page would contradict the receipt's timeline) | - |
+| Ogre village ruin (500 105 300) | burned clearing: charred snags, ash ground (soul soil, gray carpet), 7 burned house plinths, chief's hall, broken palisade, well | keep: is the "burnt village of several ruined buildings in forest" the place page asks for (Lerfing had only one burnt wizard tower) | - |
+| Sealed court (Sacred Mountain summit, -4400..-4382, 263..276, -901..-863) | inner wall with iron grilles, 1-wide passage under the gold lintel, the handover Inner Sanctum and ceremonial court | keep, **walkable**: BFS on the live region file from the court floor reaches the passage and the temple side (1,729 standable cells, x -4399..-4340) | - (Sacred Mountain concept untouched) |
+| Wayfarers' camp (15 72 -985) | only a campfire ring, two log benches, a barrel and the sign: **both tents were missing** (also in the pre-cutover copy, so never placed or lost before the Ifrit damage) | improve | the two A-frame tents of the program (`small_sites.py`: white 5-long at 18 -990, brown 4-long at 10 -991) built from the capture's ground; 82 cells, `b3wayt_*`; read back 82/82 (`wayfarers_camp/before|after`) |
+| Rookie camp (-120 72 -560) | one tent, collapsed canvas, cold fire, chest, cobweb, sign | keep (intact, tells its story) | - |
+| Old well (-1000 74 -340) | covered cobble well with water, roof on posts, chain, cauldron trough, bench, sign | keep (intact) | - |
+
+## Extras (`world/build/programs/extras/`)
+
+| Extra | Verdict | Change |
+| --- | --- | --- |
+| Dwarven waystations (3) | done in batch 2 (waystone, bed, notice board) | - |
+| Jistav watch-post | keep: now guards the Amrita mound beside it | - |
+| Dragon Faithful wayside shrine (2211 69 809) | keep (small plinth shrine with four lantern posts on the river road) | - |
+| Eastern border fort (3105 70 -1025) | keep (keep with crenellated ward and a stair up the slope at the pass foot) | - |
+| Eurazania hamlets north / west | keep (four / five beastfolk houses in a cluster on the road) | - |
+| Blumund border post (-1228 66 -482) | improve: it was a flat-roofed 6 x 6 plank box | gable roof of dark-oak stairs with eaves (ridge along x, 1-block overhang N/S), plank gable ends, the flat slab layer opened to the roof inside, corner posts to the eaves, a window box and a bench by the door; 98 cells `b3bpost_000`; read back 98/98 (`blumund_border_post/before|after`) |
+| Blumund farmstead | keep (house, fenced field) | - |
+| Forest shrine, goblin hamlet, hunters' camp | keep (small, under canopy, purposeful) | - |
+| Western belt hamlet (-3128 74 146) | improve: a vanilla **ruined nether portal** (568 netherrack, magma, obsidian frame up to y 80) lay in the hamlet between the houses | portal removed: frame (obsidian, crying obsidian, gold block, its stone bricks above y 75) to air, netherrack/magma to grass over dirt over stone following the slope; 652 cells, `b3belt_*`; read back 652/652 (`belt_hamlet/before|after`); no chest was there |
+| Falmuth watchtower, ruined wizard tower, wayside chapel, Outcast road shelter | keep | - |
+| Road inn (-3422 68 -656) | keep: it stands in natural desert (sand all round, x -3500..-3340), not on a leftover patch | - |
+| Harpy perch, Tengu lookout, Laura farm village | not looked at in this pass (Jia / Laura area) | - |
