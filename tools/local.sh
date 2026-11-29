@@ -589,7 +589,7 @@ do_verify() {
   fi
   fails=$(grep -E '^[0-9]+ failing$' "$log" | tail -1 | cut -d' ' -f1)
   if [ "$rc" -eq 0 ] && [ "$fails" = 0 ]; then
-    post_status "$sha" success "test-all green on the local Lerfing server ($(( ($(now) - t0) / 60 )) min)"
+    post_status "$sha" success "test-all green on the local own-world server ($(( ($(now) - t0) / 60 )) min)"
   else
     names=$(grep -vE '^[0-9]+ failing$| ok$| skipped' "$log" | grep -E '^[a-z0-9_]+ +' | awk '{print $1}' | paste -sd, - | sed 's/,/, /g')
     post_status "$sha" failure "$fails failing: ${names:-see the local log}"

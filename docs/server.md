@@ -125,12 +125,12 @@ happen, because we first do stuff locally?" (Yasuke). Now it cannot:
 
 1. **Every PR** is tested locally for the areas it touches (`local.sh test <name>`). A PR that was only tested offline
    is merged only when it changes no in-game behaviour (docs, tools, unit tests).
-2. **After a merge**, someone runs `bash tools/local.sh verify` on the local Lerfing server
-   (`TTL_LOCAL_DIR=/c/Users/david/AppData/Local/ocs-two-lives/local-lerfing`; check `status` first). It fetches,
+2. **After a merge**, someone runs `bash tools/local.sh verify` on the local R2 own-world server
+   (`TTL_LOCAL_DIR=/c/ttl/own-world TTL_LOCAL_PORT=25566 TTL_LOCAL_RCON_PORT=25576`, since the R2 cutover of 29/11/2026; check `status` first). It fetches,
    checks out `origin/main`'s exact commit in `$TTL_LOCAL_DIR/verify-src` (a worktree of its own, never your
    checkout), restarts the server on it with that worktree's `local.sh` (scripts, data, configs, mods and the
    ttl-portals build of that commit; a restart like staging's deploy, not a `/reload`), runs `test all` (~25 min) and posts the commit status `local-test-all`:
-   `success` ("test-all green on the local Lerfing server"), or `failure` with "N failing: name, name". A run that
+   `success` ("test-all green on the local own-world server"), or `failure` with "N failing: name, name". A run that
    does not finish posts nothing. When `main` moved on meanwhile, verify the new head: only the head is deployed.
 3. **ttl-ops** (Homelab repo, `apps/ocs-two-lives/manifests/ops.yaml`, `gate_open` in `loop.sh`) deploys a new pack
    only when `main`'s head has `local-test-all = success`. Otherwise it posts once per commit and state to

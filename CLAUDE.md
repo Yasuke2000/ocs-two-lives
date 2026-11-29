@@ -66,7 +66,7 @@ Staging runs on the homelab K3s cluster, node3, namespace `ocs-two-lives`, and i
 1. `python tools/validate.py` (JSON/JS/SNBT syntax, packwiz index fresh, forbidden mods absent); `bash tools/check.sh`
    runs it with the fast unit tier and `node --check`. Test in-game on a local server first:
    `tools/local.sh up|sync|test <name>` (docs/server.md "Local testing").
-2. After the merge: `tools/local.sh verify` on the local Lerfing server (the deploy gate, AGENTS.md): ttl-ops deploys
+2. After the merge: `tools/local.sh verify` on the local R2 own-world server (`TTL_LOCAL_DIR=/c/ttl/own-world`, ports 25566/25576; the deploy gate, AGENTS.md): ttl-ops deploys
    `main` to staging only once its commit has the status `local-test-all = success`. Then
    `tools/server.sh logs | python tools/logscan.py` — zero new `[ttl]` errors.
 3. Run the matching `tests/ingame/<feature>.rcon` with `tools/server.sh test <feature>`.
