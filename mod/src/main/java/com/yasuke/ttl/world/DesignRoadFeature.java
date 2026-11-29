@@ -27,8 +27,16 @@ import org.jetbrains.annotations.Nullable;
  * <ul>
  *   <li>the road surface sits on the designed surface (first air = the rounded bicubic height): a weighted block of the
  *       zone's palette (the canon region letter under the column, else {@code default}; trails use {@code trail}),
- *       dirt under it down to the ground (at most {@code fill}), and from one block above it up to {@code clear}
+ *       dirt under it down to the ground, and from one block above it up to {@code clear}
  *       blocks (more where the ground was higher, at most {@code cut}) plants, snow, leaves, logs and terrain removed;</li>
+ *   <li>dry gaps: where the ground lies more than {@code fill} blocks under the surface (a gorge or a ravine the raster
+ *       corridor spans) the column becomes a timber bridge instead of dirt hanging in the air: the surface on one
+ *       {@code bridge.deck} layer, a {@code bridge.railing} fence on the corridor's edge columns and a
+ *       {@code bridge.pillar} down to the ground every 5 blocks along the edge ({@code dry_bridge}, default on);</li>
+ *   <li>batter: a non-road column within {@code batter} blocks of a road column whose ground lies lower than the road
+ *       surface minus its distance is raised to that 1:1 slope with dirt under a grass top, when that takes at most
+ *       {@code batter_depth} blocks (deeper: a gorge, left to the bridge), never on water or inside a site plate, so a
+ *       raised road gets graded sides instead of a dirt wall;</li>
  *   <li>a bottom slab of the palette where a neighbouring road column is one block higher, so a grade walks without jumping;</li>
  *   <li>bridges (bridge pixels over water): a deck 2 above the water's top block, fence railings on the edge columns
  *       (connected along the edge), log pillars down to the bed every 5 blocks along it;</li>
@@ -55,7 +63,8 @@ public final class DesignRoadFeature extends Feature<DesignRoadFeature.Config> {
         ).apply(i, Bridge::new));
     }
 
-    public record Config(Map<String, Palette> palettes, String post, String lantern, int lanternEvery, int clear, int cut, int fill, Bridge bridge)
+    public record Config(Map<String, Palette> palettes, String post, String lantern, int lanternEvery, int clear, int cut, int fill, Bridge bridge,
+                         boolean dryBridge, int batter, int batterDepth)
             implements FeatureConfiguration {
         public static final Codec<Config> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.unboundedMap(Codec.STRING, Palette.CODEC).fieldOf("palettes").forGetter(Config::palettes),
@@ -65,7 +74,10 @@ public final class DesignRoadFeature extends Feature<DesignRoadFeature.Config> {
                 Codec.intRange(1, 16).optionalFieldOf("clear", 4).forGetter(Config::clear),
                 Codec.intRange(1, 32).optionalFieldOf("cut", 8).forGetter(Config::cut),
                 Codec.intRange(0, 32).optionalFieldOf("fill", 12).forGetter(Config::fill),
-                Bridge.CODEC.optionalFieldOf("bridge", new Bridge("minecraft:spruce_planks", "minecraft:spruce_fence", "minecraft:spruce_log")).forGetter(Config::bridge)
+                Bridge.CODEC.optionalFieldOf("bridge", new Bridge("minecraft:spruce_planks", "minecraft:spruce_fence", "minecraft:spruce_log")).forGetter(Config::bridge),
+                Codec.BOOL.optionalFieldOf("dry_bridge", true).forGetter(Config::dryBridge),
+                Codec.intRange(0, 8).optionalFieldOf("batter", 4).forGetter(Config::batter),
+                Codec.intRange(0, 16).optionalFieldOf("batter_depth", 6).forGetter(Config::batterDepth)
         ).apply(i, Config::new));
     }
 
@@ -104,6 +116,7 @@ public final class DesignRoadFeature extends Feature<DesignRoadFeature.Config> {
                 int x = x0 + dx, z = z0 + dz;
                 int kind = r.road(x, z, bridge);
                 if (kind < 0) {
+                    any |= batter(level, r, c, pos, x, z, minY);
                     boolean lantern = fromRoads ? r.lanternAt(x, z) : marked ? r.lanternMarked(x, z)
                             : c.lanternEvery() > 0 && heuristicLantern(r, c.lanternEvery(), x, z, lanternCells);
                     if (lantern) any |= post(level, r, b, pos, x, z, minY);
@@ -129,11 +142,19 @@ public final class DesignRoadFeature extends Feature<DesignRoadFeature.Config> {
         int ry = roadY(r, x, z), s = ry - 1;
         if (s <= minY + 1 || ry >= level.getMaxBuildHeight() - c.clear() - 1) return false;
         int ground = DesignWaterFeature.groundBelow(level, pos, x, z, s + c.cut(), minY);
-        if (ground < s) {
-            for (int y = Math.max(ground + 1, s - c.fill()); y < s; y++) level.setBlock(pos.set(x, y, z), net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState(), 2);
+        // A gap deeper than the fill would leave the fill hanging in the air: a timber bridge column instead.
+        boolean dry = ground < s && s - ground - 1 > c.fill();
+        if (dry && !c.dryBridge()) {
+            for (int y = s - c.fill(); y < s; y++) level.setBlock(pos.set(x, y, z), net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState(), 2);
+        } else if (dry) {
+            level.setBlock(pos.set(x, s - 1, z), b.deck, 2);
+        } else if (ground < s) {
+            for (int y = ground + 1; y < s; y++) level.setBlock(pos.set(x, y, z), net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState(), 2);
         }
+        dry &= c.dryBridge();
         level.setBlock(pos.set(x, s, z), pick(b, zone, x, z), 2);
         int top = Math.max(s + c.clear(), Math.min(ground, s + c.cut()));
+        boolean rail = dry && roadEdge(r, x, z);
         boolean slab = false;
         boolean[] nb = new boolean[1];
         for (int k = 0; k < 4 && !slab; k++) {
@@ -141,14 +162,69 @@ public final class DesignRoadFeature extends Feature<DesignRoadFeature.Config> {
             if (r.road(nx, nz, nb) >= 0 && !nb[0] && roadY(r, nx, nz) == ry + 1) slab = true;
         }
         for (int y = s + 1; y <= top; y++) {
-            BlockState want = y == ry && slab ? b.slab.getOrDefault(zone, b.slab.get("default")) : net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+            BlockState want = y == ry && rail ? edgeFence(b.railing, r, x, z)
+                    : y == ry && slab ? b.slab.getOrDefault(zone, b.slab.get("default")) : net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
             if (!level.getBlockState(pos.set(x, y, z)).equals(want)) level.setBlock(pos, want, 2);
+        }
+        if (rail && Math.floorMod(x + z, 5) == 0) {
+            for (int y = s - 2; y > Math.max(minY, ground); y--) level.setBlock(pos.set(x, y, z), b.pillar, 2);
         }
         // A trunk standing on the road goes entirely (no log floating over the road); its leaves decay on their own.
         for (int y = top + 1; y <= Math.min(top + 24, level.getMaxBuildHeight() - 1); y++) {
             if (!level.getBlockState(pos.set(x, y, z)).is(net.minecraft.tags.BlockTags.LOGS)) break;
             level.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
         }
+        return true;
+    }
+
+    /** A road column (not a bridge pixel) with a non-road neighbour: the edge of a dry bridge gets the railing. */
+    static boolean roadEdge(CanonRasters r, int x, int z) {
+        boolean[] br = new boolean[1];
+        if (r.road(x, z, br) < 0 || br[0]) return false;
+        for (int k = 0; k < 4; k++) {
+            int nx = x + (k == 0 ? 1 : k == 1 ? -1 : 0), nz = z + (k == 2 ? 1 : k == 3 ? -1 : 0);
+            if (r.road(nx, nz, br) < 0) return true;
+        }
+        return false;
+    }
+
+    /** The dry-bridge railing fence, connected to the neighbouring edge columns (decided from the raster). */
+    private static BlockState edgeFence(BlockState base, CanonRasters r, int x, int z) {
+        if (!(base.getBlock() instanceof CrossCollisionBlock)) return base;
+        return base.setValue(CrossCollisionBlock.EAST, roadEdge(r, x + 1, z)).setValue(CrossCollisionBlock.WEST, roadEdge(r, x - 1, z))
+                .setValue(CrossCollisionBlock.SOUTH, roadEdge(r, x, z + 1)).setValue(CrossCollisionBlock.NORTH, roadEdge(r, x, z - 1));
+    }
+
+    /**
+     * Batter of a non-road column beside a road: the highest 1:1 slope any road column within {@code batter} blocks
+     * asks for (its surface minus the distance). Raised to it with dirt and a grass top when that takes at most
+     * {@code batter_depth} blocks; never on water, inside a site plate or where the ground is already high enough.
+     * Decided from the raster and the column's own blocks, so chunks agree whatever order they generate in.
+     */
+    private static boolean batter(WorldGenLevel level, CanonRasters r, Config c, BlockPos.MutableBlockPos pos, int x, int z, int minY) {
+        int reach = c.batter();
+        if (reach <= 0 || c.batterDepth() <= 0) return false;
+        int m = r.mask(x, z);
+        if ((m & CanonRasters.ROAD) == 0 || (m & CanonRasters.SITE) != 0) return false;
+        boolean[] br = new boolean[1];
+        int want = Integer.MIN_VALUE;
+        for (int dz = -reach; dz <= reach; dz++) {
+            for (int dx = -reach; dx <= reach; dx++) {
+                int d = Math.max(Math.abs(dx), Math.abs(dz));
+                if (d == 0 || r.road(x + dx, z + dz, br) < 0 || br[0]) continue;
+                want = Math.max(want, roadY(r, x + dx, z + dz) - 1 - d);
+            }
+        }
+        if (want == Integer.MIN_VALUE || want >= level.getMaxBuildHeight() - 2) return false;
+        int ground = DesignWaterFeature.groundBelow(level, pos, x, z, Math.min(want + c.cut(), level.getMaxBuildHeight() - 1), minY);
+        if (ground >= want || want - ground > c.batterDepth()) return false;
+        if (!level.getBlockState(pos.set(x, ground + 1, z)).getFluidState().isEmpty()) return false;
+        if (!level.getBlockState(pos.set(x, ground, z)).getFluidState().isEmpty()) return false;
+        if (level.getBlockState(pos.set(x, ground, z)).is(net.minecraft.world.level.block.Blocks.GRASS_BLOCK)) {
+            level.setBlock(pos, net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState(), 2);
+        }
+        for (int y = ground + 1; y < want; y++) level.setBlock(pos.set(x, y, z), net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState(), 2);
+        level.setBlock(pos.set(x, want, z), net.minecraft.world.level.block.Blocks.GRASS_BLOCK.defaultBlockState(), 2);
         return true;
     }
 
