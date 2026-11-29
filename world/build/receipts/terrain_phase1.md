@@ -78,7 +78,9 @@ not: each cell is in one piece).
 | r.-7.-9 | 6 | 182 | -3388 -4552 .. -3119 -4245 |
 | r.-8.-9 | 8 | 2,298 | -4096 -4608 .. -3648 -4097 |
 | r.-9.-9 | 10 | 4,666 | -4576 -4416 .. -4097 -4097 |
-| **total** | **650** | **784,029** | |
+| r.area3_sand | 4 | 168 | -3505 -484 .. -3289 -371 |
+| r.area7_snow | 14 | 104,837 | 32 2160 .. 383 2703 |
+| **total** | **668** | **889,034** | |
 
 ## Before and after
 
@@ -135,6 +137,33 @@ Face = the column stands 5+ above a neighbour (its side is exposed); steep = stu
 | r.6.-4 | 2497 / 2491 | 68.6 / 17.7 | 27.1 / 78.2 | 4820 / 4802 | 55.6 / 23.8 | 32.9 / 62.7 | 944 / 941 |
 | r.7.-3 | 1354 / 1353 | 81.0 / 48.3 | 9.3 / 42.1 | 1965 / 1972 | 80.6 / 52.6 | 11.5 / 37.4 | 509 / 509 |
 | **total** | 205434 / 204659 | 51.4 / 14.7 | 24.3 / 61.4 | 329631 / 327864 | 52.0 / 23.6 | 29.2 / 56.2 | |
+
+## Biome repaints (TERRAIN_STUDY.md 7.2), live 29/11/2026
+
+`fillbiome` has no undo: every area's old biomes were captured first from region files fetched just before
+(`world/build/terrain/biomes/<area>_before.npz`: per chunk the [96, 4, 4] biome cells, or per box; area 2 as JSON),
+the commands are in `<area>_commands.json` and the server's answers in `<area>_commands.log`. Every command used
+`replace <old biome>`, so only the named biome changed, and stayed under 32,768 blocks. `tools/terrain/biomes.py`
+`undo_commands()` turns a box capture back into commands. Blocks are untouched by a biome change, except where noted.
+
+| # | Area | Change | Commands | Biome cells set |
+|---|---|---|---|---|
+| 1 | x -3808..-3769, z -256..-213, full height (the owner's spot (-3792, 87, -237)) | `tensura:desert_of_death` -> `minecraft:plains` | 30 | 8,610 (= the capture) |
+| 2 | 30 isolated arid 4 x 4 columns in r.-8.-1 (under 20 % arid neighbours), full height | -> the majority green neighbour (plains, forest, meadow) | 30 | 2,102 |
+| 3 | Mirror Catchment patch x -3568..-3213, z -484..-197 | blocks: 168 sand tops under a green biome (8+ blocks from water, outside the hard mask) -> grass block; sand under the Coleus desert and river beaches stays | 4 pieces (tag b3) | - |
+| 4 | Coleus desert west edge x -3676..-3613, z -868..-529, full height | live `minecraft:desert` -> biome.png's biome (plains, forest, meadow) | 227 | 28,851 |
+| 5 | Great Holy Mountain summit plate, r 80 round (3350, -1350), y 236..319 | `minecraft:plains` -> `minecraft:snowy_slopes` | 72 + 103 (first pass hit the limit on unaligned rows; rerun aligned) | 25,116 |
+| 6 | Canaat flanks x -620..2010, z -2250..-1000, chunks with median ground >= 110 on plains, y 100..319 | `minecraft:plains` -> `stony_peaks` (steep 25 %+ or above y 150) / `meadow` (gentle) | 2,712 (1,356 chunks: 291 stony_peaks, 1,065 meadow) | 1,004,000 |
+| 7 | Jia mesa x -260..700, z 1950..2950, chunks with median ground >= 112, y 104..319 | `windswept_hills` -> `meadow` on the gentle top (median >= 200), `stony_peaks` on the walls; blocks: 104,837 snow layers removed from the meadow top (14 pieces, tag b7) | 1,260 | 441,928 |
+
+Chunks with a RECEIPT, BUILD or KEEP pixel of the mask were left out of areas 6 and 7. Area 7 follows the study's
+recommendation on D3 (no snow on the harpies' mesa top); the owner did not answer D3 explicitly; it is reversible
+(biome capture + the snow undo pieces). Counts come from the server's replies; other agents used RCON at the same
+time and the server shares one reply buffer between RCON clients, so a few replies were swapped (the commands ran).
+
+**The snow at (-3792, 87, -237).** Not weather: not raining (`level.dat` raining 0) and no pack mod draws weather.
+`tensura:desert_of_death` (Tensura 2.0.1.5) has an ambient particle `minecraft:falling_dust` of sand at probability
+0.1: pale flakes drifting down, which read as snow at night. Area 1 is plains now, so it is gone there.
 
 ## Pieces (name, corner x y z, size, cells, placed at)
 
@@ -790,3 +819,21 @@ Face = the column stands 5+ above a neighbour (its side is exposed); steep = stu
 | p1_r_m9_m9_m35_m33_0 | -4480 63 -4224 | 128 x 40 x 128 | 654 | 29/11/2026 19:16:27 |
 | p1_r_m9_m9_m34_m33_0 | -4351 67 -4219 | 127 x 53 x 123 | 748 | 29/11/2026 19:16:32 |
 | p1_r_m9_m9_m33_m33_0 | -4224 88 -4224 | 128 x 60 x 128 | 1548 | 29/11/2026 19:16:36 |
+| b3_r_area3_sand_m27_m4_0 | -3412 71 -448 | 83 x 4 x 63 | 60 | 29/11/2026 19:18:19 |
+| b3_r_area3_sand_m26_m4_0 | -3328 70 -484 | 40 x 3 x 36 | 45 | 29/11/2026 19:18:23 |
+| b3_r_area3_sand_m28_m3_0 | -3505 67 -380 | 46 x 4 x 10 | 44 | 29/11/2026 19:18:27 |
+| b3_r_area3_sand_m27_m3_0 | -3456 68 -384 | 41 x 5 x 14 | 19 | 29/11/2026 19:18:31 |
+| b7_r_area7_snow_1_16_0 | 128 203 2160 | 16 x 32 x 16 | 256 | 29/11/2026 19:44:20 |
+| b7_r_area7_snow_0_17_0 | 32 176 2176 | 96 x 65 x 128 | 8952 | 29/11/2026 19:44:25 |
+| b7_r_area7_snow_1_17_0 | 128 203 2176 | 128 x 39 x 128 | 8510 | 29/11/2026 19:44:29 |
+| b7_r_area7_snow_2_17_0 | 256 184 2192 | 96 x 58 x 112 | 6553 | 29/11/2026 19:44:33 |
+| b7_r_area7_snow_0_18_0 | 32 206 2304 | 96 x 38 x 128 | 10144 | 29/11/2026 19:44:38 |
+| b7_r_area7_snow_1_18_0 | 128 215 2304 | 128 x 32 x 128 | 8991 | 29/11/2026 19:44:42 |
+| b7_r_area7_snow_2_18_0 | 256 191 2304 | 128 x 48 x 128 | 14448 | 29/11/2026 19:44:47 |
+| b7_r_area7_snow_0_19_0 | 80 204 2432 | 48 x 33 x 112 | 4244 | 29/11/2026 19:44:51 |
+| b7_r_area7_snow_1_19_0 | 128 213 2432 | 128 x 37 x 128 | 9544 | 29/11/2026 19:44:55 |
+| b7_r_area7_snow_2_19_0 | 256 199 2432 | 128 x 44 x 128 | 14907 | 29/11/2026 19:45:00 |
+| b7_r_area7_snow_1_20_0 | 144 178 2560 | 112 x 67 x 128 | 7826 | 29/11/2026 19:45:04 |
+| b7_r_area7_snow_2_20_0 | 256 183 2560 | 112 x 62 x 128 | 9953 | 29/11/2026 19:45:08 |
+| b7_r_area7_snow_1_21_0 | 240 208 2688 | 16 x 33 x 16 | 256 | 29/11/2026 19:45:12 |
+| b7_r_area7_snow_2_21_0 | 256 193 2688 | 16 x 41 x 16 | 253 | 29/11/2026 19:45:16 |

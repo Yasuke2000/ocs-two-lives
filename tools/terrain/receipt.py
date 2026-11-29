@@ -46,6 +46,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("plans", nargs="+")
     ap.add_argument("--stats")
+    ap.add_argument("--extra", help="a Markdown file appended before the piece list (biome repaints)")
     ap.add_argument("--out", default=str(tlib.ROOT / "world" / "build" / "receipts" / "terrain_phase1.md"))
     a = ap.parse_args(argv)
     undo = tlib.ROOT / "world" / "build" / "terrain" / "phase1" / "undo"
@@ -78,6 +79,8 @@ def main(argv=None):
     if a.stats:
         lines.append("## Before and after\n")
         lines.append(Path(a.stats).read_text(encoding="utf-8"))
+    if a.extra:
+        lines.append(Path(a.extra).read_text(encoding="utf-8"))
     lines.append("## Pieces (name, corner x y z, size, cells, placed at)\n")
     lines.append("| Piece | Corner | Size | Cells | Placed |")
     lines.append("|---|---|---|---|---|")
