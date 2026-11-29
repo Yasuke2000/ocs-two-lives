@@ -96,3 +96,53 @@ Dragon's Nest.
 
 Spots: Treyni's shrine `shrine` (500 70 598) and `warden` (503 70 597) are still on solid floor with two free blocks in
 the new grove (checked on the after capture); notes updated. No other placed site has spots.
+
+### Sites on uneven ground (terrain fit)
+
+Same pipeline plus a skirt (`skirt.py`): a ring of 14 blocks round the footprint that runs smoothly (smoothstep) from the
+structure's ground level to the old ground, cutting or filling, top block in the local surface material (grass, snow,
+sand), and stone under the footprint wherever the old ground lay below the structure's base. These four structure
+files (and Coleus) do not store their air, so a second clear set every undefined cell above the ground layer inside
+the footprint to air (what `builds.js` did with `clear_above`).
+
+| Site | Corner, size | Ground (median, p10..p90) | Cells | Skirt | Inner clear | Read-back |
+| --- | --- | --- | --- | --- | --- | --- |
+| Ballachia | -2488 68 -483, 76 x 38 x 66 | 71 (71..84) | 191,299 (+815 R2 cleared outside) | 4 | full structure | 99.99 % (flowers) |
+| El Dorado | -4980 67 3123, 81 x 39 x 83 | 70 (70..78) | 198,322 (+5,297 R2 cleared) | 1,286 | 1,118 | 99.96 % (gravel into a cave) |
+| Frost Palace | -2778 98 -3948, 85 x 51 x 69 | 101 (97..123) | 54,424 | 15,236 | 19,335 | 99.98 % |
+| Jia | 164 231 2416, 73 x 40 x 69 | 234 (234..247) | 202,044 (+564 R2 cleared) | 1,057 | full structure | 100 % |
+
+**Frost Palace, honest note.** The R2 palace stood 35 blocks north of the anchor (z -3985..-3952), so the old
+structure (centred on the anchor, z -3948..-3880) cut it in half, and the first skirt then ran grass up its remaining
+walls. Fixed the same evening: everything above y 102 outside the new footprint inside the R2 box went (42,214 cells:
+the R2 palace's snow-block and ice remains and that skirt fill; no natural rock there), grass at the new top became
+snow block, and 104 floating R2 spire tips above the new palace were cleared. Read back on a fresh capture (`after3`):
+one palace, snow plain round it. My first look had misread the R2 palace's packed/blue ice as mauve stone in the
+preview renderer (it has no colour for ice); the R2 one was an ice palace too, but the old one (ice bridge, crystal
+towers, ice spikes) is still the richer build. The R2 palace is fully in `frost_palace/before_*` if Yasuke wants it
+back.
+
+**Jia:** an R2 stripped-spruce "pillar" with leaves just south of the footprint (198..201, 2485) removed (46 cells).
+**Ballachia:** the `court` spot (-2455 71 -463) and the site road (-2455 71 -460) are on the new yard's plank floor
+with two free blocks: unchanged.
+
+All four had the second pass and an item sweep. After renders (fresh region files after `save-all`) of El Dorado,
+Coleus, Jia, Ballachia, Nasca and the Scorching God Mountain: one build each, no R2 remains, no floating blocks.
+
+## Left for the next batches
+
+- **Amrita**: the R2 build is an underground gallery (y 40-55); compare from inside with the old hill-and-golems
+  structure.
+- **Receipt sites**: dwarf village, Lake Siss / lizardmen caverns and village, orc camp, ogre village ruin, sealed
+  court, Wayfarer's camp, Rookie camp, old well, extras (hamlets, forts, chapels, inns, hunters' camp, forest shrine).
+- **Adventure sites (32 receipts, own batch)**: bell_slate_crevice, breaker_steps, brine_furnace, broken_cable_platform,
+  cairn_of_crosswinds, caravan_parley_yard, echo_ash_kiln, empty_posting_house, hail_granary, lantern_coast_station,
+  mirror_catchment (on the sand patch to become forest), missing_bread_cellar, night_ferry_signal, oxbow_ferry_barn,
+  pressed_leaf_shelter, quartz_adit, reedpipe_house, rooffall_quarry, root_culvert, sailmakers_loft, sandglass_foundry,
+  seam_market_court, shutters_watch, silt_gate_chamber, six_waymark_walk, split_oak_nursery, three_weights_yard,
+  tide_mark_cellar, trembling_bridge_house, under_ice_cache, warm_stone_bath, white_chalk_toll. Per site: one sign
+  that fits, structure verdict, side-quest hook data.
+- **Entrances**: every old structure was placed unrotated (its gate as the blueprint has it). Each was checked to sit
+  on its plate and that the roads' path cells survive inside it; whether every road end meets the gate side was not
+  walked. The roads agent should check the approach of Coleus, El Dorado, Nasca, Morgdahl, Nostraille, Raja, Ulgr,
+  Jia, Ballachia, Frost Palace and the Scorching God Mountain.
