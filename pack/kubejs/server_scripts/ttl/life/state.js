@@ -120,6 +120,55 @@ const TtlCmd = {
     }
   },
 
+  // A player-facing command's answer. An Easy NPC dialog button runs the player's command with its output suppressed
+  // (Easy NPC 7.19 CommandExecutor: withSuppressedOutput unless the action has Debug:1b), so `ctx.source.sendSystemMessage`
+  // shows the player nothing (29/11/2026: the guild board, bounty answers, side-job offers looked dead). A silent source
+  // that is a player gets the line straight away; everything else (typed, RCON, `execute as`) answers as before.
+  // Test bots also keep their last lines in `heard` (`/ttl guild npc heard`, tests/ingame/npc_dialogs.rcon).
+  heard: {},
+
+  // Only for player-facing commands: a silent player source is also an FTB command reward or `ttl as`, so a staff line sent
+  // through here would reach that player.
+  reply(ctx, text) {
+    var src = ctx.source
+    var p = this.silentPlayer(ctx)
+    if (!p) {
+      src.sendSystemMessage(text)
+      return
+    }
+    p.tell(text)
+    this.hear(p, String(text.getString()))
+  },
+
+  // Keeps a line a test bot was shown (the last 40); real players keep nothing.
+  hear(player, line) {
+    var name = String(player.username)
+    if (name.indexOf('TtlBot') !== 0) return
+    var list = this.heard[name] || (this.heard[name] = [])
+    list.push(String(line))
+    if (list.length > 40) list.splice(0, list.length - 40)
+  },
+
+  // The refusal of a player-facing command: red and plain for a player behind a dialog button (reply), else the
+  // "ttl: <text>" line the tests count.
+  // `internal` (a script error, not a refusal): the player reads a plain apology, the details stay in the log and on RCON.
+  refuse(ctx, text, internal) {
+    if (this.silentPlayer(ctx)) this.reply(ctx, Text.red(internal ? 'Something went wrong there. Tell an admin.' : String(text)))
+    else ctx.source.sendSystemMessage(Text.red(`ttl: ${text}`))
+  },
+
+  // The player of a silent command source (an Easy NPC button), else null. Says once in the log when the check itself fails
+  // (then every answer above would vanish again).
+  silentPlayer(ctx) {
+    try {
+      return ctx.source.isSilent() ? ctx.source.getPlayer() : null
+    } catch (e) {
+      if (!this.warnedSilent) console.error(`[ttl] TtlCmd: cannot tell a silent command source (${e}): dialog answers may not reach players`)
+      this.warnedSilent = true
+      return null
+    }
+  },
+
   // The same as `player` typed it. `execute as <p> run ...` is no substitute for player-only commands: Brigadier checks
   // `requires` while parsing, against the ORIGINAL source (RCON, the server), so FTB Teams' `party create|invite|join|
   // leave` (requires: a player with / without a party) never parse that way. Returns {result, error}.

@@ -735,7 +735,7 @@ Parties, companions, the Free Guild, the guide and the leaderboard.
 - **PLAYER** `status`: Your guild points, rank and bounties (Life 2 only).
 - staff `roll [<which>]`: Re-roll the board now (daily, weekly or all).
 - staff `desk (add|remove|list)`: `add x y z`, `remove x y z` or `list` the interim guild desks.
-- staff `npc (list|ensure|spawn|remove|goto|expect)`: The guild's Easy NPCs: `list`, `ensure`, `spawn`, `remove`, `goto`, `expect`.
+- staff `npc (list|ensure|spawn|remove|goto|press|screen|heard|expect)`: The guild's Easy NPCs: `list`, `ensure`, `spawn`, `remove`, `goto`, `expect`; test hooks `press` (a dialog button as a player's click runs it), `heard`, `screen`.
 - test: `post <id>` Put a bounty into the first slot of its period. `sample <target>` Sample kills and visits now instead of waiting. `test <target> <what>` Give a bot the Life 2 stage. `reset <target>` Forget a player's guild record. `expect <target> <field> <value>` Assert a guild field (points, rank, board slots, accepted/ready bounty, take answers ...).
 
 ### `/ttl guide [<set>]`

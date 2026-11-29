@@ -4,6 +4,8 @@
 //   /ttl quests tick <player>                 run the Life 1 milestone check now (whispers.js, primer.js)
 //   /ttl quests expect <player> said <id>     test assertion: the milestone whisper <id> was said this life
 //   /ttl quests expect <player> primer yes|no test assertion: this life got the primer book
+//   /ttl quests expect <player> done.<chapter>.<quest> yes|no   test assertion: FTB Quests has that quest completed for the
+//                                             player's team (keys of generated/quests.js, e.g. done.tempest_rises.meet_rigurd)
 ServerEvents.commandRegistry(event => {
   var { commands: Commands, arguments: Arguments } = event
 
@@ -69,8 +71,19 @@ ServerEvents.commandRegistry(event => {
       actual = said.indexOf(value) >= 0 ? value : `not said (said: ${said.join(',') || 'nothing'})`
     } else if (field === 'primer') {
       actual = String(data.getString(TtlPrimer.KEY)) === life ? 'yes' : 'no'
+    } else if (/^done\.[a-z0-9_]+\.[a-z0-9_]+$/.test(field)) {
+      // done.<chapter>.<quest key>: has the player's team completed that quest (FTB's own record: what the book shows)?
+      var parts = field.split('.')
+      var chapter = TtlQuestIds[parts[1]]
+      var code = chapter ? chapter.quests[parts[2]] : null
+      if (!code) throw `unknown quest ${parts[1]}/${parts[2]} (generated/quests.js)`
+      var qfile = Java.loadClass('dev.ftb.mods.ftbquests.quest.ServerQuestFile').INSTANCE
+      var QOB = Java.loadClass('dev.ftb.mods.ftbquests.quest.QuestObjectBase')
+      var quest = qfile.getQuest(QOB.parseCodeString(code))
+      if (!quest) throw `quest ${code} is not loaded`
+      actual = qfile['getOrCreateTeamData(net.minecraft.world.entity.Entity)'](target).isCompleted(quest) ? 'yes' : 'no'
     } else {
-      throw `unknown field ${field} (said, primer)`
+      throw `unknown field ${field} (said, primer, done.<chapter>.<quest>)`
     }
     if (actual !== value) throw `${target.username}: ${field} expected ${value}, got ${actual}`
     say(ctx, `quests ${target.username}: ${field} = ${value} ok`)
