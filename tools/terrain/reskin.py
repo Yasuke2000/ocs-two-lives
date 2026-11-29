@@ -280,8 +280,7 @@ def apply_local(plan_dir, dry):
                 print(key, {k: res.get(k) for k in ("cells", "cells_changed", "zone", "refused", "error")})
                 return
             state["jobs"][key] = {"id": res.get("id"), "cells": len(cells), "origin": [ox, oy, oz], "size": [w, hh, l]}
-            state_f.write_text(json.dumps(state, indent=0), encoding="utf-8", newline="
-")
+            state_f.write_text(json.dumps(state, indent=0), encoding="utf-8", newline="\n")
             while b.get("health").get("queued_jobs", 0) > 4:
                 time.sleep(0.5)
     print("local jobs:", len(state["jobs"]))
@@ -345,8 +344,7 @@ def apply_live(plan_dir, tag, dry, limit, regions=None, pause=PAUSE):
             rec["placed"] = "loaded template" in out.lower() or "placed" in out.lower()
             rec["answer"] = out.strip()[:160]
             rec["time"] = time.strftime("%d/%m/%Y %H:%M:%S")
-            state_f.write_text(json.dumps(state, indent=0), encoding="utf-8", newline="
-")
+            state_f.write_text(json.dumps(state, indent=0), encoding="utf-8", newline="\n")
             print(name, rec["cells"], rec["answer"], flush=True)
             if not rec["placed"]:
                 raise RuntimeError(f"place {name} failed: {out.strip()[:200]} (forceload: {fl.strip()[:120]})")
@@ -356,8 +354,7 @@ def apply_live(plan_dir, tag, dry, limit, regions=None, pause=PAUSE):
                 break
         if limit and done >= limit:
             break
-    state_f.write_text(json.dumps(state, indent=0), encoding="utf-8", newline="
-")
+    state_f.write_text(json.dumps(state, indent=0), encoding="utf-8", newline="\n")
     return state
 
 
