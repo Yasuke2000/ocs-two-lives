@@ -721,9 +721,9 @@ notes = "Jistav, south of the Empire's red crater, flat; WP-L1 repaint spot dark
 
 [amrita]
 name = "Amrita (Jistav capital)"
-x = 3476
-z = -644
-y = 93
+x = 3479
+z = -634
+y = 85
 region = "P"
 kind = "build"
 surface = "land"

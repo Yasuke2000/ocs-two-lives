@@ -1,0 +1,3 @@
+# /ttlcapture pieces (before/after captures of the live builds review) stay out of git; they are kept on the PC that made them.
+*.nbt
+*.json.gz

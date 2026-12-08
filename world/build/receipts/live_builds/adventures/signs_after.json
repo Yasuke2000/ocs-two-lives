@@ -1,0 +1,2124 @@
+[
+ {
+  "id": "bell_slate_crevice",
+  "title": "Bell-Slate Crevice",
+  "signs": [
+   {
+    "pos": [
+     3132,
+     71,
+     -117
+    ],
+    "text": "['\"\u201d\u201dThree knocks\"', '\"mean a buried\"', '\"bell. Follow\"', '\"the loudest.\u201d\u201d\"']"
+   },
+   {
+    "pos": [
+     3130,
+     72,
+     -117
+    ],
+    "text": "['\"- Slate\"', '\"splitter who\"', '\"hears a\"', '\"ringing after\"']"
+   },
+   {
+    "pos": [
+     3133,
+     71,
+     -117
+    ],
+    "text": "['\"rain\"', '\"\"', '\"\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Bell-Slate",
+   "Crevice",
+   "Reported by",
+   "Slate splitter"
+  ],
+  "anchor": [
+   3259,
+   62,
+   -29
+  ],
+  "entrance": [
+   3259,
+   62,
+   -18
+  ],
+  "lectern": [
+   3260,
+   63,
+   -19
+  ],
+  "clue": "The loud opening reflects a distant loose slab; a wet stripe points to the actual resonant fin.",
+  "rumor": "\u201cThree knocks mean a buried bell. Follow the loudest.\u201d",
+  "speaker": "Slate splitter who hears a ringing after rain",
+  "main": [
+   3130,
+   72,
+   -117
+  ],
+  "set": "Modified block data of 3130, 72, -117",
+  "removed": [
+   [
+    3132,
+    71,
+    -117
+   ],
+   [
+    3133,
+    71,
+    -117
+   ]
+  ],
+  "check": "3130, 72, -117 has the following block data: ['\"Bell-Slate\"', '\"Crevice\"', '\"Reported by\"', '\"Slate splitter\"']"
+ },
+ {
+  "id": "breaker_steps",
+  "title": "Breaker Steps",
+  "signs": [
+   {
+    "pos": [
+     -218,
+     64,
+     1363
+    ],
+    "text": "['\"\u201d\u201dRun when the\"', '\"waves stop,\"', '\"before the low\"', '\"gap closes.\u201d\u201d\"']"
+   },
+   {
+    "pos": [
+     -220,
+     64,
+     1363
+    ],
+    "text": "['\"- Fisher\"', '\"describing\"', '\"spray at flood\"', '\"stage\"']"
+   }
+  ],
+  "new": [
+   "Breaker Steps",
+   "",
+   "Reported by",
+   "Fisher"
+  ],
+  "anchor": [
+   -193,
+   64,
+   1331
+  ],
+  "entrance": [
+   -193,
+   64,
+   1343
+  ],
+  "lectern": [
+   -191,
+   65,
+   1342
+  ],
+  "clue": "An old splash line and an inland stair show a continuous safe way; no actual timing mandatory.",
+  "rumor": "\u201cRun when the waves stop, before the low gap closes.\u201d",
+  "speaker": "Fisher describing spray at flood stage",
+  "main": [
+   -220,
+   64,
+   1363
+  ],
+  "set": "Modified block data of -220, 64, 1363",
+  "removed": [
+   [
+    -218,
+    64,
+    1363
+   ]
+  ],
+  "check": "-220, 64, 1363 has the following block data: ['\"Breaker Steps\"', '\"\"', '\"Reported by\"', '\"Fisher\"']"
+ },
+ {
+  "id": "brine_furnace",
+  "title": "Brine Furnace",
+  "signs": [
+   {
+    "pos": [
+     -1922,
+     68,
+     -1019
+    ],
+    "text": "['\"shouldn\\'t go\"', '\"inside.\u201d\u201d\"', '\"- Old pan\"', '\"tender who\"']"
+   }
+  ],
+  "new": [
+   "Brine Furnace",
+   "",
+   "Reported by",
+   "Old pan tender"
+  ],
+  "anchor": [
+   -1949,
+   66,
+   -1021
+  ],
+  "entrance": [
+   -1927,
+   66,
+   -1010
+  ],
+  "lectern": [
+   -1929,
+   67,
+   -1009
+  ],
+  "clue": "Cold ash groove, raked smoke marks and capped empty pit show retired workings.",
+  "rumor": "\u201cThe tall furnace still burns under its cap. We shouldn't go inside.\u201d",
+  "speaker": "Old pan tender who calls the dried basin useless",
+  "main": [
+   -1922,
+   68,
+   -1019
+  ],
+  "set": "Modified block data of -1922, 68, -1019",
+  "removed": [],
+  "check": "-1922, 68, -1019 has the following block data: ['\"Brine Furnace\"', '\"\"', '\"Reported by\"', '\"Old pan tender\"']"
+ },
+ {
+  "id": "broken_cable_platform",
+  "signs": [],
+  "note": "no junction signs"
+ },
+ {
+  "id": "cairn_of_crosswinds",
+  "title": "Cairn of Crosswinds",
+  "signs": [
+   {
+    "pos": [
+     342,
+     69,
+     2058
+    ],
+    "text": "['\"\u201d\u201dThe round\"', '\"stone tells\"', '\"north. The\"', '\"flat one is\"']"
+   },
+   {
+    "pos": [
+     342,
+     69,
+     2056
+    ],
+    "text": "['\"just a seat.\u201d\u201d\"', '\"- Traveler who\"', '\"only climbed\"', '\"here in good\"']"
+   },
+   {
+    "pos": [
+     342,
+     69,
+     2059
+    ],
+    "text": "['\"weather\"', '\"\"', '\"\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Cairn of",
+   "Crosswinds",
+   "Reported by",
+   "Traveller"
+  ],
+  "anchor": [
+   343,
+   69,
+   2151
+  ],
+  "entrance": [
+   343,
+   69,
+   2162
+  ],
+  "lectern": [
+   345,
+   70,
+   2161
+  ],
+  "clue": "A double notch and distant paired silhouettes give bearing; the circular disc is a time marker.",
+  "rumor": "\u201cThe round stone tells north. The flat one is just a seat.\u201d",
+  "speaker": "Traveler who only climbed here in good weather",
+  "main": [
+   342,
+   69,
+   2058
+  ],
+  "set": "Modified block data of 342, 69, 2058",
+  "removed": [
+   [
+    342,
+    69,
+    2056
+   ],
+   [
+    342,
+    69,
+    2059
+   ]
+  ],
+  "check": "342, 69, 2058 has the following block data: ['\"Cairn of\"', '\"Crosswinds\"', '\"Reported by\"', '\"Traveller\"']"
+ },
+ {
+  "id": "caravan_parley_yard",
+  "title": "Caravan Parley Yard",
+  "signs": [
+   {
+    "pos": [
+     -3334,
+     70,
+     -612
+    ],
+    "text": "['\"\u201d\u201dThe west\"', '\"yard was\"', '\"closed because\"', '\"the east\"']"
+   },
+   {
+    "pos": [
+     -3336,
+     70,
+     -612
+    ],
+    "text": "['\"caravan\"', '\"cheated.\u201d\u201d\"', '\"- Cart marshal\"', '\"who keeps both\"']"
+   },
+   {
+    "pos": [
+     -3333,
+     70,
+     -612
+    ],
+    "text": "['\"families\\'\"', '\"versions\"', '\"\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Caravan Parley",
+   "Yard",
+   "Reported by",
+   "Cart marshal"
+  ],
+  "anchor": [
+   -3347,
+   68,
+   -609
+  ],
+  "entrance": [
+   -3335,
+   68,
+   -609
+  ],
+  "lectern": [
+   -3334,
+   69,
+   -607
+  ],
+  "clue": "Two chalk curves show their carts simply couldn't turn past each other at the same time.",
+  "rumor": "\u201cThe west yard was closed because the east caravan cheated.\u201d",
+  "speaker": "Cart marshal who keeps both families' versions",
+  "main": [
+   -3334,
+   70,
+   -612
+  ],
+  "set": "Modified block data of -3334, 70, -612",
+  "removed": [
+   [
+    -3336,
+    70,
+    -612
+   ],
+   [
+    -3333,
+    70,
+    -612
+   ]
+  ],
+  "check": "-3334, 70, -612 has the following block data: ['\"Caravan Parley\"', '\"Yard\"', '\"Reported by\"', '\"Cart marshal\"']"
+ },
+ {
+  "id": "echo_ash_kiln",
+  "title": "Echo Ash Kiln",
+  "signs": [
+   {
+    "pos": [
+     1175,
+     105,
+     1111
+    ],
+    "text": "['\"after dusk.\u201d\u201d\"', '\"- Mason who\"', '\"calls the ash\"', '\"vent a voice\"']"
+   }
+  ],
+  "new": [
+   "Echo Ash Kiln",
+   "",
+   "Reported by",
+   "Mason"
+  ],
+  "anchor": [
+   1075,
+   71,
+   1179
+  ],
+  "entrance": [
+   1097,
+   71,
+   1190
+  ],
+  "lectern": [
+   1095,
+   72,
+   1191
+  ],
+  "clue": "Grooved draw vent sends an ordinary echo through cooled kiln.",
+  "rumor": "\u201cSomeone answers through the former chimney after dusk.\u201d",
+  "speaker": "Mason who calls the ash vent a voice",
+  "main": [
+   1175,
+   105,
+   1111
+  ],
+  "set": "Modified block data of 1175, 105, 1111",
+  "removed": [],
+  "check": "1175, 105, 1111 has the following block data: ['\"Echo Ash Kiln\"', '\"\"', '\"Reported by\"', '\"Mason\"']"
+ },
+ {
+  "id": "empty_posting_house",
+  "title": "Empty Posting House",
+  "signs": [
+   {
+    "pos": [
+     -1997,
+     72,
+     -669
+    ],
+    "text": "['\"\u201d\u201dThe east\"', '\"road bag is\"', '\"upstairs\"', '\"behind the\"']"
+   },
+   {
+    "pos": [
+     -1999,
+     72,
+     -669
+    ],
+    "text": "['\"decorated\"', '\"door.\u201d\u201d\"', '\"- Letter\"', '\"runner without\"']"
+   },
+   {
+    "pos": [
+     -1996,
+     72,
+     -669
+    ],
+    "text": "['\"a spare room\"', '\"key\"', '\"\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Empty Posting",
+   "House",
+   "Reported by",
+   "Letter runner"
+  ],
+  "anchor": [
+   -2011,
+   70,
+   -695
+  ],
+  "entrance": [
+   -1999,
+   70,
+   -675
+  ],
+  "lectern": [
+   -2000,
+   71,
+   -677
+  ],
+  "clue": "Sorting arrows and stamped drawer tabs indicate the public dispatch copy is on the ground floor.",
+  "rumor": "\u201cThe east road bag is upstairs behind the decorated door.\u201d",
+  "speaker": "Letter runner without a spare room key",
+  "main": [
+   -1997,
+   72,
+   -669
+  ],
+  "set": "Modified block data of -1997, 72, -669",
+  "removed": [
+   [
+    -1999,
+    72,
+    -669
+   ],
+   [
+    -1996,
+    72,
+    -669
+   ]
+  ],
+  "check": "-1997, 72, -669 has the following block data: ['\"Empty Posting\"', '\"House\"', '\"Reported by\"', '\"Letter runner\"']"
+ },
+ {
+  "id": "hail_granary",
+  "title": "Hail Granary",
+  "signs": [
+   {
+    "pos": [
+     -2432,
+     94,
+     -3844
+    ],
+    "text": "['\"\u201d\u201dThe big roof\"', '\"is open and\"', '\"every stored\"', '\"grain went\"']"
+   },
+   {
+    "pos": [
+     -2432,
+     95,
+     -3846
+    ],
+    "text": "['\"bad.\u201d\u201d\"', '\"- Farmer\"', '\"blaming the\"', '\"bent intake\"']"
+   },
+   {
+    "pos": [
+     -2432,
+     94,
+     -3843
+    ],
+    "text": "['\"hatch\"', '\"\"', '\"\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Hail Granary",
+   "",
+   "Reported by",
+   "Farmer"
+  ],
+  "anchor": [
+   -2461,
+   79,
+   -3755
+  ],
+  "entrance": [
+   -2450,
+   79,
+   -3755
+  ],
+  "lectern": [
+   -2449,
+   80,
+   -3753
+  ],
+  "clue": "One sloped vent shows harmless drift; lower dry sacks and roof damage mark the unaffected bay.",
+  "rumor": "\u201cThe big roof is open and every stored grain went bad.\u201d",
+  "speaker": "Farmer blaming the bent intake hatch",
+  "main": [
+   -2432,
+   94,
+   -3844
+  ],
+  "set": "Modified block data of -2432, 94, -3844",
+  "removed": [
+   [
+    -2432,
+    95,
+    -3846
+   ],
+   [
+    -2432,
+    94,
+    -3843
+   ]
+  ],
+  "check": "-2432, 94, -3844 has the following block data: ['\"Hail Granary\"', '\"\"', '\"Reported by\"', '\"Farmer\"']"
+ },
+ {
+  "id": "lantern_coast_station",
+  "title": "Lantern Coast Station",
+  "signs": [
+   {
+    "pos": [
+     -419,
+     65,
+     1317
+    ],
+    "text": "['\"\u201d\u201dTake the\"', '\"light that\"', '\"blinks behind\"', '\"the bay.\u201d\u201d\"']"
+   },
+   {
+    "pos": [
+     -419,
+     65,
+     1315
+    ],
+    "text": "['\"- Shore walker\"', '\"who tracks the\"', '\"wrong light\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Lantern Coast",
+   "Station",
+   "Reported by",
+   "Shore walker"
+  ],
+  "anchor": [
+   -441,
+   63,
+   1285
+  ],
+  "entrance": [
+   -430,
+   63,
+   1307
+  ],
+  "lectern": [
+   -431,
+   64,
+   1305
+  ],
+  "clue": "Reflective stone makes that blink; two fixed inland posts align above the tide.",
+  "rumor": "\u201cTake the light that blinks behind the bay.\u201d",
+  "speaker": "Shore walker who tracks the wrong light",
+  "main": [
+   -419,
+   65,
+   1315
+  ],
+  "set": "Modified block data of -419, 65, 1315",
+  "removed": [
+   [
+    -419,
+    65,
+    1317
+   ]
+  ],
+  "check": ", -1077\n-419, 65, 1315 has the following block data: ['\"Lantern Coast\"', '\"Station\"', '\"Reported by\"', '\"Shore walker\"']"
+ },
+ {
+  "id": "mirror_catchment",
+  "title": "Mirror Catchment",
+  "signs": [
+   {
+    "pos": [
+     -3550,
+     73,
+     -301
+    ],
+    "text": "['\"\u201d\u201dGo where the\"', '\"hills are\"', '\"upside down.\"', '\"The crack will\"']"
+   },
+   {
+    "pos": [
+     -3552,
+     73,
+     -301
+    ],
+    "text": "['\"be beneath\"', '\"them.\u201d\u201d\"', '\"- Rain-gauge\"', '\"attendant who\"']"
+   },
+   {
+    "pos": [
+     -3549,
+     73,
+     -301
+    ],
+    "text": "['\"claims\"', '\"reflection\"', '\"shows which\"', '\"sky ditch is\"']"
+   },
+   {
+    "pos": [
+     -3553,
+     73,
+     -301
+    ],
+    "text": "['\"leaking\"', '\"\"', '\"\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Mirror",
+   "Catchment",
+   "Reported by",
+   "Gauge keeper"
+  ],
+  "anchor": [
+   -3563,
+   70,
+   -357
+  ],
+  "entrance": [
+   -3551,
+   70,
+   -335
+  ],
+  "lectern": [
+   -3552,
+   71,
+   -337
+  ],
+  "clue": "Pebble target shifts in a lens and aligns toward a cracked model, not near the living catchment.",
+  "rumor": "\u201cGo where the hills are upside down. The crack will be beneath them.\u201d",
+  "speaker": "Rain-gauge attendant who claims reflection shows which sky ditch is leaking",
+  "main": [
+   -3550,
+   73,
+   -301
+  ],
+  "set": "Modified block data of -3550, 73, -301",
+  "removed": [
+   [
+    -3552,
+    73,
+    -301
+   ],
+   [
+    -3549,
+    73,
+    -301
+   ],
+   [
+    -3553,
+    73,
+    -301
+   ]
+  ],
+  "check": "-3550, 73, -301 has the following block data: ['\"Mirror\"', '\"Catchment\"', '\"Reported by\"', '\"Gauge keeper\"']"
+ },
+ {
+  "id": "missing_bread_cellar",
+  "title": "Missing Bread Cellar",
+  "signs": [
+   {
+    "pos": [
+     -4446,
+     77,
+     3071
+    ],
+    "text": "['\"\u201d\u201dSomeone\"', '\"lives in the\"', '\"cellar and\"', '\"steals our\"']"
+   },
+   {
+    "pos": [
+     -4448,
+     77,
+     3071
+    ],
+    "text": "['\"loaves.\u201d\u201d\"', '\"- Baker\"', '\"hearing\"', '\"barrels\"']"
+   },
+   {
+    "pos": [
+     -4445,
+     77,
+     3071
+    ],
+    "text": "['\"rolling at\"', '\"night\"', '\"\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Missing Bread",
+   "Cellar",
+   "Reported by",
+   "Baker"
+  ],
+  "anchor": [
+   -4459,
+   68,
+   3037
+  ],
+  "entrance": [
+   -4448,
+   68,
+   3059
+  ],
+  "lectern": [
+   -4447,
+   69,
+   3058
+  ],
+  "clue": "Sloping ramp scuffs and failed stop block point to rolling stock, not an culprit.",
+  "rumor": "\u201cSomeone lives in the cellar and steals our loaves.\u201d",
+  "speaker": "Baker hearing barrels rolling at night",
+  "main": [
+   -4446,
+   77,
+   3071
+  ],
+  "set": "Modified block data of -4446, 77, 3071",
+  "removed": [
+   [
+    -4448,
+    77,
+    3071
+   ],
+   [
+    -4445,
+    77,
+    3071
+   ]
+  ],
+  "check": "-4446, 77, 3071 has the following block data: ['\"Missing Bread\"', '\"Cellar\"', '\"Reported by\"', '\"Baker\"']"
+ },
+ {
+  "id": "night_ferry_signal",
+  "title": "Night Ferry Signal",
+  "signs": [
+   {
+    "pos": [
+     -681,
+     70,
+     -465
+    ],
+    "text": "['\"\u201d\u201dLight two\"', '\"posts and the\"', '\"night ferry\"', '\"will arrive.\u201d\u201d\"']"
+   },
+   {
+    "pos": [
+     -683,
+     70,
+     -465
+    ],
+    "text": "['\"- Shore watch\"', '\"relief posting\"', '\"translated\"', '\"call marks\"']"
+   }
+  ],
+  "new": [
+   "Night Ferry",
+   "Signal",
+   "Reported by",
+   "Shore watch"
+  ],
+  "anchor": [
+   -665,
+   63,
+   -681
+  ],
+  "entrance": [
+   -654,
+   63,
+   -659
+  ],
+  "lectern": [
+   -655,
+   64,
+   -661
+  ],
+  "clue": "Signal board repeats an older watch pairing, but fixed lanterns now display old routes; no active ferry.",
+  "rumor": "\u201cLight two posts and the night ferry will arrive.\u201d",
+  "speaker": "Shore watch relief posting translated call marks",
+  "main": [
+   -683,
+   70,
+   -465
+  ],
+  "set": "Modified block data of -683, 70, -465",
+  "removed": [
+   [
+    -681,
+    70,
+    -465
+   ]
+  ],
+  "check": "-683, 70, -465 has the following block data: ['\"Night Ferry\"', '\"Signal\"', '\"Reported by\"', '\"Shore watch\"']"
+ },
+ {
+  "id": "oxbow_ferry_barn",
+  "title": "Oxbow Ferry Barn",
+  "signs": [
+   {
+    "pos": [
+     -4013,
+     73,
+     3240
+    ],
+    "text": "['\"\u201d\u201dThe last\"', '\"ferry went\"', '\"down with a\"', '\"rope spool. It\"']"
+   },
+   {
+    "pos": [
+     -4015,
+     73,
+     3240
+    ],
+    "text": "['\"was never\"', '\"replaced.\u201d\u201d\"', '\"- Former\"', '\"freighter who\"']"
+   },
+   {
+    "pos": [
+     -4012,
+     73,
+     3240
+    ],
+    "text": "['\"saw a boat\"', '\"sink last\"', '\"season\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Oxbow Ferry",
+   "Barn",
+   "Reported by",
+   "Old freighter"
+  ],
+  "anchor": [
+   -4023,
+   72,
+   3249
+  ],
+  "entrance": [
+   -4012,
+   72,
+   3249
+  ],
+  "lectern": [
+   -4006,
+   73,
+   3253
+  ],
+  "clue": "A spool is on a sloping dry skid, not in the oxbow; paired rail wear indicates its actual route.",
+  "rumor": "\u201cThe last ferry went down with a rope spool. It was never replaced.\u201d",
+  "speaker": "Former freighter who saw a boat sink last season",
+  "main": [
+   -4013,
+   73,
+   3240
+  ],
+  "set": "Modified block data of -4013, 73, 3240",
+  "removed": [
+   [
+    -4015,
+    73,
+    3240
+   ],
+   [
+    -4012,
+    73,
+    3240
+   ]
+  ],
+  "check": "-4013, 73, 3240 has the following block data: ['\"Oxbow Ferry\"', '\"Barn\"', '\"Reported by\"', '\"Old freighter\"']"
+ },
+ {
+  "id": "pressed_leaf_shelter",
+  "title": "Pressed Leaf Shelter",
+  "signs": [
+   {
+    "pos": [
+     -667,
+     65,
+     1484
+    ],
+    "text": "['\"\u201d\u201dThe shelf\"', '\"marked with\"', '\"purple thread\"', '\"has the plant\"']"
+   },
+   {
+    "pos": [
+     -669,
+     65,
+     1484
+    ],
+    "text": "['\"we need.\u201d\u201d\"', '\"- Apothecary\"', '\"sorting two\"', '\"similar-\"']"
+   },
+   {
+    "pos": [
+     -666,
+     65,
+     1484
+    ],
+    "text": "['\"looking plants\"', '\"\"', '\"\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Pressed Leaf",
+   "Shelter",
+   "Reported by",
+   "Apothecary"
+  ],
+  "anchor": [
+   -669,
+   63,
+   1493
+  ],
+  "entrance": [
+   -658,
+   63,
+   1493
+  ],
+  "lectern": [
+   -657,
+   64,
+   1495
+  ],
+  "clue": "Leaf edge and vein chart distinguish pressed examples despite a reused ribbon.",
+  "rumor": "\u201cThe shelf marked with purple thread has the plant we need.\u201d",
+  "speaker": "Apothecary sorting two similar-looking plants",
+  "main": [
+   -667,
+   65,
+   1484
+  ],
+  "set": "Modified block data of -667, 65, 1484",
+  "removed": [
+   [
+    -669,
+    65,
+    1484
+   ],
+   [
+    -666,
+    65,
+    1484
+   ]
+  ],
+  "check": "-667, 65, 1484 has the following block data: ['\"Pressed Leaf\"', '\"Shelter\"', '\"Reported by\"', '\"Apothecary\"']"
+ },
+ {
+  "id": "quartz_adit",
+  "title": "The Blind Quartz Adit",
+  "signs": [
+   {
+    "pos": [
+     3337,
+     66,
+     69
+    ],
+    "text": "['\"fork at the\"', '\"white tooth.\u201d\u201d\"', '\"- Retired\"', '\"mark-maker who\"']"
+   }
+  ],
+  "new": [
+   "The Blind",
+   "Quartz Adit",
+   "Reported by",
+   "Mark-maker"
+  ],
+  "anchor": [
+   3659,
+   64,
+   241
+  ],
+  "entrance": [
+   3679,
+   64,
+   252
+  ],
+  "lectern": [
+   3678,
+   65,
+   251
+  ],
+  "clue": "A survey scratch and painted datum mark identify a plain seam; the glitter fork dead-ends safely.",
+  "rumor": "\u201cThe glitter goes all the way through. Follow its fork at the white tooth.\u201d",
+  "speaker": "Retired mark-maker who distrusts old chalk",
+  "main": [
+   3337,
+   66,
+   69
+  ],
+  "set": "Modified block data of 3337, 66, 69",
+  "removed": [],
+  "check": "3337, 66, 69 has the following block data: ['\"The Blind\"', '\"Quartz Adit\"', '\"Reported by\"', '\"Mark-maker\"']"
+ },
+ {
+  "id": "reedpipe_house",
+  "title": "Reedpipe House",
+  "signs": [
+   {
+    "pos": [
+     -3168,
+     77,
+     9
+    ],
+    "text": "['\"\u201d\u201dIt\\'s a ghost\"', '\"warning that\"', '\"the wet deck\"', '\"is unsafe.\u201d\u201d\"']"
+   },
+   {
+    "pos": [
+     -3168,
+     76,
+     7
+    ],
+    "text": "['\"- Reed-cutter\"', '\"reporting a\"', '\"whistle near\"', '\"abandoned\"']"
+   },
+   {
+    "pos": [
+     -3168,
+     77,
+     10
+    ],
+    "text": "['\"steps\"', '\"\"', '\"\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Reedpipe House",
+   "",
+   "Reported by",
+   "Reed-cutter"
+  ],
+  "anchor": [
+   -3235,
+   76,
+   -3
+  ],
+  "entrance": [
+   -3213,
+   76,
+   7
+  ],
+  "lectern": [
+   -3216,
+   77,
+   8
+  ],
+  "clue": "A bamboo slot and cattail height show wind pressure; the lower deck carries a genuine high-water mark.",
+  "rumor": "\u201cIt's a ghost warning that the wet deck is unsafe.\u201d",
+  "speaker": "Reed-cutter reporting a whistle near abandoned steps",
+  "main": [
+   -3168,
+   76,
+   7
+  ],
+  "set": "Modified block data of -3168, 76, 7",
+  "removed": [
+   [
+    -3168,
+    77,
+    9
+   ],
+   [
+    -3168,
+    77,
+    10
+   ]
+  ],
+  "check": "-3168, 76, 7 has the following block data: ['\"Reedpipe House\"', '\"\"', '\"Reported by\"', '\"Reed-cutter\"']"
+ },
+ {
+  "id": "rooffall_quarry",
+  "title": "Overhang Quarry",
+  "signs": [
+   {
+    "pos": [
+     424,
+     71,
+     2821
+    ],
+    "text": "['\"\u201d\u201dGo under the\"', '\"big lip for\"', '\"the good\"', '\"blocks. That\\'s\"']"
+   },
+   {
+    "pos": [
+     422,
+     71,
+     2821
+    ],
+    "text": "['\"where the\"', '\"crane used to\"', '\"sit.\u201d\u201d\"', '\"- Cart hauler\"']"
+   },
+   {
+    "pos": [
+     425,
+     71,
+     2821
+    ],
+    "text": "['\"describing a\"', '\"closed old\"', '\"stone bench\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Overhang Quarry",
+   "",
+   "Reported by",
+   "Cart hauler"
+  ],
+  "anchor": [
+   351,
+   64,
+   2741
+  ],
+  "entrance": [
+   375,
+   64,
+   2753
+  ],
+  "lectern": [
+   373,
+   65,
+   2754
+  ],
+  "clue": "Crane socket is on the upper terrace; worn cart grooves stop before the overhang.",
+  "rumor": "\u201cGo under the big lip for the good blocks. That's where the crane used to sit.\u201d",
+  "speaker": "Cart hauler describing a closed old stone bench",
+  "main": [
+   424,
+   71,
+   2821
+  ],
+  "set": "Modified block data of 424, 71, 2821",
+  "removed": [
+   [
+    422,
+    71,
+    2821
+   ],
+   [
+    425,
+    71,
+    2821
+   ]
+  ],
+  "check": "424, 71, 2821 has the following block data: ['\"Overhang Quarry\"', '\"\"', '\"Reported by\"', '\"Cart hauler\"']"
+ },
+ {
+  "id": "root_culvert",
+  "title": "Root Culvert",
+  "signs": [
+   {
+    "pos": [
+     -1281,
+     76,
+     1799
+    ],
+    "text": "['\"\u201d\u201dThe drain\"', '\"points\"', '\"straight to\"', '\"the road;\"']"
+   },
+   {
+    "pos": [
+     -1281,
+     76,
+     1797
+    ],
+    "text": "['\"crawl through\"', '\"if you\\'re\"', '\"late.\u201d\u201d\"', '\"- Forester\"']"
+   },
+   {
+    "pos": [
+     -1281,
+     76,
+     1800
+    ],
+    "text": "['\"guarding a\"', '\"washout\"', '\"\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Root Culvert",
+   "",
+   "Reported by",
+   "Forester"
+  ],
+  "anchor": [
+   -1305,
+   74,
+   1811
+  ],
+  "entrance": [
+   -1294,
+   74,
+   1811
+  ],
+  "lectern": [
+   -1293,
+   75,
+   1813
+  ],
+  "clue": "Flow grooves and trapped leaves point away from road; a raised root-side service ledge is public.",
+  "rumor": "\u201cThe drain points straight to the road; crawl through if you're late.\u201d",
+  "speaker": "Forester guarding a washout",
+  "main": [
+   -1281,
+   76,
+   1799
+  ],
+  "set": "Modified block data of -1281, 76, 1799",
+  "removed": [
+   [
+    -1281,
+    76,
+    1797
+   ],
+   [
+    -1281,
+    76,
+    1800
+   ]
+  ],
+  "check": "-1281, 76, 1799 has the following block data: ['\"Root Culvert\"', '\"\"', '\"Reported by\"', '\"Forester\"']"
+ },
+ {
+  "id": "sailmakers_loft",
+  "title": "Sailmaker\u2019s Loft",
+  "signs": [
+   {
+    "pos": [
+     -844,
+     71,
+     -469
+    ],
+    "text": "['\"\u201d\u201dCanvas with\"', '\"red thread is\"', '\"the strongest,\"', '\"so use the\"']"
+   },
+   {
+    "pos": [
+     -846,
+     72,
+     -469
+    ],
+    "text": "['\"loft hatch.\u201d\u201d\"', '\"- Ground\"', '\"runner\"', '\"following a\"']"
+   },
+   {
+    "pos": [
+     -843,
+     71,
+     -469
+    ],
+    "text": "['\"cloth sample\"', '\"\"', '\"\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Sailmaker\u2019s",
+   "Loft",
+   "Reported by",
+   "Ground runner"
+  ],
+  "anchor": [
+   -873,
+   66,
+   -677
+  ],
+  "entrance": [
+   -860,
+   66,
+   -655
+  ],
+  "lectern": [
+   -861,
+   67,
+   -658
+  ],
+  "clue": "Seam lap and thread direction show windward side; ladder hatch is not needed for the rail.",
+  "rumor": "\u201cCanvas with red thread is the strongest, so use the loft hatch.\u201d",
+  "speaker": "Ground runner following a cloth sample",
+  "main": [
+   -844,
+   71,
+   -469
+  ],
+  "set": "Modified block data of -844, 71, -469",
+  "removed": [
+   [
+    -846,
+    72,
+    -469
+   ],
+   [
+    -843,
+    71,
+    -469
+   ]
+  ],
+  "check": "-844, 71, -469 has the following block data: ['\"Sailmaker\u2019s\"', '\"Loft\"', '\"Reported by\"', '\"Ground runner\"']"
+ },
+ {
+  "id": "sandglass_foundry",
+  "title": "Sandglass Foundry",
+  "signs": [
+   {
+    "pos": [
+     -3541,
+     70,
+     -596
+    ],
+    "text": "['\"\u201d\u201dThere\\'s\"', '\"treasure in\"', '\"the cooling\"', '\"chute; the\"']"
+   },
+   {
+    "pos": [
+     -3541,
+     71,
+     -598
+    ],
+    "text": "['\"bright grit\"', '\"means gold.\u201d\u201d\"', '\"- Glazier\"', '\"convinced all\"']"
+   },
+   {
+    "pos": [
+     -3541,
+     70,
+     -595
+    ],
+    "text": "['\"red grains\"', '\"melt gold\"', '\"\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Sandglass",
+   "Foundry",
+   "Reported by",
+   "Glazier"
+  ],
+  "anchor": [
+   -3549,
+   70,
+   -561
+  ],
+  "entrance": [
+   -3538,
+   70,
+   -561
+  ],
+  "lectern": [
+   -3533,
+   71,
+   -558
+  ],
+  "clue": "Matching broken glass and sieve marks show dyed sand and glass; chute is a display behind grate.",
+  "rumor": "\u201cThere's treasure in the cooling chute; the bright grit means gold.\u201d",
+  "speaker": "Glazier convinced all red grains melt gold",
+  "main": [
+   -3541,
+   70,
+   -596
+  ],
+  "set": "Modified block data of -3541, 70, -596",
+  "removed": [
+   [
+    -3541,
+    71,
+    -598
+   ],
+   [
+    -3541,
+    70,
+    -595
+   ]
+  ],
+  "check": "-3541, 70, -596 has the following block data: ['\"Sandglass\"', '\"Foundry\"', '\"Reported by\"', '\"Glazier\"']"
+ },
+ {
+  "id": "seam_market_court",
+  "title": "Seam Market Court",
+  "signs": [
+   {
+    "pos": [
+     3124,
+     71,
+     -913
+    ],
+    "text": "['\"\u201d\u201dThey measure\"', '\"cloth by how\"', '\"many colored\"', '\"bolts you can\"']"
+   },
+   {
+    "pos": [
+     3124,
+     71,
+     -915
+    ],
+    "text": "['\"carry.\u201d\u201d\"', '\"- Patcher\"', '\"displaying a\"', '\"skewed sign\"']"
+   }
+  ],
+  "new": [
+   "Seam Market",
+   "Court",
+   "Reported by",
+   "Patcher"
+  ],
+  "anchor": [
+   3129,
+   69,
+   -925
+  ],
+  "entrance": [
+   3129,
+   69,
+   -913
+  ],
+  "lectern": [
+   3132,
+   70,
+   -915
+  ],
+  "clue": "Seam tally and marked ruler show lengths, not color or count.",
+  "rumor": "\u201cThey measure cloth by how many colored bolts you can carry.\u201d",
+  "speaker": "Patcher displaying a skewed sign",
+  "main": [
+   3124,
+   71,
+   -913
+  ],
+  "set": "Modified block data of 3124, 71, -913",
+  "removed": [
+   [
+    3124,
+    71,
+    -915
+   ]
+  ],
+  "check": "3124, 71, -913 has the following block data: ['\"Seam Market\"', '\"Court\"', '\"Reported by\"', '\"Patcher\"']"
+ },
+ {
+  "id": "shutters_watch",
+  "title": "Shutters Watch",
+  "signs": [
+   {
+    "pos": [
+     602,
+     65,
+     2385
+    ],
+    "text": "['\"\u201d\u201dClose the\"', '\"top shutter to\"', '\"wake the\"', '\"lookout\"']"
+   },
+   {
+    "pos": [
+     602,
+     65,
+     2383
+    ],
+    "text": "['\"beacon.\u201d\u201d\"', '\"- Hill tender\"', '\"who watches\"', '\"old shutters\"']"
+   },
+   {
+    "pos": [
+     602,
+     64,
+     2386
+    ],
+    "text": "['\"for wind\"', '\"\"', '\"\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Shutters Watch",
+   "",
+   "Reported by",
+   "Hill tender"
+  ],
+  "anchor": [
+   483,
+   64,
+   2395
+  ],
+  "entrance": [
+   483,
+   64,
+   2406
+  ],
+  "lectern": [
+   486,
+   65,
+   2412
+  ],
+  "clue": "Wind scores on a dry hinge show shutter angle only; beacon is a fixed viewing feature.",
+  "rumor": "\u201cClose the top shutter to wake the lookout beacon.\u201d",
+  "speaker": "Hill tender who watches old shutters for wind",
+  "main": [
+   602,
+   65,
+   2385
+  ],
+  "set": "Modified block data of 602, 65, 2385",
+  "removed": [
+   [
+    602,
+    65,
+    2383
+   ],
+   [
+    602,
+    64,
+    2386
+   ]
+  ],
+  "check": "602, 65, 2385 has the following block data: ['\"Shutters Watch\"', '\"\"', '\"Reported by\"', '\"Hill tender\"']"
+ },
+ {
+  "id": "silt_gate_chamber",
+  "title": "Silt Gate Chamber",
+  "signs": [
+   {
+    "pos": [
+     -3166,
+     74,
+     -633
+    ],
+    "text": "['\"\u201d\u201dSomeone\"', '\"bricked up the\"', '\"upstream gate.\"', '\"There\\'s a\"']"
+   },
+   {
+    "pos": [
+     -3168,
+     74,
+     -633
+    ],
+    "text": "['\"switch to\"', '\"drain it\"', '\"all.\u201d\u201d\"', '\"- Canal worker\"']"
+   },
+   {
+    "pos": [
+     -3165,
+     75,
+     -633
+    ],
+    "text": "['\"who only works\"', '\"above\"', '\"floodline\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Silt Gate",
+   "Chamber",
+   "Reported by",
+   "Canal worker"
+  ],
+  "anchor": [
+   -3185,
+   76,
+   -707
+  ],
+  "entrance": [
+   -3173,
+   76,
+   -685
+  ],
+  "lectern": [
+   -3174,
+   77,
+   -687
+  ],
+  "clue": "A clean overflow line shows normal silting; the switching bench is a diagram, not a real dam control.",
+  "rumor": "\u201cSomeone bricked up the upstream gate. There's a switch to drain it all.\u201d",
+  "speaker": "Canal worker who only works above floodline",
+  "main": [
+   -3166,
+   74,
+   -633
+  ],
+  "set": "Modified block data of -3166, 74, -633",
+  "removed": [
+   [
+    -3168,
+    74,
+    -633
+   ],
+   [
+    -3165,
+    75,
+    -633
+   ]
+  ],
+  "check": "-3166, 74, -633 has the following block data: ['\"Silt Gate\"', '\"Chamber\"', '\"Reported by\"', '\"Canal worker\"']"
+ },
+ {
+  "id": "six_waymark_walk",
+  "title": "Six Waymarks",
+  "signs": [
+   {
+    "pos": [
+     -769,
+     72,
+     824
+    ],
+    "text": "['\"\u201d\u201dSix stones\"', '\"mark a\"', '\"straight road.\"', '\"The painted\"']"
+   },
+   {
+    "pos": [
+     -771,
+     72,
+     824
+    ],
+    "text": "['\"one points to\"', '\"shelter.\u201d\u201d\"', '\"- Herbalist\"', '\"who always\"']"
+   },
+   {
+    "pos": [
+     -768,
+     72,
+     824
+    ],
+    "text": "['\"walks home\"', '\"before dusk\"', '\"\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Six Waymarks",
+   "",
+   "Reported by",
+   "Herbalist"
+  ],
+  "anchor": [
+   -757,
+   70,
+   823
+  ],
+  "entrance": [
+   -757,
+   70,
+   834
+  ],
+  "lectern": [
+   -755,
+   71,
+   833
+  ],
+  "clue": "The paint faces east on both sides; cut notches agree with downhill drainage.",
+  "rumor": "\u201cSix stones mark a straight road. The painted one points to shelter.\u201d",
+  "speaker": "Herbalist who always walks home before dusk",
+  "main": [
+   -769,
+   72,
+   824
+  ],
+  "set": "Modified block data of -769, 72, 824",
+  "removed": [
+   [
+    -771,
+    72,
+    824
+   ],
+   [
+    -768,
+    72,
+    824
+   ]
+  ],
+  "check": "-769, 72, 824 has the following block data: ['\"Six Waymarks\"', '\"\"', '\"Reported by\"', '\"Herbalist\"']"
+ },
+ {
+  "id": "split_oak_nursery",
+  "title": "Split-Oak Nursery",
+  "signs": [
+   {
+    "pos": [
+     -716,
+     70,
+     -460
+    ],
+    "text": "['\"\u201d\u201dKnock on the\"', '\"split oak for\"', '\"hidden seed;\"', '\"they buried it\"']"
+   },
+   {
+    "pos": [
+     -718,
+     70,
+     -460
+    ],
+    "text": "['\"under the\"', '\"roots.\u201d\u201d\"', '\"- Woodcutter\"', '\"who remembers\"']"
+   },
+   {
+    "pos": [
+     -715,
+     70,
+     -460
+    ],
+    "text": "['\"a sapling\"', '\"cache\"', '\"\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Split-Oak",
+   "Nursery",
+   "Reported by",
+   "Woodcutter"
+  ],
+  "anchor": [
+   -727,
+   66,
+   -445
+  ],
+  "entrance": [
+   -716,
+   66,
+   -445
+  ],
+  "lectern": [
+   -710,
+   67,
+   -441
+  ],
+  "clue": "Watering marks lead to a side rack; roots are living and should not be dug.",
+  "rumor": "\u201cKnock on the split oak for hidden seed; they buried it under the roots.\u201d",
+  "speaker": "Woodcutter who remembers a sapling cache",
+  "main": [
+   -716,
+   70,
+   -460
+  ],
+  "set": "Modified block data of -716, 70, -460",
+  "removed": [
+   [
+    -718,
+    70,
+    -460
+   ],
+   [
+    -715,
+    70,
+    -460
+   ]
+  ],
+  "check": "-716, 70, -460 has the following block data: ['\"Split-Oak\"', '\"Nursery\"', '\"Reported by\"', '\"Woodcutter\"']"
+ },
+ {
+  "id": "three_weights_yard",
+  "title": "Three Weights Yard",
+  "signs": [
+   {
+    "pos": [
+     3004,
+     71,
+     -3
+    ],
+    "text": "['\"\u201d\u201dThe heavy\"', '\"one is always\"', '\"marked on the\"', '\"left, even if\"']"
+   },
+   {
+    "pos": [
+     3004,
+     72,
+     -5
+    ],
+    "text": "['\"it looks\"', '\"small.\u201d\u201d\"', '\"- Farmhand who\"', '\"says a\"']"
+   },
+   {
+    "pos": [
+     3004,
+     71,
+     -2
+    ],
+    "text": "['\"counterweight\"', '\"is cursed\"', '\"\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Three Weights",
+   "Yard",
+   "Reported by",
+   "Farmhand"
+  ],
+  "anchor": [
+   2987,
+   70,
+   -33
+  ],
+  "entrance": [
+   2998,
+   70,
+   -11
+  ],
+  "lectern": [
+   3005,
+   71,
+   -15
+  ],
+  "clue": "The notch pattern matches three proportioned stone samples; old labels are deliberately out of order.",
+  "rumor": "\u201cThe heavy one is always marked on the left, even if it looks small.\u201d",
+  "speaker": "Farmhand who says a counterweight is cursed",
+  "main": [
+   3004,
+   71,
+   -3
+  ],
+  "set": "Modified block data of 3004, 71, -3",
+  "removed": [
+   [
+    3004,
+    72,
+    -5
+   ],
+   [
+    3004,
+    71,
+    -2
+   ]
+  ],
+  "check": "3004, 71, -3 has the following block data: ['\"Three Weights\"', '\"Yard\"', '\"Reported by\"', '\"Farmhand\"']"
+ },
+ {
+  "id": "tide_mark_cellar",
+  "title": "Tide-Mark Cellar",
+  "signs": [
+   {
+    "pos": [
+     -132,
+     68,
+     1495
+    ],
+    "text": "['\"\u201d\u201dGoods below\"', '\"the black line\"', '\"stay dry.\u201d\u201d\"', '\"- Salt carrier\"']"
+   },
+   {
+    "pos": [
+     -132,
+     69,
+     1493
+    ],
+    "text": "['\"confusing high\"', '\"and low marks\"', '\"\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Tide-Mark",
+   "Cellar",
+   "Reported by",
+   "Salt carrier"
+  ],
+  "anchor": [
+   -103,
+   63,
+   1477
+  ],
+  "entrance": [
+   -103,
+   63,
+   1488
+  ],
+  "lectern": [
+   -102,
+   64,
+   1487
+  ],
+  "clue": "Shell residue sits above the dark line in the unused lower bay; current stores are above both lines.",
+  "rumor": "\u201cGoods below the black line stay dry.\u201d",
+  "speaker": "Salt carrier confusing high and low marks",
+  "main": [
+   -132,
+   68,
+   1495
+  ],
+  "set": "Modified block data of -132, 68, 1495",
+  "removed": [
+   [
+    -132,
+    69,
+    1493
+   ]
+  ],
+  "check": "-132, 68, 1495 has the following block data: ['\"Tide-Mark\"', '\"Cellar\"', '\"Reported by\"', '\"Salt carrier\"']"
+ },
+ {
+  "id": "trembling_bridge_house",
+  "title": "Trembling Bridge House",
+  "signs": [
+   {
+    "pos": [
+     -1070,
+     73,
+     1484
+    ],
+    "text": "['\"\u201d\u201dHalf the\"', '\"bridge shakes.\"', '\"Don\\'t cross\"', '\"any suspended\"']"
+   },
+   {
+    "pos": [
+     -1072,
+     73,
+     1484
+    ],
+    "text": "['\"route.\u201d\u201d\"', '\"- Bridge-\"', '\"minder who\"', '\"won\\'t use the\"']"
+   },
+   {
+    "pos": [
+     -1069,
+     73,
+     1484
+    ],
+    "text": "['\"river walk\"', '\"\"', '\"\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Trembling",
+   "Bridge House",
+   "Reported by",
+   "Bridge-minder"
+  ],
+  "anchor": [
+   -1085,
+   68,
+   1577
+  ],
+  "entrance": [
+   -1073,
+   68,
+   1577
+  ],
+  "lectern": [
+   -1072,
+   69,
+   1579
+  ],
+  "clue": "Movement is the short inspection-house plank; pinned dry substitute walk never spans water.",
+  "rumor": "\u201cHalf the bridge shakes. Don't cross any suspended route.\u201d",
+  "speaker": "Bridge-minder who won't use the river walk",
+  "main": [
+   -1070,
+   73,
+   1484
+  ],
+  "set": "Modified block data of -1070, 73, 1484",
+  "removed": [
+   [
+    -1072,
+    73,
+    1484
+   ],
+   [
+    -1069,
+    73,
+    1484
+   ]
+  ],
+  "check": "-1070, 73, 1484 has the following block data: ['\"Trembling\"', '\"Bridge House\"', '\"Reported by\"', '\"Bridge-minder\"']"
+ },
+ {
+  "id": "under_ice_cache",
+  "title": "Under-Ice Cache",
+  "signs": [
+   {
+    "pos": [
+     -1937,
+     68,
+     -3487
+    ],
+    "text": "['\"\u201d\u201dThere\\'s a\"', '\"chest directly\"', '\"under the ice.\"', '\"The trail will\"']"
+   },
+   {
+    "pos": [
+     -1939,
+     68,
+     -3487
+    ],
+    "text": "['\"take your\"', '\"weight.\u201d\u201d\"', '\"- Cold-route\"', '\"courier with\"']"
+   },
+   {
+    "pos": [
+     -1936,
+     68,
+     -3487
+    ],
+    "text": "['\"secondhand\"', '\"stories\"', '\"\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Under-Ice Cache",
+   "",
+   "Reported by",
+   "Cold courier"
+  ],
+  "anchor": [
+   -2003,
+   63,
+   -3309
+  ],
+  "entrance": [
+   -1983,
+   63,
+   -3298
+  ],
+  "lectern": [
+   -1985,
+   64,
+   -3297
+  ],
+  "clue": "Visible checks and dark thaw line rule out ice walking; the dry side cache mirrors the diagram.",
+  "rumor": "\u201cThere's a chest directly under the ice. The trail will take your weight.\u201d",
+  "speaker": "Cold-route courier with secondhand stories",
+  "main": [
+   -1937,
+   68,
+   -3487
+  ],
+  "set": "Modified block data of -1937, 68, -3487",
+  "removed": [
+   [
+    -1939,
+    68,
+    -3487
+   ],
+   [
+    -1936,
+    68,
+    -3487
+   ]
+  ],
+  "check": ""
+ },
+ {
+  "id": "warm_stone_bath",
+  "title": "Warm Stone Bath",
+  "signs": [
+   {
+    "pos": [
+     720,
+     81,
+     760
+    ],
+    "text": "['\"\u201d\u201dThe warm\"', '\"steps only\"', '\"accept\"', '\"travelers\"']"
+   },
+   {
+    "pos": [
+     720,
+     81,
+     761
+    ],
+    "text": "['\"heard upper\"', '\"stair stones\"', '\"warm at midday\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "Warm Stone Bath",
+   "",
+   "Reported by",
+   "Travel healer"
+  ],
+  "anchor": [
+   637,
+   70,
+   893
+  ],
+  "entrance": [
+   648,
+   70,
+   893
+  ],
+  "lectern": [
+   649,
+   71,
+   895
+  ],
+  "clue": "Sunlight stripe aligns on dark rock; the reserved route is based on depth and sunlight, not payment.",
+  "rumor": "\u201cThe warm steps only accept travelers carrying silver.\u201d",
+  "speaker": "Travel healer who heard upper stair stones warm at midday",
+  "main": [
+   720,
+   81,
+   760
+  ],
+  "set": "",
+  "removed": [
+   [
+    720,
+    81,
+    761
+   ]
+  ],
+  "check": "720, 81, 760 has the following block data: ['\"Warm Stone Bath\"', '\"\"', '\"Reported by\"', '\"Travel healer\"']"
+ },
+ {
+  "id": "white_chalk_toll",
+  "title": "White Chalk Toll",
+  "signs": [
+   {
+    "pos": [
+     755,
+     80,
+     763
+    ],
+    "text": "['\"\u201d\u201dThere\\'s a\"', '\"fee shown at\"', '\"the old stone\"', '\"seat. Pay\"']"
+   },
+   {
+    "pos": [
+     753,
+     80,
+     763
+    ],
+    "text": "['\"before the\"', '\"gate.\u201d\u201d\"', '\"- Cart guide\"', '\"who distrusts\"']"
+   },
+   {
+    "pos": [
+     756,
+     80,
+     763
+    ],
+    "text": "['\"a long number\"', '\"\"', '\"\"', '\"\"']"
+   }
+  ],
+  "new": [
+   "White Chalk",
+   "Toll",
+   "Reported by",
+   "Cart guide"
+  ],
+  "anchor": [
+   747,
+   78,
+   741
+  ],
+  "entrance": [
+   757,
+   78,
+   761
+  ],
+  "lectern": [
+   756,
+   79,
+   759
+  ],
+  "clue": "The tally is axle width, not money; door stones are an entry demo, not controls.",
+  "rumor": "\u201cThere's a fee shown at the old stone seat. Pay before the gate.\u201d",
+  "speaker": "Cart guide who distrusts a long number",
+  "main": [
+   755,
+   80,
+   763
+  ],
+  "set": "Modified block data of 755, 80, 763",
+  "removed": [
+   [
+    753,
+    80,
+    763
+   ],
+   [
+    756,
+    80,
+    763
+   ]
+  ],
+  "check": "755, 80, 763 has the following block data: ['\"White Chalk\"', '\"Toll\"', '\"Reported by\"', '\"Cart guide\"']"
+ }
+]
