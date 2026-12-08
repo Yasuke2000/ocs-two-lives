@@ -1654,7 +1654,7 @@ hash = "59c7ed0f184ed070c93b31a64bf18a1a0d7f634f74854f1576c044bd6cec9cf0"
 
 [[files]]
 file = "config/ttl/canon_regions.json"
-hash = "3808cc2ff8f63f1f3a77c9a3dd3aa83733a9fa398b86552aedbab6ddbaecfb87"
+hash = "2058192a54003cd37e55fd6ce6dea492c5fba35da98ca6f9c320bb2803d2513a"
 
 [[files]]
 file = "config/ttl/world/biome.png"
@@ -3370,7 +3370,7 @@ hash = "aba724b81546b1b73b253460418b272ac2ee350f2ba0761423c847bd4900585a"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/anchors.js"
-hash = "d44915cdb7e9c75b9f68046dc618028c8bdc8835b8cc93858243d4f4d84b2661"
+hash = "ecb426e42bed0158f801fb28d036c9c5e804d733ac2996870740694cf28cc0f2"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/builds.js"
@@ -3382,7 +3382,7 @@ hash = "a5784336ddf8d0889ec4a90fef55943a3bc85c3e1f57a384d422748175540255"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/data.js"
-hash = "45ee6ac139e253c5dd893c2e2d312d52ec241d438056384b382b32e8ae78dd25"
+hash = "bfd252a37507a6788bce0859c34eac92a378e675916bf5d5bce21a2f46b4a256"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/dwargon_footprint.js"

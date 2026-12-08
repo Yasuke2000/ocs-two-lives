@@ -1,0 +1,10 @@
+execute in minecraft:overworld run setblock 3316 22 -408 minecraft:stone
+execute in minecraft:overworld run setblock 3323 55 -453 minecraft:grass_block
+execute in minecraft:overworld run setblock 3324 55 -454 minecraft:grass_block
+execute in minecraft:overworld run setblock 3330 55 -468 minecraft:grass_block
+execute in minecraft:overworld run setblock 3330 46 -471 minecraft:stone
+execute in minecraft:overworld run setblock 3331 46 -471 minecraft:dirt
+execute in minecraft:overworld run setblock 3331 47 -471 minecraft:stone
+execute in minecraft:overworld run setblock 3331 45 -472 minecraft:dirt
+execute in minecraft:overworld run setblock 3331 46 -472 minecraft:stone
+execute in minecraft:overworld run setblock 3342 55 -482 minecraft:grass_block

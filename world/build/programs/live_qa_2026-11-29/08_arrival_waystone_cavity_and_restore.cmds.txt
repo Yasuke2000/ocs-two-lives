@@ -1,0 +1,178 @@
+execute in minecraft:overworld run fill -11 69 -1000 -11 69 -1000 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -11 69 -1000 -11 69 -1000 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -11 70 -1000 minecraft:grass_block keep
+execute in minecraft:overworld run setblock -11 70 -999 minecraft:grass_block keep
+execute in minecraft:overworld run setblock -11 70 -998 minecraft:grass_block keep
+execute in minecraft:overworld run setblock -11 70 -997 minecraft:grass_block keep
+execute in minecraft:overworld run fill -11 67 -996 -11 69 -996 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -11 67 -996 -11 69 -996 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -11 70 -996 minecraft:grass_block keep
+execute in minecraft:overworld run setblock -11 70 -995 minecraft:grass_block keep
+execute in minecraft:overworld run setblock -11 70 -994 minecraft:grass_block keep
+execute in minecraft:overworld run fill -11 69 -993 -11 69 -993 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -11 69 -993 -11 69 -993 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -11 70 -993 minecraft:grass_block keep
+execute in minecraft:overworld run setblock -10 70 -1000 minecraft:grass_block keep
+execute in minecraft:overworld run fill -10 66 -999 -10 66 -999 minecraft:stone replace minecraft:air
+execute in minecraft:overworld run fill -10 67 -999 -10 69 -999 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -10 66 -999 -10 69 -999 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -10 70 -999 minecraft:grass_block keep
+execute in minecraft:overworld run fill -10 66 -998 -10 66 -998 minecraft:stone replace minecraft:air
+execute in minecraft:overworld run fill -10 67 -998 -10 69 -998 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -10 66 -998 -10 69 -998 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -10 70 -998 minecraft:grass_block keep
+execute in minecraft:overworld run fill -10 66 -997 -10 66 -997 minecraft:stone replace minecraft:air
+execute in minecraft:overworld run fill -10 67 -997 -10 69 -997 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -10 66 -997 -10 69 -997 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -10 70 -997 minecraft:grass_block keep
+execute in minecraft:overworld run fill -10 67 -996 -10 69 -996 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -10 67 -996 -10 69 -996 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -10 70 -996 minecraft:grass_block keep
+execute in minecraft:overworld run setblock -10 70 -995 minecraft:grass_block keep
+execute in minecraft:overworld run setblock -10 70 -994 minecraft:grass_block keep
+execute in minecraft:overworld run fill -10 68 -993 -10 69 -993 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -10 68 -993 -10 69 -993 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -10 70 -993 minecraft:grass_block keep
+execute in minecraft:overworld run setblock -9 70 -1000 minecraft:grass_block keep
+execute in minecraft:overworld run fill -9 66 -999 -9 66 -999 minecraft:stone replace minecraft:air
+execute in minecraft:overworld run fill -9 67 -999 -9 69 -999 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -9 66 -999 -9 69 -999 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -9 70 -999 minecraft:grass_block keep
+execute in minecraft:overworld run fill -9 66 -998 -9 66 -998 minecraft:stone replace minecraft:air
+execute in minecraft:overworld run fill -9 67 -998 -9 69 -998 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -9 66 -998 -9 69 -998 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -9 70 -998 minecraft:grass_block keep
+execute in minecraft:overworld run fill -9 66 -997 -9 66 -997 minecraft:stone replace minecraft:air
+execute in minecraft:overworld run fill -9 67 -997 -9 69 -997 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -9 66 -997 -9 69 -997 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -9 70 -997 minecraft:grass_block keep
+execute in minecraft:overworld run fill -9 67 -996 -9 69 -996 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -9 67 -996 -9 69 -996 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -9 70 -996 minecraft:grass_block keep
+execute in minecraft:overworld run fill -9 69 -995 -9 69 -995 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -9 69 -995 -9 69 -995 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -9 70 -995 minecraft:grass_block keep
+execute in minecraft:overworld run fill -9 68 -994 -9 69 -994 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -9 68 -994 -9 69 -994 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -9 70 -994 minecraft:grass_block keep
+execute in minecraft:overworld run fill -9 67 -993 -9 69 -993 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -9 67 -993 -9 69 -993 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -9 70 -993 minecraft:grass_block keep
+execute in minecraft:overworld run setblock -8 70 -1000 minecraft:grass_block keep
+execute in minecraft:overworld run fill -8 66 -999 -8 66 -999 minecraft:stone replace minecraft:air
+execute in minecraft:overworld run fill -8 67 -999 -8 69 -999 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -8 66 -999 -8 69 -999 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -8 70 -999 minecraft:grass_block keep
+execute in minecraft:overworld run fill -8 66 -998 -8 66 -998 minecraft:stone replace minecraft:air
+execute in minecraft:overworld run fill -8 67 -998 -8 69 -998 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -8 66 -998 -8 69 -998 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -8 70 -998 minecraft:grass_block keep
+execute in minecraft:overworld run fill -8 66 -997 -8 66 -997 minecraft:stone replace minecraft:air
+execute in minecraft:overworld run fill -8 67 -997 -8 69 -997 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -8 66 -997 -8 69 -997 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run fill -8 66 -996 -8 66 -996 minecraft:stone replace minecraft:air
+execute in minecraft:overworld run fill -8 67 -996 -8 69 -996 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -8 66 -996 -8 69 -996 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run fill -8 67 -995 -8 69 -995 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -8 67 -995 -8 69 -995 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run fill -8 68 -994 -8 69 -994 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -8 68 -994 -8 69 -994 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -8 70 -994 minecraft:grass_block keep
+execute in minecraft:overworld run fill -8 67 -993 -8 69 -993 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -8 67 -993 -8 69 -993 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -8 70 -993 minecraft:grass_block keep
+execute in minecraft:overworld run fill -7 65 -999 -7 66 -999 minecraft:stone replace minecraft:air
+execute in minecraft:overworld run fill -7 67 -999 -7 69 -999 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -7 65 -999 -7 69 -999 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -7 70 -999 minecraft:grass_block keep
+execute in minecraft:overworld run fill -7 66 -998 -7 66 -998 minecraft:stone replace minecraft:air
+execute in minecraft:overworld run fill -7 67 -998 -7 69 -998 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -7 66 -998 -7 69 -998 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -7 70 -998 minecraft:grass_block keep
+execute in minecraft:overworld run fill -7 66 -997 -7 66 -997 minecraft:stone replace minecraft:air
+execute in minecraft:overworld run fill -7 67 -997 -7 69 -997 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -7 66 -997 -7 69 -997 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run fill -7 66 -996 -7 66 -996 minecraft:stone replace minecraft:air
+execute in minecraft:overworld run fill -7 67 -996 -7 69 -996 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -7 66 -996 -7 69 -996 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run fill -7 67 -995 -7 69 -995 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -7 67 -995 -7 69 -995 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run fill -7 69 -994 -7 69 -994 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -7 69 -994 -7 69 -994 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -7 70 -994 minecraft:grass_block keep
+execute in minecraft:overworld run fill -7 68 -993 -7 69 -993 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -7 68 -993 -7 69 -993 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -7 70 -993 minecraft:grass_block keep
+execute in minecraft:overworld run fill -6 65 -999 -6 66 -999 minecraft:stone replace minecraft:air
+execute in minecraft:overworld run fill -6 67 -999 -6 69 -999 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -6 65 -999 -6 69 -999 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -6 70 -999 minecraft:grass_block keep
+execute in minecraft:overworld run fill -6 65 -998 -6 66 -998 minecraft:stone replace minecraft:air
+execute in minecraft:overworld run fill -6 67 -998 -6 69 -998 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -6 65 -998 -6 69 -998 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -6 70 -998 minecraft:grass_block keep
+execute in minecraft:overworld run fill -6 66 -997 -6 66 -997 minecraft:stone replace minecraft:air
+execute in minecraft:overworld run fill -6 67 -997 -6 69 -997 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -6 66 -997 -6 69 -997 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run fill -6 66 -996 -6 66 -996 minecraft:stone replace minecraft:air
+execute in minecraft:overworld run fill -6 67 -996 -6 69 -996 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -6 66 -996 -6 69 -996 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run fill -6 67 -995 -6 69 -995 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -6 67 -995 -6 69 -995 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -6 70 -994 minecraft:grass_block keep
+execute in minecraft:overworld run setblock -6 70 -993 minecraft:grass_block keep
+execute in minecraft:overworld run fill -5 64 -999 -5 66 -999 minecraft:stone replace minecraft:air
+execute in minecraft:overworld run fill -5 67 -999 -5 69 -999 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -5 64 -999 -5 69 -999 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -5 70 -999 minecraft:grass_block keep
+execute in minecraft:overworld run fill -5 67 -998 -5 69 -998 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -5 67 -998 -5 69 -998 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -5 70 -998 minecraft:grass_block keep
+execute in minecraft:overworld run fill -5 66 -997 -5 66 -997 minecraft:stone replace minecraft:air
+execute in minecraft:overworld run fill -5 67 -997 -5 69 -997 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -5 66 -997 -5 69 -997 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -5 70 -997 minecraft:grass_block keep
+execute in minecraft:overworld run fill -5 67 -996 -5 69 -996 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -5 67 -996 -5 69 -996 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -5 70 -996 minecraft:grass_block keep
+execute in minecraft:overworld run fill -5 68 -995 -5 69 -995 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -5 68 -995 -5 69 -995 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -5 70 -995 minecraft:grass_block keep
+execute in minecraft:overworld run setblock -5 70 -994 minecraft:grass_block keep
+execute in minecraft:overworld run fill -5 69 -993 -5 69 -993 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -5 69 -993 -5 69 -993 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -5 70 -993 minecraft:grass_block keep
+execute in minecraft:overworld run setblock -4 70 -998 minecraft:grass_block keep
+execute in minecraft:overworld run setblock -4 70 -996 minecraft:grass_block keep
+execute in minecraft:overworld run setblock -4 70 -995 minecraft:grass_block keep
+execute in minecraft:overworld run setblock -4 70 -994 minecraft:grass_block keep
+execute in minecraft:overworld run fill -4 69 -993 -4 69 -993 minecraft:dirt replace minecraft:air
+execute in minecraft:overworld run fill -4 69 -993 -4 69 -993 minecraft:dirt replace minecraft:cave_air
+execute in minecraft:overworld run setblock -4 70 -993 minecraft:grass_block keep
+execute in minecraft:overworld run setblock -8 70 -997 minecraft:stone_bricks
+execute in minecraft:overworld run setblock -8 70 -996 minecraft:stone_bricks
+execute in minecraft:overworld run setblock -8 70 -995 minecraft:cobblestone
+execute in minecraft:overworld run setblock -8 71 -995 minecraft:mossy_cobblestone_slab[type=bottom]
+execute in minecraft:overworld run setblock -7 70 -997 minecraft:stone_bricks
+execute in minecraft:overworld run setblock -7 70 -996 minecraft:stone_bricks
+execute in minecraft:overworld run setblock -7 70 -995 minecraft:stone_bricks
+execute in minecraft:overworld run setblock -6 70 -997 minecraft:mossy_stone_bricks
+execute in minecraft:overworld run setblock -6 70 -996 minecraft:stone_bricks
+execute in minecraft:overworld run setblock -6 70 -995 minecraft:stone_bricks
+execute in minecraft:overworld run setblock -7 71 -997 minecraft:stone_brick_stairs[facing=south,half=bottom]
+execute in minecraft:overworld run setblock -7 71 -995 minecraft:stone_brick_stairs[facing=north,half=bottom]
+execute in minecraft:overworld run setblock -8 71 -996 minecraft:stone_brick_stairs[facing=east,half=bottom]
+execute in minecraft:overworld run setblock -6 71 -996 minecraft:stone_brick_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock -8 71 -997 minecraft:mossy_cobblestone_slab[type=bottom]
+execute in minecraft:overworld run setblock -6 71 -997 minecraft:mossy_cobblestone_slab[type=bottom]
+execute in minecraft:overworld run setblock -6 71 -995 minecraft:mossy_cobblestone_slab[type=bottom]
+execute in minecraft:overworld run setblock -7 71 -996 minecraft:stone_bricks
+execute in minecraft:overworld run setblock -7 72 -996 minecraft:mossy_stone_bricks
+execute in minecraft:overworld run setblock -7 73 -996 minecraft:chiseled_stone_bricks
+execute in minecraft:overworld run setblock -7 74 -996 minecraft:stone_brick_wall
+execute in minecraft:overworld run setblock -7 75 -996 minecraft:lantern[hanging=false]
+execute in minecraft:overworld run setblock -6 72 -996 minecraft:oak_wall_sign[facing=east]{front_text:{messages:['"Jura Forest"','"NE: Dwargon"','"S: the goblin"','"village"']}}
+execute in minecraft:overworld run setblock -9 71 -996 minecraft:fern
+execute in minecraft:overworld run setblock -7 71 -994 minecraft:fern
+execute in minecraft:overworld run setblock -9 71 -998 minecraft:fern
+execute in minecraft:overworld run setblock -6 71 -994 minecraft:fern
