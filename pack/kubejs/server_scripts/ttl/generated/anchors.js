@@ -20,8 +20,8 @@ const TtlAnchors = {
     "kind": "build",
     "region": "P",
     "title": "Amrita",
-    "x": 3476,
-    "z": -644
+    "x": 3479,
+    "z": -634
   },
   "arrival": {
     "kind": "arrival",

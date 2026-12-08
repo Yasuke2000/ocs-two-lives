@@ -630,7 +630,7 @@ x = 500
 ground_y = 70
 z = 598
 facing = "south"
-note = "inside the ring of standing stones, before the young oak (a quest target, no NPC)"
+note = "the centre of the grove shrine (old canon structure placed 29/11, batch 2), before the shrine stone (a quest target, no NPC)"
 
 [[site.spot]]
 id = "warden"
@@ -640,7 +640,7 @@ x = 503
 ground_y = 70
 z = 597
 facing = "west"
-note = "the dryad warden of the Forest Mandate (GD-T6), inside the stone ring east of the quest spot; Treyni is not here"
+note = "the dryad warden of the Forest Mandate (GD-T6), in the grove shrine east of the quest spot; Treyni is not here"
 
 [[site]]
 id = "forgotten_dragon_city"
