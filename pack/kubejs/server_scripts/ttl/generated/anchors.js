@@ -65,7 +65,7 @@ const TtlAnchors = {
   "coleus": {
     "build": "coleus",
     "kind": "build",
-    "region": "V",
+    "region": "VC",
     "title": "Coleus",
     "x": -3520,
     "z": -860

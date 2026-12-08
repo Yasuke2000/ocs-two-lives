@@ -1843,6 +1843,9 @@ const TtlData = {
         "entity": "tensura:orc_lord",
         "hp_mult": 2.0,
         "id": "orc_lord",
+        "leftovers": [
+          "tensura:orc_disaster"
+        ],
         "per_player_mult": 0.5,
         "phases": [
           {
@@ -1869,6 +1872,10 @@ const TtlData = {
         "spawn": {
           "kind": "altar"
         },
+        "spawns": [
+          "tensura:orc_disaster",
+          "tensura:orc"
+        ],
         "tier": 1,
         "title": "Geld, the Orc Lord",
         "wild": {
@@ -1923,6 +1930,9 @@ const TtlData = {
         "entity": "tensura:ifrit",
         "hp_mult": 3.0,
         "id": "ifrit",
+        "leftovers": [
+          "tensura:ifrit_clone"
+        ],
         "per_player_mult": 0.75,
         "phases": [
           {
@@ -1954,6 +1964,10 @@ const TtlData = {
           },
           "kind": "quest"
         },
+        "spawns": [
+          "tensura:ifrit_clone",
+          "tensura:salamander"
+        ],
         "tier": 2,
         "title": "Ifrit, the Flame Spirit",
         "wild": {
@@ -2078,6 +2092,9 @@ const TtlData = {
           },
           "kind": "event"
         },
+        "spawns": [
+          "tensura:falmuth_knight"
+        ],
         "tier": 2,
         "title": "Folgen, Field Commander of Falmuth",
         "wild": {
@@ -2201,6 +2218,10 @@ const TtlData = {
         "entity": "tensura:shizu",
         "hp_mult": 3.0,
         "id": "shizu",
+        "leftovers": [
+          "tensura:ifrit",
+          "tensura:ifrit_clone"
+        ],
         "per_player_mult": 0.75,
         "phases": [
           {
@@ -2226,6 +2247,11 @@ const TtlData = {
         "spawn": {
           "kind": "quest"
         },
+        "spawns": [
+          "tensura:ifrit",
+          "tensura:ifrit_clone",
+          "tensura:salamander"
+        ],
         "tier": 2,
         "title": "Shizu, the Flame Tyrant",
         "wild": {
@@ -2260,6 +2286,9 @@ const TtlData = {
           },
           "kind": "altar"
         },
+        "spawns": [
+          "tensura:feathered_serpent"
+        ],
         "tier": 2,
         "title": "Sylphide, the Wind Spirit"
       },
@@ -2288,6 +2317,9 @@ const TtlData = {
           },
           "kind": "altar"
         },
+        "spawns": [
+          "tensura:aqua_frog"
+        ],
         "tier": 2,
         "title": "Undine, the Water Spirit"
       },
@@ -2316,6 +2348,9 @@ const TtlData = {
           },
           "kind": "altar"
         },
+        "spawns": [
+          "tensura:winged_cat"
+        ],
         "tier": 2,
         "title": "Akash, the Greater Spirit"
       },
@@ -2353,6 +2388,9 @@ const TtlData = {
           },
           "kind": "quest"
         },
+        "spawns": [
+          "tensura:megalodon"
+        ],
         "tier": 3,
         "title": "Charybdis, the Whirlpool Calamity",
         "wild": {
@@ -2443,6 +2481,13 @@ const TtlData = {
             "ttl.defeated.shizu"
           ]
         },
+        "spawns": [
+          "tensura:ifrit",
+          "tensura:sylphide",
+          "tensura:undine",
+          "tensura:war_gnome",
+          "tensura:akash"
+        ],
         "tier": 3,
         "title": "Hinata Sakaguchi, the Saint",
         "wild": {
@@ -2507,6 +2552,9 @@ const TtlData = {
         "kill_rep": {
           "tempest": -40
         },
+        "leftovers": [
+          "tensura_neb:rimuru_clone"
+        ],
         "per_player_mult": 1.0,
         "phases": [
           {
@@ -2533,6 +2581,9 @@ const TtlData = {
         "spawn": {
           "kind": "quest"
         },
+        "spawns": [
+          "tensura_neb:rimuru_clone"
+        ],
         "tier": 3,
         "title": "Rimuru Tempest"
       },
@@ -2712,6 +2763,7 @@ const TtlData = {
       "echo_prefix": "Echo · ",
       "fight_estimate_minutes": 15,
       "idle_minutes": 30,
+      "leftover_minutes": 30,
       "max_instances": 4,
       "max_per_party": 1,
       "party_credit_range": 2.0,
@@ -7714,7 +7766,21 @@ const TtlData = {
       "poll_ticks": 40,
       "raid_p": -6,
       "spawn_radius": 64,
-      "test_y": 150
+      "test_y": 150,
+      "walk": {
+        "arrive": 1.5,
+        "catchup": 48,
+        "enabled": true,
+        "fast": 4.8,
+        "hops": 2,
+        "lead": 6,
+        "repath_ms": 2500,
+        "retarget": 2.5,
+        "slow": 2.2,
+        "speed": 3.2,
+        "step": 12,
+        "stuck_ms": 5000
+      }
     },
     "city_bounty": {
       "below": 85
@@ -11464,65 +11530,65 @@ const TtlData = {
         "id": "blumund",
         "radius": 96,
         "road": [
-          -1452,
+          -1515,
           64,
-          -572
+          -565
         ],
         "spot": [
           {
-            "facing": "north",
+            "facing": "east",
             "ground_y": 64,
             "id": "guild",
             "ref": "blumund_guild",
             "role": "place",
-            "x": -1500,
+            "x": -1479,
             "y": 65,
-            "yaw": 180,
-            "z": -641
+            "yaw": -90,
+            "z": -605
           },
           {
-            "facing": "south",
-            "ground_y": 69,
+            "facing": "north",
+            "ground_y": 64,
             "id": "guild_inn",
             "ref": "blumund_guild",
             "role": "inn",
-            "x": -1502,
-            "y": 70,
-            "yaw": 0,
-            "z": -641
+            "x": -1478,
+            "y": 65,
+            "yaw": 180,
+            "z": -601
           },
           {
-            "facing": "south",
+            "facing": "west",
             "ground_y": 64,
             "id": "receptionist_1",
             "ref": "receptionist_blumund_1",
             "role": "npc",
-            "x": -1503,
+            "x": -1474,
             "y": 65,
-            "yaw": 0,
-            "z": -646
+            "yaw": 90,
+            "z": -610
           },
           {
-            "facing": "south",
+            "facing": "west",
             "ground_y": 64,
             "id": "receptionist_2",
             "ref": "receptionist_blumund_2",
             "role": "npc",
-            "x": -1499,
+            "x": -1474,
             "y": 65,
-            "yaw": 0,
-            "z": -646
+            "yaw": 90,
+            "z": -600
           },
           {
-            "facing": "south",
-            "ground_y": 69,
+            "facing": "west",
+            "ground_y": 70,
             "id": "fuze",
             "ref": "fuze_blumund",
             "role": "npc",
-            "x": -1500,
-            "y": 70,
-            "yaw": 0,
-            "z": -646
+            "x": -1467,
+            "y": 71,
+            "yaw": 90,
+            "z": -612
           },
           {
             "facing": "west",
@@ -11530,43 +11596,43 @@ const TtlData = {
             "id": "kabal",
             "ref": "kabal_blumund",
             "role": "npc",
-            "x": -1503,
+            "x": -1480,
             "y": 65,
             "yaw": 90,
-            "z": -641
-          },
-          {
-            "facing": "east",
-            "ground_y": 64,
-            "id": "elen",
-            "ref": "elen_blumund",
-            "role": "npc",
-            "x": -1505,
-            "y": 65,
-            "yaw": -90,
-            "z": -641
-          },
-          {
-            "facing": "north",
-            "ground_y": 64,
-            "id": "gido",
-            "ref": "gido_blumund",
-            "role": "npc",
-            "x": -1504,
-            "y": 65,
-            "yaw": 180,
-            "z": -640
+            "z": -613
           },
           {
             "facing": "west",
             "ground_y": 64,
+            "id": "elen",
+            "ref": "elen_blumund",
+            "role": "npc",
+            "x": -1481,
+            "y": 65,
+            "yaw": 90,
+            "z": -615
+          },
+          {
+            "facing": "west",
+            "ground_y": 64,
+            "id": "gido",
+            "ref": "gido_blumund",
+            "role": "npc",
+            "x": -1479,
+            "y": 65,
+            "yaw": 90,
+            "z": -614
+          },
+          {
+            "facing": "north",
+            "ground_y": 64,
             "id": "shop_general",
             "ref": "shop_blumund_general",
             "role": "npc",
-            "x": -1494,
+            "x": -1538,
             "y": 65,
-            "yaw": 90,
-            "z": -622
+            "yaw": 180,
+            "z": -613
           }
         ]
       },
@@ -11844,20 +11910,20 @@ const TtlData = {
         "id": "forgotten_dragon_city",
         "radius": 48,
         "road": [
-          2642,
-          71,
-          792
+          2600,
+          68,
+          800
         ],
         "spot": [
           {
-            "facing": "south",
-            "ground_y": 72,
+            "facing": "east",
+            "ground_y": 68,
             "id": "temple",
             "ref": "dragon_city",
             "role": "place",
             "x": 2650,
-            "y": 73,
-            "yaw": 0,
+            "y": 69,
+            "yaw": -90,
             "z": 800
           }
         ]
@@ -15702,10 +15768,11 @@ const TtlData = {
     ],
     "companions": {
       "enabled": true,
+      "follow_speed": 0.55,
       "max_per_soul": 1,
       "offline_grace_minutes": 30,
       "party_cap": 5,
-      "teleport_distance": 32
+      "teleport_distance": 48
     },
     "intel": {
       "token_places": [
@@ -16278,6 +16345,7 @@ const TtlData = {
       "appear_radius": 24,
       "arrive_radius": 10,
       "client_hp": 30,
+      "client_speed": 0.5,
       "deliver_radius": 8,
       "discover_radius": 32,
       "leash": 48,

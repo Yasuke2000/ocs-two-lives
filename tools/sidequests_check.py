@@ -108,6 +108,12 @@ def check_sidequests(sq: dict, data: dict) -> None:
             fail(f"[companions] {key} must be a whole number >= 1")
     if c["party_cap"] > 5:
         fail("[companions] party_cap may not exceed the FTB party cap of 5")
+    for sect, key in (("companions", "follow_speed"), ("settings", "client_speed")):
+        v = (c if sect == "companions" else s).get(key, 1.0)
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not 0.2 <= v <= 1.5:
+            fail(f"[{sect}] {key} must be a number 0.2..1.5 (an Easy NPC navigation speed modifier)")
+    if s["leash"] <= 12:
+        fail("[settings] leash must be more than 12 (an escort client teleports at leash - 8)")
     a = sq.get("ambient", {})
     if not isinstance(a.get("enabled"), bool):
         fail("[ambient] enabled must be true or false")

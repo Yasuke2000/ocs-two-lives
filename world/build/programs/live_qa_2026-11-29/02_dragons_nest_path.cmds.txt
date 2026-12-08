@@ -1,0 +1,663 @@
+execute in minecraft:overworld run fill 645 194 -1792 645 205 -1789 minecraft:air
+execute in minecraft:overworld run fill 645 193 -1792 645 193 -1789 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run fill 644 195 -1791 644 206 -1788 minecraft:air
+execute in minecraft:overworld run fill 644 194 -1791 644 194 -1788 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 644 195 -1788 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 643 196 -1790 643 207 -1787 minecraft:air
+execute in minecraft:overworld run fill 643 192 -1790 643 194 -1787 minecraft:stone replace minecraft:air
+execute in minecraft:overworld run fill 643 192 -1790 643 194 -1787 minecraft:stone replace minecraft:cave_air
+execute in minecraft:overworld run fill 643 195 -1790 643 195 -1787 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run fill 642 197 -1789 642 208 -1786 minecraft:air
+execute in minecraft:overworld run fill 642 193 -1789 642 195 -1786 minecraft:stone replace minecraft:air
+execute in minecraft:overworld run fill 642 193 -1789 642 195 -1786 minecraft:stone replace minecraft:cave_air
+execute in minecraft:overworld run fill 642 196 -1789 642 196 -1786 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run fill 641 198 -1788 641 209 -1785 minecraft:air
+execute in minecraft:overworld run fill 641 197 -1788 641 197 -1785 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run fill 640 199 -1787 640 209 -1784 minecraft:air
+execute in minecraft:overworld run fill 640 198 -1787 640 198 -1784 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run fill 639 200 -1786 639 208 -1783 minecraft:air
+execute in minecraft:overworld run fill 639 199 -1786 639 199 -1783 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run fill 638 201 -1785 638 208 -1782 minecraft:air
+execute in minecraft:overworld run fill 638 200 -1785 638 200 -1782 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run fill 637 202 -1784 637 209 -1781 minecraft:air
+execute in minecraft:overworld run fill 637 201 -1784 637 201 -1781 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run fill 636 203 -1783 636 211 -1780 minecraft:air
+execute in minecraft:overworld run fill 636 202 -1783 636 202 -1780 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run fill 635 204 -1783 635 212 -1780 minecraft:air
+execute in minecraft:overworld run fill 635 203 -1783 635 203 -1780 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 635 204 -1780 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 634 205 -1783 634 214 -1780 minecraft:air
+execute in minecraft:overworld run fill 634 204 -1783 634 204 -1780 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 634 205 -1780 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 633 206 -1784 633 218 -1781 minecraft:air
+execute in minecraft:overworld run fill 633 205 -1784 633 205 -1781 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 633 206 -1781 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 632 207 -1785 632 219 -1782 minecraft:air
+execute in minecraft:overworld run fill 632 206 -1785 632 206 -1782 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run fill 631 208 -1785 631 219 -1782 minecraft:air
+execute in minecraft:overworld run fill 631 207 -1785 631 207 -1782 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 631 208 -1782 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 630 209 -1786 630 220 -1783 minecraft:air
+execute in minecraft:overworld run fill 630 208 -1786 630 208 -1783 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 630 209 -1783 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 629 210 -1786 629 221 -1783 minecraft:air
+execute in minecraft:overworld run fill 629 209 -1786 629 209 -1783 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 629 210 -1783 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 628 211 -1787 628 224 -1784 minecraft:air
+execute in minecraft:overworld run fill 628 210 -1787 628 210 -1784 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 628 211 -1784 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 627 212 -1788 627 214 -1785 minecraft:air
+execute in minecraft:overworld run fill 627 211 -1788 627 211 -1785 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run fill 626 213 -1788 626 215 -1785 minecraft:air
+execute in minecraft:overworld run fill 626 212 -1788 626 212 -1785 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 626 213 -1785 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 625 214 -1789 625 216 -1786 minecraft:air
+execute in minecraft:overworld run fill 625 213 -1789 625 213 -1786 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run fill 624 215 -1789 624 217 -1786 minecraft:air
+execute in minecraft:overworld run fill 624 214 -1789 624 214 -1786 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 624 215 -1786 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 623 216 -1789 623 218 -1786 minecraft:air
+execute in minecraft:overworld run fill 623 215 -1789 623 215 -1786 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 623 216 -1786 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 622 217 -1790 622 219 -1787 minecraft:air
+execute in minecraft:overworld run fill 622 216 -1790 622 216 -1787 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run fill 621 218 -1790 621 220 -1787 minecraft:air
+execute in minecraft:overworld run fill 621 217 -1790 621 217 -1787 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 621 218 -1787 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 620 219 -1790 620 221 -1787 minecraft:air
+execute in minecraft:overworld run fill 620 218 -1790 620 218 -1787 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 620 219 -1787 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 619 220 -1790 619 222 -1787 minecraft:air
+execute in minecraft:overworld run fill 619 219 -1790 619 219 -1787 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 619 220 -1787 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 618 221 -1791 618 223 -1788 minecraft:air
+execute in minecraft:overworld run fill 618 220 -1791 618 220 -1788 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run fill 617 222 -1791 617 224 -1788 minecraft:air
+execute in minecraft:overworld run fill 617 221 -1791 617 221 -1788 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run fill 616 223 -1791 616 225 -1788 minecraft:air
+execute in minecraft:overworld run fill 616 222 -1791 616 222 -1788 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run fill 615 224 -1791 615 226 -1788 minecraft:air
+execute in minecraft:overworld run fill 615 223 -1791 615 223 -1788 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run fill 614 225 -1790 614 227 -1787 minecraft:air
+execute in minecraft:overworld run fill 614 224 -1790 614 224 -1787 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 614 225 -1787 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 613 226 -1790 613 228 -1787 minecraft:air
+execute in minecraft:overworld run fill 613 225 -1790 613 225 -1787 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 613 226 -1787 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 612 227 -1790 612 229 -1787 minecraft:air
+execute in minecraft:overworld run fill 612 226 -1790 612 226 -1787 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 612 227 -1787 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 611 228 -1790 611 230 -1787 minecraft:air
+execute in minecraft:overworld run fill 611 227 -1790 611 227 -1787 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 611 228 -1787 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 610 229 -1789 610 231 -1786 minecraft:air
+execute in minecraft:overworld run fill 610 228 -1789 610 228 -1786 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 610 229 -1786 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 609 230 -1789 609 232 -1786 minecraft:air
+execute in minecraft:overworld run fill 609 229 -1789 609 229 -1786 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 609 230 -1786 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 608 231 -1789 608 233 -1786 minecraft:air
+execute in minecraft:overworld run fill 608 230 -1789 608 230 -1786 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 608 231 -1786 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 607 232 -1789 607 234 -1786 minecraft:air
+execute in minecraft:overworld run fill 607 231 -1789 607 231 -1786 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 607 232 -1786 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 606 233 -1788 606 235 -1785 minecraft:air
+execute in minecraft:overworld run fill 606 232 -1788 606 232 -1785 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 606 233 -1785 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 605 234 -1788 605 236 -1785 minecraft:air
+execute in minecraft:overworld run fill 605 233 -1788 605 233 -1785 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 605 234 -1785 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 604 235 -1788 604 237 -1785 minecraft:air
+execute in minecraft:overworld run fill 604 234 -1788 604 234 -1785 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 604 235 -1785 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 603 236 -1787 603 238 -1784 minecraft:air
+execute in minecraft:overworld run fill 603 235 -1787 603 235 -1784 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 603 236 -1784 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 602 237 -1787 602 239 -1784 minecraft:air
+execute in minecraft:overworld run fill 602 236 -1787 602 236 -1784 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 602 237 -1784 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 601 238 -1787 601 240 -1784 minecraft:air
+execute in minecraft:overworld run fill 601 237 -1787 601 237 -1784 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 601 238 -1784 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 600 239 -1787 600 241 -1784 minecraft:air
+execute in minecraft:overworld run fill 600 238 -1787 600 238 -1784 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 600 239 -1784 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 599 240 -1787 599 242 -1784 minecraft:air
+execute in minecraft:overworld run fill 599 239 -1787 599 239 -1784 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 599 240 -1784 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 598 241 -1787 598 243 -1784 minecraft:air
+execute in minecraft:overworld run fill 598 240 -1787 598 240 -1784 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 598 241 -1784 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 597 242 -1787 597 244 -1784 minecraft:air
+execute in minecraft:overworld run fill 597 241 -1787 597 241 -1784 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 597 242 -1784 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 596 243 -1786 596 245 -1783 minecraft:air
+execute in minecraft:overworld run fill 596 242 -1786 596 242 -1783 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 596 243 -1783 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 595 244 -1786 595 246 -1783 minecraft:air
+execute in minecraft:overworld run fill 595 243 -1786 595 243 -1783 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 595 244 -1783 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 594 245 -1786 594 247 -1783 minecraft:air
+execute in minecraft:overworld run fill 594 244 -1786 594 244 -1783 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 594 245 -1783 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 593 246 -1786 593 248 -1783 minecraft:air
+execute in minecraft:overworld run fill 593 245 -1786 593 245 -1783 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 593 246 -1783 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 592 247 -1786 592 249 -1783 minecraft:air
+execute in minecraft:overworld run fill 592 246 -1786 592 246 -1783 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 592 247 -1783 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 591 248 -1785 591 250 -1782 minecraft:air
+execute in minecraft:overworld run fill 591 247 -1785 591 247 -1782 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 591 248 -1782 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 590 249 -1785 590 251 -1782 minecraft:air
+execute in minecraft:overworld run fill 590 248 -1785 590 248 -1782 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 590 249 -1782 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 589 250 -1785 589 252 -1782 minecraft:air
+execute in minecraft:overworld run fill 589 249 -1785 589 249 -1782 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 589 250 -1782 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 588 251 -1785 588 253 -1782 minecraft:air
+execute in minecraft:overworld run fill 588 250 -1785 588 250 -1782 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 588 251 -1782 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 587 252 -1784 587 254 -1781 minecraft:air
+execute in minecraft:overworld run fill 587 251 -1784 587 251 -1781 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 587 252 -1781 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 586 253 -1784 586 255 -1781 minecraft:air
+execute in minecraft:overworld run fill 586 252 -1784 586 252 -1781 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 586 253 -1781 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 585 254 -1784 585 256 -1781 minecraft:air
+execute in minecraft:overworld run fill 585 253 -1784 585 253 -1781 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 585 254 -1781 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 584 255 -1784 584 269 -1781 minecraft:air
+execute in minecraft:overworld run fill 584 254 -1784 584 254 -1781 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 584 255 -1781 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 583 256 -1784 583 269 -1781 minecraft:air
+execute in minecraft:overworld run fill 583 255 -1784 583 255 -1781 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 583 256 -1781 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 582 257 -1784 582 269 -1781 minecraft:air
+execute in minecraft:overworld run fill 582 256 -1784 582 256 -1781 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 582 257 -1781 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 581 258 -1784 581 269 -1781 minecraft:air
+execute in minecraft:overworld run fill 581 257 -1784 581 257 -1781 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 581 258 -1781 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 580 259 -1784 580 269 -1781 minecraft:air
+execute in minecraft:overworld run fill 580 258 -1784 580 258 -1781 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 580 259 -1781 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 579 260 -1785 579 269 -1782 minecraft:air
+execute in minecraft:overworld run fill 579 259 -1785 579 259 -1782 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 579 260 -1782 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 578 261 -1785 578 269 -1782 minecraft:air
+execute in minecraft:overworld run fill 578 260 -1785 578 260 -1782 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 578 261 -1782 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 577 262 -1785 577 269 -1782 minecraft:air
+execute in minecraft:overworld run fill 577 261 -1785 577 261 -1782 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 577 262 -1782 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 576 263 -1786 576 269 -1783 minecraft:air
+execute in minecraft:overworld run fill 576 262 -1786 576 262 -1783 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 576 263 -1783 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 575 264 -1786 575 269 -1783 minecraft:air
+execute in minecraft:overworld run fill 575 263 -1786 575 263 -1783 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 575 264 -1783 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 574 265 -1787 574 269 -1784 minecraft:air
+execute in minecraft:overworld run fill 574 264 -1787 574 264 -1784 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 574 265 -1784 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 573 266 -1788 573 270 -1785 minecraft:air
+execute in minecraft:overworld run fill 573 265 -1788 573 265 -1785 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 573 266 -1785 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 572 267 -1788 572 269 -1785 minecraft:air
+execute in minecraft:overworld run fill 572 266 -1788 572 266 -1785 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 572 267 -1785 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 571 268 -1789 571 269 -1786 minecraft:air
+execute in minecraft:overworld run fill 571 267 -1789 571 267 -1786 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run setblock 571 268 -1786 minecraft:cobblestone_wall
+execute in minecraft:overworld run fill 570 269 -1790 570 269 -1787 minecraft:air
+execute in minecraft:overworld run fill 570 268 -1790 570 268 -1787 minecraft:cobblestone_stairs[facing=west,half=bottom]
+execute in minecraft:overworld run fill 597 272 -1829 597 274 -1829 minecraft:air
+execute in minecraft:overworld run setblock 597 271 -1829 minecraft:dirt_path
+execute in minecraft:overworld run fill 598 272 -1829 598 274 -1829 minecraft:air
+execute in minecraft:overworld run setblock 598 271 -1829 minecraft:dirt_path
+execute in minecraft:overworld run fill 599 272 -1829 599 274 -1829 minecraft:air
+execute in minecraft:overworld run setblock 599 271 -1829 minecraft:dirt_path
+execute in minecraft:overworld run fill 600 272 -1829 600 274 -1829 minecraft:air
+execute in minecraft:overworld run setblock 600 271 -1829 minecraft:gravel
+execute in minecraft:overworld run fill 601 272 -1829 601 274 -1829 minecraft:air
+execute in minecraft:overworld run setblock 601 271 -1829 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 602 272 -1829 602 274 -1829 minecraft:air
+execute in minecraft:overworld run setblock 602 271 -1829 minecraft:dirt_path
+execute in minecraft:overworld run fill 603 272 -1829 603 274 -1829 minecraft:air
+execute in minecraft:overworld run setblock 603 271 -1829 minecraft:dirt_path
+execute in minecraft:overworld run fill 604 272 -1829 604 274 -1829 minecraft:air
+execute in minecraft:overworld run setblock 604 271 -1829 minecraft:dirt_path
+execute in minecraft:overworld run fill 599 272 -1828 599 276 -1828 minecraft:air
+execute in minecraft:overworld run setblock 599 271 -1828 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 600 272 -1828 600 276 -1828 minecraft:air
+execute in minecraft:overworld run setblock 600 271 -1828 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 601 272 -1828 601 276 -1828 minecraft:air
+execute in minecraft:overworld run setblock 601 271 -1828 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 602 272 -1828 602 276 -1828 minecraft:air
+execute in minecraft:overworld run setblock 602 271 -1828 minecraft:dirt_path
+execute in minecraft:overworld run fill 603 272 -1828 603 276 -1828 minecraft:air
+execute in minecraft:overworld run setblock 603 271 -1828 minecraft:dirt_path
+execute in minecraft:overworld run fill 604 272 -1828 604 276 -1828 minecraft:air
+execute in minecraft:overworld run setblock 604 271 -1828 minecraft:dirt_path
+execute in minecraft:overworld run fill 605 272 -1828 605 276 -1828 minecraft:air
+execute in minecraft:overworld run setblock 605 271 -1828 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 606 272 -1828 606 276 -1828 minecraft:air
+execute in minecraft:overworld run setblock 606 271 -1828 minecraft:dirt_path
+execute in minecraft:overworld run fill 600 272 -1827 600 274 -1827 minecraft:air
+execute in minecraft:overworld run setblock 600 271 -1827 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 601 272 -1827 601 274 -1827 minecraft:air
+execute in minecraft:overworld run setblock 601 271 -1827 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 602 272 -1827 602 275 -1827 minecraft:air
+execute in minecraft:overworld run setblock 602 271 -1827 minecraft:dirt_path
+execute in minecraft:overworld run fill 603 272 -1827 603 276 -1827 minecraft:air
+execute in minecraft:overworld run setblock 603 271 -1827 minecraft:dirt_path
+execute in minecraft:overworld run fill 604 272 -1827 604 276 -1827 minecraft:air
+execute in minecraft:overworld run setblock 604 271 -1827 minecraft:dirt_path
+execute in minecraft:overworld run fill 605 272 -1827 605 276 -1827 minecraft:air
+execute in minecraft:overworld run setblock 605 271 -1827 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 606 272 -1827 606 276 -1827 minecraft:air
+execute in minecraft:overworld run setblock 606 271 -1827 minecraft:gravel
+execute in minecraft:overworld run fill 607 272 -1827 607 275 -1827 minecraft:air
+execute in minecraft:overworld run setblock 607 271 -1827 minecraft:dirt_path
+execute in minecraft:overworld run fill 600 267 -1826 600 270 -1826 minecraft:stone
+execute in minecraft:overworld run setblock 600 271 -1826 minecraft:dirt_path
+execute in minecraft:overworld run fill 600 272 -1826 600 274 -1826 minecraft:air
+execute in minecraft:overworld run fill 601 267 -1826 601 270 -1826 minecraft:stone
+execute in minecraft:overworld run setblock 601 271 -1826 minecraft:gravel
+execute in minecraft:overworld run fill 601 272 -1826 601 274 -1826 minecraft:air
+execute in minecraft:overworld run fill 602 267 -1826 602 270 -1826 minecraft:stone
+execute in minecraft:overworld run setblock 602 271 -1826 minecraft:dirt_path
+execute in minecraft:overworld run fill 602 272 -1826 602 274 -1826 minecraft:air
+execute in minecraft:overworld run fill 603 267 -1826 603 270 -1826 minecraft:stone
+execute in minecraft:overworld run setblock 603 271 -1826 minecraft:gravel
+execute in minecraft:overworld run fill 603 272 -1826 603 274 -1826 minecraft:air
+execute in minecraft:overworld run fill 604 267 -1826 604 270 -1826 minecraft:stone
+execute in minecraft:overworld run setblock 604 271 -1826 minecraft:gravel
+execute in minecraft:overworld run fill 604 272 -1826 604 274 -1826 minecraft:air
+execute in minecraft:overworld run fill 605 267 -1826 605 270 -1826 minecraft:stone
+execute in minecraft:overworld run setblock 605 271 -1826 minecraft:gravel
+execute in minecraft:overworld run fill 605 272 -1826 605 274 -1826 minecraft:air
+execute in minecraft:overworld run fill 606 267 -1826 606 270 -1826 minecraft:stone
+execute in minecraft:overworld run setblock 606 271 -1826 minecraft:dirt_path
+execute in minecraft:overworld run fill 606 272 -1826 606 274 -1826 minecraft:air
+execute in minecraft:overworld run fill 607 267 -1826 607 270 -1826 minecraft:stone
+execute in minecraft:overworld run setblock 607 271 -1826 minecraft:dirt_path
+execute in minecraft:overworld run fill 607 272 -1826 607 274 -1826 minecraft:air
+execute in minecraft:overworld run setblock 569 268 -1789 minecraft:dirt_path
+execute in minecraft:overworld run fill 569 269 -1789 569 270 -1789 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 569 268 -1788 minecraft:dirt_path
+execute in minecraft:overworld run fill 569 269 -1788 569 270 -1788 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 569 267 -1787 minecraft:dirt_path
+execute in minecraft:overworld run fill 569 268 -1787 569 269 -1787 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 570 269 -1792 minecraft:dirt_path
+execute in minecraft:overworld run fill 570 270 -1792 570 271 -1792 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 570 269 -1791 minecraft:gravel
+execute in minecraft:overworld run fill 570 270 -1791 570 271 -1791 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 570 267 -1786 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 570 268 -1786 570 269 -1786 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 571 269 -1793 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 571 270 -1793 571 271 -1793 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 571 269 -1792 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 571 270 -1792 571 271 -1792 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 571 269 -1791 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 571 270 -1791 571 271 -1791 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 571 269 -1790 minecraft:dirt_path
+execute in minecraft:overworld run fill 571 270 -1790 571 271 -1790 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 572 270 -1795 minecraft:dirt_path
+execute in minecraft:overworld run fill 572 271 -1795 572 272 -1795 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 572 269 -1794 minecraft:dirt_path
+execute in minecraft:overworld run fill 572 270 -1794 572 271 -1794 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 572 269 -1793 minecraft:gravel
+execute in minecraft:overworld run fill 572 270 -1793 572 271 -1793 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 572 269 -1792 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 572 270 -1792 572 271 -1792 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 572 269 -1791 minecraft:dirt_path
+execute in minecraft:overworld run fill 572 270 -1791 572 271 -1791 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 572 269 -1790 minecraft:dirt_path
+execute in minecraft:overworld run fill 572 270 -1790 572 271 -1790 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 572 269 -1789 minecraft:dirt_path
+execute in minecraft:overworld run fill 572 270 -1789 572 271 -1789 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 573 270 -1796 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 573 271 -1796 573 272 -1796 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 573 270 -1795 minecraft:gravel
+execute in minecraft:overworld run fill 573 271 -1795 573 272 -1795 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 573 269 -1794 minecraft:dirt_path
+execute in minecraft:overworld run fill 573 270 -1794 573 271 -1794 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 573 269 -1793 minecraft:dirt_path
+execute in minecraft:overworld run fill 573 270 -1793 573 271 -1793 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 573 269 -1792 minecraft:dirt_path
+execute in minecraft:overworld run fill 573 270 -1792 573 271 -1792 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 573 269 -1791 minecraft:dirt_path
+execute in minecraft:overworld run fill 573 270 -1791 573 271 -1791 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 573 269 -1790 minecraft:dirt_path
+execute in minecraft:overworld run fill 573 270 -1790 573 271 -1790 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 574 270 -1797 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 574 271 -1797 574 272 -1797 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 574 270 -1796 minecraft:dirt_path
+execute in minecraft:overworld run fill 574 271 -1796 574 272 -1796 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 574 270 -1795 minecraft:dirt_path
+execute in minecraft:overworld run fill 574 271 -1795 574 272 -1795 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 574 270 -1794 minecraft:dirt_path
+execute in minecraft:overworld run fill 574 271 -1794 574 272 -1794 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 574 269 -1793 minecraft:dirt_path
+execute in minecraft:overworld run fill 574 270 -1793 574 271 -1793 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 574 269 -1792 minecraft:dirt_path
+execute in minecraft:overworld run fill 574 270 -1792 574 271 -1792 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 575 270 -1798 minecraft:dirt_path
+execute in minecraft:overworld run fill 575 271 -1798 575 272 -1798 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 575 270 -1797 minecraft:dirt_path
+execute in minecraft:overworld run fill 575 271 -1797 575 272 -1797 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 575 270 -1796 minecraft:gravel
+execute in minecraft:overworld run fill 575 271 -1796 575 272 -1796 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 575 270 -1795 minecraft:dirt_path
+execute in minecraft:overworld run fill 575 271 -1795 575 272 -1795 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 575 270 -1794 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 575 271 -1794 575 272 -1794 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 575 269 -1793 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 575 270 -1793 575 271 -1793 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 576 270 -1800 minecraft:dirt_path
+execute in minecraft:overworld run fill 576 271 -1800 576 272 -1800 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 576 270 -1799 minecraft:dirt_path
+execute in minecraft:overworld run fill 576 271 -1799 576 272 -1799 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 576 270 -1798 minecraft:dirt_path
+execute in minecraft:overworld run fill 576 271 -1798 576 272 -1798 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 576 270 -1797 minecraft:dirt_path
+execute in minecraft:overworld run fill 576 271 -1797 576 272 -1797 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 576 270 -1796 minecraft:gravel
+execute in minecraft:overworld run fill 576 271 -1796 576 272 -1796 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 576 270 -1795 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 576 271 -1795 576 272 -1795 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 577 271 -1801 minecraft:gravel
+execute in minecraft:overworld run fill 577 272 -1801 577 273 -1801 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 577 270 -1800 minecraft:gravel
+execute in minecraft:overworld run fill 577 271 -1800 577 272 -1800 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 577 270 -1799 minecraft:dirt_path
+execute in minecraft:overworld run fill 577 271 -1799 577 272 -1799 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 577 270 -1798 minecraft:dirt_path
+execute in minecraft:overworld run fill 577 271 -1798 577 272 -1798 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 577 270 -1797 minecraft:dirt_path
+execute in minecraft:overworld run fill 577 271 -1797 577 272 -1797 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 577 270 -1796 minecraft:dirt_path
+execute in minecraft:overworld run fill 577 271 -1796 577 272 -1796 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 578 271 -1802 minecraft:gravel
+execute in minecraft:overworld run fill 578 272 -1802 578 273 -1802 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 578 271 -1801 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 578 272 -1801 578 273 -1801 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 578 270 -1800 minecraft:dirt_path
+execute in minecraft:overworld run fill 578 271 -1800 578 272 -1800 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 578 270 -1799 minecraft:dirt_path
+execute in minecraft:overworld run fill 578 271 -1799 578 272 -1799 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 578 270 -1798 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 578 271 -1798 578 272 -1798 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 578 270 -1797 minecraft:dirt_path
+execute in minecraft:overworld run fill 578 271 -1797 578 272 -1797 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 579 271 -1803 minecraft:dirt_path
+execute in minecraft:overworld run fill 579 272 -1803 579 273 -1803 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 579 271 -1802 minecraft:gravel
+execute in minecraft:overworld run fill 579 272 -1802 579 273 -1802 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 579 271 -1801 minecraft:dirt_path
+execute in minecraft:overworld run fill 579 272 -1801 579 273 -1801 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 579 271 -1800 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 579 272 -1800 579 273 -1800 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 579 270 -1799 minecraft:dirt_path
+execute in minecraft:overworld run fill 579 271 -1799 579 272 -1799 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 579 270 -1798 minecraft:dirt_path
+execute in minecraft:overworld run fill 579 271 -1798 579 272 -1798 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 580 271 -1805 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 580 272 -1805 580 273 -1805 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 580 271 -1804 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 580 272 -1804 580 273 -1804 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 580 271 -1803 minecraft:dirt_path
+execute in minecraft:overworld run fill 580 272 -1803 580 273 -1803 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 580 271 -1802 minecraft:dirt_path
+execute in minecraft:overworld run fill 580 272 -1802 580 273 -1802 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 580 271 -1801 minecraft:dirt_path
+execute in minecraft:overworld run fill 580 272 -1801 580 273 -1801 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 580 271 -1800 minecraft:dirt_path
+execute in minecraft:overworld run fill 580 272 -1800 580 273 -1800 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 581 271 -1806 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 581 272 -1806 581 273 -1806 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 581 271 -1805 minecraft:gravel
+execute in minecraft:overworld run fill 581 272 -1805 581 273 -1805 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 581 271 -1804 minecraft:dirt_path
+execute in minecraft:overworld run fill 581 272 -1804 581 273 -1804 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 581 271 -1803 minecraft:dirt_path
+execute in minecraft:overworld run fill 581 272 -1803 581 273 -1803 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 581 271 -1802 minecraft:dirt_path
+execute in minecraft:overworld run fill 581 272 -1802 581 273 -1802 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 581 271 -1801 minecraft:dirt_path
+execute in minecraft:overworld run fill 581 272 -1801 581 273 -1801 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 582 271 -1807 minecraft:dirt_path
+execute in minecraft:overworld run fill 582 272 -1807 582 273 -1807 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 582 271 -1806 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 582 272 -1806 582 273 -1806 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 582 271 -1805 minecraft:dirt_path
+execute in minecraft:overworld run fill 582 272 -1805 582 273 -1805 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 582 271 -1804 minecraft:gravel
+execute in minecraft:overworld run fill 582 272 -1804 582 273 -1804 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 582 271 -1803 minecraft:gravel
+execute in minecraft:overworld run fill 582 272 -1803 582 273 -1803 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 582 271 -1802 minecraft:dirt_path
+execute in minecraft:overworld run fill 582 272 -1802 582 273 -1802 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 583 271 -1808 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 583 272 -1808 583 273 -1808 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 583 271 -1807 minecraft:gravel
+execute in minecraft:overworld run fill 583 272 -1807 583 273 -1807 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 583 271 -1806 minecraft:dirt_path
+execute in minecraft:overworld run fill 583 272 -1806 583 273 -1806 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 583 271 -1805 minecraft:dirt_path
+execute in minecraft:overworld run fill 583 272 -1805 583 273 -1805 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 583 271 -1804 minecraft:dirt_path
+execute in minecraft:overworld run fill 583 272 -1804 583 273 -1804 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 583 271 -1803 minecraft:dirt_path
+execute in minecraft:overworld run fill 583 272 -1803 583 273 -1803 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 584 271 -1809 minecraft:gravel
+execute in minecraft:overworld run fill 584 272 -1809 584 273 -1809 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 584 271 -1808 minecraft:dirt_path
+execute in minecraft:overworld run fill 584 272 -1808 584 273 -1808 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 584 271 -1807 minecraft:dirt_path
+execute in minecraft:overworld run fill 584 272 -1807 584 273 -1807 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 584 271 -1806 minecraft:dirt_path
+execute in minecraft:overworld run fill 584 272 -1806 584 273 -1806 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 584 271 -1805 minecraft:gravel
+execute in minecraft:overworld run fill 584 272 -1805 584 273 -1805 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 584 271 -1804 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 584 272 -1804 584 273 -1804 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 585 271 -1810 minecraft:dirt_path
+execute in minecraft:overworld run fill 585 272 -1810 585 273 -1810 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 585 271 -1809 minecraft:dirt_path
+execute in minecraft:overworld run fill 585 272 -1809 585 273 -1809 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 585 271 -1808 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 585 272 -1808 585 273 -1808 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 585 271 -1807 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 585 272 -1807 585 273 -1807 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 585 271 -1806 minecraft:gravel
+execute in minecraft:overworld run fill 585 272 -1806 585 273 -1806 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 585 271 -1805 minecraft:dirt_path
+execute in minecraft:overworld run fill 585 272 -1805 585 273 -1805 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 586 271 -1811 minecraft:dirt_path
+execute in minecraft:overworld run fill 586 272 -1811 586 273 -1811 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 586 271 -1810 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 586 272 -1810 586 273 -1810 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 586 271 -1809 minecraft:dirt_path
+execute in minecraft:overworld run fill 586 272 -1809 586 273 -1809 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 586 271 -1808 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 586 272 -1808 586 273 -1808 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 586 271 -1807 minecraft:dirt_path
+execute in minecraft:overworld run fill 586 272 -1807 586 273 -1807 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 586 271 -1806 minecraft:gravel
+execute in minecraft:overworld run fill 586 272 -1806 586 273 -1806 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 587 271 -1812 minecraft:dirt_path
+execute in minecraft:overworld run fill 587 272 -1812 587 273 -1812 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 587 271 -1811 minecraft:dirt_path
+execute in minecraft:overworld run fill 587 272 -1811 587 273 -1811 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 587 271 -1810 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 587 272 -1810 587 273 -1810 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 587 271 -1809 minecraft:gravel
+execute in minecraft:overworld run fill 587 272 -1809 587 273 -1809 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 587 271 -1808 minecraft:dirt_path
+execute in minecraft:overworld run fill 587 272 -1808 587 273 -1808 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 587 271 -1807 minecraft:dirt_path
+execute in minecraft:overworld run fill 587 272 -1807 587 273 -1807 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 588 271 -1813 minecraft:dirt_path
+execute in minecraft:overworld run fill 588 272 -1813 588 273 -1813 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 588 271 -1812 minecraft:dirt_path
+execute in minecraft:overworld run fill 588 272 -1812 588 273 -1812 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 588 271 -1811 minecraft:dirt_path
+execute in minecraft:overworld run fill 588 272 -1811 588 273 -1811 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 588 271 -1810 minecraft:dirt_path
+execute in minecraft:overworld run fill 588 272 -1810 588 273 -1810 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 588 271 -1809 minecraft:dirt_path
+execute in minecraft:overworld run fill 588 272 -1809 588 273 -1809 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 588 271 -1808 minecraft:dirt_path
+execute in minecraft:overworld run fill 588 272 -1808 588 273 -1808 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 589 271 -1814 minecraft:dirt_path
+execute in minecraft:overworld run fill 589 272 -1814 589 273 -1814 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 589 271 -1813 minecraft:dirt_path
+execute in minecraft:overworld run fill 589 272 -1813 589 273 -1813 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 589 271 -1812 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 589 272 -1812 589 273 -1812 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 589 271 -1811 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 589 272 -1811 589 273 -1811 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 589 271 -1810 minecraft:gravel
+execute in minecraft:overworld run fill 589 272 -1810 589 273 -1810 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 589 271 -1809 minecraft:dirt_path
+execute in minecraft:overworld run fill 589 272 -1809 589 273 -1809 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 590 271 -1815 minecraft:dirt_path
+execute in minecraft:overworld run fill 590 272 -1815 590 273 -1815 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 590 271 -1814 minecraft:dirt_path
+execute in minecraft:overworld run fill 590 272 -1814 590 273 -1814 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 590 271 -1813 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 590 272 -1813 590 273 -1813 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 590 271 -1812 minecraft:dirt_path
+execute in minecraft:overworld run fill 590 272 -1812 590 273 -1812 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 590 271 -1811 minecraft:dirt_path
+execute in minecraft:overworld run fill 590 272 -1811 590 273 -1811 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 591 271 -1816 minecraft:dirt_path
+execute in minecraft:overworld run fill 591 272 -1816 591 273 -1816 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 591 271 -1815 minecraft:dirt_path
+execute in minecraft:overworld run fill 591 272 -1815 591 273 -1815 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 591 271 -1814 minecraft:dirt_path
+execute in minecraft:overworld run fill 591 272 -1814 591 273 -1814 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 591 271 -1813 minecraft:dirt_path
+execute in minecraft:overworld run fill 591 272 -1813 591 273 -1813 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 591 271 -1812 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 591 272 -1812 591 273 -1812 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 592 271 -1817 minecraft:dirt_path
+execute in minecraft:overworld run fill 592 272 -1817 592 273 -1817 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 592 271 -1816 minecraft:dirt_path
+execute in minecraft:overworld run fill 592 272 -1816 592 273 -1816 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 592 271 -1815 minecraft:dirt_path
+execute in minecraft:overworld run fill 592 272 -1815 592 273 -1815 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 592 271 -1814 minecraft:gravel
+execute in minecraft:overworld run fill 592 272 -1814 592 273 -1814 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 592 271 -1813 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 592 272 -1813 592 273 -1813 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 593 271 -1818 minecraft:dirt_path
+execute in minecraft:overworld run fill 593 272 -1818 593 273 -1818 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 593 271 -1817 minecraft:dirt_path
+execute in minecraft:overworld run fill 593 272 -1817 593 273 -1817 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 593 271 -1816 minecraft:dirt_path
+execute in minecraft:overworld run fill 593 272 -1816 593 273 -1816 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 593 271 -1815 minecraft:dirt_path
+execute in minecraft:overworld run fill 593 272 -1815 593 273 -1815 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 593 271 -1814 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 593 272 -1814 593 273 -1814 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 594 271 -1819 minecraft:gravel
+execute in minecraft:overworld run fill 594 272 -1819 594 273 -1819 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 594 271 -1818 minecraft:dirt_path
+execute in minecraft:overworld run fill 594 272 -1818 594 273 -1818 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 594 271 -1817 minecraft:dirt_path
+execute in minecraft:overworld run fill 594 272 -1817 594 273 -1817 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 594 271 -1816 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 594 272 -1816 594 273 -1816 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 594 271 -1815 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 594 272 -1815 594 273 -1815 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 595 271 -1820 minecraft:gravel
+execute in minecraft:overworld run fill 595 272 -1820 595 273 -1820 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 595 271 -1819 minecraft:gravel
+execute in minecraft:overworld run fill 595 272 -1819 595 273 -1819 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 595 271 -1818 minecraft:dirt_path
+execute in minecraft:overworld run fill 595 272 -1818 595 273 -1818 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 595 271 -1817 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 595 272 -1817 595 273 -1817 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 595 271 -1816 minecraft:dirt_path
+execute in minecraft:overworld run fill 595 272 -1816 595 273 -1816 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 596 271 -1821 minecraft:dirt_path
+execute in minecraft:overworld run fill 596 272 -1821 596 273 -1821 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 596 271 -1820 minecraft:dirt_path
+execute in minecraft:overworld run fill 596 272 -1820 596 273 -1820 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 596 271 -1819 minecraft:dirt_path
+execute in minecraft:overworld run fill 596 272 -1819 596 273 -1819 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 596 271 -1818 minecraft:dirt_path
+execute in minecraft:overworld run fill 596 272 -1818 596 273 -1818 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 596 271 -1817 minecraft:gravel
+execute in minecraft:overworld run fill 596 272 -1817 596 273 -1817 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 597 271 -1822 minecraft:dirt_path
+execute in minecraft:overworld run fill 597 272 -1822 597 273 -1822 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 597 271 -1821 minecraft:dirt_path
+execute in minecraft:overworld run fill 597 272 -1821 597 273 -1821 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 597 271 -1820 minecraft:dirt_path
+execute in minecraft:overworld run fill 597 272 -1820 597 273 -1820 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 597 271 -1819 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 597 272 -1819 597 273 -1819 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 597 271 -1818 minecraft:gravel
+execute in minecraft:overworld run fill 597 272 -1818 597 273 -1818 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 598 271 -1823 minecraft:dirt_path
+execute in minecraft:overworld run fill 598 272 -1823 598 273 -1823 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 598 271 -1822 minecraft:dirt_path
+execute in minecraft:overworld run fill 598 272 -1822 598 273 -1822 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 598 271 -1821 minecraft:dirt_path
+execute in minecraft:overworld run fill 598 272 -1821 598 273 -1821 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 598 271 -1820 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 598 272 -1820 598 273 -1820 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 598 271 -1819 minecraft:dirt_path
+execute in minecraft:overworld run fill 598 272 -1819 598 273 -1819 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 599 271 -1824 minecraft:dirt_path
+execute in minecraft:overworld run fill 599 272 -1824 599 273 -1824 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 599 271 -1823 minecraft:dirt_path
+execute in minecraft:overworld run fill 599 272 -1823 599 273 -1823 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 599 271 -1822 minecraft:gravel
+execute in minecraft:overworld run fill 599 272 -1822 599 273 -1822 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 599 271 -1821 minecraft:dirt_path
+execute in minecraft:overworld run fill 599 272 -1821 599 273 -1821 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 599 271 -1820 minecraft:dirt_path
+execute in minecraft:overworld run fill 599 272 -1820 599 273 -1820 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 600 271 -1825 minecraft:dirt_path
+execute in minecraft:overworld run fill 600 272 -1825 600 273 -1825 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 600 271 -1824 minecraft:dirt_path
+execute in minecraft:overworld run fill 600 272 -1824 600 273 -1824 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 600 271 -1823 minecraft:gravel
+execute in minecraft:overworld run fill 600 272 -1823 600 273 -1823 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 600 271 -1822 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 600 272 -1822 600 273 -1822 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 600 271 -1821 minecraft:coarse_dirt
+execute in minecraft:overworld run fill 600 272 -1821 600 273 -1821 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 601 271 -1825 minecraft:dirt_path
+execute in minecraft:overworld run fill 601 272 -1825 601 273 -1825 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 601 271 -1824 minecraft:dirt_path
+execute in minecraft:overworld run fill 601 272 -1824 601 273 -1824 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 601 271 -1823 minecraft:dirt_path
+execute in minecraft:overworld run fill 601 272 -1823 601 273 -1823 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 601 271 -1822 minecraft:dirt_path
+execute in minecraft:overworld run fill 601 272 -1822 601 273 -1822 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 602 271 -1825 minecraft:dirt_path
+execute in minecraft:overworld run fill 602 272 -1825 602 273 -1825 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 602 271 -1824 minecraft:dirt_path
+execute in minecraft:overworld run fill 602 272 -1824 602 273 -1824 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 602 271 -1823 minecraft:dirt_path
+execute in minecraft:overworld run fill 602 272 -1823 602 273 -1823 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 603 271 -1825 minecraft:dirt_path
+execute in minecraft:overworld run fill 603 272 -1825 603 273 -1825 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 603 271 -1824 minecraft:dirt_path
+execute in minecraft:overworld run fill 603 272 -1824 603 273 -1824 minecraft:air replace minecraft:snow
+execute in minecraft:overworld run setblock 569 268 -1787 minecraft:cobblestone_slab[type=bottom]
+execute in minecraft:overworld run setblock 570 268 -1786 minecraft:cobblestone_slab[type=bottom]
+execute in minecraft:overworld run setblock 572 270 -1794 minecraft:cobblestone_slab[type=bottom]
+execute in minecraft:overworld run setblock 573 270 -1794 minecraft:cobblestone_slab[type=bottom]
+execute in minecraft:overworld run setblock 574 270 -1793 minecraft:cobblestone_slab[type=bottom]
+execute in minecraft:overworld run setblock 575 270 -1793 minecraft:cobblestone_slab[type=bottom]
+execute in minecraft:overworld run setblock 577 271 -1800 minecraft:cobblestone_slab[type=bottom]
+execute in minecraft:overworld run setblock 578 271 -1800 minecraft:cobblestone_slab[type=bottom]
+execute in minecraft:overworld run setblock 579 271 -1799 minecraft:cobblestone_slab[type=bottom]

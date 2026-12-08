@@ -3,6 +3,13 @@
 // Ops:  /ttl boss summon <id> [x y z]   summon a boss: at x y z in the dimension the command runs in (use `execute in <dim> run`),
 //                                       else at its arena (bosses.toml), else where the player running it stands. Skips the
 //                                       cooldown and `requires`, but a bound arena (radius) still refuses a spot outside it.
+//       /ttl boss summon <id> x y z unbound   the same, but held neither to the boss's arena nor to the continent (tests on
+//                                       the probe platform at sea)
+//       /ttl boss sweep                 run the orphan sweep now (boss entities and minions without a record, untagged
+//                                       leftovers in the area of a fight that ended within leftover_minutes)
+//       /ttl boss sweep near <r>        discard every untagged `leftovers` entity (Ifrits, Ifrit clones, ...) within r blocks
+//                                       of where it runs (`execute in <dim> positioned <x y z> run ...`): the one-off for
+//                                       leftovers from before the fix; outside a fight's area nothing else removes them
 //       /ttl boss list                  every boss: tier, fixed spawn (kind, place, summoner conditions), wild chance, state while one is out
 //       /ttl boss wild                  the wild roll: knobs, today's starts, what is roaming, every boss's chance per day
 //       /ttl boss wild roll <id> [player]   start a wild boss near the player (default: you) now: no chance, region, weather or day cap, but
@@ -32,6 +39,10 @@
 //       /ttl boss expect <player> continent here <yes|no>             whether the player stands on the canon continent
 //       /ttl boss expect <player> story <id> <yes|no>                 whether a story (not wild) instance of that id is out
 //       /ttl boss expect <player> echo <id> <yes|no>                  whether an out-there instance of that id is an echo
+//       /ttl boss expect <player> adopted <id> <yes|no>               whether a `spawns` entity within the boss's range of the
+//                                                                     player carries the minion tag of a live fight of that id
+//       /ttl boss expect <player> leftovers <id> <n>                  `spawns` + `leftovers` entities (tagged or not) within the
+//                                                                     boss's range of the player
 //       /ttl boss expect <player> gate <id> <yes|no>                  whether the player may summon the boss (cooldown ignored; requires + spawn.stages)
 //       /ttl boss expect <player> spawn <id> <kind|none>              the fixed spawn kind (quest, altar, statue, event)
 //       /ttl boss expect <player> wild <id> <yes|no>                  whether an out-there instance of that id came from the wild roll
@@ -55,12 +66,17 @@ ServerEvents.commandRegistry(event => {
   var say = (ctx, line) => ctx.source.sendSystemMessage(Text.of(line))
   var arg = (ctx, name) => String(Arguments.STRING.getResult(ctx, name))
 
-  var summon = withPos => ctx => {
+  var summon = (withPos, unbound) => ctx => {
     var server = ctx.source.getServer()
     var id = arg(ctx, 'id').toLowerCase()
     var level = ctx.source.getLevel()
     var dim = String(level.dimension)
     var opts = { force: true, by: String(ctx.source.getTextName()) }
+    // `unbound`: not held to the boss's arena nor to the continent (a test on the probe platform at sea).
+    if (unbound) {
+      opts.unbound = true
+      opts.anywhere = true
+    }
     if (withPos) {
       opts.dim = dim
       opts.x = Number(Arguments.INTEGER.getResult(ctx, 'x'))
@@ -74,6 +90,45 @@ ServerEvents.commandRegistry(event => {
     if (error) throw error
     say(ctx, `boss ${id}: summoning (it appears in a second or two; see the log)`)
     return 1
+  }
+
+  var sweep = ctx => {
+    var r = TtlBoss.sweepOrphans(ctx.source.getServer())
+    say(ctx, `boss: sweep discarded ${r.orphans} orphan(s) and ${r.leftovers} leftover(s)`)
+    return 1
+  }
+
+  // `sweep near <r>`: a one-off for leftovers from before the fix (ops): every untagged `leftovers` entity of any boss
+  // within r blocks of where the command runs (`execute positioned ... run`), discarded without a death (a killed Ifrit
+  // would bring its Shizu back).
+  var sweepNear = ctx => {
+    var server = ctx.source.getServer()
+    var r = Number(Arguments.INTEGER.getResult(ctx, 'r'))
+    if (!(r >= 1 && r <= 512)) throw 'r must be 1..512'
+    var pos = ctx.source.getPosition()
+    var types = {}
+    TtlBoss.defs().forEach(d => (d.leftovers || []).forEach(t => { types[String(t)] = true }))
+    var areas = [{ x: pos.x(), z: pos.z(), r: r, types: types }]
+    var active = TtlBoss.load(server)
+    var list = []
+    ctx.source.getLevel().getEntities().forEach(e => { if (TtlBoss.isLeftover(e, areas, active)) list.push(e) })
+    list.forEach(e => e.discard())
+    console.info(`[ttl] boss: sweep near ${Math.floor(pos.x())} ${Math.floor(pos.z())} r ${r} discarded ${list.length} leftover(s) (by ${ctx.source.getTextName()})`)
+    say(ctx, `boss: discarded ${list.length} untagged ${Object.keys(types).join('/')} within ${r} blocks`)
+    return 1
+  }
+
+  // Entities of a boss's `spawns` + `leftovers` types within its range of the player: [entity].
+  var spawnedNear = (server, target, def) => {
+    var types = TtlBoss.typeSet((def.spawns || []).concat(def.leftovers || []))
+    var out = []
+    target.level.getEntities().forEach(e => {
+      if (!types[String(e.type)] || !e.isAlive()) return
+      var dx = e.getX() - target.getX()
+      var dz = e.getZ() - target.getZ()
+      if (dx * dx + dz * dz <= def.range * def.range) out.push(e)
+    })
+    return out
   }
 
   var list = ctx => {
@@ -304,6 +359,19 @@ ServerEvents.commandRegistry(event => {
         if (field === 'story' ? !st[k3].wild : !!st[k3].echo) hit = true
       }
       got = yesno(hit)
+    } else if (field === 'adopted' || field === 'leftovers') {
+      var sd = TtlBoss.def(a)
+      if (!sd) throw `unknown boss ${a}`
+      var near = spawnedNear(server, target, sd)
+      if (field === 'leftovers') {
+        got = String(near.length)
+      } else {
+        var live = TtlBoss.load(server)
+        got = yesno(near.some(e => {
+          var mk = TtlBoss.minionKeyOf(e)
+          return !!mk && !!live[mk] && live[mk].id === a
+        }))
+      }
     } else if (field === 'gate') {
       var gated = TtlBoss.def(a)
       if (!gated) throw `unknown boss ${a}`
@@ -348,7 +416,7 @@ ServerEvents.commandRegistry(event => {
       say(ctx, `boss ${target.username}: cores ${a} = ${b} as expected`)
       return 1
     } else {
-      throw `unknown field ${field} (stage, defeated, kills, active, cooldown, busy, queued, ready, cansummon, summonhere, continent, story, echo, gate, spawn, wild, wildblock, chance, wildregion or cores)`
+      throw `unknown field ${field} (stage, defeated, kills, active, cooldown, busy, queued, ready, cansummon, summonhere, continent, story, echo, adopted, leftovers, gate, spawn, wild, wildblock, chance, wildregion or cores)`
     }
     if (got !== b) throw `${target.username}: expected ${field} ${a} = ${b}, got ${got}`
     say(ctx, `boss ${target.username}: ${field} ${a} = ${b} as expected`)
@@ -381,8 +449,12 @@ ServerEvents.commandRegistry(event => {
           .executes(logged(summon(false)))
           .then(Commands.argument('x', Arguments.INTEGER.create(event))
             .then(Commands.argument('y', Arguments.INTEGER.create(event))
-              .then(Commands.argument('z', Arguments.INTEGER.create(event)).executes(logged(summon(true))))))))
+              .then(Commands.argument('z', Arguments.INTEGER.create(event)).executes(logged(summon(true, false)))
+                .then(Commands.literal('unbound').executes(logged(summon(true, true)))))))))
       .then(Commands.literal('list').executes(logged(list)))
+      .then(Commands.literal('sweep').executes(logged(sweep))
+        .then(Commands.literal('near')
+          .then(Commands.argument('r', Arguments.INTEGER.create(event)).executes(logged(sweepNear)))))
       .then(Commands.literal('wild')
         .executes(logged(wildStatus))
         .then(Commands.literal('roll')

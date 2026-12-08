@@ -1,0 +1,53 @@
+# What a boss's own mod spawns (bosses.toml `spawns` / `leftovers`, bosses/boss.js; fix 29/11/2026: 20 Ifrits and 9 Ifrit
+# clones left by local tests burned the forest at the R2 spawn). Tensura's Shizu becomes an untagged tensura:ifrit at 0 hp.
+# Runs on the probe platform (x 0, y 150, z -3000, open sea): `summon ... unbound` holds Shizu to neither her Tempest arena
+# nor the continent. Every assertion is a `ttl boss expect` ("ttl: ..." when it does not hold); the two `execute if|unless entity`
+# below say "Test passed". Test Ifrits carry DeathLootTable empty, should one ever die.
+# Expect in the log: "[ttl] boss: tensura:ifrit spawned by the fight k<n> ...: tagged as its minion" and
+# "[ttl] boss: shizu (k<n>) left 1 untagged tensura:ifrit/tensura:ifrit_clone behind: discarded".
+ttlbot spawn TtlBotProbe
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl boss reset TtlBotProbe
+ttl boss abort shizu
+ttl boss sweep
+ttl boss expect TtlBotProbe leftovers shizu 0
+# Part 1: Shizu brought to 0 hp turns into an Ifrit; the Ifrit is tagged as the fight's minion and leaves with the fight
+# (the fight ends when Shizu stays gone for three polls: finish, then cleanup).
+execute in minecraft:overworld run ttl boss summon shizu 0 150 -3000 unbound
+@until 30 ttl boss expect TtlBotProbe fighting shizu yes
+execute in minecraft:overworld run kill @e[tag=ttl.boss,tag=ttl.bossid.shizu,x=0,y=150,z=-3000,distance=..40]
+@until 10 ttl boss expect TtlBotProbe adopted shizu yes
+@until 30 ttl boss expect TtlBotProbe active shizu no
+@until 10 ttl boss expect TtlBotProbe leftovers shizu 0
+# Part 2: the abort path. A fresh Ifrit that joins during the fight is adopted by the spawn hook; a stand-in "missed" Ifrit
+# (it carries a ttl tag, so the hook leaves it alone) is discarded by the end-of-fight fallback.
+execute in minecraft:overworld run ttl boss summon shizu 0 150 -3000 unbound
+@until 30 ttl boss expect TtlBotProbe fighting shizu yes
+execute in minecraft:overworld run summon tensura:ifrit 4 151 -2996 {NoAI:1b,DeathLootTable:"minecraft:empty"}
+execute in minecraft:overworld run summon tensura:ifrit -4 151 -2996 {NoAI:1b,DeathLootTable:"minecraft:empty",Tags:["ttl.test.ifrit"]}
+@until 5 ttl boss expect TtlBotProbe adopted shizu yes
+ttl boss expect TtlBotProbe leftovers shizu 2
+ttl boss abort shizu
+@until 30 ttl boss expect TtlBotProbe active shizu no
+@until 10 ttl boss expect TtlBotProbe leftovers shizu 0
+# Part 3: the orphan sweep keeps clearing the area of an ended fight (leftover_minutes) and nothing outside it: an Ifrit
+# 120 blocks away (a wild Tensura one, as far as the framework knows) survives the sweep.
+execute in minecraft:overworld run forceload add 0 -2880
+execute in minecraft:overworld run summon tensura:ifrit 0 151 -2880 {NoAI:1b,NoGravity:1b,DeathLootTable:"minecraft:empty",Tags:["ttl.test.far"]}
+execute in minecraft:overworld run summon tensura:ifrit_clone 3 151 -2997 {NoAI:1b,DeathLootTable:"minecraft:empty",Tags:["ttl.test.ifrit"]}
+ttl boss expect TtlBotProbe leftovers shizu 1
+ttl boss sweep
+ttl boss expect TtlBotProbe leftovers shizu 0
+execute in minecraft:overworld if entity @e[tag=ttl.test.far]
+# The ops one-off for leftovers from before the fix: `sweep near <r>` where it runs (also "Test passed" below).
+execute in minecraft:overworld positioned 0 151 -2880 run ttl boss sweep near 8
+execute in minecraft:overworld unless entity @e[tag=ttl.test.far]
+execute in minecraft:overworld run forceload remove 0 -2880
+# Clean up: no stage, kill, cooldown or arena gap left on the bot or the world.
+ttl boss reset TtlBotProbe
+ttl boss cooldown clear shizu tests
+ttl boss arena clear shizu
+ttl probe cleanup
+ttlbot remove TtlBotProbe

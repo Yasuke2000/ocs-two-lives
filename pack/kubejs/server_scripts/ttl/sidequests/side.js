@@ -234,6 +234,8 @@ const TtlSide = {
     if (!e) return false
     TtlSideNpc.health(server, e, Number(this.set().client_hp))
     TtlSideNpc.cmd(server, e, `objective {npc} set follow player ${player.username}`)
+    // It walks after the soul; Easy NPC teleports it only at leash - 8 blocks (its default of 12 made it hop, 29/11/2026).
+    if (typeof TtlWalk !== 'undefined') TtlWalk.tuneFollow(e, 'FOLLOW_PLAYER', Number(this.set().client_speed || 0.5), Math.max(12, Number(this.set().leash) - 8))
     var to = TtlSidePlaces.resolve(server, String(def.to), null, true)
     rec.st.npc = TtlSideNpc.uuidOf(e)
     rec.st.dim = pos.dim

@@ -1,0 +1,76 @@
+{
+"pieces": {
+"b3_r_area3_sand_m27_m4_0": {
+"origin": [
+-3412,
+71,
+-448
+],
+"size": [
+83,
+4,
+63
+],
+"cells": 60,
+"region": "r.area3_sand",
+"sha256": "b183451a1a1598a0",
+"placed": true,
+"answer": "Loaded template \"ttlterrain:b3_r_area3_sand_m27_m4_0\" at -3412, 71, -448",
+"time": "29/11/2026 19:18:19"
+},
+"b3_r_area3_sand_m26_m4_0": {
+"origin": [
+-3328,
+70,
+-484
+],
+"size": [
+40,
+3,
+36
+],
+"cells": 45,
+"region": "r.area3_sand",
+"sha256": "425683bc293b4303",
+"placed": true,
+"answer": "Loaded template \"ttlterrain:b3_r_area3_sand_m26_m4_0\" at -3328, 70, -484",
+"time": "29/11/2026 19:18:23"
+},
+"b3_r_area3_sand_m28_m3_0": {
+"origin": [
+-3505,
+67,
+-380
+],
+"size": [
+46,
+4,
+10
+],
+"cells": 44,
+"region": "r.area3_sand",
+"sha256": "20ed459a50d2c37a",
+"placed": true,
+"answer": "Loaded template \"ttlterrain:b3_r_area3_sand_m28_m3_0\" at -3505, 67, -380",
+"time": "29/11/2026 19:18:27"
+},
+"b3_r_area3_sand_m27_m3_0": {
+"origin": [
+-3456,
+68,
+-384
+],
+"size": [
+41,
+5,
+14
+],
+"cells": 19,
+"region": "r.area3_sand",
+"sha256": "1100e0420109d00d",
+"placed": true,
+"answer": "TtlBotAbY reset to Life 1 (uniques through the registry, 0 other abilities revoked, body reset to a fresh Human)\nLoaded template \"ttlterrain:b3_r_area3_sand_m27",
+"time": "29/11/2026 19:18:31"
+}
+}
+}

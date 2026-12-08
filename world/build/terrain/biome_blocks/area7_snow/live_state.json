@@ -1,0 +1,256 @@
+{
+"pieces": {
+"b7_r_area7_snow_1_16_0": {
+"origin": [
+128,
+203,
+2160
+],
+"size": [
+16,
+32,
+16
+],
+"cells": 256,
+"region": "r.area7_snow",
+"sha256": "f7dc55d686e9acf8",
+"placed": true,
+"answer": "Loaded template \"ttlterrain:b7_r_area7_snow_1_16_0\" at 128, 203, 2160",
+"time": "29/11/2026 19:44:20"
+},
+"b7_r_area7_snow_0_17_0": {
+"origin": [
+32,
+176,
+2176
+],
+"size": [
+96,
+65,
+128
+],
+"cells": 8952,
+"region": "r.area7_snow",
+"sha256": "9860a8cc708675cf",
+"placed": true,
+"answer": "Loaded template \"ttlterrain:b7_r_area7_snow_0_17_0\" at 32, 176, 2176",
+"time": "29/11/2026 19:44:25"
+},
+"b7_r_area7_snow_1_17_0": {
+"origin": [
+128,
+203,
+2176
+],
+"size": [
+128,
+39,
+128
+],
+"cells": 8510,
+"region": "r.area7_snow",
+"sha256": "2254f59863c6ee40",
+"placed": true,
+"answer": "Loaded template \"ttlterrain:b7_r_area7_snow_1_17_0\" at 128, 203, 2176",
+"time": "29/11/2026 19:44:29"
+},
+"b7_r_area7_snow_2_17_0": {
+"origin": [
+256,
+184,
+2192
+],
+"size": [
+96,
+58,
+112
+],
+"cells": 6553,
+"region": "r.area7_snow",
+"sha256": "70d4e0a27998315b",
+"placed": true,
+"answer": "Loaded template \"ttlterrain:b7_r_area7_snow_2_17_0\" at 256, 184, 2192",
+"time": "29/11/2026 19:44:33"
+},
+"b7_r_area7_snow_0_18_0": {
+"origin": [
+32,
+206,
+2304
+],
+"size": [
+96,
+38,
+128
+],
+"cells": 10144,
+"region": "r.area7_snow",
+"sha256": "044cdfff2659cd7a",
+"placed": true,
+"answer": "Loaded template \"ttlterrain:b7_r_area7_snow_0_18_0\" at 32, 206, 2304",
+"time": "29/11/2026 19:44:38"
+},
+"b7_r_area7_snow_1_18_0": {
+"origin": [
+128,
+215,
+2304
+],
+"size": [
+128,
+32,
+128
+],
+"cells": 8991,
+"region": "r.area7_snow",
+"sha256": "0f430c80e91bc064",
+"placed": true,
+"answer": "Loaded template \"ttlterrain:b7_r_area7_snow_1_18_0\" at 128, 215, 2304",
+"time": "29/11/2026 19:44:42"
+},
+"b7_r_area7_snow_2_18_0": {
+"origin": [
+256,
+191,
+2304
+],
+"size": [
+128,
+48,
+128
+],
+"cells": 14448,
+"region": "r.area7_snow",
+"sha256": "d6eae77d6782a112",
+"placed": true,
+"answer": "Loaded template \"ttlterrain:b7_r_area7_snow_2_18_0\" at 256, 191, 2304",
+"time": "29/11/2026 19:44:47"
+},
+"b7_r_area7_snow_0_19_0": {
+"origin": [
+80,
+204,
+2432
+],
+"size": [
+48,
+33,
+112
+],
+"cells": 4244,
+"region": "r.area7_snow",
+"sha256": "841ddc46967436ca",
+"placed": true,
+"answer": "Loaded template \"ttlterrain:b7_r_area7_snow_0_19_0\" at 80, 204, 2432",
+"time": "29/11/2026 19:44:51"
+},
+"b7_r_area7_snow_1_19_0": {
+"origin": [
+128,
+213,
+2432
+],
+"size": [
+128,
+37,
+128
+],
+"cells": 9544,
+"region": "r.area7_snow",
+"sha256": "986472cdec1a682e",
+"placed": true,
+"answer": "Loaded template \"ttlterrain:b7_r_area7_snow_1_19_0\" at 128, 213, 2432",
+"time": "29/11/2026 19:44:55"
+},
+"b7_r_area7_snow_2_19_0": {
+"origin": [
+256,
+199,
+2432
+],
+"size": [
+128,
+44,
+128
+],
+"cells": 14907,
+"region": "r.area7_snow",
+"sha256": "3488b13c8db20ecd",
+"placed": true,
+"answer": "Loaded template \"ttlterrain:b7_r_area7_snow_2_19_0\" at 256, 199, 2432",
+"time": "29/11/2026 19:45:00"
+},
+"b7_r_area7_snow_1_20_0": {
+"origin": [
+144,
+178,
+2560
+],
+"size": [
+112,
+67,
+128
+],
+"cells": 7826,
+"region": "r.area7_snow",
+"sha256": "bffc60aeeb627ef8",
+"placed": true,
+"answer": "Loaded template \"ttlterrain:b7_r_area7_snow_1_20_0\" at 144, 178, 2560",
+"time": "29/11/2026 19:45:04"
+},
+"b7_r_area7_snow_2_20_0": {
+"origin": [
+256,
+183,
+2560
+],
+"size": [
+112,
+62,
+128
+],
+"cells": 9953,
+"region": "r.area7_snow",
+"sha256": "4524b36ee2e0f82e",
+"placed": true,
+"answer": "Loaded template \"ttlterrain:b7_r_area7_snow_2_20_0\" at 256, 183, 2560",
+"time": "29/11/2026 19:45:08"
+},
+"b7_r_area7_snow_1_21_0": {
+"origin": [
+240,
+208,
+2688
+],
+"size": [
+16,
+33,
+16
+],
+"cells": 256,
+"region": "r.area7_snow",
+"sha256": "6b7b797cddf60f35",
+"placed": true,
+"answer": "Loaded template \"ttlterrain:b7_r_area7_snow_1_21_0\" at 240, 208, 2688",
+"time": "29/11/2026 19:45:12"
+},
+"b7_r_area7_snow_2_21_0": {
+"origin": [
+256,
+193,
+2688
+],
+"size": [
+16,
+41,
+16
+],
+"cells": 253,
+"region": "r.area7_snow",
+"sha256": "8b9acd4562062860",
+"placed": true,
+"answer": "Loaded template \"ttlterrain:b7_r_area7_snow_2_21_0\" at 256, 193, 2688",
+"time": "29/11/2026 19:45:16"
+}
+}
+}
