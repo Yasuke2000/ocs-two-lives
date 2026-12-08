@@ -435,7 +435,12 @@ to the bit (the self-check proves it), so the Lerfing world keeps generating its
   tick (a one-block fall); `ttl:design_road` (step `top_layer_modification`) lays the zone palette
   (`configured_feature/design_road.json`: `default`/`J` Jura mix, `D` the Canaat stone, `trail`) on the designed corridor,
   slabs on one-block rises, clears 4 blocks above, bridges 2 above the water with railings and pillars, and a lantern post
-  every 40 blocks along the main roads of `roads.json`, sides alternating.
+  every 40 blocks along the main roads of `roads.json`, sides alternating. Under the surface it fills dirt down to the
+  ground; where the ground lies more than `fill` (12) blocks lower (a dry gorge the corridor spans) the column becomes a
+  timber bridge instead (surface on one plank layer, fence railing on the edge, log pillar every 5, `dry_bridge`), and the
+  non-road columns within `batter` (4) blocks get a 1:1 grass slope up to the road when that takes at most `batter_depth`
+  (6) blocks (no water, no site plate). Before 30/11/2026 the fill stopped after 12 blocks and could hang in the air, and
+  raised roads had bare dirt walls (live QA 29/11, `world/build/receipts/live_qa_2026-11-29.md`).
 - **Checks.** `/ttlsite status`, `/ttlsite list`, `/ttlsite at <x> <z>`, `/ttlsite check <id>|all` (flatness mean
   |surface - ground| <= 1.5, no aquifer water or lava within 16 blocks of the ground over r + dry_margin; carve sites
   report their cover; read from the generator's noise, nothing generated), `/ttlmap` prints the rasters at the
