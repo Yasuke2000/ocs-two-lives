@@ -13,8 +13,8 @@
 #
 # Run it ON the cluster node: the bot token is read from the Kubernetes secret at runtime only and is never printed,
 # logged or written to a file (it is also kept out of the process arguments). Copy the messages to the node first:
-#   python tools/gen_ttl_commands.py --discord | ssh -o LogLevel=ERROR root@100.109.28.21 'cat > /tmp/ttl-commands-discord.md'
-#   ssh -o LogLevel=ERROR root@100.109.28.21 'bash -s -- /tmp/ttl-commands-discord.md' < tools/post_ttl_commands.sh
+#   python tools/gen_ttl_commands.py --discord | ssh -o LogLevel=ERROR "$TTL_NODE" 'cat > /tmp/ttl-commands-discord.md'
+#   ssh -o LogLevel=ERROR "$TTL_NODE" 'bash -s -- /tmp/ttl-commands-discord.md' < tools/post_ttl_commands.sh
 # Without network or token: `bash tools/post_ttl_commands.sh <file> --dry-run` prints the messages it would post.
 # Needs bash 4, curl and jq (all on the node).
 set -u

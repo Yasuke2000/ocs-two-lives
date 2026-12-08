@@ -8,8 +8,8 @@ or the layout). This file is generated:
 
 ```sh
 bash tools/discord_setup.sh --export-docs > docs/discord-guides.md
-ssh -o LogLevel=ERROR root@100.109.28.21 'bash -s' < tools/discord_setup.sh                # applies it (token read from the k8s secret, never printed)
-ssh -o LogLevel=ERROR root@100.109.28.21 'bash -s -- --wipe' < tools/discord_setup.sh      # first-time rebuild: also clears the messages of channels where the how-to is not first
+ssh -o LogLevel=ERROR "$TTL_NODE" 'bash -s' < tools/discord_setup.sh                # applies it (token read from the k8s secret, never printed)
+ssh -o LogLevel=ERROR "$TTL_NODE" 'bash -s -- --wipe' < tools/discord_setup.sh      # first-time rebuild: also clears the messages of channels where the how-to is not first
 ```
 
 `#name` below is a clickable channel mention in Discord. Messages are limited to 2000 characters. Existing channels
