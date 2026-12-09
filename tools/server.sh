@@ -2,7 +2,7 @@
 # Operate the homelab staging server (K3s node3, namespace ocs-two-lives).
 set -euo pipefail
 
-NODE="${TTL_NODE:-root@100.109.28.21}"
+NODE="${TTL_NODE:-}"
 NS=ocs-two-lives
 KUBECONFIG_TTL="${TTL_KUBECONFIG:-$HOME/.kube/ocs-two-lives.yaml}"
 KUBECTL=$(command -v kubectl || echo "/c/Program Files/Docker/Docker/resources/bin/kubectl.exe")
@@ -17,6 +17,7 @@ elif [ -f "$KUBECONFIG_TTL" ]; then
   rq() { printf '%s' "$1"; }
   TTL_DIRECT=1
 else
+  [ -n "$NODE" ] || { echo "set TTL_NODE to the SSH target of node3 (user@host) or provide the kubeconfig ~/.kube/ocs-two-lives.yaml" >&2; exit 2; }
   k() { ssh -n -o ConnectTimeout=10 -o LogLevel=ERROR "$NODE" "k3s kubectl -n $NS $*"; }
   rq() { printf '%q' "$1"; }
 fi

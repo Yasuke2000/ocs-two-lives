@@ -14,8 +14,8 @@
 #
 # Run it ON the cluster node: the bot token is read from the Kubernetes secret at runtime only and is never printed,
 # logged or written to a file (it is also kept out of the process arguments). Copy the file to the node first:
-#   ssh -o LogLevel=ERROR root@100.109.28.21 'cat > /tmp/roadmap-public.md' < docs/roadmap-public.md
-#   ssh -o LogLevel=ERROR root@100.109.28.21 'bash -s -- /tmp/roadmap-public.md' < tools/post_roadmap.sh
+#   ssh -o LogLevel=ERROR "$TTL_NODE" 'cat > /tmp/roadmap-public.md' < docs/roadmap-public.md
+#   ssh -o LogLevel=ERROR "$TTL_NODE" 'bash -s -- /tmp/roadmap-public.md' < tools/post_roadmap.sh
 # Without network or token: `bash tools/post_roadmap.sh docs/roadmap-public.md --dry-run` prints the messages.
 # Needs bash 4, curl and jq (all on the node).
 set -u

@@ -10,7 +10,7 @@ import subprocess
 from pathlib import Path
 
 NS = "ocs-two-lives"
-NODE = os.environ.get("TTL_NODE", "root@100.109.28.21")
+NODE = os.environ.get("TTL_NODE", "")
 KUBECONFIG = Path(os.environ.get("TTL_KUBECONFIG", Path.home() / ".kube" / "ocs-two-lives.yaml"))
 
 
@@ -25,5 +25,7 @@ def mc(command: str) -> subprocess.CompletedProcess:
     if KUBECONFIG.is_file():
         return subprocess.run([kubectl(), "--kubeconfig", str(KUBECONFIG), "-n", NS, "exec", "deploy/mc", "--",
                                "sh", "-c", command], capture_output=True)
+    if not NODE:
+        raise SystemExit("set TTL_NODE to the SSH target of node3 (user@host) or provide the kubeconfig ~/.kube/ocs-two-lives.yaml")
     return subprocess.run(["ssh", "-n", "-o", "ConnectTimeout=10", "-o", "LogLevel=ERROR", NODE,
                            f"k3s kubectl -n {NS} exec deploy/mc -- {command}"], capture_output=True)
