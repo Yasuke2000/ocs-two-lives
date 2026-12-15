@@ -120,9 +120,12 @@ def _shift(P, dz, dx, pad=1):
     return P[pad + dz:pad + dz + l, pad + dx:pad + dx + w]
 
 
-def dilate_cone(T0, free, slope, iters=600):
-    """smallest field >= T0 on free cells with D >= neighbour - slope * dist (pinned cells stay T0)"""
+def dilate_cone(T0, free, slope, iters=600, nosrc=None):
+    """smallest field >= T0 on free cells with D >= neighbour - slope * dist (pinned cells stay T0; `nosrc` cells,
+    builds, cast no skirt)"""
     D = T0.astype(np.float32).copy()
+    if nosrc is not None:
+        D[nosrc & ~free] = -1e9
     for _ in range(iters):
         P = np.pad(D, 2, constant_values=-1e9)
         cand = np.max([_shift(P, dz, dx, 2) - slope * d for dz, dx, d in NB16], axis=0)
@@ -261,7 +264,9 @@ def target(area, mask_at, box, slope=1.0, cut=0, cut_slope=1.6, fin_r=2, fin_cut
         T0 = np.where(nofin, np.minimum(T0, np.maximum(E, Hc - cut)), T0)
     s = slope * (1.0 + noise - 2 * noise * ridged(X.astype(np.float64), Z.astype(np.float64), 40.0, 7))
     s = s.astype(np.float32)
-    D = dilate_cone(T0, free, s)
+    # a build (receipt box, built chunk, claim) casts no skirt: no scree cone round a tower or a wall
+    nosrc = ((m & (RECEIPT | 16 | 32)) > 0) | built
+    D = dilate_cone(T0, free, s, nosrc=nosrc)
     # the caps over and under the pinned columns are twice as steep as the skirt: a skirt may meet a road or a build at
     # 2:1 (no wall), and a skirt is not cut short by a pinned column far down the valley
     U = cone_from(Hc, pinned, 2 * slope, up=True)
@@ -531,6 +536,55 @@ def cmd_plan(a):
     print(json.dumps(doc))
 
 
+def verify(plan_dir, src):
+    """read back: per region, how many planned cells hold the new state, the old state, or something else"""
+    out = {}
+    for f in sorted(Path(plan_dir).glob("r.*.npz")):
+        new, old = reskin.load_plan(f)
+        reg = Path(src) / (f.stem + ".mca")
+        names = tlib.Names()
+        want = {}
+        for (x, y, z), s in new.items():
+            want.setdefault((x // 16, z // 16), []).append((x, y, z))
+        n = {"new": 0, "old": 0, "other": 0}
+        for c in tlib.iter_chunks(reg):
+            keys = want.get((c["xPos"], c["zPos"]))
+            if not keys:
+                continue
+            vol = tlib.chunk_volume(c, names, with_props=True)
+            for x, y, z in keys:
+                s = names.names[vol[y - tlib.YMIN, z & 15, x & 15]]
+                bare = lambda v: v.split("[")[0]
+                if bare(s) == bare(new[(x, y, z)]):
+                    n["new"] += 1
+                elif bare(s) == bare(old[(x, y, z)]):
+                    n["old"] += 1
+                else:
+                    n["other"] += 1
+        out[f.stem] = n
+    return out
+
+
+def live(plan_dir, tag, dry, pause):
+    """place a plan region by region; before each region wait while a human is online (heavy work only on an empty
+    server), watching the overworld TPS"""
+    import subprocess
+    import time
+    if dry:
+        return reskin.apply_live(plan_dir, tag, True, 0, pause=pause)
+    for f in sorted(Path(plan_dir).glob("r.*.npz")):
+        while True:
+            r = subprocess.run(["bash", str(tlib.ROOT / "tools" / "server.sh"), "who"], capture_output=True, text=True)
+            who = [h for h in r.stdout.strip().split(",") if h.strip() and "websocket" not in h]
+            if not who:
+                break
+            print(time.strftime("%H:%M:%S"), "online:", who, "- waiting", flush=True)
+            time.sleep(60)
+        tps = tlib.rcon("neoforge tps").splitlines()[:1]
+        print(time.strftime("%H:%M:%S"), f.stem, tps, flush=True)
+        reskin.apply_live(plan_dir, tag, False, 0, [f.stem], pause=pause)
+
+
 def cmd_measure(a):
     _, mask_at = load_mask(a.mask)
     box = a.box
@@ -565,6 +619,9 @@ def main(argv=None):
     p.add_argument("--tag", required=True)
     p.add_argument("--dry", action="store_true")
     p.add_argument("--pause", type=float, default=reskin.PAUSE)
+    p = sub.add_parser("verify")
+    p.add_argument("plan")
+    p.add_argument("--src", required=True)
     p = sub.add_parser("measure")
     p.add_argument("box", nargs=4, type=int)
     p.add_argument("--src", required=True)
@@ -575,8 +632,10 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.cmd == "plan":
         cmd_plan(a)
+    elif a.cmd == "verify":
+        print(json.dumps(verify(a.plan, a.src)))
     elif a.cmd == "live":
-        reskin.apply_live(a.plan, a.tag, a.dry, 0, pause=a.pause)
+        live(a.plan, a.tag, a.dry, a.pause)
     else:
         cmd_measure(a)
     return 0
