@@ -459,6 +459,7 @@ const TtlAudit = {
 // Ops: /ttl audit                  every part (subs, entities, econ, keys, errors, notice, req)
 //      /ttl audit <part>           one part: subs | entities | econ | keys | errors | notice | req
 //      /ttl audit mark [clear]     start (or drop) the window the econ and errors parts count from
+//      /ttl audit expect <part> ok|fail   test hook: assert one part's verdict without printing its FAIL line
 ServerEvents.commandRegistry(event => {
   var { commands: Commands, arguments: Arguments } = event
   var ops = src => src.hasPermission(2)
@@ -497,6 +498,19 @@ ServerEvents.commandRegistry(event => {
     .then(Commands.literal('econ').executes(ctx => report(ctx, ['econ'])))
     .then(Commands.literal('keys').executes(ctx => report(ctx, ['keys'])))
     .then(Commands.literal('errors').executes(ctx => report(ctx, ['errors'])))
+    .then(Commands.literal('expect').then(Commands.argument('part', Arguments.STRING.create(event)).then(Commands.argument('want', Arguments.STRING.create(event)).executes(ctx => {
+      // test hook: `ttl audit expect <part> ok|fail` (a FAIL that a test provokes on purpose must not print "ttl: ")
+      var part = String(Arguments.STRING.getResult(ctx, 'part'))
+      var want = String(Arguments.STRING.getResult(ctx, 'want'))
+      var l = TtlAudit.run(ctx.source.getServer(), [part])[0]
+      var got = l.ok ? 'ok' : 'fail'
+      if (got !== want) {
+        ctx.source.sendSystemMessage(Text.red(`ttl: audit ${part}: expected ${want}, got ${got} (${l.text.replace(/^ttl: /, '')})`))
+        return 0
+      }
+      ctx.source.sendSystemMessage(Text.green(`audit ${part}: ${got} as expected`))
+      return 1
+    }))))
     .then(Commands.literal('notice').executes(ctx => report(ctx, ['notice'])))
     .then(Commands.literal('req').executes(ctx => report(ctx, ['req'])))
   event.register(Commands.literal('ttl').then(node))

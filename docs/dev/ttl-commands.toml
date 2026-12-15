@@ -1068,14 +1068,17 @@ newer_note = "`/ttl where` and `/locate place` came to main after that check and
 [audit]
 group = "ops"
 who = "staff"
-does = "The audit (ops/audit.js, GD-Q1, the wave gate): one ok/FAIL line per part (subordinates, ttl-tagged entities against their caps, sinks at least 80% of faucets, every stored ttl.* NBT string under the TtlStore chunk limit, no [ttl] error and no failed NBT string write in the log). Every part by default."
+does = "The audit (ops/audit.js, GD-Q1, the wave gate): one ok/FAIL line per part (subordinates, ttl-tagged entities against their caps, sinks at least 80% of faucets, every stored ttl.* NBT string under the TtlStore chunk limit, no [ttl] error and no failed NBT string write in the log, the World's Notice records, the request boards and caps). Every part by default."
 subs = [
   ["subs", "staff", "The roster: awake records against the retinue and server caps, orphan bodies, duplicate bodies, awake records of souls long offline."],
   ["entities", "staff", "Loaded ttl-tagged entities per kind against its cap (subordinates, legion, enemies, hybrid units, envoys, specialists)."],
   ["econ", "staff", "Faucets and sinks since the mark (else this economy week), staff tools left out: sinks must be at least 80% of faucets."],
   ["keys", "staff", "Every server and online player ttl.* key as saved: every stored NBT string (plain value or TtlStore chunk) at most TtlStore.LIMIT bytes of modified UTF-8; logical sizes, chunk counts, the largest; a value over 1 MB is a growth warning."],
   ["errors", "staff", "logs/latest.log since the mark (else since start): no [ttl] error, no other KubeJS script error and no \"Failed to write NBT String\" (a string saved empty)."],
+  ["notice", "staff", "The World's Notice records: tiers within the max tier, heat not negative, one waiting envoy of a kind, no stale queued reaction or envoy past its answer; records of gone nations counted."],
+  ["req", "staff", "Standing Requests: the boards rolled within 2 world days, board markets exist, no coffer below 0, online souls within their held, paid and weekly coin caps."],
   ["mark", "staff", "Start the window econ and errors count from (`clear` drops it)."],
+  ["expect", "test", "`<part> ok|fail`: assert one part's verdict without printing its FAIL line."],
 ]
 
 [day]

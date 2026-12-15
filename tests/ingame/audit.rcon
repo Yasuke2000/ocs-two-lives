@@ -1,0 +1,48 @@
+# The audit parts `notice` and `req` (ops/audit.js; GRAND_DESIGN §5.1 GD-Q1: "ttl audit gains notice and req"). On the Wave 0
+# probe platform with one real nation (two members). `ttl audit expect <part> ok|fail` asserts a verdict without printing a FAIL line.
+#   notice: the nation's record is sound; a tier above the server's max tier (tier 5 under the world test mark, where
+#   first_demon_lord is not reached, so the max is 4) fails; back to tier 1 it is sound again.
+#   req: the boards rolled today, every board market exists, the coffers are not negative, the online souls within caps.
+# Expect in the log: "[ttl] audit: audit notice: ok · ...", "[ttl] audit: audit req: ok · boards of day ...".
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotAudA
+ttlbot spawn TtlBotAudB
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotAudA drop
+ttl nation test TtlBotAudB leaveparty
+ttl nation test TtlBotAudA leaveparty
+ttl nation test TtlBotAudA life2
+execute in minecraft:overworld run tp TtlBotAudA 6 150 -2994
+ttl as TtlBotAudA ftbteams party create TtlBotAudParty
+ttl as TtlBotAudA ftbteams party invite TtlBotAudB
+ttl as TtlBotAudB ftbteams party join TtlBotAudA
+ttl nation test TtlBotAudA boss1
+ttl econ give TtlBotAudA 5000
+ttl nation expect TtlBotAudA try_found_TtlBotAudNat ok
+ttl notice test TtlBotAudA reset
+ttl notice test TtlBotAudA evclear
+ttl audit notice
+ttl audit expect notice ok
+ttl world testmark
+ttl notice test TtlBotAudA tier 5
+ttl audit expect notice fail
+ttl notice test TtlBotAudA tier 1
+ttl audit expect notice ok
+ttl world testrestore
+# req: a fresh roll is sound.
+ttl req roll
+ttl audit req
+ttl audit expect req ok
+# Clean up.
+ttl notice test TtlBotAudA reset
+ttl nation test TtlBotAudA drop
+ttl nation test TtlBotAudB leaveparty
+ttl nation test TtlBotAudA leaveparty
+ttl away test TtlBotAudA reset
+clear TtlBotAudA
+ttl probe cleanup
+ttlbot remove TtlBotAudA
+ttlbot remove TtlBotAudB
+ttlbot remove TtlBotProbe

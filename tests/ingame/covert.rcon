@@ -1,6 +1,6 @@
 # Covert operations (SO-I4: intel/covert.js; design/data/nations.toml [covert]; +lines nations/treaties.js grantCasus,
 # market/politics.js pactDay). Two real nations on the Wave 0 probe platform: A's TtlBotCovNatA and B's TtlBotCovNatB, each
-# owner with one fake roster record as its Envoy (the spymaster office). Rolls are pinned with `ttl covert test <p> seed
+# owner (with a second member: a nation needs two) with one fake roster record as its Envoy (the spymaster office). Rolls are pinned with `ttl covert test <p> seed
 # <success> <exposure>` (a roll under the percent succeeds / exposes). Costs at safety normal (x1.5): smear 4 silver = 60
 # bronze, bribe 5 silver = 75, counter 3 silver = 45 (1 silver = 10 bronze).
 #   1. Without a spymaster nothing runs and nothing is charged.
@@ -14,11 +14,15 @@
 ttlbot spawn TtlBotProbe
 ttlbot spawn TtlBotCovA
 ttlbot spawn TtlBotCovB
+ttlbot spawn TtlBotCovA2
+ttlbot spawn TtlBotCovB2
 @sleep 3
 ttl probe setup
 @sleep 1
 ttl nation test TtlBotCovA drop
 ttl nation test TtlBotCovB drop
+ttl nation test TtlBotCovA2 leaveparty
+ttl nation test TtlBotCovB2 leaveparty
 ttl nation test TtlBotCovA leaveparty
 ttl nation test TtlBotCovB leaveparty
 ttl nation test TtlBotCovA life2
@@ -31,6 +35,10 @@ execute in minecraft:overworld run tp TtlBotCovA 6 150 -2994
 execute in minecraft:overworld run tp TtlBotCovB -6 150 -2994
 ttl as TtlBotCovA ftbteams party create TtlBotCovPartyA
 ttl as TtlBotCovB ftbteams party create TtlBotCovPartyB
+ttl as TtlBotCovA ftbteams party invite TtlBotCovA2
+ttl as TtlBotCovA2 ftbteams party join TtlBotCovA
+ttl as TtlBotCovB ftbteams party invite TtlBotCovB2
+ttl as TtlBotCovB2 ftbteams party join TtlBotCovB
 ttl nation test TtlBotCovA boss1
 ttl nation test TtlBotCovB boss1
 ttl econ give TtlBotCovA 5000
@@ -110,6 +118,8 @@ ttl sub test TtlBotCovA fast off
 ttl sub test TtlBotCovB fast off
 ttl nation test TtlBotCovA drop
 ttl nation test TtlBotCovB drop
+ttl nation test TtlBotCovA2 leaveparty
+ttl nation test TtlBotCovB2 leaveparty
 ttl nation test TtlBotCovA leaveparty
 ttl nation test TtlBotCovB leaveparty
 ttl away test TtlBotCovA reset
@@ -119,4 +129,6 @@ clear TtlBotCovB
 ttl probe cleanup
 ttlbot remove TtlBotCovA
 ttlbot remove TtlBotCovB
+ttlbot remove TtlBotCovA2
+ttlbot remove TtlBotCovB2
 ttlbot remove TtlBotProbe
