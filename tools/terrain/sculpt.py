@@ -235,7 +235,7 @@ def target(area, mask_at, box, slope=1.0, cut=0, cut_slope=1.6, fin_r=2, fin_cut
         j, i = tlib.px_of(X, Z)
         dw = wa[np.clip(j, 0, wa.shape[0] - 1), np.clip(i, 0, wa.shape[1] - 1)] > 0
         hard &= ~(~area.wet & ~dw & ((m & (HARD & ~8)) == 0))
-    ww = 1 if bank else 2
+    ww = 0 if bank else 2    # bank: only the wet columns keep still; T stays over the water surface (surf + 1)
     wetp = np.pad(area.wet & ~plug if plug is not None else area.wet, ww, mode="edge")
     wet_near = np.zeros_like(area.wet)
     for dz in range(-ww, ww + 1):

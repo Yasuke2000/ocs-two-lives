@@ -7,7 +7,8 @@ Standalone (apply.py's chain needs local-only inputs); deterministic and idempot
 
   1. captures   height.png <- the live terrain after the phase 2 sculpt and the builds agent's Sacred Mountain fixes
                 (world/build/terrain/captures/*.png, tools/terrain/capture.py: 4 x 4 means of the live first-air height),
-                blended into the raster over a 20-block (5-pixel) feather; rugged.png 0.1 (flat class: the generator
+                blended into the raster over a 20-block (5-pixel) feather, never on designed water, roads
+                or site plates; rugged.png 0.1 (flat class: the generator
                 hugs the captured surface) on every captured pixel. Absolute values: a re-run writes the same bytes.
   2. relief     lowland (design H < 110, land) gets rolling relief and a foothill apron (study G1, G3; 2.1: R2's
                 lowland has a median local relief of 3.4 blocks per 144 against 12 on the old map, and a foothill
@@ -101,11 +102,14 @@ def vnoise(X, Z, scale, seed):
 def captures(H, R, log):
     from PIL import Image
     captured = np.zeros(H.shape, bool)
+    # designed water, road surfaces and site plates keep their designed level whatever a capture's margin covers
+    fixed = (read("water.png") > 0) | (read("road.png") > 0) | (read("sites.png") > 0)
     for meta_f in sorted(CAP.glob("*.json")):
         meta = json.loads(meta_f.read_text(encoding="utf-8"))
         c = np.array(Image.open(CAP / (meta["name"] + ".png"))).astype(np.int64)
         j0, i0 = meta["j0"], meta["i0"]
         have = c > 0
+        have &= ~fixed[j0:j0 + c.shape[0], i0:i0 + c.shape[1]]
         # feather: weight 1 inside, falling to 0 over FEATHER pixels towards the crop's uncaptured pixels
         dist = grow(~have, FEATHER + 1)
         wgt = np.clip(dist / float(FEATHER), 0, 1)
@@ -136,6 +140,16 @@ def relief_delta(H, captured):
     J, I = np.mgrid[0:H.shape[0], 0:H.shape[1]]
     X, Z = X0 + (I + 0.5) * PX, Z0 + (J + 0.5) * PX
     roll = 8 * vnoise(X, Z, 320.0, SEED) + 5 * vnoise(X, Z, 110.0, SEED + 1) + 2 * vnoise(X, Z, 45.0, SEED + 2) + 3
+    # ground that is already steep in the design keeps its shape: the relief fades out where the raster slope (largest
+    # step in a 5 x 5 pixel window, blocks per block) goes from 0.25 to 0.75, blurred over 9 pixels
+    g = np.maximum(np.abs(np.diff(Hb, axis=0, append=Hb[-1:])), np.abs(np.diff(Hb, axis=1, append=Hb[:, -1:]))) / PX
+    g[~land] = 0
+    for _ in range(2):
+        p = np.pad(g, 1, mode="edge")
+        g = np.max([p[a:a + g.shape[0], b:b + g.shape[1]] for a in range(3) for b in range(3)], axis=0)
+    ws = np.clip((0.75 - g) / 0.5, 0, 1)
+    c = np.cumsum(np.cumsum(np.pad(ws, ((5, 4), (5, 4)), mode="edge"), 0), 1)
+    w = w * np.clip((c[9:, 9:] - c[:-9, 9:] - c[9:, :-9] + c[:-9, :-9]) / 81.0, 0, 1)
     mtn = land & (Hb >= 110)
     dm = grow(mtn, APRON_R + 1).astype(np.float64)
     apron = APRON * np.clip(1 - dm / APRON_R, 0, 1) ** 1.6
