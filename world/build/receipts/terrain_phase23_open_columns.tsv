@@ -1,0 +1,94 @@
+area	x	z	ground_y	wanted_y	why
+a3	192	-1697	187	164	cut: fluid beside
+a3	192	-1696	187	164	cut: fluid beside
+a3	193	-1699	188	164	cut: fluid beside
+a3	193	-1698	187	164	cut: fluid beside
+a3	193	-1697	187	165	cut: lava
+a3	193	-1696	186	165	cut: lava
+a3	193	-1695	186	166	cut: fluid beside
+a3	193	-1694	185	166	cut: fluid beside
+a3	194	-1700	188	164	cut: fluid beside
+a3	194	-1699	188	165	cut: lava
+a3	194	-1698	187	165	cut: lava
+a3	194	-1697	186	166	cut: lava
+a3	194	-1696	186	166	cut: lava
+a3	194	-1695	185	166	cut: lava
+a3	194	-1694	185	167	cut: lava
+a3	194	-1693	184	168	cut: fluid beside
+a3	195	-1700	188	165	cut: fluid beside
+a3	195	-1699	187	166	cut: lava
+a3	195	-1698	186	166	cut: lava
+a3	195	-1697	186	167	cut: lava
+a3	195	-1696	185	167	cut: lava
+a3	195	-1695	185	167	cut: lava
+a3	195	-1694	184	168	cut: lava
+a3	195	-1693	184	168	cut: fluid beside
+a3	195	-1692	183	169	cut: fluid beside
+a3	196	-1699	187	167	cut: fluid beside
+a3	196	-1698	186	167	cut: lava
+a3	196	-1697	185	167	cut: lava
+a3	196	-1696	185	168	cut: lava
+a3	196	-1695	184	168	cut: lava
+a3	196	-1694	184	169	cut: lava
+a3	196	-1693	183	169	cut: lava
+a3	196	-1692	183	170	cut: lava
+a3	196	-1691	182	171	cut: fluid beside
+a3	197	-1698	186	168	cut: fluid beside
+a3	197	-1697	185	168	cut: lava
+a3	197	-1696	185	169	cut: lava
+a3	197	-1695	184	169	cut: lava
+a3	197	-1694	184	169	cut: lava
+a3	197	-1693	183	170	cut: lava
+a3	197	-1692	183	171	cut: lava
+a3	197	-1691	182	171	cut: fluid beside
+a3	198	-1726	193	169	cut: fluid beside
+a3	198	-1725	193	169	cut: fluid beside
+a3	198	-1697	185	169	cut: fluid beside
+a3	198	-1696	185	170	cut: fluid beside
+a3	198	-1695	184	170	cut: fluid beside
+a3	198	-1694	184	170	cut: lava
+a3	198	-1693	183	171	cut: lava
+a3	198	-1692	183	171	cut: lava
+a3	198	-1691	182	172	cut: fluid beside
+a3	199	-1727	192	168	cut: lava
+a3	199	-1726	192	168	cut: lava
+a3	199	-1725	192	168	cut: lava
+a3	199	-1724	192	168	cut: fluid beside
+a3	199	-1697	186	170	cut: fluid beside
+a3	199	-1696	185	171	cut: fluid beside
+a3	199	-1695	185	171	cut: fluid beside
+a3	199	-1694	184	171	cut: lava
+a3	199	-1693	183	172	cut: lava
+a3	199	-1692	183	172	cut: lava
+a3	199	-1691	182	173	cut: fluid beside
+a3	200	-1726	192	168	cut: fluid beside
+a3	200	-1725	192	168	cut: fluid beside
+a3	200	-1698	186	171	cut: fluid beside
+a3	200	-1697	186	171	cut: lava
+a3	200	-1696	185	171	cut: lava
+a3	200	-1695	185	172	cut: fluid beside
+a3	200	-1694	184	172	cut: lava
+a3	200	-1693	183	173	cut: lava
+a3	200	-1692	183	173	cut: fluid beside
+a3	201	-1699	187	171	cut: fluid beside
+a3	201	-1698	187	171	cut: lava
+a3	201	-1697	186	172	cut: lava
+a3	201	-1696	186	172	cut: lava
+a3	201	-1695	185	173	cut: fluid beside
+a3	201	-1694	185	173	cut: fluid beside
+a3	201	-1693	184	174	cut: fluid beside
+a3	202	-1699	187	172	cut: fluid beside
+a3	202	-1698	187	172	cut: lava
+a3	202	-1697	187	173	cut: lava
+a3	202	-1696	187	173	cut: lava
+a3	202	-1695	186	174	cut: lava
+a3	202	-1694	186	174	cut: fluid beside
+a3	203	-1698	187	173	cut: fluid beside
+a3	203	-1697	187	174	cut: lava
+a3	203	-1696	187	174	cut: lava
+a3	203	-1695	187	175	cut: fluid beside
+a3	204	-1697	188	175	cut: fluid beside
+a3	204	-1696	188	175	cut: fluid beside
+a6e	-4357	3174	73	68	cut: fluid beside
+a6e	-4357	3175	73	68	cut: lava
+a6e	-4357	3176	73	68	cut: lava

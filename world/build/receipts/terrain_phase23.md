@@ -3,6 +3,45 @@
 Plan: world/build/TERRAIN_STUDY.md. Owner approval: Yasuke, 08/12/2026. Tools: tools/terrain/ (sculpt.py, laura.py,
 capture.py, regen.py, pieces_tsv.py); branch terrain-phase23.
 
+## Correction, 16/12/2026: judged by eye, phase 2 made four areas worse
+
+The numbers below count walls and grass; they do not say whether it looks like a mountain. The first real block renders
+(tools/terrain/render3d.py, pairs `0_phase2_live_*.png` in C:/ttl/captures/terrain-review) show:
+
+| Area | By eye, against before phase 2 |
+|---|---|
+| Canaat | **worse**: speckled scree over the snow, straight seams where the mask or a material ends |
+| Great Holy Mountain | **worse**: rows of speckled cones in front of the lake, fins left on the rim |
+| El Dorado | **worse**: the rock cone turned into green and brown speckle, new long water runs |
+| Khusha | **worse**: the summit cliffs became one smooth speckled cone |
+| Jia | slightly worse: dark banded skirts |
+| Ulgr, roads round arrival and Tempest | about the same, holes filled; keep |
+| Laura (first version) | thin needles, slabs and straight rock edges remain; see the redesign |
+
+Nothing has been undone: that is the owner's or the coordinator's decision. An area goes back with
+`python tools/terrain/sculpt.py undo <plan dirs of the area> ` (newest piece first, waits while somebody is online,
+resumable; `--dry` counts). `r229/plan` (below) has to be undone before a4, a6e, a6k or a6u.
+
+## Redesigns, 16/12/2026: plans and pictures only, NOTHING PLACED
+
+Made as one designed surface instead of rules per column (tools/terrain/massif.py). Pictures in
+C:/ttl/captures/terrain-review; plans in C:/ttl/scratch/terrain2.
+
+| Plan | Tool | Cells | What |
+|---|---|---|---|
+| Laura | laura2.py | 1,830,667 | eleven broad spires with shoulders on one mass, built on the ground as it was before the needles; spring, fall, pool, palace, garden, village, lake and roads untouched |
+| Great Holy Mountain lake | holylake.py | 2,880,790 | the pit taken out of the flank, a cirque with a tarn (surface y 107) and a 40-block fall into what stays of the old lake (y 67); cone, stair and plate untouched; takes back phase 2 in its box |
+| Dwargon gate | dwargate.py | 419,237 | a sandstone peak (y 256) with side ridges on top of the old dome; nothing lowered, nothing under 5 blocks deep, no building block, nothing visible from inside except that an old hole in the cavern roof at about (783, 184, -1457) is closed with stone |
+
+Checked on the plan files: no building block replaced except natural smooth sandstone at the gate, no road touched, no
+still water opened. The lake plan also needs water.png and height.png changed before a reset. Re-plan each one from
+fresh region files right before placing.
+
+## The 229 skipped columns
+
+136 repaired on live on 16/12 (pieces `p2r229_*`, 1,681 cells, all read back). 93 left, all cuts through or beside lava or
+water: 90 in the Canaat, 3 at El Dorado, with coordinates in `terrain_phase23_open_columns.tsv`.
+
 ## Status
 
 | Part | On live | State |
@@ -74,9 +113,8 @@ within 400 blocks of ground at y 110+; alpine factor 1.5 -> 3. Whole map: median
 map 20.0 at 16-block medians; lowland 12.0), land at y 80..120 6.4 -> 21.3 % (old map 35.7 %). Designed water, roads and
 site plates unchanged. No mod code changed. They act only on chunks generated after a deploy.
 
-**check_sync.py**: 177 ok, 3 failed. One also fails on main (Sacred Mountain exclude bit). Two are new: savanna at
-y 90+ in Eurazania (relief), and 281 windswept_savanna pixels at y 200+ on Laura's massif (capture). Fix the biome
-raster or the two checks before merging. `test_world_sites` has 2 failures that main had as well on 15/12.
+**Checks** (15/12): check_sync.py 179 ok, 1 failed, and that one (Sacred Mountain exclude bit) also fails on main. The
+biome raster now follows the new heights by the rules of f1.py. tools/check.sh: the same 12 failures and errors as main.
 
 **Pilot**: x 2304..2559, z -2560..-2305, outside the mask, no visited chunk. Planned from the live file and from the
 local world's file: the same 509,354 edits. Relief per 144 blocks 10.0 -> 12.5, 16-block slope 0.070 -> 0.125, foothill
