@@ -23,6 +23,33 @@
  "keep_boxes": [
   {
    "box": [
+    603,
+    -1273,
+    623,
+    -1253
+   ],
+   "why": "waystation trader at 613 102 -1263 (15/12/2026)"
+  },
+  {
+   "box": [
+    358,
+    -1137,
+    378,
+    -1117
+   ],
+   "why": "waystation trader at 368 80 -1127 (15/12/2026)"
+  },
+  {
+   "box": [
+    17,
+    -640,
+    37,
+    -620
+   ],
+   "why": "waystation trader at 27 70 -630 (15/12/2026)"
+  },
+  {
+   "box": [
     -4600,
     -1100,
     -4190,
@@ -74,7 +101,7 @@
   "claim": 0,
   "build": 24160,
   "carve": 5211,
-  "keep": 25813
+  "keep": 25921
  },
  "pixels_any": 479049,
  "land_pixels_protected_pct": 15.56,
