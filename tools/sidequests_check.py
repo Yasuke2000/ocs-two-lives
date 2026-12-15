@@ -92,7 +92,8 @@ def check_sidequests(sq: dict, data: dict) -> None:
     anchor_refs.resolve_data({"sidequests": sq})  # world places name an anchors.toml anchor (at = "<id>")
     s = sq.get("settings", {})
     for key in ("poll_ticks", "max_active", "take_radius", "discover_radius", "arrive_radius", "leash", "leash_seconds",
-                "appear_radius", "client_hp", "deliver_radius", "travel_radius"):
+                "appear_radius", "client_hp", "deliver_radius", "travel_radius",
+                "rumours_on_board"):
         if not isinstance(s.get(key), int) or s[key] < 1:
             fail(f"[settings] {key} must be a whole number >= 1")
     if s["poll_ticks"] < 20:
@@ -207,6 +208,21 @@ def check_sidequests(sq: dict, data: dict) -> None:
             fail(f"{w}: radius must be 0-32")
         if "discover" in p and not isinstance(p["discover"], bool):
             fail(f"{w}: discover must be true or false")
+        if "discover_radius" in p and (not isinstance(p["discover_radius"], int) or not 4 <= p["discover_radius"] <= 64):
+            fail(f"{w}: discover_radius must be 4-64 (blocks)")
+        for key in ("reward", "report"):
+            if key in p:
+                if p.get("discover") is not True:
+                    fail(f"{w}: {key} is paid on discovery, so the place needs discover = true")
+                coins(f"{w}: {key}", p[key], coin_names)
+        if "report" in p and "reward" not in p:
+            fail(f"{w}: report needs a reward (the report pays for a place the soul was paid to find)")
+        for key in ("rumour", "clue", "reporter"):
+            v = p.get(key)
+            if v is not None and (not isinstance(v, str) or not v.strip() or len(v) > 200 or "\n" in v):
+                fail(f"{w}: {key} is one line of text up to 200 characters")
+        if ("rumour" in p) != ("reward" in p) or ("rumour" in p) != ("clue" in p):
+            fail(f"{w}: an adventure site has rumour, clue and reward together (or none of them)")
 
     def place_ref(w: str, key: str, value, allow_empty: bool) -> None:
         if value in (None, "") and allow_empty:

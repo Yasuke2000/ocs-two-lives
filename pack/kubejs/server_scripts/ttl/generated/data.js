@@ -5465,8 +5465,8 @@ const TtlData = {
         "radius": 10,
         "regen_minutes": 8,
         "title": "bandit camp south of the Dwarven Road's bend",
-        "x": 79,
-        "z": -705
+        "x": 95,
+        "z": -830
       },
       {
         "count": 3,
@@ -5513,6 +5513,9 @@ const TtlData = {
         "z": -421
       },
       {
+        "beside": [
+          "adv_broken_cable_platform"
+        ],
         "count": 4,
         "faction": "falmuth",
         "group": "falmuth_border",
@@ -10907,6 +10910,21 @@ const TtlData = {
         "texture": ""
       },
       {
+        "description": "A dwarf provisioner at a Dwarven Road waystation: food, torches, rope, maps and a low potion for coins.",
+        "dialog": {
+          "browse": "Browse wares",
+          "leave": "Safe road",
+          "title": "Road Provisioner"
+        },
+        "id": "shop_dwarf_road",
+        "name": "Road Provisioner",
+        "name_color": "#C8963E",
+        "shop": "dwarf_road_provisions",
+        "skin": "ttl:textures/entity/npc/look_dwarf_trader_1.png",
+        "texture": "ttl:textures/entity/npc/look_dwarf_trader_1.png",
+        "variant": "FARMER_01"
+      },
+      {
         "description": "The bookseller of Englassia's academy: inks, spell books, scrolls and potions.",
         "dialog": {
           "browse": "Browse wares",
@@ -11583,6 +11601,42 @@ const TtlData = {
         "y": 151,
         "yaw": -90,
         "z": -1470
+      },
+      {
+        "anchor": "world",
+        "dim": "minecraft:overworld",
+        "enabled": true,
+        "id": "shop_dwarf_road_foothills",
+        "kind": "shop_dwarf_road",
+        "tag": "ttl.npc.shop_dwarf_road.foothills",
+        "x": 613,
+        "y": 102,
+        "yaw": 0,
+        "z": -1263
+      },
+      {
+        "anchor": "world",
+        "dim": "minecraft:overworld",
+        "enabled": true,
+        "id": "shop_dwarf_road_midway",
+        "kind": "shop_dwarf_road",
+        "tag": "ttl.npc.shop_dwarf_road.midway",
+        "x": 368,
+        "y": 80,
+        "yaw": 0,
+        "z": -1127
+      },
+      {
+        "anchor": "world",
+        "dim": "minecraft:overworld",
+        "enabled": true,
+        "id": "shop_dwarf_road_jura_north",
+        "kind": "shop_dwarf_road",
+        "tag": "ttl.npc.shop_dwarf_road.jura_north",
+        "x": 27,
+        "y": 70,
+        "yaw": 0,
+        "z": -630
       },
       {
         "anchor": "build",
@@ -12842,6 +12896,75 @@ const TtlData = {
             "y": 69,
             "yaw": 0,
             "z": 551
+          }
+        ]
+      },
+      {
+        "anchor": "waystation_foothills",
+        "id": "waystation_foothills",
+        "radius": 16,
+        "road": [
+          610,
+          101,
+          -1261
+        ],
+        "spot": [
+          {
+            "facing": "south",
+            "ground_y": 101,
+            "id": "provisioner",
+            "ref": "shop_dwarf_road_foothills",
+            "role": "npc",
+            "x": 613,
+            "y": 102,
+            "yaw": 0,
+            "z": -1263
+          }
+        ]
+      },
+      {
+        "anchor": "waystation_midway",
+        "id": "waystation_midway",
+        "radius": 16,
+        "road": [
+          365,
+          79,
+          -1125
+        ],
+        "spot": [
+          {
+            "facing": "south",
+            "ground_y": 79,
+            "id": "provisioner",
+            "ref": "shop_dwarf_road_midway",
+            "role": "npc",
+            "x": 368,
+            "y": 80,
+            "yaw": 0,
+            "z": -1127
+          }
+        ]
+      },
+      {
+        "anchor": "waystation_jura_north",
+        "id": "waystation_jura_north",
+        "radius": 16,
+        "road": [
+          24,
+          69,
+          -628
+        ],
+        "spot": [
+          {
+            "facing": "south",
+            "ground_y": 69,
+            "id": "provisioner",
+            "ref": "shop_dwarf_road_jura_north",
+            "role": "npc",
+            "x": 27,
+            "y": 70,
+            "yaw": 0,
+            "z": -630
           }
         ]
       }
@@ -16273,6 +16396,26 @@ const TtlData = {
         "title": "Dwargo Weaponsmith"
       },
       {
+        "buys": false,
+        "goods": [
+          "bread4",
+          "meat4",
+          "torches16",
+          "rope",
+          "map",
+          "compass",
+          "low_potion"
+        ],
+        "id": "dwarf_road_provisions",
+        "keepers": [
+          "ttl.npc.shop_dwarf_road.foothills",
+          "ttl.npc.shop_dwarf_road.midway",
+          "ttl.npc.shop_dwarf_road.jura_north"
+        ],
+        "market": "dwargo",
+        "title": "Dwarven Road Provisioner"
+      },
+      {
         "buys": true,
         "goods": [
           "common_ink",
@@ -17037,6 +17180,615 @@ const TtlData = {
         "x": -120,
         "y": 0,
         "z": -560
+      },
+      {
+        "anchor": "world",
+        "at": "adv_bell_slate_crevice",
+        "cap": 0,
+        "clue": "The loud opening reflects a distant loose slab; a wet stripe points to the actual resonant fin.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_bell_slate_crevice",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Slate splitter",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "Three knocks mean a buried bell. Follow the loudest.",
+        "title": "Bell-Slate Crevice",
+        "x": 3259,
+        "y": 0,
+        "z": -29
+      },
+      {
+        "anchor": "world",
+        "at": "adv_brine_furnace",
+        "cap": 0,
+        "clue": "Cold ash groove, raked smoke marks and capped empty pit show retired workings.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_brine_furnace",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Old pan tender",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "The tall furnace still burns under its cap. We shouldn't go inside.",
+        "title": "Brine Furnace",
+        "x": -1949,
+        "y": 0,
+        "z": -1021
+      },
+      {
+        "anchor": "world",
+        "at": "adv_broken_cable_platform",
+        "cap": 0,
+        "clue": "Frayed rope ends and missing coupling make cable unusable; service steps remain supported.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_broken_cable_platform",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Road warden",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "The axle will take you to the far tower if you crank hard.",
+        "title": "Broken Cable Platform",
+        "x": -2061,
+        "y": 0,
+        "z": -1134
+      },
+      {
+        "anchor": "world",
+        "at": "adv_cairn_of_crosswinds",
+        "cap": 0,
+        "clue": "A double notch and distant paired silhouettes give bearing; the circular disc is a time marker.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_cairn_of_crosswinds",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Traveller",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "The round stone tells north. The flat one is just a seat.",
+        "title": "Cairn of Crosswinds",
+        "x": 356,
+        "y": 0,
+        "z": 2161
+      },
+      {
+        "anchor": "world",
+        "at": "adv_caravan_parley_yard",
+        "cap": 0,
+        "clue": "Two chalk curves show their carts simply couldn't turn past each other at the same time.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_caravan_parley_yard",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Cart marshal",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "The west yard was closed because the east caravan cheated.",
+        "title": "Caravan Parley Yard",
+        "x": -3347,
+        "y": 0,
+        "z": -609
+      },
+      {
+        "anchor": "world",
+        "at": "adv_echo_ash_kiln",
+        "cap": 0,
+        "clue": "Grooved draw vent sends an ordinary echo through cooled kiln.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_echo_ash_kiln",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Mason",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "Someone answers through the former chimney after dusk.",
+        "title": "Echo Ash Kiln",
+        "x": 1075,
+        "y": 0,
+        "z": 1179
+      },
+      {
+        "anchor": "world",
+        "at": "adv_empty_posting_house",
+        "cap": 0,
+        "clue": "Sorting arrows and stamped drawer tabs indicate the public dispatch copy is on the ground floor.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_empty_posting_house",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Letter runner",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "The east road bag is upstairs behind the decorated door.",
+        "title": "Empty Posting House",
+        "x": -2011,
+        "y": 0,
+        "z": -695
+      },
+      {
+        "anchor": "world",
+        "at": "adv_hail_granary",
+        "cap": 0,
+        "clue": "One sloped vent shows harmless drift; lower dry sacks and roof damage mark the unaffected bay.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_hail_granary",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Farmer",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "The big roof is open and every stored grain went bad.",
+        "title": "Hail Granary",
+        "x": -2461,
+        "y": 0,
+        "z": -3755
+      },
+      {
+        "anchor": "world",
+        "at": "adv_lantern_coast_station",
+        "cap": 0,
+        "clue": "Reflective stone makes that blink; two fixed inland posts align above the tide.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_lantern_coast_station",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Shore walker",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "Take the light that blinks behind the bay.",
+        "title": "Lantern Coast Station",
+        "x": -410,
+        "y": 0,
+        "z": 1332
+      },
+      {
+        "anchor": "world",
+        "at": "adv_mirror_catchment",
+        "cap": 0,
+        "clue": "Pebble target shifts in a lens and aligns toward a cracked model, not near the living catchment.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_mirror_catchment",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Gauge keeper",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "Go where the hills are upside down. The crack will be beneath them.",
+        "title": "Mirror Catchment",
+        "x": -3563,
+        "y": 0,
+        "z": -357
+      },
+      {
+        "anchor": "world",
+        "at": "adv_missing_bread_cellar",
+        "cap": 0,
+        "clue": "Sloping ramp scuffs and failed stop block point to rolling stock, not a culprit.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_missing_bread_cellar",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Baker",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "Someone lives in the cellar and steals our loaves.",
+        "title": "Missing Bread Cellar",
+        "x": -4459,
+        "y": 0,
+        "z": 3037
+      },
+      {
+        "anchor": "world",
+        "at": "adv_night_ferry_signal",
+        "cap": 0,
+        "clue": "Signal board repeats an older watch pairing, but fixed lanterns now display old routes; no active ferry.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_night_ferry_signal",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Shore watch",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "Light two posts and the night ferry will arrive.",
+        "title": "Night Ferry Signal",
+        "x": -663,
+        "y": 0,
+        "z": -702
+      },
+      {
+        "anchor": "world",
+        "at": "adv_oxbow_ferry_barn",
+        "cap": 0,
+        "clue": "A spool is on a sloping dry skid, not in the oxbow; paired rail wear indicates its actual route.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_oxbow_ferry_barn",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Old freighter",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "The last ferry went down with a rope spool. It was never replaced.",
+        "title": "Oxbow Ferry Barn",
+        "x": -4023,
+        "y": 0,
+        "z": 3249
+      },
+      {
+        "anchor": "world",
+        "at": "adv_pressed_leaf_shelter",
+        "cap": 0,
+        "clue": "Leaf edge and vein chart distinguish pressed examples despite a reused ribbon.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_pressed_leaf_shelter",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Apothecary",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "The shelf marked with purple thread has the plant we need.",
+        "title": "Pressed Leaf Shelter",
+        "x": -669,
+        "y": 0,
+        "z": 1493
+      },
+      {
+        "anchor": "world",
+        "at": "adv_quartz_adit",
+        "cap": 0,
+        "clue": "A survey scratch and painted datum mark identify a plain seam; the glitter fork dead-ends safely.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_quartz_adit",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Mark-maker",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "The glitter goes all the way through. Follow its fork at the white tooth.",
+        "title": "The Blind Quartz Adit",
+        "x": 3659,
+        "y": 0,
+        "z": 241
+      },
+      {
+        "anchor": "world",
+        "at": "adv_reedpipe_house",
+        "cap": 0,
+        "clue": "A bamboo slot and cattail height show wind pressure; the lower deck carries a genuine high-water mark.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_reedpipe_house",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Reed-cutter",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "It's a ghost warning that the wet deck is unsafe.",
+        "title": "Reedpipe House",
+        "x": -3235,
+        "y": 0,
+        "z": -3
+      },
+      {
+        "anchor": "world",
+        "at": "adv_rooffall_quarry",
+        "cap": 0,
+        "clue": "Crane socket is on the upper terrace; worn cart grooves stop before the overhang.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_rooffall_quarry",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Cart hauler",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "Go under the big lip for the good blocks. That's where the crane used to sit.",
+        "title": "Overhang Quarry",
+        "x": 351,
+        "y": 0,
+        "z": 2741
+      },
+      {
+        "anchor": "world",
+        "at": "adv_root_culvert",
+        "cap": 0,
+        "clue": "Flow grooves and trapped leaves point away from road; a raised root-side service ledge is public.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_root_culvert",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Forester",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "The drain points straight to the road; crawl through if you're late.",
+        "title": "Root Culvert",
+        "x": -1292,
+        "y": 0,
+        "z": 1822
+      },
+      {
+        "anchor": "world",
+        "at": "adv_sailmakers_loft",
+        "cap": 0,
+        "clue": "Seam lap and thread direction show windward side; ladder hatch is not needed for the rail.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_sailmakers_loft",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Ground runner",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "Canvas with red thread is the strongest, so use the loft hatch.",
+        "title": "Sailmaker's Loft",
+        "x": -873,
+        "y": 0,
+        "z": -677
+      },
+      {
+        "anchor": "world",
+        "at": "adv_sandglass_foundry",
+        "cap": 0,
+        "clue": "Matching broken glass and sieve marks show dyed sand and glass; chute is a display behind grate.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_sandglass_foundry",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Glazier",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "There's treasure in the cooling chute; the bright grit means gold.",
+        "title": "Sandglass Foundry",
+        "x": -3538,
+        "y": 0,
+        "z": -547
+      },
+      {
+        "anchor": "world",
+        "at": "adv_seam_market_court",
+        "cap": 0,
+        "clue": "Seam tally and marked ruler show lengths, not color or count.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_seam_market_court",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Patcher",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "They measure cloth by how many colored bolts you can carry.",
+        "title": "Seam Market Court",
+        "x": 3129,
+        "y": 0,
+        "z": -925
+      },
+      {
+        "anchor": "world",
+        "at": "adv_shutters_watch",
+        "cap": 0,
+        "clue": "Wind scores on a dry hinge show shutter angle only; beacon is a fixed viewing feature.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_shutters_watch",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Hill tender",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "Close the top shutter to wake the lookout beacon.",
+        "title": "Shutters Watch",
+        "x": 483,
+        "y": 0,
+        "z": 2395
+      },
+      {
+        "anchor": "world",
+        "at": "adv_silt_gate_chamber",
+        "cap": 0,
+        "clue": "A clean overflow line shows normal silting; the switching bench is a diagram, not a real dam control.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_silt_gate_chamber",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Canal worker",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "Someone bricked up the upstream gate. There's a switch to drain it all.",
+        "title": "Silt Gate Chamber",
+        "x": -3112,
+        "y": 0,
+        "z": -725
+      },
+      {
+        "anchor": "world",
+        "at": "adv_three_weights_yard",
+        "cap": 0,
+        "clue": "The notch pattern matches three proportioned stone samples; old labels are deliberately out of order.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_three_weights_yard",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Farmhand",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "The heavy one is always marked on the left, even if it looks small.",
+        "title": "Three Weights Yard",
+        "x": 2987,
+        "y": 0,
+        "z": -33
+      },
+      {
+        "anchor": "world",
+        "at": "adv_tide_mark_cellar",
+        "cap": 0,
+        "clue": "Shell residue sits above the dark line in the unused lower bay; current stores are above both lines.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_tide_mark_cellar",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Salt carrier",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "Goods below the black line stay dry.",
+        "title": "Tide-Mark Cellar",
+        "x": -103,
+        "y": 0,
+        "z": 1477
+      },
+      {
+        "anchor": "world",
+        "at": "adv_trembling_bridge_house",
+        "cap": 0,
+        "clue": "Movement is the short inspection-house plank; pinned dry substitute walk never spans water.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_trembling_bridge_house",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Bridge-minder",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "Half the bridge shakes. Don't cross any suspended route.",
+        "title": "Trembling Bridge House",
+        "x": -1220,
+        "y": 0,
+        "z": 1506
+      },
+      {
+        "anchor": "world",
+        "at": "adv_under_ice_cache",
+        "cap": 0,
+        "clue": "Visible checks and dark thaw line rule out ice walking; the dry side cache mirrors the diagram.",
+        "discover": true,
+        "discover_radius": 20,
+        "id": "adv_under_ice_cache",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Cold courier",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "There's a chest directly under the ice. The trail will take your weight.",
+        "title": "Under-Ice Cache",
+        "x": -1994,
+        "y": 0,
+        "z": -3281
+      },
+      {
+        "anchor": "world",
+        "at": "adv_warm_stone_bath",
+        "cap": 0,
+        "clue": "Sunlight stripe aligns on dark rock; the reserved route is based on depth and sunlight, not payment.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_warm_stone_bath",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Travel healer",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "The warm steps only accept travelers carrying silver.",
+        "title": "Warm Stone Bath",
+        "x": 637,
+        "y": 0,
+        "z": 893
+      },
+      {
+        "anchor": "world",
+        "at": "adv_white_chalk_toll",
+        "cap": 0,
+        "clue": "The tally is axle width, not money; door stones are an entry demo, not controls.",
+        "discover": true,
+        "discover_radius": 16,
+        "id": "adv_white_chalk_toll",
+        "report": {
+          "bronze": 20
+        },
+        "reporter": "Cart guide",
+        "reward": {
+          "bronze": 40
+        },
+        "rumour": "There's a fee shown at the old stone seat. Pay before the gate.",
+        "title": "White Chalk Toll",
+        "x": 747,
+        "y": 0,
+        "z": 741
       }
     ],
     "quest": [
@@ -17353,6 +18105,7 @@ const TtlData = {
       "leash_seconds": 60,
       "max_active": 3,
       "poll_ticks": 40,
+      "rumours_on_board": 3,
       "take_radius": 24,
       "travel_radius": 24
     }
@@ -18718,6 +19471,7 @@ const TtlData = {
       "greeting": {
         "ballachia_exchanger": "Coin changed, wants bought, supplies for the road. Ballachia keeps every traveller's purse moving.",
         "blumund_general": "Fresh bread, good rope, honest prices. Well, prices.",
+        "dwarf_road_provisions": "Long road to Dwargon, short road to an empty belly. Bread, torches, rope: dwarven prices, which is to say fair ones.",
         "dwarf_village_chandler": "Picks, shovels and good iron. The road eats tools; the village sells them.",
         "dwargo_smith": "Dwarven steel, stranger. Mind the edge, and mind your purse.",
         "englassia_books": "Inks, books and scrolls. The academy's seal is on every one. Please do not read the spells aloud in here.",

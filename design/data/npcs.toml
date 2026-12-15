@@ -603,6 +603,18 @@ shop = "dwargo_smith"
 description = "A weaponsmith's stall in Dwargo: blades, crystals and gear schematics."
 dialog = { title = "Dwargo Weaponsmith", browse = "Browse wares", leave = "Goodbye" }
 
+# The road provisioner of the Dwarven waystations (08/12/2026): a generic dwarf trader look (tools/npc_looks.py dwarf_trader),
+# no canon character. The three waystations share the shop dwarf_road_provisions (its `keepers` list the spot tags below).
+[[kind]]
+id = "shop_dwarf_road"
+name = "Road Provisioner"
+name_color = "#C8963E"
+skin = "ttl:textures/entity/npc/look_dwarf_trader_1.png"
+variant = "FARMER_01"
+shop = "dwarf_road_provisions"
+description = "A dwarf provisioner at a Dwarven Road waystation: food, torches, rope, maps and a low potion for coins."
+dialog = { title = "Road Provisioner", browse = "Browse wares", leave = "Safe road" }
+
 [[kind]]
 id = "shop_englassia_books"
 name = "Academy Bookseller"
@@ -1201,6 +1213,45 @@ x = 773
 y = 151
 z = -1470
 yaw = -90
+
+# The road provisioners (08/12/2026) at the three Dwarven waystations of the own world (receipt live_builds/batch2.md): inside
+# each shelter, north of the cauldron, facing south to the open side and the road. World coordinates of the R2 own world (the
+# own-world spots in design/data/own/spots.toml stand there too); y = the block layer the NPC stands in (floor + 1).
+[[spot]]
+id = "shop_dwarf_road_foothills"
+kind = "shop_dwarf_road"
+tag = "ttl.npc.shop_dwarf_road.foothills"
+enabled = true
+dim = "minecraft:overworld"
+anchor = "world"
+x = 613
+y = 102
+z = -1263
+yaw = 0
+
+[[spot]]
+id = "shop_dwarf_road_midway"
+kind = "shop_dwarf_road"
+tag = "ttl.npc.shop_dwarf_road.midway"
+enabled = true
+dim = "minecraft:overworld"
+anchor = "world"
+x = 368
+y = 80
+z = -1127
+yaw = 0
+
+[[spot]]
+id = "shop_dwarf_road_jura_north"
+kind = "shop_dwarf_road"
+tag = "ttl.npc.shop_dwarf_road.jura_north"
+enabled = true
+dim = "minecraft:overworld"
+anchor = "world"
+x = 27
+y = 70
+z = -630
+yaw = 0
 
 [[spot]]
 id = "shop_englassia_books"

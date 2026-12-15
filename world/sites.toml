@@ -552,3 +552,163 @@ site = "clearing"
 r = 8
 min_r = 8
 y = 73
+
+[adv_bell_slate_crevice]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_brine_furnace]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_broken_cable_platform]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_cairn_of_crosswinds]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_caravan_parley_yard]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_echo_ash_kiln]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_empty_posting_house]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_hail_granary]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_lantern_coast_station]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_mirror_catchment]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_missing_bread_cellar]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_night_ferry_signal]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_oxbow_ferry_barn]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_pressed_leaf_shelter]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_quartz_adit]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_reedpipe_house]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_rooffall_quarry]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_root_culvert]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_sailmakers_loft]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_sandglass_foundry]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_seam_market_court]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_shutters_watch]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_silt_gate_chamber]
+site = "lakeside"
+r = 8
+min_r = 8
+
+[adv_three_weights_yard]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_tide_mark_cellar]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_trembling_bridge_house]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_under_ice_cache]
+site = "coast"
+r = 8
+min_r = 8
+
+[adv_warm_stone_bath]
+site = "clearing"
+r = 8
+min_r = 8
+
+[adv_white_chalk_toll]
+site = "clearing"
+r = 8
+min_r = 8
+
+[waystation_foothills]
+site = "clearing"
+r = 8
+min_r = 8
+
+[waystation_midway]
+site = "clearing"
+r = 8
+min_r = 8
+
+[waystation_jura_north]
+site = "clearing"
+r = 8
+min_r = 8

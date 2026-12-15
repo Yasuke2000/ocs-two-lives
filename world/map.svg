@@ -378,6 +378,38 @@ The live S/U frontier now approaches the park from the north, but its exact y272
     <circle data-id="englassia_road" data-site="clearing" data-margin="24" cx="-2650" cy="-520" r="8.0" id="site-englassia_road" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
     <circle data-id="old_well" data-site="clearing" data-margin="24" cx="-1000" cy="-340" r="8.0" id="site-old_well" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
     <circle data-id="rookie_camp" data-site="clearing" data-margin="24" cx="-120" cy="-560" r="8.0" id="site-rookie_camp" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_bell_slate_crevice" data-site="clearing" data-margin="24" cx="3259" cy="-29" r="8.0" id="site-adv_bell_slate_crevice" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_brine_furnace" data-site="clearing" data-margin="24" cx="-1949" cy="-1021" r="8.0" id="site-adv_brine_furnace" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_broken_cable_platform" data-site="clearing" data-margin="24" cx="-2061" cy="-1134" r="8.0" id="site-adv_broken_cable_platform" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_cairn_of_crosswinds" data-site="clearing" data-margin="24" cx="356" cy="2161" r="8.0" id="site-adv_cairn_of_crosswinds" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_caravan_parley_yard" data-site="clearing" data-margin="24" cx="-3347" cy="-609" r="8.0" id="site-adv_caravan_parley_yard" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_echo_ash_kiln" data-site="clearing" data-margin="24" cx="1075" cy="1179" r="8.0" id="site-adv_echo_ash_kiln" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_empty_posting_house" data-site="clearing" data-margin="24" cx="-2011" cy="-695" r="8.0" id="site-adv_empty_posting_house" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_hail_granary" data-site="clearing" data-margin="24" cx="-2461" cy="-3755" r="8.0" id="site-adv_hail_granary" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_lantern_coast_station" data-site="clearing" data-margin="24" cx="-410" cy="1332" r="8.0" id="site-adv_lantern_coast_station" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_mirror_catchment" data-site="clearing" data-margin="24" cx="-3563" cy="-357" r="8.0" id="site-adv_mirror_catchment" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_missing_bread_cellar" data-site="clearing" data-margin="24" cx="-4469" cy="3039" r="8.0" id="site-adv_missing_bread_cellar" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_night_ferry_signal" data-site="clearing" data-margin="24" cx="-663" cy="-702" r="8.0" id="site-adv_night_ferry_signal" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_oxbow_ferry_barn" data-site="clearing" data-margin="24" cx="-4023" cy="3249" r="8.0" id="site-adv_oxbow_ferry_barn" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_pressed_leaf_shelter" data-site="clearing" data-margin="24" cx="-669" cy="1493" r="8.0" id="site-adv_pressed_leaf_shelter" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_quartz_adit" data-site="clearing" data-margin="24" cx="3659" cy="241" r="8.0" id="site-adv_quartz_adit" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_reedpipe_house" data-site="clearing" data-margin="24" cx="-3235" cy="-3" r="8.0" id="site-adv_reedpipe_house" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_rooffall_quarry" data-site="clearing" data-margin="24" cx="351" cy="2741" r="8.0" id="site-adv_rooffall_quarry" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_root_culvert" data-site="clearing" data-margin="24" cx="-1292" cy="1822" r="8.0" id="site-adv_root_culvert" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_sailmakers_loft" data-site="clearing" data-margin="24" cx="-873" cy="-677" r="8.0" id="site-adv_sailmakers_loft" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_sandglass_foundry" data-site="clearing" data-margin="24" cx="-3538" cy="-547" r="8.0" id="site-adv_sandglass_foundry" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_seam_market_court" data-site="clearing" data-margin="24" cx="3129" cy="-925" r="8.0" id="site-adv_seam_market_court" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_shutters_watch" data-site="clearing" data-margin="24" cx="483" cy="2395" r="8.0" id="site-adv_shutters_watch" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_silt_gate_chamber" data-site="lakeside" data-margin="24" cx="-3112" cy="-725" r="8.0" id="site-adv_silt_gate_chamber" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_three_weights_yard" data-site="clearing" data-margin="24" cx="2987" cy="-33" r="8.0" id="site-adv_three_weights_yard" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_tide_mark_cellar" data-site="clearing" data-margin="24" cx="-103" cy="1477" r="8.0" id="site-adv_tide_mark_cellar" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_trembling_bridge_house" data-site="clearing" data-margin="24" cx="-1220" cy="1506" r="8.0" id="site-adv_trembling_bridge_house" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_under_ice_cache" data-site="coast" data-margin="24" cx="-1994" cy="-3297" r="8.0" id="site-adv_under_ice_cache" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_warm_stone_bath" data-site="clearing" data-margin="24" cx="637" cy="893" r="8.0" id="site-adv_warm_stone_bath" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="adv_white_chalk_toll" data-site="clearing" data-margin="24" cx="747" cy="741" r="8.0" id="site-adv_white_chalk_toll" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="waystation_foothills" data-site="clearing" data-margin="24" cx="606" cy="-1267" r="8.0" id="site-waystation_foothills" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="waystation_midway" data-site="clearing" data-margin="24" cx="361" cy="-1131" r="8.0" id="site-waystation_midway" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
+    <circle data-id="waystation_jura_north" data-site="clearing" data-margin="24" cx="20" cy="-634" r="8.0" id="site-waystation_jura_north" fill="#9f3531" fill-opacity=".8" stroke="#f7ead2" stroke-width="5" />
   </g>
   <g id="labels" font-family="Georgia,serif">
     <text x="168.0" y="12.0" font-size="40" fill="#243439">Rimuru's village (future Tempest)</text>

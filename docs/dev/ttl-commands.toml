@@ -315,6 +315,7 @@ subs = [
   ["take", "player", "Take a job; its giver place must be within settings.take_radius."],
   ["abandon", "player", "Drop a job (an escort client walks off, a parcel is taken back)."],
   ["turnin", "player", "Hand in fetch jobs that have no hand-in place."],
+  ["rumours", "player", "Rumours of the adventure sites you have not found yet, nearest first (report finds at a guild desk)."],
   ["start", "staff", "Start a job without the giver check (FTB quest reward `ttl sidequest start {p} <id>`)."],
   ["complete", "test", "Force a job to complete."],
   ["fail", "test", "Force a job to fail."],
@@ -323,7 +324,7 @@ subs = [
   ["bring", "test", "Bring the player's escort clients beside them."],
   ["reset", "staff", "Forget a player's side record and stages."],
   ["where", "staff", "Where a place resolves to now."],
-  ["expect", "test", "Assert jobs, places, parcels, clients, progress or whether a start would be refused."],
+  ["expect", "test", "Assert jobs, places, parcels, clients, progress, adventure-site finds and reports, or whether a start would be refused."],
 ]
 
 [adventurers]

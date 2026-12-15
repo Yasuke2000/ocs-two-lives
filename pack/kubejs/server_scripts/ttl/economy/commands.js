@@ -95,6 +95,14 @@ ServerEvents.commandRegistry(event => {
       }
       answer(ctx, text)
     })
+    // Rumours of the adventure sites the soul has not found yet (sidequests/side.js, sidequests.toml places with a rumour).
+    if (giver !== 'fuze' && typeof TtlSide !== 'undefined') {
+      try {
+        TtlSide.rumourLines(server(ctx), p, Number(TtlSide.set().rumours_on_board || 3)).forEach(l => answer(ctx, l))
+      } catch (e) {
+        console.error(`[ttl] guild: rumour lines failed: ${e}`)
+      }
+    }
     return 1
   }
 
@@ -114,8 +122,20 @@ ServerEvents.commandRegistry(event => {
     return 1
   }
 
+  // Reports of found adventure sites count as work handed in (sidequests/side.js TtlSide.report pays them); the bounties after.
   var turnin = withGiver => ctx => {
-    var n = TtlGuild.turnin(server(ctx), self(ctx), withGiver ? str(ctx, 'giver') : null)
+    var p = self(ctx)
+    var giver = withGiver ? str(ctx, 'giver') : null
+    var rep = giver !== 'fuze' && typeof TtlSide !== 'undefined' ? TtlSide.report(server(ctx), p) : { titles: [], bronze: 0 }
+    var told = rep.titles
+    if (told.length) answer(ctx, `Free Guild: report filed on ${told.join(', ')} (${TtlEcon.text(rep.bronze)}).`)
+    var n
+    try {
+      n = TtlGuild.turnin(server(ctx), p, giver)
+    } catch (e) {
+      if (told.length && typeof e === 'string') return 1
+      throw e
+    }
     answer(ctx, `Free Guild: ${n} bount${n === 1 ? 'y' : 'ies'} handed in.`)
     return 1
   }

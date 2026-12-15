@@ -374,6 +374,16 @@ goods = ["iron_sword", "silver_sword", "kunai", "low_magisteel_sword", "magic_or
 buys = true
 
 [[shop]]
+id = "dwarf_road_provisions"
+market = "dwargo"
+title = "Dwarven Road Provisioner"
+goods = ["bread4", "meat4", "torches16", "rope", "map", "compass", "low_potion"]
+buys = false
+# One shop, three keepers: the road provisioners at the Foothills, Midway and Jura North waystations (npcs.toml kind
+# shop_dwarf_road, one spot each with its own tag). Stock and the coffer are the Dwargo market's.
+keepers = ["ttl.npc.shop_dwarf_road.foothills", "ttl.npc.shop_dwarf_road.midway", "ttl.npc.shop_dwarf_road.jura_north"]
+
+[[shop]]
 id = "englassia_books"
 market = "englassia"
 title = "Academy Bookseller"

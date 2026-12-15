@@ -205,14 +205,15 @@ title = "outlaws in the wilds"
 
 # Camps. Fields: id, title (shown to staff and in the kill line), group, x / z (centre), radius (members spawn and stroll
 # within it), count (members at most), regen_minutes (one member of stock back), mix = { <archetype> = weight },
-# faction (optional, factions.toml id whose roads they prey on: the good road's `victim` rep goes to it). Coordinates were checked
+# beside (optional, anchors.toml ids this camp may stand nearer to than anchor_margin: a discovery spot registered next to
+# an older camp; tools/enemies_check.py skips only those), faction (optional, factions.toml id whose roads they prey on: the good road's `victim` rep goes to it). Coordinates were checked
 # on Lerfing's map (canon_map.txt: land of the region named in the comment) and sit beside the road, not on it.
 [[camp]]
 id = "dwarven_road_south"
-title = "bandit camp south of the Dwarven Road's bend"   # J, a third of the way up the Tempest - Dwargon road, 70 E of it
+title = "bandit camp south of the Dwarven Road's bend"   # J, beside the Tempest - Dwargon road, ~95 E of it; moved 08/12/2026 from (79, -705), 82 from the Jura North waystation (trader)
 group = "dwarven_road"
-x = 79
-z = -705
+x = 95
+z = -830
 radius = 10
 count = 4
 regen_minutes = 8
@@ -266,6 +267,9 @@ count = 4
 regen_minutes = 10
 mix = { deserter = 1 }
 faction = "falmuth"
+# The Broken Cable Platform adventure site (anchors.toml adv_broken_cable_platform, 46 blocks) was registered as a discovery
+# place on 08/12/2026; both stood there before. No other spot in F by a road clears every rule: kept, open for Yasuke.
+beside = ["adv_broken_cable_platform"]
 
 [[camp]]
 id = "falmuth_border_woods"

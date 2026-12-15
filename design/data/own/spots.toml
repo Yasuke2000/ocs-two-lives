@@ -1018,3 +1018,59 @@ ground_y = 68
 z = 551
 facing = "south"
 note = "the trampled middle of the old bivouac, beside the cold fire rings"
+
+# --- The Dwarven waystations (08/12/2026): the road provisioners --------------------------------------------------------
+# Live capture 08/12 (/ttlcapture ways_<name>, read-only): each shelter is the 9 x 7 stone-brick platform of
+# programs/extras/extras.py waystation() with the batch-2 additions (receipt live_builds/batch2.md). The provisioner stands
+# north of the cauldron at (x0 + 7, z0 + 4): floor stone bricks, y+1 and y+2 air; the waystone, bed and bench stay free.
+# `road` = the platform's open front cell (x0 + 4, z0 + 6), where the path from the road arrives.
+[[site]]
+id = "waystation_foothills"
+anchor = "waystation_foothills"
+radius = 16
+road = [610, 101, -1261]
+source = "live capture 08/12 (ways_foothills), receipt live_builds/batch2.md"
+
+[[site.spot]]
+id = "provisioner"
+role = "npc"
+ref = "shop_dwarf_road_foothills"
+x = 613
+ground_y = 101
+z = -1263
+facing = "south"
+note = "inside the shelter, north of the cauldron (613 102 -1262), facing the open south side"
+
+[[site]]
+id = "waystation_midway"
+anchor = "waystation_midway"
+radius = 16
+road = [365, 79, -1125]
+source = "live capture 08/12 (ways_midway), receipt live_builds/batch2.md"
+
+[[site.spot]]
+id = "provisioner"
+role = "npc"
+ref = "shop_dwarf_road_midway"
+x = 368
+ground_y = 79
+z = -1127
+facing = "south"
+note = "inside the shelter, north of the cauldron (368 80 -1126), facing the stair down to the road"
+
+[[site]]
+id = "waystation_jura_north"
+anchor = "waystation_jura_north"
+radius = 16
+road = [24, 69, -628]
+source = "live capture 08/12 (ways_jura_north), receipt live_builds/batch2.md"
+
+[[site.spot]]
+id = "provisioner"
+role = "npc"
+ref = "shop_dwarf_road_jura_north"
+x = 27
+ground_y = 69
+z = -630
+facing = "south"
+note = "inside the shelter, north of the cauldron (27 70 -629), facing the open south side"
