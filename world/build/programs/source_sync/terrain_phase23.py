@@ -26,6 +26,8 @@ Standalone (apply.py's chain needs local-only inputs); deterministic and idempot
   3. factor     index.json files.rugged.factor: alpine 1.5 -> 3 (rugged 0.8 and 1.0), hills 3 -> 3.5 (0.6): the 3-D
                 noise no longer throws tens of blocks of blobs and walls on top of the designed peaks (study G9).
                 Only new chunks see it (a reset or a pinned-tile regeneration).
+  4. biomes     biome.png follows the new heights by the rules F1 already set (f1.py E3/E5/E6): Eurazania's savanna at
+                H >= 90 is savanna_plateau, land of Laura's massif box at H >= 200 is stony_peaks.
 The live world gets the relief through tools/terrain/regen.py (column shift by the raster delta, pieces with undo).
 """
 import argparse
@@ -182,6 +184,23 @@ def stats(Hb, land, sel):
     return out
 
 
+def biomes(Hb, index, log):
+    """step 4: from BASE_REF's biome.png -> the array to write"""
+    B = git_raster("biome.png")
+    names = index["files"]["biome"]["biomes"]
+    water = read("water.png") > 0
+    J, I = np.mgrid[0:B.shape[0], 0:B.shape[1]]
+    X, Z = X0 + (I + 0.5) * PX, Z0 + (J + 0.5) * PX
+    inside = lambda x1, z1, x2, z2: (X >= x1) & (X <= x2) & (Z >= z1) & (Z <= z2)
+    a = inside(380, 830, 1260, 1410) & (B == names.index("minecraft:savanna")) & (Hb >= 90)
+    b = inside(1180, 820, 1660, 1090) & (Hb >= 200) & ~water & (B != names.index("minecraft:stony_peaks"))
+    B[a] = names.index("minecraft:savanna_plateau")
+    B[b] = names.index("minecraft:stony_peaks")
+    log.append(f"biome.png: {int(a.sum())} savanna px at H >= 90 -> savanna_plateau, {int(b.sum())} px of Laura's massif "
+               "at H >= 200 -> stony_peaks")
+    return B
+
+
 def git_raster(name):
     """a raster as it was at BASE_REF (the commit this package starts from)"""
     import subprocess
@@ -237,6 +256,9 @@ def main(argv=None):
                 "terrain_phase23.py; receipt world/build/receipts/terrain_phase23.md",
         "base_ref": BASE_REF, "result_sha": sha(W / "height.png"), "result_rugged_sha": sha(W / "rugged.png")}
     (W / "index.json").write_text(json.dumps(index, indent=1) + "\n", encoding="utf-8", newline="\n")
+    pal = pngcodec.read_png(W / "biome.png")[3]
+    B = biomes(H / 16.0 - 64, index, log)
+    pngcodec.write_png(W / "biome.png", B.shape[1], B.shape[0], B.astype(np.uint8).ravel().tolist(), palette=pal)
     log.append("index.json: rugged factor curve " + json.dumps(FACTOR) + "; source_sync note with the hashes")
     print("\n".join(log))
     return 0

@@ -1718,7 +1718,7 @@ hash = "2058192a54003cd37e55fd6ce6dea492c5fba35da98ca6f9c320bb2803d2513a"
 
 [[files]]
 file = "config/ttl/world/biome.png"
-hash = "ccc5419db846e3e8cc7d8cf208be96ac3f3f869d9c4b30b08653fd4ae72ff78a"
+hash = "abfe7a570fd17a0300cd77aad0957d02d468efba7f7f2be35bc3b6bdda5c19f1"
 
 [[files]]
 file = "config/ttl/world/canon_map.txt"
