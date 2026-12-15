@@ -21,11 +21,11 @@ AIR, WATER = "minecraft:air", "minecraft:water"
 class Vol(render3d.Volume):
     """render3d.Volume with block states kept (for the undo pieces)"""
 
-    def __init__(self, x1, z1, x2, z2, src):
+    def __init__(self, x1, z1, x2, z2, src, names=None):
         keep = tlib.chunk_volume
         tlib.chunk_volume = lambda c, n, with_props=True: keep(c, n, with_props=True)
         try:
-            super().__init__(x1, z1, x2, z2, src)
+            super().__init__(x1, z1, x2, z2, src, names)
         finally:
             tlib.chunk_volume = keep
         self.X, self.Z = np.meshgrid(np.arange(x1, x2 + 1), np.arange(z1, z2 + 1))
@@ -65,6 +65,29 @@ def smooth(t):
     return t * t * (3 - 2 * t)
 
 
+def inpaint(H, hole, rounds=250):
+    """the height field with the hole filled by the smooth surface its rim carries (Laplace, coarse to fine)"""
+    H = np.where(hole, np.nan, H.astype(float))
+    def solve(A, start):
+        h = np.isnan(A)
+        B = np.where(h, start, A)
+        for _ in range(rounds):
+            p = np.pad(B, 1, mode="edge")
+            B = np.where(h, (p[:-2, 1:-1] + p[2:, 1:-1] + p[1:-1, :-2] + p[1:-1, 2:]) / 4, A)
+        return B
+    def level(A, f):
+        if f == 0:
+            return solve(A, np.nanmean(A))
+        l, w = A.shape[0] // 2 * 2, A.shape[1] // 2 * 2
+        q = A[:l, :w].reshape(l // 2, 2, w // 2, 2)
+        n = (~np.isnan(q)).sum((1, 3))
+        c = np.where(n > 0, np.nansum(q, (1, 3)) / np.maximum(n, 1), np.nan)
+        up = np.kron(level(c, f - 1), np.ones((2, 2)))
+        up = np.pad(up, ((0, A.shape[0] - l), (0, A.shape[1] - w)), mode="edge")
+        return solve(A, up)
+    return level(H, 5)
+
+
 def poly_dist(X, Z, pts):
     """signed distance to a closed polygon (negative inside)"""
     best = np.full(X.shape, 1e9)
@@ -99,8 +122,10 @@ def rock_ids(V, x, y, z, seed=50):
     return out
 
 
-def shape(V, T, sel, wet_ok=None, plants=True, tree_share=0.5, scree=None, tree_line=262, seed=90, keep=None):
-    """new volume with ground height T on the columns `sel`. keep: cells never written. -> (new ids, info)"""
+def shape(V, T, sel, wet_ok=None, plants=True, tree_share=0.5, scree=None, tree_line=262, seed=90, keep=None,
+          snowline=None, bare=None):
+    """new volume with ground height T on the columns `sel`. keep: cells never written; bare: no plants there.
+    -> (new ids, info)"""
     new = V.v.copy()
     ny, nz, nx = new.shape
     Y = np.arange(ny)[:, None, None] + Y0
@@ -145,10 +170,14 @@ def shape(V, T, sel, wet_ok=None, plants=True, tree_share=0.5, scree=None, tree_
     n1, n2 = vnoise(XF, ZF, 9.0, seed), vnoise(XF, ZF, 2.2, seed + 1)
     top = np.full(T.shape, 0, np.int64)
     green = sel & (sl < 1.05 + 0.35 * n1) & (drop <= 2) & (T < tree_line - 8 + 8 * n1)
+    if bare is not None:          # beds of lakes: rock and gravel, no plants or trees
+        green &= ~bare
     if scree is not None:
         sc = sel & (scree + 0.45 * n1 + 0.25 * n2 > 0.55) & (drop <= 4)
         green &= ~sc
     mossy = sel & ~green & (drop <= 3) & (n2 + n1 > 0.75) & (T < 250)
+    if bare is not None:
+        mossy &= ~bare
     zi, xi = np.nonzero(sel)
     def put(m, dy, name):
         a, b = np.nonzero(m)
@@ -164,6 +193,14 @@ def shape(V, T, sel, wet_ok=None, plants=True, tree_share=0.5, scree=None, tree_
         put(mossy, 0, "minecraft:moss_block")
         g = green & (n2 < 0.5) & (vnoise(XF, ZF, 1.0, seed + 5) > 0.35)
         put(g, -1, "minecraft:short_grass")
+    if snowline is not None:     # snow lies on everything that is not too steep above the line
+        sn = sel & (drop <= 3) & (T > snowline + 9 * vnoise(XF, ZF, 24.0, seed + 7) + 14 * np.clip(sl - 0.8, 0, None))
+        for k in (0, 1):
+            put(sn, k, "minecraft:snow_block")
+        put(sn, -1, AIR)
+        green = green & ~sn
+        if scree is not None:
+            sc = sc & ~sn
     if scree is not None:
         u = vnoise(XF, ZF, 1.0, seed + 6)
         for lo, hi, name in ((-2, -0.25, "gravel"), (-0.25, 0.1, "cobblestone"), (0.1, 0.4, "stone"), (0.4, 2, "andesite")):

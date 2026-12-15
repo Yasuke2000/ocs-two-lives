@@ -59,9 +59,9 @@ def transparent(name):
 class Volume:
     """block ids [y - Y0, z - z0, x - x0] of a box, with the id -> colour and id -> solid tables"""
 
-    def __init__(self, x1, z1, x2, z2, src):
+    def __init__(self, x1, z1, x2, z2, src, names=None):
         self.x0, self.z0 = x1, z1
-        self.names = tlib.Names()
+        self.names = names or tlib.Names()
         self.names.id("minecraft:air")
         self.v = np.zeros((Y1 - Y0, z2 - z1 + 1, x2 - x1 + 1), np.uint16)
         for rz in range(z1 // 512, z2 // 512 + 1):
