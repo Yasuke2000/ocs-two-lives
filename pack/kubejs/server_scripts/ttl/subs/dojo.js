@@ -367,6 +367,7 @@ const TtlDojo = {
         }
         TtlSub.save(server, winner.o, rec)
       }
+      if (typeof TtlBook !== 'undefined') TtlBook.markUuid(server, winner.o, 'cmd', 'spar') // chapter 26
     }
     console.info(`[ttl] dojo: bout #${b.id} ${b.a.name} vs ${b.b.name} -> ${res === 'draw' ? 'draw' : `${winner.name} wins`} (p ${Math.round(b.p * 100)}%, ${b.secs} s, safe)`)
     // The watching soul's bouts (the disciple title, ER1: a title only).
@@ -474,6 +475,7 @@ ServerEvents.commandRegistry(event => {
   }
   var post = name => own((ctx, p) => {
     var x = TtlDojo.setPost(server(ctx), p, idOf(server(ctx), TtlSub.uid(p), words(ctx)[0]), name)
+    if (name !== 'rest' && typeof TtlBook !== 'undefined') TtlBook.mark(p, 'cmd', 'post') // chapter 26
     p.tell(Text.gold(name === 'rest' ? `${x.tname} rests.` : `${x.tname} is posted to ${name === 'training' ? 'the training yard' : 'instruct'}.`))
     return 1
   })

@@ -158,6 +158,7 @@ const TtlOffice = {
     TtlNations.save(server, all)
     if (before) self.setPost(server, before.owner, before.sid, 'retinue')
     this.setPost(server, f.owner, sid, `office:${d.id}`)
+    if (typeof TtlBook !== 'undefined') TtlBook.markUuid(server, f.owner, 'cmd', 'post') // chapter 26
     var line = `${x.tname} has been appointed ${d.title} of ${rec.name}.`
     console.info(`[ttl] offices: ${line} (#${sid}, by ${player.username})`)
     TtlNations.tell(server, n.key, line)

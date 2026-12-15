@@ -612,6 +612,70 @@ shop = "englassia_books"
 description = "The bookseller of Englassia's academy: inks, spell books, scrolls and potions."
 dialog = { title = "Academy Bookseller", browse = "Browse wares", leave = "Goodbye" }
 
+# EP7 (backlog 12/2026): the keepers of the other canon markets, generic looks.
+[[kind]]
+id = "shop_marris_armory"
+name = "Armory Clerk"
+name_color = "#7F8C8D"
+skin = "KNIGHT_01"
+shop = "marris_armory"
+description = "The Armory clerk on Marris' market plaza: blades, crossbows, armour and horse gear. Falmuth's clerks serve no monster."
+dialog = { title = "Marris Armory", browse = "Browse wares", leave = "Goodbye" }
+
+[[kind]]
+id = "shop_siltrosso_fish"
+name = "Siltrosso Fishmonger"
+name_color = "#3498DB"
+skin = "FARMER_01"
+shop = "siltrosso_fish"
+description = "A fishmonger's stall on Siltrosso's market square: the morning catch, dried kelp and rods."
+dialog = { title = "Siltrosso Fishmonger", browse = "Browse wares", leave = "Goodbye" }
+
+[[kind]]
+id = "shop_lubelius_almonry"
+name = "Church Almoner"
+name_color = "#F1C40F"
+skin = "PROFESSOR_01"
+shop = "lubelius_almonry"
+description = "The Church's almoner in Holy City Lubelius: bread and grain, silver apples, holy runes. The Church does not serve the darkness it senses."
+dialog = { title = "Church Almonry", browse = "Browse wares", leave = "Goodbye" }
+
+[[kind]]
+id = "shop_laura_hides"
+name = "Beast-hide Trader"
+name_color = "#A0522D"
+skin = "ZURI"
+shop = "laura_hides"
+description = "A beastfolk hide trader on Laura's market plaza: monster leather, scales and meat."
+dialog = { title = "Beast-hide Trader", browse = "Browse wares", leave = "Goodbye" }
+
+[[kind]]
+id = "shop_sainte_malukshure_harbour"
+name = "Harbour Factor"
+name_color = "#16A085"
+skin = "SUNNY"
+shop = "sainte_malukshure_harbour"
+description = "The harbour factor on Sainte-Malukshure's quay: sea goods, spyglasses and charts."
+dialog = { title = "Harbour Factor", browse = "Browse wares", leave = "Goodbye" }
+
+[[kind]]
+id = "shop_ballachia_exchanger"
+name = "Ballachia Exchanger"
+name_color = "#D4AC0D"
+skin = "STEVE"
+shop = "ballachia_exchanger"
+description = "The exchanger of Ballachia's traveller court: road supplies, and the city's wants bought at a fair rate."
+dialog = { title = "Ballachia Exchange", browse = "Browse wares", leave = "Goodbye" }
+
+[[kind]]
+id = "shop_dwarf_village_chandler"
+name = "Road Chandler"
+name_color = "#95A5A6"
+skin = "KNIGHT_02"
+shop = "dwarf_village_chandler"
+description = "A dwarf road chandler in the dwarf village: picks, shovels, iron and coal for the road."
+dialog = { title = "Road Chandler", browse = "Browse wares", leave = "Goodbye" }
+
 # ---------------------------------------------------------------------------------------------------------------------
 # Cast spots. Blueprint coordinates, y = the walking layer (the block layer the NPC stands in). Tempest offsets are blueprint
 # coordinates minus the arrival point (45, 5, 57). Every build / Tempest spot was checked against its structure file (--spots).
@@ -1150,6 +1214,100 @@ x = 47
 y = 5
 z = 18
 yaw = -90
+
+# EP7 keepers (backlog 12/2026): world coordinates in the own world's hand-built towns (live survey 15/12 on the local own-world
+# copy through the build bridge: floor solid, feet and head free, reachable from the plaza; design/data/own/spots.toml role npc
+# holds the same places).
+# Marris: behind the south-east stall counter of the market plaza (stalls at x -2109..-2107, z -1489), facing the fountain.
+[[spot]]
+id = "shop_marris_armory"
+kind = "shop_marris_armory"
+tag = "ttl.npc.shop_marris_armory"
+enabled = true
+dim = "minecraft:overworld"
+anchor = "world"
+x = -2108
+y = 67
+z = -1488
+yaw = 180
+
+# Siltrosso: behind the south-east stall counter of the market square (x -2428..-2426, z -1501), facing the well.
+[[spot]]
+id = "shop_siltrosso_fish"
+kind = "shop_siltrosso_fish"
+tag = "ttl.npc.shop_siltrosso_fish"
+enabled = true
+dim = "minecraft:overworld"
+anchor = "world"
+x = -2427
+y = 65
+z = -1500
+yaw = 180
+
+# Holy City Lubelius: the east end of the aisle between the pew rows of the open-air chapel by the anchor.
+[[spot]]
+id = "shop_lubelius_almonry"
+kind = "shop_lubelius_almonry"
+tag = "ttl.npc.shop_lubelius_almonry"
+enabled = true
+dim = "minecraft:overworld"
+anchor = "world"
+x = -3727
+y = 68
+z = -790
+yaw = 90
+
+# Laura: inside the third market stall of the city quarter's plaza (posts x 1323 and 1327, counter z 1303), facing the fountain.
+[[spot]]
+id = "shop_laura_hides"
+kind = "shop_laura_hides"
+tag = "ttl.npc.shop_laura_hides"
+enabled = true
+dim = "minecraft:overworld"
+anchor = "world"
+x = 1325
+y = 71
+z = 1302
+yaw = 0
+
+# Sainte-Malukshure: on the harbour quay between the wall posts, facing the water.
+[[spot]]
+id = "shop_sainte_malukshure_harbour"
+kind = "shop_sainte_malukshure_harbour"
+tag = "ttl.npc.shop_sainte_malukshure_harbour"
+enabled = true
+dim = "minecraft:overworld"
+anchor = "world"
+x = -2430
+y = 64
+z = 1649
+yaw = 0
+
+# Ballachia: in the booth row north of the traveller court (pillars x -2462 and -2454), facing the court.
+[[spot]]
+id = "shop_ballachia_exchanger"
+kind = "shop_ballachia_exchanger"
+tag = "ttl.npc.shop_ballachia_exchanger"
+enabled = true
+dim = "minecraft:overworld"
+anchor = "world"
+x = -2458
+y = 72
+z = -469
+yaw = 0
+
+# Dwarf village: by the street, south-west of the stone house's door, facing the street.
+[[spot]]
+id = "shop_dwarf_village_chandler"
+kind = "shop_dwarf_village_chandler"
+tag = "ttl.npc.shop_dwarf_village_chandler"
+enabled = true
+dim = "minecraft:overworld"
+anchor = "world"
+x = 1003
+y = 72
+z = -1003
+yaw = 0
 
 # Tribe chiefs (GD-T2, tribes/tribes.js; design/data/tribes.toml `chief`): tame NoAI statues of the tribe's own Tensura
 # entity, kept by the tribes loop at the tribe's own-world spot (design/data/own/spots.toml role `tribe`), not by a [[spot]]

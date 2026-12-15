@@ -214,18 +214,18 @@ factions = ["dwargon"]         # canon: Dwargon trades with all; never embargoed
 categories = ["smithing", "potions"]
 mult = 1.25
 
-# The CHURCH (Lubelius and Church chapels; no Church market exists yet: EP7 adds Lubelius): at the listed markets souls with
+# The CHURCH (Lubelius and Church chapels; Lubelius is a market since EP7, backlog 12/2026): at the listed markets souls with
 # the Church's Sense above 0 are refused, and souls of `monster_races` pay x monster_mult tariff below Friendly. A holy tithe
 # of tithe_pct of the day's purchases at tithe_markets leaves their coffers each Market Day while the world's tide is light
 # (a sink).
 [politics.church]
-markets = []
+markets = ["lubelius"]
 faction = "holy_church"
 monster_races = ["goblin", "hobgoblin", "lizardman", "dragonewt", "orc", "high_orc", "ogre", "kijin", "wight", "ghoul",
   "slime", "demon_slime", "harpy", "beastfolk", "majin", "daemon", "vampire"]
 monster_mult = 1.5
 tithe_pct = 0.05
-tithe_markets = ["blumund", "englassia"]
+tithe_markets = ["blumund", "englassia", "marris", "lubelius"]   # the western markets (§5.6)
 
 # EMBARGO: a member of a nation at active war with another nation is refused at that nation's stalls (Lightman traders in its
 # claims: PreTradeEvent denial, market/lightman.js). Dwargon (neutral) is never embargoed.
@@ -281,6 +281,78 @@ faction = ""
 base = 100
 specialities = ["magic", "potions"]
 imports = ["smithing"]
+
+# ---- EP7: the other canon markets (ECONOMY_POLITICS_DESIGN §4.4; backlog 12/2026). Each has one keeper in its hand-built town
+# (npcs.toml kind shop_<market>_*, design/data/own/spots.toml role npc). `title` = the name players read (default: the id).
+# `refuse_monsters` (market/politics.js shopRefusal): souls of a [politics.church] monster_races race are refused, "always"
+# or while their band with the market's faction is this band or worse. Left for later (they need engine work, not rows):
+# Elmine (the Divine Tree terraces have no surveyed standing place yet), the Coleus caravan post (EP4's caravan master), the
+# Seam Market Court of Jistav (opens at Outcast Friendly, Church -1 per purchase), Tempest's phase shops, Sainte-Malukshure's
+# rotating import slots.
+[[market]]
+id = "marris"
+title = "Marris"
+anchor = "marris"
+faction = "falmuth"
+base = 100
+specialities = ["smithing", "horse"]
+imports = ["magic"]
+refuse_monsters = "always"     # the Falmuth seed: the Armory serves no monster
+
+[[market]]
+id = "siltrosso"
+title = "Siltrosso"
+anchor = "siltrosso"
+faction = "falmuth"
+base = 100
+specialities = ["fish"]
+imports = []
+
+[[market]]
+id = "lubelius"
+title = "Holy City Lubelius"
+anchor = "lubelius"
+faction = "holy_church"
+base = 100
+specialities = ["provisions", "holy"]
+imports = []                   # dark goods are never sold here
+refuse_monsters = "unfriendly" # monster races at Unfriendly or worse (and the Church's Sense: [politics.church] markets)
+
+[[market]]
+id = "laura"
+title = "Laura"
+anchor = "laura"
+faction = "eurazania"
+base = 100
+specialities = ["hides", "provisions"]
+imports = ["magic"]
+
+[[market]]
+id = "sainte_malukshure"
+title = "Sainte-Malukshure"
+anchor = "sainte_malukshure"
+faction = ""
+base = 100
+specialities = ["fish"]
+imports = []
+
+[[market]]
+id = "ballachia"
+title = "Ballachia"
+anchor = "ballachia"
+faction = ""
+base = 100
+specialities = ["maps"]
+imports = ["smithing"]         # the exchanger buys the city's wants
+
+[[market]]
+id = "dwarf_village"
+title = "Dwarf Village"
+anchor = "dwarf_village"
+faction = "dwargon"
+base = 100
+specialities = ["tools"]
+imports = ["magic"]
 
 # Laplace's travelling stall (EP1b): a roving market has no anchor and no faction (every soul is "Neutral" with him) and
 # its prosperity never moves; its coffer is his purse (the errand pays from it).

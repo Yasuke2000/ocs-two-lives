@@ -315,7 +315,7 @@ staff Run by ttl-portals after it regenerated dimensions (comma-separated ids): 
 - **PLAYER** `turnin [<args>]`: Hand in at a keeper `[shop]` (goods, parcels, drive units), `guild [giver]`, `survey` (at the survey point) or `desk` (the duty's shortage is gone).
 - **PLAYER** `drop <args>`: Drop a held city order (it cannot be taken again this period).
 - staff `roll [week]`: Roll today's city orders now; `week` also settles and rolls the drives.
-- test: `test <args>` Reset a soul, pin a supply/parcel row or a drive, mark the faucet counter. `expect <args>` board daily/drive, drive got/met, faucet_delta, a soul's held, paid, coins, taken, stage, guild_lines_min, try_take.
+- test: `test <args>` Reset a soul, `nextday` (a soul's day counters as if a new world day began: the book's day stages, GD-T13d), pin a supply/parcel row or a drive, mark the faucet counter. `expect <args>` board daily/drive, drive got/met, faucet_delta, a soul's held, paid, coins, taken, stage, guild_lines_min, try_take.
 
 ### `/ttl caravan`
 **PLAYER** Caravans and haul contracts (market/caravan.js, EP4): caravans on the road between road-linked markets; buy a sealed trade crate at one market and deliver it to another.
@@ -535,7 +535,7 @@ staff The coin economy (bronze is the base unit): this week's faucet and sink co
 
 ### `/ttl politics`
 **PLAYER** Market politics (market/politics.js, market/lightman.js, EP5): the tariff your nation pays at each canon market and why, war demand, your trade pacts' volume this week.
-- test: `test <args>` `church <market> on|off` (treat a market as the Church's), `trade <buyer> <x> <z> <bronze>` (the PostTradeEvent body: nation market volume, trade pact volume), `home <player> <faction|none>`, `pact` (pay the weekly pact income now), `reset`. `expect <args>` `<player> tariff <market> <n>` · `trade <x> <z> ok|refused` (the embargo) · `taxplace <x> <z> ok|<reason>` · `pact <player> <n>`; `waractive yes|no`, `hooks ok` (the Lightman listeners registered).
+- test: `test <args>` `church <market> on|off` (treat a market as the Church's), `monster <player> on|off` (count the soul as a monster race for the Church tariff and market.toml refuse_monsters, EP7), `trade <buyer> <x> <z> <bronze>` (the PostTradeEvent body: nation market volume, trade pact volume), `home <player> <faction|none>`, `pact` (pay the weekly pact income now), `reset`. `expect <args>` `<player> tariff <market> <n>` · `trade <x> <z> ok|refused` (the embargo) · `taxplace <x> <z> ok|<reason>` · `pact <player> <n>`; `waractive yes|no`, `hooks ok` (the Lightman listeners registered).
 
 ### `/ttl sub`
 **PLAYER** The roster (subs/subs.js, GD-B1): named subordinates, their CP, stow and rouse.
@@ -740,7 +740,7 @@ Parties, companions, the Free Guild, the guide and the leaderboard.
 - test: `post <id>` Put a bounty into the first slot of its period. `sample <target>` Sample kills and visits now instead of waiting. `test <target> <what>` Give a bot the Life 2 stage. `reset <target>` Forget a player's guild record. `expect <target> <field> <value>` Assert a guild field (points, rank, board slots, accepted/ready bounty, take answers ...).
 
 ### `/ttl guide [<set>]`
-**PLAYER** The guide pop-up (Great Sage style screen). Without an argument the main guide; also `corridor`, `life2` and other page sets.
+**PLAYER** The guide pop-up (Great Sage style screen). Without an argument the main guide; also `corridor`, `life2`, `paths`, `trade` (markets, coffers, roads; side chapter 25) and `rule` (roster, orders, odds, posts, the report, tribes, the Mandate, requests, standing orders, the World's Notice).
 
 ### `/ttl talk`
 **PLAYER** What the Voice of the World NPC runs on right-click.

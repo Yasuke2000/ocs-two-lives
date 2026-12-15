@@ -72,6 +72,75 @@ execute as TtlBotShop run ttl shop buy blumund_general bread4
 ttl econ expect TtlBotShop balance 455
 ttl shop expect TtlBotShop bought bread4 0
 ttl shop test TtlBotShop nokeeper
+# EP7 (backlog 12/2026): the other canon markets. Each keeper is the real Easy NPC at its own-world spot (npcs.toml
+# shop_<shop>, design/data/own/spots.toml role npc): `ttl cast load` force-loads the spots, `ttl guild npc ensure` keeps exactly
+# one, the bot is put beside it and the shop opens there. Prices at Neutral, P 100: the speciality x0.8 (saddle 40 -> 32,
+# cod4 5 -> 4, silver_apple 120 -> 96, monster_leather 25 -> 20, nautilus 60 -> 48, map 8 -> 6, iron_pickaxe 30 -> 24).
+# Marris refuses a monster race always, Lubelius at Unfriendly (`ttl politics test monster` stands in for a Tensura race).
+ttl cast load
+@sleep 2
+ttl guild npc ensure shop_marris_armory
+ttl guild npc expect count_shop_marris_armory 1
+ttl rep set TtlBotShop falmuth 0
+ttl guild npc goto TtlBotShop shop_marris_armory
+@sleep 3
+ttl shop expect TtlBotShop open marris_armory yes
+ttl shop expect TtlBotShop price marris_armory:saddle 32
+ttl politics test monster TtlBotShop on
+ttl shop expect TtlBotShop open marris_armory no
+ttl politics test monster TtlBotShop off
+ttl shop expect TtlBotShop open marris_armory yes
+ttl guild npc ensure shop_siltrosso_fish
+ttl guild npc expect count_shop_siltrosso_fish 1
+ttl rep set TtlBotShop falmuth 0
+ttl guild npc goto TtlBotShop shop_siltrosso_fish
+@sleep 3
+ttl shop expect TtlBotShop open siltrosso_fish yes
+ttl shop expect TtlBotShop price siltrosso_fish:cod4 4
+ttl guild npc ensure shop_lubelius_almonry
+ttl guild npc expect count_shop_lubelius_almonry 1
+ttl rep set TtlBotShop holy_church 0
+ttl guild npc goto TtlBotShop shop_lubelius_almonry
+@sleep 3
+ttl shop expect TtlBotShop open lubelius_almonry yes
+ttl shop expect TtlBotShop price lubelius_almonry:silver_apple 96
+ttl politics test monster TtlBotShop on
+ttl shop expect TtlBotShop open lubelius_almonry yes
+ttl rep set TtlBotShop holy_church -25
+ttl shop expect TtlBotShop open lubelius_almonry no
+ttl politics test monster TtlBotShop off
+ttl shop expect TtlBotShop open lubelius_almonry yes
+ttl rep set TtlBotShop holy_church 0
+ttl guild npc ensure shop_laura_hides
+ttl guild npc expect count_shop_laura_hides 1
+ttl rep set TtlBotShop eurazania 0
+ttl guild npc goto TtlBotShop shop_laura_hides
+@sleep 3
+ttl shop expect TtlBotShop open laura_hides yes
+ttl shop expect TtlBotShop price laura_hides:monster_leather 20
+ttl guild npc ensure shop_sainte_malukshure_harbour
+ttl guild npc expect count_shop_sainte_malukshure_harbour 1
+ttl guild npc goto TtlBotShop shop_sainte_malukshure_harbour
+@sleep 3
+ttl shop expect TtlBotShop open sainte_malukshure_harbour yes
+ttl shop expect TtlBotShop price sainte_malukshure_harbour:nautilus 48
+ttl guild npc ensure shop_ballachia_exchanger
+ttl guild npc expect count_shop_ballachia_exchanger 1
+ttl guild npc goto TtlBotShop shop_ballachia_exchanger
+@sleep 3
+ttl shop expect TtlBotShop open ballachia_exchanger yes
+ttl shop expect TtlBotShop price ballachia_exchanger:map 6
+ttl guild npc ensure shop_dwarf_village_chandler
+ttl guild npc expect count_shop_dwarf_village_chandler 1
+ttl rep set TtlBotShop dwargon 0
+ttl guild npc goto TtlBotShop shop_dwarf_village_chandler
+@sleep 3
+ttl shop expect TtlBotShop open dwarf_village_chandler yes
+ttl shop expect TtlBotShop price dwarf_village_chandler:iron_pickaxe 24
+execute as TtlBotShop run ttl shop buy dwarf_village_chandler iron_pickaxe
+ttl shop expect TtlBotShop bought iron_pickaxe 1
+execute if items entity TtlBotShop container.* minecraft:iron_pickaxe
+ttl cast unload
 ttl shop reset TtlBotShop
 ttl shop restock
 ttl guild reset TtlBotShop

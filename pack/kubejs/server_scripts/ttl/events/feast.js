@@ -237,6 +237,7 @@ const TtlFeast = {
     TtlSettle.saveAll(server, sall)
     var loyal = this.loyalty(server, key)
     console.info(`[ttl] feast: ${owner.rec.name} holds a ${mode} at ${ven.s.name} (${ven.where}): ${meals} meals (${h.subs} subordinates, ${h.residents} residents, ${visitors.length} guests), ${cost + fee} bronze, ${loyal} subordinates +${this.num(c.loyalty, 8)} loyalty`)
+    if (typeof TtlBook !== 'undefined') TtlBook.mark(player, 'cmd', 'feast') // chapter 26
     var self = this
     visitors.forEach(p => self.guest(server, key, p))
     if (envoys > 0) try { TtlNoticeEvents.feast(server, key) } catch (e) { console.error(`[ttl] feast: hosting the envoys failed: ${e}`) } // GD-T12b

@@ -949,7 +949,7 @@ subs = [
 [guide]
 group = "social"
 who = "player"
-does = "The guide pop-up (Great Sage style screen). Without an argument the main guide; also `corridor`, `life2` and other page sets."
+does = "The guide pop-up (Great Sage style screen). Without an argument the main guide; also `corridor`, `life2`, `paths`, `trade` (markets, coffers, roads; side chapter 25) and `rule` (roster, orders, odds, posts, the report, tribes, the Mandate, requests, standing orders, the World's Notice)."
 
 [talk]
 group = "social"
@@ -1202,7 +1202,7 @@ group = "nations"
 who = "player"
 does = "Market politics (market/politics.js, market/lightman.js, EP5): the tariff your nation pays at each canon market and why, war demand, your trade pacts' volume this week."
 subs = [
-  ["test", "test", "`church <market> on|off` (treat a market as the Church's), `trade <buyer> <x> <z> <bronze>` (the PostTradeEvent body: nation market volume, trade pact volume), `home <player> <faction|none>`, `pact` (pay the weekly pact income now), `reset`."],
+  ["test", "test", "`church <market> on|off` (treat a market as the Church's), `monster <player> on|off` (count the soul as a monster race for the Church tariff and market.toml refuse_monsters, EP7), `trade <buyer> <x> <z> <bronze>` (the PostTradeEvent body: nation market volume, trade pact volume), `home <player> <faction|none>`, `pact` (pay the weekly pact income now), `reset`."],
   ["expect", "test", "`<player> tariff <market> <n>` · `trade <x> <z> ok|refused` (the embargo) · `taxplace <x> <z> ok|<reason>` · `pact <player> <n>`; `waractive yes|no`, `hooks ok` (the Lightman listeners registered)."],
 ]
 
@@ -1217,7 +1217,7 @@ subs = [
   ["turnin", "player", "Hand in at a keeper `[shop]` (goods, parcels, drive units), `guild [giver]`, `survey` (at the survey point) or `desk` (the duty's shortage is gone)."],
   ["drop", "player", "Drop a held city order (it cannot be taken again this period)."],
   ["roll", "staff", "Roll today's city orders now; `week` also settles and rolls the drives."],
-  ["test", "test", "Reset a soul, pin a supply/parcel row or a drive, mark the faucet counter."],
+  ["test", "test", "Reset a soul, `nextday` (a soul's day counters as if a new world day began: the book's day stages, GD-T13d), pin a supply/parcel row or a drive, mark the faucet counter."],
   ["expect", "test", "board daily/drive, drive got/met, faucet_delta, a soul's held, paid, coins, taken, stage, guild_lines_min, try_take."],
 ]
 
