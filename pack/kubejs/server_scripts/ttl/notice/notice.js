@@ -23,7 +23,7 @@
 //            embargo: cold, tier embargo_from+, embargo_days after each dark heat event, never at a neutral market: NG6),
 //            rep/rep.js (church_mood through TtlNotice.moodOf), market/contracts.js (export_slots), the gazette and the report.
 //            The rows marked `wave = 6` are acted on by GD-T12b (notice/events.js, notice/pacts.js: envoys, pacts, tribute,
-//            challengers, ...); a row with `soon = true` is listed "(soon)" and acts on nothing yet (hero_eye).
+//            challengers, ...); a row with `soon = true` is listed "(soon)" and acts on nothing yet (none since hero_eye, 12/2026).
 // Hooks for GD-T12b: TtlNotice.onTier(fn(server, key, from, to)) · stance(server, key, watcher) · queue(server, key, ev) (the
 //   reaction queue, r.ev) · waiting(server, key, days) (open envoys older than `days`: the T13 duty `envoy`) · shiftStance ·
 //   heatFns.push(fn(server, key, kind, def) -> factor) (the examiner's double dark heat).

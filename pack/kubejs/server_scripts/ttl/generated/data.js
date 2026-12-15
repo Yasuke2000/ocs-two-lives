@@ -1705,6 +1705,18 @@ const TtlData = {
       {
         "context": "normal",
         "hours": 1,
+        "id": "church_champion",
+        "title": "a Church champion and her second",
+        "units": [
+          {
+            "n": 2,
+            "npc": "temple_knight"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
         "id": "majin_envoy",
         "title": "a majin envoy's retinue",
         "units": [
@@ -9349,6 +9361,49 @@ const TtlData = {
         "watcher": "lords"
       },
       {
+        "asks": "a champion's duel before the Church's eyes",
+        "choices": [
+          "duel",
+          "refuse"
+        ],
+        "duel": {
+          "force": "church_champion",
+          "force_kind": "challenge",
+          "lose": {
+            "church_tariff": 1,
+            "tariff_days": 14
+          },
+          "win": {
+            "heat": -10,
+            "shift": 1,
+            "shift_days": 30
+          }
+        },
+        "every_days": 30,
+        "id": "champion",
+        "labels": {
+          "duel": "Duel",
+          "refuse": "Refuse"
+        },
+        "priority": 1,
+        "refuse": {
+          "church_tariff": 1,
+          "tariff_days": 14
+        },
+        "results": {
+          "duel": "Your garrison faces the champion: win = heat -10 and the Church +1 step for 30 days; lose = the Church's tariff doubled for 14 days",
+          "refuse": "The Church's tariff doubled for members for 14 days"
+        },
+        "rule": "hero_eye",
+        "stances": [
+          "cold"
+        ],
+        "tier": 5,
+        "title": "A Church champion",
+        "unanswered": "refuse",
+        "watcher": "church"
+      },
+      {
         "asks": "to stay three days and examine your nation",
         "block_pact": "no_examiner",
         "choices": [
@@ -9997,7 +10052,6 @@ const TtlData = {
           "wary",
           "warm"
         ],
-        "soon": true,
         "text": "a Church champion demands a duel",
         "tier": 5,
         "watcher": "church",

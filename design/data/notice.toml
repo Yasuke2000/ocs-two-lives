@@ -342,8 +342,7 @@ cold = [1]
 off = ["wary", "warm"]
 idle = 0
 wave = 6
-soon = true                        # the Church champion's duel (SO-W3) is not built: listed "(soon)", acts on nothing
-milestone = "first_true_hero"
+milestone = "first_true_hero"       # the envoy `champion` ([[envoy]] below, notice/events.js), backlog 12/2026
 text = "a Church champion demands a duel"
 
 # Tribute (G15; GD-T12b): a cold `west` asks a tier 3+ nation for min(treasury_pct of the treasury, gold_per_tier x tier) a
@@ -425,6 +424,27 @@ bow = { heat = -6, renown = -2 }
 refuse = { rep = { eurazania = -3 } }
 labels = { duel = "Duel", bow = "Bow", refuse = "Refuse" }
 results = { duel = "Your garrison faces the envoy's retinue: win = a title, the lords +1 step for 30 days, renown +2; lose = loyalty -3 on every subordinate", bow = "Heat -6; renown -2", refuse = "Your owner -3 with Eurazania" }
+
+# hero_eye (§4b.1, backlog 12/2026): at tier 5 (tier5_milestone) a cold Church sends a champion once the world has its first true
+# hero (the rule's milestone). The duel is fought by the capital's garrison through CL4 like the fealty duel (force
+# church_champion, kind challenge); won: heat -10, the Church +1 step for 30 days; lost, refused or unanswered: the Church's
+# tariff doubled for members for 14 days.
+[[envoy]]
+id = "champion"
+watcher = "church"
+tier = 5
+stances = ["cold"]
+rule = "hero_eye"
+every_days = 30
+priority = 1
+title = "A Church champion"
+asks = "a champion's duel before the Church's eyes"
+choices = ["duel", "refuse"]
+unanswered = "refuse"
+duel = { force = "church_champion", force_kind = "challenge", win = { heat = -10, shift = 1, shift_days = 30 }, lose = { church_tariff = 1, tariff_days = 14 } }
+refuse = { church_tariff = 1, tariff_days = 14 }
+labels = { duel = "Duel", refuse = "Refuse" }
+results = { duel = "Your garrison faces the champion: win = heat -10 and the Church +1 step for 30 days; lose = the Church's tariff doubled for 14 days", refuse = "The Church's tariff doubled for members for 14 days" }
 
 [[envoy]]
 id = "examiner"

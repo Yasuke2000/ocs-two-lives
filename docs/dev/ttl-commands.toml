@@ -1342,7 +1342,7 @@ who = "player"
 does = "The World's Notice (notice/notice.js, GD-T12a; notice/events.js, GD-T12b): your nation's tier (Unremarked .. Calamity-rated), the four score parts (Might class, rank, standing, heat), each watcher's stance (the guild, the west, the Church, Dwargon, the Demon Lords), the rules in force (intel prices, rumours, tariffs, the Church's mood, export slots, the western embargo, raid weight, envoys, tribute, challengers), waiting envoys, tribute, court pacts and the cheapest way down. Solo souls have no Notice."
 subs = [
   ["envoy", "player", "The waiting envoy's menu (GD-T12b): what it asks, each answer with its result, the days left (also a right-click on the envoy at your Town Hall)."],
-  ["answer", "player", "The owner answers the waiting envoy: `<choice> [id]` (tribute: pay|counter|refuse; examiner: host|ignore|expel; fealty: duel|bow|refuse; pact: accept|decline; clerk: cooperate|decline; observer: receive|ignore)."],
+  ["answer", "player", "The owner answers the waiting envoy: `<choice> [id]` (tribute: pay|counter|refuse; examiner: host|ignore|expel; fealty: duel|bow|refuse; champion: duel|refuse; pact: accept|decline; clerk: cooperate|decline; observer: receive|ignore)."],
   ["credit", "player", "The owner lets a champion take the credit for the nation's last calamity kill (within 48 h, 2 gold from the treasury): that event's heat is halved."],
   ["hearing", "player", "A warm tier 4+ owner tables one council motion of their own a month: `<type> [target]` (sanction rule, warm column)."],
   ["desk open", "player", "The owner, at a Build Desk: the Free Guild registers a board in that settlement (guild_desk: a warm guild, or a guild pact)."],
