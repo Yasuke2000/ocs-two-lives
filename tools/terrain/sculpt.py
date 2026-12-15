@@ -669,6 +669,50 @@ def cmd_gate(a):
     print(json.dumps(out))
 
 
+def undo(plan_dirs, dry, pause):
+    """put back the old state of every placed piece of the plans, newest first (`<name>_before` on the server); waits
+    while a human is online. The state file keeps "undone", so a stopped run resumes."""
+    import time
+    rows = []
+    for p in plan_dirs:
+        f = Path(p) / "live_state.json"
+        st = json.loads(f.read_text(encoding="utf-8"))
+        for n, r in st["pieces"].items():
+            if r.get("placed") and not r.get("undone"):
+                rows.append((time.mktime(time.strptime(r["time"], "%d/%m/%Y %H:%M:%S")), n, r, f, st))
+    rows.sort(key=lambda t: (-t[0], t[1]))
+    print(len(rows), "pieces,", sum(r["cells"] for _, _, r, _, _ in rows), "cells, newest first", flush=True)
+    for k, (_, n, r, f, st) in enumerate(rows):
+        o, s = r["origin"], r["size"]
+        if dry:
+            continue
+        if k % 10 == 0:
+            wait_empty()
+        box = f"{o[0]} {o[2]} {o[0] + s[0] - 1} {o[2] + s[2] - 1}"
+        tlib.rcon(f"execute in minecraft:overworld run forceload add {box}")
+        time.sleep(1.0)
+        out = tlib.rcon(f"execute in minecraft:overworld run place template ttlterrain:{n}_before {o[0]} {o[1]} {o[2]}")
+        tlib.rcon(f"execute in minecraft:overworld run forceload remove {box}")
+        if "loaded template" not in out.lower():
+            raise RuntimeError(f"undo {n}: {out.strip()[:200]}")
+        r["undone"] = time.strftime("%d/%m/%Y %H:%M:%S")
+        f.write_text(json.dumps(st, indent=0), encoding="utf-8", newline="\n")
+        time.sleep(pause)
+
+
+def wait_empty():
+    """return when no human is online"""
+    import subprocess
+    import time
+    while True:
+        r = subprocess.run(["bash", str(tlib.ROOT / "tools" / "server.sh"), "who"], capture_output=True, text=True)
+        who = [h for h in r.stdout.strip().split(",") if h.strip() and "websocket" not in h]
+        if r.returncode == 0 and not who:
+            return
+        print(time.strftime("%H:%M:%S"), "online or no answer:", who, "- waiting", flush=True)
+        time.sleep(60)
+
+
 def cmd_measure(a):
     _, mask_at = load_mask(a.mask)
     box = a.box
@@ -709,6 +753,10 @@ def main(argv=None):
     p.add_argument("--before", required=True)
     p.add_argument("--after", required=True)
     p.add_argument("--mask")
+    p = sub.add_parser("undo")
+    p.add_argument("plans", nargs="+")
+    p.add_argument("--dry", action="store_true")
+    p.add_argument("--pause", type=float, default=reskin.PAUSE)
     p = sub.add_parser("repair")
     p.add_argument("plan")
     p.add_argument("--before", required=True)
@@ -730,6 +778,8 @@ def main(argv=None):
         cmd_plan(a)
     elif a.cmd == "gate":
         cmd_gate(a)
+    elif a.cmd == "undo":
+        undo(a.plans, a.dry, a.pause)
     elif a.cmd == "repair":
         cmd_repair(a)
     elif a.cmd == "verify":

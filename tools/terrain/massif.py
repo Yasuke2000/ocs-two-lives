@@ -52,6 +52,14 @@ def vnoise3(x, y, z, scale, seed):
     return a * (1 - t) + b * t
 
 
+def box(A, r):
+    """box blur"""
+    A = np.asarray(A, float)
+    c = np.cumsum(np.cumsum(np.pad(A, ((r + 1, r), (r + 1, r)), mode="edge"), 0), 1)
+    n = 2 * r + 1
+    return (c[n:, n:] - c[:-n, n:] - c[n:, :-n] + c[:-n, :-n]) / (n * n)
+
+
 def smooth(t):
     t = np.clip(t, 0, 1)
     return t * t * (3 - 2 * t)

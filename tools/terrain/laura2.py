@@ -82,7 +82,7 @@ def design(V, base):
         T = np.maximum(T, np.maximum(s, s2))
     inner = M.smooth((T - base - 4) / 26)
     T = T + inner * (2.2 * M.vnoise(X, Z, 13.0, 11) + 1.0 * M.vnoise(X, Z, 5.0, 12))
-    T = T * (1 - inner) + M.ledges(T, X, Z, 13.0, 0.7, 13) * inner
+    T = T * (1 - inner) + M.ledges(T, X, Z, 14.0, 0.85, 13) * inner
     # gullies run down the outer faces
     g = np.clip(1 - np.abs(M.vnoise(wx, wz, 21.0, 14)) * 5, 0, 1)
     T = T - 7 * g * inner * np.clip(out / 10, 0, 1)
@@ -152,7 +152,8 @@ def plan(src, before3, out):
             p = np.pad(cur, 1)
             cur = cur | p[:-2, :-2] | p[:-2, 2:] | p[2:, :-2] | p[2:, 2:]
         dist[cur & (dist == 80.0)] = n
-    cap = M.sculpt.cone_from(now.astype(np.float32), edge, 1.25, up=True) + 3.2 * np.clip(dist - 22, 0, None)
+    cap = M.sculpt.cone_from(now.astype(np.float32), edge, 1.25, up=True) + 3.2 * np.clip(M.box(dist, 4) - 22, 0, None)
+    cap = np.where(dist > 3, M.box(cap, 3), cap) + 3.5 * M.vnoise(XF, ZF, 12.0, 38) * np.clip(dist / 12, 0, 1)
     T = np.minimum(T, np.maximum(cap, base))
     # the needle stumps on the spring's rim go down to the rim
     trim = (spring | cleft) & (Z <= 1103) & (now > 212) & ~surf
@@ -172,7 +173,7 @@ def plan(src, before3, out):
     return V, new
 
 
-VIEWS = {"south": ((1340, 150, 1395), (1340, 152, 1100), 62), "village": ((1340, 73, 1332), (1340, 138, 1110), 74),
+VIEWS = {"south": ((1340, 150, 1395), (1340, 152, 1100), 62), "village": ((1341, 90, 1366), (1340, 140, 1110), 62),
          "above": ((1215, 400, 1330), (1338, 130, 1040), 58), "southeast": ((1560, 190, 1290), (1345, 165, 1040), 58)}
 
 
