@@ -49,6 +49,9 @@ MARGIN = 12
 EXTENT_AREA = 1_000_000
 # boxes nobody else may touch from a terrain job (x1, z1, x2, z2, why)
 KEEP_BOXES = [
+    (-392, 368, -276, 538, "goblin village riverbend_goblins (16/12/2026)"),
+    (-474, -589, -354, -386, "goblin village stoneford_goblins (16/12/2026)"),
+    (-14, -484, 204, -380, "goblin village thornwood_goblins (16/12/2026)"),
     (603, -1273, 623, -1253, "waystation trader at 613 102 -1263 (15/12/2026)"),
     (358, -1137, 378, -1117, "waystation trader at 368 80 -1127 (15/12/2026)"),
     (17, -640, 37, -620, "waystation trader at 27 70 -630 (15/12/2026)"),

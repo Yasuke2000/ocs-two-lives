@@ -123,9 +123,9 @@ def rock_ids(V, x, y, z, seed=50):
 
 
 def shape(V, T, sel, wet_ok=None, plants=True, tree_share=0.5, scree=None, tree_line=262, seed=90, keep=None,
-          snowline=None, bare=None):
-    """new volume with ground height T on the columns `sel`. keep: cells never written; bare: no plants there.
-    -> (new ids, info)"""
+          snowline=None, bare=None, rock=None, under=6, moss=True):
+    """new volume with ground height T on the columns `sel`. keep: cells never written; bare: no plants there;
+    rock: another rock_ids; under: how deep under the old ground holes are closed. -> (new ids, info)"""
     new = V.v.copy()
     ny, nz, nx = new.shape
     Y = np.arange(ny)[:, None, None] + Y0
@@ -146,7 +146,7 @@ def shape(V, T, sel, wet_ok=None, plants=True, tree_share=0.5, scree=None, tree_
     above = (Y > T[None]) & sel[None] & ~hard
     new[above & ~(leaf & ~grow)] = air
     fill = (Y <= T[None]) & sel[None] & ~hard & ~solid0
-    fill &= Y >= np.where(V.ground() > -999, np.minimum(V.ground(), T) - 6, 999)[None]
+    fill &= Y >= np.where(V.ground() > -999, np.minimum(V.ground(), T) - under, 999)[None]
     body = (Y <= T[None]) & sel[None] & ~hard
     # skin: cells within 3 of open air on the new surface get fresh rock, deeper ones only where there was none
     op = np.zeros_like(body)
@@ -160,7 +160,7 @@ def shape(V, T, sel, wet_ok=None, plants=True, tree_share=0.5, scree=None, tree_
     low = Y >= (sculpt.minmax_filter(np.minimum(V.ground(), T), 3, np.min) - 3)[None]
     cells = fill | (body & op & low & ~ore)
     yy, zz, xx = np.nonzero(cells)
-    new[yy, zz, xx] = rock_ids(V, xx + float(V.x0), yy + float(Y0), zz + float(V.z0))
+    new[yy, zz, xx] = (rock or rock_ids)(V, xx + float(V.x0), yy + float(Y0), zz + float(V.z0))
     # tops
     Tp = np.pad(T, 2, mode="edge").astype(float)
     sl = np.hypot((Tp[2:-2, 4:] - Tp[2:-2, :-4]) / 4, (Tp[4:, 2:-2] - Tp[:-4, 2:-2]) / 4)
@@ -190,7 +190,8 @@ def shape(V, T, sel, wet_ok=None, plants=True, tree_share=0.5, scree=None, tree_
         put(green, 0, "minecraft:grass_block[snowy=false]")
         put(green & (n2 > 0.62), 0, "minecraft:coarse_dirt")
         put(green & (n1 > 0.55) & (n2 < 0), 0, "minecraft:moss_block")
-        put(mossy, 0, "minecraft:moss_block")
+        if moss:
+            put(mossy, 0, "minecraft:moss_block")
         g = green & (n2 < 0.5) & (vnoise(XF, ZF, 1.0, seed + 5) > 0.35)
         put(g, -1, "minecraft:short_grass")
     if snowline is not None:     # snow lies on everything that is not too steep above the line

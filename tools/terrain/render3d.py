@@ -24,7 +24,8 @@ COL.update({"grass_block": (108, 150, 66), "dirt_path": (148, 122, 65), "farmlan
             "snow": (245, 250, 252), "cobblestone": (122, 121, 121), "mossy_cobblestone": (108, 120, 92),
             "short_grass": (112, 152, 70), "tall_grass": (112, 152, 70), "fern": (104, 140, 68),
             "orange_terracotta": (162, 84, 38), "red_terracotta": (143, 61, 47), "quartz_block": (236, 230, 223),
-            "gold_block": (246, 208, 61), "magma_block": (142, 63, 31), "netherrack": (97, 38, 38),
+            "white_terracotta": (209, 178, 161), "yellow_terracotta": (186, 133, 35), "packed_mud": (142, 106, 79),
+            "light_gray_terracotta": (135, 107, 98), "gold_block": (246, 208, 61), "magma_block": (142, 63, 31), "netherrack": (97, 38, 38),
             "blackstone": (42, 36, 41), "basalt": (80, 81, 86), "obsidian": (15, 11, 25), "bedrock": (85, 85, 85)})
 RULES = [("cherry_leaves", (229, 172, 194)), ("birch_leaves", (110, 140, 72)), ("spruce_leaves", (60, 92, 60)),
          ("azalea", (110, 130, 60)), ("leaves", (68, 112, 44)), ("vine", (60, 104, 40)), ("moss", (89, 109, 45)),
