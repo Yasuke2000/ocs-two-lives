@@ -5,6 +5,8 @@
 //          /ttl sidequest take <id>           take one (its giver place must be within settings.take_radius)
 //          /ttl sidequest abandon <key>       drop one (an escort client walks off, a parcel is taken back)
 //          /ttl sidequest turnin              hand in fetch jobs that have no hand-in place
+//          /ttl sidequest rumours             the rumours of adventure sites you have not found yet, nearest first (the guild
+//                                             board shows the nearest settings.rumours_on_board; reports: /ttl guild turnin)
 //          /ttl companion                     your companion; /ttl companion hire | dismiss
 // Ops:     /ttl sidequest start <player> <id>        start a job without the giver check (FTB quest command reward:
 //                                                   `ttl sidequest start {p} <id>`)
@@ -18,6 +20,7 @@
 //            active <key> yes|no · done <id> yes|no · stage <id> yes|no · seen <place> yes|no · count <n> (active jobs)
 //            parcel <key> <n> · client <key> alive|none · progress <key> <n> (cull kills) · phase <key> <phase>
 //            place <id> resolved|pending · continent <x,z> yes|no · refused <id> yes|no (would a start be refused now)
+//            found <place> yes|no (adventure site reward paid) · told <place> yes|no (its report paid)
 //          /ttl companion grant <player> <kind> [minutes] | clear <player> | expect <player> <field> <value>
 //            count <0|1> · kind <id|none> · alive yes|no · can_hire <kind>:<yes|off|life|max|cap|kind|fee>
 //          /ttl adventurers list | populate [place] | sweep | clear [place] | expect <place> count <n>
@@ -121,6 +124,19 @@ ServerEvents.commandRegistry(event => {
   var turnin = ctx => {
     var n = TtlSide.turnin(server(ctx), me(ctx))
     return n > 0 ? 1 : refuse(ctx, 'nothing is ready to hand in (/ttl sidequest)')
+  }
+
+  var rumours = ctx => {
+    var p = me(ctx)
+    if (TtlLife.phase(p) !== 'life2') return refuse(ctx, 'rumours of the road are for souls reborn in the Tensura world')
+    var list = TtlSide.rumours(server(ctx), p, 8)
+    if (list.length === 0) {
+      answer(ctx, 'No rumour left that you have not run down yourself.')
+      return 1
+    }
+    answer(ctx, `Rumours from the road, nearest first (find the place, read its clue; report it at a Free Guild desk):`)
+    list.forEach(e => answer(ctx, `- ${e.line}`))
+    return 1
   }
 
   var force = done => ctx => {
@@ -241,11 +257,13 @@ ServerEvents.commandRegistry(event => {
       for (var k in q) qd[k] = q[k]
       qd.authored = true
       got = yesno(!!TtlSide.refusal(s, p, qd, String(q.id), false))
-    } else if (field === 'place') got = TtlSidePlaces.resolve(s, a, null, true) ? 'resolved' : 'pending'
+    } else if (field === 'found') got = yesno(!!(d.found || {})[a])
+    else if (field === 'told') got = yesno(!!(d.told || {})[a])
+    else if (field === 'place') got = TtlSidePlaces.resolve(s, a, null, true) ? 'resolved' : 'pending'
     else if (field === 'continent') {
       var xz = a.split(',').map(Number)
       got = yesno(TtlSidePlaces.onContinent(xz[0], xz[1]))
-    } else throw `unknown field ${field} (active, done, stage, seen, count, parcel, client, progress, phase, refused, place, continent)`
+    } else throw `unknown field ${field} (active, done, stage, seen, count, parcel, client, progress, phase, refused, place, continent, found, told)`
     if (got !== want) throw `${p.username}: expected side ${field} ${field === 'count' ? '' : a + ' '}= ${want}, got ${got}`
     say(ctx, `side ${p.username}: ${field} ${a}${b ? ' ' + b : ''} as expected`)
     return 1
@@ -359,6 +377,7 @@ ServerEvents.commandRegistry(event => {
       .then(Commands.literal('take').then(strArg('id').executes(plogged(take))))
       .then(Commands.literal('abandon').then(strArg('key').executes(plogged(abandon))))
       .then(Commands.literal('turnin').executes(plogged(turnin)))
+      .then(Commands.literal('rumours').executes(plogged(rumours)))
       .then(Commands.literal('start').requires(ops).then(playerArg().then(strArg('id').executes(logged(start)))))
       .then(Commands.literal('complete').requires(ops).then(playerArg().then(strArg('key').executes(logged(force(true))))))
       .then(Commands.literal('fail').requires(ops).then(playerArg().then(strArg('key').executes(logged(force(false))))))

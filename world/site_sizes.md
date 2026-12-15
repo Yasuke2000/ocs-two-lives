@@ -5,6 +5,35 @@ Draw each `<circle>` of the `sites` layer with `r` at least `min_r`: a smaller c
 `tools/world/map_check.py` warns. Spacing between two sites: distance - (r1 + r2) must be at least the larger of their
 `data-margin` (default 48), with r = max(drawn r, `min_r`). Pins and spots are 8.
 
+| adv_bell_slate_crevice | clearing | 8 |
+| adv_brine_furnace | clearing | 8 |
+| adv_broken_cable_platform | clearing | 8 |
+| adv_cairn_of_crosswinds | clearing | 8 |
+| adv_caravan_parley_yard | clearing | 8 |
+| adv_echo_ash_kiln | clearing | 8 |
+| adv_empty_posting_house | clearing | 8 |
+| adv_hail_granary | clearing | 8 |
+| adv_lantern_coast_station | clearing | 8 |
+| adv_mirror_catchment | clearing | 8 |
+| adv_missing_bread_cellar | clearing | 8 |
+| adv_night_ferry_signal | clearing | 8 |
+| adv_oxbow_ferry_barn | clearing | 8 |
+| adv_pressed_leaf_shelter | clearing | 8 |
+| adv_quartz_adit | clearing | 8 |
+| adv_reedpipe_house | clearing | 8 |
+| adv_rooffall_quarry | clearing | 8 |
+| adv_root_culvert | clearing | 8 |
+| adv_sailmakers_loft | clearing | 8 |
+| adv_sandglass_foundry | clearing | 8 |
+| adv_seam_market_court | clearing | 8 |
+| adv_shutters_watch | clearing | 8 |
+| adv_silt_gate_chamber | lakeside | 8 |
+| adv_three_weights_yard | clearing | 8 |
+| adv_tide_mark_cellar | clearing | 8 |
+| adv_trembling_bridge_house | clearing | 8 |
+| adv_under_ice_cache | coast | 8 |
+| adv_warm_stone_bath | clearing | 8 |
+| adv_white_chalk_toll | clearing | 8 |
 | id | kind | min_r |
 | --- | --- | ---: |
 | ameld_mouth | coast | 8 |
@@ -63,5 +92,8 @@ Draw each `<circle>` of the `sites` layer with `r` at least `min_r`: a smaller c
 | treyni_shrine | clearing | 36 |
 | ulgr_nature_park | plateau | 63 |
 | wayfarers_camp | clearing | 8 |
+| waystation_foothills | clearing | 8 |
+| waystation_jura_north | clearing | 8 |
+| waystation_midway | clearing | 8 |
 | yggdonia | clearing | 8 |
 | yuzalgh | clearing | 8 |

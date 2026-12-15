@@ -27,7 +27,7 @@ SETTINGS_INT = {"rev": 1, "check_ticks": 40, "wake_radius": 16, "sleep_radius": 
                 "anchor_margin": 0, "domain_margin": 0, "zone_margin": 0}
 ARCH_KEYS = {"id", "name", "plural", "look", "model", "main", "off", "ranged", "lines", "health", "damage", "armor", "speed",
              "loot"}
-CAMP_KEYS = {"id", "title", "group", "x", "z", "radius", "count", "regen_minutes", "mix", "faction"}
+CAMP_KEYS = {"id", "title", "group", "x", "z", "radius", "count", "regen_minutes", "mix", "faction", "beside"}
 
 
 def fail(msg: str) -> None:
@@ -217,7 +217,15 @@ def check_enemies(en: dict, data: dict) -> None:
             gap = max(abs(x - cx), abs(z - cz)) - half - r
             if gap < s["domain_margin"]:
                 fail(f"{w}: ({x}, {z}) is {gap} blocks from the {fid} domain square (needs {s['domain_margin']})")
+        beside = c.get("beside", [])
+        if not isinstance(beside, list) or any(not isinstance(b, str) for b in beside):
+            fail(f"{w}: beside is a list of anchors.toml ids")
+        for b in beside:
+            if f"anchor {b}" not in {p[0] for p in places}:
+                fail(f"{w}: beside {b!r} is not an anchors.toml anchor")
         for label, px, pz, reach in places:
+            if label.startswith("anchor ") and label[7:] in beside:
+                continue
             d = math.hypot(x - px, z - pz) - reach - r
             if d < s["anchor_margin"]:
                 fail(f"{w}: ({x}, {z}) is {round(d)} blocks from {label} (needs {s['anchor_margin']})")

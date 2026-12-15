@@ -17,6 +17,9 @@
 // stage reward), pays the optional `reward` and calls the listeners. A failure tells why and frees the slot.
 // Discovery: a place with `discover = true` gives ttl.quest.side.seen.<place> when a Life 2 soul comes within
 // settings.discover_radius (travel quests in the book are stage tasks on it).
+// Adventure sites (a place with rumour / clue / reward / report, 08/12/2026): discovery within the place's discover_radius
+// tells the lectern's clue and pays `reward` once; a Free Guild hand-in pays `report` once per found site; the guild board
+// lists the rumours of the sites not found yet (TtlSide.rumourLines, economy/commands.js and quests/requests.js).
 //
 // PUBLIC API (radiant boards, events, other packages):
 //   TtlSide.start(server, player, kind, params)   kind = an authored quest id (params may override its fields) or one of
@@ -25,7 +28,7 @@
 //   TtlSide.complete(server, player, key, why) / TtlSide.fail(server, player, key, why)
 //   TtlSide.listen(name, fn)      fn(server, player, rec, outcome) with outcome 'done' | 'failed' | 'abandoned'
 //   TtlSide.active(player)        {key: rec} of the soul's running jobs
-// Player persistentData `ttl.side` = {active: {key: rec}, done: {id: ms}, fail: {id: ms}, n}. Entity tags:
+// Player persistentData `ttl.side` = {active: {key: rec}, done: {id: ms}, fail: {id: ms}, n, found: {place: ms}, told: {place: ms}}. Entity tags:
 // `ttl.side`, `ttl.side.client`, `ttl.side.o.<owner uuid>` (escort clients), `ttl.side.amb.<token>` (ambush mobs).
 const TtlSide = {
   KEY: 'ttl.side',
@@ -609,11 +612,127 @@ const TtlSide = {
       var stage = `${self.STAGE}seen.${p.id}`
       if (player.stages.has(stage)) return
       var pos = TtlSidePlaces.resolve(server, p, null, true)
-      if (!pos || !TtlSidePlaces.near(player, pos, r)) return
+      if (!pos || !TtlSidePlaces.near(player, pos, Number(p.discover_radius || r))) return
       player.stages.add(stage)
       player.tell(Text.aqua(`Discovered: ${p.title}.`))
+      if (p.reward) self.found(server, player, p)
       if (typeof TtlIntel !== 'undefined') try { TtlIntel.onDiscover(server, player, p.id) } catch (e) { console.error(`[ttl] side: intel token failed: ${e}`) } // SO-M4
     })
+  },
+
+  // ---- adventure sites (sidequests.toml places with rumour / clue / reward / report) ----
+  // The reward is paid once per soul, guarded by the record (`found`), not by the seen stage: a stage taken away by staff
+  // or the book does not pay twice. The report pays once per found place at a Free Guild desk (`told`).
+
+  sites() {
+    return TtlSidePlaces.all().filter(p => !!p.reward)
+  },
+
+  found(server, player, p) {
+    var d = this.read(player)
+    d.found = d.found || {}
+    if (d.found[p.id]) return false
+    d.found[p.id] = Date.now()
+    this.write(player, d)
+    if (p.clue) player.tell(Text.gray(`The lectern's clue book: ${p.clue}`))
+    var paid = 0
+    try {
+      if (typeof TtlEcon !== 'undefined') paid = TtlEcon.pay(server, player, p.reward, `side:find:${p.id}`)
+    } catch (e) {
+      // Not paid: forget the find again, so the next poll near the site pays it (the seen stage is not the guard).
+      console.error(`[ttl] side: paying the find of ${p.id} failed, will retry: ${e}`)
+      var d2 = this.read(player)
+      if (d2.found) delete d2.found[p.id]
+      this.write(player, d2)
+      player.stages.remove(`${this.STAGE}seen.${p.id}`)
+      return false
+    }
+    var more = p.report && typeof TtlEcon !== 'undefined' ? ` Report it at a Free Guild desk for ${TtlEcon.text(p.report)} more.` : ''
+    if (paid > 0) player.tell(Text.green(`You found ${p.title}: ${TtlEcon.text(p.reward)}.${more}`))
+    console.info(`[ttl] side: ${player.username} found ${p.id} (paid ${paid} bronze)`)
+    return true
+  },
+
+  // Pays every found, unreported site's `report` (a Free Guild desk: `/ttl guild turnin` in economy/commands.js, `/ttl req
+  // turnin guild` in the guild source of quests/requests.js; never Fuze). Returns {titles, bronze} of what was reported now;
+  // the caller tells the soul (TtlCmd.reply reaches a player behind a dialog button).
+  report(server, player) {
+    var none = { titles: [], bronze: 0 }
+    if (TtlLife.phase(player) !== 'life2') return none
+    var d = this.read(player)
+    d.found = d.found || {}
+    d.told = d.told || {}
+    var out = []
+    this.sites().forEach(p => {
+      if (!p.report || !d.found[p.id] || d.told[p.id]) return
+      d.told[p.id] = Date.now()
+      out.push(p)
+    })
+    if (out.length === 0) return none
+    this.write(player, d)
+    var done = []
+    var bronze = 0
+    var failed = []
+    out.forEach(p => {
+      try {
+        if (typeof TtlEcon !== 'undefined') bronze += TtlEcon.pay(server, player, p.report, `side:report:${p.id}`)
+        done.push(String(p.title))
+        console.info(`[ttl] side: ${player.username} reported ${p.id}`)
+      } catch (e) {
+        console.error(`[ttl] side: paying the report of ${p.id} failed, will retry: ${e}`)
+        failed.push(p.id)
+      }
+    })
+    if (failed.length) {
+      var d2 = this.read(player)
+      failed.forEach(id => { if (d2.told) delete d2.told[id] })
+      this.write(player, d2)
+    }
+    return { titles: done, bronze: bronze }
+  },
+
+  // The rumours of sites the soul has not found yet, nearest first: [{p, line}] (at most n; n = 0: all).
+  rumours(server, player, n) {
+    var d = this.read(player)
+    var found = d.found || {}
+    var px = player.getX()
+    var pz = player.getZ()
+    var list = []
+    this.sites().forEach(p => {
+      if (!p.rumour || found[p.id]) return
+      var pos = TtlSidePlaces.resolve(server, p, null, true)
+      if (!pos) return
+      var dx = pos.x - px
+      var dz = pos.z - pz
+      list.push({ p: p, pos: pos, d: Math.sqrt(dx * dx + dz * dz) })
+    })
+    list.sort((a, b) => a.d - b.d)
+    if (n > 0) list = list.slice(0, n)
+    return list.map(e => {
+      var where = ''
+      if (typeof TtlLocate !== 'undefined' && TtlLife.dimensionOf(player) === String(e.pos.dim)) {
+        where = e.d < 100 ? ' (very close)' : ` (about ${TtlLocate.grouped(TtlLocate.roughly(e.d), ',')} blocks ${TtlLocate.COMPASS_EN[TtlLocate.sector(e.pos.x - px, e.pos.z - pz)]})`
+      }
+      return { p: e.p, line: `${e.p.title}${where}: "${e.p.rumour}" (${e.p.reporter || 'a traveller'})` }
+    })
+  },
+
+  // The guild board's rumour lines (`n` = settings.rumours_on_board), or [] when every site is found.
+  rumourLines(server, player, n) {
+    if (TtlLife.phase(player) !== 'life2' || this.sites().length === 0) return []
+    var list = this.rumours(server, player, n)
+    var d = this.read(player)
+    var found = d.found || {}
+    var told = d.told || {}
+    var unreported = this.sites().filter(p => p.report && found[p.id] && !told[p.id]).length
+    var out = []
+    if (list.length) {
+      var p0 = list[0].p
+      out.push(`Rumours from the road (find the place and read its clue: ${TtlEcon.text(p0.reward)}${p0.report ? `; report it here: ${TtlEcon.text(p0.report)} more` : ''}):`)
+      list.forEach(e => out.push(`- ${e.line}`))
+    }
+    if (unreported > 0) out.push(`You have ${unreported} find${unreported === 1 ? '' : 's'} to report: hand in your work here.`)
+    return out
   },
 
   // ---- text ----
