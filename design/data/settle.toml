@@ -247,6 +247,7 @@ prize = { gold = 5 }
 minutes = 60
 min_rank = "village"
 fair_p = 5
+stall_discount = 15            # percent off at the player stalls (Lightman traders) inside the host's claims while it runs (x0.85)
 renown = 1
 renown_cap = 5
 entrants_max = 8

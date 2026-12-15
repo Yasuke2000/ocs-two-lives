@@ -13845,7 +13845,8 @@ const TtlData = {
           "gold": 5
         },
         "renown": 1,
-        "renown_cap": 5
+        "renown_cap": 5,
+        "stall_discount": 15
       },
       "guest_radius": 32,
       "guest_rep": 1,

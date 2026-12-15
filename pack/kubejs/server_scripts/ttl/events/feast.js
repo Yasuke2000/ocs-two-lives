@@ -280,6 +280,16 @@ const TtlFeast = {
     return n
   },
 
+  // The festival's market fair at the stalls (SO-E3, ECONOMY §5.10 E3): the discount in percent (stall_discount, 15 = x0.85)
+  // for a trade at a stall inside nation `landKey`'s claims while its festival runs, else 0. Read by market/lightman.js on
+  // Lightman's TradeCostEvent (the player stalls of the host's nation market).
+  fairPct(server, landKey) {
+    if (!landKey) return 0
+    var f = this.active(server, String(landKey))
+    if (!f || f.mode !== 'festival') return 0
+    return Math.max(0, Math.min(90, Math.round(this.num(this.fest().stall_discount, 15))))
+  },
+
   // The market fair of a festival: the host's nation market P + fair_p (EP6).
   fair(server, key) {
     var p = this.num(this.fest().fair_p, 5)
@@ -671,6 +681,7 @@ ServerEvents.commandRegistry(event => {
     var subOf = ref => TtlFeast.mine(s, p, ref)
     if (a[1] === 'open') got = f ? 'yes' : 'no'
     else if (a[1] === 'mode') got = f ? f.mode : 'none'
+    else if (a[1] === 'fair') got = String(TtlLightman.costPct(s, TtlLife.OVERWORLD, p.x, p.z)) // the stall discount where the soul stands
     else if (a[1] === 'guests') got = String(f ? Object.keys(f.guests).length : 0)
     else if (a[1] === 'entrants') got = String(f ? Object.keys(f.entrants).length : 0)
     else if (a[1] === 'happiness') {
@@ -686,7 +697,7 @@ ServerEvents.commandRegistry(event => {
       var h = TtlFeast.read(s).hist
       var last = h[h.length - 1]
       got = last && last.winner ? String(last.winner) : 'none'
-    } else throw 'feast expect <player> open|mode|guests|entrants|happiness|tryhold|tryrite|tryhonour|tryenter|rite|honour|winner ...'
+    } else throw 'feast expect <player> open|mode|fair|guests|entrants|happiness|tryhold|tryrite|tryhonour|tryenter|rite|honour|winner ...'
     if (got !== want) throw `feast ${a.join(' ')}: expected ${want}, got ${got}`
     say(ctx, `feast ${a.join(' ')} as expected`)
     return 1
