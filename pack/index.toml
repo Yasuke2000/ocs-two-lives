@@ -3374,7 +3374,7 @@ hash = "aba724b81546b1b73b253460418b272ac2ee350f2ba0761423c847bd4900585a"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/anchors.js"
-hash = "0efdef513b1f064c794190f4760553a7046ac42e3571ba92e19834844c0f0ef1"
+hash = "ac6734e4843f50b1b77834fc612c311d627daf56d23d8a2c80d4cecc5cb0da0c"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/builds.js"
