@@ -117,7 +117,7 @@ def scree(x, y, z, below_solid):
     return m
 
 
-def plan_region(r, names, H, mask_at, box=None):
+def plan_region(r, names, H, mask_at, box=None, foot_rise=FOOT_RISE, foot_share=0.6):
     """r = tlib.read_region(..., depth=DMAX, with_props=True); H = heights with a one-block halo [514, 514].
     -> (edits {(x, y, z): new state}, before {(x, y, z): old state}, stats)"""
     rx, rz = r["rx"], r["rz"]
@@ -128,7 +128,7 @@ def plan_region(r, names, H, mask_at, box=None):
     nm = names.names
     short = [tlib.short(n) for n in nm]
     cls = [tlib.classify(n) for n in nm]
-    zz, xx = np.nonzero((me > -999) & ~wet_near & ((drop >= SLOPE) | (rise >= FOOT_RISE)))
+    zz, xx = np.nonzero((me > -999) & ~wet_near & ((drop >= SLOPE) | (rise >= foot_rise)))
     X, Z = xx + rx * 512, zz + rz * 512
     keep = (mask_at(X, Z) & HARD) == 0
     if box:
@@ -150,7 +150,7 @@ def plan_region(r, names, H, mask_at, box=None):
             kind, depth = "face", min(dr, DMAX)
         elif dr >= SLOPE:
             kind, depth = "slope", dr
-        elif ri >= FOOT_RISE and top_s in SOIL and _h(wx, wz, 3) < 0.6:
+        elif ri >= foot_rise and top_s in SOIL and _h(wx, wz, 3) < foot_share:
             kind, depth = "foot", 1
         else:
             continue
@@ -378,7 +378,7 @@ def cmd_plan(a):
     for f in files:
         rx, rz = tlib.region_xz(f)
         r = tlib.read_region(f, names, depth=DMAX, with_props=True)
-        edits, before, st = plan_region(r, names, halo(rx, rz), mask_at, a.box)
+        edits, before, st = plan_region(r, names, halo(rx, rz), mask_at, a.box, a.foot_rise, a.foot_share)
         save_plan(out, f"r.{rx}.{rz}", edits, before, st)
         print(f"r.{rx}.{rz}", json.dumps(st), flush=True)
         for k, v in st.items():
@@ -395,6 +395,8 @@ def main(argv=None):
     p.add_argument("--out", required=True)
     p.add_argument("--mask")
     p.add_argument("--box", nargs=4, type=int)
+    p.add_argument("--foot-rise", type=int, default=FOOT_RISE, help="scree at the foot of walls this high")
+    p.add_argument("--foot-share", type=float, default=0.6, help="share of the foot columns that get scree")
     p = sub.add_parser("local")
     p.add_argument("plan")
     p.add_argument("--dry", action="store_true")
