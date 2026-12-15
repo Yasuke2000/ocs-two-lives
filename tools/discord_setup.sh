@@ -18,8 +18,8 @@
 # The texts live in this file; `--export-docs` prints docs/discord-guides.md from them (no network, no token).
 # Run it ON the cluster node: the bot token is read from the Kubernetes secret at runtime only and is never
 # printed, logged or written to a file (it is also kept out of the process arguments).
-#   ssh -o LogLevel=ERROR root@100.109.28.21 'bash -s' < tools/discord_setup.sh                 # normal run
-#   ssh -o LogLevel=ERROR root@100.109.28.21 'bash -s -- --wipe' < tools/discord_setup.sh       # rebuild, clears messages
+#   ssh -o LogLevel=ERROR "$TTL_NODE" 'bash -s' < tools/discord_setup.sh                 # normal run
+#   ssh -o LogLevel=ERROR "$TTL_NODE" 'bash -s -- --wipe' < tools/discord_setup.sh       # rebuild, clears messages
 #   bash tools/discord_setup.sh --export-docs > docs/discord-guides.md
 # Needs bash 4, curl and jq (all on the node). The bot needs Administrator, or Manage Channels + Manage Roles +
 # Manage Messages + Manage Threads (+ Pin Messages).
@@ -473,8 +473,8 @@ or the layout). This file is generated:
 
 \`\`\`sh
 bash tools/discord_setup.sh --export-docs > docs/discord-guides.md
-ssh -o LogLevel=ERROR root@100.109.28.21 'bash -s' < tools/discord_setup.sh                # applies it (token read from the k8s secret, never printed)
-ssh -o LogLevel=ERROR root@100.109.28.21 'bash -s -- --wipe' < tools/discord_setup.sh      # first-time rebuild: also clears the messages of channels where the how-to is not first
+ssh -o LogLevel=ERROR "$TTL_NODE" 'bash -s' < tools/discord_setup.sh                # applies it (token read from the k8s secret, never printed)
+ssh -o LogLevel=ERROR "$TTL_NODE" 'bash -s -- --wipe' < tools/discord_setup.sh      # first-time rebuild: also clears the messages of channels where the how-to is not first
 \`\`\`
 
 \`#name\` below is a clickable channel mention in Discord. Messages are limited to 2000 characters. Existing channels

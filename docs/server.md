@@ -959,8 +959,8 @@ their last line, edits them in place and never doubles them (more messages than 
 fewer: the surplus is deleted):
 
 ```sh
-python tools/gen_ttl_commands.py --discord | ssh -o LogLevel=ERROR root@100.109.28.21 'cat > /tmp/ttl-commands-discord.md'
-ssh -o LogLevel=ERROR root@100.109.28.21 'bash -s -- /tmp/ttl-commands-discord.md' < tools/post_ttl_commands.sh
+python tools/gen_ttl_commands.py --discord | ssh -o LogLevel=ERROR "$TTL_NODE" 'cat > /tmp/ttl-commands-discord.md'
+ssh -o LogLevel=ERROR "$TTL_NODE" 'bash -s -- /tmp/ttl-commands-discord.md' < tools/post_ttl_commands.sh
 ```
 
 ## Server log feed (`#dev-server-log`)
@@ -1015,8 +1015,8 @@ line, or by position after a heading was renamed):
 
 ```sh
 bash tools/post_roadmap.sh docs/roadmap-public.md --dry-run      # offline: prints the three messages and their length
-ssh -o LogLevel=ERROR root@100.109.28.21 'cat > /tmp/roadmap-public.md' < docs/roadmap-public.md
-ssh -o LogLevel=ERROR root@100.109.28.21 'bash -s -- /tmp/roadmap-public.md' < tools/post_roadmap.sh
+ssh -o LogLevel=ERROR "$TTL_NODE" 'cat > /tmp/roadmap-public.md' < docs/roadmap-public.md
+ssh -o LogLevel=ERROR "$TTL_NODE" 'bash -s -- /tmp/roadmap-public.md' < tools/post_roadmap.sh
 ```
 
 **`#suggestions`** (💬 COMMUNITY, a forum): one post per suggestion, with a type tag (Idea, Bug, Balance, Lore,
