@@ -1000,3 +1000,37 @@ sword-vs-Tensura-humanoid behaviour (shield, reach, hurt-by-target) before Easy 
 had Easy NPCs against named, armoured subordinates (Gobtas), so v2.1 odds there are extrapolation; ranged Easy NPCs (highwayman,
 in four camps) keep `ranged` 0.8, not measured; a frozen plan from before v2.1 has no unit roles and fights as v2 until it
 resolves.
+
+## Backlog 12/2026: the remaining Grand Design rows (09-15/12/2026)
+
+Yasuke, 09/12/2026: "do all of it besides the balance". Branch `backlog-dec` (worktree `C:\ttl\scratch\wt-backlog`, from main
+617b4bf1). Environment: the local R2 own-world server (RCON 25576), changed files copied into `server/` and local.sh's baseline
+`pack/` under the local.sh lock (taken the way local.sh does, tests run with `TTL_LOCAL_LOCK_HELD`), then `/reload`; no restart
+by this branch. design/decisions.md has one row per item (15/12/2026).
+
+| Item | What | Test |
+| --- | --- | --- |
+| EP7 | market.toml + shops.toml + npcs.toml keepers + own spots for Marris (Armory clerk), Siltrosso (fishmonger), Holy City Lubelius (Church almoner), Laura (beast-hide trader), Sainte-Malukshure (harbour factor), Ballachia (exchanger), the dwarf village (road chandler); market `title`, `refuse_monsters` (Marris always, Lubelius at Unfriendly); Lubelius a Church market; Marris + Lubelius pay the holy tithe; tribute lands in the real `marris` coffer; the lords' pact tariff 0 at Laura. Left: Elmine, Coleus, Seam Market, Tempest phases, Sainte-Malukshure's rotating imports | `shops.rcon`: each keeper is the real Easy NPC (`ttl guild npc ensure` count 1), the shop opens beside it, one price per market at its speciality, Marris refuses a monster, Lubelius at Unfriendly, a pickaxe bought at the dwarf village; spots `check_own_spots.py --site` ok (7) |
+| EP8 + GD-DOC | guide sets `trade` (4 pages) and `rule` (10 pages); side chapters 25 "Trade and Roads" (5 quests) and 26 "Command and Stewardship" (6 quests, coins and food) on stages set by `quests/book.js` | `guide.rcon` (both sets sent); `quest_graph --check`; `test_gen_quests` |
+| GD-T13d | chapter 27 "Standing Requests": 7 quests + 3 invisible cards (gen_quests key `invisible`), repeatables that clear their stage; `guild_open` and `first_order` stages; `/ttl req test <p> nextday` | `test_gen_quests` id-stability case; `requests.rcon`: city_day set by a paid order, the book's claim removes it, the next world day sets it again (**needs the quest files loaded: restart**) |
+| C13 | world.toml `church_in_tempest` (Walpurgis held + Hinata + Luminous); the Church pact can be offered | `world.rcon` (fired under the test mark, stage, mood, `notice expect pactmilestone church`) |
+| SO-E3 | festival market fair: Lightman `TradeCostEvent.giveDiscount(15)` at stalls in the host's claims (`stall_discount`) | `festival.rcon` (`feast expect fair 15` during, 0 after; `politics expect hooks ok`) |
+| hero_eye | envoy `champion` (tier 5, cold Church, first true hero): duel through CL4 (`church_champion`), refusal or loss doubles the Church tariff 14 days | `notice_events.rcon` §12 (tier 5 pinned, milestone fired under the test mark) |
+| SO-I4 | `intel/covert.js`, `nations.toml [covert]`: smear, bribe, disrupt, counter; coins a sink, the dark road via `TtlRoads.pay`; exposure: news, -10 renown, `covert_exposed` heat, casus belli | `covert.rcon`; `politics_market.rcon` (a disrupted pact pays nothing) |
+| GD-Q1 | `/ttl audit notice` and `req`, `/ttl audit expect <part> ok|fail` | `audit.rcon` |
+| Spirit Gate | the own world's hand-placed arch: own spot `spirit_gate` (arrival) stands in for the placer's record; the doorway sends a Life 2 soul to the Dwelling | `spirit_gate.rcon` (no `@placers`): tp in, back through the arch ok; **the walk-in needs a restart** (the doorway poll keeps its start-up closure over /reload) |
+| FancyMenu | title screen layout, background and wordmark (`tools/gen_title_art.py`) | `validate.py`; not seen in a client |
+
+Results (own world, 15/12, each under the lock): shops, guide, world, notice, notice_events, festival, politics_market, market,
+intel, nations, war, guild, covert, audit: all **ok**. spirit_gate: tp in and back through the arch ok, the walk into the
+doorway fails until a restart (the poll's closure, see the table). requests (chapter 27 lines) and quests not run: the FTB quest
+files of chapters 25-27 load only at a server start, so the branch's `generated/quests.js` was put back to main's on the local
+server after the runs (`ttl quests check` would otherwise miss three chapters for every other agent).
+
+Checks: `gen_data --check`, `gen_ttl_commands --check` (116 commands), `quest_graph --check`, `node tests/battle_formula.js`,
+`python tests/test_battle_formula.py`, `python -m unittest tests/test_gen_quests.py` (75 tests, with the chapter 27 id case)
+pass; `validate.py` refreshed pack/index.toml and docs/configs.md (the seven keeper presets and the FancyMenu files; committed).
+
+Open: a restart of the local server, then `requests`, `quests`, `spirit_gate` (and `tools/local.sh verify` after the merge); a
+client look at the FancyMenu title screen; Elmine, Coleus, the Seam Market Court, Tempest's phase shops and Sainte-Malukshure's
+rotating imports (EP7 engine work); covert numbers are first guesses (balance is the owner's, not this backlog's).

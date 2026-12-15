@@ -81,6 +81,7 @@ ttl econ expect TtlBotCovA balance 940
 ttl covert expect TtlBotCovA rep dwargon 0
 # 3. Counter-intelligence: blocked and exposed.
 ttl covert test TtlBotCovA used off
+ttl econ give TtlBotCovB 500
 execute as TtlBotCovB run ttl covert counter
 ttl covert expect TtlBotCovB counter yes
 ttl notice test TtlBotCovA heatclear
