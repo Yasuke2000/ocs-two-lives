@@ -1,19 +1,86 @@
 # Receipt: terrain phases 2 and 3 (live sculpt 09/12 and 15/12/2026)
 
-Plan: world/build/TERRAIN_STUDY.md. Owner approval: Yasuke, 08/12/2026. Tools: tools/terrain/sculpt.py, laura.py,
-regen.py, capture.py; branch terrain-phase23.
+Plan: world/build/TERRAIN_STUDY.md. Owner approval: Yasuke, 08/12/2026. Tools: tools/terrain/ (sculpt.py, laura.py,
+capture.py, regen.py, pieces_tsv.py); branch terrain-phase23.
 
 ## Status
 
 | Part | On live | State |
 |---|---|---|
-| 2.1 Roads round arrival and Tempest (cave mouths, ravines) | yes | done; some large caves are only partly plugged |
-| 2.2 Dwargon gate ravine and forecourt | **no** | not touched: the walls lie inside the dwargon receipt box and the carve mask |
-| 2.3 Canaat and Dragon's Nest shoulder | yes | done |
-| 2.4 Great Holy Mountain | yes | flanks done; lake bank: see the numbers |
-| 2.5 Jia ring | yes | skirts only; no broken terraces, road trench not benched |
-| 2.6 El Dorado, Ulgr, Khusha | yes | done |
-| 2.7 Laura (backed and thickened) | yes | done |
-| Rasters (captures, relief, factor curve) | no | on the branch only; needs merge and deploy |
-| 3 Pilot | **not run** | planned on files only; needs the local server |
+| 2.1 Roads round arrival and Tempest (cave mouths, ravines) | yes | done, below the target; large caves are only partly plugged, (98, -542) among them |
+| 2.2 Dwargon gate ravine and forecourt | **no** | not touched: only 879 of about 32,000 columns lie outside the dwargon receipt box and the carve mask |
+| 2.3 Canaat and Dragon's Nest shoulder | yes | done, just below the wall target |
+| 2.4 Great Holy Mountain | yes | flanks done; **the lake bank is still mostly walls** |
+| 2.5 Jia ring | yes | skirts only, below the wall target; no broken terraces, road trench not benched |
+| 2.6 El Dorado, Ulgr, Khusha | yes | Khusha meets the wall target, El Dorado just misses it, Ulgr does not |
+| 2.7 Laura (backed and thickened) | yes | done; 277 of 406 needle tops are still thinner than 5 x 5 |
+| Rasters (captures, relief, factor curve) | no | on the branch only |
+| 3 Pilot | **not run** | planned from region files; needs the local server |
 | 3 Live rollout | **no** | nothing regenerated |
+
+## Numbers
+
+Target: walls (12+ above the lowest neighbour) -80 %, grass on steep columns (step 5+) under 5 %. "Free" = the columns a
+job was allowed to change; "box" = the whole box outside the mask's hard pixels. Source: live region files, before
+(09/12 for 2.1, 15/12 for the rest) and after (15/12, about 22:50).
+
+| Area | Box (x1 z1 x2 z2) | Walls, free | Change | Steep grass, free | Walls, box | Steep grass, box |
+|---|---|---|---|---|---|---|
+| 2.1 roads | -512 -1100 640 520 | 1,329 -> 369 | -72.2 % | 28.0 -> 2.9 % | 3,970 -> 2,853 | 33.2 -> 5.5 % |
+| 2.3 Canaat | 150 -2030 730 -1530 | 1,945 -> 434 | -77.7 % | 6.4 -> 0.5 % | 3,265 -> 1,747 | 5.5 -> 0.7 % |
+| 2.4 Great Holy Mountain | 3250 -1450 3650 -1050 | 756 -> 497 | -34.3 % | 8.2 -> 1.1 % | 837 -> 578 | 6.2 -> 0.7 % |
+| 2.5 Jia | -100 2000 560 2900 | 1,255 -> 572 | -54.4 % | 14.5 -> 1.4 % | 1,486 -> 797 | 15.8 -> 3.9 % |
+| 2.6 El Dorado | -4864 3072 -4352 3584 | 596 -> 126 | -78.9 % | 4.8 -> 0.0 % | 606 -> 136 | 5.0 -> 0.1 % |
+| 2.6 Ulgr | -1024 2048 -512 2560 | 250 -> 129 | -48.4 % | 11.4 -> 0.4 % | 276 -> 155 | 11.4 -> 0.9 % |
+| 2.6 Khusha | -1536 768 -1024 1280 | 582 -> 37 | -93.6 % | 15.0 -> 5.6 % | 583 -> 38 | 15.0 -> 4.8 % |
+
+"Free" leaves out site plates and, for 2.1, everything far from a road, so it flatters the result; the box columns show
+what is still there.
+
+**Laura.** Field 1206..1478, 932..1130. A rock mass behind the needles at 70 % of their height, 5 x 5 cores round needle
+tops, 693,293 cells added, nothing removed. Planned walls 12,653 -> 8,439 (needles stay cliffs on purpose). Straight
+edges show at the lake side (x 1478) and along the palace side. Renders from live: `world/build/terrain/phase23/
+laura_top_before_after.png`, `laura_south_before_after.png`.
+
+## Defects made and repaired on 15/12
+
+- The first cuts opened cave roofs (a lowered column fell to the cave floor). Filled by the pieces `p2*f_*`.
+- The first cuts skipped columns under a tree canopy and left pillars. Cut by the pieces `p2*g_*`.
+- Both bugs are fixed in sculpt.py. Not repaired: 229 columns next to water or under a trunk (90 Canaat, 82 El Dorado,
+  29 Great Holy Mountain, 24 Khusha, 4 Ulgr).
+- Nobody has looked at any of this in game. Everything here comes from region files and renders.
+
+## Pieces and undo
+
+885 pieces, 8,016,111 cells, all in `terrain_phase23_pieces.tsv` (name, corner, size, time, in placing order). Every
+piece was read back from the region files right after its pass; only 216 of 1,735,100 cells in the Canaat and 101 in
+other areas differed (later random ticks). Undo pieces `<name>_before` are on the server in
+`generated/ttlterrain/structures/` (885 of them), not in git. Passes overlap: **undo newest first**.
+
+    execute in minecraft:overworld run forceload add <x> <z> <x+sx-1> <z+sz-1>
+    execute in minecraft:overworld run place template ttlterrain:<name>_before <x> <y> <z>
+    execute in minecraft:overworld run forceload remove <x> <z> <x+sx-1> <z+sz-1>
+
+The mask was rebuilt on 15/12 after merging main: no placed cell lies in a newly protected pixel, and the three
+waystation traders (613 102 -1263, 368 80 -1127, 27 70 -630) are inside it.
+
+## Phase 3
+
+**Rasters** (`world/build/programs/source_sync/terrain_phase23.py`, starts from the rasters of 617b4bf1): live captures
+of all sculpted areas and of the two Sacred Mountain boxes of builds batch 1; rolling lowland relief; a foothill apron
+within 400 blocks of ground at y 110+; alpine factor 1.5 -> 3. Whole map: median relief per 144 blocks 4.2 -> 11.2 (old
+map 20.0 at 16-block medians; lowland 12.0), land at y 80..120 6.4 -> 21.3 % (old map 35.7 %). Designed water, roads and
+site plates unchanged. No mod code changed. They act only on chunks generated after a deploy.
+
+**check_sync.py**: 177 ok, 3 failed. One also fails on main (Sacred Mountain exclude bit). Two are new: savanna at
+y 90+ in Eurazania (relief), and 281 windswept_savanna pixels at y 200+ on Laura's massif (capture). Fix the biome
+raster or the two checks before merging. `test_world_sites` has 2 failures that main had as well on 15/12.
+
+**Pilot**: x 2304..2559, z -2560..-2305, outside the mask, no visited chunk. Planned from the live file and from the
+local world's file: the same 509,354 edits. Relief per 144 blocks 10.0 -> 12.5, 16-block slope 0.070 -> 0.125, foothill
+share 0 -> 1.5 %, steps of 2 blocks 2.3 -> 3.7 %, walls 144 -> 144, shift at the tile edge 0. Render (planned, not
+real): `world/build/terrain/phase23/pilot_2304_m2560_planned.png`.
+
+**Method.** regen.py shifts the existing columns with their trees; it does not delete and regenerate chunks, because
+that needs a stopped server. Caves, ores and structures stay as they are. Adjacent tiles would each fade to 0 at their
+shared border, so a rollout needs an open-edge option first.
