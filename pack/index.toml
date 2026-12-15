@@ -1085,6 +1085,10 @@ file = "config/easy_npc/preset/ttl_guild_shop_blumund_general.npc.snbt"
 hash = "29fc2badf1c6960d68cdba32de15deb5caeeb27e1b84f315e1dfbd06d884410f"
 
 [[files]]
+file = "config/easy_npc/preset/ttl_guild_shop_dwarf_road.npc.snbt"
+hash = "f16dcd051c8df79a690ebe7ff607f99743a521f63fdf9849afd471a8ce2fe5ad"
+
+[[files]]
 file = "config/easy_npc/preset/ttl_guild_shop_dwargo_smith.npc.snbt"
 hash = "9b00b31747909b6204c059b025a9719cf063db417a0f09d97c2f60ea867ccbca"
 
@@ -3314,7 +3318,7 @@ hash = "dce03b32ffae353c36390b04c7f87459418fe6beed9045e0b57df7396c356196"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/economy/commands.js"
-hash = "f6d167d858415d570c93795bd8b8e81594d4af2e90fe7832e40893097487f49e"
+hash = "1be492083654a60a3434b54487f54e0e10077f46f6023b139a969bc0e406e1ff"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/economy/guild.js"
@@ -3370,7 +3374,7 @@ hash = "aba724b81546b1b73b253460418b272ac2ee350f2ba0761423c847bd4900585a"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/anchors.js"
-hash = "ecb426e42bed0158f801fb28d036c9c5e804d733ac2996870740694cf28cc0f2"
+hash = "0efdef513b1f064c794190f4760553a7046ac42e3571ba92e19834844c0f0ef1"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/builds.js"
@@ -3382,7 +3386,7 @@ hash = "a5784336ddf8d0889ec4a90fef55943a3bc85c3e1f57a384d422748175540255"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/data.js"
-hash = "bfd252a37507a6788bce0859c34eac92a378e675916bf5d5bce21a2f46b4a256"
+hash = "8d3dee2d9d430b1a75673f4c3ceaf8ff3e42558a9bd12478517860e564fc7a33"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/dwargon_footprint.js"
@@ -3794,7 +3798,7 @@ hash = "a512693db3d2d3b2c7c80556a3e607d99dbc66432b06b1358fc054063d14aa19"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/quests/requests.js"
-hash = "f494613aa108dcd8377dc5a3bfae3a51cf8e61977152122a8fbf92828983753b"
+hash = "9c3b31a1206a69b9374a53b510b0c8a1d06c3ce9bef656c48b3f976c89734fcb"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/quests/whispers.js"
@@ -3866,7 +3870,7 @@ hash = "92c913f3e6c1990c1bbb5237b79673206428c2e7a3635b89ded17b6fecb2849e"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/sidequests/commands.js"
-hash = "ace3841395061ad5631297cfaf5490ed989ae020318f34be33bd53855acb8799"
+hash = "a1623b541fed68e3dd45ae35916ef10ffef33b242f6ff315828534daec2c4da8"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/sidequests/companions.js"
@@ -3878,7 +3882,7 @@ hash = "694492605145d280e98d154cc130c4c05b1a1499dbefdab2117193004cc50b7f"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/sidequests/side.js"
-hash = "f9e04e54134cc0694e11c963a66a75e28b13b509f9d1e442e8df045ffc2c2d9e"
+hash = "3c0fa04e07d604abe24b2cc34c05f09fcab94ff522311bf7140c86b72e9fe9a7"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/store.js"

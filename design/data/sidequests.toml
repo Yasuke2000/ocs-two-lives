@@ -23,6 +23,9 @@ max_active = 3
 take_radius = 24
 # Discovery: a [[place]] with discover = true is "seen" (stage ttl.quest.side.seen.<place>) within this many blocks.
 discover_radius = 32
+# Rumours of adventure sites ([[place]] with a `rumour`) the Free Guild board lists: the nearest this many the soul has not
+# found yet (`/ttl sidequest rumours` lists more).
+rumours_on_board = 3
 # Escort: the client counts as arrived within arrive_radius of the destination; it is lost when the soul stays farther
 # than leash blocks away (or in another dimension) for leash_seconds; the client waiting at `from` appears when the soul
 # comes within appear_radius of it. The client WALKS after the soul (Easy NPC FOLLOW_PLAYER at client_speed, a modifier as
@@ -268,6 +271,450 @@ anchor = "world"
 at = "rookie_camp"
 y = 0
 cap = 0
+
+
+# Adventure sites (08/12/2026): the 29 sites of the own world, each with a junction sign and a lectern clue book (receipt
+# world/build/receipts/live_builds/batch3.md, hook table; batch4.md for the eight rebuilt). Positions are anchors.toml adv_*.
+# `discover_radius` overrides [settings] discover_radius for this place (the lectern lies within 16 of the centre).
+# `reward` = coins paid once per soul on discovery (TtlEcon.pay, why side:find:<place>); `report` = coins for reporting it at a
+# Free Guild desk afterwards ("Hand in my work": `/ttl guild turnin`, or `/ttl req turnin guild`; why side:report:<place>).
+# `rumour` / `reporter` are what the guild board's rumour lines say (`/ttl guild board`, the receptionist's "See the board", and
+# `/ttl sidequest rumours`; the junction sign names the reporter), `clue` is what the lectern book says, told on discovery.
+
+[[place]]
+id = "adv_bell_slate_crevice"
+title = "Bell-Slate Crevice"
+anchor = "world"
+at = "adv_bell_slate_crevice"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Slate splitter"
+rumour = "Three knocks mean a buried bell. Follow the loudest."
+clue = "The loud opening reflects a distant loose slab; a wet stripe points to the actual resonant fin."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_brine_furnace"
+title = "Brine Furnace"
+anchor = "world"
+at = "adv_brine_furnace"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Old pan tender"
+rumour = "The tall furnace still burns under its cap. We shouldn't go inside."
+clue = "Cold ash groove, raked smoke marks and capped empty pit show retired workings."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_broken_cable_platform"
+title = "Broken Cable Platform"
+anchor = "world"
+at = "adv_broken_cable_platform"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Road warden"
+rumour = "The axle will take you to the far tower if you crank hard."
+clue = "Frayed rope ends and missing coupling make cable unusable; service steps remain supported."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_cairn_of_crosswinds"
+title = "Cairn of Crosswinds"
+anchor = "world"
+at = "adv_cairn_of_crosswinds"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Traveller"
+rumour = "The round stone tells north. The flat one is just a seat."
+clue = "A double notch and distant paired silhouettes give bearing; the circular disc is a time marker."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_caravan_parley_yard"
+title = "Caravan Parley Yard"
+anchor = "world"
+at = "adv_caravan_parley_yard"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Cart marshal"
+rumour = "The west yard was closed because the east caravan cheated."
+clue = "Two chalk curves show their carts simply couldn't turn past each other at the same time."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_echo_ash_kiln"
+title = "Echo Ash Kiln"
+anchor = "world"
+at = "adv_echo_ash_kiln"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Mason"
+rumour = "Someone answers through the former chimney after dusk."
+clue = "Grooved draw vent sends an ordinary echo through cooled kiln."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_empty_posting_house"
+title = "Empty Posting House"
+anchor = "world"
+at = "adv_empty_posting_house"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Letter runner"
+rumour = "The east road bag is upstairs behind the decorated door."
+clue = "Sorting arrows and stamped drawer tabs indicate the public dispatch copy is on the ground floor."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_hail_granary"
+title = "Hail Granary"
+anchor = "world"
+at = "adv_hail_granary"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Farmer"
+rumour = "The big roof is open and every stored grain went bad."
+clue = "One sloped vent shows harmless drift; lower dry sacks and roof damage mark the unaffected bay."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_lantern_coast_station"
+title = "Lantern Coast Station"
+anchor = "world"
+at = "adv_lantern_coast_station"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Shore walker"
+rumour = "Take the light that blinks behind the bay."
+clue = "Reflective stone makes that blink; two fixed inland posts align above the tide."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_mirror_catchment"
+title = "Mirror Catchment"
+anchor = "world"
+at = "adv_mirror_catchment"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Gauge keeper"
+rumour = "Go where the hills are upside down. The crack will be beneath them."
+clue = "Pebble target shifts in a lens and aligns toward a cracked model, not near the living catchment."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_missing_bread_cellar"
+title = "Missing Bread Cellar"
+anchor = "world"
+at = "adv_missing_bread_cellar"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Baker"
+rumour = "Someone lives in the cellar and steals our loaves."
+clue = "Sloping ramp scuffs and failed stop block point to rolling stock, not a culprit."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_night_ferry_signal"
+title = "Night Ferry Signal"
+anchor = "world"
+at = "adv_night_ferry_signal"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Shore watch"
+rumour = "Light two posts and the night ferry will arrive."
+clue = "Signal board repeats an older watch pairing, but fixed lanterns now display old routes; no active ferry."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_oxbow_ferry_barn"
+title = "Oxbow Ferry Barn"
+anchor = "world"
+at = "adv_oxbow_ferry_barn"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Old freighter"
+rumour = "The last ferry went down with a rope spool. It was never replaced."
+clue = "A spool is on a sloping dry skid, not in the oxbow; paired rail wear indicates its actual route."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_pressed_leaf_shelter"
+title = "Pressed Leaf Shelter"
+anchor = "world"
+at = "adv_pressed_leaf_shelter"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Apothecary"
+rumour = "The shelf marked with purple thread has the plant we need."
+clue = "Leaf edge and vein chart distinguish pressed examples despite a reused ribbon."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_quartz_adit"
+title = "The Blind Quartz Adit"
+anchor = "world"
+at = "adv_quartz_adit"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Mark-maker"
+rumour = "The glitter goes all the way through. Follow its fork at the white tooth."
+clue = "A survey scratch and painted datum mark identify a plain seam; the glitter fork dead-ends safely."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_reedpipe_house"
+title = "Reedpipe House"
+anchor = "world"
+at = "adv_reedpipe_house"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Reed-cutter"
+rumour = "It's a ghost warning that the wet deck is unsafe."
+clue = "A bamboo slot and cattail height show wind pressure; the lower deck carries a genuine high-water mark."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_rooffall_quarry"
+title = "Overhang Quarry"
+anchor = "world"
+at = "adv_rooffall_quarry"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Cart hauler"
+rumour = "Go under the big lip for the good blocks. That's where the crane used to sit."
+clue = "Crane socket is on the upper terrace; worn cart grooves stop before the overhang."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_root_culvert"
+title = "Root Culvert"
+anchor = "world"
+at = "adv_root_culvert"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Forester"
+rumour = "The drain points straight to the road; crawl through if you're late."
+clue = "Flow grooves and trapped leaves point away from road; a raised root-side service ledge is public."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_sailmakers_loft"
+title = "Sailmaker's Loft"
+anchor = "world"
+at = "adv_sailmakers_loft"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Ground runner"
+rumour = "Canvas with red thread is the strongest, so use the loft hatch."
+clue = "Seam lap and thread direction show windward side; ladder hatch is not needed for the rail."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_sandglass_foundry"
+title = "Sandglass Foundry"
+anchor = "world"
+at = "adv_sandglass_foundry"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Glazier"
+rumour = "There's treasure in the cooling chute; the bright grit means gold."
+clue = "Matching broken glass and sieve marks show dyed sand and glass; chute is a display behind grate."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_seam_market_court"
+title = "Seam Market Court"
+anchor = "world"
+at = "adv_seam_market_court"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Patcher"
+rumour = "They measure cloth by how many colored bolts you can carry."
+clue = "Seam tally and marked ruler show lengths, not color or count."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_shutters_watch"
+title = "Shutters Watch"
+anchor = "world"
+at = "adv_shutters_watch"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Hill tender"
+rumour = "Close the top shutter to wake the lookout beacon."
+clue = "Wind scores on a dry hinge show shutter angle only; beacon is a fixed viewing feature."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_silt_gate_chamber"
+title = "Silt Gate Chamber"
+anchor = "world"
+at = "adv_silt_gate_chamber"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Canal worker"
+rumour = "Someone bricked up the upstream gate. There's a switch to drain it all."
+clue = "A clean overflow line shows normal silting; the switching bench is a diagram, not a real dam control."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_three_weights_yard"
+title = "Three Weights Yard"
+anchor = "world"
+at = "adv_three_weights_yard"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Farmhand"
+rumour = "The heavy one is always marked on the left, even if it looks small."
+clue = "The notch pattern matches three proportioned stone samples; old labels are deliberately out of order."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_tide_mark_cellar"
+title = "Tide-Mark Cellar"
+anchor = "world"
+at = "adv_tide_mark_cellar"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Salt carrier"
+rumour = "Goods below the black line stay dry."
+clue = "Shell residue sits above the dark line in the unused lower bay; current stores are above both lines."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_trembling_bridge_house"
+title = "Trembling Bridge House"
+anchor = "world"
+at = "adv_trembling_bridge_house"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Bridge-minder"
+rumour = "Half the bridge shakes. Don't cross any suspended route."
+clue = "Movement is the short inspection-house plank; pinned dry substitute walk never spans water."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_under_ice_cache"
+title = "Under-Ice Cache"
+anchor = "world"
+at = "adv_under_ice_cache"
+y = 0
+cap = 0
+discover = true
+discover_radius = 20
+reporter = "Cold courier"
+rumour = "There's a chest directly under the ice. The trail will take your weight."
+clue = "Visible checks and dark thaw line rule out ice walking; the dry side cache mirrors the diagram."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_warm_stone_bath"
+title = "Warm Stone Bath"
+anchor = "world"
+at = "adv_warm_stone_bath"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Travel healer"
+rumour = "The warm steps only accept travelers carrying silver."
+clue = "Sunlight stripe aligns on dark rock; the reserved route is based on depth and sunlight, not payment."
+reward = { bronze = 40 }
+report = { bronze = 20 }
+
+[[place]]
+id = "adv_white_chalk_toll"
+title = "White Chalk Toll"
+anchor = "world"
+at = "adv_white_chalk_toll"
+y = 0
+cap = 0
+discover = true
+discover_radius = 16
+reporter = "Cart guide"
+rumour = "There's a fee shown at the old stone seat. Pay before the gate."
+clue = "The tally is axle width, not money; door stones are an entry demo, not controls."
+reward = { bronze = 40 }
+report = { bronze = 20 }
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Adventurers. Generic folk of the guilds (never a canon character: those are npcs.toml's story cast). `look` is an

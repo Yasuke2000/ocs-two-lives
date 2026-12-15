@@ -1,5 +1,16 @@
 # Handoff — current state of the work (update this when you stop)
 
+## 08-09/12 — adventure sites as side quests, waystation provisioners, road steps (branch `fix-adv-traders-steps`, Claude)
+
+- **Adventure sites**: the 29 live sites are `sidequests.toml` places `adv_<id>` (anchors.toml `adv_*`, internal spots):
+  rumours on the guild desk's board (`/ttl sidequest rumours`), discovery within 16 tells the lectern clue and pays 40
+  bronze once, "Hand in my work" pays 20 per found site once (`ttl.side` `found` / `told`). Test `adventure_sites`.
+- **Provisioners**: npcs.toml kind `shop_dwarf_road` (new preset, existing presets unchanged, rev not bumped), three spots +
+  own-world spots `waystation_*`, shop `dwarf_road_provisions` (Dwargo market). Test `waystations`.
+- **Enemy camps**: `dwarven_road_south` moved to (95, -830); `falmuth_border_road` keeps its spot 46 blocks from the Broken
+  Cable Platform through the new camp key `beside` (open for Yasuke: move the camp or keep it).
+- **Road steps**: 18 places fixed on live, receipt `live_qa_2026-11-29.md` (follow-up 08-09/12).
+
 ## 29/11 — leftover Ifrits and walking NPCs (branch `fix-ifrit-npc-walk`, Claude, for Yasuke)
 
 **Ifrits**: Shizu becomes an untagged `tensura:ifrit` at 0 hp, so fights and tests left Ifrits behind. bosses.toml `spawns` /

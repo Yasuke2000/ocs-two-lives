@@ -783,16 +783,33 @@ const TtlReq = {
   }
 }
 
-// The guild source: its own board, take and hand-in, unchanged (economy/guild.js).
+// The guild source: its own board, take and hand-in (economy/guild.js), plus the adventure-site rumours on the desk's board
+// and their reports at hand-in (sidequests/side.js TtlSide.rumourLines / report; sidequests.toml places with a rumour).
 TtlReq.source('guild', {
   lines(server, player, giver) {
-    return TtlGuild.boardLines(server, player, giver || null)
+    var out = TtlGuild.boardLines(server, player, giver || null)
+    if (giver !== 'fuze' && typeof TtlSide !== 'undefined') {
+      try {
+        TtlSide.rumourLines(server, player, Number(TtlSide.set().rumours_on_board || 3)).forEach(l => out.push(l))
+      } catch (e) {
+        console.error(`[ttl] req: rumour lines failed: ${e}`)
+      }
+    }
+    return out
   },
   take(server, player, ref, giver) {
     return TtlGuild.take(server, player, ref, giver || null)
   },
   turnin(server, player, giver) {
-    return TtlGuild.turnin(server, player, giver || null)
+    var rep = giver !== 'fuze' && typeof TtlSide !== 'undefined' ? TtlSide.report(server, player) : { titles: [], bronze: 0 }
+    var told = rep.titles
+    if (told.length) player.tell(Text.green(`Free Guild: report filed on ${told.join(', ')} (${TtlEcon.text(rep.bronze)}).`))
+    try {
+      return TtlGuild.turnin(server, player, giver || null) + told.length
+    } catch (e) {
+      if (told.length && typeof e === 'string') return told.length
+      throw e
+    }
   }
 })
 
