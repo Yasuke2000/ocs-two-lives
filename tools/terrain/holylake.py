@@ -108,6 +108,9 @@ def plan(live, before, out):
     W.X, W.Z = X, Z
     # old lake water outside the pool and the springs on the old walls go
     gone = wat & (sel & ~keepold)[None] & (Y >= 44)
+    # lava (and any other flow) in rock that goes would hang in the air
+    flow = U.is_(lambda n: tlib.short(n) in ("lava", "bubble_column") or n.startswith("minecraft:water"))
+    gone |= flow & (sel & ~keepold)[None] & (Y >= np.minimum(Tn, g0)[None] - 4)
     W.v[gone] = V.i(M.AIR)
     W.__class__ = M.Vol
     scree = np.where(sel, np.clip(1.3 - np.abs(np.minimum(d1, d2) - 10) / 11, 0, 1) * (0.55 + 0.7 * M.vnoise(wx, wz, 22.0, 15)), 0)
@@ -161,7 +164,7 @@ def plan(live, before, out):
 
 
 VIEWS = {"fall": ((3660, 100, -1140), (3600, 88, -1166), 70), "above": ((3450, 420, -960), (3440, 160, -1240), 68), "lake": ((3590, 190, -1030), (3450, 140, -1200), 72),
-         "shore": ((3590, 118, -1140), (3440, 160, -1215), 78), "east": ((3790, 170, -1120), (3560, 120, -1190), 62)}
+         "shore": ((3572, 125, -1146), (3440, 158, -1215), 80), "east": ((3790, 170, -1120), (3560, 120, -1190), 62)}
 
 
 def main(argv=None):

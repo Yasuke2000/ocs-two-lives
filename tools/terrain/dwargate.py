@@ -95,7 +95,7 @@ def plan(src, out):
     W = V.copy()
     W.__class__ = M.Vol
     W.X, W.Z = X, Z
-    spout = V.is_(lambda n: n.startswith("minecraft:water")) & (Y > now[None] - 1) & sel[None]
+    spout = V.is_(lambda n: n.startswith("minecraft:water")) & (Y > now[None] - 1) & (Y <= T[None]) & sel[None]
     W.v[spout] = V.i(M.AIR)
     scree = np.clip(1 - np.abs(T - now - 7) / 9.0, 0, 1) * (T < 172) * (0.6 + 0.6 * M.vnoise(wx, wz, 15.0, 11))
     new, info = M.shape(W, T, sel, scree=scree, tree_share=0.03, tree_line=160, seed=80, keep=built, rock=sandstone, under=0,
@@ -107,10 +107,22 @@ def plan(src, out):
     # the cavern and the hall have 7+ blocks of rock over them: nothing deeper than 5 under the old ground is written
     deep = np.broadcast_to(Y < now[None] - 5, new.shape)
     new[deep] = V.v[deep]
+    # seen from inside nothing changes: rock that borders a hollow under the old ground keeps its block, and where the
+    # new rock closes an old hole in the roof its inner 2 blocks are plain stone like the cavern
+    solid = V.is_(lambda n: tlib.classify(n) == tlib.GROUND)
+    hollow = ~solid & (Y < now[None])
+    for n in range(2):
+        p = np.pad(hollow, 1)
+        hollow = hollow | p[:-2, 1:-1, 1:-1] | p[2:, 1:-1, 1:-1] | p[1:-1, :-2, 1:-1] | p[1:-1, 2:, 1:-1] | p[1:-1, 1:-1, :-2] | p[1:-1, 1:-1, 2:]
+    back = hollow & solid & (new != V.v)
+    new[back] = V.v[back]
+    lining = hollow & ~solid & (new != V.v) & V.is_(lambda n: tlib.classify(n) == tlib.GROUND, new)
+    new[lining] = V.i("minecraft:stone")
     lowered = int((V.is_(lambda n: tlib.classify(n) == tlib.GROUND) & (new == V.i(M.AIR))).sum())
     info.update(M.save(V, new, out, "Dwargon gate: sandstone peak over the dome"))
     deep = (new != V.v) & (Y < now[None] - 5)
-    info.update(ground_cells_removed=lowered, cells_deeper_than_5=int(deep.sum()), columns=int(sel.sum()),
+    info.update(roof_hole_lining=int(lining.sum()), changed_next_to_cavern=int((back & (new != V.v)).sum()),
+                ground_cells_removed=lowered, cells_deeper_than_5=int(deep.sum()), columns=int(sel.sum()),
                 buildings_changed=int((built & (new != V.v)).sum()))
     (Path(out) / "info.json").write_text(json.dumps(info, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(info), flush=True)
