@@ -1718,7 +1718,7 @@ hash = "2058192a54003cd37e55fd6ce6dea492c5fba35da98ca6f9c320bb2803d2513a"
 
 [[files]]
 file = "config/ttl/world/biome.png"
-hash = "abfe7a570fd17a0300cd77aad0957d02d468efba7f7f2be35bc3b6bdda5c19f1"
+hash = "f1852b3b15334434901807765b7e4c16fd23de28d7da0afa44394d4094155ce5"
 
 [[files]]
 file = "config/ttl/world/canon_map.txt"
@@ -1730,11 +1730,11 @@ hash = "1803ce5f076d65b703f685b4505a3f9c099e661899e0d2d89a1490049a45d08b"
 
 [[files]]
 file = "config/ttl/world/height.png"
-hash = "df06a777eeaf57fd1c4d63124cec4d224582218bced19c85125eb0fc6388bfef"
+hash = "5a53c7f2890d97c7920a072718e78279ec37056dbf5878d2ba4e8d9fbd1dc12b"
 
 [[files]]
 file = "config/ttl/world/index.json"
-hash = "5aa3cb30aed7c14ead2ccce7ea02ede3768ecd432756094c12a465cce54113a0"
+hash = "7723b292f240c3eb65a54640beaba0e9f22e73fe67ab14f3e7541ec545a3bc71"
 
 [[files]]
 file = "config/ttl/world/road.png"

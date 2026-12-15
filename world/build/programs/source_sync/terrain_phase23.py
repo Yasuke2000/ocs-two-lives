@@ -13,7 +13,7 @@ Standalone (apply.py's chain needs local-only inputs); deterministic and idempot
   2. relief     lowland (design H < 110, land) gets rolling relief and a foothill apron (study G1, G3; 2.1: R2's
                 lowland has a median local relief of 3.4 blocks per 144 against 12 on the old map, and a foothill
                 band of 6.7 % against 35.7 %):
-                  rolling  8 n(320) + 5 n(110) + 2 n(45) blocks, plus 3 (value noise, fixed seed)
+                  rolling  8 n(320) + 10 n(110) + 2.5 n(45) blocks, plus 4 (value noise, fixed seed)
                   apron    40 (1 - d / 400)^1.6 blocks within 400 blocks of ground at H >= 110, scaled down to 0
                            between H 80 and 110 (the mountain's own slope stays)
                 pinned (no change), with a 64-block smoothstep blend round them: designed water, roads and road
@@ -141,7 +141,7 @@ def relief_delta(H, captured):
     w = t * t * (3 - 2 * t)
     J, I = np.mgrid[0:H.shape[0], 0:H.shape[1]]
     X, Z = X0 + (I + 0.5) * PX, Z0 + (J + 0.5) * PX
-    roll = 8 * vnoise(X, Z, 320.0, SEED) + 5 * vnoise(X, Z, 110.0, SEED + 1) + 2 * vnoise(X, Z, 45.0, SEED + 2) + 3
+    roll = 8 * vnoise(X, Z, 320.0, SEED) + 10 * vnoise(X, Z, 110.0, SEED + 1) + 2.5 * vnoise(X, Z, 45.0, SEED + 2) + 4
     # ground that is already steep in the design keeps its shape: the relief fades out where the raster slope (largest
     # step in a 5 x 5 pixel window, blocks per block) goes from 0.25 to 0.75, blurred over 9 pixels
     g = np.maximum(np.abs(np.diff(Hb, axis=0, append=Hb[-1:])), np.abs(np.diff(Hb, axis=1, append=Hb[:, -1:]))) / PX

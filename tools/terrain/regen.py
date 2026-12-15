@@ -187,7 +187,15 @@ def cmd_plan(a):
     # pinned edges: the tile border itself, so the shift fades to 0 at the neighbours (seamless by construction)
     border = np.zeros(area.h.shape, bool)
     border[0, :] = border[-1, :] = border[:, 0] = border[:, -1] = True
-    w = blend_weight(hard | visited | wet | border, BLEND)
+    w = blend_weight(hard | visited | wet, BLEND)
+    # the tile border: the shift starts at an uneven distance (3 to 45 blocks) and grows over another 40, so no contour
+    # runs parallel to the border
+    XF, ZF = X.astype(np.float64), Z.astype(np.float64)
+    far = np.minimum(np.minimum(X - x1, x2 - X), np.minimum(Z - z1, z2 - Z)).astype(np.float64)
+    far = far - 24 - 21 * sculpt.vnoise(XF, ZF, 38.0, 71) - 6 * sculpt.vnoise(XF, ZF, 13.0, 72)
+    t = np.clip(far / 40.0, 0, 1)
+    w = w * t * t * (3 - 2 * t)
+    w[border] = 0
     bad = bad_columns(area)
     w = np.minimum(w, blend_weight(bad, BLEND_BAD))
     d = np.round(delta * w).astype(np.int32)
