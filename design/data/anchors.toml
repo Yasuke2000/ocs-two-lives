@@ -860,6 +860,10 @@ notes = "On the rim between the arrival and Tempest, 230 blocks from the arrival
 # The 29 adventure sites on the R2 own world (receipt world/build/receipts/live_builds/batch3.md "Side-quest hook data";
 # the eight rebuilt in batch 4 at their new build centres). Each has a junction sign and a lectern with a clue book; the
 # hook pays for finding it (sidequests/side.js discovery reward) and for reporting it at a guild desk. Internal: map = false.
+# Two region letters where canon_map.txt and the world/map.svg design layer disagree (the R2 world was imported, not drawn):
+# lantern_coast_station S/J, mirror_catchment G/V, sandglass_foundry C/V. Their world/map.svg site circles stand at these x/z,
+# except under_ice_cache (drawn 16 north as a coast site on the drawn shore) and missing_bread_cellar (drawn 10 west of El
+# Dorado's drawn disc, data-margin 64).
 
 [adv_bell_slate_crevice]
 name = "Bell-Slate Crevice (adventure site, sidequests adv_bell_slate_crevice)"
@@ -963,7 +967,7 @@ title = "Lantern Coast Station"
 x = -410
 z = 1332
 y = 63
-region = "S"
+region = "SJ"
 kind = "spot"
 surface = "land"
 map = false
@@ -975,7 +979,7 @@ title = "Mirror Catchment"
 x = -3563
 z = -357
 y = 70
-region = "G"
+region = "GV"
 kind = "spot"
 surface = "land"
 map = false
@@ -1095,7 +1099,7 @@ title = "Sandglass Foundry"
 x = -3538
 z = -547
 y = 70
-region = "C"
+region = "CV"
 kind = "spot"
 surface = "land"
 map = false

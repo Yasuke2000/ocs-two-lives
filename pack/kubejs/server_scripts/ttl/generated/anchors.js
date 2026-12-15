@@ -68,7 +68,7 @@ const TtlAnchors = {
   "adv_lantern_coast_station": {
     "kind": "spot",
     "map": false,
-    "region": "S",
+    "region": "SJ",
     "title": "Lantern Coast Station",
     "x": -410,
     "z": 1332
@@ -76,7 +76,7 @@ const TtlAnchors = {
   "adv_mirror_catchment": {
     "kind": "spot",
     "map": false,
-    "region": "G",
+    "region": "GV",
     "title": "Mirror Catchment",
     "x": -3563,
     "z": -357
@@ -156,7 +156,7 @@ const TtlAnchors = {
   "adv_sandglass_foundry": {
     "kind": "spot",
     "map": false,
-    "region": "C",
+    "region": "CV",
     "title": "Sandglass Foundry",
     "x": -3538,
     "z": -547
