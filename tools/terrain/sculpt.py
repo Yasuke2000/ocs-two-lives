@@ -358,6 +358,8 @@ def plan_cells(area, T, free, x1, z1, x2, z2, plug=None, fill_fn=None):
                 continue
             nm = names.names
             cls_lut = names.lut(tlib.classify, np.int8)
+            # only water and lava flow: ice, packed ice and blue ice are solid here and may be cut or buried
+            flow = names.lut(lambda n: tlib.short(n) in ("water", "lava", "bubble_column"), bool)
             for lz, lx in zip(*np.nonzero(change[ga])):
                 gz, gx = lz + ga[0].start, lx + ga[1].start
                 wx, wz = gx + area.x0, gz + area.z0
@@ -375,7 +377,7 @@ def plan_cells(area, T, free, x1, z1, x2, z2, plug=None, fill_fn=None):
                     for y in range(h + 1, t + 1):
                         old = nm[col[y - tlib.YMIN]]
                         k = cls_lut[col[y - tlib.YMIN]]
-                        if (k == tlib.FLUID and not pit) or tlib.is_built(old) or not old.startswith("minecraft:"):
+                        if (flow[col[y - tlib.YMIN]] and not pit) or tlib.is_built(old) or not old.startswith("minecraft:"):
                             ok = False
                             break
                         d = t - y
@@ -397,8 +399,7 @@ def plan_cells(area, T, free, x1, z1, x2, z2, plug=None, fill_fn=None):
                     for ddz, ddx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
                         nz, nx = bz + ddz, bx + ddx
                         if 0 <= nz < 16 and 0 <= nx < 16:
-                            seg = cls_lut[vol[t + 1 - tlib.YMIN:h + 1 - tlib.YMIN, nz, nx]]
-                            wetside |= bool((seg == tlib.FLUID).any())
+                            wetside |= bool(flow[vol[t + 1 - tlib.YMIN:h + 1 - tlib.YMIN, nz, nx]].any())
                     if wetside:
                         st["skipped_columns"] += 1
                         continue
@@ -407,7 +408,7 @@ def plan_cells(area, T, free, x1, z1, x2, z2, plug=None, fill_fn=None):
                         k = cls_lut[col[y - tlib.YMIN]]
                         if y > h and k in (tlib.AIR,):
                             continue
-                        if k == tlib.FLUID or tlib.is_built(old) or not old.startswith("minecraft:") \
+                        if flow[col[y - tlib.YMIN]] or tlib.is_built(old) or not old.startswith("minecraft:") \
                                 or any(s in old for s in TRUNK):
                             ok = False
                             break
@@ -601,6 +602,40 @@ def live(plan_dir, tag, dry, pause):
         reskin.apply_live(plan_dir, tag, False, 0, [f.stem], pause=pause)
 
 
+def cmd_gate(a):
+    """the phase 2 gates of an area: walls and steep grass before (--before region files) and after (--after) on the
+    columns the plan was free to change, and on the whole box outside HARD pixels"""
+    doc = json.loads((Path(a.plan) / "plan.json").read_text(encoding="utf-8"))
+    box, pr = doc["box"], doc["params"]
+    _, mask_at = load_mask(a.mask)
+    x1, z1, x2, z2 = box[0] - MARGIN, box[1] - MARGIN, box[2] + MARGIN, box[3] + MARGIN
+    area = Area(x1, z1, x2, z2, a.before)
+    plug = pits(area, mask_at) if pr.get("plug") else None
+    extra = None
+    if pr.get("near_roads"):
+        X, Z = area.xz()
+        road = ((mask_at(X, Z) & 4) > 0).astype(np.uint8)
+        band = (minmax_filter(road, pr["near_roads"], np.max) > 0) | near_roads(area, pr["near_roads"])
+        H = np.where(area.h <= -999, 63, area.h).astype(np.int32)
+        hole = (minmax_filter(minmax_filter(H, 20, np.max), 20, np.min) - H) >= 4
+        hole = minmax_filter(hole.astype(np.uint8), 6, np.max) > 0
+        wide = minmax_filter(road, 2 * pr["near_roads"], np.max) > 0
+        extra = ~(band | (hole & wide))
+    _, free, _ = target(area, mask_at, box, slope=pr["slope"], cut=pr["cut"], cut_slope=pr.get("cut_slope", 1.6),
+                        fin_r=pr["fin_r"], fin_cut=pr["fin_cut"], keep=[tuple(k) for k in pr["keep"]],
+                        noise=pr["noise"], extra_pins=extra, plug=plug, bank=pr.get("bank", False))
+    after = Area(x1, z1, x2, z2, a.after)
+    keep = [tuple(k) for k in pr["keep"]]
+    out = {"box": box, "free_before": measure(area, mask_at, box, keep, free),
+           "free_after": measure(after, mask_at, box, keep, free),
+           "box_before": measure(area, mask_at, box, keep), "box_after": measure(after, mask_at, box, keep)}
+    fb, fa = out["free_before"], out["free_after"]
+    out["walls_change_pct_free"] = round((fa["walls"] - fb["walls"]) / max(1, fb["walls"]) * 100, 1)
+    render(after, Path(a.plan) / "after.png", box)
+    (Path(a.plan) / "gate.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps(out))
+
+
 def cmd_measure(a):
     _, mask_at = load_mask(a.mask)
     box = a.box
@@ -636,6 +671,11 @@ def main(argv=None):
     p.add_argument("--tag", required=True)
     p.add_argument("--dry", action="store_true")
     p.add_argument("--pause", type=float, default=reskin.PAUSE)
+    p = sub.add_parser("gate")
+    p.add_argument("plan")
+    p.add_argument("--before", required=True)
+    p.add_argument("--after", required=True)
+    p.add_argument("--mask")
     p = sub.add_parser("verify")
     p.add_argument("plan")
     p.add_argument("--src", required=True)
@@ -649,6 +689,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.cmd == "plan":
         cmd_plan(a)
+    elif a.cmd == "gate":
+        cmd_gate(a)
     elif a.cmd == "verify":
         print(json.dumps(verify(a.plan, a.src)))
     elif a.cmd == "live":

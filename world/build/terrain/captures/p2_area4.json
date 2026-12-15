@@ -1,0 +1,16 @@
+{
+ "name": "p2_area4",
+ "j0": 1171,
+ "i0": 2730,
+ "shape": [
+  105,
+  105
+ ],
+ "pixels": 6425,
+ "plans": [
+  "a4",
+  "a4b"
+ ],
+ "boxes": [],
+ "encoding": "round((H + 64) * 16), H = first air; 0 = not captured"
+}

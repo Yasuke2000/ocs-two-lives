@@ -1,0 +1,226 @@
+"""Source sync, package terrain_phase23 (terrain phases 2 and 3, world/build/TERRAIN_STUDY.md 5(b), 8; owner Yasuke
+08/12/2026: "go fix everything and also regen everything in the world that might be good"). Run from the repo root:
+
+    python world/build/programs/source_sync/terrain_phase23.py [--check]
+
+Standalone (apply.py's chain needs local-only inputs); deterministic and idempotent. Three steps, in this order:
+
+  1. captures   height.png <- the live terrain after the phase 2 sculpt and the builds agent's Sacred Mountain fixes
+                (world/build/terrain/captures/*.png, tools/terrain/capture.py: 4 x 4 means of the live first-air height),
+                blended into the raster over a 20-block (5-pixel) feather; rugged.png 0.1 (flat class: the generator
+                hugs the captured surface) on every captured pixel. Absolute values: a re-run writes the same bytes.
+  2. relief     lowland (design H < 110, land) gets rolling relief and a foothill apron (study G1, G3; 2.1: R2's
+                lowland has a median local relief of 3.4 blocks per 144 against 12 on the old map, and a foothill
+                band of 6.7 % against 35.7 %):
+                  rolling  8 n(320) + 5 n(110) + 2 n(45) blocks, plus 3 (value noise, fixed seed)
+                  apron    40 (1 - d / 400)^1.6 blocks within 400 blocks of ground at H >= 110, scaled down to 0
+                           between H 80 and 110 (the mountain's own slope stays)
+                pinned (no change), with a 64-block smoothstep blend round them: designed water, roads and road
+                corridors, site plates and exclusions, carve cavities, every HARD pixel of the protection mask
+                (receipts, roads, water, claims, builds, carve, keep: world/build/terrain/protect_mask.png) and every
+                captured pixel. Never below min(H, 65) (no new sea), never more than 8 below H.
+                Guarded by hashes: applied only to the height.png it was computed for (BASE_SHA after step 1); a
+                height.png equal to the recorded result is left alone; anything else stops with an error.
+  3. factor     index.json files.rugged.factor: alpine 1.5 -> 3 (rugged 0.8 and 1.0), hills 3 -> 3.5 (0.6): the 3-D
+                noise no longer throws tens of blocks of blobs and walls on top of the designed peaks (study G9).
+                Only new chunks see it (a reset or a pinned-tile regeneration).
+The live world gets the relief through tools/terrain/regen.py (column shift by the raster delta, pieces with undo).
+"""
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[4]
+W = ROOT / "pack" / "config" / "ttl" / "world"
+CAP = ROOT / "world" / "build" / "terrain" / "captures"
+MASK = ROOT / "world" / "build" / "terrain" / "protect_mask.png"
+sys.path.insert(0, str(ROOT / "tools" / "world"))
+import pngcodec  # noqa: E402
+
+X0, Z0, PX = -7680, -6144, 4
+HARD = 1 | 4 | 8 | 16 | 32 | 64 | 128
+FEATHER = 5            # pixels (20 blocks)
+BLEND = 16             # pixels (64 blocks) round pinned ground
+APRON, APRON_R = 40.0, 100   # blocks, pixels (400 blocks)
+FACTOR = [[0.0, 8.0], [0.1, 8.0], [0.3, 5.0], [0.6, 3.5], [0.8, 3.0], [1.0, 3.0]]
+SEED = 2323
+NOTE_KEY = "terrain_phase23"
+
+
+def read(name, dtype=np.int64):
+    w, h, d, pal = pngcodec.read_png(W / name)
+    return np.array(d, dtype=dtype).reshape(h, w)
+
+
+def write16(name, a):
+    pngcodec.write_png(W / name, a.shape[1], a.shape[0], a.astype(np.int64).ravel().tolist(), 16)
+
+
+def write8(name, a):
+    pngcodec.write_png(W / name, a.shape[1], a.shape[0], a.astype(np.uint8).ravel().tolist())
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def grow(m, n):
+    """distance in pixels (chessboard) from True cells, capped at n"""
+    d = np.full(m.shape, n, np.int32)
+    cur = m.copy()
+    d[cur] = 0
+    for k in range(1, n):
+        p = np.pad(cur, 1)
+        cur = cur | p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:] | p[:-2, :-2] | p[:-2, 2:] | p[2:, :-2] | p[2:, 2:]
+        d[cur & (d == n)] = k
+    return d
+
+
+def vnoise(X, Z, scale, seed):
+    fx, fz = X / scale, Z / scale
+    ix, iz = np.floor(fx).astype(np.int64), np.floor(fz).astype(np.int64)
+    tx, tz = fx - ix, fz - iz
+    tx, tz = tx * tx * (3 - 2 * tx), tz * tz * (3 - 2 * tz)
+
+    def h(a, b):
+        v = (a * 73856093) ^ (b * 19349663) ^ (seed * 83492791)
+        v = (v ^ (v >> 13)) * 1274126177
+        v = v ^ (v >> 16)
+        return (v & 0xFFFFFF).astype(np.float64) / float(0xFFFFFF)
+    return (h(ix, iz) * (1 - tx) * (1 - tz) + h(ix + 1, iz) * tx * (1 - tz) + h(ix, iz + 1) * (1 - tx) * tz
+            + h(ix + 1, iz + 1) * tx * tz) * 2 - 1
+
+
+# ---------------------------------------------------------------- step 1
+def captures(H, R, log):
+    from PIL import Image
+    captured = np.zeros(H.shape, bool)
+    for meta_f in sorted(CAP.glob("*.json")):
+        meta = json.loads(meta_f.read_text(encoding="utf-8"))
+        c = np.array(Image.open(CAP / (meta["name"] + ".png"))).astype(np.int64)
+        j0, i0 = meta["j0"], meta["i0"]
+        have = c > 0
+        # feather: weight 1 inside, falling to 0 over FEATHER pixels towards the crop's uncaptured pixels
+        dist = grow(~have, FEATHER + 1)
+        wgt = np.clip(dist / float(FEATHER), 0, 1)
+        sub = H[j0:j0 + c.shape[0], i0:i0 + c.shape[1]]
+        new = np.where(have, np.round(sub + (c - sub) * wgt), sub)
+        H[j0:j0 + c.shape[0], i0:i0 + c.shape[1]] = new
+        R[j0:j0 + c.shape[0], i0:i0 + c.shape[1]][have] = round(0.1 * 255)
+        captured[j0:j0 + c.shape[0], i0:i0 + c.shape[1]] |= have
+        log.append(f"capture {meta['name']}: {int(have.sum())} px (feather {FEATHER * PX} blocks)")
+    return captured
+
+
+# ---------------------------------------------------------------- step 2
+def relief_delta(H, captured):
+    """-> delta in blocks (float) for the whole raster"""
+    from PIL import Image
+    Hb = H / 16.0 - 64
+    water = read("water.png") > 0
+    road = read("road.png") > 0
+    excl = read("exclude.png") > 0
+    sites = read("sites.png") > 0
+    mask = np.array(Image.open(MASK)).astype(np.int64)
+    land = (Hb >= 63) & ~water
+    pinned = water | road | excl | sites | ((mask & HARD) > 0) | captured | ~land
+    d = grow(pinned, BLEND + 1).astype(np.float64)
+    t = np.clip(d / BLEND, 0, 1)
+    w = t * t * (3 - 2 * t)
+    J, I = np.mgrid[0:H.shape[0], 0:H.shape[1]]
+    X, Z = X0 + (I + 0.5) * PX, Z0 + (J + 0.5) * PX
+    roll = 8 * vnoise(X, Z, 320.0, SEED) + 5 * vnoise(X, Z, 110.0, SEED + 1) + 2 * vnoise(X, Z, 45.0, SEED + 2) + 3
+    mtn = land & (Hb >= 110)
+    dm = grow(mtn, APRON_R + 1).astype(np.float64)
+    apron = APRON * np.clip(1 - dm / APRON_R, 0, 1) ** 1.6
+    scale = np.clip((110 - Hb) / 30.0, 0, 1)          # 1 below H 80, 0 at H 110
+    delta = (roll * (Hb < 110) + apron) * scale * w
+    new = Hb + delta
+    new = np.maximum(new, np.minimum(Hb, 65.0))
+    new = np.maximum(new, Hb - 8)
+    return np.where(land & ~pinned, new - Hb, 0.0)
+
+
+def stats(Hb, land, sel):
+    """study 2.1 numbers on the 16-block median grid: lowland share, foothill share, local relief per 144 blocks"""
+    m = land & sel
+    out = {"land_px": int(m.sum())}
+    if not m.any():
+        return out
+    h = Hb[m]
+    out["below_80_pct"] = round(float((h < 80).mean()) * 100, 1)
+    out["y80_120_pct"] = round(float(((h >= 80) & (h < 120)).mean()) * 100, 1)
+    # local relief: max - min in 36 x 36 pixel windows (144 blocks), median over windows that are 90 % selected land
+    rel = []
+    for j in range(0, Hb.shape[0] - 36, 18):
+        for i in range(0, Hb.shape[1] - 36, 18):
+            mm = m[j:j + 36, i:i + 36]
+            if mm.mean() >= 0.9:
+                v = Hb[j:j + 36, i:i + 36][mm]
+                rel.append(float(v.max() - v.min()))
+    out["relief_144_median"] = round(float(np.median(rel)), 1) if rel else None
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--check", action="store_true", help="compute and report, write nothing")
+    a = ap.parse_args(argv)
+    log = []
+    H = read("height.png")
+    R = read("rugged.png")
+    index = json.loads((W / "index.json").read_text(encoding="utf-8"))
+    rec = index.get("source_sync", {}).get(NOTE_KEY, {})
+    H0 = H.copy()
+    captured = captures(H, R, log)
+    h_after_cap = H.copy()
+    tmp = W / "height.png"
+    cur_sha = sha(tmp)
+    # hash guard: is the relief already in?
+    if rec.get("result_sha") and cur_sha == rec["result_sha"]:
+        log.append("relief: height.png already holds the result (" + cur_sha[:12] + "); nothing to do")
+        print("\n".join(log))
+        return 0
+    delta = relief_delta(H, captured)
+    H = np.round(H + delta * 16).astype(np.int64)
+    water = read("water.png") > 0
+    Hb0, Hb1 = H0 / 16.0 - 64, H / 16.0 - 64
+    land = (Hb0 >= 63) & ~water
+    changed = np.abs(delta) > 0.01
+    log.append(f"relief: {int(changed.sum())} px changed, delta p5/p50/p95 "
+               f"{np.percentile(delta[changed], [5, 50, 95]).round(1).tolist() if changed.any() else []}")
+    log.append("whole map before: " + json.dumps(stats(Hb0, land, np.ones_like(land))))
+    log.append("whole map after:  " + json.dumps(stats(Hb1, land, np.ones_like(land))))
+    if a.check:
+        print("\n".join(log))
+        return 0
+    write16("height.png", h_after_cap)
+    base_sha = sha(W / "height.png")
+    if rec.get("base_sha") and rec["base_sha"] != base_sha:
+        raise SystemExit(f"height.png after the captures is {base_sha[:12]}, the relief was computed for "
+                         f"{rec['base_sha'][:12]}: stop (a raster changed in between; re-plan the relief)")
+    write16("height.png", H)
+    write8("rugged.png", R)
+    index["files"]["rugged"]["factor"] = FACTOR
+    for c in index["files"]["rugged"].get("classes", []):
+        if c[0] == "alpine":
+            c[3] = 3.0
+        if c[0] == "hills":
+            c[3] = 3.5
+    index.setdefault("source_sync", {})[NOTE_KEY] = {
+        "what": "terrain phases 2 and 3 (08-15/12/2026): live captures of the phase 2 sculpt and the Sacred Mountain "
+                "fixes, lowland relief and foothill apron, alpine factor 3: world/build/programs/source_sync/"
+                "terrain_phase23.py; receipt world/build/receipts/terrain_phase23.md",
+        "base_sha": base_sha, "result_sha": sha(W / "height.png")}
+    (W / "index.json").write_text(json.dumps(index, indent=1) + "\n", encoding="utf-8")
+    log.append("index.json: rugged factor curve " + json.dumps(FACTOR) + "; source_sync note with the hashes")
+    print("\n".join(log))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
