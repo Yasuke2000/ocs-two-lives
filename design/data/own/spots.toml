@@ -915,7 +915,7 @@ note = "the blueprint anchor on the plaza, 9 blocks south of the doorway: the ga
 # ref = the tribe id). Live survey 27/11 through the bridge. The chief is a tame NoAI statue of the tribe's own Tensura
 # entity; a tribe with a milestone gate shows no chief before it (the lizardmen village and the orc bivouac keep their
 # receipts' "no NPCs" for the E10 era: lizard_pact, act 3). A tribe without a fitting build stays pending (dormant): no
-# camp is built for a tribe without the owner's approval.
+# camp is built for a tribe without the owner's approval (the three goblin villages below: approved 09/12/2026).
 [[site]]
 id = "tribe_hamlet_goblins"
 anchor = "shizu_spawn"
@@ -933,23 +933,56 @@ z = -139
 facing = "south"
 note = "the goblin hamlet's centre, on the dirt path beside the middle (box -332..-307, -153..-127)"
 
+[[site]]
+id = "tribe_riverbend_goblins"
+anchor = "spirit_gate"
+radius = 150
+road = [-352, 69, 405]
+source = "receipt live_builds/goblin_villages.md (built and read back live 15/12)"
+
 [[site.spot]]
-id = "riverbend"
+id = "chief"
 role = "tribe"
 ref = "riverbend_goblins"
-pending = "no goblin village built for this tribe yet (a camp build needs the owner's approval)"
+x = -340
+ground_y = 70
+z = 479
+facing = "south"
+note = "between the fire and the overturned barge that is the chief's hall, on the inside of the river bend"
+
+[[site]]
+id = "tribe_stoneford_goblins"
+anchor = "rookie_camp"
+radius = 300
+road = [-438, 66, -421]
+source = "receipt live_builds/goblin_villages.md (built and read back live 15/12)"
 
 [[site.spot]]
-id = "stoneford"
+id = "chief"
 role = "tribe"
 ref = "stoneford_goblins"
-pending = "no goblin village built for this tribe yet (a camp build needs the owner's approval)"
+x = -404
+ground_y = 64
+z = -519
+facing = "west"
+note = "between the fire and the barrow, looking at the ford; the stepping stones cross the river at x -436..-429, z -520..-519"
+
+[[site]]
+id = "tribe_thornwood_goblins"
+anchor = "waystation_jura_north"
+radius = 250
+road = [7, 73, -441]
+source = "receipt live_builds/goblin_villages.md (built and read back live 15/12)"
 
 [[site.spot]]
-id = "thornwood"
+id = "chief"
 role = "tribe"
 ref = "thornwood_goblins"
-pending = "no goblin village built for this tribe yet (a camp build needs the owner's approval)"
+x = 153
+ground_y = 74
+z = -431
+facing = "west"
+note = "between the fire and the hollow stump that is the chief's hall, inside the thorn hedge"
 
 [[site]]
 id = "tribe_east_hills_pack"
