@@ -220,7 +220,7 @@ def pits(area, mask_at, depth=6):
 
 
 def target(area, mask_at, box, slope=1.0, cut=0, cut_slope=1.6, fin_r=2, fin_cut=40, keep=(), extra_pins=None,
-           allow_hard=None, noise=0.15, plug=None, pin_site=True):
+           allow_hard=None, noise=0.15, plug=None, pin_site=True, bank=False):
     """-> (T int32, free bool, info) on the area grid. plug: wet columns (pits) that may be filled."""
     H = area.h.astype(np.float32)
     X, Z = area.xz()
@@ -230,11 +230,17 @@ def target(area, mask_at, box, slope=1.0, cut=0, cut_slope=1.6, fin_r=2, fin_cut
         hard &= ~allow_hard
     if plug is not None:     # pit water is in the mask's WATER bit (live water of 29/11); only that bit is lifted
         hard &= ~(plug & ((m & (HARD & ~8)) == 0))
-    wetp = np.pad(area.wet & ~plug if plug is not None else area.wet, 2, mode="edge")
+    if bank:                 # a dry column of the WATER bit's margin (not designed water) may be graded
+        wa, _ = tlib.raster("water.png")
+        j, i = tlib.px_of(X, Z)
+        dw = wa[np.clip(j, 0, wa.shape[0] - 1), np.clip(i, 0, wa.shape[1] - 1)] > 0
+        hard &= ~(~area.wet & ~dw & ((m & (HARD & ~8)) == 0))
+    ww = 1 if bank else 2
+    wetp = np.pad(area.wet & ~plug if plug is not None else area.wet, ww, mode="edge")
     wet_near = np.zeros_like(area.wet)
-    for dz in range(-2, 3):
-        for dx in range(-2, 3):
-            wet_near |= wetp[2 + dz:2 + dz + area.wet.shape[0], 2 + dx:2 + dx + area.wet.shape[1]]
+    for dz in range(-ww, ww + 1):
+        for dx in range(-ww, ww + 1):
+            wet_near |= wetp[ww + dz:ww + dz + area.wet.shape[0], ww + dx:ww + dx + area.wet.shape[1]]
     built = area.built & ((m & RECEIPT) == 0)
     if pin_site:      # a site plate keeps its level: walls round it are battered from the uphill side (cut) instead
         hard |= (m & SITE) > 0
@@ -252,8 +258,13 @@ def target(area, mask_at, box, slope=1.0, cut=0, cut_slope=1.6, fin_r=2, fin_cut
         op = minmax_filter(minmax_filter(Hc, fin_r, np.min), fin_r, np.max)
         fin = nofin & (Hc - op > FIN)
         T0 = np.where(fin, np.maximum(op, Hc - fin_cut), T0)
+    # water surface near a shore: the lowest dry rim within 8 blocks; nothing near water is cut below it
+    wpad = np.pad(area.wet, 1, mode="edge")
+    rim = ~area.wet & (wpad[:-2, 1:-1] | wpad[2:, 1:-1] | wpad[1:-1, :-2] | wpad[1:-1, 2:])
+    surf = minmax_filter(np.where(rim, Hc, np.float32(1e6)).astype(np.float32), 8, np.min)
+    near_w = surf < 1e5
     if cut:
-        E = Hc.copy()
+        E = np.where(area.wet & near_w, surf, Hc).astype(np.float32)
         for _ in range(400):
             P = np.pad(E, 1, mode="edge")
             cand = np.min([_shift(P, dz, dx) + cut_slope * d for dz, dx, d in NB8], axis=0)
@@ -261,7 +272,11 @@ def target(area, mask_at, box, slope=1.0, cut=0, cut_slope=1.6, fin_r=2, fin_cut
             if np.abs(new - E).max() < 0.01:
                 break
             E = new
-        T0 = np.where(nofin, np.minimum(T0, np.maximum(E, Hc - cut)), T0)
+        depth = np.float32(cut)
+        if bank:   # a shore wall is graded whole (within 48 blocks of water): a depth limit would leave a step
+            w48 = minmax_filter(area.wet.astype(np.uint8), 48, np.max) > 0
+            depth = np.where(w48, np.float32(1e4), depth)
+        T0 = np.where(nofin, np.minimum(T0, np.maximum(E, Hc - depth)), T0)
     s = slope * (1.0 + noise - 2 * noise * ridged(X.astype(np.float64), Z.astype(np.float64), 40.0, 7))
     s = s.astype(np.float32)
     # a build (receipt box, built chunk, claim) casts no skirt: no scree cone round a tower or a wall
@@ -274,6 +289,7 @@ def target(area, mask_at, box, slope=1.0, cut=0, cut_slope=1.6, fin_r=2, fin_cut
     T = np.maximum(T0, np.minimum(D, U))                    # a skirt never rises over the cone above a pinned column
     T = np.where(area.tree, np.maximum(T, Hc), T)          # trees are never cut
     T = np.maximum(T, np.minimum(L, Hc))                     # a cut never digs under the cone below a pinned column
+    T = np.where(near_w & free, np.maximum(T, np.minimum(surf + 1, Hc)), T)
     T = np.where(free, np.floor(T + 0.5), Hc).astype(np.int32)
     T = np.where(area.h <= -999, area.h, T)
     info = {"free_columns": int(free.sum()), "pinned_columns": int(pinned.sum()),
@@ -505,7 +521,7 @@ def cmd_plan(a):
         extra = ~(band | (hole & wide))
     T, free, info = target(area, mask_at, box, slope=a.slope, cut=a.cut, cut_slope=a.cut_slope, fin_r=a.fin_r,
                            fin_cut=a.fin_cut, keep=keep,
-                           noise=a.noise, extra_pins=extra, plug=plug)
+                           noise=a.noise, extra_pins=extra, plug=plug, bank=a.bank)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     before = measure(area, mask_at, box, keep)
@@ -529,7 +545,7 @@ def cmd_plan(a):
             total[k] = total.get(k, 0) + v
     doc = {"box": box, "params": {"slope": a.slope, "cut": a.cut, "cut_slope": a.cut_slope, "fin_r": a.fin_r, "fin_cut": a.fin_cut,
                                   "noise": a.noise, "keep": keep, "near_roads": a.near_roads,
-                                  "plug": bool(a.plug)},
+                                  "plug": bool(a.plug), "bank": bool(a.bank)},
            "target": info, "cells": total, "before": before, "planned": simulated,
            "before_free": before_free, "planned_free": simulated_free}
     (out / "plan.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -614,6 +630,7 @@ def main(argv=None):
     p.add_argument("--keep", nargs=4, type=int, action="append")
     p.add_argument("--near-roads", type=int, default=0, help="only columns within this many blocks of a road")
     p.add_argument("--plug", action="store_true", help="fill water standing in pits (cave mouths, ravines)")
+    p.add_argument("--bank", action="store_true", help="grade dry shore columns (the WATER bit's margin)")
     p = sub.add_parser("live")
     p.add_argument("plan")
     p.add_argument("--tag", required=True)
