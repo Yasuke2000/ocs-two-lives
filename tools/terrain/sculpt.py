@@ -413,15 +413,18 @@ def plan_cells(area, T, free, x1, z1, x2, z2, plug=None, fill_fn=None):
                             ok = False
                             break
                         ce[y], cb[y] = "minecraft:air", old
-                    old = nm[col[t - tlib.YMIN]]
-                    below = cls_lut[col[t - 1 - tlib.YMIN]] == tlib.GROUND
-                    if cls_lut[col[t - tlib.YMIN]] == tlib.GROUND and not tlib.is_built(old) and old.startswith("minecraft:"):
-                        newtop = top_material(wx, t, wz, int(sN[gz, gx]), native, below)
-                        ce[t], cb[t] = newtop, old
-                        for d in (1, 2, 3):
-                            o2 = nm[col[t - d - tlib.YMIN]]
-                            if tlib.short(o2) in reskin.REPLACEABLE:
-                                ce[t - d], cb[t - d] = sub_material(wx, t - d, wz, d, newtop), o2
+                    # the new top and the 4 cells under it are ground: a cut never opens a cave roof (cave air or
+                    # an air pocket there is filled; 15/12: the first cuts opened caves under thin roofs)
+                    newtop = top_material(wx, t, wz, int(sN[gz, gx]), native, True)
+                    for d in range(0, 5):
+                        y = t - d
+                        o2 = nm[col[y - tlib.YMIN]]
+                        k2 = cls_lut[col[y - tlib.YMIN]]
+                        if flow[col[y - tlib.YMIN]] or tlib.is_built(o2) or not o2.startswith("minecraft:"):
+                            ok = False
+                            break
+                        if d == 0 or tlib.short(o2) in reskin.REPLACEABLE or k2 in (tlib.AIR, tlib.PLANT):
+                            ce[y], cb[y] = (newtop if d == 0 else sub_material(wx, y, wz, d, newtop)), o2
                     kind = "lowered"
                 if not ok:
                     st["skipped_columns"] += 1
@@ -602,14 +605,13 @@ def live(plan_dir, tag, dry, pause):
         reskin.apply_live(plan_dir, tag, False, 0, [f.stem], pause=pause)
 
 
-def cmd_gate(a):
-    """the phase 2 gates of an area: walls and steep grass before (--before region files) and after (--after) on the
-    columns the plan was free to change, and on the whole box outside HARD pixels"""
-    doc = json.loads((Path(a.plan) / "plan.json").read_text(encoding="utf-8"))
+def replan(plan, src, mask=None):
+    """the target of a plan again (plan.json params) on region files `src` -> (area, T, free, mask_at, box, params)"""
+    doc = json.loads((Path(plan) / "plan.json").read_text(encoding="utf-8"))
     box, pr = doc["box"], doc["params"]
-    _, mask_at = load_mask(a.mask)
+    _, mask_at = load_mask(mask)
     x1, z1, x2, z2 = box[0] - MARGIN, box[1] - MARGIN, box[2] + MARGIN, box[3] + MARGIN
-    area = Area(x1, z1, x2, z2, a.before)
+    area = Area(x1, z1, x2, z2, src)
     plug = pits(area, mask_at) if pr.get("plug") else None
     extra = None
     if pr.get("near_roads"):
@@ -621,9 +623,36 @@ def cmd_gate(a):
         hole = minmax_filter(hole.astype(np.uint8), 6, np.max) > 0
         wide = minmax_filter(road, 2 * pr["near_roads"], np.max) > 0
         extra = ~(band | (hole & wide))
-    _, free, _ = target(area, mask_at, box, slope=pr["slope"], cut=pr["cut"], cut_slope=pr.get("cut_slope", 1.6),
+    T, free, _ = target(area, mask_at, box, slope=pr["slope"], cut=pr["cut"], cut_slope=pr.get("cut_slope", 1.6),
                         fin_r=pr["fin_r"], fin_cut=pr["fin_cut"], keep=[tuple(k) for k in pr["keep"]],
                         noise=pr["noise"], extra_pins=extra, plug=plug, bank=pr.get("bank", False))
+    return area, T, free, mask_at, box, pr
+
+
+def cmd_repair(a):
+    """fill every column a placed plan left lower than its target (a cut that opened a cave roof) -> a new plan"""
+    area, T, free, mask_at, box, pr = replan(a.plan, a.before, a.mask)
+    after = Area(area.x0, area.z0, area.x0 + T.shape[1] - 1, area.z0 + T.shape[0] - 1, a.after)
+    low = free & (after.h > -999) & (after.h < T - 1)
+    R = np.where(low, T, after.h)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    plans = plan_cells(after, R, low, *box)
+    total = {"columns_below_target": int(low.sum())}
+    for (rx, rz), (edits, bef, st) in plans.items():
+        reskin.save_plan(out, f"r.{rx}.{rz}", edits, bef, st)
+        for k, v in st.items():
+            total[k] = total.get(k, 0) + v
+    doc = {"box": box, "params": pr, "repair_of": str(a.plan), "cells": total}
+    (out / "plan.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps(total))
+
+
+def cmd_gate(a):
+    """the phase 2 gates of an area: walls and steep grass before (--before region files) and after (--after) on the
+    columns the plan was free to change, and on the whole box outside HARD pixels"""
+    area, _, free, mask_at, box, pr = replan(a.plan, a.before, a.mask)
+    x1, z1, x2, z2 = box[0] - MARGIN, box[1] - MARGIN, box[2] + MARGIN, box[3] + MARGIN
     after = Area(x1, z1, x2, z2, a.after)
     keep = [tuple(k) for k in pr["keep"]]
     out = {"box": box, "free_before": measure(area, mask_at, box, keep, free),
@@ -676,6 +705,12 @@ def main(argv=None):
     p.add_argument("--before", required=True)
     p.add_argument("--after", required=True)
     p.add_argument("--mask")
+    p = sub.add_parser("repair")
+    p.add_argument("plan")
+    p.add_argument("--before", required=True)
+    p.add_argument("--after", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--mask")
     p = sub.add_parser("verify")
     p.add_argument("plan")
     p.add_argument("--src", required=True)
@@ -691,6 +726,8 @@ def main(argv=None):
         cmd_plan(a)
     elif a.cmd == "gate":
         cmd_gate(a)
+    elif a.cmd == "repair":
+        cmd_repair(a)
     elif a.cmd == "verify":
         print(json.dumps(verify(a.plan, a.src)))
     elif a.cmd == "live":
