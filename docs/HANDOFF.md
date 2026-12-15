@@ -10,6 +10,12 @@
 - **Enemy camps**: `dwarven_road_south` moved to (95, -830); `falmuth_border_road` keeps its spot 46 blocks from the Broken
   Cable Platform through the new camp key `beside` (open for Yasuke: move the camp or keep it).
 - **Road steps**: 18 places fixed on live, receipt `live_qa_2026-11-29.md` (follow-up 08-09/12).
+- **Map layer**: 32 site circles (r 8, clearing) in `world/map.svg` and their rows in `world/sites.toml` / `site_sizes.md`
+  (only these rows added; the files were already stale on main, `test_world_sites` stays as on main). Three anchors carry two
+  region letters (canon_map vs the drawn map); under_ice_cache and missing_bread_cellar are drawn a few blocks off.
+- **Tested 15/12** on the local own-world server (copy + reload): adventure_sites, waystations, sidequests,
+  sidequests_towns, quests, quest_flow, npc_dialogs, guild_flow, shops, own_spots, requests, guild_npcs, laplace, intel,
+  enemies all ok; validate passes. Live: the provisioner NPCs appear after the deploy (new preset, no rev bump needed).
 
 ## 29/11 — leftover Ifrits and walking NPCs (branch `fix-ifrit-npc-walk`, Claude, for Yasuke)
 
