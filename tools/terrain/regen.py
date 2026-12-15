@@ -30,6 +30,11 @@ import reskin  # noqa: E402
 import sculpt  # noqa: E402
 from mask import HARD, load as load_mask  # noqa: E402
 
+import re  # noqa: E402
+
+# mod blocks that generate as natural ground or plants (Create's stones and ores, Occultism's ores, Tensura's plants):
+# no block entity, so they move with the column like vanilla stone
+NATURAL_MOD = re.compile(r"(ore|stone|crimsite|ochrum|veridium|asurine|scoria|scorchia|grass|flower|bush|moss)")
 K = 6          # the shift starts this many blocks under the ground
 UP = 40        # and reaches this far over it (trees)
 BLEND, BLEND_BAD = 32, 8
@@ -57,8 +62,12 @@ def blend_weight(pinned, r):
     d = np.full(pinned.shape, r, np.float64)
     cur = pinned.copy()
     d[cur] = 0
-    for k in range(1, r):
-        cur = sculpt.minmax_filter(cur.astype(np.uint8), 1, np.max) > 0
+    for k in range(1, r):          # alternate square and cross steps: an octagon, close to a disc
+        if k % 2:
+            p = np.pad(cur, 1)
+            cur = cur | p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]
+        else:
+            cur = sculpt.minmax_filter(cur.astype(np.uint8), 1, np.max) > 0
         d[cur & (d == r)] = k
     t = d / r
     return t * t * (3 - 2 * t)
@@ -78,7 +87,7 @@ def bad_columns(area):
                 continue
             nm = names.names
             badlut = names.lut(lambda n: tlib.short(n) in ("water", "lava", "bubble_column") or tlib.is_built(n)
-                               or not n.startswith("minecraft:"), bool)
+                               or (not n.startswith("minecraft:") and not NATURAL_MOD.search(tlib.short(n))), bool)
             for bz in range(16):
                 for bx in range(16):
                     gz, gx = cz0 + bz, cx0 + bx
@@ -148,14 +157,15 @@ def tile_stats(H, sel):
     h = H[sel]
     out["below_80_pct"] = round(float((h < 80).mean()) * 100, 1)
     out["y80_120_pct"] = round(float(((h >= 80) & (h < 120)).mean()) * 100, 1)
-    rel = []
-    for j in range(0, H.shape[0] - 143, 72):
-        for i in range(0, H.shape[1] - 143, 72):
-            m = sel[j:j + 144, i:i + 144]
-            if m.mean() >= 0.9:
-                v = H[j:j + 144, i:i + 144][m]
-                rel.append(float(v.max() - v.min()))
+    # the study's method (2.1): heights reduced to the 16-block median, then max - min in 9 x 9 cells (144 blocks)
+    l16, w16 = H.shape[0] // 16, H.shape[1] // 16
+    Hm = np.where(sel, H, np.nan)[:l16 * 16, :w16 * 16].reshape(l16, 16, w16, 16).transpose(0, 2, 1, 3)
+    med = np.nanmedian(Hm.reshape(l16, w16, 256), axis=2)
+    rel = [float(np.nanmax(med[j:j + 9, i:i + 9]) - np.nanmin(med[j:j + 9, i:i + 9]))
+           for j in range(0, l16 - 8, 2) for i in range(0, w16 - 8, 2) if np.isfinite(med[j:j + 9, i:i + 9]).all()]
     out["relief_144_median"] = round(float(np.median(rel)), 1) if rel else None
+    gz, gx = np.gradient(np.nan_to_num(med, nan=np.nanmean(med)) / 16.0)
+    out["slope16_median"] = round(float(np.median(np.hypot(gx, gz))), 3)
     P = np.pad(H, 1, mode="edge")
     nb = np.stack([P[:-2, 1:-1], P[2:, 1:-1], P[1:-1, :-2], P[1:-1, 2:]])
     step = np.abs(nb - H[None]).max(axis=0)[sel]
