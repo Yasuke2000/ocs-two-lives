@@ -23,6 +23,7 @@
 # and per site [[site.spot]]:
 #   id        unique within the site
 #   role      arrival   the site's arrival point (Tempest: where /ttl arrival falls back to and `ttl.tempest.arrival` stood)
+#                       (spirit_gate: the gate's anchor, standing in for `ttl.build.spirit_gate.at`, life/spirit_domain.js)
 #             npc       an npcs.toml [[spot]] (ref = its id): the NPC stands here instead of at its placer-relative offset
 #             place     a sidequests.toml [[place]] (ref = its id): the day spot (ambient adventurers, quest targets)
 #             inn       the night home of that place's adventurers (ref = the place id; the place needs an `inn`)
@@ -794,6 +795,28 @@ ground_y = 69
 z = 52
 facing = "west"
 note = "inside the rest shelter (its `surface` spot put the Outcast on the shelter's roof on the own world)"
+
+# --- Spirit Gate (life/spirit_domain.js): the repo blueprint blueprints/spirit_gate.py, hand-placed unrotated on 29/11
+# (receipt live_builds/batch2.md: corner -313 65 322, 57 x 40 x 57, it replaced the inert F4 arch), so its doorway works
+# like the placer's: TtlSpiritGate.portal is relative to the blueprint anchor (local 28 5 24 = world -285 70 346). The
+# arrival spot IS that anchor (the record `ttl.build.spirit_gate.at` the placer would write); a soul back from the Dwelling
+# lands here, facing the doorway in the cliff (z 336..337). Live survey 09/12 (local own-world copy): floor y 69 solid,
+# feet and head free, the passage x -288..-282 open from z 335 to the glade.
+[[site]]
+id = "spirit_gate"
+anchor = "spirit_gate"
+radius = 24
+road = [-286, 69, 348]
+source = "receipt live_builds/batch2.md (corner -313 65 322) + live survey 09/12"
+
+[[site.spot]]
+id = "anchor"
+role = "arrival"
+x = -285
+ground_y = 69
+z = 346
+facing = "north"
+note = "the blueprint anchor on the plaza, 9 blocks south of the doorway: the gate's position for life/spirit_domain.js"
 
 # --- Tribes of the Jura (GD-T2, tribes/tribes.js, design/data/tribes.toml): where each tribe's chief stands (role `tribe`,
 # ref = the tribe id). Live survey 27/11 through the bridge. The chief is a tame NoAI statue of the tribe's own Tensura

@@ -12113,6 +12113,28 @@ const TtlData = {
         ]
       },
       {
+        "anchor": "spirit_gate",
+        "id": "spirit_gate",
+        "radius": 24,
+        "road": [
+          -286,
+          69,
+          348
+        ],
+        "spot": [
+          {
+            "facing": "north",
+            "ground_y": 69,
+            "id": "anchor",
+            "role": "arrival",
+            "x": -285,
+            "y": 70,
+            "yaw": 180,
+            "z": 346
+          }
+        ]
+      },
+      {
         "anchor": "shizu_spawn",
         "id": "tribe_hamlet_goblins",
         "radius": 130,
