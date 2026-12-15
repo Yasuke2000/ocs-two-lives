@@ -77,8 +77,17 @@ def plan(live, before, out):
     T = np.minimum(T, np.maximum(R, 60) + 2)
     # the tarn's rim holds its water everywhere; the lip is a rock sill
     T = np.where((d1 >= 0) & (d1 < 9) & (d2 > 0), np.maximum(T, L1 + 1 + 0.25 * np.clip(d1, 0, None)), T)
-    sill = (X >= 3586) & (X <= LIP_X) & (np.abs(Z + 1165) <= 14)
-    T = np.where(sill & (d1 >= 0), np.maximum(T, L1 + 1 + 0.35 * np.clip(np.abs(Z + 1165) - 2, 0, None)), T)
+    # the lip: a V-notch in a rock step, with spurs of uneven reach beside the fall (no flat dam face)
+    side = np.abs(ZF + 1165)
+    off = np.clip(side - 2, 0, None)
+    crest = L1 + 1 + 0.75 * off + np.clip(off / 5, 0, 1) * (2.5 * M.vnoise(XF, ZF, 6.0, 41) + 2)
+    front = LIP_X + np.clip(off / 3, 0, 1) * (3.5 + 4.5 * M.vnoise(XF * 0.3, ZF, 5.5, 42) + 0.22 * off)
+    step = crest - np.clip(XF - front, 0, None) * (3.1 + 1.5 * M.vnoise(XF, ZF, 7.0, 43)) \
+        - np.clip(side - 15, 0, None) * 1.3
+    zone = (X >= 3588) & (X <= 3634) & (side <= 34) & (d1 >= 0)
+    T = np.where(zone & (d2 > 0), np.maximum(T, np.maximum(step, 0)), T)
+    T = np.where((X >= 3590) & (X <= LIP_X) & (side > 2) & (side <= 24) & (d1 >= 0), np.maximum(T, np.maximum(L1 + 1, np.minimum(crest, T + 8))), T)
+    T = np.where((X >= 3584) & (X <= LIP_X) & (side <= 1.5) & (d1 >= 0), L1 - 1, T)
     # beds
     T = np.where(d1 < 0, L1 - 1 - np.minimum(11, 0.55 * -d1), T)
     T = np.where((d2 < 0) & ~lake, L2 - 2 - np.minimum(7, 0.6 * -d2), T)
@@ -151,7 +160,7 @@ def plan(live, before, out):
     print(json.dumps(info), flush=True)
 
 
-VIEWS = {"above": ((3450, 420, -960), (3440, 160, -1240), 68), "lake": ((3590, 190, -1030), (3450, 140, -1200), 72),
+VIEWS = {"fall": ((3660, 100, -1140), (3600, 88, -1166), 70), "above": ((3450, 420, -960), (3440, 160, -1240), 68), "lake": ((3590, 190, -1030), (3450, 140, -1200), 72),
          "shore": ((3590, 118, -1140), (3440, 160, -1215), 78), "east": ((3790, 170, -1120), (3560, 120, -1190), 62)}
 
 
