@@ -12786,24 +12786,75 @@ const TtlData = {
             "y": 73,
             "yaw": 0,
             "z": -139
-          },
+          }
+        ]
+      },
+      {
+        "anchor": "spirit_gate",
+        "id": "tribe_riverbend_goblins",
+        "radius": 150,
+        "road": [
+          -352,
+          69,
+          405
+        ],
+        "spot": [
           {
-            "id": "riverbend",
-            "pending": "no goblin village built for this tribe yet (a camp build needs the owner's approval)",
+            "facing": "south",
+            "ground_y": 70,
+            "id": "chief",
             "ref": "riverbend_goblins",
-            "role": "tribe"
-          },
+            "role": "tribe",
+            "x": -340,
+            "y": 71,
+            "yaw": 0,
+            "z": 479
+          }
+        ]
+      },
+      {
+        "anchor": "rookie_camp",
+        "id": "tribe_stoneford_goblins",
+        "radius": 300,
+        "road": [
+          -438,
+          66,
+          -421
+        ],
+        "spot": [
           {
-            "id": "stoneford",
-            "pending": "no goblin village built for this tribe yet (a camp build needs the owner's approval)",
+            "facing": "west",
+            "ground_y": 64,
+            "id": "chief",
             "ref": "stoneford_goblins",
-            "role": "tribe"
-          },
+            "role": "tribe",
+            "x": -404,
+            "y": 65,
+            "yaw": 90,
+            "z": -519
+          }
+        ]
+      },
+      {
+        "anchor": "waystation_jura_north",
+        "id": "tribe_thornwood_goblins",
+        "radius": 250,
+        "road": [
+          7,
+          73,
+          -441
+        ],
+        "spot": [
           {
-            "id": "thornwood",
-            "pending": "no goblin village built for this tribe yet (a camp build needs the owner's approval)",
+            "facing": "west",
+            "ground_y": 74,
+            "id": "chief",
             "ref": "thornwood_goblins",
-            "role": "tribe"
+            "role": "tribe",
+            "x": 153,
+            "y": 75,
+            "yaw": 90,
+            "z": -431
           }
         ]
       },
