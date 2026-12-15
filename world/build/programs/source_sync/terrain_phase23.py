@@ -19,8 +19,9 @@ Standalone (apply.py's chain needs local-only inputs); deterministic and idempot
                 corridors, site plates and exclusions, carve cavities, every HARD pixel of the protection mask
                 (receipts, roads, water, claims, builds, carve, keep: world/build/terrain/protect_mask.png) and every
                 captured pixel. Never below min(H, 65) (no new sea), never more than 8 below H.
-                Guarded by hashes: applied only to the height.png it was computed for (BASE_SHA after step 1); a
-                height.png equal to the recorded result is left alone; anything else stops with an error.
+                Every run starts from the rasters of BASE_REF (git) and writes captures + relief again, so more
+                captures can be added later; it stops if height.png / rugged.png are neither BASE_REF's nor its own
+                last result (index.json source_sync.terrain_phase23 hashes).
   3. factor     index.json files.rugged.factor: alpine 1.5 -> 3 (rugged 0.8 and 1.0), hills 3 -> 3.5 (0.6): the 3-D
                 noise no longer throws tens of blocks of blobs and walls on top of the designed peaks (study G9).
                 Only new chunks see it (a reset or a pinned-tile regeneration).
@@ -48,6 +49,7 @@ BLEND = 16             # pixels (64 blocks) round pinned ground
 APRON, APRON_R = 40.0, 100   # blocks, pixels (400 blocks)
 FACTOR = [[0.0, 8.0], [0.1, 8.0], [0.3, 5.0], [0.6, 3.5], [0.8, 3.0], [1.0, 3.0]]
 SEED = 2323
+BASE_REF = "617b4bf1"     # main when the package was written: the rasters every run starts from
 NOTE_KEY = "terrain_phase23"
 
 
@@ -166,25 +168,34 @@ def stats(Hb, land, sel):
     return out
 
 
+def git_raster(name):
+    """a raster as it was at BASE_REF (the commit this package starts from)"""
+    import subprocess
+    import tempfile
+    blob = subprocess.run(["git", "-C", str(ROOT), "show", f"{BASE_REF}:pack/config/ttl/world/{name}"],
+                          capture_output=True, check=True).stdout
+    with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as f:
+        f.write(blob)
+    w, h, d, _ = pngcodec.read_png(Path(f.name))
+    Path(f.name).unlink()
+    return np.array(d, dtype=np.int64).reshape(h, w)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true", help="compute and report, write nothing")
     a = ap.parse_args(argv)
     log = []
-    H = read("height.png")
-    R = read("rugged.png")
     index = json.loads((W / "index.json").read_text(encoding="utf-8"))
     rec = index.get("source_sync", {}).get(NOTE_KEY, {})
+    cur_h, cur_r = sha(W / "height.png"), sha(W / "rugged.png")
+    H, R = git_raster("height.png"), git_raster("rugged.png")
+    base_ok = np.array_equal(H, read("height.png")) and np.array_equal(R, read("rugged.png"))
+    if not base_ok and (cur_h, cur_r) != (rec.get("result_sha"), rec.get("result_rugged_sha")):
+        raise SystemExit("height.png / rugged.png are neither the BASE_REF rasters nor this package's last result: "
+                         "another change landed in between; move BASE_REF to it and re-run")
     H0 = H.copy()
     captured = captures(H, R, log)
-    h_after_cap = H.copy()
-    tmp = W / "height.png"
-    cur_sha = sha(tmp)
-    # hash guard: is the relief already in?
-    if rec.get("result_sha") and cur_sha == rec["result_sha"]:
-        log.append("relief: height.png already holds the result (" + cur_sha[:12] + "); nothing to do")
-        print("\n".join(log))
-        return 0
     delta = relief_delta(H, captured)
     H = np.round(H + delta * 16).astype(np.int64)
     water = read("water.png") > 0
@@ -198,11 +209,6 @@ def main(argv=None):
     if a.check:
         print("\n".join(log))
         return 0
-    write16("height.png", h_after_cap)
-    base_sha = sha(W / "height.png")
-    if rec.get("base_sha") and rec["base_sha"] != base_sha:
-        raise SystemExit(f"height.png after the captures is {base_sha[:12]}, the relief was computed for "
-                         f"{rec['base_sha'][:12]}: stop (a raster changed in between; re-plan the relief)")
     write16("height.png", H)
     write8("rugged.png", R)
     index["files"]["rugged"]["factor"] = FACTOR
@@ -215,8 +221,8 @@ def main(argv=None):
         "what": "terrain phases 2 and 3 (08-15/12/2026): live captures of the phase 2 sculpt and the Sacred Mountain "
                 "fixes, lowland relief and foothill apron, alpine factor 3: world/build/programs/source_sync/"
                 "terrain_phase23.py; receipt world/build/receipts/terrain_phase23.md",
-        "base_sha": base_sha, "result_sha": sha(W / "height.png")}
-    (W / "index.json").write_text(json.dumps(index, indent=1) + "\n", encoding="utf-8")
+        "base_ref": BASE_REF, "result_sha": sha(W / "height.png"), "result_rugged_sha": sha(W / "rugged.png")}
+    (W / "index.json").write_text(json.dumps(index, indent=1) + "\n", encoding="utf-8", newline="\n")
     log.append("index.json: rugged factor curve " + json.dumps(FACTOR) + "; source_sync note with the hashes")
     print("\n".join(log))
     return 0

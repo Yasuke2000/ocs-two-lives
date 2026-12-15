@@ -56,13 +56,13 @@
      "hills",
      0.45,
      0.75,
-     3.0
+     3.5
     ],
     [
      "alpine",
      0.75,
      1.0,
-     1.5
+     3.0
     ]
    ],
    "factor": [
@@ -80,15 +80,15 @@
     ],
     [
      0.6,
-     3.0
+     3.5
     ],
     [
      0.8,
-     1.5
+     3.0
     ],
     [
      1.0,
-     1.5
+     3.0
     ]
    ],
    "jaggedness": [
@@ -2479,6 +2479,12 @@
   "sacred_mountain_v2": "the Sacred Mountain as the anime's jagged rock peak with the white summit temple (live 25/11/2026): height.png + rugged.png over the mountain box from the live terrain, site sacred_mountain on the summit plateau (-4374,-882) r 20 y 264, sacred_mountain_trail ends at the stair foot, exclude site bit over temple / stair / lodge: source_sync/sacred_mountain_v2.py; receipt world/build/receipts/sacred_mountain_v2.json",
   "laura_quarter": "Laura's city quarter on the gate road below the palace (live 26/11/2026): market plaza, warriors' hall, training arena, 11 houses; exclude site bit over the build boxes, height.png + rugged.png over its terraces (x 1302..1341, z 1299..1466); sites and roads unchanged: source_sync/laura_quarter.py; receipt world/build/receipts/laura_quarter.json",
   "note": "world/map.svg does not have these yet: a svg2rasters/build.py --apply run would undo them",
-  "region_borders": "coherent region letters round Lubelius, Heaven Tower and Coleus (29/11/2026, owner decisions): canon_map letters only (new region C Kingdom of Coleus, Lubelius south border z -330 so Heaven Tower is V, the V strip east of Lubelius south of z -400 is G); no raster changed: source_sync/region_borders.py; world/build/TERRAIN_STUDY.md 7.1"
+  "region_borders": "coherent region letters round Lubelius, Heaven Tower and Coleus (29/11/2026, owner decisions): canon_map letters only (new region C Kingdom of Coleus, Lubelius south border z -330 so Heaven Tower is V, the V strip east of Lubelius south of z -400 is G); no raster changed: source_sync/region_borders.py; world/build/TERRAIN_STUDY.md 7.1",
+  "terrain_phase23": {
+   "what": "terrain phases 2 and 3 (08-15/12/2026): live captures of the phase 2 sculpt and the Sacred Mountain fixes, lowland relief and foothill apron, alpine factor 3: world/build/programs/source_sync/terrain_phase23.py; receipt world/build/receipts/terrain_phase23.md",
+   "base_ref": "617b4bf1",
+   "result_sha": "130563a6ff5917f959363f392f397a68f8734daf1490858cee2fea569aababbc",
+   "result_rugged_sha": "9bb9ee98f21c28505fffd99b4a78f63ebba4a508793703202e58f8905fdbd624"
+  }
  }
 }
