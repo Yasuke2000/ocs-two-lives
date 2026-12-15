@@ -1121,6 +1121,22 @@ file = "config/enhancedcelestials2core/translations.json"
 hash = "4e2513fbfedf8d27de69cefe14b100313aa9b635d845c1fae6c60af02f0d8080"
 
 [[files]]
+file = "config/fancymenu/assets/ttl_title_background.png"
+hash = "664f7b816d0a8b6f3633046a3bdced18e38a16ea30bb58a07b10f1abe75d45dc"
+
+[[files]]
+file = "config/fancymenu/assets/ttl_title_wordmark.png"
+hash = "8ed4668131af320100e677240c43c3b0b519059408acf965d5f69285abeddba3"
+
+[[files]]
+file = "config/fancymenu/customizablemenus.txt"
+hash = "4c68ab99c906dd487952f61bf33c0635039a8bbff3f02099e3cd8272fe51b4aa"
+
+[[files]]
+file = "config/fancymenu/customization/ttl_title_screen.txt"
+hash = "6bccc0aaeebd61149b5a698d029b0ee63059ab062786be6f94bb6926dc48ff8c"
+
+[[files]]
 file = "config/ferritecore-mixin.toml"
 hash = "b6c85cb392f799ed932ffe8d6051f48a283a0df3f8674acf4f8d89341836e686"
 
@@ -3382,7 +3398,7 @@ hash = "a5784336ddf8d0889ec4a90fef55943a3bc85c3e1f57a384d422748175540255"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/data.js"
-hash = "bfd252a37507a6788bce0859c34eac92a378e675916bf5d5bce21a2f46b4a256"
+hash = "8cfc141b1101bb1e8017e7183a39ca5c545c9c2709a63060b1901d7e44acc248"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/dwargon_footprint.js"
@@ -3570,7 +3586,7 @@ hash = "7b626c332686612593261b72f5633cc8372b09fe80274555ccad5329cbc37e76"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/life/spirit_domain.js"
-hash = "c8c74608bf38c6664b0c937edd67c94c37756cef0668c949838c4af138c11167"
+hash = "11fc4a97a39b4173455152a673e00f3921a22dc7ed20541097195fac893adf2e"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/life/state.js"
