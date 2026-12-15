@@ -30,11 +30,6 @@ import reskin  # noqa: E402
 import sculpt  # noqa: E402
 from mask import HARD, load as load_mask  # noqa: E402
 
-import re  # noqa: E402
-
-# mod blocks that generate as natural ground or plants (Create's stones and ores, Occultism's ores, Tensura's plants):
-# no block entity, so they move with the column like vanilla stone
-NATURAL_MOD = re.compile(r"(ore|stone|crimsite|ochrum|veridium|asurine|scoria|scorchia|grass|flower|bush|moss)")
 K = 6          # the shift starts this many blocks under the ground
 UP = 40        # and reaches this far over it (trees)
 BLEND, BLEND_BAD = 32, 8
@@ -87,7 +82,7 @@ def bad_columns(area):
                 continue
             nm = names.names
             badlut = names.lut(lambda n: tlib.short(n) in ("water", "lava", "bubble_column") or tlib.is_built(n)
-                               or (not n.startswith("minecraft:") and not NATURAL_MOD.search(tlib.short(n))), bool)
+                               or tlib.foreign(n), bool)
             for bz in range(16):
                 for bx in range(16):
                     gz, gx = cz0 + bz, cx0 + bx

@@ -377,7 +377,7 @@ def plan_cells(area, T, free, x1, z1, x2, z2, plug=None, fill_fn=None):
                     for y in range(h + 1, t + 1):
                         old = nm[col[y - tlib.YMIN]]
                         k = cls_lut[col[y - tlib.YMIN]]
-                        if (flow[col[y - tlib.YMIN]] and not pit) or tlib.is_built(old) or not old.startswith("minecraft:"):
+                        if (flow[col[y - tlib.YMIN]] and not pit) or tlib.is_built(old) or tlib.foreign(old):
                             ok = False
                             break
                         d = t - y
@@ -408,7 +408,9 @@ def plan_cells(area, T, free, x1, z1, x2, z2, plug=None, fill_fn=None):
                         k = cls_lut[col[y - tlib.YMIN]]
                         if y > h and k in (tlib.AIR,):
                             continue
-                        if flow[col[y - tlib.YMIN]] or tlib.is_built(old) or not old.startswith("minecraft:") \
+                        if y > h and any(s in old for s in TRUNK):
+                            break               # a neighbour tree's canopy 2-3 over the ground stays where it is
+                        if flow[col[y - tlib.YMIN]] or tlib.is_built(old) or tlib.foreign(old) \
                                 or any(s in old for s in TRUNK):
                             ok = False
                             break
@@ -420,7 +422,7 @@ def plan_cells(area, T, free, x1, z1, x2, z2, plug=None, fill_fn=None):
                         y = t - d
                         o2 = nm[col[y - tlib.YMIN]]
                         k2 = cls_lut[col[y - tlib.YMIN]]
-                        if flow[col[y - tlib.YMIN]] or tlib.is_built(o2) or not o2.startswith("minecraft:"):
+                        if flow[col[y - tlib.YMIN]] or tlib.is_built(o2) or tlib.foreign(o2):
                             ok = False
                             break
                         if d == 0 or tlib.short(o2) in reskin.REPLACEABLE or k2 in (tlib.AIR, tlib.PLANT):
@@ -630,15 +632,17 @@ def replan(plan, src, mask=None):
 
 
 def cmd_repair(a):
-    """fill every column a placed plan left lower than its target (a cut that opened a cave roof) -> a new plan"""
+    """bring the columns a placed plan missed to its target: fill those left lower (a cut that opened a cave roof), cut
+    those left higher (skipped lips) -> a new plan"""
     area, T, free, mask_at, box, pr = replan(a.plan, a.before, a.mask)
     after = Area(area.x0, area.z0, area.x0 + T.shape[1] - 1, area.z0 + T.shape[0] - 1, a.after)
     low = free & (after.h > -999) & (after.h < T - 1)
-    R = np.where(low, T, after.h)
+    high = free & (after.h > T + 1) & (T < area.h) & ~after.tree      # a lip the first pass skipped (mod stone in it)
+    R = np.where(low | high, T, after.h)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    plans = plan_cells(after, R, low, *box)
-    total = {"columns_below_target": int(low.sum())}
+    plans = plan_cells(after, R, low | high, *box)
+    total = {"columns_below_target": int(low.sum()), "columns_above_target": int(high.sum())}
     for (rx, rz), (edits, bef, st) in plans.items():
         reskin.save_plan(out, f"r.{rx}.{rz}", edits, bef, st)
         for k, v in st.items():
