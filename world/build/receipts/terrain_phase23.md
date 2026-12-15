@@ -46,15 +46,17 @@ laura_top_before_after.png`, `laura_south_before_after.png`.
 
 - The first cuts opened cave roofs (a lowered column fell to the cave floor). Filled by the pieces `p2*f_*`.
 - The first cuts skipped columns under a tree canopy and left pillars. Cut by the pieces `p2*g_*`.
-- Both bugs are fixed in sculpt.py. Not repaired: 229 columns next to water or under a trunk (90 Canaat, 82 El Dorado,
+- Both bugs are fixed in sculpt.py. Not repaired: 229 columns the tool skipped again (90 Canaat, 82 El Dorado,
   29 Great Holy Mountain, 24 Khusha, 4 Ulgr).
 - Nobody has looked at any of this in game. Everything here comes from region files and renders.
 
 ## Pieces and undo
 
-885 pieces, 8,016,111 cells, all in `terrain_phase23_pieces.tsv` (name, corner, size, time, in placing order). Every
-piece was read back from the region files right after its pass; only 216 of 1,735,100 cells in the Canaat and 101 in
-other areas differed (later random ticks). Undo pieces `<name>_before` are on the server in
+885 pieces, 8,016,111 cells, all in `terrain_phase23_pieces.tsv` (name, corner, size, time, in placing order). The
+sculpt, repair, finish and foot passes were read back from the region files; cells that differed: 216 of 1,735,100 in
+the Canaat, 827 of 770,861 on the Great Holy Mountain, 101 in Khusha and El Dorado, cause not looked into. The six
+re-skin passes placed straight after the sculpts (`p2a3r`, `p2a4br`, `p2a5r`, `p2a6kr`, `p2a6ur`, `p2a6er`) have only
+the server's "Loaded template" answer. Undo pieces `<name>_before` are on the server in
 `generated/ttlterrain/structures/` (885 of them), not in git. Passes overlap: **undo newest first**.
 
     execute in minecraft:overworld run forceload add <x> <z> <x+sx-1> <z+sz-1>
