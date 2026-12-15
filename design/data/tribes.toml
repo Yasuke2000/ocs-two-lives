@@ -4,8 +4,8 @@
 #
 # A TRIBE is a record (server persistentData `ttl.tribes`), not a build: its chief is a tame, NoAI statue of the tribe's own
 # Tensura entity standing at the tribe's own-world spot (design/data/own/spots.toml, role `tribe`, ref = the tribe id;
-# life/own_spots.js TtlOwnSpots.tribe). A tribe without a spot (pending) is dormant: no chief, nothing to visit. Nothing is
-# built in the world for a tribe.
+# life/own_spots.js TtlOwnSpots.tribe). A tribe without a spot (pending) is dormant: no chief, nothing to visit. The
+# scripts build nothing for a tribe; the goblin villages are hand-built (world/build/receipts/live_builds/goblin_villages.md).
 # Right-click the chief -> the tribe menu:
 #   GIFT food (the stack in your main hand): attitude + the food's points (only foods the kind likes), at most
 #        [gift] max_per_gift a gift, halved for every earlier gift of your nation to that tribe the same day; x famine_mult

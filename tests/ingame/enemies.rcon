@@ -6,7 +6,7 @@
 # a camp nobody is near goes to sleep and its bandits are removed. The Tempest half (a guard kills a bandit at its post,
 # Severance does not kill Rigur or an adventurer, killing a peaceful resident takes the dark road) is enemies_tempest.rcon:
 # it needs Tempest's placed residents (25/11: split off, the own world's Tempest is hand-built and has none).
-# The camp is dwarven_road_south of design/data/enemies.toml (79, -705 on the own world; it was 1818, 420 on Lerfing's map):
+# The camp is dwarven_road_south of design/data/enemies.toml (95, -830 on the own world since 08/12/2026, before that 79, -705; it was 1818, 420 on Lerfing's map):
 # the forceload box, the bot's spot 50 blocks east of it and the item checks follow that camp.
 # Expect in the log: "[ttl] enemies: TtlBotEnemyA killed bandit of dwarven_road_south", "[ttl] roads: TtlBotEnemyA took
 # enemies.slay good".
@@ -25,11 +25,11 @@ ttl enemies reset dwarven_road_south
 # Spot rules: never inside Tempest (domain, safe square, spawn zone), open ground at the camp is allowed.
 ttl enemies expect spot ${anchor:tempest.x} ${anchor:tempest.z} refused
 ttl enemies expect spot ${anchor:tempest.x} ${anchor:tempest.z-300} refused
-execute in minecraft:overworld run forceload add 40 -740 130 -670
+execute in minecraft:overworld run forceload add 56 -865 146 -795
 @sleep 3
-ttl enemies expect spot 79 -705 ok
+ttl enemies expect spot 95 -830 ok
 # The camp wakes for a Life 2 soul within wake_radius (72) and spawns at most spawn_per_check (2) a check.
-execute in minecraft:overworld positioned 129 0 -705 positioned over motion_blocking_no_leaves run tp TtlBotEnemyA ~ ~ ~
+execute in minecraft:overworld positioned 145 0 -830 positioned over motion_blocking_no_leaves run tp TtlBotEnemyA ~ ~ ~
 effect give TtlBotEnemyA minecraft:resistance 900 4 true
 ttl enemies check
 @until 20 ttl enemies expect alive dwarven_road_south >=2
@@ -38,7 +38,7 @@ ttl enemies expect members dwarven_road_south >=2
 ttl guild post bandits_dwarven_road
 execute as TtlBotEnemyA run ttl guild take bandits_dwarven_road
 ttl guild expect TtlBotEnemyA accepted_bandits_dwarven_road true
-execute in minecraft:overworld run kill @e[type=minecraft:item,x=40,y=-64,z=-740,dx=90,dy=400,dz=70]
+execute in minecraft:overworld run kill @e[type=minecraft:item,x=56,y=-64,z=-865,dx=90,dy=400,dz=70]
 damage @e[tag=ttl.camp.dwarven_road_south,limit=1] 1000 minecraft:player_attack by TtlBotEnemyA
 @sleep 1
 ttl guild sample TtlBotEnemyA
@@ -49,8 +49,8 @@ ttl enemies expect killedby player
 ttl roads expect TtlBotEnemyA count_enemies.slay.good 1
 ttl roads expect TtlBotEnemyA order2 1
 ttl rep expect TtlBotEnemyA dwargon value 1
-execute in minecraft:overworld unless entity @e[type=minecraft:item,x=40,y=-64,z=-740,dx=90,dy=400,dz=70,nbt={Item:{id:"minecraft:iron_axe"}}]
-execute in minecraft:overworld unless entity @e[type=minecraft:item,x=40,y=-64,z=-740,dx=90,dy=400,dz=70,nbt={Item:{id:"minecraft:bow"}}]
+execute in minecraft:overworld unless entity @e[type=minecraft:item,x=56,y=-64,z=-865,dx=90,dy=400,dz=70,nbt={Item:{id:"minecraft:iron_axe"}}]
+execute in minecraft:overworld unless entity @e[type=minecraft:item,x=56,y=-64,z=-865,dx=90,dy=400,dz=70,nbt={Item:{id:"minecraft:bow"}}]
 scoreboard players add TtlBotEnemyA ttl.g.ttl_dwarven_road 4
 ttl guild sample TtlBotEnemyA
 ttl guild expect TtlBotEnemyA ready_bandits_dwarven_road true
@@ -69,7 +69,7 @@ ttl enemies check
 ttl enemies expect alive dwarven_road_south 0
 ttl enemies expect members dwarven_road_south 0
 ttl enemies expect kills dwarven_road_south 1
-execute in minecraft:overworld run forceload remove 40 -740 130 -670
+execute in minecraft:overworld run forceload remove 56 -865 146 -795
 # Clean up.
 ttl enemies clear test
 ttl enemies reset dwarven_road_south
