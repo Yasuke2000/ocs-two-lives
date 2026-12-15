@@ -1,0 +1,44 @@
+# The road provisioners at the three Dwarven waystations (08/12/2026; npcs.toml kind shop_dwarf_road, shops.toml
+# dwarf_road_provisions, own-world spots design/data/own/spots.toml waystation_*). Each spot keeps one NPC; a Life 2 bot
+# standing by the Midway provisioner (the real keeper, not the test stand-in) finds the shop open and buys bread.
+# `ttl guild npc expect`, `ttl shop|econ expect` print "ttl: ..." when wrong; `execute if items` prints "Test failed".
+# Expect in the log: "[ttl] shop: TtlBotWay bought bread4 at dwarf_road_provisions for ...".
+ttlbot spawn TtlBotWay
+@sleep 2
+ttl guild test TtlBotWay life2
+ttl guild reset TtlBotWay
+ttl shop reset TtlBotWay
+ttl shop restock
+ttl rep set TtlBotWay dwargon 0
+clear TtlBotWay
+effect give TtlBotWay minecraft:resistance 600 4 true
+execute in minecraft:overworld run forceload add ${anchor:waystation_foothills.x} ${anchor:waystation_foothills.z}
+execute in minecraft:overworld run forceload add ${anchor:waystation_midway.x} ${anchor:waystation_midway.z}
+execute in minecraft:overworld run forceload add ${anchor:waystation_jura_north.x} ${anchor:waystation_jura_north.z}
+@sleep 4
+ttl spots verify waystation_foothills
+ttl spots verify waystation_midway
+ttl spots verify waystation_jura_north
+ttl guild npc ensure shop_dwarf_road_foothills
+ttl guild npc ensure shop_dwarf_road_midway
+ttl guild npc ensure shop_dwarf_road_jura_north
+ttl guild npc expect count_shop_dwarf_road_foothills 1
+ttl guild npc expect count_shop_dwarf_road_midway 1
+ttl guild npc expect count_shop_dwarf_road_jura_north 1
+# Far from every keeper: closed. By the Midway provisioner: open, and a loaf of bread for coins.
+execute in minecraft:overworld positioned ${anchor:tempest.x} 0 ${anchor:tempest.z} positioned over motion_blocking_no_leaves run tp TtlBotWay ~ ~ ~
+ttl shop expect TtlBotWay open dwarf_road_provisions no
+ttl guild npc goto TtlBotWay shop_dwarf_road_midway
+@sleep 2
+ttl shop expect TtlBotWay open dwarf_road_provisions yes
+ttl econ give TtlBotWay 100
+execute as TtlBotWay run ttl shop buy dwarf_road_provisions bread4
+ttl shop expect TtlBotWay bought bread4 1
+execute if items entity TtlBotWay container.* minecraft:bread
+ttl shop reset TtlBotWay
+ttl guild reset TtlBotWay
+clear TtlBotWay
+execute in minecraft:overworld run forceload remove ${anchor:waystation_foothills.x} ${anchor:waystation_foothills.z}
+execute in minecraft:overworld run forceload remove ${anchor:waystation_midway.x} ${anchor:waystation_midway.z}
+execute in minecraft:overworld run forceload remove ${anchor:waystation_jura_north.x} ${anchor:waystation_jura_north.z}
+ttlbot remove TtlBotWay

@@ -856,6 +856,403 @@ old_z = -420
 map = false
 notes = "On the rim between the arrival and Tempest, 230 blocks from the arrival, 960 from Tempest (safe rim)."
 
+# --- Adventure sites of the own world (sidequests.toml adv_* discovery places, 08/12/2026) ---------------------------
+# The 29 adventure sites on the R2 own world (receipt world/build/receipts/live_builds/batch3.md "Side-quest hook data";
+# the eight rebuilt in batch 4 at their new build centres). Each has a junction sign and a lectern with a clue book; the
+# hook pays for finding it (sidequests/side.js discovery reward) and for reporting it at a guild desk. Internal: map = false.
+# Two region letters where canon_map.txt and the world/map.svg design layer disagree (the R2 world was imported, not drawn):
+# lantern_coast_station S/J, mirror_catchment G/V, sandglass_foundry C/V. Their world/map.svg site circles stand at these x/z,
+# except under_ice_cache (drawn 16 north as a coast site on the drawn shore) and missing_bread_cellar (drawn 10 west of El
+# Dorado's drawn disc, data-margin 64).
+
+[adv_bell_slate_crevice]
+name = "Bell-Slate Crevice (adventure site, sidequests adv_bell_slate_crevice)"
+title = "Bell-Slate Crevice"
+x = 3259
+z = -29
+y = 62
+region = "M"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch3.md; radius 16 holds the lectern."
+
+[adv_brine_furnace]
+name = "Brine Furnace (adventure site, sidequests adv_brine_furnace)"
+title = "Brine Furnace"
+x = -1949
+z = -1021
+y = 66
+region = "F"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch3.md; radius 16 holds the lectern."
+
+[adv_broken_cable_platform]
+name = "Broken Cable Platform (adventure site, sidequests adv_broken_cable_platform)"
+title = "Broken Cable Platform"
+x = -2061
+z = -1134
+y = 65
+region = "F"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch3.md; radius 16 holds the lectern."
+
+[adv_cairn_of_crosswinds]
+name = "Cairn of Crosswinds (adventure site, sidequests adv_cairn_of_crosswinds)"
+title = "Cairn of Crosswinds"
+x = 356
+z = 2161
+y = 69
+region = "H"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch4.md (rebuilt); radius 16 holds the lectern."
+
+[adv_caravan_parley_yard]
+name = "Caravan Parley Yard (adventure site, sidequests adv_caravan_parley_yard)"
+title = "Caravan Parley Yard"
+x = -3347
+z = -609
+y = 68
+region = "G"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch3.md; radius 16 holds the lectern."
+
+[adv_echo_ash_kiln]
+name = "Echo Ash Kiln (adventure site, sidequests adv_echo_ash_kiln)"
+title = "Echo Ash Kiln"
+x = 1075
+z = 1179
+y = 71
+region = "B"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch3.md; radius 16 holds the lectern."
+
+[adv_empty_posting_house]
+name = "Empty Posting House (adventure site, sidequests adv_empty_posting_house)"
+title = "Empty Posting House"
+x = -2011
+z = -695
+y = 70
+region = "R"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch3.md; radius 16 holds the lectern."
+
+[adv_hail_granary]
+name = "Hail Granary (adventure site, sidequests adv_hail_granary)"
+title = "Hail Granary"
+x = -2461
+z = -3755
+y = 79
+region = "I"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch3.md; radius 16 holds the lectern."
+
+[adv_lantern_coast_station]
+name = "Lantern Coast Station (adventure site, sidequests adv_lantern_coast_station)"
+title = "Lantern Coast Station"
+x = -410
+z = 1332
+y = 63
+region = "SJ"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch4.md (rebuilt); radius 16 holds the lectern."
+
+[adv_mirror_catchment]
+name = "Mirror Catchment (adventure site, sidequests adv_mirror_catchment)"
+title = "Mirror Catchment"
+x = -3563
+z = -357
+y = 70
+region = "GV"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch3.md; radius 16 holds the lectern."
+
+[adv_missing_bread_cellar]
+name = "Missing Bread Cellar (adventure site, sidequests adv_missing_bread_cellar)"
+title = "Missing Bread Cellar"
+x = -4459
+z = 3037
+y = 68
+region = "X"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch3.md; radius 16 holds the lectern."
+
+[adv_night_ferry_signal]
+name = "Night Ferry Signal (adventure site, sidequests adv_night_ferry_signal)"
+title = "Night Ferry Signal"
+x = -663
+z = -702
+y = 63
+region = "J"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch4.md (rebuilt); radius 16 holds the lectern."
+
+[adv_oxbow_ferry_barn]
+name = "Oxbow Ferry Barn (adventure site, sidequests adv_oxbow_ferry_barn)"
+title = "Oxbow Ferry Barn"
+x = -4023
+z = 3249
+y = 72
+region = "X"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch3.md; radius 16 holds the lectern."
+
+[adv_pressed_leaf_shelter]
+name = "Pressed Leaf Shelter (adventure site, sidequests adv_pressed_leaf_shelter)"
+title = "Pressed Leaf Shelter"
+x = -669
+z = 1493
+y = 63
+region = "S"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch3.md; radius 16 holds the lectern."
+
+[adv_quartz_adit]
+name = "The Blind Quartz Adit (adventure site, sidequests adv_quartz_adit)"
+title = "The Blind Quartz Adit"
+x = 3659
+z = 241
+y = 64
+region = "M"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch3.md; radius 16 holds the lectern."
+
+[adv_reedpipe_house]
+name = "Reedpipe House (adventure site, sidequests adv_reedpipe_house)"
+title = "Reedpipe House"
+x = -3235
+z = -3
+y = 76
+region = "G"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch3.md; radius 16 holds the lectern."
+
+[adv_rooffall_quarry]
+name = "Overhang Quarry (adventure site, sidequests adv_rooffall_quarry)"
+title = "Overhang Quarry"
+x = 351
+z = 2741
+y = 64
+region = "H"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch3.md; radius 16 holds the lectern."
+
+[adv_root_culvert]
+name = "Root Culvert (adventure site, sidequests adv_root_culvert)"
+title = "Root Culvert"
+x = -1292
+z = 1822
+y = 74
+region = "S"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch4.md (rebuilt); radius 16 holds the lectern."
+
+[adv_sailmakers_loft]
+name = "Sailmaker's Loft (adventure site, sidequests adv_sailmakers_loft)"
+title = "Sailmaker's Loft"
+x = -873
+z = -677
+y = 66
+region = "J"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch3.md; radius 16 holds the lectern."
+
+[adv_sandglass_foundry]
+name = "Sandglass Foundry (adventure site, sidequests adv_sandglass_foundry)"
+title = "Sandglass Foundry"
+x = -3538
+z = -547
+y = 70
+region = "CV"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch4.md (rebuilt); radius 16 holds the lectern."
+
+[adv_seam_market_court]
+name = "Seam Market Court (adventure site, sidequests adv_seam_market_court)"
+title = "Seam Market Court"
+x = 3129
+z = -925
+y = 69
+region = "P"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch3.md; radius 16 holds the lectern."
+
+[adv_shutters_watch]
+name = "Shutters Watch (adventure site, sidequests adv_shutters_watch)"
+title = "Shutters Watch"
+x = 483
+z = 2395
+y = 64
+region = "H"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch3.md; radius 16 holds the lectern."
+
+[adv_silt_gate_chamber]
+name = "Silt Gate Chamber (adventure site, sidequests adv_silt_gate_chamber)"
+title = "Silt Gate Chamber"
+x = -3112
+z = -725
+y = 77
+region = "G"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch4.md (rebuilt); radius 16 holds the lectern."
+
+[adv_three_weights_yard]
+name = "Three Weights Yard (adventure site, sidequests adv_three_weights_yard)"
+title = "Three Weights Yard"
+x = 2987
+z = -33
+y = 70
+region = "M"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch3.md; radius 16 holds the lectern."
+
+[adv_tide_mark_cellar]
+name = "Tide-Mark Cellar (adventure site, sidequests adv_tide_mark_cellar)"
+title = "Tide-Mark Cellar"
+x = -103
+z = 1477
+y = 63
+region = "J"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch3.md; radius 16 holds the lectern."
+
+[adv_trembling_bridge_house]
+name = "Trembling Bridge House (adventure site, sidequests adv_trembling_bridge_house)"
+title = "Trembling Bridge House"
+x = -1220
+z = 1506
+y = 72
+region = "S"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch4.md (rebuilt); radius 16 holds the lectern."
+
+[adv_under_ice_cache]
+name = "Under-Ice Cache (adventure site, sidequests adv_under_ice_cache)"
+title = "Under-Ice Cache"
+x = -1994
+z = -3281
+y = 63
+region = "I"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Build centre -1994 -3268 is a sea chunk in canon_map.txt (frozen shore): the anchor is the land chunk 13 north, by the courier's hut; discovery radius 20."
+
+[adv_warm_stone_bath]
+name = "Warm Stone Bath (adventure site, sidequests adv_warm_stone_bath)"
+title = "Warm Stone Bath"
+x = 637
+z = 893
+y = 70
+region = "B"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch3.md; radius 16 holds the lectern."
+
+[adv_white_chalk_toll]
+name = "White Chalk Toll (adventure site, sidequests adv_white_chalk_toll)"
+title = "White Chalk Toll"
+x = 747
+z = 741
+y = 78
+region = "B"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Adventure site centre from batch3.md; radius 16 holds the lectern."
+
+# --- Dwarven waystations (own world: the road provisioners' sites, design/data/own/spots.toml) ----------------------------
+# The three shelters on the Dwarven Road (receipt world/build/receipts/live_builds/batch2.md): x/z = the platform's north-west
+# corner (programs/extras/extras.py waystation()), y = its floor. Each has a waystone, bed, bench, notice signs and lanterns.
+
+[waystation_foothills]
+name = "Foothills waystation on the Dwarven Road (road provisioner)"
+title = "Foothills waystation"
+x = 606
+z = -1267
+y = 101
+region = "D"
+kind = "spot"
+surface = "land"
+map = false
+notes = "9 x 7 stone-brick platform, floor y 101; waystone 610 102 -1262."
+
+[waystation_midway]
+name = "Midway waystation on the Dwarven Road (road provisioner)"
+title = "Midway waystation"
+x = 361
+z = -1131
+y = 79
+region = "D"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Platform floor y 79, a cobblestone stair down to the road on the south side (z -1124..-1120); waystone 365 80 -1126."
+
+[waystation_jura_north]
+name = "Jura North waystation on the Dwarven Road (road provisioner)"
+title = "Jura North waystation"
+x = 20
+z = -634
+y = 69
+region = "J"
+kind = "spot"
+surface = "land"
+map = false
+notes = "Platform floor y 69; waystone 24 70 -629."
+
 # --- Keepouts ----------------------------------------------------------------------------------------------------------
 # None in the own world: the 13 boxes round Lerfing's and Paulzero's builds (lake village huts, Paulzero's grove, the ice
 # crystals, the north islet, the spawn chest) protected builds that exist only in the imported map (git history has them).

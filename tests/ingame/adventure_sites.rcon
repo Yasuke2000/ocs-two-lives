@@ -1,0 +1,63 @@
+# Adventure sites as side-quest places (08/12/2026; sidequests.toml places adv_*, sidequests/side.js; the 29 sites of the own
+# world, receipt world/build/receipts/live_builds/batch3.md). A Life 2 bot hears the rumours on the guild desk's board, goes
+# to a site (discovery within its discover_radius: the seen stage, the lectern's clue, 40 bronze), is not paid a second time
+# (another poll, or the seen stage taken away), reports it at the desk ("Hand in my work": 20 bronze) once.
+# `ttl sidequest|econ expect` and `ttl guild npc heard` print "ttl: ..." when they do not hold.
+# Expect in the log: "[ttl] side: TtlBotAdvA found adv_night_ferry_signal (paid 40 bronze)", "[ttl] side: TtlBotAdvA reported
+# adv_night_ferry_signal", no "[ttl] side command failed" or "[ttl] economy command failed".
+ttlbot spawn TtlBotAdvA
+@sleep 2
+ttl guild test TtlBotAdvA life2
+kubejs stages add TtlBotAdvA ttl.life2
+ttl guild reset TtlBotAdvA
+ttl sidequest reset TtlBotAdvA
+clear TtlBotAdvA
+effect give TtlBotAdvA minecraft:resistance 900 4 true
+ttl guild npc heard TtlBotAdvA clear
+ttl econ expect TtlBotAdvA balance 0
+ttl sidequest expect TtlBotAdvA place adv_night_ferry_signal resolved
+ttl sidequest expect TtlBotAdvA place adv_under_ice_cache resolved
+ttl sidequest expect TtlBotAdvA found adv_night_ferry_signal no
+# The rumours: the desk's board lists the nearest sites not found yet.
+ttl cast load
+ttl guild npc goto TtlBotAdvA receptionist_tempest
+@sleep 4
+ttl guild npc ensure receptionist_tempest
+ttl guild npc press TtlBotAdvA ttl.npc.receptionist.1 default button_board
+@sleep 1
+ttl guild npc heard TtlBotAdvA "Rumours from the road"
+# Nothing found yet, nothing to report: the hand-in pays nothing.
+ttl guild npc press TtlBotAdvA ttl.npc.receptionist.1 default button_turnin
+@sleep 1
+ttl sidequest expect TtlBotAdvA told adv_night_ferry_signal no
+ttl econ expect TtlBotAdvA balance 0
+# The site: discovery, the clue, 40 bronze.
+ttl sidequest goto TtlBotAdvA adv_night_ferry_signal
+@sleep 3
+ttl sidequest poll TtlBotAdvA
+ttl sidequest expect TtlBotAdvA seen adv_night_ferry_signal yes
+ttl sidequest expect TtlBotAdvA found adv_night_ferry_signal yes
+ttl econ expect TtlBotAdvA balance 40
+# Paid once: another poll, and a poll after the seen stage was taken away, pay nothing more.
+ttl sidequest poll TtlBotAdvA
+ttl econ expect TtlBotAdvA balance 40
+kubejs stages remove TtlBotAdvA ttl.quest.side.seen.adv_night_ferry_signal
+ttl sidequest poll TtlBotAdvA
+ttl sidequest expect TtlBotAdvA seen adv_night_ferry_signal yes
+ttl econ expect TtlBotAdvA balance 40
+# The report at the desk: 20 bronze, once.
+ttl guild npc goto TtlBotAdvA receptionist_tempest
+@sleep 4
+ttl guild npc heard TtlBotAdvA clear
+ttl guild npc press TtlBotAdvA ttl.npc.receptionist.1 default button_turnin
+@sleep 1
+ttl sidequest expect TtlBotAdvA told adv_night_ferry_signal yes
+ttl econ expect TtlBotAdvA balance 60
+ttl guild npc heard TtlBotAdvA "report filed on Night Ferry Signal"
+ttl guild npc press TtlBotAdvA ttl.npc.receptionist.1 default button_turnin
+@sleep 1
+ttl econ expect TtlBotAdvA balance 60
+ttl sidequest reset TtlBotAdvA
+ttl guild reset TtlBotAdvA
+clear TtlBotAdvA
+ttlbot remove TtlBotAdvA
