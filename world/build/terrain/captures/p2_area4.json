@@ -9,7 +9,8 @@
  "pixels": 6425,
  "plans": [
   "a4",
-  "a4b"
+  "a4b",
+  "a4_fix"
  ],
  "boxes": [],
  "encoding": "round((H + 64) * 16), H = first air; 0 = not captured"

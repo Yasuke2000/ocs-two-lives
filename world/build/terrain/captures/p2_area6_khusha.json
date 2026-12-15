@@ -1,0 +1,15 @@
+{
+ "name": "p2_area6_khusha",
+ "j0": 1726,
+ "i0": 1534,
+ "shape": [
+  133,
+  133
+ ],
+ "pixels": 12785,
+ "plans": [
+  "a6k"
+ ],
+ "boxes": [],
+ "encoding": "round((H + 64) * 16), H = first air; 0 = not captured"
+}

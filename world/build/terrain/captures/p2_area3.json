@@ -6,10 +6,9 @@
   130,
   150
  ],
- "pixels": 13056,
+ "pixels": 13053,
  "plans": [
-  "a3",
-  "a3r"
+  "a3"
  ],
  "boxes": [],
  "encoding": "round((H + 64) * 16), H = first air; 0 = not captured"

@@ -1,0 +1,15 @@
+{
+ "name": "p2_area6_ulgr",
+ "j0": 2046,
+ "i0": 1662,
+ "shape": [
+  88,
+  133
+ ],
+ "pixels": 6054,
+ "plans": [
+  "a6u"
+ ],
+ "boxes": [],
+ "encoding": "round((H + 64) * 16), H = first air; 0 = not captured"
+}
