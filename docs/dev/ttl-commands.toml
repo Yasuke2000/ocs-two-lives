@@ -1348,7 +1348,7 @@ subs = [
   ["desk open", "player", "The owner, at a Build Desk: the Free Guild registers a board in that settlement (guild_desk: a warm guild, or a guild pact)."],
   ["desk post", "player", "The owner posts nation duty `<n|id> <bronze>` on the guild board for souls of other nations: the bounty escrowed from the treasury plus a 10% desk fee (a sink)."],
   ["test", "test", "`class minor|hazard|calamity|off` (a pin), `age <days>|off`, `heat <kind>`, heatclear, step (the notice step for that nation now), `shift <watcher> <-1|0|1> [days]`, `tier <n>`, reset; GD-T12b: `envoy <kind> [now] [nolimit]`, challenge, `force <id> [raid|challenge]`, runforce, `treasury <bronze>`, `coffer <market> <bronze>`, `pact <watcher> on|off`, tend, day, poll, `hold on|off`, evclear, `age_ev <days>`, survey, seen."],
-  ["expect", "test", "Assert tier, score, heat, below, a score part, a watcher's stance, a rule's value (or null), the mood with a faction, the embargo at a market, or whether a rule is in force; GD-T12b: the newest event of a kind, events in a state, why an envoy may not come, a pact, a coffer, the treasury, envoy NPCs, tariff steps, tribute weeks paid, survey jobs, the counter check, a director fire's result."],
+  ["expect", "test", "Assert tier, score, heat, below, a score part, a watcher's stance, a rule's value (or null), the mood with a faction, the embargo at a market, or whether a rule is in force; GD-T12b: the newest event of a kind, events in a state, why an envoy may not come, a pact, a coffer, the treasury, envoy NPCs, tariff steps, tribute weeks paid, survey jobs, the counter check, a director fire's result; `pactmilestone <watcher> yes|no` (no soul: whether that watcher's pact milestone, C13 church_in_tempest, is reached)."],
 ]
 
 [mandate]

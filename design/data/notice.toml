@@ -494,8 +494,8 @@ results = { receive = "Dwargon +1 step for 14 days; counts as an envoy mission",
 # Court pacts (notice/pacts.js; §4b.1 "Court pact with"). court = a nations.toml [[envoy.court]] (its gift, bought at its market;
 # else `gift` from the treasury); held at once: tier - 1. Effects: fee_mult and slots (T8 masters), no_challenge, survey (survey
 # jobs a week at most), desk_any, favoured (markets at favoured trade from favoured_tier), no_tribute, no_fealty, no_examiner,
-# tariff0 (markets at tariff 0). milestone: the pact waits for that world.toml milestone (church: the C13 one does not exist
-# yet, so it is refused).
+# tariff0 (markets at tariff 0). milestone: the pact waits for that world.toml milestone (church: C13 `church_in_tempest`,
+# since 12/2026).
 [[pact]]
 watcher = "dwargon"
 court = "dwargon"
@@ -527,14 +527,14 @@ watcher = "lords"
 days = 30
 gift = { silver = 5 }
 no_fealty = true
-tariff0 = []                       # Laura's market (Eurazania) is not a market.toml market yet
+tariff0 = ["laura"]                # Laura's market (Eurazania, EP7 backlog 12/2026) sells at tariff 0
 text = "no fealty envoys"
 
 [[pact]]
 watcher = "church"
 days = 30
 gift = { silver = 5 }
-milestone = "church_in_tempest"    # C13: two Saints build a church in Tempest; not a world.toml milestone yet (refused)
+milestone = "church_in_tempest"    # C13: two Saints build a church in Tempest (world.toml, backlog 12/2026)
 no_examiner = true
 text = "no examiner; monster races pay the plain Church tariff"
 

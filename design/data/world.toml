@@ -127,6 +127,16 @@ id = "first_true_hero"
 when = { flags = { hero = 1 } }
 effects = { stage = "ttl.world.milestone.first_true_hero", unlock_events = ["hero_ascension"], mood = { holy_church = 1 } }
 
+# C13 (SOCIETY_RESEARCH, season 3 ep. 11): Hinata and Rimuru reconcile after Walpurgis and two Saints stay to build a church in
+# Tempest. Our trigger (backlog 12/2026): the Walpurgis era has begun and souls have met both halves of the reconciliation, Hinata
+# (`hinata_sakaguchi`) and Luminous' trial in Lubelius (`luminous_valentine`, chapter 12 "The White Altar"), each counted like
+# every kill milestone (the [threshold] souls are not needed: one soul each, as for clayman). It lets the Church's pact
+# (notice.toml [[pact]] church) be offered and warms the Church by one band.
+[[milestone]]
+id = "church_in_tempest"
+when = { milestone = "walpurgis_held", kills = { hinata_sakaguchi = 1, luminous_valentine = 1 } }
+effects = { stage = "ttl.world.milestone.church_in_tempest", mood = { holy_church = 1 }, story = "Two Saints of the Western Holy Church stay in Tempest and raise a church there. The Church and the monsters' nation speak as neighbours." }
+
 [[milestone]]
 id = "dwargon_pact"
 when = { flags = { honour_duel = 3 }, radiant = { dwargon = 20 } }

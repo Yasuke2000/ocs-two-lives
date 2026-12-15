@@ -9613,7 +9613,9 @@ const TtlData = {
           "silver": 5
         },
         "no_fealty": true,
-        "tariff0": [],
+        "tariff0": [
+          "laura"
+        ],
         "text": "no fealty envoys",
         "watcher": "lords"
       },
@@ -19456,6 +19458,23 @@ const TtlData = {
           "flags": {
             "hero": 1
           }
+        }
+      },
+      {
+        "effects": {
+          "mood": {
+            "holy_church": 1
+          },
+          "stage": "ttl.world.milestone.church_in_tempest",
+          "story": "Two Saints of the Western Holy Church stay in Tempest and raise a church there. The Church and the monsters' nation speak as neighbours."
+        },
+        "id": "church_in_tempest",
+        "when": {
+          "kills": {
+            "hinata_sakaguchi": 1,
+            "luminous_valentine": 1
+          },
+          "milestone": "walpurgis_held"
         }
       },
       {

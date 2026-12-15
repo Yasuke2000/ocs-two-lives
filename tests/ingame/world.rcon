@@ -109,6 +109,16 @@ ttl story flag TtlBotWorldD demon_lord
 ttl world expect counts.flags.demon_lord 1
 ttl world expect milestone first_demon_lord yes
 ttl world expect mood holy_church -1
+# C13 (backlog 12/2026): the Church in Tempest. Its trigger needs Walpurgis held and souls who met Hinata and Luminous; under the
+# test mark it is not met, so it is fired: the stage reaches every soul, the Church warms one band (-1 + 1 = 0), and the
+# Church's pact (notice/pacts.js) is no longer refused for want of its milestone.
+ttl world expect milestone church_in_tempest no
+ttl notice expect pactmilestone church no
+ttl world milestone fire church_in_tempest
+ttl world expect milestone church_in_tempest yes
+ttl story expect TtlBotWorldA stage ttl.world.milestone.church_in_tempest yes
+ttl world expect mood holy_church 0
+ttl notice expect pactmilestone church yes
 ttl world
 ttl world log 6
 ttl world export
