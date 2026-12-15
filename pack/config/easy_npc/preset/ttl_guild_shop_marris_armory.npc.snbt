@@ -1,0 +1,84 @@
+{
+  PresetMetadata:{
+    access:"PUBLIC",
+    author:"OCS Two Lives",
+    category:"Shops",
+    created:1790000000000L,
+    description:"The Armory clerk on Marris' market plaza: blades, crossbows, armour and horse gear. Falmuth's clerks serve no monster.",
+    entityTypeId:"easy_npc:humanoid",
+    modified:1790000000000L,
+    name:"Armory Clerk",
+    variantType:"KNIGHT_01",
+    version:"1.0.0"
+  },
+  data:{
+    ActionData:{
+      ActionEventSet:{
+        ON_INTERACTION:[
+          {
+            Type:"OPEN_DEFAULT_DIALOG"
+          }
+        ]
+      }
+    },
+    CustomName:'{"color":"#7F8C8D","text":"Armory Clerk"}',
+    CustomNameVisible:1b,
+    DialogData:{
+      DialogDataSet:[
+        {
+          Buttons:[
+            {
+              Actions:[
+                {
+                  Cmd:"/ttl shop open marris_armory",
+                  ExecAsUser:1b,
+                  PermLevel:0,
+                  Type:"COMMAND"
+                },
+                {
+                  Type:"CLOSE_DIALOG"
+                }
+              ],
+              Label:"button_browse",
+              Name:"Browse wares"
+            },
+            {
+              Actions:[
+                {
+                  Type:"CLOSE_DIALOG"
+                }
+              ],
+              Label:"button_leave",
+              Name:"Goodbye"
+            }
+          ],
+          Label:"default",
+          Name:"Marris Armory",
+          Priority:5,
+          Texts:[
+            {
+              Text:"Falmuth steel and Marris saddles. Human coin only, and the Armory knows a monster when it sees one."
+            }
+          ]
+        }
+      ],
+      Type:"STANDARD"
+    },
+    EasyNPCVersion:3,
+    Invulnerable:1b,
+    ObjectiveData:{
+      ObjectiveDataSet:[
+        {
+          Type:"LOOK_AT_PLAYER"
+        },
+        {
+          Type:"LOOK_AT_RESET"
+        }
+      ]
+    },
+    PersistenceRequired:1b,
+    PresetUUID:[I;-1027953838,1648775422,-1874573757,1159534569],
+    VariantType:"KNIGHT_01",
+    id:"easy_npc:humanoid"
+  }
+}

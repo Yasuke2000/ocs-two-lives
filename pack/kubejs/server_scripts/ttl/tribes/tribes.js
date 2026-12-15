@@ -388,6 +388,7 @@ const TtlTribes = {
     }
     this.swear(server, all, d, key, 'protection')
     this.save(server, all)
+    if (typeof TtlBook !== 'undefined') TtlBook.mark(player, 'cmd', 'tribe') // chapter 26
     return 'sworn'
   },
 

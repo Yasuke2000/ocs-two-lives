@@ -22,12 +22,21 @@
 //   errors    logs/latest.log since the mark (else since the server started): no `[ttl]` line at ERROR level, no other
 //             KubeJS script error and no "[net.minecraft.Util/]: Failed to write NBT String" (data loss on save). Shows the
 //             first ones.
+//   notice    the World's Notice records (server ttl.notice, notice/notice.js; GRAND_DESIGN §5.1 GD-Q1): every nation's tier
+//             within 0 .. the server's max tier (5 only after tier5_milestone), its heat not negative, at most one open or
+//             queued envoy of a kind, no queued reaction older than [limits] queue_days + 1 day and no open envoy more than a
+//             day past its answer deadline (the step or the poll missed it). Records of nations that no longer exist are
+//             counted (ok: the next step forgets them).
+//   req       the Standing Requests (quests/requests.js): the boards were rolled within 2 world days (when any market has
+//             orders), every board market is a market.toml market, no market coffer below 0, and for every online soul: city
+//             orders held within [limits] held.city, paid city orders today within paid_per_day.city + the unpaid ones (never
+//             more paid than the cap) and coins this week within weekly_coin_cap.
 // `/ttl audit` runs them all and returns 0 when one fails. `/ttl audit mark` stores the window start (econ counters, the log
 // line) in server persistentData `ttl.audit.mark`; `/ttl audit mark clear` drops it. Nothing else is written.
 const TtlAudit = {
   MARK: 'ttl.audit.mark',
   TARGET: 0.8,
-  PARTS: ['subs', 'entities', 'econ', 'keys', 'errors'],
+  PARTS: ['subs', 'entities', 'econ', 'keys', 'errors', 'notice', 'req'],
 
   num(v, d) {
     var n = Number(v)
@@ -349,6 +358,78 @@ const TtlAudit = {
     return this.line('errors', !r.ttl.length && !r.script.length && !r.nbt.length, text)
   },
 
+  // ---- notice (GD-T12a/b) ----------------------------------------------------------------------------------------------
+
+  notice(server) {
+    if (typeof TtlNotice === 'undefined') return this.line('notice', true, 'the World\'s Notice is not loaded')
+    var all = TtlNotice.peek(server)
+    var nations = TtlNotice.nations(server)
+    var max = TtlNotice.maxTier(server)
+    var lim = TtlNotice.part('limits') || {}
+    var qdays = this.num(lim.queue_days, 14) + 1
+    var now = Date.now()
+    var D = 86400000
+    var bad = []
+    var n = 0
+    var orphans = 0
+    var envoys = 0
+    var queued = 0
+    Object.keys(all).forEach(key => {
+      var r = all[key] || {}
+      if (!nations[key]) {
+        orphans++
+        return
+      }
+      n++
+      var name = TtlNotice.nameOf(server, key)
+      var t = Number(r.tier || 0)
+      if (!(t >= 0 && t <= max)) bad.push(`${name} tier ${t} (max ${max})`)
+      if (Number(r.h || 0) < 0) bad.push(`${name} heat ${r.h}`)
+      var live = {}
+      ;(r.ev || []).forEach(e => {
+        if (e.state === 'queued') {
+          queued++
+          if (now - Number(e.at || now) > qdays * D) bad.push(`${name} ${e.kind} queued ${Math.floor((now - Number(e.at)) / D)} days`)
+        }
+        if (e.env && (e.state === 'queued' || e.state === 'open')) {
+          envoys++
+          live[e.kind] = (live[e.kind] || 0) + 1
+          if (e.state === 'open' && e.until && now - Number(e.until) > D) bad.push(`${name} ${e.kind} envoy ${Math.floor((now - Number(e.until)) / D)} days past its answer`)
+        }
+      })
+      Object.keys(live).forEach(k => { if (live[k] > 1) bad.push(`${name} ${live[k]} ${k} envoys`) })
+    })
+    var text = `${n} nation records, ${envoys} envoys waiting, ${queued} queued reactions, max tier ${max}${orphans ? `, ${orphans} records of gone nations` : ''}${bad.length ? ` · ${bad.slice(0, 5).join('; ')}` : ''}`
+    return this.line('notice', !bad.length, text)
+  },
+
+  // ---- req (GD-T13a) -----------------------------------------------------------------------------------------------------
+
+  req(server) {
+    if (typeof TtlReq === 'undefined') return this.line('req', true, 'Standing Requests are not loaded')
+    var bad = []
+    var b = TtlReq.board(server)
+    var markets = ((TtlData.market || {}).market || []).map(m => String(m.id))
+    var city = b.city || {}
+    var withRows = Object.keys(city).filter(m => (city[m].daily || []).some(x => x) || city[m].drive)
+    Object.keys(city).forEach(m => { if (markets.indexOf(String(m)) < 0) bad.push(`board market ${m} is not in market.toml`) })
+    var day = TtlReq.day()
+    if (withRows.length && !(Number(b.day) >= day - 2)) bad.push(`boards last rolled on day ${b.day} (today ${day})`)
+    var coffers = typeof TtlMarket !== 'undefined' ? TtlMarket.read(server).coffer || {} : {}
+    Object.keys(coffers).forEach(m => { if (Number(coffers[m]) < 0) bad.push(`${m} coffer ${coffers[m]}`) })
+    var souls = 0
+    server.getPlayerList().getPlayers().forEach(p => {
+      var c = TtlReq.caps(p)
+      souls++
+      if (c.held > c.heldMax) bad.push(`${p.username} holds ${c.held} city orders (max ${c.heldMax})`)
+      if (c.coins > c.coinCap) bad.push(`${p.username} earned ${c.coins} bronze this week (cap ${c.coinCap})`)
+      if (c.paidToday > c.paidMax) bad.push(`${p.username} was paid ${c.paidToday} city orders today (max ${c.paidMax})`)
+    })
+    var rows = withRows.reduce((s2, m) => s2 + (city[m].daily || []).filter(x => x).length, 0)
+    var text = `boards of day ${b.day}: ${withRows.length} markets, ${rows} daily orders; ${souls} online souls within their caps${bad.length ? ` · ${bad.slice(0, 5).join('; ')}` : ''}`
+    return this.line('req', !bad.length, text)
+  },
+
   // ---- all ---------------------------------------------------------------------------------------------------------------
 
   run(server, parts) {
@@ -365,6 +446,8 @@ const TtlAudit = {
         if (p === 'econ') return self.econ(server)
         if (p === 'keys') return self.keys(server)
         if (p === 'errors') return self.errors(server)
+        if (p === 'notice') return self.notice(server)
+        if (p === 'req') return self.req(server)
         return self.line(p, false, `no audit part ${p} (${self.PARTS.join(', ')})`)
       } catch (e) {
         return self.line(p, false, `the audit itself failed: ${e}`)
@@ -373,9 +456,10 @@ const TtlAudit = {
   }
 }
 
-// Ops: /ttl audit                  every part (subs, entities, econ, keys, errors)
-//      /ttl audit <part>           one part: subs | entities | econ | keys | errors
+// Ops: /ttl audit                  every part (subs, entities, econ, keys, errors, notice, req)
+//      /ttl audit <part>           one part: subs | entities | econ | keys | errors | notice | req
 //      /ttl audit mark [clear]     start (or drop) the window the econ and errors parts count from
+//      /ttl audit expect <part> ok|fail   test hook: assert one part's verdict without printing its FAIL line
 ServerEvents.commandRegistry(event => {
   var { commands: Commands, arguments: Arguments } = event
   var ops = src => src.hasPermission(2)
@@ -414,5 +498,20 @@ ServerEvents.commandRegistry(event => {
     .then(Commands.literal('econ').executes(ctx => report(ctx, ['econ'])))
     .then(Commands.literal('keys').executes(ctx => report(ctx, ['keys'])))
     .then(Commands.literal('errors').executes(ctx => report(ctx, ['errors'])))
+    .then(Commands.literal('expect').then(Commands.argument('part', Arguments.STRING.create(event)).then(Commands.argument('want', Arguments.STRING.create(event)).executes(ctx => {
+      // test hook: `ttl audit expect <part> ok|fail` (a FAIL that a test provokes on purpose must not print "ttl: ")
+      var part = String(Arguments.STRING.getResult(ctx, 'part'))
+      var want = String(Arguments.STRING.getResult(ctx, 'want'))
+      var l = TtlAudit.run(ctx.source.getServer(), [part])[0]
+      var got = l.ok ? 'ok' : 'fail'
+      if (got !== want) {
+        ctx.source.sendSystemMessage(Text.red(`ttl: audit ${part}: expected ${want}, got ${got} (${l.text.replace(/^ttl: /, '')})`))
+        return 0
+      }
+      ctx.source.sendSystemMessage(Text.green(`audit ${part}: ${got} as expected`))
+      return 1
+    }))))
+    .then(Commands.literal('notice').executes(ctx => report(ctx, ['notice'])))
+    .then(Commands.literal('req').executes(ctx => report(ctx, ['req'])))
   event.register(Commands.literal('ttl').then(node))
 })

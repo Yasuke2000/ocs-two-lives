@@ -1705,6 +1705,18 @@ const TtlData = {
       {
         "context": "normal",
         "hours": 1,
+        "id": "church_champion",
+        "title": "a Church champion and her second",
+        "units": [
+          {
+            "n": 2,
+            "npc": "temple_knight"
+          }
+        ]
+      },
+      {
+        "context": "normal",
+        "hours": 1,
         "id": "majin_envoy",
         "title": "a majin envoy's retinue",
         "units": [
@@ -6681,6 +6693,66 @@ const TtlData = {
         "body": "Out in the wilds of the continent, the world sometimes puts a hard choice in your path. Your second life only.\n\n- *A sick village:* heal the villagers (Hipokute Salves, healing magic, potions of healing), or a necromancer may release them.\n- *Bandit hostages:* clear the camp and cut their bonds, pay the captain, or take the camp's deal.\n- *A starving orc band:* fill their bowl with food, or cut them down. A Predator may simply eat them.\n- *A wounded monster:* heal it and give it a name, bind it by force, or kill it.\n\nCome close and the choices appear in chat. `/ttl choice` shows them again. The first soul to finish a road decides; everyone nearby who helped shares the reward and the price.\n\nNobody comes in half an hour? The world decides for you, and it is rarely kind.\n",
         "title": "Crossroads of conscience"
       }
+    ],
+    "rule": [
+      {
+        "body": "A monster you *name* can join your *roster*: `/ttl sub enlist` near it. Its name, strength, gear and level stay with it.\n\n- `/ttl sub list` and `/ttl sub card <id>`: your people and their *CP*, one number for how strong each is.\n- *Stow* sends one to rest (it leaves the world safely); *rouse* calls it back to your side.\n- Your slots are limited. A subordinate beyond them is *unsustained*.\n- A subordinate brought to 0 hp in battle is *downed*, not dead, unless the fight was lost badly.\n",
+        "title": "The roster"
+      },
+      {
+        "body": "Awake subordinates near you follow orders: `/ttl sub order follow|hold|guard|protect|standdown`.\n\n- Put them in squads (`/ttl sub squad <id> a|b`) and give each squad a *stance*: line, wedge, guard or skirmish.\n- The *Command Baton* attacks what you point at; sneak with it for the *War Table*.\n- Inside Tempest's domain an aggressive order turns protective.\n",
+        "title": "Orders"
+      },
+      {
+        "body": "Fights you are not there for are resolved by *the numbers*, the same numbers a live fight uses.\n\n- `/ttl battle forces`: what can be rated. `/ttl battle preview <force>`: your *win chance*, who may be downed, the supplies.\n- Leadership, the ground and paid supplies raise the odds. A General in office helps.\n- When a fight is due and you are close, the *horn* sounds and it is fought live (`/ttl battle horn`); far away it is resolved by the odds.\n- `/ttl battle log` keeps your last battles.\n",
+        "title": "Odds"
+      },
+      {
+        "body": "Every subordinate has exactly *one post*, and a post keeps working while you are away:\n\n- *Guard* at a Build Desk (`/ttl settle guard assign <id>`), *worker* in a production building (`/ttl settle worker assign`), *trainee* or *instructor* at the dojo (`/ttl dojo train|instructor <id>`), *officer* of your nation (`/ttl nation office appoint`), *banner guard* in a war.\n- A posted subordinate is stowed: the post is a record, not a body.\n- Changing a post has a short cooldown.\n",
+        "title": "Posts"
+      },
+      {
+        "body": "When you come back, the *Great Sage* reports what happened while you were away: your nation, your people, the realm, the rumours.\n\n- `/ttl report menu`: the report screen. *Urgent* lines come first.\n- Coins your people earned wait in your *purse*: `/ttl report claim` collects them once.\n- With an *Envoy* in office, alerts reach you anywhere (the Thought Link).\n",
+        "title": "The report"
+      },
+      {
+        "body": "The Jura's goblins, wolves, lizardmen and orcs live in *tribes*. Each has a chief: `/ttl tribe menu <tribe>` at it.\n\n- *Gifts* of food raise their attitude. A *duel* of champions earns respect.\n- At attitude 50 your nation's owner offers *protection* with free housing, and the tribe *swears* to you.\n- A sworn tribe sends *petitioners* to your Town Hall: name one (a roster slot) or settle it as a resident. Feed them, or after two weeks they leave.\n",
+        "title": "Tribes"
+      },
+      {
+        "body": "*Treyni's* dryad warden at her shrine watches the threat of every Jura region. Threat rises each day; a high one starts monster waves.\n\n- A nation of village rank or more may *ask for a ward* over a region: `/ttl mandate ask <region>` at the shrine.\n- Keep it with *two won patrols a week* (expedition jobs patrol_jura_*). A ward without patrols lapses.\n- `/ttl mandate menu`: the regions, their threat and their wardens.\n",
+        "title": "The Forest Mandate"
+      },
+      {
+        "body": "Three boards post work every day, and one layer counts it: `/ttl req`.\n\n- *Guild:* bounties at a guild desk or from Fuze.\n- *City:* orders paid from a market's coffer (supplies, parcels, the weekly drive).\n- *Nation:* duties when something runs short: an empty Granary, a stalled site.\n\nTwo paid city orders a day and a weekly coin cap keep it fair. The *Standing Requests* book (side chapter 27) keeps count; it never pays.\n",
+        "title": "Requests"
+      },
+      {
+        "body": "A subordinate can work a board by itself, once a day, also while you are away: `/ttl sub standing <id> city <market>` or `guild [rank]`.\n\n- It earns half the pay and no guild points; supplies and odds are the battle numbers.\n- An empty coffer means no run that day. Contracts of Fuze are not delegable.\n- A disloyal subordinate stops. `/ttl sub standing <id> clear` ends the order.\n",
+        "title": "Standing orders"
+      },
+      {
+        "body": "The world watches your nation. Might, rank, standing and *heat* (oaths broken, cities sacked, calamities slain) add up to a tier: *Unremarked*, *Rumoured*, *Watched*, *Reckoned with*, *Calamity-rated*.\n\n- Five watchers judge you: the Free Guild, the western nations, the Church, Dwargon and the Demon Lords. Each is warm, cool or wary.\n- Higher tiers bring envoys: tribute, examiners, pacts, duels. `/ttl notice envoy` and `/ttl notice answer`.\n- Heat cools with time, and a tier falls after quiet days.\n\n`/ttl notice` shows your tier, the watchers and the rules in force.\n",
+        "title": "The World's Notice"
+      }
+    ],
+    "trade": [
+      {
+        "body": "Every city keeps a *market*: shopkeepers who sell, a *coffer* that buys, and a mood called *prosperity*.\n\n- Right-click a shopkeeper and *Browse wares*. Blumund, Dwargo, Englassia, Marris, Siltrosso, Lubelius, Laura, Sainte-Malukshure, Ballachia and the dwarf village each have one.\n- A market sells its *specialities* cheap and its *imports* dear: Dwargo's steel, Siltrosso's fish, Laura's hides, Lubelius' bread.\n- Prices rise with what was bought today and fall with your *standing* there. Hostile souls are refused, and some cities refuse monsters: Marris always, Lubelius when it dislikes you.\n- Better goods need a guild rank or a friendly band.\n\n`/ttl market` shows every market's mood. Side chapter *Trade and Roads* walks you through it.\n",
+        "title": "Markets"
+      },
+      {
+        "body": "A share of every coin spent in a city goes into its *coffer*. The city pays only from what was spent there.\n\n- Every Market Day a city posts *wants*: goods it pays well for. A keeper's *Sell to the city* screen, or `/ttl shop wants <shop>`.\n- *City orders* (supplies, parcels, the weekly drive) are paid from the same coffer: *Work for the city* in the shop screen, or `/ttl req board city <market>`.\n- Prosperity rises with trade, safe roads and filled wants, and sinks with famine and monster waves.\n",
+        "title": "The city pays"
+      },
+      {
+        "body": "Markets that a road joins trade with each other.\n\n- *Haul a crate:* buy a sealed trade crate at one market for another (`/ttl caravan haul <market>`) and hand it to a keeper there in time (`/ttl caravan deliver`). A road pays more than the wilds.\n- *Caravans* walk the roads on their own. Guard one, or rob one and pay for it.\n- A nation can *charter a road*: survey stakes, then `/ttl road charter quote` and `confirm`; its crew lays it stretch by stretch.\n",
+        "title": "Roads and crates"
+      },
+      {
+        "body": "- *Fuze's desk* in the Blumund guild sells reports on other nations. One a day; the cheap ones are cheap for a reason.\n- *Laplace*, the masked jester, wanders between markets with rumours and rare goods.\n- A nation with a Warehouse can sign an *export contract* at a canon market (`/ttl contract offers <market>`): weekly deliveries, paid from that city's coffer.\n- `/ttl politics` shows the tariff your nation pays at each market and why.\n",
+        "title": "Words and contracts"
+      }
     ]
   },
   "heraldry": {
@@ -7990,6 +8062,96 @@ const TtlData = {
         ]
       },
       {
+        "anchor": "marris",
+        "base": 100,
+        "faction": "falmuth",
+        "id": "marris",
+        "imports": [
+          "magic"
+        ],
+        "refuse_monsters": "always",
+        "specialities": [
+          "smithing",
+          "horse"
+        ],
+        "title": "Marris"
+      },
+      {
+        "anchor": "siltrosso",
+        "base": 100,
+        "faction": "falmuth",
+        "id": "siltrosso",
+        "imports": [],
+        "specialities": [
+          "fish"
+        ],
+        "title": "Siltrosso"
+      },
+      {
+        "anchor": "lubelius",
+        "base": 100,
+        "faction": "holy_church",
+        "id": "lubelius",
+        "imports": [],
+        "refuse_monsters": "unfriendly",
+        "specialities": [
+          "provisions",
+          "holy"
+        ],
+        "title": "Holy City Lubelius"
+      },
+      {
+        "anchor": "laura",
+        "base": 100,
+        "faction": "eurazania",
+        "id": "laura",
+        "imports": [
+          "magic"
+        ],
+        "specialities": [
+          "hides",
+          "provisions"
+        ],
+        "title": "Laura"
+      },
+      {
+        "anchor": "sainte_malukshure",
+        "base": 100,
+        "faction": "",
+        "id": "sainte_malukshure",
+        "imports": [],
+        "specialities": [
+          "fish"
+        ],
+        "title": "Sainte-Malukshure"
+      },
+      {
+        "anchor": "ballachia",
+        "base": 100,
+        "faction": "",
+        "id": "ballachia",
+        "imports": [
+          "smithing"
+        ],
+        "specialities": [
+          "maps"
+        ],
+        "title": "Ballachia"
+      },
+      {
+        "anchor": "dwarf_village",
+        "base": 100,
+        "faction": "dwargon",
+        "id": "dwarf_village",
+        "imports": [
+          "magic"
+        ],
+        "specialities": [
+          "tools"
+        ],
+        "title": "Dwarf Village"
+      },
+      {
         "base": 100,
         "faction": "",
         "id": "laplace",
@@ -8037,7 +8199,9 @@ const TtlData = {
     "politics": {
       "church": {
         "faction": "holy_church",
-        "markets": [],
+        "markets": [
+          "lubelius"
+        ],
         "monster_mult": 1.5,
         "monster_races": [
           "goblin",
@@ -8060,7 +8224,9 @@ const TtlData = {
         ],
         "tithe_markets": [
           "blumund",
-          "englassia"
+          "englassia",
+          "marris",
+          "lubelius"
         ],
         "tithe_pct": 0.05
       },
@@ -8256,6 +8422,79 @@ const TtlData = {
       "per_war": 2,
       "points": 1,
       "tick_seconds": 60
+    },
+    "covert": {
+      "casus_days": 30,
+      "cost_mult": {
+        "cheap": 1.0,
+        "covert": 2.5,
+        "normal": 1.5
+      },
+      "enabled": true,
+      "exposed_renown": 10,
+      "exposure": {
+        "cheap": 40,
+        "covert": 8,
+        "normal": 20
+      },
+      "news": "{actor} was caught {what} against {target}.",
+      "office": "envoy",
+      "op": {
+        "bribe": {
+          "cost": {
+            "silver": 5
+          },
+          "rep": 5,
+          "road": {
+            "balance": "dark_deed",
+            "chaos": 1
+          }
+        },
+        "counter": {
+          "cost": {
+            "silver": 3
+          },
+          "days": 3
+        },
+        "disrupt": {
+          "cost": {
+            "silver": 8
+          },
+          "days": 7,
+          "road": {
+            "balance": "dark_deed",
+            "chaos": 1,
+            "renown": -2
+          }
+        },
+        "smear": {
+          "cost": {
+            "silver": 4
+          },
+          "rep": 5,
+          "road": {
+            "balance": "dark_deed",
+            "chaos": 1,
+            "renown": -2,
+            "victim": -2
+          }
+        }
+      },
+      "safety": [
+        "cheap",
+        "normal",
+        "covert"
+      ],
+      "success": {
+        "cheap": 60,
+        "covert": 90,
+        "normal": 75
+      },
+      "verbs": {
+        "bribe": "bribing officials",
+        "disrupt": "sabotaging trade",
+        "smear": "spreading lies"
+      }
     },
     "diplomacy": {
       "war_notice_hours": 24
@@ -9198,6 +9437,49 @@ const TtlData = {
         "watcher": "lords"
       },
       {
+        "asks": "a champion's duel before the Church's eyes",
+        "choices": [
+          "duel",
+          "refuse"
+        ],
+        "duel": {
+          "force": "church_champion",
+          "force_kind": "challenge",
+          "lose": {
+            "church_tariff": 1,
+            "tariff_days": 14
+          },
+          "win": {
+            "heat": -10,
+            "shift": 1,
+            "shift_days": 30
+          }
+        },
+        "every_days": 30,
+        "id": "champion",
+        "labels": {
+          "duel": "Duel",
+          "refuse": "Refuse"
+        },
+        "priority": 1,
+        "refuse": {
+          "church_tariff": 1,
+          "tariff_days": 14
+        },
+        "results": {
+          "duel": "Your garrison faces the champion: win = heat -10 and the Church +1 step for 30 days; lose = the Church's tariff doubled for 14 days",
+          "refuse": "The Church's tariff doubled for members for 14 days"
+        },
+        "rule": "hero_eye",
+        "stances": [
+          "cold"
+        ],
+        "tier": 5,
+        "title": "A Church champion",
+        "unanswered": "refuse",
+        "watcher": "church"
+      },
+      {
         "asks": "to stay three days and examine your nation",
         "block_pact": "no_examiner",
         "choices": [
@@ -9462,7 +9744,9 @@ const TtlData = {
           "silver": 5
         },
         "no_fealty": true,
-        "tariff0": [],
+        "tariff0": [
+          "laura"
+        ],
         "text": "no fealty envoys",
         "watcher": "lords"
       },
@@ -9844,7 +10128,6 @@ const TtlData = {
           "wary",
           "warm"
         ],
-        "soon": true,
         "text": "a Church champion demands a duel",
         "tier": 5,
         "watcher": "church",
@@ -10656,6 +10939,104 @@ const TtlData = {
         "texture": ""
       },
       {
+        "description": "The Armory clerk on Marris' market plaza: blades, crossbows, armour and horse gear. Falmuth's clerks serve no monster.",
+        "dialog": {
+          "browse": "Browse wares",
+          "leave": "Goodbye",
+          "title": "Marris Armory"
+        },
+        "id": "shop_marris_armory",
+        "name": "Armory Clerk",
+        "name_color": "#7F8C8D",
+        "shop": "marris_armory",
+        "skin": "KNIGHT_01",
+        "texture": ""
+      },
+      {
+        "description": "A fishmonger's stall on Siltrosso's market square: the morning catch, dried kelp and rods.",
+        "dialog": {
+          "browse": "Browse wares",
+          "leave": "Goodbye",
+          "title": "Siltrosso Fishmonger"
+        },
+        "id": "shop_siltrosso_fish",
+        "name": "Siltrosso Fishmonger",
+        "name_color": "#3498DB",
+        "shop": "siltrosso_fish",
+        "skin": "FARMER_01",
+        "texture": ""
+      },
+      {
+        "description": "The Church's almoner in Holy City Lubelius: bread and grain, silver apples, holy runes. The Church does not serve the darkness it senses.",
+        "dialog": {
+          "browse": "Browse wares",
+          "leave": "Goodbye",
+          "title": "Church Almonry"
+        },
+        "id": "shop_lubelius_almonry",
+        "name": "Church Almoner",
+        "name_color": "#F1C40F",
+        "shop": "lubelius_almonry",
+        "skin": "PROFESSOR_01",
+        "texture": ""
+      },
+      {
+        "description": "A beastfolk hide trader on Laura's market plaza: monster leather, scales and meat.",
+        "dialog": {
+          "browse": "Browse wares",
+          "leave": "Goodbye",
+          "title": "Beast-hide Trader"
+        },
+        "id": "shop_laura_hides",
+        "name": "Beast-hide Trader",
+        "name_color": "#A0522D",
+        "shop": "laura_hides",
+        "skin": "ZURI",
+        "texture": ""
+      },
+      {
+        "description": "The harbour factor on Sainte-Malukshure's quay: sea goods, spyglasses and charts.",
+        "dialog": {
+          "browse": "Browse wares",
+          "leave": "Goodbye",
+          "title": "Harbour Factor"
+        },
+        "id": "shop_sainte_malukshure_harbour",
+        "name": "Harbour Factor",
+        "name_color": "#16A085",
+        "shop": "sainte_malukshure_harbour",
+        "skin": "SUNNY",
+        "texture": ""
+      },
+      {
+        "description": "The exchanger of Ballachia's traveller court: road supplies, and the city's wants bought at a fair rate.",
+        "dialog": {
+          "browse": "Browse wares",
+          "leave": "Goodbye",
+          "title": "Ballachia Exchange"
+        },
+        "id": "shop_ballachia_exchanger",
+        "name": "Ballachia Exchanger",
+        "name_color": "#D4AC0D",
+        "shop": "ballachia_exchanger",
+        "skin": "STEVE",
+        "texture": ""
+      },
+      {
+        "description": "A dwarf road chandler in the dwarf village: picks, shovels, iron and coal for the road.",
+        "dialog": {
+          "browse": "Browse wares",
+          "leave": "Goodbye",
+          "title": "Road Chandler"
+        },
+        "id": "shop_dwarf_village_chandler",
+        "name": "Road Chandler",
+        "name_color": "#95A5A6",
+        "shop": "dwarf_village_chandler",
+        "skin": "KNIGHT_02",
+        "texture": ""
+      },
+      {
         "description": "The elder of a goblin tribe of the Jura forest.",
         "id": "tribe_chief_goblin",
         "name": "Goblin chief",
@@ -11269,6 +11650,90 @@ const TtlData = {
         "y": 5,
         "yaw": -90,
         "z": 18
+      },
+      {
+        "anchor": "world",
+        "dim": "minecraft:overworld",
+        "enabled": true,
+        "id": "shop_marris_armory",
+        "kind": "shop_marris_armory",
+        "tag": "ttl.npc.shop_marris_armory",
+        "x": -2108,
+        "y": 67,
+        "yaw": 180,
+        "z": -1488
+      },
+      {
+        "anchor": "world",
+        "dim": "minecraft:overworld",
+        "enabled": true,
+        "id": "shop_siltrosso_fish",
+        "kind": "shop_siltrosso_fish",
+        "tag": "ttl.npc.shop_siltrosso_fish",
+        "x": -2427,
+        "y": 65,
+        "yaw": 180,
+        "z": -1500
+      },
+      {
+        "anchor": "world",
+        "dim": "minecraft:overworld",
+        "enabled": true,
+        "id": "shop_lubelius_almonry",
+        "kind": "shop_lubelius_almonry",
+        "tag": "ttl.npc.shop_lubelius_almonry",
+        "x": -3727,
+        "y": 68,
+        "yaw": 90,
+        "z": -790
+      },
+      {
+        "anchor": "world",
+        "dim": "minecraft:overworld",
+        "enabled": true,
+        "id": "shop_laura_hides",
+        "kind": "shop_laura_hides",
+        "tag": "ttl.npc.shop_laura_hides",
+        "x": 1325,
+        "y": 71,
+        "yaw": 0,
+        "z": 1302
+      },
+      {
+        "anchor": "world",
+        "dim": "minecraft:overworld",
+        "enabled": true,
+        "id": "shop_sainte_malukshure_harbour",
+        "kind": "shop_sainte_malukshure_harbour",
+        "tag": "ttl.npc.shop_sainte_malukshure_harbour",
+        "x": -2430,
+        "y": 64,
+        "yaw": 0,
+        "z": 1649
+      },
+      {
+        "anchor": "world",
+        "dim": "minecraft:overworld",
+        "enabled": true,
+        "id": "shop_ballachia_exchanger",
+        "kind": "shop_ballachia_exchanger",
+        "tag": "ttl.npc.shop_ballachia_exchanger",
+        "x": -2458,
+        "y": 72,
+        "yaw": 0,
+        "z": -469
+      },
+      {
+        "anchor": "world",
+        "dim": "minecraft:overworld",
+        "enabled": true,
+        "id": "shop_dwarf_village_chandler",
+        "kind": "shop_dwarf_village_chandler",
+        "tag": "ttl.npc.shop_dwarf_village_chandler",
+        "x": 1003,
+        "y": 72,
+        "yaw": 0,
+        "z": -1003
       }
     ]
   },
@@ -11844,6 +12309,17 @@ const TtlData = {
             "y": 67,
             "yaw": 0,
             "z": -1525
+          },
+          {
+            "facing": "north",
+            "ground_y": 66,
+            "id": "marris_armory",
+            "ref": "shop_marris_armory",
+            "role": "npc",
+            "x": -2108,
+            "y": 67,
+            "yaw": 180,
+            "z": -1488
           }
         ]
       },
@@ -11899,6 +12375,17 @@ const TtlData = {
             "y": 76,
             "yaw": -90,
             "z": 1380
+          },
+          {
+            "facing": "south",
+            "ground_y": 70,
+            "id": "laura_hides",
+            "ref": "shop_laura_hides",
+            "role": "npc",
+            "x": 1325,
+            "y": 71,
+            "yaw": 0,
+            "z": 1302
           }
         ]
       },
@@ -11912,6 +12399,17 @@ const TtlData = {
           -460
         ],
         "spot": [
+          {
+            "facing": "south",
+            "ground_y": 71,
+            "id": "ballachia_exchanger",
+            "ref": "shop_ballachia_exchanger",
+            "role": "npc",
+            "x": -2458,
+            "y": 72,
+            "yaw": 0,
+            "z": -469
+          },
           {
             "facing": "south",
             "ground_y": 71,
@@ -12041,6 +12539,17 @@ const TtlData = {
           {
             "facing": "south",
             "ground_y": 71,
+            "id": "dwarf_village_chandler",
+            "ref": "shop_dwarf_village_chandler",
+            "role": "npc",
+            "x": 1003,
+            "y": 72,
+            "yaw": 0,
+            "z": -1003
+          },
+          {
+            "facing": "south",
+            "ground_y": 71,
             "id": "street",
             "ref": "dwarf_road",
             "role": "place",
@@ -12163,6 +12672,97 @@ const TtlData = {
             "y": 70,
             "yaw": 90,
             "z": 52
+          }
+        ]
+      },
+      {
+        "anchor": "siltrosso",
+        "id": "siltrosso",
+        "radius": 48,
+        "road": [
+          -2434,
+          64,
+          -1504
+        ],
+        "spot": [
+          {
+            "facing": "north",
+            "ground_y": 64,
+            "id": "siltrosso_fish",
+            "ref": "shop_siltrosso_fish",
+            "role": "npc",
+            "x": -2427,
+            "y": 65,
+            "yaw": 180,
+            "z": -1500
+          }
+        ]
+      },
+      {
+        "anchor": "lubelius",
+        "id": "lubelius",
+        "radius": 48,
+        "road": [
+          -3736,
+          67,
+          -790
+        ],
+        "spot": [
+          {
+            "facing": "west",
+            "ground_y": 67,
+            "id": "lubelius_almonry",
+            "ref": "shop_lubelius_almonry",
+            "role": "npc",
+            "x": -3727,
+            "y": 68,
+            "yaw": 90,
+            "z": -790
+          }
+        ]
+      },
+      {
+        "anchor": "sainte_malukshure",
+        "id": "sainte_malukshure",
+        "radius": 32,
+        "road": [
+          -2428,
+          63,
+          1651
+        ],
+        "spot": [
+          {
+            "facing": "south",
+            "ground_y": 63,
+            "id": "sainte_malukshure_harbour",
+            "ref": "shop_sainte_malukshure_harbour",
+            "role": "npc",
+            "x": -2430,
+            "y": 64,
+            "yaw": 0,
+            "z": 1649
+          }
+        ]
+      },
+      {
+        "anchor": "spirit_gate",
+        "id": "spirit_gate",
+        "radius": 24,
+        "road": [
+          -286,
+          69,
+          348
+        ],
+        "spot": [
+          {
+            "facing": "north",
+            "ground_y": 69,
+            "id": "anchor",
+            "role": "arrival",
+            "x": -285,
+            "y": 70,
+            "yaw": 180,
+            "z": 346
           }
         ]
       },
@@ -13495,7 +14095,8 @@ const TtlData = {
           "gold": 5
         },
         "renown": 1,
-        "renown_cap": 5
+        "renown_cap": 5,
+        "stall_discount": 15
       },
       "guest_radius": 32,
       "guest_rep": 1,
@@ -14729,6 +15330,26 @@ const TtlData = {
         "label": "Schematics"
       },
       {
+        "id": "tools",
+        "label": "Tools and ore"
+      },
+      {
+        "id": "horse",
+        "label": "Horse gear"
+      },
+      {
+        "id": "fish",
+        "label": "Fish and sea goods"
+      },
+      {
+        "id": "holy",
+        "label": "Holy goods"
+      },
+      {
+        "id": "hides",
+        "label": "Monster hides"
+      },
+      {
         "id": "rumours",
         "label": "Rumours"
       },
@@ -15131,6 +15752,281 @@ const TtlData = {
         "item": "tensura:low_magisteel_gear_schematic",
         "stock": 1,
         "tier": 3
+      },
+      {
+        "base": {
+          "bronze": 30
+        },
+        "category": "tools",
+        "count": 1,
+        "id": "iron_pickaxe",
+        "item": "minecraft:iron_pickaxe",
+        "stock": 4,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 15
+        },
+        "category": "tools",
+        "count": 1,
+        "id": "iron_shovel",
+        "item": "minecraft:iron_shovel",
+        "stock": 4,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 25
+        },
+        "category": "tools",
+        "count": 1,
+        "id": "iron_axe",
+        "item": "minecraft:iron_axe",
+        "stock": 4,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 20
+        },
+        "category": "tools",
+        "count": 4,
+        "id": "iron_ingot4",
+        "item": "minecraft:iron_ingot",
+        "stock": 16,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 8
+        },
+        "category": "tools",
+        "count": 16,
+        "id": "coal16",
+        "item": "minecraft:coal",
+        "stock": 16,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 40
+        },
+        "category": "horse",
+        "count": 1,
+        "id": "saddle",
+        "item": "minecraft:saddle",
+        "stock": 4,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 80
+        },
+        "category": "horse",
+        "count": 1,
+        "id": "iron_horse_armor",
+        "item": "minecraft:iron_horse_armor",
+        "stock": 2,
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 150
+        },
+        "category": "horse",
+        "count": 1,
+        "id": "monster_saddle",
+        "item": "tensura:monster_saddle",
+        "stock": 2,
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 40
+        },
+        "category": "smithing",
+        "count": 1,
+        "id": "crossbow",
+        "item": "minecraft:crossbow",
+        "stock": 4,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 90
+        },
+        "category": "smithing",
+        "count": 1,
+        "id": "iron_chestplate",
+        "item": "minecraft:iron_chestplate",
+        "stock": 2,
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 5
+        },
+        "category": "fish",
+        "count": 4,
+        "id": "cod4",
+        "item": "minecraft:cooked_cod",
+        "stock": 64,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 7
+        },
+        "category": "fish",
+        "count": 4,
+        "id": "salmon4",
+        "item": "minecraft:cooked_salmon",
+        "stock": 64,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 3
+        },
+        "category": "fish",
+        "count": 16,
+        "id": "kelp16",
+        "item": "minecraft:dried_kelp",
+        "stock": 32,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 12
+        },
+        "category": "fish",
+        "count": 1,
+        "id": "fishing_rod",
+        "item": "minecraft:fishing_rod",
+        "stock": 8,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 60
+        },
+        "category": "fish",
+        "count": 1,
+        "id": "nautilus",
+        "item": "minecraft:nautilus_shell",
+        "stock": 2,
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 30
+        },
+        "category": "maps",
+        "count": 1,
+        "id": "spyglass",
+        "item": "minecraft:spyglass",
+        "stock": 4,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 6
+        },
+        "category": "provisions",
+        "count": 16,
+        "id": "wheat16",
+        "item": "minecraft:wheat",
+        "stock": 32,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 120
+        },
+        "category": "holy",
+        "count": 1,
+        "id": "silver_apple",
+        "item": "tensura:silver_apple",
+        "stock": 4,
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 80
+        },
+        "category": "holy",
+        "count": 1,
+        "id": "holy_rune",
+        "item": "irons_spellbooks:holy_rune",
+        "stock": 4,
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 600
+        },
+        "category": "holy",
+        "count": 1,
+        "id": "enchanted_silver_apple",
+        "item": "tensura:enchanted_silver_apple",
+        "stock": 1,
+        "tier": 3
+      },
+      {
+        "base": {
+          "bronze": 2000
+        },
+        "category": "holy",
+        "count": 1,
+        "id": "holy_chestplate",
+        "item": "tensura:holy_armaments_chestplate",
+        "stock": 1,
+        "tier": 4
+      },
+      {
+        "base": {
+          "bronze": 25
+        },
+        "category": "hides",
+        "count": 1,
+        "id": "monster_leather",
+        "item": "tensura:monster_leather_a",
+        "stock": 16,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 120
+        },
+        "category": "hides",
+        "count": 1,
+        "id": "monster_leather_chest",
+        "item": "tensura:monster_leather_chestplate_a",
+        "stock": 2,
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 60
+        },
+        "category": "hides",
+        "count": 1,
+        "id": "armorsaurus_scale",
+        "item": "tensura:armorsaurus_scale",
+        "stock": 4,
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 10
+        },
+        "category": "provisions",
+        "count": 4,
+        "id": "spear_toro_meat4",
+        "item": "tensura:cooked_spear_toro_meat",
+        "stock": 32,
+        "tier": 1
       },
       {
         "base": {
@@ -15540,6 +16436,111 @@ const TtlData = {
         "id": "englassia_books",
         "market": "englassia",
         "title": "Academy Bookseller"
+      },
+      {
+        "buys": true,
+        "goods": [
+          "iron_sword",
+          "shield",
+          "crossbow",
+          "arrows16",
+          "iron_helmet",
+          "iron_chestplate",
+          "saddle",
+          "iron_horse_armor",
+          "monster_saddle",
+          "rope"
+        ],
+        "id": "marris_armory",
+        "market": "marris",
+        "title": "Marris Armory"
+      },
+      {
+        "buys": true,
+        "goods": [
+          "cod4",
+          "salmon4",
+          "kelp16",
+          "fishing_rod",
+          "bread4"
+        ],
+        "id": "siltrosso_fish",
+        "market": "siltrosso",
+        "title": "Siltrosso Fishmonger"
+      },
+      {
+        "buys": true,
+        "goods": [
+          "bread4",
+          "wheat16",
+          "low_potion",
+          "silver_apple",
+          "holy_rune",
+          "enchanted_silver_apple",
+          "holy_chestplate"
+        ],
+        "id": "lubelius_almonry",
+        "market": "lubelius",
+        "title": "Church Almonry"
+      },
+      {
+        "buys": true,
+        "goods": [
+          "monster_leather",
+          "monster_leather_chest",
+          "armorsaurus_scale",
+          "spear_toro_meat4",
+          "meat4",
+          "leather_tunic"
+        ],
+        "id": "laura_hides",
+        "market": "laura",
+        "title": "Beast-hide Trader"
+      },
+      {
+        "buys": true,
+        "goods": [
+          "cod4",
+          "salmon4",
+          "kelp16",
+          "nautilus",
+          "spyglass",
+          "map",
+          "compass"
+        ],
+        "id": "sainte_malukshure_harbour",
+        "market": "sainte_malukshure",
+        "title": "Harbour Factor"
+      },
+      {
+        "buys": true,
+        "goods": [
+          "map",
+          "compass",
+          "spyglass",
+          "torches16",
+          "rope",
+          "bread4"
+        ],
+        "id": "ballachia_exchanger",
+        "market": "ballachia",
+        "title": "Ballachia Exchange"
+      },
+      {
+        "buys": true,
+        "goods": [
+          "iron_pickaxe",
+          "iron_shovel",
+          "iron_axe",
+          "iron_ingot4",
+          "coal16",
+          "torches16",
+          "rope",
+          "magic_ore_shard"
+        ],
+        "id": "dwarf_village_chandler",
+        "market": "dwarf_village",
+        "title": "Road Chandler"
       },
       {
         "buys": false,
@@ -18468,10 +19469,17 @@ const TtlData = {
     },
     "shop": {
       "greeting": {
+        "ballachia_exchanger": "Coin changed, wants bought, supplies for the road. Ballachia keeps every traveller's purse moving.",
         "blumund_general": "Fresh bread, good rope, honest prices. Well, prices.",
         "dwarf_road_provisions": "Long road to Dwargon, short road to an empty belly. Bread, torches, rope: dwarven prices, which is to say fair ones.",
+        "dwarf_village_chandler": "Picks, shovels and good iron. The road eats tools; the village sells them.",
         "dwargo_smith": "Dwarven steel, stranger. Mind the edge, and mind your purse.",
-        "englassia_books": "Inks, books and scrolls. The academy's seal is on every one. Please do not read the spells aloud in here."
+        "englassia_books": "Inks, books and scrolls. The academy's seal is on every one. Please do not read the spells aloud in here.",
+        "laura_hides": "Hides from the great beasts of Eurazania. Carrion's hunters bring them in; I only take the coin.",
+        "lubelius_almonry": "The Church feeds the faithful. Bread for the road, and the Light's own apples for those it trusts.",
+        "marris_armory": "Falmuth steel and Marris saddles. Human coin only, and the Armory knows a monster when it sees one.",
+        "sainte_malukshure_harbour": "Whatever the ships bring in, the harbour sells. Charts, glass and the sea's own shells.",
+        "siltrosso_fish": "This morning's catch off the Rosso piers. Salted, dried or still flapping."
       }
     }
   },
@@ -19332,6 +20340,23 @@ const TtlData = {
           "flags": {
             "hero": 1
           }
+        }
+      },
+      {
+        "effects": {
+          "mood": {
+            "holy_church": 1
+          },
+          "stage": "ttl.world.milestone.church_in_tempest",
+          "story": "Two Saints of the Western Holy Church stay in Tempest and raise a church there. The Church and the monsters' nation speak as neighbours."
+        },
+        "id": "church_in_tempest",
+        "when": {
+          "kills": {
+            "hinata_sakaguchi": 1,
+            "luminous_valentine": 1
+          },
+          "milestone": "walpurgis_held"
         }
       },
       {

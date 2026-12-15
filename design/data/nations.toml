@@ -174,6 +174,44 @@ rebuilding_upkeep = 0.5
 champion_hours = 24
 champion_renown = 5
 
+# Covert operations (SO-I4: intel/covert.js; SOCIETY_RESEARCH I4, ECONOMY_POLITICS_DESIGN §5.10; Yasuke's go 09/12/2026). One op a
+# nation a world day, run by the owner while a named subordinate holds `office` (the spymaster). Coins from the owner's purse are
+# a sink (`covert:<op>`), x cost_mult by safety; smear, bribe and disrupt also pay `road` through TtlRoads.pay (the dark road's
+# karma, balance and wronged faction; roads.toml route fields). success / exposure are percent by safety. A target under
+# counter-intelligence blocks every op for its days and exposes the first. Exposed: `news` in #world-news ({actor}, {what},
+# {target}), the actor -exposed_renown, the actor's nation the dark heat covert_exposed (notice.toml), the victim a casus belli
+# for casus_days. Tune so it never decides a war: no op touches blocks, items, skills or a soul's own story.
+[covert]
+enabled = true
+office = "envoy"
+safety = ["cheap", "normal", "covert"]
+cost_mult = { cheap = 1.0, normal = 1.5, covert = 2.5 }
+success = { cheap = 60, normal = 75, covert = 90 }
+exposure = { cheap = 40, normal = 20, covert = 8 }
+exposed_renown = 10
+casus_days = 30
+news = "{actor} was caught {what} against {target}."
+verbs = { smear = "spreading lies", bribe = "bribing officials", disrupt = "sabotaging trade" }
+
+[covert.op.smear]
+cost = { silver = 4 }
+rep = 5                        # the target's owner -5 with the named faction
+road = { chaos = 1, balance = "dark_deed", victim = -2, renown = -2 }
+
+[covert.op.bribe]
+cost = { silver = 5 }
+rep = 5                        # the actor +5, halved for every bribe of that faction this week (5, 2, 1, 0)
+road = { chaos = 1, balance = "dark_deed" }
+
+[covert.op.disrupt]
+cost = { silver = 8 }
+days = 7                       # the target's trade pacts (E1) pay neither side
+road = { chaos = 1, balance = "dark_deed", renown = -2 }
+
+[covert.op.counter]
+cost = { silver = 3 }
+days = 3
+
 # The typed treaty ledger (SO-P1 + SO-I3, nations/treaties.js). Both owners sign; offers lapse after offer_hours. Breaking a
 # treaty (by hand, by declaring war through it, or the old /ttl nation unally) costs the breaker's owner break_renown
 # renown, marks the nation an oathbreaker for oathbreaker_days (one band worse at every canon market) and gives the victim

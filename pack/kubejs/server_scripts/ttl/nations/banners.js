@@ -199,6 +199,7 @@ const TtlBanners = {
     x.post = this.post(b)
     x.postAt = Date.now()
     TtlSub.save(server, uuid, rec)
+    if (typeof TtlBook !== 'undefined') TtlBook.mark(player, 'cmd', 'post') // chapter 26
     console.info(`[ttl] banners: #${x.id} ${x.tname} of ${player.username} guards banner #${b.id}`)
     return { x: x, b: b }
   },

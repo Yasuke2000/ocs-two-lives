@@ -1,16 +1,16 @@
 # Spirit domain with its gate (life/spirit_domain.js, builds spirit_gate + spirit_dwelling, dimension ttl:spirit_domain).
-# Needs the placer to have run (~1 min after start): `ttl spiritdomain where` must list both builds as placed. The gate is
-# an overworld build of life/builds.js: on an own world it is hand-built (an inert arch, F4) and never placed by the
-# script, so the test is skipped there (@placers); spirit_domain.rcon checks the Dwelling alone. Stays @placers with the
-# own-world spots (26/11): the arch is inert on purpose (receipt f4_spirit_gate.json: no portal blocks, no teleport, the
-# repo's spirit_gate.nbt deliberately not used), so a doorway there is an owner decision about the build, not a spot. Each
-# `expect` throws "ttl: expected ..." on a wrong answer, which `server.sh test-all` counts as a failure.
+# Needs the placer to have run (~1 min after start) where the placers run: `ttl spiritdomain where` must list both builds.
+# Runs on both worlds (no @placers since 09/12): on an own world the gate was hand-placed from the same blueprint (29/11,
+# receipt live_builds/batch2.md) and its anchor is the own spot spirit_gate (design/data/own/spots.toml, role arrival),
+# which stands in for the placer's record `ttl.build.spirit_gate.at`; before that spot the arch was inert there.
+# spirit_domain.rcon checks the Dwelling alone. Each `expect` throws "ttl: expected ..." on a wrong answer, which
+# `server.sh test-all` counts as a failure.
 # 1. A Life 1 bot is refused: it is put in the gate's doorway and the log says "[ttl] spirit domain: refused
 #    TtlBotSpiritL1 (life1)" (confine.js may bounce it to the Mortal Realm afterwards; either way it is not inside).
 # The sleeps after a walk outlast the gate's 4 second cooldown, so the next doorway answers.
-# 2. A Life 2 bot enters by `tp`, and by walking into the doorway, and returns through the arch.
-@placers
-ttl spiritdomain where
+# 2. A Life 2 bot enters by `tp`, and by walking into the doorway, and returns through the arch onto the gate's anchor
+#    (on an own world `ttl spots verify spirit_gate` then checks that spot's floor and headroom in the loaded chunk).
+@expect 5 Spirit gate \(minecraft:overworld\): -?[0-9]+ -?[0-9]+ -?[0-9]+ \((placed|own spot)\) :: ttl spiritdomain where
 ttlbot spawn TtlBotSpiritL1
 @sleep 2
 ttl spiritdomain walk TtlBotSpiritL1 gate
@@ -38,6 +38,7 @@ ttl spiritdomain expect TtlBotSpirit in
 ttl spiritdomain walk TtlBotSpirit back
 @sleep 5
 ttl spiritdomain expect TtlBotSpirit out
+ttl spots verify spirit_gate
 ttl spiritdomain walk TtlBotSpirit gate
 @sleep 5
 ttl spiritdomain expect TtlBotSpirit in

@@ -157,6 +157,7 @@ const TtlDefence = {
     x.post = mine
     x.postAt = Date.now()
     TtlSub.save(server, uuid, rec)
+    if (typeof TtlBook !== 'undefined') TtlBook.mark(player, 'cmd', 'post') // chapter 26
     var f = this.find(server, at.nat.key, at.s.n)
     if (f.s) {
       TtlSettle.log(f.s, `${x.tname} stands guard (${player.username})`)

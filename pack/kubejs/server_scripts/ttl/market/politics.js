@@ -35,6 +35,7 @@ const TtlPolitics = {
   KEY: 'ttl.politics',
   stepFns: [],
   refusalFns: [],
+  testMonster: {},
 
   conf() {
     return (TtlData.market && TtlData.market.politics) || {}
@@ -119,6 +120,7 @@ const TtlPolitics = {
   },
 
   monster(player) {
+    if (this.testMonster[TtlLife.uuid(player)]) return true // `ttl politics test monster <player> on` (EP7 shops.rcon)
     if (typeof TtlNecro === 'undefined') return false
     var race = String(TtlNecro.race(player) || '').replace(/^.*:/, '')
     return !!race && (this.part('church').monster_races || []).map(String).indexOf(race) >= 0
@@ -233,6 +235,14 @@ const TtlPolitics = {
         console.warn(`[ttl] politics: sense unreadable: ${e}`)
       }
     }
+    // EP7: market.toml `refuse_monsters` ("always" or a band: refused while the soul's band with the market's faction is
+    // that band or worse) for souls of a monster race (Marris: the Falmuth seed; Lubelius: at Unfriendly).
+    var rm = String(market.refuse_monsters || '')
+    if (rm && this.monster(player)) {
+      var fac = String(market.faction || '')
+      var shut = rm === 'always' || !fac || TtlRep.rank(TtlRep.band(player, fac)) <= TtlRep.rank(rm)
+      if (shut) return rm === 'always' ? 'The clerks here serve no monster.' : `They serve no monster at ${TtlRep.band(player, fac)} standing.`
+    }
     for (var i = 0; i < this.refusalFns.length; i++) {
       try {
         var r = this.refusalFns[i](server, player, market)
@@ -333,6 +343,10 @@ const TtlPolitics = {
         console.info(`[ttl] politics: trade pact ${t.a}-${t.b} pays nothing (at war)`)
         return
       }
+      if (typeof TtlCovert !== 'undefined' && (TtlCovert.disrupted(server, t.a) || TtlCovert.disrupted(server, t.b))) {
+        console.info(`[ttl] politics: trade pact ${t.a}-${t.b} pays nothing (disrupted, SO-I4)`)
+        return
+      }
       ;[[t.a, t.b], [t.b, t.a]].forEach(pr => {
         var me = pr[0]
         var other = pr[1]
@@ -409,7 +423,7 @@ const TtlPolitics = {
 TtlDay.step(58, 'politics', (server, day) => TtlPolitics.pactDay(server, false))
 
 // Players: /ttl politics                        tariffs at the canon markets, war demand, your trade pacts
-// Ops:     /ttl politics test church <market> on|off | trade <buyer> <x> <z> <bronze> | home <player> <faction|none> | pact | reset
+// Ops:     /ttl politics test church <market> on|off | monster <player> on|off | trade <buyer> <x> <z> <bronze> | home <player> <faction|none> | pact | reset
 //          /ttl politics expect <player> tariff <market> <fraction> | trade <x> <z> ok|refused | taxplace <x> <z> ok|<reason> |
 //                                   waractive yes|no | pact <otherPlayer> <bronze> | hooks ok
 ServerEvents.commandRegistry(event => {
@@ -442,6 +456,10 @@ ServerEvents.commandRegistry(event => {
       v.church = v.church.filter(m => m !== a[1])
       if (a[2] !== 'off') v.church.push(a[1])
       TtlPolitics.write(s, v)
+    } else if (a[0] === 'monster') {
+      var mp = who(s, a[1])
+      if (a[2] === 'off') delete TtlPolitics.testMonster[TtlLife.uuid(mp)]
+      else TtlPolitics.testMonster[TtlLife.uuid(mp)] = true
     } else if (a[0] === 'trade') {
       var p = who(s, a[1])
       TtlLightman.onTrade(s, TtlLife.uuid(p), TtlLife.OVERWORLD, Number(a[2]), Number(a[3]), Number(a[4]), 'test')
@@ -454,7 +472,7 @@ ServerEvents.commandRegistry(event => {
       TtlNations.save(s, all)
     } else if (a[0] === 'pact') say(ctx, `politics: pact income paid ${TtlPolitics.pactDay(s, true)} bronze`)
     else if (a[0] === 'reset') s.persistentData.remove(TtlPolitics.KEY)
-    else throw 'politics test church <market> on|off | trade <buyer> <x> <z> <bronze> | home <player> <faction|none> | pact | reset'
+    else throw 'politics test church <market> on|off | monster <player> on|off | trade <buyer> <x> <z> <bronze> | home <player> <faction|none> | pact | reset'
     say(ctx, `politics: test ${a.join(' ')} done`)
     return 1
   }

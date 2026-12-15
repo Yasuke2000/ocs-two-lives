@@ -153,6 +153,7 @@ const TtlStanding = {
     this.write(server, v)
     var what = src === 'city' ? `city orders at ${TtlMarket.title(filter)}` : `guild culls up to rank ${filter}`
     console.info(`[ttl] standing: ${player.username} set #${sid} ${x.tname} on ${src} ${filter}`)
+    if (!player.stages.has('ttl.quest.req.first_order')) player.stages.add('ttl.quest.req.first_order') // GD-T13d: the request book's one-off
     player.tell(Text.gold(`${x.tname} will work ${what} by itself.`))
     return all[all.length - 1]
   },

@@ -358,7 +358,7 @@ base = { bronze = 800 }
 tier = 3
 stock = 1
 
-# ---- the first three shops (EP1: Blumund, Dwargon, Englassia; the other markets are EP7) ---------------------------
+# ---- the first three shops (EP1: Blumund, Dwargon, Englassia; the other markets: EP7 below) ---------------------------
 [[shop]]
 id = "blumund_general"
 market = "blumund"
@@ -388,6 +388,274 @@ id = "englassia_books"
 market = "englassia"
 title = "Academy Bookseller"
 goods = ["common_ink", "uncommon_ink", "rare_ink", "copper_spell_book", "iron_spell_book", "gold_spell_book", "scroll_firebolt_1", "scroll_heal_1", "scroll_fireball_3", "scroll_shield_2", "low_potion", "low_arcane_potion", "greater_healing", "full_potion"]
+buys = true
+
+# ---- EP7: the other canon markets (backlog 12/2026; ECONOMY_POLITICS_DESIGN §4.4). Items read from the jars (tensura 2.0.1.5,
+# irons_spellbooks 3.16.3); first prices beside the §4.5 table, tune from /ttl econ. --------------------------------------
+[[category]]
+id = "tools"
+label = "Tools and ore"
+[[category]]
+id = "horse"
+label = "Horse gear"
+[[category]]
+id = "fish"
+label = "Fish and sea goods"
+[[category]]
+id = "holy"
+label = "Holy goods"
+[[category]]
+id = "hides"
+label = "Monster hides"
+
+[[good]]
+id = "iron_pickaxe"
+item = "minecraft:iron_pickaxe"
+count = 1
+category = "tools"
+base = { bronze = 30 }
+tier = 1
+stock = 4
+[[good]]
+id = "iron_shovel"
+item = "minecraft:iron_shovel"
+count = 1
+category = "tools"
+base = { bronze = 15 }
+tier = 1
+stock = 4
+[[good]]
+id = "iron_axe"
+item = "minecraft:iron_axe"
+count = 1
+category = "tools"
+base = { bronze = 25 }
+tier = 1
+stock = 4
+[[good]]
+id = "iron_ingot4"
+item = "minecraft:iron_ingot"
+count = 4
+category = "tools"
+base = { bronze = 20 }
+tier = 1
+stock = 16
+[[good]]
+id = "coal16"
+item = "minecraft:coal"
+count = 16
+category = "tools"
+base = { bronze = 8 }
+tier = 1
+stock = 16
+[[good]]
+id = "saddle"
+item = "minecraft:saddle"
+count = 1
+category = "horse"
+base = { bronze = 40 }
+tier = 1
+stock = 4
+[[good]]
+id = "iron_horse_armor"
+item = "minecraft:iron_horse_armor"
+count = 1
+category = "horse"
+base = { bronze = 80 }
+tier = 2
+stock = 2
+[[good]]
+id = "monster_saddle"
+item = "tensura:monster_saddle"
+count = 1
+category = "horse"
+base = { bronze = 150 }
+tier = 2
+stock = 2
+[[good]]
+id = "crossbow"
+item = "minecraft:crossbow"
+count = 1
+category = "smithing"
+base = { bronze = 40 }
+tier = 1
+stock = 4
+[[good]]
+id = "iron_chestplate"
+item = "minecraft:iron_chestplate"
+count = 1
+category = "smithing"
+base = { bronze = 90 }
+tier = 2
+stock = 2
+[[good]]
+id = "cod4"
+item = "minecraft:cooked_cod"
+count = 4
+category = "fish"
+base = { bronze = 5 }
+tier = 1
+stock = 64
+[[good]]
+id = "salmon4"
+item = "minecraft:cooked_salmon"
+count = 4
+category = "fish"
+base = { bronze = 7 }
+tier = 1
+stock = 64
+[[good]]
+id = "kelp16"
+item = "minecraft:dried_kelp"
+count = 16
+category = "fish"
+base = { bronze = 3 }
+tier = 1
+stock = 32
+[[good]]
+id = "fishing_rod"
+item = "minecraft:fishing_rod"
+count = 1
+category = "fish"
+base = { bronze = 12 }
+tier = 1
+stock = 8
+[[good]]
+id = "nautilus"
+item = "minecraft:nautilus_shell"
+count = 1
+category = "fish"
+base = { bronze = 60 }
+tier = 2
+stock = 2
+[[good]]
+id = "spyglass"
+item = "minecraft:spyglass"
+count = 1
+category = "maps"
+base = { bronze = 30 }
+tier = 1
+stock = 4
+[[good]]
+id = "wheat16"
+item = "minecraft:wheat"
+count = 16
+category = "provisions"
+base = { bronze = 6 }
+tier = 1
+stock = 32
+[[good]]
+id = "silver_apple"
+item = "tensura:silver_apple"
+count = 1
+category = "holy"
+base = { bronze = 120 }
+tier = 2
+stock = 4
+[[good]]
+id = "holy_rune"
+item = "irons_spellbooks:holy_rune"
+count = 1
+category = "holy"
+base = { bronze = 80 }
+tier = 2
+stock = 4
+[[good]]
+id = "enchanted_silver_apple"
+item = "tensura:enchanted_silver_apple"
+count = 1
+category = "holy"
+base = { bronze = 600 }
+tier = 3
+stock = 1
+[[good]]
+id = "holy_chestplate"
+item = "tensura:holy_armaments_chestplate"
+count = 1
+category = "holy"
+base = { bronze = 2000 }
+tier = 4
+stock = 1
+[[good]]
+id = "monster_leather"
+item = "tensura:monster_leather_a"
+count = 1
+category = "hides"
+base = { bronze = 25 }
+tier = 1
+stock = 16
+[[good]]
+id = "monster_leather_chest"
+item = "tensura:monster_leather_chestplate_a"
+count = 1
+category = "hides"
+base = { bronze = 120 }
+tier = 2
+stock = 2
+[[good]]
+id = "armorsaurus_scale"
+item = "tensura:armorsaurus_scale"
+count = 1
+category = "hides"
+base = { bronze = 60 }
+tier = 2
+stock = 4
+[[good]]
+id = "spear_toro_meat4"
+item = "tensura:cooked_spear_toro_meat"
+count = 4
+category = "provisions"
+base = { bronze = 10 }
+tier = 1
+stock = 32
+
+[[shop]]
+id = "marris_armory"
+market = "marris"
+title = "Marris Armory"
+goods = ["iron_sword", "shield", "crossbow", "arrows16", "iron_helmet", "iron_chestplate", "saddle", "iron_horse_armor", "monster_saddle", "rope"]
+buys = true
+
+[[shop]]
+id = "siltrosso_fish"
+market = "siltrosso"
+title = "Siltrosso Fishmonger"
+goods = ["cod4", "salmon4", "kelp16", "fishing_rod", "bread4"]
+buys = true
+
+[[shop]]
+id = "lubelius_almonry"
+market = "lubelius"
+title = "Church Almonry"
+goods = ["bread4", "wheat16", "low_potion", "silver_apple", "holy_rune", "enchanted_silver_apple", "holy_chestplate"]
+buys = true
+
+[[shop]]
+id = "laura_hides"
+market = "laura"
+title = "Beast-hide Trader"
+goods = ["monster_leather", "monster_leather_chest", "armorsaurus_scale", "spear_toro_meat4", "meat4", "leather_tunic"]
+buys = true
+
+[[shop]]
+id = "sainte_malukshure_harbour"
+market = "sainte_malukshure"
+title = "Harbour Factor"
+goods = ["cod4", "salmon4", "kelp16", "nautilus", "spyglass", "map", "compass"]
+buys = true
+
+[[shop]]
+id = "ballachia_exchanger"
+market = "ballachia"
+title = "Ballachia Exchange"
+goods = ["map", "compass", "spyglass", "torches16", "rope", "bread4"]
+buys = true
+
+[[shop]]
+id = "dwarf_village_chandler"
+market = "dwarf_village"
+title = "Road Chandler"
+goods = ["iron_pickaxe", "iron_shovel", "iron_axe", "iron_ingot4", "coal16", "torches16", "rope", "magic_ore_shard"]
 buys = true
 
 # ---- Laplace (EP1b, market/laplace.js; ECONOMY_POLITICS_DESIGN §3.3, §4.6) ----------------------------------------------

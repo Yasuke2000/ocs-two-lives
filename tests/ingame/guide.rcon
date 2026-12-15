@@ -12,6 +12,11 @@ ttl npc
 # /ttl guide for players, and the NPC's right-click (/ttl talk) outside the Corridor: the main guide.
 execute as TtlBotGuide run ttl guide life2
 ttlguide check TtlBotGuide life2
+# EP8 + GD-DOC: the trade and rule sets.
+execute as TtlBotGuide run ttl guide trade
+ttlguide check TtlBotGuide trade
+execute as TtlBotGuide run ttl guide rule
+ttlguide check TtlBotGuide rule
 execute as TtlBotGuide run ttl talk
 ttlguide check TtlBotGuide main
 # A raw /ttlguide with its own pages.

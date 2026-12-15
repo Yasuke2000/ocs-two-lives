@@ -333,3 +333,154 @@ Come close and the choices appear in chat. `/ttl choice` shows them again. The f
 
 Nobody comes in half an hour? The world decides for you, and it is rarely kind.
 """
+
+# ---- trade (EP8, GRAND_DESIGN §5.3 "Alongside"): /ttl guide trade. The markets, coffers, roads and their side chapter 25.
+[[trade]]
+title = "Markets"
+body = """
+Every city keeps a *market*: shopkeepers who sell, a *coffer* that buys, and a mood called *prosperity*.
+
+- Right-click a shopkeeper and *Browse wares*. Blumund, Dwargo, Englassia, Marris, Siltrosso, Lubelius, Laura, Sainte-Malukshure, Ballachia and the dwarf village each have one.
+- A market sells its *specialities* cheap and its *imports* dear: Dwargo's steel, Siltrosso's fish, Laura's hides, Lubelius' bread.
+- Prices rise with what was bought today and fall with your *standing* there. Hostile souls are refused, and some cities refuse monsters: Marris always, Lubelius when it dislikes you.
+- Better goods need a guild rank or a friendly band.
+
+`/ttl market` shows every market's mood. Side chapter *Trade and Roads* walks you through it.
+"""
+
+[[trade]]
+title = "The city pays"
+body = """
+A share of every coin spent in a city goes into its *coffer*. The city pays only from what was spent there.
+
+- Every Market Day a city posts *wants*: goods it pays well for. A keeper's *Sell to the city* screen, or `/ttl shop wants <shop>`.
+- *City orders* (supplies, parcels, the weekly drive) are paid from the same coffer: *Work for the city* in the shop screen, or `/ttl req board city <market>`.
+- Prosperity rises with trade, safe roads and filled wants, and sinks with famine and monster waves.
+"""
+
+[[trade]]
+title = "Roads and crates"
+body = """
+Markets that a road joins trade with each other.
+
+- *Haul a crate:* buy a sealed trade crate at one market for another (`/ttl caravan haul <market>`) and hand it to a keeper there in time (`/ttl caravan deliver`). A road pays more than the wilds.
+- *Caravans* walk the roads on their own. Guard one, or rob one and pay for it.
+- A nation can *charter a road*: survey stakes, then `/ttl road charter quote` and `confirm`; its crew lays it stretch by stretch.
+"""
+
+[[trade]]
+title = "Words and contracts"
+body = """
+- *Fuze's desk* in the Blumund guild sells reports on other nations. One a day; the cheap ones are cheap for a reason.
+- *Laplace*, the masked jester, wanders between markets with rumours and rare goods.
+- A nation with a Warehouse can sign an *export contract* at a canon market (`/ttl contract offers <market>`): weekly deliveries, paid from that city's coffer.
+- `/ttl politics` shows the tariff your nation pays at each market and why.
+"""
+
+# ---- rule (GD-DOC + GD-T13d): /ttl guide rule. Ruling a nation and leading named monsters; side chapter 26 and the request
+# book (chapter 27).
+[[rule]]
+title = "The roster"
+body = """
+A monster you *name* can join your *roster*: `/ttl sub enlist` near it. Its name, strength, gear and level stay with it.
+
+- `/ttl sub list` and `/ttl sub card <id>`: your people and their *CP*, one number for how strong each is.
+- *Stow* sends one to rest (it leaves the world safely); *rouse* calls it back to your side.
+- Your slots are limited. A subordinate beyond them is *unsustained*.
+- A subordinate brought to 0 hp in battle is *downed*, not dead, unless the fight was lost badly.
+"""
+
+[[rule]]
+title = "Orders"
+body = """
+Awake subordinates near you follow orders: `/ttl sub order follow|hold|guard|protect|standdown`.
+
+- Put them in squads (`/ttl sub squad <id> a|b`) and give each squad a *stance*: line, wedge, guard or skirmish.
+- The *Command Baton* attacks what you point at; sneak with it for the *War Table*.
+- Inside Tempest's domain an aggressive order turns protective.
+"""
+
+[[rule]]
+title = "Odds"
+body = """
+Fights you are not there for are resolved by *the numbers*, the same numbers a live fight uses.
+
+- `/ttl battle forces`: what can be rated. `/ttl battle preview <force>`: your *win chance*, who may be downed, the supplies.
+- Leadership, the ground and paid supplies raise the odds. A General in office helps.
+- When a fight is due and you are close, the *horn* sounds and it is fought live (`/ttl battle horn`); far away it is resolved by the odds.
+- `/ttl battle log` keeps your last battles.
+"""
+
+[[rule]]
+title = "Posts"
+body = """
+Every subordinate has exactly *one post*, and a post keeps working while you are away:
+
+- *Guard* at a Build Desk (`/ttl settle guard assign <id>`), *worker* in a production building (`/ttl settle worker assign`), *trainee* or *instructor* at the dojo (`/ttl dojo train|instructor <id>`), *officer* of your nation (`/ttl nation office appoint`), *banner guard* in a war.
+- A posted subordinate is stowed: the post is a record, not a body.
+- Changing a post has a short cooldown.
+"""
+
+[[rule]]
+title = "The report"
+body = """
+When you come back, the *Great Sage* reports what happened while you were away: your nation, your people, the realm, the rumours.
+
+- `/ttl report menu`: the report screen. *Urgent* lines come first.
+- Coins your people earned wait in your *purse*: `/ttl report claim` collects them once.
+- With an *Envoy* in office, alerts reach you anywhere (the Thought Link).
+"""
+
+[[rule]]
+title = "Tribes"
+body = """
+The Jura's goblins, wolves, lizardmen and orcs live in *tribes*. Each has a chief: `/ttl tribe menu <tribe>` at it.
+
+- *Gifts* of food raise their attitude. A *duel* of champions earns respect.
+- At attitude 50 your nation's owner offers *protection* with free housing, and the tribe *swears* to you.
+- A sworn tribe sends *petitioners* to your Town Hall: name one (a roster slot) or settle it as a resident. Feed them, or after two weeks they leave.
+"""
+
+[[rule]]
+title = "The Forest Mandate"
+body = """
+*Treyni's* dryad warden at her shrine watches the threat of every Jura region. Threat rises each day; a high one starts monster waves.
+
+- A nation of village rank or more may *ask for a ward* over a region: `/ttl mandate ask <region>` at the shrine.
+- Keep it with *two won patrols a week* (expedition jobs patrol_jura_*). A ward without patrols lapses.
+- `/ttl mandate menu`: the regions, their threat and their wardens.
+"""
+
+[[rule]]
+title = "Requests"
+body = """
+Three boards post work every day, and one layer counts it: `/ttl req`.
+
+- *Guild:* bounties at a guild desk or from Fuze.
+- *City:* orders paid from a market's coffer (supplies, parcels, the weekly drive).
+- *Nation:* duties when something runs short: an empty Granary, a stalled site.
+
+Two paid city orders a day and a weekly coin cap keep it fair. The *Standing Requests* book (side chapter 27) keeps count; it never pays.
+"""
+
+[[rule]]
+title = "Standing orders"
+body = """
+A subordinate can work a board by itself, once a day, also while you are away: `/ttl sub standing <id> city <market>` or `guild [rank]`.
+
+- It earns half the pay and no guild points; supplies and odds are the battle numbers.
+- An empty coffer means no run that day. Contracts of Fuze are not delegable.
+- A disloyal subordinate stops. `/ttl sub standing <id> clear` ends the order.
+"""
+
+[[rule]]
+title = "The World's Notice"
+body = """
+The world watches your nation. Might, rank, standing and *heat* (oaths broken, cities sacked, calamities slain) add up to a tier: *Unremarked*, *Rumoured*, *Watched*, *Reckoned with*, *Calamity-rated*.
+
+- Five watchers judge you: the Free Guild, the western nations, the Church, Dwargon and the Demon Lords. Each is warm, cool or wary.
+- Higher tiers bring envoys: tribute, examiners, pacts, duels. `/ttl notice envoy` and `/ttl notice answer`.
+- Heat cools with time, and a tier falls after quiet days.
+
+`/ttl notice` shows your tier, the watchers and the rules in force.
+"""

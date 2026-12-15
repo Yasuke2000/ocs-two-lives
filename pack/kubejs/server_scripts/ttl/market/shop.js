@@ -393,6 +393,10 @@ const TtlShop = {
       }
     }
     if (typeof TtlMarket !== 'undefined') TtlMarket.sold(server, shop.market, price) // EP2: trade moves prosperity
+    if (typeof TtlBook !== 'undefined') { // chapter 25 (quests/book.js)
+      if (!this.market(shop.market).roving) TtlBook.markets(player, shop.market)
+      if (String(good.kind || '') === 'intel') TtlBook.mark(player, 'trade', 'intel')
+    }
     return { ok: true, price: price }
   },
 

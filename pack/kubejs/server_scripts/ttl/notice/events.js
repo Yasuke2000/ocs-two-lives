@@ -35,7 +35,9 @@
 //              at your border"), guild_desk (`/ttl notice desk open|post`: one guild board in a settlement, public duties for
 //              other souls, escrowed from the treasury plus a desk fee, a sink; `/ttl req board desk`), sanction / summons /
 //              the hearing (arena/council.js through TtlCouncil.listen and table), examiner's double dark heat (TtlNotice.heatFns).
-//              hero_eye waits for first_true_hero and a Church champion duel (not built: `soon = true`).
+//              hero_eye (tier 5, a cold Church, milestone first_true_hero): the envoy `champion` demands a champion duel,
+//              fought by the capital's garrison through CL4 like the fealty duel (force church_champion); won: heat -10 and the
+//              Church +1 step for 30 days; lost or refused: the Church's tariff doubled for 14 days (backlog 12/2026).
 // API: TtlNoticeEvents.offer(server, key, kind, opts) · open(server, key, id) · answer(server, player, choice, ref) ·
 //      envoyRefusal(server, key, def) · candidates(server, key) · cool(server, key, n, why) · credit(server, player) ·
 //      feast(server, key) · guests(server, key) · queueForce(server, key, spec) · daily(server) · poll(server) · lines(server, key)
@@ -501,15 +503,7 @@ const TtlNoticeEvents = {
       TtlPacts.grant(server, key, e.w, `${e.kind} envoy`)
       out.push(`a court pact with ${this.wTitle(e.w)} (gift ${TtlEcon.text(gift.bronze)})`)
     }
-    if (c.tariff || c.church_tariff) {
-      var days = this.num(c.tariff_days, 14)
-      this.edit(server, key, r => {
-        r.tsteps = (r.tsteps || []).filter(t => Number(t.until) > now)
-        if (c.tariff) r.tsteps.push({ m: (TtlNotice.rowsFor('tariff_step', 'west')[0] || {}).markets || [], d: Number(c.tariff), until: now + days * this.D })
-        if (c.church_tariff) r.tsteps.push({ m: 'church', d: Number(c.church_tariff), until: now + days * this.D })
-      })
-      out.push(c.tariff ? `tariffs at Blumund and Marris +${c.tariff} step for ${days} days` : `the Church's tariff doubled for ${days} days`)
-    }
+    if (c.tariff || c.church_tariff) out.push(this.tariffEffect(server, key, c))
     if (c.force) {
       var fe = this.queueForce(server, key, { force: String(c.force), fk: String(c.force_kind || 'raid'), w: e.w, parent: e.id, win: c.win || null, lose: c.lose || null })
       out.push(`${(TtlBattle.force(String(c.force)) || { title: c.force }).title} within ${this.num(this.part('events').force_days, 7)} days`)
@@ -517,6 +511,18 @@ const TtlNoticeEvents = {
     }
     out = out.concat(this.applyPlain(server, key, c, e))
     return out
+  },
+
+  // An answer's or a fight's tariff steps (tariff: the west's markets; church_tariff: the Church's) for tariff_days days.
+  tariffEffect(server, key, c) {
+    var now = Date.now()
+    var days = this.num(c.tariff_days, 14)
+    this.edit(server, key, r => {
+      r.tsteps = (r.tsteps || []).filter(t => Number(t.until) > now)
+      if (c.tariff) r.tsteps.push({ m: (TtlNotice.rowsFor('tariff_step', 'west')[0] || {}).markets || [], d: Number(c.tariff), until: now + days * this.D })
+      if (c.church_tariff) r.tsteps.push({ m: 'church', d: Number(c.church_tariff), until: now + days * this.D })
+    })
+    return c.tariff ? `tariffs at Blumund and Marris +${c.tariff} step for ${days} days` : `the Church's tariff doubled for ${days} days`
   },
 
   // renown, rep, loyalty, title: the effects a fight's win / lose share with the answers.
@@ -680,6 +686,7 @@ const TtlNoticeEvents = {
         out.push(`${e.w} +${c.shift} step for ${this.num(c.shift_days, 14)} days`)
       }
       if (c.heat) out.push(`heat ${this.cool(server, key, Number(c.heat), `${e.force}:${held ? 'won' : 'lost'}`)}`)
+      if (c.tariff || c.church_tariff) out.push(this.tariffEffect(server, key, c)) // hero_eye: a lost champion duel
       out = out.concat(this.applyPlain(server, key, c, e))
     }
     console.info(`[ttl] notice: ${e.force} against ${this.name(server, key)} ${held ? 'beaten' : 'won'}${out.length ? `: ${out.join('; ')}` : ''}`)

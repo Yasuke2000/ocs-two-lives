@@ -1,0 +1,135 @@
+# Covert operations (SO-I4: intel/covert.js; design/data/nations.toml [covert]; +lines nations/treaties.js grantCasus,
+# market/politics.js pactDay). Two real nations on the Wave 0 probe platform: A's TtlBotCovNatA and B's TtlBotCovNatB, each
+# owner (with a second member: a nation needs two) with one fake roster record as its Envoy (the spymaster office). Rolls are pinned with `ttl covert test <p> seed
+# <success> <exposure>` (a roll under the percent succeeds / exposes). Costs at safety normal (x1.5): smear 4 silver = 60
+# bronze, bribe 5 silver = 75, counter 3 silver = 45 (1 silver = 10 bronze).
+#   1. Without a spymaster nothing runs and nothing is charged.
+#   2. A smears B with Blumund (success, hidden): B's owner -5 with Blumund, A's purse -60, no casus belli; one op a day.
+#   3. B sets counter-intelligence; A's bribe is blocked and exposed: no rep gained, B holds a casus belli against A, A's
+#      nation takes the covert_exposed heat (8).
+#   4. Bribes diminish: +5, then +2 the same week.
+#   5. Disrupt needs a trade pact on the target (none here: refused, nothing charged); the pact itself is in politics_market.
+# Expect in the log: "[ttl] covert: TtlBotCovA (TtlBotCovNatA) smear against TtlBotCovNatB (normal, ...): success",
+# "[ttl] covert: exposed: TtlBotCovNatA was caught bribing officials against TtlBotCovNatB."
+ttlbot spawn TtlBotProbe
+ttlbot spawn TtlBotCovA
+ttlbot spawn TtlBotCovB
+ttlbot spawn TtlBotCovA2
+ttlbot spawn TtlBotCovB2
+@sleep 3
+ttl probe setup
+@sleep 1
+ttl nation test TtlBotCovA drop
+ttl nation test TtlBotCovB drop
+ttl nation test TtlBotCovA2 leaveparty
+ttl nation test TtlBotCovB2 leaveparty
+ttl nation test TtlBotCovA leaveparty
+ttl nation test TtlBotCovB leaveparty
+ttl nation test TtlBotCovA life2
+ttl nation test TtlBotCovB life2
+ttl away test TtlBotCovA reset
+ttl away test TtlBotCovB reset
+clear TtlBotCovA
+clear TtlBotCovB
+execute in minecraft:overworld run tp TtlBotCovA 6 150 -2994
+execute in minecraft:overworld run tp TtlBotCovB -6 150 -2994
+ttl as TtlBotCovA ftbteams party create TtlBotCovPartyA
+ttl as TtlBotCovB ftbteams party create TtlBotCovPartyB
+ttl as TtlBotCovA ftbteams party invite TtlBotCovA2
+ttl as TtlBotCovA2 ftbteams party join TtlBotCovA
+ttl as TtlBotCovB ftbteams party invite TtlBotCovB2
+ttl as TtlBotCovB2 ftbteams party join TtlBotCovB
+ttl nation test TtlBotCovA boss1
+ttl nation test TtlBotCovB boss1
+ttl econ give TtlBotCovA 5000
+ttl econ give TtlBotCovB 5000
+ttl nation expect TtlBotCovA try_found_TtlBotCovNatA ok
+ttl nation expect TtlBotCovB try_found_TtlBotCovNatB ok
+ttl covert test TtlBotCovA reset
+ttl covert test TtlBotCovB reset
+ttl notice test TtlBotCovA reset
+ttl rep set TtlBotCovA dwargon 0
+ttl rep set TtlBotCovB blumund 0
+ttl sub test TtlBotCovA wipe
+ttl sub test TtlBotCovB wipe
+ttl sub test TtlBotCovA fast on
+ttl sub test TtlBotCovB fast on
+# 1. No spymaster: refused, nothing charged.
+clear TtlBotCovA
+ttl econ give TtlBotCovA 1000
+execute as TtlBotCovA run ttl covert smear TtlBotCovNatB blumund
+ttl covert expect TtlBotCovA used no
+ttl covert expect TtlBotCovA last none
+ttl econ expect TtlBotCovA balance 1000
+ttl sub test TtlBotCovA fake Shadoweye tensura:goblin 14 1 0 800 1 60 infantry
+ttl sub test TtlBotCovB fake Watcheye tensura:goblin 14 1 0 800 1 60 infantry
+ttl nation office test TtlBotCovA appoint envoy TtlBotCovA first
+ttl nation office test TtlBotCovB appoint envoy TtlBotCovB first
+ttl nation office expect TtlBotCovA counts envoy yes
+# 2. A smear, successful and hidden.
+ttl covert test TtlBotCovA seed 0 0.99
+execute as TtlBotCovA run ttl covert smear TtlBotCovNatB blumund
+ttl covert expect TtlBotCovA last ok
+ttl covert expect TtlBotCovA used yes
+ttl covert expect TtlBotCovB rep blumund -5
+ttl covert expect TtlBotCovB pend 0
+ttl covert expect TtlBotCovA casus TtlBotCovNatB no
+ttl econ expect TtlBotCovA balance 940
+# One operation a nation a day.
+execute as TtlBotCovA run ttl covert bribe dwargon TtlBotCovNatB
+ttl econ expect TtlBotCovA balance 940
+ttl covert expect TtlBotCovA rep dwargon 0
+# 3. Counter-intelligence: blocked and exposed.
+ttl covert test TtlBotCovA used off
+ttl econ give TtlBotCovB 500
+execute as TtlBotCovB run ttl covert counter
+ttl covert expect TtlBotCovB counter yes
+ttl notice test TtlBotCovA heatclear
+execute as TtlBotCovA run ttl covert bribe dwargon TtlBotCovNatB
+ttl covert expect TtlBotCovA last exposed
+ttl covert expect TtlBotCovA rep dwargon 0
+ttl covert expect TtlBotCovA casus TtlBotCovNatB yes
+ttl notice expect TtlBotCovA heat 8
+ttl econ expect TtlBotCovA balance 865
+# 4. Bribes diminish within a week: +5, then +2.
+ttl covert test TtlBotCovB reset
+ttl covert test TtlBotCovA used off
+ttl covert test TtlBotCovA seed 0 0.99
+ttl covert test TtlBotCovA bribes
+execute as TtlBotCovA run ttl covert bribe dwargon TtlBotCovNatB
+ttl covert expect TtlBotCovA rep dwargon 5
+ttl covert test TtlBotCovA used off
+execute as TtlBotCovA run ttl covert bribe dwargon TtlBotCovNatB
+ttl covert expect TtlBotCovA rep dwargon 7
+# 5. Disrupt: B holds no trade pact.
+ttl covert test TtlBotCovA used off
+execute as TtlBotCovA run ttl covert disrupt TtlBotCovNatB
+ttl covert expect TtlBotCovA used no
+ttl covert expect TtlBotCovB disrupted TtlBotCovNatB no
+execute as TtlBotCovA run ttl covert
+# Clean up.
+ttl covert test TtlBotCovA reset
+ttl covert test TtlBotCovB reset
+ttl notice test TtlBotCovA reset
+ttl rep set TtlBotCovA dwargon 0
+ttl rep set TtlBotCovB blumund 0
+ttl sub test TtlBotCovA wipe
+ttl sub test TtlBotCovB wipe
+ttl sub test TtlBotCovA fast off
+ttl sub test TtlBotCovB fast off
+ttl nation test TtlBotCovA drop
+ttl nation test TtlBotCovB drop
+ttl nation test TtlBotCovA2 leaveparty
+ttl nation test TtlBotCovB2 leaveparty
+ttl nation test TtlBotCovA leaveparty
+ttl nation test TtlBotCovB leaveparty
+ttl away test TtlBotCovA reset
+ttl away test TtlBotCovB reset
+clear TtlBotCovA
+clear TtlBotCovB
+ttl probe cleanup
+ttlbot remove TtlBotCovA
+ttlbot remove TtlBotCovB
+ttlbot remove TtlBotCovA2
+ttlbot remove TtlBotCovB2
+ttlbot remove TtlBotProbe

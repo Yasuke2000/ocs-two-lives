@@ -4006,6 +4006,8 @@ def check_feast(st: dict, subs: dict, data: dict) -> None:
     for k in ("minutes", "fair_p", "renown", "renown_cap", "entrants_max"):
         if not is_int(fe.get(k)) or fe[k] < 0:
             raise SystemExit(f"{w}.festival: {k} must be an integer >= 0")
+    if "stall_discount" in fe and (not is_int(fe["stall_discount"]) or not 0 <= fe["stall_discount"] <= 90):
+        raise SystemExit(f"{w}.festival: stall_discount is a percent 0-90 (Lightman's TradeCostEvent giveDiscount)")
     ranks = [str(r["id"]) for r in data.get("nations", {}).get("rank", [])]
     if fe.get("min_rank") not in ranks:
         raise SystemExit(f"{w}.festival: min_rank is a nations.toml rank ({', '.join(ranks)})")

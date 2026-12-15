@@ -390,6 +390,17 @@ const TtlQuestIds = {
       "wrecks_and_ruins": "34884FFE5F8393B9"
     }
   },
+  "side_command": {
+    "id": "7BFD9E48CEEC4026",
+    "quests": {
+      "feast": "4552AEA7E0B7E3C8",
+      "named": "5A16089BAF27B356",
+      "post": "1FA7E17757985530",
+      "report": "428D2502E53DB8E2",
+      "spar": "1EB74C588AF2CAD3",
+      "tribe": "6D1517B03EACBC60"
+    }
+  },
   "side_dwargon": {
     "id": "5C7AF5F86B9F0412",
     "quests": {
@@ -462,6 +473,21 @@ const TtlQuestIds = {
       "treyni_visit": "782264F2B6B57D9D"
     }
   },
+  "side_requests": {
+    "id": "61C173AC65695B44",
+    "quests": {
+      "city_card": "00AB23903611569C",
+      "city_day": "3E4D9292E7592985",
+      "city_week": "14154B8F69ED4B0A",
+      "first_order": "6ECA99A6B3A7F6A1",
+      "guild_card": "4020575C12C98590",
+      "guild_day": "633C79AF4297A2EE",
+      "guild_week": "6702C3191D978471",
+      "nation_card": "281F1F7A884272E4",
+      "nation_day": "1B00CDE6A98EDB9C",
+      "nation_week": "0345F79B5CBC732A"
+    }
+  },
   "side_roads": {
     "id": "6E95A57160C39301",
     "quests": {
@@ -472,6 +498,16 @@ const TtlQuestIds = {
       "knights_errand": "31FAE451B48E9B41",
       "long_roads": "4A578275C6CEFAF1",
       "marris": "077BAAE3A59A61F7"
+    }
+  },
+  "side_trade": {
+    "id": "4E786B674D936FFB",
+    "quests": {
+      "city_want": "36BDDFA24A2E9BF7",
+      "first_purchase": "6DD45168597941BB",
+      "haul": "415346975707367C",
+      "intel": "730DDC150A45C030",
+      "three_markets": "0339207FF9C72942"
     }
   },
   "tempest_rises": {

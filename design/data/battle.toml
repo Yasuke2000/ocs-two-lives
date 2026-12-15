@@ -362,6 +362,15 @@ units = [{ npc = "temple_knight", n = 3 }]
 hours = 1
 context = "normal"
 
+# The Church champion (notice.toml hero_eye, the envoy `champion`, backlog 12/2026): a Temple Knight champion and her second,
+# Easy NPC temple knights fought by the numbers like the sortie.
+[[force]]
+id = "church_champion"
+title = "a Church champion and her second"
+units = [{ npc = "temple_knight", n = 2 }]
+hours = 1
+context = "normal"
+
 # The majin envoy's retinue (the fealty duel): a knight spider, a calibrated Tensura type (live when a member stands near).
 [[force]]
 id = "majin_envoy"

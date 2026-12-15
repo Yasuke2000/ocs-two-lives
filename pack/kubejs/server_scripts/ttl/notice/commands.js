@@ -170,6 +170,15 @@ ServerEvents.commandRegistry(event => {
   var expect = ctx => {
     var s = server(ctx)
     var a = words(ctx)
+    if (a[0] === 'pactmilestone') {
+      // `pactmilestone <watcher> yes|no`: that watcher's pact milestone is reached (C13 church_in_tempest), no soul needed
+      var pd = TtlPacts.def(a[1])
+      if (!pd) throw `no pact for watcher ${a[1]}`
+      var pm = pd.milestone === undefined ? 'yes' : TtlNotice.milestone(s, pd.milestone) ? 'yes' : 'no'
+      if (pm !== a[2]) throw `expected pact milestone of ${a[1]} ${a[2]}, got ${pm}`
+      say(ctx, `notice: pact milestone of ${a[1]} ${pm} as expected`)
+      return 1
+    }
     var p = who(s, a[0])
     var want = a[a.length - 1]
     var key = keyOf(s, p)
