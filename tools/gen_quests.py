@@ -47,7 +47,8 @@ TASK_TYPES = {"item", "kill", "dimension", "structure", "biome", "advancement", 
 REWARD_TYPES = {"item", "xp", "xp_levels", "stage", "command"}
 # `lane` and `col` were the hand layout before quest_layout.py; they are still accepted and ignored. `pin = [x, y]` fixes a spot.
 QUEST_KEYS = {"key", "title", "subtitle", "icon", "deps", "min_deps", "lane", "col", "pin", "text", "karma", "tasks", "rewards",
-              "optional", "shape", "size", "hide_until_deps_complete", "repeatable", "cooldown", "path", "path_hidden", "lore"}
+              "optional", "shape", "size", "hide_until_deps_complete", "repeatable", "cooldown", "path", "path_hidden", "lore",
+              "invisible"}
 PATHS = ("light", "dark")  # story lanes (design/architecture/story-characters.md §3): stages ttl.path.light / ttl.path.dark
 STAGE_RE = re.compile(r"^ttl(\.[a-z0-9_]+)+$")
 # Stages a reward may set or clear. Everything else (ttl.life*, ttl.tier.*, ttl.race.*, ttl.boss.*, ttl.faction.*,
@@ -466,6 +467,9 @@ def build_chapter(src: Path, data: dict, lang: dict, index: dict | None = None,
             quest["size"] = float(q["size"])
         if q.get("optional"):
             quest["optional"] = True
+        if q.get("invisible"):
+            # a card (GD-T13d): never shown, its stage task still auto-submits and unlocks the quests that depend on it
+            quest["invisible"] = True
         if q.get("cooldown") and not q.get("repeatable"):
             raise QuestError(f"{where}: `cooldown` needs `repeatable = true`")
         if q.get("repeatable"):

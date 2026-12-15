@@ -8,8 +8,8 @@
 //   Effects        per [[pact]] row: dwargon fee_mult (specialist hire fee, settle/specialists.js feeFns) and slots (+ masters
 //                  per settlement, specialists.js +line); guild no_challenge, survey (survey jobs a week at most) and desk_any
 //                  (the guild_desk rule at any stance); west favoured (tariff -9 at those markets from favoured_tier) and
-//                  no_tribute; lords no_fealty and tariff0 (markets at tariff 0); church needs `milestone` (C13, not yet in
-//                  world.toml: refused).
+//                  no_tribute; lords no_fealty and tariff0 (markets at tariff 0); church needs `milestone` (C13,
+//                  world.toml church_in_tempest).
 // API: TtlPacts.def(w) · has(server, key, w) · list(server, key) · cap(server, key) · can(server, key, w) -> '' | reason ·
 //      grant(server, key, w, why) · end(server, key, w, why) · effect(server, key, knob) -> [values] · feeMult · slots · daily
 // Storage: inside TtlNotice's record (server `ttl.notice`): pacts {"<watcher>": {until, at, by}}.

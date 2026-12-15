@@ -424,6 +424,7 @@ const TtlWorkers = {
     }
     x.post = this.post(L.s, L.b)
     x.postAt = Date.now()
+    if (typeof TtlBook !== 'undefined') TtlBook.mark(player, 'cmd', 'post') // chapter 26
     TtlSub.save(server, uuid, rec)
     L.b.worker = { kind: 'sub', sid: Number(x.id), owner: String(uuid), name: String(x.tname), since: Date.now(), days: 0 }
     L.b.lack = []

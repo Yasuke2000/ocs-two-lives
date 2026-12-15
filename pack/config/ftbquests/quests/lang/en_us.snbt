@@ -75,6 +75,13 @@
 		"It is the days just after the ogres were named. Tempest is still a building site: tents beside the first timber houses, Kaijin's forge smoking on the west road, Shuna's looms in the east, a palisade begun only on one side. Everything you carry in can become part of the town."
 	]
 	chapter.49DCD771BA645C79.title: "Tempest Rises"
+	chapter.4E786B674D936FFB.chapter_subtitle: [
+		"Markets, coffers, crates and the roads between them."
+		"Every city of the Tensura world keeps a market: shopkeepers who sell, a coffer that pays for what the city wants, and roads that carry crates and caravans between them. Prices move with prosperity, standing and the news of the day."
+		""
+		"/ttl guide trade explains the markets. /ttl market shows every market's mood and wants."
+	]
+	chapter.4E786B674D936FFB.title: "Trade and Roads"
 	chapter.510BD166034B6331.chapter_subtitle: [
 		"Rank F to rank C: odd jobs of the Free Guild."
 		"Every reborn soul ends up at a guild counter sooner or later. The Free Guild takes anyone, pays in coin and asks no questions about where you came from: register, start at rank F with the herbs and the slimes, and work your way up the notice board."
@@ -97,6 +104,11 @@
 		"Every day there is wood to cut, mobs to clear and ground to cover. These quests reset a day after you claim them, for as long as you live, in either life. The rewards are small: food, a few torches and some experience."
 	]
 	chapter.60737BD25048CC9D.title: "Daily Deeds"
+	chapter.61C173AC65695B44.chapter_subtitle: [
+		"The daily and weekly rhythm of the guild, the cities and your nation."
+		"The guild posts bounties, the cities post orders paid from their coffers, and your nation posts duties when something runs short. This book only keeps count: the pay comes from the boards. /ttl req shows your requests and today's caps."
+	]
+	chapter.61C173AC65695B44.title: "Standing Requests"
 	chapter.642BF90BDFEF33CA.chapter_subtitle: [
 		"Errands of the forest, from the rim to Tempest."
 		"The Jura forest is wide, old and full of people who need a hand: wayfarers camped on the rim, merchants who will not walk alone, a goblin who keeps losing his spear, and a smith in Tempest who still owes his old street a crate of ore."
@@ -144,6 +156,13 @@
 		"Your soul has crossed. The Forest of Jura, the monster town of Tempest, the dwarves of Dwargon far to the north-east and Lake Siss to the east: this is the world of Tensura, and you are part of it now."
 	]
 	chapter.7BD0671B53FE48F5.title: "Reborn"
+	chapter.7BFD9E48CEEC4026.chapter_subtitle: [
+		"Names, posts, bouts, reports, feasts and tribes."
+		"A name is a bond. The monsters you name become your people: give them posts, train them, feed them, and the forest's tribes will come to you on their own. Your nation keeps working while you are away, and the Great Sage tells you what happened."
+		""
+		"/ttl guide rule explains the roster, orders, odds, posts, the report, the tribes and the Forest Mandate."
+	]
+	chapter.7BFD9E48CEEC4026.title: "Command and Stewardship"
 	chapter_group.089866DB8636BACD.title: "First Life — the Mortal Realm"
 	chapter_group.7B6B761336FD9E7D.title: "Second Life — Reborn in Tempest"
 	file.0000000000000001.title: "OCS Tensura: Two Lives"
@@ -157,6 +176,10 @@
 		"&7Needs: Forests of Fungus&r"
 	]
 	quest.000953FD111E508C.title: "Pork of the Nether"
+	quest.00AB23903611569C.quest_desc: [
+		"&7Needs: Open Your Eyes &8(Reborn)&7&r"
+	]
+	quest.00AB23903611569C.title: "The City Boards"
 	quest.00ECAE3FA494F924.quest_desc: [
 		"Craft a spyglass from two copper ingots and an amethyst shard. Use it to read distant villages, ships and ruins before you walk into them."
 		""
@@ -202,6 +225,18 @@
 		"&6Next life:&r Valor: kinds of foe count far more than numbers: each kind slain once adds 4 Valor karma; mob farms add almost nothing."
 	]
 	quest.02B959E613FF1864.title: "Know Your Enemy"
+	quest.0339207FF9C72942.quest_desc: [
+		"Buy something in three different cities. Each market has its specialities (sold cheap) and its imports (sold dear): Dwargo's steel, Englassia's ink, Siltrosso's fish, Laura's hides."
+		""
+		"&7&o“A merchant who knows three markets knows where the money is. A merchant who knows one only knows his own street.”&r"
+	]
+	quest.0339207FF9C72942.quest_subtitle: "Markets"
+	quest.0339207FF9C72942.title: "Three Markets"
+	quest.0345F79B5CBC732A.quest_desc: [
+		"Five nation duties in one week."
+	]
+	quest.0345F79B5CBC732A.quest_subtitle: "Nation, weekly"
+	quest.0345F79B5CBC732A.title: "Pillar of the Nation"
 	quest.035B523513482452.quest_desc: [
 		"Smelt six gold ingots. Gold is soft and useless in a tool, but the Nether and its piglins will want it."
 		""
@@ -569,6 +604,11 @@
 		"&6Next life:&r Valor: each new kind of foe you slay adds 4 Valor karma, so fortress dwellers are worth hunting."
 	]
 	quest.1351A538F40C5424.title: "Fortress"
+	quest.14154B8F69ED4B0A.quest_desc: [
+		"Five daily city orders in one week, or a share in a met weekly drive."
+	]
+	quest.14154B8F69ED4B0A.quest_subtitle: "City, weekly"
+	quest.14154B8F69ED4B0A.title: "The City's Friend"
 	quest.144A3DF14FC2676F.quest_desc: [
 		"Naming is how Rimuru lifted goblins and wolves far above their kin, and it left him drained for days. A monster only accepts a name when it submits to you (tamed, subdued, or loyal), and you need enough EP to pay for it. The book detects the naming itself, whoever you name."
 	]
@@ -751,6 +791,11 @@
 		"When the wolves are gone, the ants and spiders crawl in from the undergrowth. Hakurou says a town that cannot watch its own fields does not deserve them. Kill six giant ants and three black spiders."
 	]
 	quest.1A837B4EC88D3394.title: "Pests of the Forest"
+	quest.1B00CDE6A98EDB9C.quest_desc: [
+		"Do one of your nation's duties today (/ttl nation duties): a real shortage, an empty Granary or a stalled site."
+	]
+	quest.1B00CDE6A98EDB9C.quest_subtitle: "Nation, daily"
+	quest.1B00CDE6A98EDB9C.title: "A Duty Done"
 	quest.1B0A15FA1E2A4F8E.quest_desc: [
 		"Kill six goblins while you stand in Blumund's lands. Taken again each week at the guild hall: /ttl sidequest take goblin_raiders."
 		""
@@ -873,6 +918,13 @@
 	]
 	quest.1E7D098A7387BF0C.quest_subtitle: "Capstone"
 	quest.1E7D098A7387BF0C.title: "Friend of the Forges"
+	quest.1EB74C588AF2CAD3.quest_desc: [
+		"Win a sparring bout at your nation's training yard (/ttl dojo spar). Bouts are safe: the loser is only bruised for an hour, and a win against an equal or stronger opponent readies a subordinate for promotion."
+		""
+		"&7&o“Hakurou says a sword that never meets another learns nothing. The bruises say he is right.”&r"
+	]
+	quest.1EB74C588AF2CAD3.quest_subtitle: "Training"
+	quest.1EB74C588AF2CAD3.title: "A Bout at the Dojo"
 	quest.1ECB5979C243CC5A.quest_desc: [
 		"Go to Tempest’s south gate near x 0, z 40 and use /ttl story fight folgen. In this telling the field commander leads Falmuth’s attack. The people behind the gate need the road held long enough to get the wounded indoors."
 		""
@@ -905,6 +957,13 @@
 		"&6Next life:&r Faith for the advancement (+2), and Order: a protected village is a better one."
 	]
 	quest.1F9294FDE0A06C93.title: "Surge Protector"
+	quest.1FA7E17757985530.quest_desc: [
+		"Give a subordinate a post: a guard at your settlement's Build Desk, a worker in a production building, a trainee at the dojo, an officer of your nation or a banner guard. One post each, and a post keeps working while you are away."
+		""
+		"&7&o“Rigur leads the hunters, Kaijin keeps the forge, Gobta keeps the wolves busy. Every named one has a job.”&r"
+	]
+	quest.1FA7E17757985530.quest_subtitle: "Posts"
+	quest.1FA7E17757985530.title: "Everyone a Post"
 	quest.1FAE36E0A77AB7A0.quest_desc: [
 		"Dwarven armourers prize giant ant carapace for light plates. Hand in four."
 		""
@@ -1082,6 +1141,10 @@
 	]
 	quest.27A1BFDFF4CA46CE.quest_subtitle: "Cull"
 	quest.27A1BFDFF4CA46CE.title: "Clear the Rim Road"
+	quest.281F1F7A884272E4.quest_desc: [
+		"&7Needs: Open Your Eyes &8(Reborn)&7&r"
+	]
+	quest.281F1F7A884272E4.title: "Your Nation's Duties"
 	quest.2838EEA8E8718D5C.quest_desc: [
 		"The lake is calm again. In the story the victory is celebrated in Tempest, and then Yuuki walks in with a warning about Shizu's students (anime season 1, episode 20). Whichever road you took, the water gave something up: the forest's strongest now know what you are."
 		""
@@ -1407,6 +1470,13 @@
 		"&7Needs: Iron Age &8(A Mortal Life)&7&r"
 	]
 	quest.360847E3AB660F98.title: "Fresh Milk"
+	quest.36BDDFA24A2E9BF7.quest_desc: [
+		"Every Market Day a city posts its wants: goods it needs and pays for from its coffer. Open a keeper's \"Sell to the city\" screen (or /ttl shop wants <shop>) and hand in one unit of a want."
+		""
+		"&7&o“The coffer only holds what was spent in the city. A city that buys from you is a city that sold to others first.”&r"
+	]
+	quest.36BDDFA24A2E9BF7.quest_subtitle: "Coffers"
+	quest.36BDDFA24A2E9BF7.title: "The City Pays"
 	quest.36CA793DF8F0E397.quest_desc: [
 		"Bake twelve loaves of bread: three wheat each, one bench. Bread is the cheapest food you can carry far."
 		""
@@ -1513,6 +1583,11 @@
 	]
 	quest.3E147C63E6EEBB67.quest_subtitle: "The dark road"
 	quest.3E147C63E6EEBB67.title: "The Outcast's Mark"
+	quest.3E4D9292E7592985.quest_desc: [
+		"Complete a paid city order today: supplies or a parcel, taken and handed in at a shopkeeper (\"Work for the city\" in the shop screen)."
+	]
+	quest.3E4D9292E7592985.quest_subtitle: "City, daily"
+	quest.3E4D9292E7592985.title: "Work for the City"
 	quest.3E7E77BB944CF7E0.quest_desc: [
 		"Orcs eat everything and fear nothing, and they come in numbers. Cut ten of them down at the edge of their camp."
 	]
@@ -1555,6 +1630,10 @@
 		"Kaijin was exiled from Dwargon and now leads production in Tempest, with Kurobe at the next anvil. They forge the first proper tools and katana. Bring 16 iron ingots and 16 coal to his open smithy, south-west of the meeting pavilion."
 	]
 	quest.3FAB106A60C8B299.title: "Tools for Kaijin"
+	quest.4020575C12C98590.quest_desc: [
+		"&7Needs: Open Your Eyes &8(Reborn)&7&r"
+	]
+	quest.4020575C12C98590.title: "The Guild Board"
 	quest.40A33D79BFA6EAAC.quest_desc: [
 		"Walk five kilometres on foot. Boats and horses do not count here: the Realm teaches itself through your soles."
 		""
@@ -1577,6 +1656,13 @@
 		"To the east of Tempest lies Lake Siss and its marsh, home of the lizardmen."
 	]
 	quest.41478DC3F02993DE.title: "Lake Siss"
+	quest.415346975707367C.quest_desc: [
+		"Buy a sealed trade crate from a keeper for another market (/ttl caravan haul <market>) and carry it to a keeper there before the time runs out. Roads pay more than the wilds, and a crate of a wanted good pays more again."
+		""
+		"&7&o“Nobody opens a sealed crate. Nobody asks what rattles inside. That is the whole trade.”&r"
+	]
+	quest.415346975707367C.quest_subtitle: "Roads"
+	quest.415346975707367C.title: "A Sealed Crate"
 	quest.41D840952480F245.quest_desc: [
 		"The last post on the road to Lura, where Englassia's patrols turn back."
 		""
@@ -1598,6 +1684,13 @@
 		"North of the plaza the street climbs towards the royal terrace and the sound changes to hammers. This is where the kingdom's smiths live and work, house after house with a chimney."
 	]
 	quest.41FBD44B4319CA87.title: "The Forge Street"
+	quest.428D2502E53DB8E2.quest_desc: [
+		"Come back after time away and read the return report (/ttl report): what your nation, your people and the realm did while you were gone, and the coins that waited in your purse."
+		""
+		"&7&o“Report: the village held. Report: the wolves ate well. Report: Gobta did something. The Sage declines to elaborate.”&r"
+	]
+	quest.428D2502E53DB8E2.quest_subtitle: "Away"
+	quest.428D2502E53DB8E2.title: "The Sage Reports"
 	quest.4312441DAE604D7A.quest_desc: [
 		"The limestone caves on the south shore are a labyrinth that is both fortress and seat of government. Chief Avalos holds court there; his men will fight from its tunnels. Find the entrance in the marsh."
 	]
@@ -1648,6 +1741,13 @@
 		"Rimuru wants houses raised on stone, not set in the mud. Mildo marks each plot and the goblins carry rock to it. Hand in 64 cobblestone."
 	]
 	quest.44D8D55B843AB1D9.title: "Stone Footings"
+	quest.4552AEA7E0B7E3C8.quest_desc: [
+		"As your nation's owner, hold a feast at a Town Hall or an Inn (/ttl feast hold): meals from the Granary for everyone, loyalty for your people, and during it the Promotion rites and the honours."
+		""
+		"&7&o“Shuna cooked, Benimaru complained, Shion was kept away from the kitchen. A good feast.”&r"
+	]
+	quest.4552AEA7E0B7E3C8.quest_subtitle: "Feasts"
+	quest.4552AEA7E0B7E3C8.title: "A Feast for the Village"
 	quest.45F8FC6706DF4F4F.quest_desc: [
 		"Craft a fishing rod and catch ten fish. A river is the only larder that fills itself while you sit."
 		""
@@ -2089,6 +2189,15 @@
 	]
 	quest.59F4870034DD1420.quest_subtitle: "Begin the fight"
 	quest.59F4870034DD1420.title: "Wake the Calamity"
+	quest.5A16089BAF27B356.quest_desc: [
+		"Name a monster with Tensura's naming and enlist it: it joins your roster (/ttl sub list), keeps its name, its strength and its gear, and can be stowed and roused."
+		""
+		"&7&o“Naming costs magicules, and a name binds both ways. The goblin will remember who gave it one.”&r"
+		""
+		"&7Needs: Open Your Eyes &8(Reborn)&7&r"
+	]
+	quest.5A16089BAF27B356.quest_subtitle: "The roster"
+	quest.5A16089BAF27B356.title: "A Name Given"
 	quest.5A18E3FF986BF7B8.quest_desc: [
 		"Merchant Marlo wants to reach the dwarf village on the road to Dwargon along Jura's rim with his goods intact. Wolves and ants hunt the rim at dusk. He waits at the camp."
 		""
@@ -2334,6 +2443,11 @@
 		"&6Next life:&r Not scored directly."
 	]
 	quest.62FE2D23A04A949E.title: "Make It Yours"
+	quest.633C79AF4297A2EE.quest_desc: [
+		"Complete a paid guild bounty today (/ttl guild board, or /ttl req board guild)."
+	]
+	quest.633C79AF4297A2EE.quest_subtitle: "Guild, daily"
+	quest.633C79AF4297A2EE.title: "A Day's Bounty"
 	quest.6386322E39091298.quest_desc: [
 		"Craft a Sophisticated Storage chest. It holds the same things as a plain one and lets you label and keep them in order."
 		""
@@ -2469,6 +2583,11 @@
 	]
 	quest.66CC4813FDE91493.quest_subtitle: "The farming milestone"
 	quest.66CC4813FDE91493.title: "Harvest Home"
+	quest.6702C3191D978471.quest_desc: [
+		"Five daily guild bounties in one week, or a weekly bounty done."
+	]
+	quest.6702C3191D978471.quest_subtitle: "Guild, weekly"
+	quest.6702C3191D978471.title: "A Week on the Board"
 	quest.676B3C0CD67BEA89.quest_desc: [
 		"Optional. Return to Tempest with twelve loaves, eight lengths of white wool and four iron ingots. Submit all three parcels to earn Atonement. If you still have your one change of oath, /ttl story flip lets you return to the light road. Turning is your decision."
 		""
@@ -2564,6 +2683,13 @@
 		"East of the plaza the engineers keep their workshop, a hall of casings, shafts and turning cogs. Dwargon is the first place on this continent that runs machines. Look inside."
 	]
 	quest.6CF85FBDB2D29F4C.title: "The Engineers' Workshop"
+	quest.6D1517B03EACBC60.quest_desc: [
+		"Win a tribe of the Jura (/ttl tribe menu at its chief): gifts of food, duels of champions, then your protection with free housing. A sworn tribe sends petitioners to your Town Hall to be named or settled."
+		""
+		"&7&o“The goblins asked for protection. Rimuru gave them names. The rest is history, and a great deal of paperwork.”&r"
+	]
+	quest.6D1517B03EACBC60.quest_subtitle: "Tribes"
+	quest.6D1517B03EACBC60.title: "Sworn to the Village"
 	quest.6D9F1AE27AB34E17.quest_desc: [
 		"Rimuru wants to know what you will do once the gate is secure. Bring him your reserve of four iron ingots for hinges and latches. If you choose the optional spar, the boss core charges 40 Tempest reputation for a victory over Rimuru. Handing in the iron closes this road in peace."
 		""
@@ -2574,6 +2700,15 @@
 		"Gather hipokute grass, the magicule-rich herb the slime turned into full potions. Healing in this world starts here."
 	]
 	quest.6DAB90333F617B16.title: "Hipokute Herbs"
+	quest.6DD45168597941BB.quest_desc: [
+		"Buy anything from a shopkeeper of a city market: Blumund's grocer, Dwargo's weaponsmith, the academy's bookseller in Englassia, or a keeper in Marris, Laura, Lubelius and the other towns. Right-click the keeper and browse the wares."
+		""
+		"&7&o“Prices change with the city's prosperity and with what its people think of you. Today the price was fair. Mostly.”&r"
+		""
+		"&7Needs: Register at the Guild &8(The Notice Board)&7&r"
+	]
+	quest.6DD45168597941BB.quest_subtitle: "Markets"
+	quest.6DD45168597941BB.title: "A Fair Price"
 	quest.6DDF459E16D36563.quest_desc: [
 		"Act II ends with the King measured, one way or the other. Dwargon will remember what was done in its throne room, and so will everyone who trades with it. Claim the reward to close the act: it records Act II and applies its reputation (light: Dwargon +15; dark: Dwargon -20, Outcast Society +10)."
 	]
@@ -2596,6 +2731,13 @@
 		"&7Needs: Illagers &8(A Mortal Life)&7&r"
 	]
 	quest.6EC64E409D27BB66.title: "Keep the Peace"
+	quest.6ECA99A6B3A7F6A1.quest_desc: [
+		"Give a subordinate a standing order (/ttl sub standing <id> city <market>, or the roster card): it works that board once a day by itself, also while you are away, at half pay."
+		""
+		"&7&o“Rimuru slept for three days, and the village kept running. Somebody had told everyone what to do.”&r"
+	]
+	quest.6ECA99A6B3A7F6A1.quest_subtitle: "Standing orders"
+	quest.6ECA99A6B3A7F6A1.title: "Work While I Sleep"
 	quest.6ED182178A90CB23.quest_desc: [
 		"The Horde's envoy you met in the empty goblin huts was only the first word. Geld's army has a masked patron, Gelmud, who feeds the king's hunger with promises (anime season 1, episode 10), and an army that size needs strong blades more than it needs loyalty (our interpretation: the Outcast Society passes yours along)."
 		""
@@ -2706,6 +2848,13 @@
 		"&6Next life:&r Valor: reaching the Mortal End adds 30 Valor karma, once."
 	]
 	quest.7307AB7291AA44FF.title: "The Mortal End"
+	quest.730DDC150A45C030.quest_desc: [
+		"Fuze's desk in the Blumund guild sells intelligence reports on other nations: their treasury, their Might, their treaties. Buy one report."
+		""
+		"&7&o“Fuze never says where his reports come from. He only says that the cheap ones are cheap for a reason.”&r"
+	]
+	quest.730DDC150A45C030.quest_subtitle: "Intelligence"
+	quest.730DDC150A45C030.title: "Words for Sale"
 	quest.75DF64954F2CDD53.quest_desc: [
 		"Bring two chains to the site of the old seal. You seized Clayman’s seat and now want the Storm Dragon’s return to stand as a warning to anyone who contests it. The oath of service is our dark ending."
 		""
@@ -2984,30 +3133,40 @@
 	task.104B8021F4B0D46F.title: "Close Act VI"
 	task.10A9B0D9FDB07716.title: "Close Act II"
 	task.10CC2F1B73E2BFF4.title: "Defeat Gazel Dwargo"
+	task.10E8A9FAEF3680E3.title: "Buy from a city market's shopkeeper"
 	task.11FF2505E0F7C414.title: "Lake Siss"
 	task.127791122F8563BC.title: "Round of the town"
 	task.12A127FAEF3CA336.title: "Win 3 raids"
+	task.12F3EA80F2F3986D.title: "Buy in three different markets"
+	task.141F1E6591232978.title: "Read a return report with news in it"
+	task.144200598672933F.title: "Take a city order"
 	task.14426FA58D831A60.title: "Reach the lizardmen's caverns"
 	task.14622E57FD07FB48.title: "The lizardmen's caverns"
+	task.1576D6509A5140D9.title: "A paid city order today"
 	task.1596C6D9DA79C407.title: "Reach the dwarf village on the road"
+	task.15E7F4F15A9F19F1.title: "Enlist a named subordinate"
 	task.161E54C84D9E8838.title: "Complete Act V"
 	task.1759663838EF5C18.title: "Kaijin's forge"
 	task.17D592EE573097E0.title: "Ring a bell"
 	task.1879B97090F0AE42.title: "Use a cartography table"
 	task.1941063E33D88146.title: "The goblins' west cabin"
+	task.19567259FA7730CD.title: "A paid guild bounty today"
 	task.1AF1B3941AB0C2A6.title: "Complete Veldora’s trial"
 	task.1B39AC2E365FAE6E.title: "Act II is behind you"
 	task.1BEAD6EF3993D579.title: "Accept the job"
+	task.1C056157F95AA99A.title: "Swear a tribe to your nation"
 	task.1C3EE7D08EE03270.title: "Reach 100,000 EP"
 	task.1CA4EFBFAE517063.title: "In the orc camp"
 	task.1CA8315E44FADB34.title: "Reach the Blumund road camp"
 	task.1CFB2D4CF08DE204.title: "The plaza"
+	task.1D7BF01800A81F6A.title: "Buy an intelligence report"
 	task.1E0A8B8B75EA0EE6.title: "Earn Luminous’s blessing in her trial"
 	task.1E4A998DF8D59E82.title: "At the throne"
 	task.1EA77D442047F6F3.title: "Hold the seat taken from Clayman"
 	task.1EC1ABA15F8E90FF.title: "I have lived"
 	task.1F2F4BB4E76CDC16.title: "The dwarf village on the road"
 	task.1F403695AF9845CE.title: "Defeat Kirara"
+	task.1F53729429A0D14E.title: "Hold a feast"
 	task.1F5FFE1BE6B3BDE0.title: "The forge street"
 	task.1F9ACE25D4B1C257.title: "Complete Act VI"
 	task.1FAF096CC2C890E1.title: "Reach 20,000 EP"
@@ -3045,6 +3204,7 @@
 	task.2D6CA9699822D6C0.title: "The marsh battlefield"
 	task.2D8A954B2AF44E4C.title: "The Parrots and the Bats"
 	task.2E164C0ACED1E71D.title: "The orc camp"
+	task.2E55AE3F782BCCF4.title: "Sell one unit of a city's want"
 	task.2EACD8B0D25F6159.title: "Complete a trade and obtain coins"
 	task.2EF6869AEBD1585F.title: "Reach 5,000 EP"
 	task.2FFBEA11E0F5408E.title: "Defeat Folgen at the south gate"
@@ -3081,9 +3241,11 @@
 	task.3F8E55E93DFB7E00.title: "Stand on the Royal Plaza of Marris"
 	task.405D1883802C8096.title: "The checkpoint arch"
 	task.41C475618C602386.title: "Rigurd's chief hut"
+	task.45BDADECA86DE2B2.title: "A nation duty today"
 	task.45F254081D437D19.title: "The village knows me"
 	task.45FF7E5998443FA6.title: "Accept the job"
 	task.4679C65A8B3DA8E7.title: "Durn reaches the rim alive"
+	task.4685FCFE04333333.title: "Five dailies or a weekly this week"
 	task.46C27FDEF24F9561.title: "The reply delivered in time"
 	task.478FD1E282295650.title: "Reach Treyni's shrine"
 	task.47B864ADE645E832.title: "The Outcast contact on the south road"
@@ -3096,7 +3258,9 @@
 	task.4C90030DC29DA12C.title: "The engineers' workshop"
 	task.4E723D68430BC01A.title: "Visit Tempest"
 	task.4EAD38AC6EB13C67.title: "Defeat an Orc Disaster"
+	task.4EC2297EA1DD3A04.title: "Five duties this week"
 	task.4F566A11BEB23DCE.title: "Accept the job"
+	task.4FD69AA3349AD4EE.title: "Belong to a nation"
 	task.500F72A271CD0E5A.title: "Visit Londo’s guild district"
 	task.50B104CACAB4A729.title: "Accept the job"
 	task.50B139248A2F40A8.title: "Crafting a New Look"
@@ -3152,6 +3316,7 @@
 	task.6AC3E5510622E1A7.title: "Reach 10,000 EP"
 	task.6B69C767368342C3.title: "Tomas is back at the camp"
 	task.6C1FCB789CCEEC8F.title: "I am ready for the End"
+	task.6C30284406E41427.title: "Take a guild bounty"
 	task.6C603086A78DDBC5.title: "A life that counted"
 	task.6C60E016846082CD.title: "The guild knows your name"
 	task.6CBA12AF598F21BA.title: "I have walked in fire"
@@ -3160,6 +3325,7 @@
 	task.6EEEBCFEBE072D0B.title: "Hold credit for the Whirlpool Calamity"
 	task.6EFDF0EBE3FC7AFA.title: "Defeat Shogo"
 	task.6F1501F3111BE507.title: "I have walked the Realm"
+	task.6F5F4626EF257B81.title: "Five city orders or a met drive this week"
 	task.6FD269D0F066EC23.title: "Close Act IV"
 	task.70A037A68C4D45B0.title: "Use an anvil 5 times"
 	task.70A4AF5455A9C70B.title: "Enchant 10 items"
@@ -3185,6 +3351,7 @@
 	task.7641A6D55CCC6DB5.title: "Resistance begins"
 	task.773AAC4CE2A8C13F.title: "Defeat the Orc Lord"
 	task.77817FCE9220F991.title: "Rigurd's hut"
+	task.77980C69C7D82A0B.title: "Deliver a trade crate to another market"
 	task.7892E51F264ECCAD.title: "The orc camp"
 	task.78978BAD184A54F3.title: "Obtain an ability"
 	task.78A21175C39FD962.title: "Best Friends Forever"
@@ -3195,10 +3362,13 @@
 	task.794261E564FBED60.title: "The Outcast contact on the south road"
 	task.798EAAEA6091EF8B.title: "The old goblin village"
 	task.79E6D41847D1E679.title: "On the battlefield"
+	task.7A8861EA8AECD32F.title: "Win a dojo bout"
 	task.7ACD4CF3695BBD2B.title: "The burned ogre village"
 	task.7AE14A67985D723A.title: "Defeat Kyoya"
 	task.7B4249AE3E2796F6.title: "Reach 10,000 EP"
+	task.7B72BA19980CE596.title: "Give a standing order"
 	task.7C94E65510949CC0.title: "Hand in 32 torches"
+	task.7D8230839C66EF86.title: "Post a subordinate"
 	task.7E51A3FA6A85122A.title: "The south gate"
 	task.7E7251007E5FE150.title: "Meet Rimuru at the green"
 	task.7FFFB5C681F9B5D6.title: "Hand in 32 arrows"

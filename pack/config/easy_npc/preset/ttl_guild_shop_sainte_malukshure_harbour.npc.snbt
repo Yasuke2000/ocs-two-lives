@@ -1,0 +1,84 @@
+{
+  PresetMetadata:{
+    access:"PUBLIC",
+    author:"OCS Two Lives",
+    category:"Shops",
+    created:1790000000000L,
+    description:"The harbour factor on Sainte-Malukshure's quay: sea goods, spyglasses and charts.",
+    entityTypeId:"easy_npc:humanoid",
+    modified:1790000000000L,
+    name:"Harbour Factor",
+    variantType:"SUNNY",
+    version:"1.0.0"
+  },
+  data:{
+    ActionData:{
+      ActionEventSet:{
+        ON_INTERACTION:[
+          {
+            Type:"OPEN_DEFAULT_DIALOG"
+          }
+        ]
+      }
+    },
+    CustomName:'{"color":"#16A085","text":"Harbour Factor"}',
+    CustomNameVisible:1b,
+    DialogData:{
+      DialogDataSet:[
+        {
+          Buttons:[
+            {
+              Actions:[
+                {
+                  Cmd:"/ttl shop open sainte_malukshure_harbour",
+                  ExecAsUser:1b,
+                  PermLevel:0,
+                  Type:"COMMAND"
+                },
+                {
+                  Type:"CLOSE_DIALOG"
+                }
+              ],
+              Label:"button_browse",
+              Name:"Browse wares"
+            },
+            {
+              Actions:[
+                {
+                  Type:"CLOSE_DIALOG"
+                }
+              ],
+              Label:"button_leave",
+              Name:"Goodbye"
+            }
+          ],
+          Label:"default",
+          Name:"Harbour Factor",
+          Priority:5,
+          Texts:[
+            {
+              Text:"Whatever the ships bring in, the harbour sells. Charts, glass and the sea's own shells."
+            }
+          ]
+        }
+      ],
+      Type:"STANDARD"
+    },
+    EasyNPCVersion:3,
+    Invulnerable:1b,
+    ObjectiveData:{
+      ObjectiveDataSet:[
+        {
+          Type:"LOOK_AT_PLAYER"
+        },
+        {
+          Type:"LOOK_AT_RESET"
+        }
+      ]
+    },
+    PersistenceRequired:1b,
+    PresetUUID:[I;-1207542957,1421958726,-1485781481,1887019784],
+    VariantType:"SUNNY",
+    id:"easy_npc:humanoid"
+  }
+}

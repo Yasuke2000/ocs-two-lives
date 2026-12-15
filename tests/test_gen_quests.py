@@ -99,6 +99,24 @@ class ExistingBookTests(unittest.TestCase):
         self.assertEqual(stale, [])
         self.assertEqual(gen_quests.stale_chapters(files), [])
 
+    def test_request_book_ids_are_stable(self):
+        # GD-T13d: chapter 27's ids are what players' progress (and requests.rcon's resets) point at; renaming a key or
+        # the chapter would orphan every soul's book. These are the generated ids, pinned.
+        text = chapter_text(gen_quests.render(), "side_requests")
+        self.assertIn('id: "61C173AC65695B44"', text)  # the chapter
+        pinned = {"guild_card": "4020575C12C98590", "city_card": "00AB23903611569C", "nation_card": "281F1F7A884272E4",
+                  "guild_day": "633C79AF4297A2EE", "guild_week": "6702C3191D978471", "city_day": "3E4D9292E7592985",
+                  "city_week": "14154B8F69ED4B0A", "nation_day": "1B00CDE6A98EDB9C", "nation_week": "0345F79B5CBC732A",
+                  "first_order": "6ECA99A6B3A7F6A1"}
+        for key, qid in pinned.items():
+            self.assertEqual(gen_quests.qid("side_requests", key), qid, key)
+            self.assertIn(f'id: "{qid}"', text, key)
+        # seven quests and three invisible cards; the six day/week quests repeat and clear their own stage
+        self.assertEqual(text.count("invisible: true"), 3)
+        self.assertEqual(text.count("can_repeat: true"), 6)
+        for key in ("guild_day", "city_week", "nation_day"):
+            self.assertIn(f'stage: "ttl.quest.req.{key}"', quest_block(text, pinned[key]))
+
     def test_plain_stage_task_is_unchanged(self):
         text = chapter_text(render({"a.toml": one_quest('tasks = [{ type = "stage", stage = "ttl.life2" }]')}), "solo")
         self.assertIn("team_stage: false", text)

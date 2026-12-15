@@ -9,6 +9,10 @@
 // corridor soul in the doorway is refused with a Voice line (life/confine.js keeps them out of the overworld anyway,
 // so this is a safety net for staff and test setups). Nobody is sent before the Dwelling is placed, so no one drops into the
 // void. Checked twice a second for players near the gates only; a 4 second cooldown stops a soul bouncing between gates.
+// The own world (life/own_world.js): the placers are off there, so no `ttl.build.spirit_gate.at` record exists, and the gate
+// was hand-placed from the same blueprint, unrotated (29/11, receipt live_builds/batch2.md). Its anchor is the own spot
+// `spirit_gate` (role arrival, design/data/own/spots.toml, TtlOwnSpots.arrival), so the same TtlSpiritGate.portal box works;
+// without that spot the arch stayed inert (backlog 09/12). The placer's record wins where it exists (Lerfing, staging).
 // Ops: /ttl spiritdomain where | tp <player> | walk <player> gate|back | expect <player> in|out
 const TtlSpiritDomain = {
   DIM: 'ttl:spirit_domain',
@@ -24,12 +28,27 @@ const TtlSpiritDomain = {
     return server.persistentData.getInt(`ttl.build.${name}.version`) > 0
   },
 
-  // The anchor of a placed build as [x, y, z], or null.
+  // The anchor of a placed build as [x, y, z] (block x/z, feet y), or null: the placer's record, else (own world only) the
+  // site's own arrival spot, which stands in for that record there.
   at(server, name) {
     var text = String(server.persistentData.getString(`ttl.build.${name}.at`) || '')
-    if (!text) return null
-    var p = text.split(' ').map(Number)
-    return p.length === 3 && p.every(v => !isNaN(v)) ? p : null
+    if (text) {
+      var p = text.split(' ').map(Number)
+      return p.length === 3 && p.every(v => !isNaN(v)) ? p : null
+    }
+    var own = this.ownSpot(server, name)
+    return own ? [Math.floor(own.x), own.y, Math.floor(own.z)] : null
+  },
+
+  // The own world's arrival spot of site `name` ({x, y, z, yaw}), or null (not an own world, or no spot registered).
+  ownSpot(server, name) {
+    return typeof TtlOwnSpots !== 'undefined' ? TtlOwnSpots.arrival(server, name) : null
+  },
+
+  // Where `at` came from, for `where`: 'placed', 'own spot' or ''.
+  source(server, name) {
+    if (String(server.persistentData.getString(`ttl.build.${name}.at`) || '')) return 'placed'
+    return this.ownSpot(server, name) ? 'own spot' : ''
   },
 
   // An anchor-relative box [dx0, dy0, dz0, dx1, dy1, dz1] as an absolute box around the anchor.
@@ -57,6 +76,9 @@ const TtlSpiritDomain = {
       return false
     }
     var to = this.at(server, this.DWELLING)
+    // a puff where the soul leaves, so anyone watching the doorway sees it go
+    server.runCommandSilent(`execute at ${name} run particle minecraft:reverse_portal ~ ~1 ~ 0.4 0.8 0.4 0.05 40`)
+    server.runCommandSilent(`execute at ${name} run playsound minecraft:block.amethyst_block.resonate player @a ~ ~ ~ 0.8 1.2`)
     server.runCommandSilent(`execute in ${this.DIM} run tp ${name} ${to[0] + 0.5} ${to[1]} ${to[2] + 0.5} ${TtlSpiritDwelling.arrival_yaw} 0`)
     server.runCommandSilent(`execute in ${this.DIM} run playsound minecraft:block.beacon.activate player ${name} ${to[0]} ${to[1]} ${to[2]} 0.6 1.4`)
     if (!quiet) TtlCorridor.voice(server, name, 'You step through the gate. The spirits\' home opens around you.')
@@ -70,7 +92,9 @@ const TtlSpiritDomain = {
     var name = player.username
     var to = this.at(server, this.GATE)
     if (to) {
-      server.runCommandSilent(`execute in ${TtlLife.OVERWORLD} run tp ${name} ${to[0] + 0.5} ${to[1]} ${to[2] + 0.5} ${TtlSpiritGate.arrival_yaw} 0`)
+      var own = this.source(server, this.GATE) === 'own spot' ? this.ownSpot(server, this.GATE) : null
+      var yaw = own ? own.yaw : TtlSpiritGate.arrival_yaw
+      server.runCommandSilent(`execute in ${TtlLife.OVERWORLD} run tp ${name} ${to[0] + 0.5} ${to[1]} ${to[2] + 0.5} ${yaw} 0`)
     } else {
       TtlLife.toOverworld(server, player)
     }
@@ -162,7 +186,7 @@ ServerEvents.commandRegistry(event => {
     var server = ctx.source.getServer()
     var gate = D.at(server, D.GATE)
     var home = D.at(server, D.DWELLING)
-    say(ctx, `Spirit gate (${TtlLife.OVERWORLD}): ${gate ? gate.join(' ') : 'not placed'}`)
+    say(ctx, `Spirit gate (${TtlLife.OVERWORLD}): ${gate ? gate.join(' ') + ' (' + D.source(server, D.GATE) + ')' : 'not placed'}`)
     say(ctx, `Dwelling (${D.DIM}): ${home ? home.join(' ') : 'not placed'}`)
     return 1
   }

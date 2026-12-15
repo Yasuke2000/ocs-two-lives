@@ -100,6 +100,14 @@ const TtlTreaty = {
     return Number(((this.state(server).casus[String(victim)] || {})[String(against)]) || 0) > Date.now()
   },
 
+  // SO-I4 (intel/covert.js): an exposed covert op gives its victim a casus belli against the actor for `days` days.
+  grantCasus(server, victim, against, days) {
+    var v = this.state(server)
+    if (!v.casus[String(victim)]) v.casus[String(victim)] = {}
+    v.casus[String(victim)][String(against)] = Date.now() + Number(days || this.num(this.conf().casus_days, 30)) * this.D
+    this.write(server, v)
+  },
+
   // A soul's nation is an oathbreaker: market/shop.js lowers their band one step at every canon market.
   playerOathbreaker(server, player) {
     try {

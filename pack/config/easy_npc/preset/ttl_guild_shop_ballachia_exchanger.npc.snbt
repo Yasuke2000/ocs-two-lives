@@ -1,0 +1,84 @@
+{
+  PresetMetadata:{
+    access:"PUBLIC",
+    author:"OCS Two Lives",
+    category:"Shops",
+    created:1790000000000L,
+    description:"The exchanger of Ballachia's traveller court: road supplies, and the city's wants bought at a fair rate.",
+    entityTypeId:"easy_npc:humanoid",
+    modified:1790000000000L,
+    name:"Ballachia Exchanger",
+    variantType:"STEVE",
+    version:"1.0.0"
+  },
+  data:{
+    ActionData:{
+      ActionEventSet:{
+        ON_INTERACTION:[
+          {
+            Type:"OPEN_DEFAULT_DIALOG"
+          }
+        ]
+      }
+    },
+    CustomName:'{"color":"#D4AC0D","text":"Ballachia Exchanger"}',
+    CustomNameVisible:1b,
+    DialogData:{
+      DialogDataSet:[
+        {
+          Buttons:[
+            {
+              Actions:[
+                {
+                  Cmd:"/ttl shop open ballachia_exchanger",
+                  ExecAsUser:1b,
+                  PermLevel:0,
+                  Type:"COMMAND"
+                },
+                {
+                  Type:"CLOSE_DIALOG"
+                }
+              ],
+              Label:"button_browse",
+              Name:"Browse wares"
+            },
+            {
+              Actions:[
+                {
+                  Type:"CLOSE_DIALOG"
+                }
+              ],
+              Label:"button_leave",
+              Name:"Goodbye"
+            }
+          ],
+          Label:"default",
+          Name:"Ballachia Exchange",
+          Priority:5,
+          Texts:[
+            {
+              Text:"Coin changed, wants bought, supplies for the road. Ballachia keeps every traveller's purse moving."
+            }
+          ]
+        }
+      ],
+      Type:"STANDARD"
+    },
+    EasyNPCVersion:3,
+    Invulnerable:1b,
+    ObjectiveData:{
+      ObjectiveDataSet:[
+        {
+          Type:"LOOK_AT_PLAYER"
+        },
+        {
+          Type:"LOOK_AT_RESET"
+        }
+      ]
+    },
+    PersistenceRequired:1b,
+    PresetUUID:[I;-81643876,-334930879,-1540656010,1613328110],
+    VariantType:"STEVE",
+    id:"easy_npc:humanoid"
+  }
+}

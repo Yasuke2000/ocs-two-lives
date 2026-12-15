@@ -18,6 +18,7 @@
 #   8. Survey jobs: the guild (cold, tier 3) posts 3 a week.
 #   9. The examiner (the Church cold): a dark deed counts double while he stays; expelled: heat +6, a Temple Knight sortie.
 #  10. The guild's challengers via the director (notice_challenge), beaten. 11. Tier 4: the fealty envoy, the owner bows.
+#  12. Tier 5 (a pin), the Church cold and the first true hero: hero_eye's champion, refused, then a duel won.
 # Expect in the log: "[ttl] notice: tribute envoy (west) opens for TtlBotNevNat", "[ttl] notice: TtlBotNevNat pays tribute 500 bronze
 # into the marris coffer", "[ttl] notice: falmuth_patrol queued against TtlBotNevNat (raid)", "[ttl] pacts: TtlBotNevNat holds a
 # court pact with dwargon".
@@ -219,6 +220,45 @@ ttl notice test TtlBotNevA envoy fealty now
 execute as TtlBotNevA run ttl notice answer bow
 ttl notice expect TtlBotNevA event fealty done
 ttl notice expect TtlBotNevA heat 6
+# 12. hero_eye (backlog 12/2026): at tier 5 (a test pin: in play tier 5 opens with first_demon_lord) a cold Church sends its
+#     champion once the world has its first true hero. Without the milestone the rule is not in force; with it (fired under
+#     the world test mark) the envoy comes. Refused: the Church's tariff doubled for 14 days. Then a duel, beaten by the two
+#     guards at seed 0.01: heat -10 (12 -> 2; plain heat, a dark one would hold the Church cold for 14 days) and the Church
+#     +1 step (cold -> wary) for 30 days.
+ttl notice test TtlBotNevA evclear
+ttl notice test TtlBotNevA heatclear
+ttl notice test TtlBotNevA tier 5
+ttl rep set TtlBotNevA holy_church -30
+ttl notice expect TtlBotNevA stance church cold
+ttl notice expect TtlBotNevA rule hero_eye church null
+ttl notice expect TtlBotNevA can champion rule
+ttl world testmark
+ttl world milestone fire first_true_hero
+ttl notice expect TtlBotNevA stance church cold
+ttl notice expect TtlBotNevA rule hero_eye church 1
+ttl notice expect TtlBotNevA can champion ok
+ttl notice test TtlBotNevA envoy champion now
+ttl notice expect TtlBotNevA event champion open
+execute as TtlBotNevA run ttl notice answer refuse
+ttl notice expect TtlBotNevA event champion done
+ttl notice expect TtlBotNevA tsteps 1
+ttl notice test TtlBotNevA evclear
+ttl notice test TtlBotNevA heatclear
+ttl notice test TtlBotNevA heat war_declared
+ttl notice test TtlBotNevA heat war_won
+ttl notice expect TtlBotNevA heat 12
+ttl notice test TtlBotNevA envoy champion now nolimit
+execute as TtlBotNevA run ttl notice answer duel
+ttl notice expect TtlBotNevA event force queued
+ttl battle test seed 0.01 0.5
+ttl notice test TtlBotNevA runforce
+ttl notice expect TtlBotNevA event force done
+ttl settle defence expect TtlBotNevA lastraid held
+ttl notice expect TtlBotNevA heat 2
+ttl notice expect TtlBotNevA stance church wary
+ttl battle test reset
+ttl world testrestore
+ttl rep set TtlBotNevA holy_church 0
 ttl notice test TtlBotNevA tier 3
 # Clean up.
 ttl notice test TtlBotNevA evclear

@@ -11,7 +11,9 @@
 //                   volume / volume_div) to its P on Market Day).
 //   Tax Collector   lightmanscurrency:tax_block placed by anyone but a nation's owner, or outside the owner's claims, is
 //                   cancelled (TtlPolitics.taxRefusal). The rate cap is Lightman's own config [taxes] maxTaxRate.
-// TradeCostEvent is not used (players set their own prices; ECONOMY §5.7).
+//   TradeCostEvent  the festival's market fair (SO-E3, ECONOMY §5.10 E3; backlog 12/2026): a stall inside the claims of a
+//                   nation whose festival runs gives TtlFeast.fairPct percent off (settle.toml [feast.festival]
+//                   stall_discount 15 = x0.85, giveDiscount). Players still set their own prices; nothing else is changed.
 // API: TtlLightman.onTrade(server, buyerUuid, dim, x, z, bronze, why) (the PostTradeEvent body; test hook) · registered()
 const TtlLightman = {
   CLS: 'io.github.lightman314.lightmanscurrency.api.events.TradeEvent$',
@@ -19,7 +21,7 @@ const TtlLightman = {
   server: null,
 
   registered() {
-    return this.reg.pre === 'ok' && this.reg.post === 'ok'
+    return this.reg.pre === 'ok' && this.reg.post === 'ok' && this.reg.cost === 'ok'
   },
 
   // {uuid, dim, x, z} of a trade event, or null (no player, a network trader without a place).
@@ -59,6 +61,21 @@ const TtlLightman = {
     if (bronze > 0) this.onTrade(s, w.uuid, w.dim, w.x, w.z, bronze, 'trade')
   },
 
+  // The discount in percent for a trade at a stall at (dim, x, z) now: the host nation's festival (0 = none).
+  costPct(server, dim, x, z) {
+    if (typeof TtlFeast === 'undefined') return 0
+    return Number(TtlFeast.fairPct(server, TtlPolitics.landOf(server, dim, x, z))) || 0
+  },
+
+  cost(ev) {
+    var s = this.server
+    if (!s) return
+    var w = this.where(ev)
+    if (!w) return
+    var pct = this.costPct(s, w.dim, w.x, w.z)
+    if (pct > 0) ev.giveDiscount(pct)
+  },
+
   onTrade(server, uuid, dim, x, z, bronze, why) {
     var n = Math.floor(Number(bronze))
     if (!(n > 0)) return
@@ -74,12 +91,13 @@ const TtlLightman = {
   }
 }
 
-;[['pre', 'PreTradeEvent'], ['post', 'PostTradeEvent']].forEach(p => {
+;[['pre', 'PreTradeEvent'], ['post', 'PostTradeEvent'], ['cost', 'TradeCostEvent']].forEach(p => {
   try {
     var cls = Java.loadClass(TtlLightman.CLS + p[1])
     NativeEvents.onEvent(cls, ev => {
       try {
         if (p[0] === 'pre') TtlLightman.pre(ev)
+        else if (p[0] === 'cost') TtlLightman.cost(ev)
         else TtlLightman.post(ev)
       } catch (e) {
         console.error(`[ttl] lightman: ${p[1]} handler failed: ${e}`)

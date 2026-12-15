@@ -299,6 +299,7 @@ const TtlMarket = {
     TtlEcon.pay(server, player, Number(want.price), `want:${mid}:${good.id}`)
     if (typeof TtlObjectives !== 'undefined') TtlObjectives.countPlayer(server, player, 'wants', 1) // SO-M3
     console.info(`[ttl] market: ${name} sold ${good.id} to ${mid} for ${want.price} bronze (coffer ${st.coffer[mid]})`)
+    if (typeof TtlBook !== 'undefined') TtlBook.mark(player, 'trade', 'want') // chapter 25
     return { ok: true, paid: Number(want.price) }
   },
 
@@ -378,6 +379,8 @@ const TtlMarket = {
 
   title(id) {
     try {
+      var m = TtlShop.find((TtlData.market || {}).market, id) // EP7: a market's own `title` (Sainte-Malukshure, Dwarf Village)
+      if (m && m.title) return String(m.title)
       return TtlShop.cap(String(id))
     } catch (e) {
       return String(id)

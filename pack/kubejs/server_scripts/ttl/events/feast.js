@@ -237,6 +237,7 @@ const TtlFeast = {
     TtlSettle.saveAll(server, sall)
     var loyal = this.loyalty(server, key)
     console.info(`[ttl] feast: ${owner.rec.name} holds a ${mode} at ${ven.s.name} (${ven.where}): ${meals} meals (${h.subs} subordinates, ${h.residents} residents, ${visitors.length} guests), ${cost + fee} bronze, ${loyal} subordinates +${this.num(c.loyalty, 8)} loyalty`)
+    if (typeof TtlBook !== 'undefined') TtlBook.mark(player, 'cmd', 'feast') // chapter 26
     var self = this
     visitors.forEach(p => self.guest(server, key, p))
     if (envoys > 0) try { TtlNoticeEvents.feast(server, key) } catch (e) { console.error(`[ttl] feast: hosting the envoys failed: ${e}`) } // GD-T12b
@@ -277,6 +278,16 @@ const TtlFeast = {
       if (dirty) TtlSub.save(server, u, rec)
     })
     return n
+  },
+
+  // The festival's market fair at the stalls (SO-E3, ECONOMY §5.10 E3): the discount in percent (stall_discount, 15 = x0.85)
+  // for a trade at a stall inside nation `landKey`'s claims while its festival runs, else 0. Read by market/lightman.js on
+  // Lightman's TradeCostEvent (the player stalls of the host's nation market).
+  fairPct(server, landKey) {
+    if (!landKey) return 0
+    var f = this.active(server, String(landKey))
+    if (!f || f.mode !== 'festival') return 0
+    return Math.max(0, Math.min(90, Math.round(this.num(this.fest().stall_discount, 15))))
   },
 
   // The market fair of a festival: the host's nation market P + fair_p (EP6).
@@ -670,6 +681,7 @@ ServerEvents.commandRegistry(event => {
     var subOf = ref => TtlFeast.mine(s, p, ref)
     if (a[1] === 'open') got = f ? 'yes' : 'no'
     else if (a[1] === 'mode') got = f ? f.mode : 'none'
+    else if (a[1] === 'fair') got = String(TtlLightman.costPct(s, TtlLife.OVERWORLD, p.x, p.z)) // the stall discount where the soul stands
     else if (a[1] === 'guests') got = String(f ? Object.keys(f.guests).length : 0)
     else if (a[1] === 'entrants') got = String(f ? Object.keys(f.entrants).length : 0)
     else if (a[1] === 'happiness') {
@@ -685,7 +697,7 @@ ServerEvents.commandRegistry(event => {
       var h = TtlFeast.read(s).hist
       var last = h[h.length - 1]
       got = last && last.winner ? String(last.winner) : 'none'
-    } else throw 'feast expect <player> open|mode|guests|entrants|happiness|tryhold|tryrite|tryhonour|tryenter|rite|honour|winner ...'
+    } else throw 'feast expect <player> open|mode|fair|guests|entrants|happiness|tryhold|tryrite|tryhonour|tryenter|rite|honour|winner ...'
     if (got !== want) throw `feast ${a.join(' ')}: expected ${want}, got ${got}`
     say(ctx, `feast ${a.join(' ')} as expected`)
     return 1

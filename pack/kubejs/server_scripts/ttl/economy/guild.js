@@ -478,6 +478,7 @@ const TtlGuild = {
     if (e.b.kind === 'kill') t.last = this.killValue(server, player, e.b.target)
     g.taken[key] = t
     this.write(player, g)
+    if (!player.stages.has('ttl.quest.req.guild_open')) player.stages.add('ttl.quest.req.guild_open') // GD-T13d: the request book's guild card
     return e
   },
 

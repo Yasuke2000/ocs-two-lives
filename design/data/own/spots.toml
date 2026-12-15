@@ -23,6 +23,7 @@
 # and per site [[site.spot]]:
 #   id        unique within the site
 #   role      arrival   the site's arrival point (Tempest: where /ttl arrival falls back to and `ttl.tempest.arrival` stood)
+#                       (spirit_gate: the gate's anchor, standing in for `ttl.build.spirit_gate.at`, life/spirit_domain.js)
 #             npc       an npcs.toml [[spot]] (ref = its id): the NPC stands here instead of at its placer-relative offset
 #             place     a sidequests.toml [[place]] (ref = its id): the day spot (ambient adventurers, quest targets)
 #             inn       the night home of that place's adventurers (ref = the place id; the place needs an `inn`)
@@ -542,6 +543,16 @@ z = -1525
 facing = "south"
 note = "statue before the dais, north of the carpet"
 
+[[site.spot]]
+id = "marris_armory"
+role = "npc"
+ref = "shop_marris_armory"
+x = -2108
+ground_y = 66
+z = -1488
+facing = "north"
+note = "behind the south-east stall counter of the market plaza (stalls at x -2109..-2107, z -1489), facing the fountain (EP7 keeper)"
+
 # --- Laura (receipts laura_v3.json, laura_quarter.json, laura_inn.json): the palace's great hall (x 1325..1355, z 1155..1177,
 # floor feet y 110) with the throne on a dais at (1340, 111, 1159); the city quarter on the gate road (x 1302..1341,
 # z 1299..1466, 120..290 blocks south of the anchor: radius 300) with the inn "The Golden Fang" (Row B house 1, x 1322..1333,
@@ -595,6 +606,16 @@ z = 1380
 facing = "east"
 note = "The Golden Fang's taproom, the free floor by the corner hearth (1324, 76, 1380); the adventurers sleep it off here"
 
+[[site.spot]]
+id = "laura_hides"
+role = "npc"
+ref = "shop_laura_hides"
+x = 1325
+ground_y = 70
+z = 1302
+facing = "south"
+note = "inside the third market stall of the city quarter's plaza (posts x 1323 and 1327, counter z 1303), facing the fountain (EP7 keeper)"
+
 # --- Quest places on the roads and in the small sites (live survey 26/11). A place here is a fixed point on the own world:
 # the surface lookup at the anchor's centre (and the adventurers' spread over `radius`) landed on roofs at some of these
 # sites (the Englassia road post's shelter, the old well's roof), so they get a spot of their own.
@@ -604,6 +625,16 @@ anchor = "ballachia"
 radius = 32
 road = [-2455, 71, -460]
 source = "receipt ballachia.json + live survey 26/11"
+
+[[site.spot]]
+id = "ballachia_exchanger"
+role = "npc"
+ref = "shop_ballachia_exchanger"
+x = -2458
+ground_y = 71
+z = -469
+facing = "south"
+note = "in the booth row north of the traveller court (pillars x -2462 and -2454), facing the court (EP7 keeper)"
 
 [[site.spot]]
 id = "court"
@@ -701,6 +732,16 @@ road = [1000, 71, -1000]
 source = "live survey 26/11"
 
 [[site.spot]]
+id = "dwarf_village_chandler"
+role = "npc"
+ref = "shop_dwarf_village_chandler"
+x = 1003
+ground_y = 71
+z = -1003
+facing = "south"
+note = "by the street, south-west of the stone house's door, facing the street (EP7 keeper)"
+
+[[site.spot]]
 id = "street"
 role = "place"
 ref = "dwarf_road"
@@ -794,6 +835,81 @@ ground_y = 69
 z = 52
 facing = "west"
 note = "inside the rest shelter (its `surface` spot put the Outcast on the shelter's roof on the own world)"
+
+# --- EP7 market towns without a site before (backlog 12/2026): one keeper each, live survey 15/12 through the build bridge on the
+# local own-world copy (tools/world/check_own_spots.py --site <id>). The road cell is the keeper's own plaza.
+[[site]]
+id = "siltrosso"
+anchor = "siltrosso"
+radius = 48
+road = [-2434, 64, -1504]
+source = "receipt siltrosso.json + live survey 15/12"
+
+[[site.spot]]
+id = "siltrosso_fish"
+role = "npc"
+ref = "shop_siltrosso_fish"
+x = -2427
+ground_y = 64
+z = -1500
+facing = "north"
+note = "behind the south-east stall counter of the market square (x -2428..-2426, z -1501), facing the well (EP7 keeper)"
+
+[[site]]
+id = "lubelius"
+anchor = "lubelius"
+radius = 48
+road = [-3736, 67, -790]
+source = "receipt lubelius.json + live survey 15/12"
+
+[[site.spot]]
+id = "lubelius_almonry"
+role = "npc"
+ref = "shop_lubelius_almonry"
+x = -3727
+ground_y = 67
+z = -790
+facing = "west"
+note = "the east end of the aisle between the pew rows of the open-air chapel by the anchor (EP7 keeper)"
+
+[[site]]
+id = "sainte_malukshure"
+anchor = "sainte_malukshure"
+radius = 32
+road = [-2428, 63, 1651]
+source = "receipt sainte_malukshure.json + live survey 15/12"
+
+[[site.spot]]
+id = "sainte_malukshure_harbour"
+role = "npc"
+ref = "shop_sainte_malukshure_harbour"
+x = -2430
+ground_y = 63
+z = 1649
+facing = "south"
+note = "on the harbour quay between the wall posts, facing the water (EP7 keeper)"
+
+# --- Spirit Gate (life/spirit_domain.js): the repo blueprint blueprints/spirit_gate.py, hand-placed unrotated on 29/11
+# (receipt live_builds/batch2.md: corner -313 65 322, 57 x 40 x 57, it replaced the inert F4 arch), so its doorway works
+# like the placer's: TtlSpiritGate.portal is relative to the blueprint anchor (local 28 5 24 = world -285 70 346). The
+# arrival spot IS that anchor (the record `ttl.build.spirit_gate.at` the placer would write); a soul back from the Dwelling
+# lands here, facing the doorway in the cliff (z 336..337). Live survey 09/12 (local own-world copy): floor y 69 solid,
+# feet and head free, the passage x -288..-282 open from z 335 to the glade.
+[[site]]
+id = "spirit_gate"
+anchor = "spirit_gate"
+radius = 24
+road = [-286, 69, 348]
+source = "receipt live_builds/batch2.md (corner -313 65 322) + live survey 09/12"
+
+[[site.spot]]
+id = "anchor"
+role = "arrival"
+x = -285
+ground_y = 69
+z = 346
+facing = "north"
+note = "the blueprint anchor on the plaza, 9 blocks south of the doorway: the gate's position for life/spirit_domain.js"
 
 # --- Tribes of the Jura (GD-T2, tribes/tribes.js, design/data/tribes.toml): where each tribe's chief stands (role `tribe`,
 # ref = the tribe id). Live survey 27/11 through the bridge. The chief is a tame NoAI statue of the tribe's own Tensura

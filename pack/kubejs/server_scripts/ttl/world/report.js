@@ -112,6 +112,7 @@ const TtlReport = {
       TtlCorridor.say(server, player.username, clip)
     }
     TtlAway.markRead(server, TtlLife.uuid(player))
+    if (this.groupCount(rep) > 0 && typeof TtlBook !== 'undefined') TtlBook.mark(player, 'cmd', 'report') // chapter 26
     console.info(`[ttl] report: shown to ${player.username} (${this.groupCount(rep)} groups, ${rep.unread} lines, purse ${rep.purse})`)
     return this.groupCount(rep)
   },

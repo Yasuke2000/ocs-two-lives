@@ -183,6 +183,14 @@ ttl nation market expect TtlBotPolC coffer 265
 ttl nation market expect TtlBotPolA coffer 0
 ttl politics expect TtlBotPolB pact TtlBotPolD 0
 ttl away expect TtlBotPolB lines pact 1
+# SO-I4: a pact whose nation is disrupted by a covert op pays neither side for the week.
+ttl politics test trade TtlBotPolB -5 -3000 500
+ttl nation market test TtlBotPolC coffer 300
+ttl covert test TtlBotPolA disrupt TtlBotPolNatC on
+ttl politics test pact
+ttl nation expect TtlBotPolA treasury 15535
+ttl nation market expect TtlBotPolC coffer 300
+ttl covert test TtlBotPolA disrupt TtlBotPolNatC off
 execute as TtlBotPolA run ttl politics
 # A vassal shares its overlord's favoured trade.
 execute as TtlBotPolA run ttl nation treaty offer TtlBotPolNatC vassal

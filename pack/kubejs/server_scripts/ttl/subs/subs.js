@@ -374,6 +374,7 @@ const TtlSub = {
       TtlNaming.saveLedger(server, led)
     }
     console.info(`[ttl] subs: ${owner.username} enlisted #${id} ${entry.tname} (${entry.type}, ${naming || 'found'}), CP ${this.cpOf(entry)}${unsustained ? ', UNSUSTAINED (no slot)' : ''}`)
+    if (typeof TtlBook !== 'undefined') TtlBook.mark(owner, 'cmd', 'named') // chapter 26
     owner.tell(unsustained
       ? Text.yellow(`${entry.tname} follows you, but your soul cannot carry another name (${this.used(server, uuid)}/${this.slots(server, owner)}): unsustained until a slot frees.`)
       : Text.aqua(`${entry.tname} joins your roster (CP ${this.cpOf(entry)}, ${TtlBattleFormula.rank(this.cpOf(entry), this.cfg())}). /ttl sub`))

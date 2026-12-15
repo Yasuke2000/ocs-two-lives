@@ -7,7 +7,7 @@
 //                   /ttl req turnin [shop] · turnin guild [desk|fuze] · turnin survey|desk
 //                   /ttl req drop <n|rid>                     a dropped city order cannot be taken again this period
 // Ops:              /ttl req roll [week]                      roll today's city orders now (week: also new drives)
-//                   /ttl req test <player> reset | row <market> <i> supply <good> <n> <unit> | row <market> <i> parcel <dest> |
+//                   /ttl req test <player> reset | nextday | row <market> <i> supply <good> <n> <unit> | row <market> <i> parcel <dest> |
 //                                 drive <market> <good> <quota> <unit> | faucetmark
 //                   /ttl req expect board <market> daily <n> | board <market> drive yes|no | drive <market> got <n> |
 //                                   faucet_delta <n> | <player> held <n> | <player> paid <n> | <player> coins <n> |
@@ -174,8 +174,14 @@ ServerEvents.commandRegistry(event => {
     } else if (a[1] === 'reset') {
       var pr = who(s, a[0])
       pr.persistentData.remove(TtlReq.PKEY)
-      ;['city_open', 'city_day', 'city_week', 'guild_day', 'guild_week'].forEach(st => { if (pr.stages.has(`ttl.quest.req.${st}`)) pr.stages.remove(`ttl.quest.req.${st}`) })
-    } else throw 'req test <player> reset | row ... | drive <market> <good> <quota> <unit> | faucetmark'
+      ;['city_open', 'city_day', 'city_week', 'guild_open', 'guild_day', 'guild_week', 'nation_day', 'nation_week', 'first_order'].forEach(st => { if (pr.stages.has(`ttl.quest.req.${st}`)) pr.stages.remove(`ttl.quest.req.${st}`) })
+    } else if (a[1] === 'nextday') {
+      // GD-T13d test hook: the soul's day counters as if a new world day began (paid city count, the book's day stages)
+      var pn = who(s, a[0])
+      var pv = TtlReq.pread(pn)
+      pv.paid.day = Number(pv.paid.day) - 1
+      TtlReq.pwrite(pn, pv)
+    } else throw 'req test <player> reset | nextday | row ... | drive <market> <good> <quota> <unit> | faucetmark'
     say(ctx, `req: test ${a.join(' ')} done`)
     return 1
   }

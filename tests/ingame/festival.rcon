@@ -62,6 +62,10 @@ ttl nation expect TtlBotFesA treasury 15500
 # The festival: 6 meals (one subordinate and two guests), 12 gold.
 ttl feast expect TtlBotFesA tryhold festival ok
 ttl feast expect TtlBotFesA mode festival
+# The market fair: a stall inside the host's claims sells at x0.85 (15% off through Lightman's TradeCostEvent); the hooks
+# are registered.
+ttl feast expect TtlBotFesA fair 15
+ttl politics expect hooks ok
 ttl feast expect TtlBotFesA guests 2
 ttl settle worker expect TtlBotFesA granary minecraft:bread 10
 ttl nation expect TtlBotFesA treasury 14300
@@ -75,6 +79,7 @@ execute as TtlBotFesA run ttl feast
 ttl battle test seed 0.01
 ttl feast test TtlBotFesA end
 ttl feast expect TtlBotFesA open no
+ttl feast expect TtlBotFesA fair 0
 ttl feast expect TtlBotFesA winner Benimaru
 ttl away expect TtlBotFesA purse 500
 ttl away expect TtlBotFesC purse 0
