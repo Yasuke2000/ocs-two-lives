@@ -104,10 +104,13 @@ def plan(src, out):
     grey = np.isin(new, [V.i("minecraft:" + n) for n in ("cobblestone", "andesite", "stone")]) & (new != V.v) & sel[None]
     yy, zz, xx = np.nonzero(grey)
     new[yy, zz, xx] = sandstone(V, xx + float(V.x0), yy + float(M.Y0), zz + float(V.z0))
+    # the cavern and the hall have 7+ blocks of rock over them: nothing deeper than 5 under the old ground is written
+    deep = np.broadcast_to(Y < now[None] - 5, new.shape)
+    new[deep] = V.v[deep]
     lowered = int((V.is_(lambda n: tlib.classify(n) == tlib.GROUND) & (new == V.i(M.AIR))).sum())
     info.update(M.save(V, new, out, "Dwargon gate: sandstone peak over the dome"))
-    deep = (new != V.v) & (Y < now[None] - 3)
-    info.update(ground_cells_removed=lowered, cells_deeper_than_3=int(deep.sum()), columns=int(sel.sum()),
+    deep = (new != V.v) & (Y < now[None] - 5)
+    info.update(ground_cells_removed=lowered, cells_deeper_than_5=int(deep.sum()), columns=int(sel.sum()),
                 buildings_changed=int((built & (new != V.v)).sum()))
     (Path(out) / "info.json").write_text(json.dumps(info, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(info), flush=True)
