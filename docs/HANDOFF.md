@@ -1,5 +1,19 @@
 # Handoff — current state of the work (update this when you stop)
 
+## 15/12 — terrain phase 2 live, phase 3 prepared (branch `terrain-phase23`, Claude, for Yasuke)
+
+**Read `world/build/receipts/terrain_phase23.md` first**: areas, numbers, known defects, undo, open items.
+
+- **Phase 2** is on live for the roads round arrival and Tempest, the Canaat, the Great Holy Mountain flanks, Jia, El
+  Dorado, Ulgr, Khusha and Laura. The Dwargon gate was not touched (receipt box + carve mask) and the Great Holy
+  Mountain lake bank is still mostly walls.
+- **Tools**: `tools/terrain/sculpt.py` (plan, live, verify, repair, gate), `laura.py`, `capture.py`, `pieces_tsv.py`.
+  After every sculpt run `verify` and `repair`: the first passes opened cave roofs and left pillars under trees.
+- **Phase 3**: rasters changed by `source_sync/terrain_phase23.py` (captures, lowland relief, foothill apron, alpine
+  factor 3). No mod code changed, so no ttl-portals release. They only act on chunks generated after a deploy.
+- **Pilot** (x 2304..2559, z -2560..-2305) is planned and has NOT run: it needs the local own-world server. Nothing of
+  phase 3 is on live. `tools/terrain/regen.py` shifts existing columns; it does not delete and regenerate chunks.
+
 ## 08-09/12 — adventure sites as side quests, waystation provisioners, road steps (branch `fix-adv-traders-steps`, Claude)
 
 - **Adventure sites**: the 29 live sites are `sidequests.toml` places `adv_<id>` (anchors.toml `adv_*`, internal spots):
