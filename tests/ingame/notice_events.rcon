@@ -223,7 +223,8 @@ ttl notice expect TtlBotNevA heat 6
 # 12. hero_eye (backlog 12/2026): at tier 5 (a test pin: in play tier 5 opens with first_demon_lord) a cold Church sends its
 #     champion once the world has its first true hero. Without the milestone the rule is not in force; with it (fired under
 #     the world test mark) the envoy comes. Refused: the Church's tariff doubled for 14 days. Then a duel, beaten by the two
-#     guards at seed 0.01: heat -10 and the Church +1 step (cold -> wary) for 30 days.
+#     guards at seed 0.01: heat -10 (12 -> 2; plain heat, a dark one would hold the Church cold for 14 days) and the Church
+#     +1 step (cold -> wary) for 30 days.
 ttl notice test TtlBotNevA evclear
 ttl notice test TtlBotNevA heatclear
 ttl notice test TtlBotNevA tier 5
@@ -242,8 +243,10 @@ execute as TtlBotNevA run ttl notice answer refuse
 ttl notice expect TtlBotNevA event champion done
 ttl notice expect TtlBotNevA tsteps 1
 ttl notice test TtlBotNevA evclear
-ttl notice test TtlBotNevA heat oathbreaker
-ttl notice expect TtlBotNevA heat 10
+ttl notice test TtlBotNevA heatclear
+ttl notice test TtlBotNevA heat war_declared
+ttl notice test TtlBotNevA heat war_won
+ttl notice expect TtlBotNevA heat 12
 ttl notice test TtlBotNevA envoy champion now nolimit
 execute as TtlBotNevA run ttl notice answer duel
 ttl notice expect TtlBotNevA event force queued
@@ -251,7 +254,7 @@ ttl battle test seed 0.01 0.5
 ttl notice test TtlBotNevA runforce
 ttl notice expect TtlBotNevA event force done
 ttl settle defence expect TtlBotNevA lastraid held
-ttl notice expect TtlBotNevA heat 0
+ttl notice expect TtlBotNevA heat 2
 ttl notice expect TtlBotNevA stance church wary
 ttl battle test reset
 ttl world testrestore
