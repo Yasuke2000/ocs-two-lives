@@ -1174,6 +1174,20 @@ subs = [
   ["expect", "test", "at, entity ok|none, rares, customers, errand, natural | yuuki | jar `<n>`."],
 ]
 
+[covert]
+group = "nations"
+who = "player"
+does = "Covert operations (intel/covert.js, SO-I4): one scheme a nation a day, run by the owner while a named subordinate is the Envoy (the spymaster). Coins from the owner's purse (a sink) and the dark road's costs; success and exposure by safety (cheap, normal, covert). Exposed: #world-news names your nation, renown -10, the covert_exposed heat, and the victim holds a casus belli against you."
+subs = [
+  ["status", "player", "Your nation's covert state: counter-intelligence, disrupted pacts, today's operation (the same as /ttl covert)."],
+  ["smear", "player", "`<nation> <faction> [safety]`: the target nation's owner -5 with that canon faction (applied when they are next online)."],
+  ["bribe", "player", "`<faction> [nation] [safety]`: your +5 with that faction, halving with every bribe of it this week; `nation` is whose counter-intelligence it must pass (default: any other nation)."],
+  ["disrupt", "player", "`<nation> [safety]`: that nation's trade pacts pay neither side for 7 days."],
+  ["counter", "player", "Counter-intelligence for 3 days: operations against your nation are blocked, the first attempt exposed."],
+  ["test", "test", "`<player>` seed `<success> <exposure>` (rolls 0-1) | seed off | reset | used off | bribes | disrupt `<nation>` on|off."],
+  ["expect", "test", "`<player>` used|counter yes|no, disrupted `<nation>`, casus `<victim nation>` (a casus belli against the player's nation), rep `<faction>`, last ok|failed|blocked|exposed|none, pend (smears waiting for an offline owner)."],
+]
+
 [intel]
 group = "nations"
 who = "player"

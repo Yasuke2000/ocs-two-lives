@@ -129,7 +129,7 @@ n = 5
 dark = true
 
 [[heat]]
-kind = "covert_exposed"            # SO-I4, only if built
+kind = "covert_exposed"            # SO-I4: an exposed covert op of a member (intel/covert.js)
 n = 8
 dark = true
 

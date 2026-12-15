@@ -343,6 +343,10 @@ const TtlPolitics = {
         console.info(`[ttl] politics: trade pact ${t.a}-${t.b} pays nothing (at war)`)
         return
       }
+      if (typeof TtlCovert !== 'undefined' && (TtlCovert.disrupted(server, t.a) || TtlCovert.disrupted(server, t.b))) {
+        console.info(`[ttl] politics: trade pact ${t.a}-${t.b} pays nothing (disrupted, SO-I4)`)
+        return
+      }
       ;[[t.a, t.b], [t.b, t.a]].forEach(pr => {
         var me = pr[0]
         var other = pr[1]

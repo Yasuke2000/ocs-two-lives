@@ -8420,6 +8420,79 @@ const TtlData = {
       "points": 1,
       "tick_seconds": 60
     },
+    "covert": {
+      "casus_days": 30,
+      "cost_mult": {
+        "cheap": 1.0,
+        "covert": 2.5,
+        "normal": 1.5
+      },
+      "enabled": true,
+      "exposed_renown": 10,
+      "exposure": {
+        "cheap": 40,
+        "covert": 8,
+        "normal": 20
+      },
+      "news": "{actor} was caught {what} against {target}.",
+      "office": "envoy",
+      "op": {
+        "bribe": {
+          "cost": {
+            "silver": 5
+          },
+          "rep": 5,
+          "road": {
+            "balance": "dark_deed",
+            "chaos": 1
+          }
+        },
+        "counter": {
+          "cost": {
+            "silver": 3
+          },
+          "days": 3
+        },
+        "disrupt": {
+          "cost": {
+            "silver": 8
+          },
+          "days": 7,
+          "road": {
+            "balance": "dark_deed",
+            "chaos": 1,
+            "renown": -2
+          }
+        },
+        "smear": {
+          "cost": {
+            "silver": 4
+          },
+          "rep": 5,
+          "road": {
+            "balance": "dark_deed",
+            "chaos": 1,
+            "renown": -2,
+            "victim": -2
+          }
+        }
+      },
+      "safety": [
+        "cheap",
+        "normal",
+        "covert"
+      ],
+      "success": {
+        "cheap": 60,
+        "covert": 90,
+        "normal": 75
+      },
+      "verbs": {
+        "bribe": "bribing officials",
+        "disrupt": "sabotaging trade",
+        "smear": "spreading lies"
+      }
+    },
     "diplomacy": {
       "war_notice_hours": 24
     },

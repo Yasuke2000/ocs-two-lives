@@ -246,10 +246,10 @@ ttl notice test TtlBotNevA heat oathbreaker
 ttl notice expect TtlBotNevA heat 10
 ttl notice test TtlBotNevA envoy champion now nolimit
 execute as TtlBotNevA run ttl notice answer duel
-ttl notice expect TtlBotNevA event challenge open
+ttl notice expect TtlBotNevA event force queued
 ttl battle test seed 0.01 0.5
 ttl notice test TtlBotNevA runforce
-ttl notice expect TtlBotNevA event challenge done
+ttl notice expect TtlBotNevA event force done
 ttl settle defence expect TtlBotNevA lastraid held
 ttl notice expect TtlBotNevA heat 0
 ttl notice expect TtlBotNevA stance church wary
