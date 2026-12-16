@@ -4,15 +4,13 @@
 
 **Read `world/build/receipts/terrain_phase23.md` first**: areas, numbers, known defects, undo, open items.
 
-- **Phase 2** is on live for the roads round arrival and Tempest, the Canaat, the Great Holy Mountain flanks, Jia, El
-  Dorado, Ulgr, Khusha and Laura. The Dwargon gate was not touched (receipt box + carve mask) and the Great Holy
-  Mountain lake bank is still mostly walls.
-- **Tools**: `tools/terrain/sculpt.py` (plan, live, verify, repair, gate), `laura.py`, `capture.py`, `pieces_tsv.py`.
-  After every sculpt run `verify` and `repair`: the first passes opened cave roofs and left pillars under trees.
-- **Phase 3**: rasters changed by `source_sync/terrain_phase23.py` (captures, lowland relief, foothill apron, alpine
-  factor 3). No mod code changed, so no ttl-portals release. They only act on chunks generated after a deploy.
-- **Pilot** (x 2304..2559, z -2560..-2305) is planned and has NOT run: it needs the local own-world server. Nothing of
-  phase 3 is on live. `tools/terrain/regen.py` shifts existing columns; it does not delete and regenerate chunks.
+- **Phase 2 is on live but looks worse than before in four areas** (Canaat, Great Holy Mountain, El Dorado, Khusha); the
+  numbers were good, the first real renders are not. Waiting for a decision: `tools/terrain/sculpt.py undo <plan dirs>`.
+- **Redesigns, planned and rendered, nothing placed**: Laura (`laura2.py`), the Great Holy Mountain lake (`holylake.py`),
+  the Dwargon gate (`dwargate.py`), all on `massif.py`. Look first with `render3d.py`, then place, not the other way round.
+- **Phase 3**: rasters changed by `source_sync/terrain_phase23.py`; no mod code, no release. They act on chunks generated
+  after a deploy. The pilot ran on the LOCAL world on 16/12 and waits for the owner; nothing of phase 3 is on live.
+- The plans are in C:/ttl/scratch/terrain2, the pictures in C:/ttl/captures/terrain-review.
 
 ## 08-09/12 — adventure sites as side quests, waystation provisioners, road steps (branch `fix-adv-traders-steps`, Claude)
 

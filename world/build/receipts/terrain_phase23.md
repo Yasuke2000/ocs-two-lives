@@ -54,7 +54,7 @@ water: 90 in the Canaat, 3 at El Dorado, with coordinates in `terrain_phase23_op
 | 2.6 El Dorado, Ulgr, Khusha | yes | Khusha meets the wall target, El Dorado just misses it, Ulgr does not |
 | 2.7 Laura (backed and thickened) | yes | done; 277 of 406 needle tops are still thinner than 5 x 5 |
 | Rasters (captures, relief, factor curve) | no | on the branch only |
-| 3 Pilot | **not run** | planned from region files; needs the local server |
+| 3 Pilot | no, local only | run on the local server on 16/12/2026, waits for the owner |
 | 3 Live rollout | **no** | nothing regenerated |
 
 ## Numbers
@@ -109,17 +109,20 @@ waystation traders (613 102 -1263, 368 80 -1127, 27 70 -630) are inside it.
 
 **Rasters** (`world/build/programs/source_sync/terrain_phase23.py`, starts from the rasters of 617b4bf1): live captures
 of all sculpted areas and of the two Sacred Mountain boxes of builds batch 1; rolling lowland relief; a foothill apron
-within 400 blocks of ground at y 110+; alpine factor 1.5 -> 3. Whole map: median relief per 144 blocks 4.2 -> 11.2 (old
-map 20.0 at 16-block medians; lowland 12.0), land at y 80..120 6.4 -> 21.3 % (old map 35.7 %). Designed water, roads and
+within 400 blocks of ground at y 110+; alpine factor 1.5 -> 3. Whole map: median relief per 144 blocks 4.2 -> 15.5 (old
+map 20.0 at 16-block medians; lowland 12.0), land at y 80..120 6.4 -> 25.1 % (old map 35.7 %). Designed water, roads and
 site plates unchanged. No mod code changed. They act only on chunks generated after a deploy.
 
 **Checks** (15/12): check_sync.py 179 ok, 1 failed, and that one (Sacred Mountain exclude bit) also fails on main. The
 biome raster now follows the new heights by the rules of f1.py. tools/check.sh: the same 12 failures and errors as main.
 
-**Pilot**: x 2304..2559, z -2560..-2305, outside the mask, no visited chunk. Planned from the live file and from the
-local world's file: the same 509,354 edits. Relief per 144 blocks 10.0 -> 12.5, 16-block slope 0.070 -> 0.125, foothill
-share 0 -> 1.5 %, steps of 2 blocks 2.3 -> 3.7 %, walls 144 -> 144, shift at the tile edge 0. Render (planned, not
-real): `world/build/terrain/phase23/pilot_2304_m2560_planned.png`.
+**Pilot, run on the LOCAL own-world server on 16/12/2026** (bridge, 25 jobs): x 2304..2559, z -2560..-2305, outside the
+mask, no visited chunk. 342,033 cells, all read back. Relief per 144 blocks 10.0 -> 14.5, 16-block slope 0.070 -> 0.113,
+steps of 2 blocks 2.3 -> 3.2 %, walls 144 -> 143, largest lift 11 blocks. At the tile edge the shift is 0, and up to 15
+blocks inside it is at most 1; it grows at an uneven distance, so no line shows. By eye: seamless, a real but gentle hill;
+the foothill share hardly changes here (0 -> 0.1 %), because no mountain is near. Pictures `6_pilot_*.png` in
+C:/ttl/captures/terrain-review. Not on live: the owner sees it first. The local world keeps the pilot; its old region file
+is C:/ttl/scratch/terrain2/plocal_before.
 
 **Method.** regen.py shifts the existing columns with their trees; it does not delete and regenerate chunks, because
 that needs a stopped server. Caves, ores and structures stay as they are. Adjacent tiles would each fade to 0 at their
