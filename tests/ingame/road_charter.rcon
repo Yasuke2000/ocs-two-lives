@@ -11,6 +11,8 @@
 # and the dirt a gravel column may have put under the floor at y 148).
 # Expect in the log: "[ttl] charter: TtlBotRoads chartered road c<n>: 16 blocks, 31 bronze", "[ttl] charter: road c<n>
 # laid: ...", "[ttl] charter: The TtlBotRoads road from its own land to W is open", "[ttl] charter: quote refused: domain: ...".
+# Since EP7 (12/2026, ten canon markets) the roads join eight of them, so each of those reaches 7 others; Ballachia and
+# Marris have no road within [graph] link_radius and reach none.
 ttlbot spawn TtlBotProbe
 ttlbot spawn TtlBotRoadA
 ttlbot spawn TtlBotRoadB
@@ -39,8 +41,8 @@ ttl road charter test TtlBotRoadA cooldown off
 ttl road charter test TtlBotRoadA node w -12 -2995
 ttl road charter test TtlBotRoadA node e 40 -2995
 # The world graph (static): Blumund reaches Englassia and, through Tempest, Dwargo.
-ttl market expect blumund links 2
-ttl road charter expect TtlBotRoadA links m:dwargo 2
+ttl market expect blumund links 7
+ttl road charter expect TtlBotRoadA links m:dwargo 7
 ttl road charter expect TtlBotRoadA links t:w 0
 # Stakes: four, at most max_stake_gap apart; a fifth too far away is refused.
 ttl road charter test TtlBotRoadA stake 8 150 -2995
@@ -81,7 +83,7 @@ ttl news expect world_news road from its own land
 ttl road charter expect TtlBotRoadA links t:w 1
 ttl road charter expect TtlBotRoadA links t:e 1
 ttl road charter expect TtlBotRoadA connectivity_min t:w 0.99
-ttl market expect blumund links 2
+ttl market expect blumund links 7
 # Road haste: on the road surface yes, on the platform floor no.
 execute in minecraft:overworld run tp TtlBotRoadA 0 150 -2995
 ttl road charter expect TtlBotRoadA haste yes
