@@ -10,6 +10,8 @@ Standalone (apply.py's chain needs local-only inputs); deterministic and idempot
                 blended into the raster over a 20-block (5-pixel) feather, never on designed water, roads
                 or site plates; rugged.png 0.1 (flat class: the generator
                 hugs the captured surface) on every captured pixel. Absolute values: a re-run writes the same bytes.
+                A capture with a lake (<name>_water.png, the Great Holy Mountain tarn of 22/12/2026) also writes
+                water.png: inside it designed water is no reason to keep the old level.
   2. relief     lowland (design H < 110, land) gets rolling relief and a foothill apron (study G1, G3; 2.1: R2's
                 lowland has a median local relief of 3.4 blocks per 144 against 12 on the old map, and a foothill
                 band of 6.7 % against 35.7 %):
@@ -101,11 +103,31 @@ def vnoise(X, Z, scale, seed):
 
 
 # ---------------------------------------------------------------- step 1
-def captures(H, R, log):
+def lakes(log):
+    """water.png from BASE_REF with the lakes of the captures -> (array, pixels a lake capture decides)"""
+    from PIL import Image
+    A = git_raster("water.png")
+    own = np.zeros(A.shape, bool)
+    fixed = (read("road.png") > 0) | (read("sites.png") > 0)
+    for f in sorted(CAP.glob("*.json")):
+        m = json.loads(f.read_text(encoding="utf-8"))
+        if not m.get("water"):
+            continue
+        c = np.array(Image.open(CAP / (m["name"] + "_water.png"))).astype(np.int64)
+        s = np.s_[m["j0"]:m["j0"] + c.shape[0], m["i0"]:m["i0"] + c.shape[1]]
+        have = (c > 0) & ~fixed[s] & ~((A[s] == 0) & (c == 63 + 64))          # sea columns at the edge stay as designed
+        was = int(((A[s] > 0) & have).sum())
+        A[s] = np.where(have, np.where(c == 1, 0, c), A[s])
+        own[s] |= have
+        log.append(f"water.png, {m['name']}: {was} px of water before, {int(((A[s] > 0) & have).sum())} now")
+    return A, own
+
+
+def captures(H, R, log, own):
     from PIL import Image
     captured = np.zeros(H.shape, bool)
     # designed water, road surfaces and site plates keep their designed level whatever a capture's margin covers
-    fixed = (read("water.png") > 0) | (read("road.png") > 0) | (read("sites.png") > 0)
+    fixed = ((read("water.png") > 0) & ~own) | (read("road.png") > 0) | (read("sites.png") > 0)
     for meta_f in sorted(CAP.glob("*.json")):
         meta = json.loads(meta_f.read_text(encoding="utf-8"))
         c = np.array(Image.open(CAP / (meta["name"] + ".png"))).astype(np.int64)
@@ -196,6 +218,10 @@ def biomes(Hb, index, log):
     b = inside(1180, 820, 1660, 1090) & (Hb >= 200) & ~water & (B != names.index("minecraft:stony_peaks"))
     B[a] = names.index("minecraft:savanna_plateau")
     B[b] = names.index("minecraft:stony_peaks")
+    dry = inside(3230, -1470, 3720, -1030) & (B == names.index("minecraft:river")) & ~water
+    B[dry & (Hb >= 172)] = names.index("minecraft:snowy_slopes")
+    B[dry & (Hb < 172)] = names.index("minecraft:stony_peaks")
+    log.append(f"biome.png: {int(dry.sum())} px of the old Great Holy Mountain lake are mountain: snowy_slopes / stony_peaks")
     log.append(f"biome.png: {int(a.sum())} savanna px at H >= 90 -> savanna_plateau, {int(b.sum())} px of Laura's massif "
                "at H >= 200 -> stony_peaks")
     return B
@@ -228,7 +254,10 @@ def main(argv=None):
         raise SystemExit("height.png / rugged.png are neither the BASE_REF rasters nor this package's last result: "
                          "another change landed in between; move BASE_REF to it and re-run")
     H0 = H.copy()
-    captured = captures(H, R, log)
+    A, own = lakes(log)
+    if not a.check:
+        write16("water.png", A)
+    captured = captures(H, R, log, own)
     delta = relief_delta(H, captured)
     H = np.round(H + delta * 16).astype(np.int64)
     water = read("water.png") > 0
@@ -254,7 +283,8 @@ def main(argv=None):
         "what": "terrain phases 2 and 3 (08-15/12/2026): live captures of the phase 2 sculpt and the Sacred Mountain "
                 "fixes, lowland relief and foothill apron, alpine factor 3: world/build/programs/source_sync/"
                 "terrain_phase23.py; receipt world/build/receipts/terrain_phase23.md",
-        "base_ref": BASE_REF, "result_sha": sha(W / "height.png"), "result_rugged_sha": sha(W / "rugged.png")}
+        "base_ref": BASE_REF, "result_sha": sha(W / "height.png"), "result_rugged_sha": sha(W / "rugged.png"),
+        "result_water_sha": sha(W / "water.png")}
     (W / "index.json").write_text(json.dumps(index, indent=1) + "\n", encoding="utf-8", newline="\n")
     pal = pngcodec.read_png(W / "biome.png")[3]
     B = biomes(H / 16.0 - 64, index, log)

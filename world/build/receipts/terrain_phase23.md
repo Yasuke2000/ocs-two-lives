@@ -210,7 +210,8 @@ and gives the filled part a mountain biome. check_sync 179 ok, 1 failed, the sam
 
 **Redesigns, NOT placed** (`tools/terrain/redesign.py`; pictures `5_redesign_*.png`; plans in terrain2/rd):
 - Canaat: the Dragon's Nest drum gets a broken rim, ribs and spurs; the boulder floating over the south summit becomes a
-  horn. The plate, nest, road and trail stay. The north and east faces are the weaker sides: still rather even.
+  horn. The plate, nest, road and trail stay. Good from the south; weak from the north (half of
+  the striped wall stays bare) and the east (one large, even flank). Needs another round before it is placed.
 - El Dorado: a crest with spurs and gullies, the white stripe goes, some trees at the foot.
 - Great Holy Mountain outside the lake, and Khusha: the restored original looks fine. Leave them.
 
