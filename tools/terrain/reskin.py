@@ -302,7 +302,8 @@ def _upload(paths):
         raise RuntimeError(f"upload: {r.stderr[:300]}")
 
 
-def apply_live(plan_dir, tag, dry, limit, regions=None, pause=PAUSE):
+def apply_live(plan_dir, tag, dry, limit, regions=None, pause=PAUSE, gate=None):
+    """gate: called before every piece (sculpt.wait_empty: hold while somebody is online)"""
     sys.path.insert(0, str(tlib.ROOT / "tools"))
     import nbt as nbtw
     plan_dir = Path(plan_dir)
@@ -334,6 +335,8 @@ def apply_live(plan_dir, tag, dry, limit, regions=None, pause=PAUSE):
         if todo:   # the new pieces and their undo pieces: `place template ttlterrain:<name>_before` restores one
             _upload([pdir / f"{n}.nbt" for n in todo] + [pdir / f"{n}_before.nbt" for n in todo])
         for name in todo:
+            if gate:
+                gate()
             rec = state["pieces"][name]
             o, size = rec["origin"], rec["size"]
             x1, z1, x2, z2 = o[0], o[2], o[0] + size[0] - 1, o[2] + size[2] - 1

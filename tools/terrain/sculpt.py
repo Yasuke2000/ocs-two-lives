@@ -604,7 +604,7 @@ def live(plan_dir, tag, dry, pause):
             time.sleep(60)
         tps = tlib.rcon("neoforge tps").splitlines()[:1]
         print(time.strftime("%H:%M:%S"), f.stem, tps, flush=True)
-        reskin.apply_live(plan_dir, tag, False, 0, [f.stem], pause=pause)
+        reskin.apply_live(plan_dir, tag, False, 0, [f.stem], pause=pause, gate=wait_empty)
 
 
 def replan(plan, src, mask=None):

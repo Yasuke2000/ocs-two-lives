@@ -13,7 +13,17 @@ Pinned (delta 0, blended over 32 blocks): every HARD pixel of the protection mas
 water, every column with a mod or built block in its slab (blended over 8 blocks). A tile that is not fully outside the
 mask is refused unless --allow-partial.
 
+Open edges: by default the shift fades to 0 at the tile's own border. In a rollout of several tiles that would leave a
+flat strip along every shared border, so name the neighbours that get the same treatment with --open (n e s w and the
+corners ne se sw nw): the shift then runs through that border. It meets without a step because every weight is
+a function of world coordinates: the pins and the fade are worked out on the tile plus MARGIN blocks round it, so
+--src needs the regions of the neighbours too, in their state BEFORE any tile was placed.
+
+Strong hills: --hills A adds hills of up to A blocks (and shallow dells) to the raster delta, for lowland where the
+raster's own relief does not show.
+
     python tools/terrain/regen.py plan <x1> <z1> <x2> <z2> --src <dir of .mca> --old <old height.png> --out <plan dir>
+                                  [--open n e ne ...] [--hills 30]
     python tools/terrain/sculpt.py live <plan dir> --tag p3<tile>          # live: pieces + undo
     python tools/terrain/reskin.py local <plan dir>                        # local own-world server, build bridge
 """
@@ -33,6 +43,8 @@ from mask import HARD, load as load_mask  # noqa: E402
 K = 6          # the shift starts this many blocks under the ground
 UP = 40        # and reaches this far over it (trees)
 BLEND, BLEND_BAD = 32, 8
+MARGIN = 112   # blocks read round the tile: more than any blend or fade reaches
+SIDES = {"n": (0, -1), "s": (0, 1), "w": (-1, 0), "e": (1, 0), "nw": (-1, -1), "ne": (1, -1), "sw": (-1, 1), "se": (1, 1)}
 
 
 def raster_delta(old_png, x1, z1, x2, z2):
@@ -50,6 +62,35 @@ def raster_delta(old_png, x1, z1, x2, z2):
     g = lambda j, i: D[np.clip(j, 0, h - 1), np.clip(i, 0, w - 1)]
     return (g(j0, i0) * (1 - tx) * (1 - tz) + g(j0, i0 + 1) * tx * (1 - tz) + g(j0 + 1, i0) * (1 - tx) * tz
             + g(j0 + 1, i0 + 1) * tx * tz)
+
+
+def border_distance(X, Z, box, open_):
+    """chessboard distance to the nearest neighbour tile that is NOT rolled out (0 on the tile's own rim)"""
+    x1, z1, x2, z2 = box
+    w, l = x2 - x1 + 1, z2 - z1 + 1
+    far = np.full(X.shape, 1e6)
+    for name, (a, b) in SIDES.items():
+        if name in open_:
+            continue
+        ax, az = x1 + a * w, z1 + b * l
+        dx = np.maximum(np.maximum(ax - X, X - (ax + w - 1)), 0)
+        dz = np.maximum(np.maximum(az - Z, Z - (az + l - 1)), 0)
+        far = np.minimum(far, np.maximum(dx, dz) - 1)
+    return np.maximum(far, 0).astype(np.float64)
+
+
+def hills(X, Z, height):
+    """strong rolling hills for flat lowland: broad domes and long backs up to `height` blocks, smaller knolls on their
+    flanks, shallow dells between them; a function of world coordinates only"""
+    X, Z = np.asarray(X, np.float64), np.asarray(Z, np.float64)
+    n = sculpt.vnoise
+    wx = X + 22 * n(X, Z, 85.0, 401) + 7 * n(X, Z, 31.0, 402)
+    wz = Z + 22 * n(X, Z, 85.0, 403) + 7 * n(X, Z, 31.0, 404)
+    dome = np.clip((n(wx, wz, 92.0, 405) + 0.25) / 1.05, 0, 1)
+    back = np.clip(1 - np.abs(n(wx * 0.8 + wz * 0.35, wz * 1.2 - wx * 0.35, 105.0, 406)) * 2.6, 0, 1)
+    smooth = lambda t: t * t * (3 - 2 * t)
+    big = np.maximum(smooth(dome), 0.72 * smooth(back))
+    return height * big + (0.13 * height * n(wx, wz, 36.0, 407) + 1.2 * n(X, Z, 13.0, 408)) * (0.35 + 0.65 * big) - 1.5 * (1 - big)
 
 
 def blend_weight(pinned, r):
@@ -173,6 +214,7 @@ def tile_stats(H, sel):
 
 def cmd_plan(a):
     x1, z1, x2, z2 = a.box
+    open_ = set(a.open or [])
     _, mask_at = load_mask(a.mask)
     area = sculpt.Area(x1, z1, x2, z2, a.src)
     X, Z = area.xz()
@@ -182,24 +224,38 @@ def cmd_plan(a):
     visited = (area.inhabited > 0) | area.built
     if visited.any() and not a.allow_partial:
         raise SystemExit(f"tile has {int(visited.sum() // 256)} chunks with players or builds")
-    wet = sculpt.minmax_filter(area.wet.astype(np.uint8), 3, np.max) > 0
-    delta = raster_delta(a.old, x1, z1, x2, z2)
-    # pinned edges: the tile border itself, so the shift fades to 0 at the neighbours (seamless by construction)
-    border = np.zeros(area.h.shape, bool)
-    border[0, :] = border[-1, :] = border[:, 0] = border[:, -1] = True
-    w = blend_weight(hard | visited | wet, BLEND)
+    # everything a weight depends on is worked out on the tile plus MARGIN, then cut to the tile
+    m = MARGIN if open_ else 0
+    if open_:
+        gone = [f"r.{rx}.{rz}" for rx, rz in sculpt.regions_of(x1 - m, z1 - m, x2 + m, z2 + m)
+                if not (Path(a.src) / f"r.{rx}.{rz}.mca").is_file()]
+        if gone:
+            raise SystemExit(f"--open needs every region within {MARGIN} blocks of the tile in --src; missing: {gone}")
+    wide = sculpt.Area(x1 - m, z1 - m, x2 + m, z2 + m, a.src) if m else area
+    XW, ZW = wide.xz()
+    pins = ((mask_at(XW, ZW) & HARD) > 0) | (wide.inhabited > 0) | wide.built \
+        | (sculpt.minmax_filter(wide.wet.astype(np.uint8), 3, np.max) > 0)
+    delta = raster_delta(a.old, x1 - m, z1 - m, x2 + m, z2 + m)
+    blend, blend_bad = BLEND, BLEND_BAD
+    if a.hills:       # a big shift needs a long run-out, or every pin sits in a pit with walls round it
+        delta = delta + hills(XW, ZW, a.hills)
+        blend, blend_bad = max(BLEND, int(1.7 * a.hills)), max(BLEND_BAD, int(1.2 * a.hills))
+    w = blend_weight(pins, blend)
     # the tile border: the shift starts at an uneven distance (3 to 45 blocks) and grows over another 40, so no contour
     # runs parallel to the border
-    XF, ZF = X.astype(np.float64), Z.astype(np.float64)
-    far = np.minimum(np.minimum(X - x1, x2 - X), np.minimum(Z - z1, z2 - Z)).astype(np.float64)
+    XF, ZF = XW.astype(np.float64), ZW.astype(np.float64)
+    far = border_distance(XF, ZF, a.box, open_)
+    rim = far <= 0
     far = far - 24 - 21 * sculpt.vnoise(XF, ZF, 38.0, 71) - 6 * sculpt.vnoise(XF, ZF, 13.0, 72)
     t = np.clip(far / 40.0, 0, 1)
     w = w * t * t * (3 - 2 * t)
-    w[border] = 0
-    bad = bad_columns(area)
-    w = np.minimum(w, blend_weight(bad, BLEND_BAD))
+    w[rim] = 0
+    bad = bad_columns(wide)
+    w = np.minimum(w, blend_weight(bad, blend_bad))
     d = np.round(delta * w).astype(np.int32)
-    d[bad | (area.h <= -999)] = 0
+    d[bad | (wide.h <= -999)] = 0
+    if m:
+        d, bad = d[m:-m, m:-m], bad[m:-m, m:-m]
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     plans = plan_cells(area, d)
@@ -218,7 +274,7 @@ def cmd_plan(a):
     sculpt.render(sim, out / "after_planned.png")
     edge = np.zeros_like(land)
     edge[:2, :] = edge[-2:, :] = edge[:, :2] = edge[:, -2:] = True
-    doc = {"box": a.box, "cells": total, "shift_p5_p50_p95": np.percentile(d[land], [5, 50, 95]).tolist(),
+    doc = {"box": a.box, "open_edges": sorted(open_), "hills": a.hills, "cells": total, "shift_p5_p50_p95": np.percentile(d[land], [5, 50, 95]).tolist(),
            "shift_max_abs": int(np.abs(d).max()), "bad_columns": int(bad.sum()), "visited_chunks": int(visited.sum() // 256),
            "edge_shift_max": int(np.abs(d[edge]).max()),
            "before": tile_stats(H0, land), "planned": tile_stats(H1, land)}
@@ -237,6 +293,8 @@ def main(argv=None):
     p.add_argument("--out", required=True)
     p.add_argument("--mask")
     p.add_argument("--allow-partial", action="store_true")
+    p.add_argument("--open", nargs="+", choices=list(SIDES), help="neighbour tiles that are rolled out too")
+    p.add_argument("--hills", type=float, default=0, help="add strong hills up to this many blocks high")
     a = ap.parse_args(argv)
     cmd_plan(a)
     return 0

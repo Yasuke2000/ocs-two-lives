@@ -1,14 +1,15 @@
 {
  "name": "p2_area7_laura",
- "j0": 1767,
- "i0": 2220,
+ "j0": 1747,
+ "i0": 2201,
  "shape": [
-  52,
-  72
+  79,
+  104
  ],
- "pixels": 3144,
+ "pixels": 6134,
  "plans": [
-  "l7"
+  "l7",
+  "plan_1222"
  ],
  "boxes": [],
  "encoding": "round((H + 64) * 16), H = first air; 0 = not captured"

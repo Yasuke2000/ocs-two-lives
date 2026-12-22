@@ -146,7 +146,7 @@ holding the last placed pass, the state before the first pass, or something else
 - Done: 4 of 450 pieces. Half-way: all four areas. Nothing of Laura, the lake or the gate is placed; no redesign, no
   lowland plan, no regen.py open-edges option yet.
 
-Resume at:
+Resume at (written 22/12, 22:31; steps 1 and 2 are done, the rest: see the next section):
 1. From C:/ttl/scratch/wt-terrain2 (Git Bash), with nobody online (`bash tools/server.sh who`), resume the undo (it skips
    pieces already marked undone):
    `T=C:/ttl/scratch/terrain2; python tools/terrain/sculpt.py undo $T/r229/plan $(for d in $T/a3* $T/a4* $T/a6e* $T/a6k*; do [ -f $d/live_state.json ] && echo $d; done) --skip p2r229_r_m2_4_`
@@ -161,3 +161,18 @@ Resume at:
    read back with `sculpt.py verify`, re-capture height and rugged for the changed boxes, then the rasters.
 4. Redesign plans and pictures (not placed) for the four undone areas (`5_redesign_<area>_*.png`), the strong-hills
    lowland pilot plan and picture (`7_pilot_strong_*.png`), and the open-edges option in regen.py.
+
+## After the undo, 22/12/2026 (from 23:08)
+
+Undo finished 23:05: 450 of 450 pieces.
+
+**Laura, placed.** Re-planned from fresh region files (`C:/ttl/scratch/terrain2/laura2/plan_1222`): cell for cell the plan
+of the approved picture. 65 pieces, 1,830,667 cells, tag `p2laura2`, listed in `terrain_phase23_pieces_2212.tsv`. Read
+back: 1,830,658 as planned, 9 other. By eye the same as the approved picture (`2_laura_*_planned_placed.png`). Capture
+p2_area7_laura redone; the captures of the four undone areas are gone from the rasters (they held phase 2 heights).
+
+`sculpt.py live` now asks before every piece whether somebody is online (it asked once per region).
+
+**regen.py**: `--open n e ne ...` (neighbour tiles that are rolled out too: no fade at that border; two half tiles against
+each other: largest step in the shift across the seam 1 block) and `--hills A`. Strong pilot plan, NOT placed: x 2304..2559,
+z -2560..-2305, hills 30, 863,961 cells, relief per 144 blocks 10 -> 40, walls 144 -> 147; pictures `7_pilot_strong_*.png`.
