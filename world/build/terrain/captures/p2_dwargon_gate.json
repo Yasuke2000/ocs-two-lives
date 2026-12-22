@@ -1,0 +1,16 @@
+{
+ "name": "p2_dwargon_gate",
+ "j0": 1146,
+ "i0": 2083,
+ "shape": [
+  46,
+  69
+ ],
+ "pixels": 2562,
+ "plans": [
+  "plan_1222"
+ ],
+ "boxes": [],
+ "water": false,
+ "encoding": "round((H + 64) * 16), H = first air; 0 = not captured"
+}

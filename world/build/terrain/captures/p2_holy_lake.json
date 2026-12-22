@@ -1,0 +1,16 @@
+{
+ "name": "p2_holy_lake",
+ "j0": 1216,
+ "i0": 2736,
+ "shape": [
+  52,
+  110
+ ],
+ "pixels": 4977,
+ "plans": [
+  "plan_1222"
+ ],
+ "boxes": [],
+ "water": true,
+ "encoding": "round((H + 64) * 16), H = first air; 0 = not captured"
+}

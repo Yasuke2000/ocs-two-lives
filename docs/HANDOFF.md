@@ -1,16 +1,19 @@
 # Handoff — current state of the work (update this when you stop)
 
-## 15/12 — terrain phase 2 live, phase 3 prepared (branch `terrain-phase23`, Claude, for Yasuke)
+## 23/12 — terrain: four areas restored, Laura, the holy lake and the Dwargon gate placed (branch `terrain-phase23`, Claude, for Yasuke)
 
-**Read `world/build/receipts/terrain_phase23.md` first**: areas, numbers, known defects, undo, open items.
+**Read the last section of `world/build/receipts/terrain_phase23.md` first**: numbers, flaws, undo, what waits for the owner.
 
-- **Phase 2 is on live but looks worse than before in four areas** (Canaat, Great Holy Mountain, El Dorado, Khusha); the
-  numbers were good, the first real renders are not. Waiting for a decision: `tools/terrain/sculpt.py undo <plan dirs>`.
-- **Redesigns, planned and rendered, nothing placed**: Laura (`laura2.py`), the Great Holy Mountain lake (`holylake.py`),
-  the Dwargon gate (`dwargate.py`), all on `massif.py`. Look first with `render3d.py`, then place, not the other way round.
-- **Phase 3**: rasters changed by `source_sync/terrain_phase23.py`; no mod code, no release. They act on chunks generated
-  after a deploy. The pilot ran on the LOCAL world on 16/12 and waits for the owner; nothing of phase 3 is on live.
-- The plans are in C:/ttl/scratch/terrain2, the pictures in C:/ttl/captures/terrain-review.
+- **On live**: phase 2 undone in the Canaat, the Great Holy Mountain, El Dorado and Khusha; Laura (`laura2.py`), the Great
+  Holy Mountain lake (`holylake.py`) and the Dwargon gate (`dwargate.py`) placed as approved on 16/12.
+- **69 natural springs were closed** (`terrain_phase23_springs.tsv`): chunks that nobody had visited hold springs that start
+  running as soon as the chunk loads. Any job that forceloads such chunks wakes them: compare fluids with the region files
+  from before the job, against the ORIGINAL block, not the last placed one.
+- **Place water after rock**, and undo gravel and snow bottom-up, or they fall.
+- **Waits for the owner, not placed**: redesigns of the Canaat and El Dorado (`redesign.py`), the strong-hills pilot
+  (`regen.py --hills 30`, `--open` for rollouts). Khusha and the rest of the Great Holy Mountain: leave as they are.
+- **Rasters** (height, rugged, water, biome) follow the live world on this branch; they act on chunks generated after a deploy.
+- Plans are in C:/ttl/scratch/terrain2, pictures in C:/ttl/captures/terrain-review. Nobody has looked in game yet.
 
 ## 08-09/12 — adventure sites as side quests, waystation provisioners, road steps (branch `fix-adv-traders-steps`, Claude)
 

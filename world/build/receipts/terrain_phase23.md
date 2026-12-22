@@ -18,11 +18,11 @@ The numbers below count walls and grass; they do not say whether it looks like a
 | Ulgr, roads round arrival and Tempest | about the same, holes filled; keep |
 | Laura (first version) | thin needles, slabs and straight rock edges remain; see the redesign |
 
-Nothing has been undone: that is the owner's or the coordinator's decision. An area goes back with
+(Undone on 22/12/2026 for the first four: see the end.) An area goes back with
 `python tools/terrain/sculpt.py undo <plan dirs of the area> ` (newest piece first, waits while somebody is online,
 resumable; `--dry` counts). `r229/plan` (below) has to be undone before a4, a6e, a6k or a6u.
 
-## Redesigns, 16/12/2026: plans and pictures only, NOTHING PLACED
+## Redesigns, 16/12/2026: plans and pictures (all three placed 22/12/2026, see the end)
 
 Made as one designed surface instead of rules per column (tools/terrain/massif.py). Pictures in
 C:/ttl/captures/terrain-review; plans in C:/ttl/scratch/terrain2.
@@ -162,17 +162,61 @@ Resume at (written 22/12, 22:31; steps 1 and 2 are done, the rest: see the next 
 4. Redesign plans and pictures (not placed) for the four undone areas (`5_redesign_<area>_*.png`), the strong-hills
    lowland pilot plan and picture (`7_pilot_strong_*.png`), and the open-edges option in regen.py.
 
-## After the undo, 22/12/2026 (from 23:08)
+## After the undo, 22/12/2026, 23:08 to 23/12/2026
 
-Undo finished 23:05: 450 of 450 pieces.
+Undo finished 23:05: 451 of 451 pieces (5,078,732 cells). All later pieces (297, 4,802,349 cells, placing order, each with
+`<name>_before` on the server) are in `terrain_phase23_pieces_2212.tsv`: undo newest first.
 
-**Laura, placed.** Re-planned from fresh region files (`C:/ttl/scratch/terrain2/laura2/plan_1222`): cell for cell the plan
-of the approved picture. 65 pieces, 1,830,667 cells, tag `p2laura2`, listed in `terrain_phase23_pieces_2212.tsv`. Read
-back: 1,830,658 as planned, 9 other. By eye the same as the approved picture (`2_laura_*_planned_placed.png`). Capture
-p2_area7_laura redone; the captures of the four undone areas are gone from the rasters (they held phase 2 heights).
+**Leftovers.** The first table called the 9,775 "other" cells water where stone belongs. That was the wrong column: it
+showed the PHASE 2 block. The original block in those cells is air. Compared with whole region files of before phase 2
+(`fresh2`, 15/12), the new water came from natural springs: single source blocks in the old rock whose pending fluid
+tick was already saved in the untouched chunks, so they had never run. The undo loaded the chunks and they started; no
+source was made. Forceloading to let them settle made it worse (r.-10.6: 6,474 -> 12,058 cells), so:
+- 69 spring blocks were closed with the rock beside them (`p2cap*`, list in `terrain_phase23_springs.tsv`): the ONLY
+  blocks that differ from the original on purpose. The short blue stubs of the original are gone with them. Undoing
+  the `p2cap*` pieces gives real waterfalls.
+- the running water and lava was taken away (`p2dry*`), washed out plants put back (`p2pl*`).
+- gravel, snow and plants that the top-down undo had dropped were put back bottom-up (`p2fix*`).
+- Read back, cells of the undo that still differ: El Dorado 57 of 1,089,016 (r.-10.6, r.-9.6), Khusha 85 of 1,360,505
+  (r.-3.1, r.-3.2), Canaat 140 of 1,758,807 (r.0.-4, r.1.-4, r.0.-3, r.1.-3), mostly hanging gravel that cannot stand
+  again. No visible new water or lava. In r.6.-3 and r.7.-3 the lake now lies over it. Underground, springs in caves ran too
+  (thousands of cells, out of sight); left alone.
+
+**Placed**, each re-planned from fresh files; read-back on names:
+
+| Design | Pieces | Cells | As planned | Against the approved picture |
+|---|---|---|---|---|
+| Laura | `p2laura2*` 65 | 1,830,667 | 1,830,658 | plan identical cell for cell |
+| Great Holy Mountain lake | `p2lake*`, `p2lakew*`, `p2lakef*` | 2,489,266 | 2,485,781 | the same; rock placed first, water second |
+| Dwargon gate | `p2gate*` | 419,237 | 419,232 | plan identical cell for cell |
+| Gate, the shaft | `p2gates*` 1 | 1,512 | 1,512 | not in the picture, see below |
+
+- Lake: the 3,485 others are 3,286 cells of running water in closed caves at y 44..62 under the new mountain and 199 of fallen
+  gravel in caves; none is open to the sky. Surface at y 107, fall 40 blocks, still there after 60 s loaded.
+- Gate: the approved plan left a shaft of 37 columns over the arena's hanging lamp (its chain counted as a building), and
+  3 of them were still open into the cavern. Filled from y 186 up; no column over the arena is open any more. One moss carpet
+  at (749, 63, -1534) was washed away by a natural spring.
+- Known flaws: a straight snow edge at the lake design's west border (x 3250; also in the approved picture); two narrow slots
+  in the gate's west ridge near (675, -1415); three small natural springs run beside the gate at (785, 124, -1539),
+  (841, 134, -1490) and (849, 124, -1532).
+- Laura's needle field is a receipt and keep box of the mask, and two generated structures touch the plan's edge: no
+  built block was replaced.
+
+**Rasters.** Captures of Laura, the lake and the gate; the four undone areas dropped. New: `capture.py --water` and the
+step in terrain_phase23.py that takes a lake into water.png (1,881 px of old lake -> 805 px: tarn level 108, pool level 68)
+and gives the filled part a mountain biome. check_sync 179 ok, 1 failed, the same one as on main.
 
 `sculpt.py live` now asks before every piece whether somebody is online (it asked once per region).
 
-**regen.py**: `--open n e ne ...` (neighbour tiles that are rolled out too: no fade at that border; two half tiles against
-each other: largest step in the shift across the seam 1 block) and `--hills A`. Strong pilot plan, NOT placed: x 2304..2559,
-z -2560..-2305, hills 30, 863,961 cells, relief per 144 blocks 10 -> 40, walls 144 -> 147; pictures `7_pilot_strong_*.png`.
+**Redesigns, NOT placed** (`tools/terrain/redesign.py`; pictures `5_redesign_*.png`; plans in terrain2/rd):
+- Canaat: the Dragon's Nest drum gets a broken rim, ribs and spurs; the boulder floating over the south summit becomes a
+  horn. The plate, nest, road and trail stay. The north and east faces are the weaker sides: still rather even.
+- El Dorado: a crest with spurs and gullies, the white stripe goes, some trees at the foot.
+- Great Holy Mountain outside the lake, and Khusha: the restored original looks fine. Leave them.
+
+**Lowland, NOT placed.** `regen.py --open n e ne ...` (neighbour tiles that are rolled out too: no fade at that border; two
+half tiles: largest step in the shift across the seam 1 block) and `--hills A`. Pilot x 2304..2559, z -2560..-2305,
+hills 30, 863,961 cells, relief per 144 blocks 10 -> 40, walls 144 -> 147; pictures `7_pilot_strong_*.png`.
+
+**Waits for the owner:** the Canaat and El Dorado redesigns, the hill strength, and whether the closed springs may run.
+Nobody has looked at any of this in game.
