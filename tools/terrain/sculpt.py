@@ -669,22 +669,28 @@ def cmd_gate(a):
     print(json.dumps(out))
 
 
-def undo(plan_dirs, dry, pause):
+def undo(plan_dirs, dry, pause, skip=(), limit=0):
     """put back the old state of every placed piece of the plans, newest first (`<name>_before` on the server); waits
-    while a human is online. The state file keeps "undone", so a stopped run resumes."""
+    while a human is online. The state file keeps "undone", so a stopped run resumes. `skip`: piece name prefixes
+    left alone (another area's pieces in a shared plan); `limit`: stop after that many pieces (a test on a small part)."""
     import time
     rows = []
     for p in plan_dirs:
         f = Path(p) / "live_state.json"
         st = json.loads(f.read_text(encoding="utf-8"))
         for n, r in st["pieces"].items():
+            if any(n.startswith(s) for s in skip):
+                continue
             if r.get("placed") and not r.get("undone"):
                 rows.append((time.mktime(time.strptime(r["time"], "%d/%m/%Y %H:%M:%S")), n, r, f, st))
     rows.sort(key=lambda t: (-t[0], t[1]))
+    if limit:
+        rows = rows[:limit]
     print(len(rows), "pieces,", sum(r["cells"] for _, _, r, _, _ in rows), "cells, newest first", flush=True)
     for k, (_, n, r, f, st) in enumerate(rows):
         o, s = r["origin"], r["size"]
         if dry:
+            print("  ", r["time"], n, o, s, r["cells"])
             continue
         if k % 10 == 0:
             wait_empty()
@@ -697,7 +703,82 @@ def undo(plan_dirs, dry, pause):
             raise RuntimeError(f"undo {n}: {out.strip()[:200]}")
         r["undone"] = time.strftime("%d/%m/%Y %H:%M:%S")
         f.write_text(json.dumps(st, indent=0), encoding="utf-8", newline="\n")
+        print(time.strftime("%H:%M:%S"), "undone", n, r["cells"], flush=True)
         time.sleep(pause)
+
+
+def undo_check(plan_dirs, src, skip=()):
+    """read back for an undo, per region file: of every cell the plans changed, how many hold the state of the LAST
+    placed pass ("placed", before the undo), the state before the FIRST pass ("undone"), or something else (a player,
+    a tree, fluid flow). Passes are ordered by the time of their first placed piece; a plan region whose pieces all
+    match `skip` is left out."""
+    import time
+    runs = []
+    for p in plan_dirs:
+        st = json.loads((Path(p) / "live_state.json").read_text(encoding="utf-8"))["pieces"]
+        for f in sorted(Path(p).glob("r.*.npz")):
+            tag = f.stem.replace(".", "_").replace("-", "m")
+            mine = {n: r for n, r in st.items() if f"_{tag}_" in n and r.get("placed")}
+            if not mine or all(any(n.startswith(s) for s in skip) for n in mine):
+                continue
+            t0 = min(time.mktime(time.strptime(r["time"], "%d/%m/%Y %H:%M:%S")) for r in mine.values())
+            runs.append((t0, str(p), f))
+    runs.sort()
+    by_reg = {}
+    for order, (_, p, f) in enumerate(runs):
+        by_reg.setdefault(f.stem, []).append((order, p, f))
+    out = {}
+    for reg, items in sorted(by_reg.items()):
+        keys, news, olds, ords = [], [], [], []
+        for order, p, f in items:
+            d = np.load(f)
+            pal = np.array([str(v).split("[")[0] for v in d["palette"]], dtype=object)
+            c = d["cells"]
+            keys.append((c[:, 0].astype(np.int64) + 2 ** 25) * 2 ** 36 + (c[:, 2].astype(np.int64) + 2 ** 25) * 2 ** 10
+                        + (c[:, 1].astype(np.int64) + 512))
+            news.append(pal[c[:, 3]])
+            olds.append(pal[c[:, 4]])
+            ords.append(np.full(len(c), order))
+        K, N, O, R = (np.concatenate(v) for v in (keys, news, olds, ords))
+        idx = np.lexsort((R, K))
+        K, N, O = K[idx], N[idx], O[idx]
+        first = np.r_[True, K[1:] != K[:-1]]
+        last = np.r_[K[1:] != K[:-1], True]
+        uk, latest, earliest = K[first], N[last], O[first]
+        xs = uk // 2 ** 36 - 2 ** 25
+        zs = (uk // 2 ** 10) % 2 ** 26 - 2 ** 25
+        ys = uk % 2 ** 10 - 512
+        names = tlib.Names()
+        want = {}
+        for i, (cx, cz) in enumerate(zip(xs // 16, zs // 16)):
+            want.setdefault((int(cx), int(cz)), []).append(i)
+        n = {"cells": int(len(uk)), "placed": 0, "undone": 0, "other": 0, "missing": 0}
+        examples = {}
+        regf = Path(src) / f"{reg}.mca"
+        seen = set()
+        for c in tlib.iter_chunks(regf):
+            ii = want.get((c["xPos"], c["zPos"]))
+            if not ii:
+                continue
+            seen.add((c["xPos"], c["zPos"]))
+            vol = tlib.chunk_volume(c, names)
+            if vol is None:
+                continue
+            for i in ii:
+                s = tlib.short(names.names[vol[ys[i] - tlib.YMIN, zs[i] & 15, xs[i] & 15]])
+                if s == tlib.short(earliest[i]):
+                    n["undone"] += 1
+                elif s == tlib.short(latest[i]):
+                    n["placed"] += 1
+                else:
+                    n["other"] += 1
+                    k = f"{tlib.short(latest[i])}->{s}"
+                    examples[k] = examples.get(k, 0) + 1
+        n["missing"] = int(sum(len(v) for k, v in want.items() if k not in seen))
+        n["other_kinds"] = dict(sorted(examples.items(), key=lambda kv: -kv[1])[:8])
+        out[reg] = n
+        print(reg, json.dumps(n), flush=True)
+    return out
 
 
 def wait_empty():
@@ -757,6 +838,13 @@ def main(argv=None):
     p.add_argument("plans", nargs="+")
     p.add_argument("--dry", action="store_true")
     p.add_argument("--pause", type=float, default=reskin.PAUSE)
+    p.add_argument("--skip", action="append", default=[], help="leave pieces with this name prefix alone")
+    p.add_argument("--limit", type=int, default=0, help="only the newest N pieces (a test on a small part)")
+    p = sub.add_parser("undo-check")
+    p.add_argument("plans", nargs="+")
+    p.add_argument("--src", required=True)
+    p.add_argument("--skip", action="append", default=[])
+    p.add_argument("--json")
     p = sub.add_parser("repair")
     p.add_argument("plan")
     p.add_argument("--before", required=True)
@@ -779,7 +867,11 @@ def main(argv=None):
     elif a.cmd == "gate":
         cmd_gate(a)
     elif a.cmd == "undo":
-        undo(a.plans, a.dry, a.pause)
+        undo(a.plans, a.dry, a.pause, a.skip, a.limit)
+    elif a.cmd == "undo-check":
+        doc = undo_check(a.plans, a.src, a.skip)
+        if a.json:
+            Path(a.json).write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8", newline="\n")
     elif a.cmd == "repair":
         cmd_repair(a)
     elif a.cmd == "verify":

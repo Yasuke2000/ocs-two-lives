@@ -127,3 +127,37 @@ is C:/ttl/scratch/terrain2/plocal_before.
 **Method.** regen.py shifts the existing columns with their trees; it does not delete and regenerate chunks, because
 that needs a stopped server. Caves, ores and structures stay as they are. Adjacent tiles would each fade to 0 at their
 shared border, so a rollout needs an open-edge option first.
+
+## Undo of the four areas, started 22/12/2026 (stopped early: session switch)
+
+Owner decision 16/12/2026: undo phase 2 in the Canaat (with the Dragon's Nest shoulder), the Great Holy Mountain,
+El Dorado and Khusha; Jia, Ulgr and the arrival/Tempest roads stay. `sculpt.py undo` got `--skip <piece prefix>` (the two
+Ulgr pieces of the shared r229 plan stay) and `--limit N`; `sculpt.py undo-check` reads an undo back per region (cells
+holding the last placed pass, the state before the first pass, or something else).
+
+- Set: 450 pieces, 5,078,088 cells (Canaat 139 pieces, Great Holy Mountain 82, El Dorado 111, Khusha 106, r229 in those
+  areas 13; dry run 22/12 22:28). The `_before` pieces are all on the server (453 incl. the 2 Ulgr r229 ones).
+- Drift check before undo (live region files after `save-all`, 22/12 22:29): of 5.03 M cells only 92 differ from both
+  states, all gravel that fell into air plus one water cell; no player changes. `undo4_pre.json` in C:/ttl/scratch/terrain2.
+- Test on one piece (p2r229_r_6_m3_27_m11_0, 644 cells, Great Holy Mountain): read back 643 undone, 1 stone -> water.
+- Then 3 more pieces (El Dorado r229: m9_6_m35_27, m9_6_m36_27, m9_6_m36_26, 75 cells): read back 75 undone.
+- Stopped by request at 22:31 after those 4 pieces; no forceload left (`forceload query`: none). The next piece
+  (p2r229_r_m9_6_m35_25_0) was not placed (its 113 cells read back as still placed).
+- Done: 4 of 450 pieces. Half-way: all four areas. Nothing of Laura, the lake or the gate is placed; no redesign, no
+  lowland plan, no regen.py open-edges option yet.
+
+Resume at:
+1. From C:/ttl/scratch/wt-terrain2 (Git Bash), with nobody online (`bash tools/server.sh who`), resume the undo (it skips
+   pieces already marked undone):
+   `T=C:/ttl/scratch/terrain2; python tools/terrain/sculpt.py undo $T/r229/plan $(for d in $T/a3* $T/a4* $T/a6e* $T/a6k*; do [ -f $d/live_state.json ] && echo $d; done) --skip p2r229_r_m2_4_`
+   (~446 pieces, about 30-40 min). Lower the python priority right after starting it (light mode).
+2. `save-all`, fetch the 23 regions (`python C:/ttl/scratch/terrain2/fetch.py <dir> r.-10.6 ...`, list in
+   `undo4_pre.log`), then `sculpt.py undo-check <same dirs> --skip p2r229_r_m2_4_ --src <dir>`: expect "undone" nearly
+   everywhere; record per area here.
+3. Re-plan from fresh region files and place, in this order: Laura (`laura2.py --before3
+   C:/ttl/r2-src/world/build/programs/laura_v3/before3.npz`), the Great Holy Mountain lake (`holylake.py --live <fresh>
+   --before <fresh after undo>`; then water.png and height.png), the Dwargon gate (`dwargate.py`; its box overlaps the
+   Canaat box at x 650..730, z -1560..-1530, so only after the Canaat undo). Place with `sculpt.py live <plan> --tag ...`,
+   read back with `sculpt.py verify`, re-capture height and rugged for the changed boxes, then the rasters.
+4. Redesign plans and pictures (not placed) for the four undone areas (`5_redesign_<area>_*.png`), the strong-hills
+   lowland pilot plan and picture (`7_pilot_strong_*.png`), and the open-edges option in regen.py.
