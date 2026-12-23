@@ -246,3 +246,11 @@ new spring and hangs no gravel.
 South and horn are the first design cell for cell; north and east are one face, carved by an erosion model. No built, road or
 receipt column changes. It needs the owner's word on the sea: the foot covers about 11,600 columns of shallow sea and shore, because rim
 and shore are only 25 to 45 blocks apart (WATER bit of the mask).
+It is weakest in the lower middle of the north face (one large smooth slab), the green foot is thin, and the bare drum wall beside
+the trail in the south-east stays, because it lies in the protected road corridor. Water and gravel were not checked for it yet.
+
+**Lowland, second design, NOT placed** (`regen.py --rolling 25` and `regen.py trees`; pictures `8_pilot_rolling_*`, plans terrain2/p8).
+Seven tiles of 256: x 2048..2815, z -2304..-1793, and x 2304..2559, z -2560..-2305. 3,493,344 cells and 1,379 trees (80,841 cells,
+own plan, after the tiles). 82,399 columns rise 10 blocks or more, highest 22; largest step in the shift across a seam 1; no
+column with a build or surface water moves. Weaker in the east, where ponds and the coast hold it down. Before placing: check
+springs and hanging gravel, and recapture the raster.

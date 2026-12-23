@@ -181,5 +181,15 @@ class Sculpt(unittest.TestCase):
         self.assertTrue((T[:, 120:122] >= self.area.h[:, 120:122]).all())
 
 
+class RollingHills(unittest.TestCase):
+    def test_same_ground_from_any_tile_and_within_height(self):
+        import regen
+        X, Z = np.meshgrid(np.arange(2048, 2304), np.arange(-2304, -2048))
+        whole = regen.rolling(X, Z, 25)
+        self.assertTrue(np.array_equal(whole[40:90, 100:200], regen.rolling(X[40:90, 100:200], Z[40:90, 100:200], 25)))
+        self.assertLess(whole.max(), 29)
+        self.assertGreater(whole.min(), -4)
+        self.assertLess(np.percentile(np.hypot(*np.gradient(whole)), 95), 0.6)
+
 if __name__ == "__main__":
     unittest.main()

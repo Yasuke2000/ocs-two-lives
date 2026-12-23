@@ -22,6 +22,9 @@ a function of world coordinates: the pins and the fade are worked out on the til
 Strong hills: --hills A adds hills of up to A blocks (and shallow dells) to the raster delta, for lowland where the
 raster's own relief does not show.
 
+Rolling country: --rolling A (23/12/2026) instead: long gentle hills of 10 to A blocks over several tiles, wide run-outs, no
+new steps of 2; `regen.py trees` then adds groves as a separate plan, placed after the tiles.
+
     python tools/terrain/regen.py plan <x1> <z1> <x2> <z2> --src <dir of .mca> --old <old height.png> --out <plan dir>
                                   [--open n e ne ...] [--hills 30]
     python tools/terrain/sculpt.py live <plan dir> --tag p3<tile>          # live: pieces + undo
@@ -93,6 +96,26 @@ def hills(X, Z, height):
     return height * big + (0.13 * height * n(wx, wz, 36.0, 407) + 1.2 * n(X, Z, 13.0, 408)) * (0.35 + 0.65 * big) - 1.5 * (1 - big)
 
 
+def rolling(X, Z, height):
+    """rolling country: long backs and broad domes some 10 to `height` blocks high with slopes of about 1 in 5, hollows between
+    them; no two alike. A function of world coordinates only"""
+    X, Z = np.asarray(X, np.float64), np.asarray(Z, np.float64)
+    def n(x, z, scale, seed):            # three turned layers: value noise alone leaves straight creases along its grid
+        q = 0
+        for k, t in enumerate((0.45, 1.5, 2.55)):
+            q = q + sculpt.vnoise(x * np.cos(t) + z * np.sin(t) + 517.0 * k, z * np.cos(t) - x * np.sin(t) - 311.0 * k, scale, seed + 100 * k)
+        return np.clip(q * 0.62, -1, 1)
+    wx = X + 34 * n(X, Z, 150.0, 451) + 9 * n(X, Z, 55.0, 452)
+    wz = Z + 34 * n(X, Z, 150.0, 453) + 9 * n(X, Z, 55.0, 454)
+    smooth = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
+    u, v = wx * 0.86 + wz * 0.5, wz * 0.86 - wx * 0.5
+    dome = smooth((n(wx, wz, 118.0, 455) + 0.42) / 1.15)
+    back = smooth(1 - np.abs(n(u * 0.62, v, 112.0, 456)) * 1.9)
+    big = np.maximum(dome, 0.85 * back)
+    tall = 0.42 + 0.58 * smooth(0.5 + 0.9 * n(X, Z, 210.0, 457))
+    return height * big * tall + 1.8 * n(wx, wz, 40.0, 458) * (0.4 + big)
+
+
 def blend_weight(pinned, r):
     """0 on pinned columns, smoothstep to 1 at r blocks (chessboard distance)"""
     d = np.full(pinned.shape, r, np.float64)
@@ -109,8 +132,10 @@ def blend_weight(pinned, r):
     return t * t * (3 - 2 * t)
 
 
-def bad_columns(area):
-    """columns whose slab holds water, lava, a built block or a mod block -> bool [z, x]"""
+def bad_columns(area, depth=None):
+    """columns whose slab holds water, lava, a built block or a mod block -> bool [z, x]. depth (int array, filled with
+    K): where the only trouble is 3 or more blocks under the ground, it gets the thinner slab that stays above it and
+    the column is not bad"""
     bad = np.zeros(area.h.shape, bool)
     for (rx, rz), f in sorted(area.files.items()):
         names = tlib.Names()
@@ -134,11 +159,15 @@ def bad_columns(area):
                         bad[gz, gx] = True
                         continue
                     lo, hi = h - K - tlib.YMIN, min(h + UP, tlib.YMAX - 1) - tlib.YMIN
-                    bad[gz, gx] = bool(badlut[vol[lo:hi + 1, bz, bx]].any())
+                    hit = badlut[vol[lo:hi + 1, bz, bx]]
+                    if depth is not None and hit.any() and not hit[K - 2:].any():
+                        depth[gz, gx] = K - 1 - int(np.nonzero(hit)[0].max())
+                    else:
+                        bad[gz, gx] = bool(hit.any())
     return bad
 
 
-def plan_cells(area, d):
+def plan_cells(area, d, depth=None):
     """column shifts -> {region: (edits, before, stats)}"""
     out = {}
     for (rx, rz), f in sorted(area.files.items()):
@@ -165,7 +194,7 @@ def plan_cells(area, d):
                         continue
                     s = int(d[gz, gx])
                     h = int(area.h[gz, gx])
-                    y0, y1 = h - K, min(h + UP, tlib.YMAX - 1 - max(s, 0))
+                    y0, y1 = h - (K if depth is None else int(depth[gz, gx])), min(h + UP, tlib.YMAX - 1 - max(s, 0))
                     col = vol[:, bz, bx]
                     wx, wz = gx + area.x0, gz + area.z0
                     for y in range(y0, y1 + max(s, 0) + 1):
@@ -240,6 +269,11 @@ def cmd_plan(a):
     if a.hills:       # a big shift needs a long run-out, or every pin sits in a pit with walls round it
         delta = delta + hills(XW, ZW, a.hills)
         blend, blend_bad = max(BLEND, int(1.7 * a.hills)), max(BLEND_BAD, int(1.2 * a.hills))
+    if a.rolling:     # the raster's relief is part of it; together never over `rolling`, and long run-outs everywhere
+        delta = delta * 0.35 + rolling(XW, ZW, a.rolling)
+        over = delta - 0.8 * a.rolling
+        delta = np.where(over > 0, 0.8 * a.rolling + over / (1 + over / (0.3 * a.rolling)), delta)
+        blend, blend_bad = 96, 40
     w = blend_weight(pins, blend)
     # the tile border: the shift starts at an uneven distance (3 to 45 blocks) and grows over another 40, so no contour
     # runs parallel to the border
@@ -248,17 +282,28 @@ def cmd_plan(a):
     rim = far <= 0
     far = far - 24 - 21 * sculpt.vnoise(XF, ZF, 38.0, 71) - 6 * sculpt.vnoise(XF, ZF, 13.0, 72)
     t = np.clip(far / 40.0, 0, 1)
+    if a.rolling:
+        t = np.clip((far + 24) / 118.0, 0, 1)
     w = w * t * t * (3 - 2 * t)
     w[rim] = 0
-    bad = bad_columns(wide)
+    depth = np.full(wide.h.shape, K, np.int32) if a.rolling else None
+    bad = bad_columns(wide, depth)
     w = np.minimum(w, blend_weight(bad, blend_bad))
     d = np.round(delta * w).astype(np.int32)
+    if a.rolling:     # no new step of 2 where the plain had none: the upper column gives way, so slopes stay green
+        H0w = wide.h.astype(np.int32)
+        for _ in range(4):
+            H1w = H0w + d
+            lo0, lo1 = (np.minimum.reduce([np.pad(q, 1, mode="edge")[1 + b:1 + b + q.shape[0], 1 + c:1 + c + q.shape[1]]
+                                           for b, c in ((1, 0), (-1, 0), (0, 1), (0, -1))]) for q in (H0w, H1w))
+            d = np.where((d > 0) & (H1w - lo1 >= 2) & (H0w - lo0 <= 1), d - 1, d)
     d[bad | (wide.h <= -999)] = 0
     if m:
         d, bad = d[m:-m, m:-m], bad[m:-m, m:-m]
+        depth = depth if depth is None else depth[m:-m, m:-m]
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    plans = plan_cells(area, d)
+    plans = plan_cells(area, d, depth)
     total = {}
     for (rx, rz), (edits, bef, st) in plans.items():
         reskin.save_plan(out, f"r.{rx}.{rz}", edits, bef, st)
@@ -274,13 +319,72 @@ def cmd_plan(a):
     sculpt.render(sim, out / "after_planned.png")
     edge = np.zeros_like(land)
     edge[:2, :] = edge[-2:, :] = edge[:, :2] = edge[:, -2:] = True
-    doc = {"box": a.box, "open_edges": sorted(open_), "hills": a.hills, "cells": total, "shift_p5_p50_p95": np.percentile(d[land], [5, 50, 95]).tolist(),
+    doc = {"box": a.box, "open_edges": sorted(open_), "hills": a.hills, "rolling": a.rolling, "cells": total, "shift_p5_p50_p95": np.percentile(d[land], [5, 50, 95]).tolist(),
            "shift_max_abs": int(np.abs(d).max()), "bad_columns": int(bad.sum()), "visited_chunks": int(visited.sum() // 256),
            "edge_shift_max": int(np.abs(d[edge]).max()),
            "before": tile_stats(H0, land), "planned": tile_stats(H1, land)}
     np.savez_compressed(out / "shift.npz", d=d, x0=x1, z0=z1)
     (out / "plan.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(doc))
+
+
+def cmd_trees(a):
+    """groves of oak and birch on the raised ground: more in hollows and on the lower slopes, few on the tops -> one plan,
+    placed AFTER the tile plans (its old state is the raised ground)"""
+    import massif as M
+    n = sculpt.vnoise
+    x1, z1, x2, z2 = a.box
+    V = M.Vol(x1, z1, x2, z2, a.src)
+    new = V.v.copy()
+    for p in a.plan:
+        for f in sorted(Path(p).glob("r.*.npz")):
+            q = np.load(f)
+            lut = np.array([V.i(str(s)) for s in q["palette"]], np.uint16)
+            c = q["cells"]
+            c = c[c[:, 1] >= M.Y0]       # ravine floors lie deeper; no tree stands there
+            new[c[:, 1] - M.Y0, c[:, 2] - z1, c[:, 0] - x1] = lut[c[:, 3]]
+    P = M.with_ids(V, new.copy())        # the ground with the hills on it: what the groves are placed on
+    P.__class__ = M.Vol
+    g0, g1 = V.ground(), P.ground()
+    XF, ZF = V.X.astype(np.float64), V.Z.astype(np.float64)
+    top = np.take_along_axis(new, np.maximum(g1 - M.Y0, 0)[None], 0)[0]
+    grass = np.array(["grass_block" in s for s in V.names.names], bool)[top]
+    hard = (load_mask(a.mask)[1](V.X, V.Z) & HARD) > 0
+    gz, gx = np.gradient(M.box(g1.astype(float), 2))
+    grove = n(XF, ZF, 58.0, 461) + 0.35 * n(XF, ZF, 21.0, 462) - 0.012 * np.clip(g1 - M.box(g1.astype(float), 40), -10, 20)
+    chance = np.clip((grove - 0.18) * 0.09, 0, 0.03) + 0.0009
+    ok = grass & ~hard & (g0 > -999) & (g1 - g0 >= 2) & (np.hypot(gx, gz) < 0.6)
+    leaf = np.array(["leaves" in s or "_log" in s for s in V.names.names], bool)[new].any(0)
+    rng = np.random.default_rng(4242)
+    taken = sculpt.minmax_filter(leaf.astype(np.uint8), 3, np.max) > 0
+    zi, xi = np.nonzero(ok & (rng.random(ok.shape) < chance))
+    air = np.array([tlib.classify(s) in (tlib.AIR, tlib.PLANT) and "water" not in s for s in V.names.names], bool)
+    count = 0
+    for k in rng.permutation(len(zi)):
+        z, x = int(zi[k]), int(xi[k])
+        if min(z, x) < 4 or z > ok.shape[0] - 5 or x > ok.shape[1] - 5 or taken[z, x]:
+            continue
+        y = int(g1[z, x]) - M.Y0
+        kind = "birch" if n(np.array([[x + x1]], float), np.array([[z + z1]], float), 70.0, 463)[0, 0] > 0.25 else "oak"
+        h = int(rng.integers(5, 8)) if kind == "birch" else int(rng.integers(4, 7))
+        if not air[new[y + 1:y + h + 3, z, x]].all():
+            continue
+        lf = V.i(f"minecraft:{kind}_leaves[distance=1,persistent=true,waterlogged=false]")
+        air = np.append(air, [False] * (len(V.names.names) - len(air)))
+        for dy in range(h - 2, h + 2):
+            r = 2 if dy < h else 1
+            for a_ in range(-r, r + 1):
+                for b_ in range(-r, r + 1):
+                    if abs(a_) == r and abs(b_) == r and (dy >= h or rng.random() < 0.5):
+                        continue
+                    if air[new[y + dy, z + a_, x + b_]]:
+                        new[y + dy, z + a_, x + b_] = lf
+        new[y + 1:y + h + 1, z, x] = V.i(f"minecraft:{kind}_log[axis=y]")
+        new[y, z, x] = V.i("minecraft:dirt")
+        air = np.append(air, [False] * (len(V.names.names) - len(air)))
+        taken[max(z - 3, 0):z + 4, max(x - 3, 0):x + 4] = True
+        count += 1
+    print(json.dumps({"trees": count, **M.save(P, new, a.out, "groves, to place after the tile plans")}))
 
 
 def main(argv=None):
@@ -295,8 +399,18 @@ def main(argv=None):
     p.add_argument("--allow-partial", action="store_true")
     p.add_argument("--open", nargs="+", choices=list(SIDES), help="neighbour tiles that are rolled out too")
     p.add_argument("--hills", type=float, default=0, help="add strong hills up to this many blocks high")
+    p.add_argument("--rolling", type=float, default=0, help="gentle rolling hills up to this many blocks high, with long run-outs")
+    p = sub.add_parser("trees", help="add groves to finished tile plans (one box over all of them)")
+    p.add_argument("box", nargs=4, type=int)
+    p.add_argument("--src", required=True)
+    p.add_argument("--plan", nargs="+", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--mask")
     a = ap.parse_args(argv)
-    cmd_plan(a)
+    if a.cmd == "trees":
+        cmd_trees(a)
+    else:
+        cmd_plan(a)
     return 0
 
 

@@ -10,8 +10,10 @@
   running as soon as the chunk loads. Any job that forceloads such chunks wakes them: compare fluids with the region files
   from before the job, against the ORIGINAL block, not the last placed one.
 - **Place water after rock**, and undo gravel and snow bottom-up, or they fall.
-- **Waits for the owner, not placed**: redesigns of the Canaat and El Dorado (`redesign.py`), the strong-hills pilot
-  (`regen.py --hills 30`, `--open` for rollouts). Khusha and the rest of the Great Holy Mountain: leave as they are.
+- **El Dorado placed on 23/12** (approved; the straight cut at the summit road softened), read back, raster recaptured.
+- **The closed springs stay closed** (owner, 23/12).
+- **Waits for the owner, not placed**: the second Canaat design (`canaat2.py`; its foot runs into the shallow sea) and the rolling
+  lowland hills (`regen.py --rolling 25`, seven tiles). Khusha and the rest of the Great Holy Mountain: leave as they are.
 - **Rasters** (height, rugged, water, biome) follow the live world on this branch; they act on chunks generated after a deploy.
 - Plans are in C:/ttl/scratch/terrain2, pictures in C:/ttl/captures/terrain-review. Nobody has looked in game yet.
 
