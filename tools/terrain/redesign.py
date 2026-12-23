@@ -62,7 +62,7 @@ AREAS = {
             ([(-4552, 3350, 228), (-4550, 3396, 176), (-4566, 3440, 120), (-4572, 3482, 72)], 1.2),
             ([(-4506, 3342, 262), (-4498, 3390, 204), (-4508, 3438, 146), (-4500, 3496, 76)], 1.2),
         ],
-        horn=None, plate=None, cut=26,
+        horn=None, plate=None, cut=26, soft=(-4540, 3340, -4370, 3470, 34),
         views={"north": ((-4600, 230, 3080), (-4540, 140, 3340), 66), "south": ((-4640, 220, 3640), (-4530, 140, 3370), 66),
                "west": ((-4850, 190, 3330), (-4580, 135, 3350), 62), "above": ((-4640, 430, 3560), (-4520, 130, 3350), 60)}),
 }
@@ -167,6 +167,12 @@ def plan(name, src, out):
     cap = np.where(d > 3, M.box(cap, 2), cap)
     T = np.where(T > now, np.minimum(T, np.maximum(cap, now)), T)
     T = np.where(d < 5, np.maximum(T, now - np.clip(d - 1, 0, None)), T)
+    if A.get("soft"):     # the lowering starts at an uneven distance from a road or build and grows with it: no wall along the mask
+        x1, z1, x2, z2, reach = A["soft"]
+        near = distance(low, reach + 16)
+        inside = np.clip(np.minimum.reduce([X - x1, x2 - X, Z - z1, z2 - Z]) / 12, 0, 1)
+        f = M.smooth((near - 2 + 5 * n(XF, ZF, 13.0, 246) + 3 * n(XF, ZF, 6.0, 247)) / (reach * (1 + 0.35 * n(XF, ZF, 31.0, 248))))
+        T = np.where(T < now, now - (now - T) * (1 - inside * (1 - f)), T)
     T = np.floor(T + 0.5).astype(int)
     sel = (np.abs(T - now) >= 2) & ~pin
     if A["horn"]:         # the boulder over the summit goes, the horn stands in its place

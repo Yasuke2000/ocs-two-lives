@@ -221,3 +221,28 @@ hills 30, 863,961 cells, relief per 144 blocks 10 -> 40, walls 144 -> 147; pictu
 
 **Waits for the owner:** the Canaat and El Dorado redesigns, the hill strength, and whether the closed springs may run.
 Nobody has looked at any of this in game.
+
+## El Dorado placed, new pictures, 23/12/2026 (owner: "place El Dorado", 23/12)
+
+**The 69 springs stay closed**: confirmed by the owner on 23/12/2026. One lava spring at (-4356, 69, 3175), at the north foot of
+El Dorado, woke during this job and was closed too (`p2eldol*`; last line of `terrain_phase23_springs.tsv`).
+
+**El Dorado, on live.** Before placing, live was equal to the plan's starting state in all 2,772,465 cells; the plan opens no
+new spring and hangs no gravel.
+- Placed: the approved plan, with one local change: the straight wall along the protected area at the summit road is gone. The
+  lowering now fades in over some 34 blocks (`soft` in `redesign.py`); 10,274 of 112,964 columns, x -4539..-4371, z 3338..3462.
+  Everywhere else the approved plan, cell for cell (approved: rd/eldorado_approved, placed: rd/eldorado_final; a fresh
+  run of `redesign.py eldorado` has the same shape but other trees).
+- 92 pieces `p2eldo_*`, 2,673,040 cells. Read back from region files: 2,672,561 as planned, 0 missing; the other 479 are gravel
+  that fell in closed caves, none open to the sky. No built block or road cell in the plan.
+- The tail of an old stream on the east flank (x -4306..-4250), whose source is under the new rock now, ran downhill once: 4,395
+  cells taken away (`p2eldod*`, `p2eldod2*`, `p2eldod3*`), the last of it dried under two short forceloads (removed). Some 60
+  hanging and creeping plants there lost their hold and were not put back.
+- Pieces in placing order: `terrain_phase23_pieces_2312.tsv` (114, 2,679,382 cells); undo newest first with `<name>_before`.
+- Raster: capture `p2_eldorado` (9,350 px). check_sync 179 ok, 1 failed, the same one as on main.
+- Pictures `5_eldorado_*_planned_placed.png`. Left: three tiny white specks of the old stripe, some brown patches of old rock.
+
+**Canaat, second design, NOT placed** (`tools/terrain/canaat2.py`, plan terrain2/rd/canaat2, pictures `8_redesign2_canaat_*`).
+South and horn are the first design cell for cell; north and east are one face, carved by an erosion model. No built, road or
+receipt column changes. It needs the owner's word on the sea: the foot covers about 11,600 columns of shallow sea and shore, because rim
+and shore are only 25 to 45 blocks apart (WATER bit of the mask).
