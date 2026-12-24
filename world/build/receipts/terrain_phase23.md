@@ -279,5 +279,6 @@ springs and hanging gravel, and recapture the raster.
   columns of sea and shore (round two: 11,620).
 - The trail over the plateau (32 path blocks were lost in round two) and the old oak on the rim stay.
 - Checked: no built, road or receipt column; 0 loose blocks left hanging; one stray spring at (466, 185, -1613) closed in the plan.
+- Two more, (647, 148, -1646) and (679, 160, -1636), keep their own springs but show less water: 38 of 160 and 52 of 106 blocks.
 - Gone in the plan: the cave pool at (760, 103, -1793), 80 blocks, lies under the new foot; the green rim round the plateau except at
   the oak; the shore meadow and beaches; the banded clay. The south fall is hidden behind the crags from the south.

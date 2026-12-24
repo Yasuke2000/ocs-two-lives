@@ -182,6 +182,7 @@ class Sculpt(unittest.TestCase):
         self.assertTrue((T[:, 120:122] >= self.area.h[:, 120:122]).all())
 
 
+@unittest.skipUnless(HAVE, "numpy not installed")
 class RollingHills(unittest.TestCase):
     def test_same_ground_from_any_tile_and_within_height(self):
         X, Z = np.meshgrid(np.arange(2048, 2304), np.arange(-2304, -2048))
