@@ -2483,8 +2483,8 @@
   "terrain_phase23": {
    "what": "terrain phases 2 and 3 (08-15/12/2026): live captures of the phase 2 sculpt and the Sacred Mountain fixes, lowland relief and foothill apron, alpine factor 3: world/build/programs/source_sync/terrain_phase23.py; receipt world/build/receipts/terrain_phase23.md",
    "base_ref": "617b4bf1",
-   "result_sha": "bbc6af84d126701a4e523545b4d57d4b55cfa7b7837ffdac980b445743d1d5c7",
-   "result_rugged_sha": "8e902e49680251f073ee73e664080fcf53451c21062cb91588601ea506718766",
+   "result_sha": "9a5b4ee2df8e57104bb7e905c99dcd37b26e5fc06357dbdc0ec972ddeadabd58",
+   "result_rugged_sha": "4cc24449d0fa0d01f04611bd07023305dfd6e193cdb9ab7934d6f9176f8650ba",
    "result_water_sha": "8cac50d8ae69b32e37fcbd50581641b176bffb7d6ce68989eb88e16662b45701"
   }
  }

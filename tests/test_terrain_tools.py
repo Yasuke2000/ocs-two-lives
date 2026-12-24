@@ -12,6 +12,7 @@ try:   # the terrain tools need numpy; CI and `python -I` may not have it
     import reskin  # noqa: E402
     import mask  # noqa: E402
     import sculpt  # noqa: E402
+    import regen  # noqa: E402
     HAVE = True
 except ImportError:
     HAVE = False
@@ -183,7 +184,6 @@ class Sculpt(unittest.TestCase):
 
 class RollingHills(unittest.TestCase):
     def test_same_ground_from_any_tile_and_within_height(self):
-        import regen
         X, Z = np.meshgrid(np.arange(2048, 2304), np.arange(-2304, -2048))
         whole = regen.rolling(X, Z, 25)
         self.assertTrue(np.array_equal(whole[40:90, 100:200], regen.rolling(X[40:90, 100:200], Z[40:90, 100:200], 25)))

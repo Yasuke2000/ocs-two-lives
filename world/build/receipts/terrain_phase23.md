@@ -254,3 +254,30 @@ Seven tiles of 256: x 2048..2815, z -2304..-1793, and x 2304..2559, z -2560..-23
 own plan, after the tiles). 82,399 columns rise 10 blocks or more, highest 22; largest step in the shift across a seam 1; no
 column with a build or surface water moves. Weaker in the east, where ponds and the coast hold it down. Before placing: check
 springs and hanging gravel, and recapture the raster.
+
+## Rolling hills placed, Canaat third picture round, 24/12/2026 (hills approved by the owner on 24/12)
+
+**Rolling hills, on live.** Seven tiles of 256: x 2048..2815, z -2304..-1793, and x 2304..2559, z -2560..-2305.
+- Before placing, live was equal to the plan's starting state in all 3,571,956 cells. Local trial first (own-world server, loaded
+  in quarters for 2.5 minutes each), then live.
+- 124 pieces `p8hills_*`, 3,571,980 cells, and 3 pieces `p8plug_*` of one cell. Read back from region files: 0 missing, 1 other block
+  (a grass block that became dirt). Undo: `terrain_phase23_pieces_2412.tsv`, newest first, with `<name>_before`.
+- Different from the approved plan, none of it visible in the pictures: 1,819 plant cells (tall grass split by a piece border became
+  short grass, mushrooms that would die in daylight are left out), 90 gravel cells in cave ceilings became stone, and 17 single
+  natural springs that woke up were closed (`terrain_phase23_springs.tsv`), in line with the owner's word of 23/12.
+- Left: two natural ravine pools spill some 160 cells of water, below y 56. Outside the plan 98 mushrooms and some cave gravel
+  went the way they go when a chunk is first visited.
+- Raster: capture `p2_rolling` (25,077 px). check_sync 179 ok, 1 failed, the same one as on main.
+- Pictures `8_rolling_{overview,from_the_plain}_planned_placed.png`.
+
+**Canaat, third round, NOT placed** (`tools/terrain/canaat2.py`, plan terrain2/rd/canaat3, pictures `9_redesign3_canaat_*`).
+- Round two buried or cut eleven streams, which its report did not say. Seven run again in gullies of their own (`FALLS`): the big
+  northern fall, the one west of it, the east fall (it ends in a pool on the foot), a small spring at the east shore, the south fall
+  and two small southern springs. Tried in the game on the local server: all seven run. The plan holds the water as the game ran it, so
+  a fresh run of canaat2.py differs from the plan in the water of the north, north-west and south falls.
+- The slab in the north face is broken up with ribs, chutes and tilted ledges with trees; the foot is greener. The foot fills 11,577
+  columns of sea and shore (round two: 11,620).
+- The trail over the plateau (32 path blocks were lost in round two) and the old oak on the rim stay.
+- Checked: no built, road or receipt column; 0 loose blocks left hanging; one stray spring at (466, 185, -1613) closed in the plan.
+- Gone in the plan: the cave pool at (760, 103, -1793), 80 blocks, lies under the new foot; the green rim round the plateau except at
+  the oak; the shore meadow and beaches; the banded clay. The south fall is hidden behind the crags from the south.

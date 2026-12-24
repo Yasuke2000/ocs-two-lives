@@ -12,8 +12,13 @@
 - **Place water after rock**, and undo gravel and snow bottom-up, or they fall.
 - **El Dorado placed on 23/12** (approved; the straight cut at the summit road softened), read back, raster recaptured.
 - **The closed springs stay closed** (owner, 23/12).
-- **Waits for the owner, not placed**: the second Canaat design (`canaat2.py`; its foot runs into the shallow sea) and the rolling
-  lowland hills (`regen.py --rolling 25`, seven tiles). Khusha and the rest of the Great Holy Mountain: leave as they are.
+- **Rolling lowland hills placed on 24/12** (approved; `regen.py --rolling 25`, seven tiles, x 2048..2815, z -2560..-1793), read
+  back, raster recaptured, 17 springs that woke up closed.
+- **Waits for the owner, not placed**: the third Canaat design (`canaat2.py`, pictures `9_redesign3_canaat_*`; the streams are back;
+  the foot still runs into the shallow sea). Place the plan in terrain2/rd/canaat3: its water was run on the local server.
+- Khusha and the rest of the Great Holy Mountain: leave as they are.
+- **`tools/check.sh` on this branch fails only where main fails too** (12 tests: lerfing_quests, world_sites, map_check, dwargon_carve,
+  dwarven_arena, forge).
 - **Rasters** (height, rugged, water, biome) follow the live world on this branch; they act on chunks generated after a deploy.
 - Plans are in C:/ttl/scratch/terrain2, pictures in C:/ttl/captures/terrain-review. Nobody has looked in game yet.
 

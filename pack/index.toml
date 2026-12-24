@@ -1718,7 +1718,7 @@ hash = "2058192a54003cd37e55fd6ce6dea492c5fba35da98ca6f9c320bb2803d2513a"
 
 [[files]]
 file = "config/ttl/world/biome.png"
-hash = "f1852b3b15334434901807765b7e4c16fd23de28d7da0afa44394d4094155ce5"
+hash = "c7aa093d39a5c592cae782b62a919f8ee93ff1b4af7b73fb8c8fd797669847e0"
 
 [[files]]
 file = "config/ttl/world/canon_map.txt"
@@ -1730,11 +1730,11 @@ hash = "1803ce5f076d65b703f685b4505a3f9c099e661899e0d2d89a1490049a45d08b"
 
 [[files]]
 file = "config/ttl/world/height.png"
-hash = "5a53c7f2890d97c7920a072718e78279ec37056dbf5878d2ba4e8d9fbd1dc12b"
+hash = "9a5b4ee2df8e57104bb7e905c99dcd37b26e5fc06357dbdc0ec972ddeadabd58"
 
 [[files]]
 file = "config/ttl/world/index.json"
-hash = "7723b292f240c3eb65a54640beaba0e9f22e73fe67ab14f3e7541ec545a3bc71"
+hash = "6a2d42b29cdd44c24ec4b5a98430bb4cafddda03a472a0e234392bfdf0f8d032"
 
 [[files]]
 file = "config/ttl/world/road.png"
@@ -1746,7 +1746,7 @@ hash = "84da3bf25a234357297a51958f0bee803bd4bae9e0f47add434b1f394ce21685"
 
 [[files]]
 file = "config/ttl/world/rugged.png"
-hash = "d6e0845bc34fe1fbc0a8a5bc29320a8e1185c4f66bf85b240b337791c67d01fc"
+hash = "4cc24449d0fa0d01f04611bd07023305dfd6e193cdb9ab7934d6f9176f8650ba"
 
 [[files]]
 file = "config/ttl/world/sites.json"
@@ -1758,7 +1758,7 @@ hash = "f874c0c9205fb28cd8cb512107405fb54fe5ae169cffd79d385ca4ea97267c2e"
 
 [[files]]
 file = "config/ttl/world/water.png"
-hash = "b3cb98eaa55b51edcaf6367569632a8f2da1b2a6cc5968b0ad235f413f5c41b2"
+hash = "8cac50d8ae69b32e37fcbd50581641b176bffb7d6ce68989eb88e16662b45701"
 
 [[files]]
 file = "config/vanilla_structures/placement_structure_config.json5"
