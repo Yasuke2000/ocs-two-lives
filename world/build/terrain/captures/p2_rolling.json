@@ -1,0 +1,16 @@
+{
+ "name": "p2_rolling",
+ "j0": 895,
+ "i0": 2430,
+ "shape": [
+  210,
+  219
+ ],
+ "pixels": 25077,
+ "plans": [
+  "hills"
+ ],
+ "boxes": [],
+ "water": false,
+ "encoding": "round((H + 64) * 16), H = first air; 0 = not captured"
+}

@@ -1,0 +1,26 @@
+{
+ "name": "sacred_batch1",
+ "j0": 1296,
+ "i0": 845,
+ "shape": [
+  41,
+  28
+ ],
+ "pixels": 896,
+ "plans": [],
+ "boxes": [
+  [
+   -4225,
+   -952,
+   -4200,
+   -847
+  ],
+  [
+   -4292,
+   -904,
+   -4224,
+   -806
+  ]
+ ],
+ "encoding": "round((H + 64) * 16), H = first air; 0 = not captured"
+}

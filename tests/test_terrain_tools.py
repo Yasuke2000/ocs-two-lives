@@ -11,6 +11,8 @@ try:   # the terrain tools need numpy; CI and `python -I` may not have it
     import scan  # noqa: E402
     import reskin  # noqa: E402
     import mask  # noqa: E402
+    import sculpt  # noqa: E402
+    import regen  # noqa: E402
     HAVE = True
 except ImportError:
     HAVE = False
@@ -132,6 +134,63 @@ class MaskParsers(unittest.TestCase):
         m.box(-7676, -6144, -7676, -6144, 2, margin=1)    # pixels 0 and 1 in x
         self.assertEqual(int(((m.a & 2) > 0).sum()), 2)
 
+
+def fake_area(H, x0=0, z0=0):
+    a = sculpt.Area.__new__(sculpt.Area)
+    a.x0, a.z0 = x0, z0
+    a.h = np.array(H, np.int32)
+    shape = a.h.shape
+    a.top = np.full(shape, "grass_block", object)
+    a.tree = np.zeros(shape, bool)
+    a.wet = np.zeros(shape, bool)
+    a.built = np.zeros(shape, bool)
+    a.inhabited = np.zeros(shape, np.int64)
+    a.loaded = np.ones(shape, bool)
+    a.files = {}
+    return a
+
+
+@unittest.skipUnless(HAVE, "numpy not installed")
+class Sculpt(unittest.TestCase):
+    """the phase 2 target surface on a synthetic 40-block wall"""
+
+    def setUp(self):
+        H = np.full((120, 160), 70)
+        H[:, 80:] = 110
+        self.area = fake_area(H, 1000, 1000)
+        self.free_mask = lambda x, z: np.zeros_like(x)
+
+    def test_skirt_removes_the_wall(self):
+        T, free, info = sculpt.target(self.area, self.free_mask, (1010, 1010, 1150, 1110), noise=0)
+        drop = T[45:75, 20:140] - np.minimum(T[45:75, 19:139], T[45:75, 21:141])   # away from the pinned box edge
+        self.assertLess(int(drop.max()), 3)
+        self.assertTrue((T >= self.area.h).all())          # fill only without --cut
+        self.assertGreater(info["fill_cells_est"], 0)
+
+    def test_pinned_column_keeps_height_and_gets_no_new_wall(self):
+        H = self.area.h.copy()
+        pin = np.zeros(H.shape, bool)
+        pin[:, 70:76] = True                                    # a road along the wall foot
+        T, free, _ = sculpt.target(self.area, self.free_mask, (1010, 1010, 1150, 1110), noise=0, extra_pins=pin)
+        self.assertTrue((T[pin] == H[pin]).all())
+        west = T[30:90, 60:70] - T[30:90, 70:71]                # skirt west of the road meets it gently
+        self.assertLessEqual(int(np.abs(west).max()), 0)
+
+    def test_trees_are_never_cut(self):
+        self.area.tree[:, 120:122] = True
+        T, _, _ = sculpt.target(self.area, self.free_mask, (1010, 1010, 1150, 1110), cut=20, noise=0)
+        self.assertTrue((T[:, 120:122] >= self.area.h[:, 120:122]).all())
+
+
+@unittest.skipUnless(HAVE, "numpy not installed")
+class RollingHills(unittest.TestCase):
+    def test_same_ground_from_any_tile_and_within_height(self):
+        X, Z = np.meshgrid(np.arange(2048, 2304), np.arange(-2304, -2048))
+        whole = regen.rolling(X, Z, 25)
+        self.assertTrue(np.array_equal(whole[40:90, 100:200], regen.rolling(X[40:90, 100:200], Z[40:90, 100:200], 25)))
+        self.assertLess(whole.max(), 29)
+        self.assertGreater(whole.min(), -4)
+        self.assertLess(np.percentile(np.hypot(*np.gradient(whole)), 95), 0.6)
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,16 @@
+{
+ "name": "p2_eldorado",
+ "j0": 2332,
+ "i0": 739,
+ "shape": [
+  98,
+  129
+ ],
+ "pixels": 9350,
+ "plans": [
+  "eldorado_final"
+ ],
+ "boxes": [],
+ "water": false,
+ "encoding": "round((H + 64) * 16), H = first air; 0 = not captured"
+}

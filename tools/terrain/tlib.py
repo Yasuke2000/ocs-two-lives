@@ -40,6 +40,9 @@ BUILT = re.compile(r"(planks|_slab|_stairs|_fence|_door|trapdoor|glass|bricks|_w
                    r"^chain$|scaffolding|rail|lever|_button|pressure_plate|cauldron|composter|lectern|loom|"
                    r"grindstone|stonecutter|bell$|campfire|flower_pot|polished_|smooth_|chiseled_|cut_|quartz_block|"
                    r"quartz_pillar|hay_block|farmland|beacon|_bricks|tile|wall_|stripped_)")
+# mod blocks that generate as natural ground or plants (Create's stones and ores, Occultism's ores, Tensura's plants):
+# no block entity, so terrain jobs may move, cut and restore them like vanilla stone
+NATURAL_MOD = re.compile(r"(ore$|limestone|crimsite|ochrum|veridium|asurine|scoria|scorchia|grass|flower|bush|moss)")
 SOIL = {"grass_block", "dirt", "coarse_dirt", "podzol", "rooted_dirt", "mycelium", "moss_block"}
 ROCK = {"stone", "andesite", "diorite", "granite", "tuff", "deepslate", "calcite", "gravel"}
 DOUBLE_PLANTS = {"tall_grass", "large_fern", "sunflower", "lilac", "rose_bush", "peony", "pitcher_plant", "tall_seagrass"}
@@ -65,6 +68,11 @@ def is_built(name):
     if not name.startswith("minecraft:"):
         return False      # mod blocks: unknown; mod structures are caught by their vanilla parts
     return bool(BUILT.search(s)) and s not in ("smooth_basalt", "polished_granite_never")
+
+
+def foreign(name):
+    """a mod block that may be part of a build or a machine: a column holding one is left alone"""
+    return not name.startswith("minecraft:") and not NATURAL_MOD.search(short(name))
 
 
 # ---------------------------------------------------------------- region files
