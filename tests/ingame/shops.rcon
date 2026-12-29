@@ -140,6 +140,36 @@ ttl shop expect TtlBotShop price dwarf_village_chandler:iron_pickaxe 24
 execute as TtlBotShop run ttl shop buy dwarf_village_chandler iron_pickaxe
 ttl shop expect TtlBotShop bought iron_pickaxe 1
 execute if items entity TtlBotShop container.* minecraft:iron_pickaxe
+# Elmine, Coleus and the Seam Market Court (29/12/2026): oakskin 150 -> 120, lead2 10 -> 8. The Fence serves nobody under Outcast
+# Friendly (`min_band`); each purchase there costs one point with the Holy Church (`purchase_rep`): steel_thread4 40 x 0.8
+# (speciality) x 0.95 (Friendly) = 30.
+ttl guild npc ensure shop_elmine_spellwright
+ttl guild npc expect count_shop_elmine_spellwright 1
+ttl guild npc goto TtlBotShop shop_elmine_spellwright
+@sleep 3
+ttl shop expect TtlBotShop open elmine_spellwright yes
+ttl shop expect TtlBotShop price elmine_spellwright:scroll_oakskin_2 120
+ttl guild npc ensure shop_coleus_caravan
+ttl guild npc expect count_shop_coleus_caravan 1
+ttl guild npc goto TtlBotShop shop_coleus_caravan
+@sleep 3
+ttl shop expect TtlBotShop open coleus_caravan yes
+ttl shop expect TtlBotShop price coleus_caravan:lead2 8
+ttl guild npc ensure shop_seam_market_fence
+ttl guild npc expect count_shop_seam_market_fence 1
+ttl rep set TtlBotShop outcast 0
+ttl rep set TtlBotShop holy_church 0
+ttl guild npc goto TtlBotShop shop_seam_market_fence
+@sleep 3
+ttl shop expect TtlBotShop open seam_market_fence no
+ttl rep set TtlBotShop outcast 25
+ttl shop expect TtlBotShop open seam_market_fence yes
+ttl shop expect TtlBotShop price seam_market_fence:steel_thread4 30
+execute as TtlBotShop run ttl shop buy seam_market_fence steel_thread4
+ttl shop expect TtlBotShop bought steel_thread4 1
+ttl rep expect TtlBotShop holy_church value -1
+ttl rep set TtlBotShop outcast 0
+ttl rep set TtlBotShop holy_church 0
 ttl cast unload
 ttl shop reset TtlBotShop
 ttl shop restock

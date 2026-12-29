@@ -282,3 +282,47 @@ springs and hanging gravel, and recapture the raster.
 - Two more, (647, 148, -1646) and (679, 160, -1636), keep their own springs but show less water: 38 of 160 and 52 of 106 blocks.
 - Gone in the plan: the cave pool at (760, 103, -1793), 80 blocks, lies under the new foot; the green rim round the plateau except at
   the oak; the shore meadow and beaches; the banded clay. The south fall is hidden behind the crags from the south.
+
+## Canaat third design placed, roads to the Marris and Ballachia markets, 29/12/2026 (both approved by the owner on 29/12)
+
+**Canaat, on live** (plan terrain2/rd/canaat3, exactly as approved, rock first, water last).
+- Before placing, live was equal to the plan's starting state in all 5,059,712 cells.
+- Pieces `can3r_*` (rock, 5,056,988 cells), `can3w_*` (water, 2,724 cells), `can3p_*` (1 cell). Undo: `terrain_phase23_pieces_2912.tsv`,
+  newest first, with `<name>_before`.
+- Read back from region files after the chunks had run: 0 cells missing; 533 hold another block than planned: 324 more water,
+  21 less, 188 gravel or sand that fell in closed caves (none open to the sky).
+- All seven streams run, seen in the region files. Five run block for block as planned (the south fall a little shorter: 203 of 237).
+  The northern fall is wider than in the picture (2,111 water blocks, planned 1,716) and the one west of it too (292, planned 206).
+- **Built damage, found after placing and repaired the same hour.** The plan cut into the rock-cut stair to the Dragon's Nest
+  (`live_qa_2026-11-29.md`, 02), which the protection mask does not hold: the passage was filled at x 597..605, 44 steps lost the rock
+  under them and 13 rail posts were gone. The earlier line "no built column" of 24/12 was wrong. Piece `can3s_*`, 153 cells, puts
+  the original blocks back: read back 153 of 153, the walk from (647, 192, -1790) to the plateau is again 141 steps, none over 1 block.
+  All 11,062 built blocks in the Canaat box are in place, none lost its support or headroom. **Still different**: 52 steps have open sky
+  or a higher ceiling where the gallery had a rock roof. Pictures `9_canaat_nest_stair_{up,down}_before_after.png`.
+- **Different from the approved picture**: the thin top of the northern fall (21 blocks, y 152 to 159) is not there; the fall starts at its
+  pool at y 151. In the local trial that water was the rest of an old stream without a source; on live it dried up.
+- Closed: one natural spring outside the design, (785, 124, -1539), that woke when the chunks loaded (`terrain_phase23_springs.tsv`).
+  Running before and after, left alone: (750, 140, -1672), (291, 146, -1831), (281, 138, -1818), (358, 140, -1741) and the lava at
+  (261, 83, -1712), all in caves.
+- Dried by itself when its chunks loaded: some 670 blocks of flowing water without a source, y 41 to 84, x 744..840, z -1564..-1526,
+  south-east of the design.
+- Biomes were not changed: the new foot keeps the shore and sea biomes that were there.
+- Raster: capture `p2_canaat`; height.png 11,077 px and rugged.png 10,291 px, all in the Canaat. water.png and biome.png
+  stay (the only new still water is spring heads of one pixel). check_sync 179 ok, 1 failed, the same one as on main.
+- Pictures `9_canaat_{north_sea,north,east,south,above}_planned_placed.png`.
+
+**Roads to Marris and Ballachia.** The roads were already on live since 24/11/2026 (receipts `marris.json`, `ballachia.json`), but
+never entered in the world data, so the market graph did not see them. No second road was built.
+- Entered by `source_sync/market_roads.py`, centre lines read from the region files: `marris_west_road`, `marris_south_road` (from
+  falmuth_road), `ballachia_north_road`, `ballachia_shelter_trail` (from blumund_englassia_lubelius). road.png, exclude.png, roads.json,
+  index.json and `generated/market_graph.js` follow.
+- Built: the missing end at Ballachia. Both trails stopped behind the back wall of the town hall. 171 blocks of dirt path, 3 wide,
+  join them between the lamps and the hedge and lead round the west side to the street; 33 plants taken away. Piece `balrd_*`,
+  204 cells, read back 204 of 204.
+- Walked in the region data from road to market: Marris west 290 steps, south 271; Ballachia north 269 to the street, shelter
+  trail 385. No step over 1 block, 2 blocks of headroom everywhere. No bridge needed.
+- Markets by road, counted apart from `market_graph.py`: all ten joined, each reaches 9 others (was 7, and 0 for these two).
+  `tests/ingame/road_charter.rcon` follows; not run in the game.
+- Old flaws, left: 11 tree trunks stand on the shelter trail in the forest and 7 blocks beside the shelter have no path;
+  the south road of Marris dips 3 blocks through a hollow at (-2179, -1344).
+- Pictures `10_road_{ballachia,marris}_*.png`.

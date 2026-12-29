@@ -340,7 +340,7 @@ title = "Markets"
 body = """
 Every city keeps a *market*: shopkeepers who sell, a *coffer* that buys, and a mood called *prosperity*.
 
-- Right-click a shopkeeper and *Browse wares*. Blumund, Dwargo, Englassia, Marris, Siltrosso, Lubelius, Laura, Sainte-Malukshure, Ballachia and the dwarf village each have one.
+- Right-click a shopkeeper and *Browse wares*. Blumund, Dwargo, Englassia, Marris, Siltrosso, Lubelius, Laura, Sainte-Malukshure, Ballachia, Elmine, Coleus and the dwarf village each have one. One more, in a seam far east, opens only for friends of its own kind, and the Church counts every coin spent there.
 - A market sells its *specialities* cheap and its *imports* dear: Dwargo's steel, Siltrosso's fish, Laura's hides, Lubelius' bread.
 - Prices rise with what was bought today and fall with your *standing* there. Hostile souls are refused, and some cities refuse monsters: Marris always, Lubelius when it dislikes you.
 - Better goods need a guild rank or a friendly band.

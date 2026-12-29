@@ -13,6 +13,7 @@ import json
 import os
 import sys
 import tempfile
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -90,6 +91,27 @@ def file_hash(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else ""
 
 
+def check_file(path: Path) -> tuple[list[str], list[Path]]:
+    """Rebuilds one blueprint and compares it with the files in the repo: (names out of date, files compared)."""
+    stale: list[str] = []
+    compared: list[Path] = []
+    bp = load(path)
+    for name, data in structures(bp).items():
+        target = STRUCTURES / f"{name}.nbt"
+        with tempfile.TemporaryDirectory() as tmp:
+            fresh = Path(tmp) / "x.nbt"
+            nbt.write_gzip(fresh, data)
+            if not target.exists() or target.read_bytes() != fresh.read_bytes():
+                stale.append(name)
+        compared.append(target)
+    for rel, text in getattr(bp, "outputs", {}).items():
+        out = ROOT / rel
+        if not out.exists() or out.read_text(encoding="utf-8") != text:
+            stale.append(rel)
+        compared.append(out)
+    return stale, compared
+
+
 def main() -> None:
     check = "--check" in sys.argv
     names = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -124,23 +146,15 @@ def main() -> None:
         index.write_text(gallery(files), encoding="utf-8", newline="\n")
     if names:
         files = [f for f in files if f.stem in names]
+    if check:
+        # One blueprint does not depend on another: rebuild them in worker processes, results in file order.
+        with ProcessPoolExecutor(max_workers=max(1, min(4, os.cpu_count() or 1))) as pool:
+            for old, seen_files in pool.map(check_file, files):
+                stale += old
+                compared += seen_files
+        files = []
     for path in files:
         bp = load(path)
-        if check:
-            for name, data in structures(bp).items():
-                target = STRUCTURES / f"{name}.nbt"
-                with tempfile.TemporaryDirectory() as tmp:
-                    fresh = Path(tmp) / "x.nbt"
-                    nbt.write_gzip(fresh, data)
-                    if not target.exists() or target.read_bytes() != fresh.read_bytes():
-                        stale.append(name)
-                compared.append(target)
-            for rel, text in getattr(bp, "outputs", {}).items():
-                out = ROOT / rel
-                if not out.exists() or out.read_text(encoding="utf-8") != text:
-                    stale.append(rel)
-                compared.append(out)
-            continue
         STRUCTURES.mkdir(parents=True, exist_ok=True)
         for name, data in structures(bp).items():
             target = STRUCTURES / f"{name}.nbt"

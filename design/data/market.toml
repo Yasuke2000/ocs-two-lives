@@ -285,10 +285,9 @@ imports = ["smithing"]
 # ---- EP7: the other canon markets (ECONOMY_POLITICS_DESIGN §4.4; backlog 12/2026). Each has one keeper in its hand-built town
 # (npcs.toml kind shop_<market>_*, design/data/own/spots.toml role npc). `title` = the name players read (default: the id).
 # `refuse_monsters` (market/politics.js shopRefusal): souls of a [politics.church] monster_races race are refused, "always"
-# or while their band with the market's faction is this band or worse. Left for later (they need engine work, not rows):
-# Elmine (the Divine Tree terraces have no surveyed standing place yet), the Coleus caravan post (EP4's caravan master), the
-# Seam Market Court of Jistav (opens at Outcast Friendly, Church -1 per purchase), Tempest's phase shops, Sainte-Malukshure's
-# rotating import slots.
+# or while their band with the market's faction is this band or worse. `min_band`: the market opens only at
+# this band with its faction. `purchase_rep` = { faction = n }: each purchase there changes that standing.
+# Left for later: Tempest's phase shops, Sainte-Malukshure's rotating import slots.
 [[market]]
 id = "marris"
 title = "Marris"
@@ -353,6 +352,35 @@ faction = "dwargon"
 base = 100
 specialities = ["tools"]
 imports = ["magic"]
+
+[[market]]
+id = "elmine"
+title = "Elmine"
+anchor = "elmine"
+faction = ""                   # Sarion has no faction yet
+base = 100
+specialities = ["high_magic"]
+imports = ["provisions", "smithing"]
+
+[[market]]
+id = "coleus"
+title = "Coleus"
+anchor = "coleus"
+faction = ""
+base = 100
+specialities = ["caravan"]
+imports = ["provisions"]
+
+[[market]]
+id = "seam_market"
+title = "Seam Market Court"
+anchor = "adv_seam_market_court"
+faction = "outcast"            # hidden: a soul learns of it by standing there
+base = 100
+specialities = ["contraband"]
+imports = ["potions"]
+min_band = "friendly"
+purchase_rep = { holy_church = -1 }
 
 # Laplace's travelling stall (EP1b): a roving market has no anchor and no faction (every soul is "Neutral" with him) and
 # its prosperity never moves; its coffer is his purse (the errand pays from it).

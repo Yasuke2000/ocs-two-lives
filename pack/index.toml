@@ -1089,6 +1089,10 @@ file = "config/easy_npc/preset/ttl_guild_shop_blumund_general.npc.snbt"
 hash = "29fc2badf1c6960d68cdba32de15deb5caeeb27e1b84f315e1dfbd06d884410f"
 
 [[files]]
+file = "config/easy_npc/preset/ttl_guild_shop_coleus_caravan.npc.snbt"
+hash = "ee469e2786e9e9f23198b6e5616430a68162289a58283604e02405e8c02f2203"
+
+[[files]]
 file = "config/easy_npc/preset/ttl_guild_shop_dwarf_road.npc.snbt"
 hash = "f16dcd051c8df79a690ebe7ff607f99743a521f63fdf9849afd471a8ce2fe5ad"
 
@@ -1099,6 +1103,10 @@ hash = "7eee1d47024c02850dec6da1230af6ed1e7cddd30450883e913d1a44d165ae15"
 [[files]]
 file = "config/easy_npc/preset/ttl_guild_shop_dwargo_smith.npc.snbt"
 hash = "9b00b31747909b6204c059b025a9719cf063db417a0f09d97c2f60ea867ccbca"
+
+[[files]]
+file = "config/easy_npc/preset/ttl_guild_shop_elmine_spellwright.npc.snbt"
+hash = "5d485f08b5d0826dc29be69b6c6e459984604fb1a863ca13b953174578cbf85d"
 
 [[files]]
 file = "config/easy_npc/preset/ttl_guild_shop_englassia_books.npc.snbt"
@@ -1119,6 +1127,10 @@ hash = "0dc725d6fc33ed9e8a594c7087d5d6b6c5cb208afac03edaa73243ad4de40dc3"
 [[files]]
 file = "config/easy_npc/preset/ttl_guild_shop_sainte_malukshure_harbour.npc.snbt"
 hash = "16e5ff27a311c83f25a0ebdbc45500997a621f85fbc312b9dda11575ce44ccb0"
+
+[[files]]
+file = "config/easy_npc/preset/ttl_guild_shop_seam_market_fence.npc.snbt"
+hash = "c3579f4c41f32dbc8a962cf5feb989ce3f16bef1d247f9c55cf786fa1c408b1f"
 
 [[files]]
 file = "config/easy_npc/preset/ttl_guild_shop_siltrosso_fish.npc.snbt"
@@ -1726,27 +1738,27 @@ hash = "1b063b6c76b770b9db28bd3106ef7e4d8c4e3152c5dbef61b404ef28d622501b"
 
 [[files]]
 file = "config/ttl/world/exclude.png"
-hash = "1803ce5f076d65b703f685b4505a3f9c099e661899e0d2d89a1490049a45d08b"
+hash = "cce9de9ea750c15ed8dca1b66589aaea7714517fd6891b976aaa77be74572dd0"
 
 [[files]]
 file = "config/ttl/world/height.png"
-hash = "9a5b4ee2df8e57104bb7e905c99dcd37b26e5fc06357dbdc0ec972ddeadabd58"
+hash = "e0726061f6131a6d749daa6b0ec2ee21ac1531024cd623232aa64414afb87ba9"
 
 [[files]]
 file = "config/ttl/world/index.json"
-hash = "6a2d42b29cdd44c24ec4b5a98430bb4cafddda03a472a0e234392bfdf0f8d032"
+hash = "9afcd792f934462a7e623d513d094d6c5eab8e9d50a46bc373b88ebf90bafdc0"
 
 [[files]]
 file = "config/ttl/world/road.png"
-hash = "0a3fa2ba0ed20f7e21048794ecc4ef7bb45f3a78c3a22ef3750bf321acda95f2"
+hash = "bce1d824fe83e9f0749fae4ec82fe5a8a3c5e9907602cbf51ad2dff8c4571999"
 
 [[files]]
 file = "config/ttl/world/roads.json"
-hash = "84da3bf25a234357297a51958f0bee803bd4bae9e0f47add434b1f394ce21685"
+hash = "b11edc018467f0b82f9515714f86cca384b4a5b1bbb31bcc434f196039275ea3"
 
 [[files]]
 file = "config/ttl/world/rugged.png"
-hash = "4cc24449d0fa0d01f04611bd07023305dfd6e193cdb9ab7934d6f9176f8650ba"
+hash = "91186c9b73dcb2663c8833653f870f46645ac166285e44c7c89bc0ca7cac3549"
 
 [[files]]
 file = "config/ttl/world/sites.json"
@@ -2318,7 +2330,7 @@ hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
 
 [[files]]
 file = "kubejs/data/l2hostility/l2hostility_config/difficulty/ttl_two_lives.json"
-hash = "da04a3a224ece283c4fd2542ef608a436b77a472d3b59c6df267ddbd4a8fabc8"
+hash = "c0a6b047eb82fe965d535a9e227c1cade85ceb0df2c602c6bab24c474a2cfabb"
 
 [[files]]
 file = "kubejs/data/l2hostility/tags/entity_type/blacklist.json"
@@ -3326,7 +3338,7 @@ hash = "44c5a0c6a9221e480417711c1e474689396917eefe4a56b473cc84554b0921a2"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/commands.js"
-hash = "6cda9b32cbd086c84f7eea2b318780f0b897c8e21f12a289eb00916680dd9aea"
+hash = "63b5ab5e8a35f84b610cbcfde60e8e0640a2c703e868d9815b405cdcc5d37ea7"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/compat/tensura_guild.js"
@@ -3442,7 +3454,7 @@ hash = "a5784336ddf8d0889ec4a90fef55943a3bc85c3e1f57a384d422748175540255"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/data.js"
-hash = "e9622ac372df2cb5dd1df9b0bb1e02ed02716ae8081bfbfeb5954b821cd624d6"
+hash = "32346573bbbdd7c33e693812dd5215d006a17f2b8b4218be8af178243f2cf512"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/dwargon_footprint.js"
@@ -3450,7 +3462,7 @@ hash = "3d73977d12555ff820bbd48574a4ba41857487cceb6430dc6ad1b7cf7e2106ce"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/market_graph.js"
-hash = "0b8ce3cda9510c8e84426a8b66c1f20c94984ed3ae650059e861e54214932435"
+hash = "fd710c82d5bbf4ab336810483e852a8c2bbe1078dff9f2746f414de3044f8502"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/mortal_spawn_footprint.js"
@@ -3510,7 +3522,7 @@ hash = "b006aa4e4be3ea4e4731e01ac9b8363cc74606724e3ddf79d04985512d308328"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/karma/tracking.js"
-hash = "89eee5123fd8d83d90c827080b089b4b69cbbf8f869abced4d92143be7a198fc"
+hash = "96a0740ad0e74a6df58352ea08926179ea1b7a86006d1dff53aabb0b16dd1382"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/karma/view.js"
@@ -3710,7 +3722,7 @@ hash = "ffa69e65e6a8c1f47be887f34fe2ce0d12394f3a599ebdb106857c84c2bca56c"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/market/politics.js"
-hash = "594d3bcf5f0aa2b8992b433b18a6d65f67c9dba5d90108f554444118e757baee"
+hash = "363cff441adcdd19e4e9b8e7b600c5e47d359a0659e0784c8e5066499dd0420f"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/market/road_haste.js"
@@ -3718,7 +3730,7 @@ hash = "887b70501d72c1a286e23c38c6d3b32a0debbfa61e44ecb373ea308569dbb2b6"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/market/shop.js"
-hash = "adcb5acd637bdd96da6d5498dea6878176da7bf2586d57f8159da469202e2b46"
+hash = "58d3c39763f056ce4bb9520921afe69247c6f0f719d8bc7468bfb3431e47f60f"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/nations/banners.js"
@@ -3870,7 +3882,7 @@ hash = "dbdcf85a6979080cb90d351ff461afb055c38d282b1ad4a15e0c51f4dbac534d"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/registry.js"
-hash = "bf8acade21a386de81ff94c7b18315d005c83fbf20364c1fdc487a5a9ad679d5"
+hash = "7bad8b887b33e7dfb429c4311f2f9825aa7b579a7b259e5bdd83cf543a79aae3"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/rep/commands.js"
@@ -4046,7 +4058,7 @@ hash = "b4ff6782a2e8215c6d97fc02f45cf4a1f75c99e5561fff071412f65bb3bd2263"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/world/enemies.js"
-hash = "d72748845184eff6e8de919e268846d15fcdfb980b11f55553332710afb74e78"
+hash = "d8f5a52ca6c908fe00a670b2219d2e4f6ac6d27df8ffaac117c72f4cd6f1df42"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/world/mandate.js"
@@ -4307,6 +4319,11 @@ metafile = true
 [[files]]
 file = "mods/l2-complements.pw.toml"
 hash = "9fc7c2eefc34c5aad250388688e55f539a0eb506d2971561bb1d27bef5ac1631"
+metafile = true
+
+[[files]]
+file = "mods/l2archery.pw.toml"
+hash = "951fe2139116ce7037ba3a626b93cf0b52662b578afd7b9f9dda0927829163c3"
 metafile = true
 
 [[files]]

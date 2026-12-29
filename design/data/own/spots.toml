@@ -1107,3 +1107,56 @@ ground_y = 69
 z = -630
 facing = "south"
 note = "inside the shelter, north of the cauldron (27 70 -629), facing the open south side"
+
+# --- Elmine, Coleus and the Seam Market Court (29/12/2026): one keeper each, surveyed in the local own-world region files (floor
+# solid, feet and head free, walkable from the road cell).
+[[site]]
+id = "elmine"
+anchor = "elmine"
+radius = 64
+road = [-1467, 85, 1541]
+source = "receipt elmine_world_tree.json + region survey 29/12"
+
+[[site.spot]]
+id = "elmine_spellwright"
+role = "npc"
+ref = "shop_elmine_spellwright"
+x = -1467
+ground_y = 85
+z = 1549
+facing = "north"
+note = "inside the house on the lowest terrace, facing its door (door x -1467, z 1544) (market keeper)"
+
+[[site]]
+id = "coleus"
+anchor = "coleus"
+radius = 48
+road = [-3520, 68, -826]
+source = "region survey 29/12"
+
+[[site.spot]]
+id = "coleus_caravan"
+role = "npc"
+ref = "shop_coleus_caravan"
+x = -3511
+ground_y = 68
+z = -826
+facing = "south"
+note = "on the forecourt beside the east lantern at the foot of the palace stair, facing the road south (market keeper)"
+
+[[site]]
+id = "seam_market"
+anchor = "adv_seam_market_court"
+radius = 32
+road = [3141, 69, -920]
+source = "region survey 29/12"
+
+[[site.spot]]
+id = "seam_market_fence"
+role = "npc"
+ref = "shop_seam_market_fence"
+x = 3133
+ground_y = 69
+z = -920
+facing = "east"
+note = "behind the counter of the north-west stall (counter x 3134, z -921..-918), facing the lane (market keeper)"

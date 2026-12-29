@@ -154,7 +154,7 @@ const TtlKarmaTrack = {
       data.putInt('ttl.l1.cellsToday', 0)
     }
     var n = data.getInt('ttl.l1.cellsToday')
-    if (n >= ex.daily_cap) return false
+    if (ex.daily_cap > 0 && n >= ex.daily_cap) return false
     TtlStore.putRaw(data, 'ttl.l1.cells', seen ? `${seen},${cell}` : cell)
     data.putInt('ttl.l1.cellsToday', n + 1)
     data.putInt(keys.far, data.getInt(keys.far) + ex.cell_value)

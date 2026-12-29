@@ -20,8 +20,8 @@
 #   - Kills are diminishing per kind of mob: the first kill_cap.full of one kind count in full, further ones count
 #     kill_cap.tail each, and one kind never gives more than kill_cap.max. Stats flagged `capped = true` follow
 #     the same curve per stat (raid and golem farms).
-#   - Exploration counts distinct squares of the Mortal Realm entered on foot (no boat, mount or elytra), with a
-#     daily cap, instead of the farthest distance reached.
+#   - Exploration counts distinct squares of the Mortal Realm entered on foot (no boat, mount or elytra; an optional
+#     daily cap, off since #175), instead of the farthest distance reached.
 
 best_axis_bonus = 0.5      # rewards having one thing you were really good at
 default_tier = "normal"    # souls with no Life 1 record (died before karma existed, or reset into the Corridor)
@@ -59,13 +59,13 @@ min_turn = 15            # degrees of looking around since the last sample
 [explore]                # the `far` stat: distinct squares entered on foot in the Mortal Realm
 cell_size = 64           # blocks; the world is cut into cell_size x cell_size squares
 cell_value = 64          # what a new square adds to `far` ("blocks": 100 of them = 1 raw valor)
-daily_cap = 30           # new squares credited per real day (UTC); one that is over the cap can be earned another day
+daily_cap = 0            # new squares credited per real day (UTC); 0 = no cap (#175, was 30: the log curve is the brake)
 
 [kill_cap]               # diminishing returns per kind of mob (valor from `stat`, plus every stat flagged capped)
 stat = "mob_kills"       # the total-kills stat that is split over the kinds in [hostiles]
-full = 30                # the first 30 kills of one kind count 1 each
-tail = 0.15              # every further kill of that kind counts this much
-max = 80                 # one kind never counts for more than this many kills
+full = 100               # the first 100 kills of one kind count 1 each (#175, was 30)
+tail = 0.5               # every further kill of that kind counts this much (was 0.15)
+max = 250                # (was 80) one kind never counts for more than this many kills
 other_full = 100         # same three knobs for kills that are in no [hostiles] kind (mostly animals and the rest)
 other_tail = 0.15
 other_max = 200

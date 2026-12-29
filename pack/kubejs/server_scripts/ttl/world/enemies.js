@@ -29,6 +29,8 @@ const TtlEnemies = {
   credited: {},
   // The last enemy death: {arch, camp, by ('player' | 'resident' (a Tempest resident: the guards) | entity type | ''), at}.
   lastDeath: null,
+  // The last blow any enemy took: {id, by, at} (onDeath, when the death itself names no killer).
+  hurtBy: null,
   uuidClass: undefined,
   hm: undefined,
 
@@ -276,8 +278,21 @@ const TtlEnemies = {
     if (!this.isEnemy(e)) return
     var src = event.source
     var who = src ? src.actual : null
-    if (!who || !who.isPlayer()) return
+    if (!who) return
+    this.hurtBy = { id: this.uuidOf(e), by: this.kindOf(who), at: Date.now() }
+    if (!who.isPlayer()) return
     this.hits[this.uuidOf(e)] = { name: String(who.username), at: Date.now() }
+  },
+
+  // Who dealt a blow, in the words `expect killedby` uses: player | resident | <entity type>.
+  kindOf(who) {
+    try {
+      if (!who) return ''
+      if (who.isPlayer()) return 'player'
+      return who.getTags().contains('ttl_tempest_resident') ? 'resident' : String(who.type)
+    } catch (x) {
+      return ''
+    }
   },
 
   // Credit a kill once per enemy (the death event and the loop's fallback may both see it).
@@ -338,15 +353,13 @@ const TtlEnemies = {
     } catch (x) {
       killer = null
     }
-    var by = ''
-    try {
-      if (killer && killer.isPlayer()) by = 'player'
-      else if (killer && killer.getTags().contains('ttl_tempest_resident')) by = 'resident'
-      else if (killer) by = String(killer.type)
-    } catch (x) {
-      by = ''
-    }
-    this.lastDeath = { arch: info.arch, camp: info.camp, by: by, at: Date.now() }
+    // A death without a killer (fire, poison, a fall) counts for whoever hit it last, up to 10 s before (#154).
+    var by = this.kindOf(killer)
+    var last = this.hurtBy
+    if (!by && last && last.id === info.uuid && Date.now() - last.at <= 10000) by = last.by
+    var cause = ''
+    try { cause = String(event.source.getMsgId()) } catch (x) { cause = '?' }
+    this.lastDeath = { arch: info.arch, camp: info.camp, by: by, cause: cause, at: Date.now() }
     if (!killer || !killer.isPlayer()) {
       var h = this.hits[info.uuid]
       var secs = Number(this.set().credit_seconds || 15)
@@ -688,7 +701,7 @@ ServerEvents.commandRegistry(event => {
     }
     if (p[0] === 'killedby' && p.length === 2) {
       var ld = TtlEnemies.lastDeath
-      if (!ld || ld.by !== p[1]) throw `enemies: expected the last enemy killed by ${p[1]}, got ${ld ? ld.by || 'nothing' : 'no death yet'}`
+      if (!ld || ld.by !== p[1]) throw `enemies: expected the last enemy killed by ${p[1]}, got ${ld ? `${ld.by || 'nothing'} (cause ${ld.cause})` : 'no death yet'}`
       say(ctx, `enemies: the last ${ld.arch} was killed by ${ld.by} as expected`)
       return 1
     }

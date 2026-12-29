@@ -389,8 +389,10 @@ snapshot_restore() {
 #   kubejs/assets, kubejs/client_scripts                   -> copied; nothing to apply on a server
 sync_changes() {  # prints "<M|A|D> <path relative to pack/>"
   local line f
-  { diff -rq "$PACK/kubejs" "$D/pack/kubejs"; diff -rq "$PACK/config" "$D/pack/config"
-    diff -rq "$PACK/datapacks" "$D/pack/datapacks"; } 2>/dev/null | while IFS= read -r line; do
+  # `|| true`: diff exits 1 on a difference, and under `set -e` that ended the group: with a changed script, changed
+  # config and datapacks were never copied.
+  { diff -rq "$PACK/kubejs" "$D/pack/kubejs" || true; diff -rq "$PACK/config" "$D/pack/config" || true
+    diff -rq "$PACK/datapacks" "$D/pack/datapacks" || true; } 2>/dev/null | while IFS= read -r line; do
     case "$line" in
       "Files "*" differ") f=${line#Files }; f=${f%% and *}; echo "M ${f#"$PACK"/}" ;;
       "Only in $PACK"*) f=${line#Only in }; f="${f%%: *}/${f#*: }"; echo "A ${f#"$PACK"/}" ;;

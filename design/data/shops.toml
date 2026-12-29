@@ -658,6 +658,204 @@ title = "Road Chandler"
 goods = ["iron_pickaxe", "iron_shovel", "iron_axe", "iron_ingot4", "coal16", "torches16", "rope", "magic_ore_shard"]
 buys = true
 
+# ---- Elmine, Coleus and the Seam Market Court (29/12/2026; ECONOMY_POLITICS_DESIGN §4.4). Iron's affinity rings are left out: the
+# plain item has no affinity (it sits in a component).
+[[category]]
+id = "high_magic"
+label = "High magic"
+[[category]]
+id = "caravan"
+label = "Caravan supplies"
+[[category]]
+id = "contraband"
+label = "No questions asked"
+
+[[good]]
+id = "scroll_oakskin_2"
+item = "irons_spellbooks:scroll"
+spell = { id = "irons_spellbooks:oakskin", level = 2 }
+count = 1
+category = "high_magic"
+base = { bronze = 150 }
+tier = 2
+stock = 2
+[[good]]
+id = "scroll_icicle_3"
+item = "irons_spellbooks:scroll"
+spell = { id = "irons_spellbooks:icicle", level = 3 }
+count = 1
+category = "high_magic"
+base = { bronze = 200 }
+tier = 2
+stock = 2
+[[good]]
+id = "scroll_lightning_lance_2"
+item = "irons_spellbooks:scroll"
+spell = { id = "irons_spellbooks:lightning_lance", level = 2 }
+count = 1
+category = "high_magic"
+base = { bronze = 500 }
+tier = 3
+stock = 1
+[[good]]
+id = "scroll_chain_lightning_2"
+item = "irons_spellbooks:scroll"
+spell = { id = "irons_spellbooks:chain_lightning", level = 2 }
+count = 1
+category = "high_magic"
+base = { bronze = 500 }
+tier = 3
+stock = 1
+[[good]]
+id = "nature_rune"
+item = "irons_spellbooks:nature_rune"
+count = 1
+category = "high_magic"
+base = { bronze = 200 }
+tier = 3
+stock = 2
+[[good]]
+id = "ice_rune"
+item = "irons_spellbooks:ice_rune"
+count = 1
+category = "high_magic"
+base = { bronze = 200 }
+tier = 3
+stock = 2
+[[good]]
+id = "lightning_rune"
+item = "irons_spellbooks:lightning_rune"
+count = 1
+category = "high_magic"
+base = { bronze = 200 }
+tier = 3
+stock = 2
+[[good]]
+id = "oakskin_elixir"
+item = "irons_spellbooks:oakskin_elixir"
+count = 1
+category = "high_magic"
+base = { bronze = 80 }
+tier = 2
+stock = 4
+[[good]]
+id = "evasion_elixir"
+item = "irons_spellbooks:evasion_elixir"
+count = 1
+category = "high_magic"
+base = { bronze = 200 }
+tier = 3
+stock = 2
+[[good]]
+id = "druidic_spell_book"
+item = "irons_spellbooks:druidic_spell_book"
+count = 1
+category = "high_magic"
+base = { bronze = 3000 }
+tier = 4
+stock = 1
+[[good]]
+id = "lead2"
+item = "minecraft:lead"
+count = 2
+category = "caravan"
+base = { bronze = 10 }
+tier = 1
+stock = 8
+[[good]]
+id = "hay4"
+item = "minecraft:hay_block"
+count = 4
+category = "caravan"
+base = { bronze = 10 }
+tier = 1
+stock = 16
+[[good]]
+id = "barrel4"
+item = "minecraft:barrel"
+count = 4
+category = "caravan"
+base = { bronze = 15 }
+tier = 1
+stock = 8
+[[good]]
+id = "white_wool8"
+item = "minecraft:white_wool"
+count = 8
+category = "caravan"
+base = { bronze = 10 }
+tier = 1
+stock = 16
+[[good]]
+id = "invisibility_elixir"
+item = "irons_spellbooks:invisibility_elixir"
+count = 1
+category = "contraband"
+base = { bronze = 150 }
+tier = 2
+stock = 2
+[[good]]
+id = "blood_rune"
+item = "irons_spellbooks:blood_rune"
+count = 1
+category = "contraband"
+base = { bronze = 200 }
+tier = 3
+stock = 2
+[[good]]
+id = "ender_rune"
+item = "irons_spellbooks:ender_rune"
+count = 1
+category = "contraband"
+base = { bronze = 200 }
+tier = 3
+stock = 2
+[[good]]
+id = "steel_thread4"
+item = "tensura:steel_thread"
+count = 4
+category = "contraband"
+base = { bronze = 40 }
+tier = 2
+stock = 8
+[[good]]
+id = "spider_dagger"
+item = "tensura:spider_dagger"
+count = 1
+category = "contraband"
+base = { bronze = 300 }
+tier = 3
+stock = 1
+[[good]]
+id = "anti_magic_mask"
+item = "tensura:anti_magic_mask"
+count = 1
+category = "contraband"
+base = { bronze = 1500 }
+tier = 4
+stock = 1
+
+[[shop]]
+id = "elmine_spellwright"
+market = "elmine"
+title = "Elven Spellwright"
+goods = ["scroll_oakskin_2", "scroll_icicle_3", "scroll_lightning_lance_2", "scroll_chain_lightning_2", "nature_rune", "ice_rune", "lightning_rune", "oakskin_elixir", "evasion_elixir", "rare_ink", "druidic_spell_book"]
+buys = true
+
+[[shop]]
+id = "coleus_caravan"
+market = "coleus"
+title = "Caravan Post"
+goods = ["lead2", "hay4", "barrel4", "white_wool8", "rope", "torches16", "saddle", "compass", "map", "bread4"]
+buys = true
+
+[[shop]]
+id = "seam_market_fence"
+market = "seam_market"
+title = "Fence"
+goods = ["invisibility_elixir", "steel_thread4", "kunai", "blood_rune", "ender_rune", "spider_dagger", "anti_magic_mask", "low_potion"]
+buys = true
+
 # ---- Laplace (EP1b, market/laplace.js; ECONOMY_POLITICS_DESIGN §3.3, §4.6) ----------------------------------------------
 # Rumours are service goods (kind = "rumour", nothing is given: the text is told in chat); `topic` is wild | places |
 # market | road (market/laplace.js rumourText). Rares are rolled per visit from the laplace shop's rare.pool.

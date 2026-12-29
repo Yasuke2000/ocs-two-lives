@@ -6738,7 +6738,7 @@ const TtlData = {
     ],
     "trade": [
       {
-        "body": "Every city keeps a *market*: shopkeepers who sell, a *coffer* that buys, and a mood called *prosperity*.\n\n- Right-click a shopkeeper and *Browse wares*. Blumund, Dwargo, Englassia, Marris, Siltrosso, Lubelius, Laura, Sainte-Malukshure, Ballachia and the dwarf village each have one.\n- A market sells its *specialities* cheap and its *imports* dear: Dwargo's steel, Siltrosso's fish, Laura's hides, Lubelius' bread.\n- Prices rise with what was bought today and fall with your *standing* there. Hostile souls are refused, and some cities refuse monsters: Marris always, Lubelius when it dislikes you.\n- Better goods need a guild rank or a friendly band.\n\n`/ttl market` shows every market's mood. Side chapter *Trade and Roads* walks you through it.\n",
+        "body": "Every city keeps a *market*: shopkeepers who sell, a *coffer* that buys, and a mood called *prosperity*.\n\n- Right-click a shopkeeper and *Browse wares*. Blumund, Dwargo, Englassia, Marris, Siltrosso, Lubelius, Laura, Sainte-Malukshure, Ballachia, Elmine, Coleus and the dwarf village each have one. One more, in a seam far east, opens only for friends of its own kind, and the Church counts every coin spent there.\n- A market sells its *specialities* cheap and its *imports* dear: Dwargo's steel, Siltrosso's fish, Laura's hides, Lubelius' bread.\n- Prices rise with what was bought today and fall with your *standing* there. Hostile souls are refused, and some cities refuse monsters: Marris always, Lubelius when it dislikes you.\n- Better goods need a guild rank or a friendly band.\n\n`/ttl market` shows every market's mood. Side chapter *Trade and Roads* walks you through it.\n",
         "title": "Markets"
       },
       {
@@ -7058,7 +7058,7 @@ const TtlData = {
     "explore": {
       "cell_size": 64,
       "cell_value": 64,
-      "daily_cap": 30
+      "daily_cap": 0
     },
     "groups": [
       {
@@ -7136,13 +7136,13 @@ const TtlData = {
       "weight_per_kind": 4
     },
     "kill_cap": {
-      "full": 30,
-      "max": 80,
+      "full": 100,
+      "max": 250,
       "other_full": 100,
       "other_max": 200,
       "other_tail": 0.15,
       "stat": "mob_kills",
-      "tail": 0.15
+      "tail": 0.5
     },
     "presets": {
       "dark": {
@@ -8150,6 +8150,50 @@ const TtlData = {
           "tools"
         ],
         "title": "Dwarf Village"
+      },
+      {
+        "anchor": "elmine",
+        "base": 100,
+        "faction": "",
+        "id": "elmine",
+        "imports": [
+          "provisions",
+          "smithing"
+        ],
+        "specialities": [
+          "high_magic"
+        ],
+        "title": "Elmine"
+      },
+      {
+        "anchor": "coleus",
+        "base": 100,
+        "faction": "",
+        "id": "coleus",
+        "imports": [
+          "provisions"
+        ],
+        "specialities": [
+          "caravan"
+        ],
+        "title": "Coleus"
+      },
+      {
+        "anchor": "adv_seam_market_court",
+        "base": 100,
+        "faction": "outcast",
+        "id": "seam_market",
+        "imports": [
+          "potions"
+        ],
+        "min_band": "friendly",
+        "purchase_rep": {
+          "holy_church": -1
+        },
+        "specialities": [
+          "contraband"
+        ],
+        "title": "Seam Market Court"
       },
       {
         "base": 100,
@@ -11037,6 +11081,48 @@ const TtlData = {
         "texture": ""
       },
       {
+        "description": "An elven spellwright in the house below the Divine Tree of Elmine: nature, ice and lightning, written small. Better work needs a better name.",
+        "dialog": {
+          "browse": "Browse wares",
+          "leave": "Goodbye",
+          "title": "Elven Spellwright"
+        },
+        "id": "shop_elmine_spellwright",
+        "name": "Elven Spellwright",
+        "name_color": "#27AE60",
+        "shop": "elmine_spellwright",
+        "skin": "PROFESSOR_01",
+        "texture": ""
+      },
+      {
+        "description": "The caravan master at the foot of the palace stair in Coleus: leads, hay, barrels and rope for the desert road.",
+        "dialog": {
+          "browse": "Browse wares",
+          "leave": "Goodbye",
+          "title": "Caravan Post"
+        },
+        "id": "shop_coleus_caravan",
+        "name": "Caravan Master",
+        "name_color": "#D68910",
+        "shop": "coleus_caravan",
+        "skin": "ZURI",
+        "texture": ""
+      },
+      {
+        "description": "A hooded trader behind a striped stall in the Seam Market Court. Serves only friends of the Outcast Society, and the Church hears of it.",
+        "dialog": {
+          "browse": "Browse wares",
+          "leave": "Goodbye",
+          "title": "The Fence"
+        },
+        "id": "shop_seam_market_fence",
+        "name": "The Fence",
+        "name_color": "#566573",
+        "shop": "seam_market_fence",
+        "skin": "KNIGHT_02",
+        "texture": ""
+      },
+      {
         "description": "The elder of a goblin tribe of the Jura forest.",
         "id": "tribe_chief_goblin",
         "name": "Goblin chief",
@@ -11734,6 +11820,42 @@ const TtlData = {
         "y": 72,
         "yaw": 0,
         "z": -1003
+      },
+      {
+        "anchor": "world",
+        "dim": "minecraft:overworld",
+        "enabled": true,
+        "id": "shop_elmine_spellwright",
+        "kind": "shop_elmine_spellwright",
+        "tag": "ttl.npc.shop_elmine_spellwright",
+        "x": -1467,
+        "y": 86,
+        "yaw": 180,
+        "z": 1549
+      },
+      {
+        "anchor": "world",
+        "dim": "minecraft:overworld",
+        "enabled": true,
+        "id": "shop_coleus_caravan",
+        "kind": "shop_coleus_caravan",
+        "tag": "ttl.npc.shop_coleus_caravan",
+        "x": -3511,
+        "y": 69,
+        "yaw": 0,
+        "z": -826
+      },
+      {
+        "anchor": "world",
+        "dim": "minecraft:overworld",
+        "enabled": true,
+        "id": "shop_seam_market_fence",
+        "kind": "shop_seam_market_fence",
+        "tag": "ttl.npc.shop_seam_market_fence",
+        "x": 3133,
+        "y": 70,
+        "yaw": -90,
+        "z": -920
       }
     ]
   },
@@ -13016,6 +13138,75 @@ const TtlData = {
             "y": 70,
             "yaw": 0,
             "z": -630
+          }
+        ]
+      },
+      {
+        "anchor": "elmine",
+        "id": "elmine",
+        "radius": 64,
+        "road": [
+          -1467,
+          85,
+          1541
+        ],
+        "spot": [
+          {
+            "facing": "north",
+            "ground_y": 85,
+            "id": "elmine_spellwright",
+            "ref": "shop_elmine_spellwright",
+            "role": "npc",
+            "x": -1467,
+            "y": 86,
+            "yaw": 180,
+            "z": 1549
+          }
+        ]
+      },
+      {
+        "anchor": "coleus",
+        "id": "coleus",
+        "radius": 48,
+        "road": [
+          -3520,
+          68,
+          -826
+        ],
+        "spot": [
+          {
+            "facing": "south",
+            "ground_y": 68,
+            "id": "coleus_caravan",
+            "ref": "shop_coleus_caravan",
+            "role": "npc",
+            "x": -3511,
+            "y": 69,
+            "yaw": 0,
+            "z": -826
+          }
+        ]
+      },
+      {
+        "anchor": "adv_seam_market_court",
+        "id": "seam_market",
+        "radius": 32,
+        "road": [
+          3141,
+          69,
+          -920
+        ],
+        "spot": [
+          {
+            "facing": "east",
+            "ground_y": 69,
+            "id": "seam_market_fence",
+            "ref": "shop_seam_market_fence",
+            "role": "npc",
+            "x": 3133,
+            "y": 70,
+            "yaw": -90,
+            "z": -920
           }
         ]
       }
@@ -15401,6 +15592,18 @@ const TtlData = {
         "label": "Monster hides"
       },
       {
+        "id": "high_magic",
+        "label": "High magic"
+      },
+      {
+        "id": "caravan",
+        "label": "Caravan supplies"
+      },
+      {
+        "id": "contraband",
+        "label": "No questions asked"
+      },
+      {
         "id": "rumours",
         "label": "Rumours"
       },
@@ -16081,6 +16284,242 @@ const TtlData = {
       },
       {
         "base": {
+          "bronze": 150
+        },
+        "category": "high_magic",
+        "count": 1,
+        "id": "scroll_oakskin_2",
+        "item": "irons_spellbooks:scroll",
+        "spell": {
+          "id": "irons_spellbooks:oakskin",
+          "level": 2
+        },
+        "stock": 2,
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 200
+        },
+        "category": "high_magic",
+        "count": 1,
+        "id": "scroll_icicle_3",
+        "item": "irons_spellbooks:scroll",
+        "spell": {
+          "id": "irons_spellbooks:icicle",
+          "level": 3
+        },
+        "stock": 2,
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 500
+        },
+        "category": "high_magic",
+        "count": 1,
+        "id": "scroll_lightning_lance_2",
+        "item": "irons_spellbooks:scroll",
+        "spell": {
+          "id": "irons_spellbooks:lightning_lance",
+          "level": 2
+        },
+        "stock": 1,
+        "tier": 3
+      },
+      {
+        "base": {
+          "bronze": 500
+        },
+        "category": "high_magic",
+        "count": 1,
+        "id": "scroll_chain_lightning_2",
+        "item": "irons_spellbooks:scroll",
+        "spell": {
+          "id": "irons_spellbooks:chain_lightning",
+          "level": 2
+        },
+        "stock": 1,
+        "tier": 3
+      },
+      {
+        "base": {
+          "bronze": 200
+        },
+        "category": "high_magic",
+        "count": 1,
+        "id": "nature_rune",
+        "item": "irons_spellbooks:nature_rune",
+        "stock": 2,
+        "tier": 3
+      },
+      {
+        "base": {
+          "bronze": 200
+        },
+        "category": "high_magic",
+        "count": 1,
+        "id": "ice_rune",
+        "item": "irons_spellbooks:ice_rune",
+        "stock": 2,
+        "tier": 3
+      },
+      {
+        "base": {
+          "bronze": 200
+        },
+        "category": "high_magic",
+        "count": 1,
+        "id": "lightning_rune",
+        "item": "irons_spellbooks:lightning_rune",
+        "stock": 2,
+        "tier": 3
+      },
+      {
+        "base": {
+          "bronze": 80
+        },
+        "category": "high_magic",
+        "count": 1,
+        "id": "oakskin_elixir",
+        "item": "irons_spellbooks:oakskin_elixir",
+        "stock": 4,
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 200
+        },
+        "category": "high_magic",
+        "count": 1,
+        "id": "evasion_elixir",
+        "item": "irons_spellbooks:evasion_elixir",
+        "stock": 2,
+        "tier": 3
+      },
+      {
+        "base": {
+          "bronze": 3000
+        },
+        "category": "high_magic",
+        "count": 1,
+        "id": "druidic_spell_book",
+        "item": "irons_spellbooks:druidic_spell_book",
+        "stock": 1,
+        "tier": 4
+      },
+      {
+        "base": {
+          "bronze": 10
+        },
+        "category": "caravan",
+        "count": 2,
+        "id": "lead2",
+        "item": "minecraft:lead",
+        "stock": 8,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 10
+        },
+        "category": "caravan",
+        "count": 4,
+        "id": "hay4",
+        "item": "minecraft:hay_block",
+        "stock": 16,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 15
+        },
+        "category": "caravan",
+        "count": 4,
+        "id": "barrel4",
+        "item": "minecraft:barrel",
+        "stock": 8,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 10
+        },
+        "category": "caravan",
+        "count": 8,
+        "id": "white_wool8",
+        "item": "minecraft:white_wool",
+        "stock": 16,
+        "tier": 1
+      },
+      {
+        "base": {
+          "bronze": 150
+        },
+        "category": "contraband",
+        "count": 1,
+        "id": "invisibility_elixir",
+        "item": "irons_spellbooks:invisibility_elixir",
+        "stock": 2,
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 200
+        },
+        "category": "contraband",
+        "count": 1,
+        "id": "blood_rune",
+        "item": "irons_spellbooks:blood_rune",
+        "stock": 2,
+        "tier": 3
+      },
+      {
+        "base": {
+          "bronze": 200
+        },
+        "category": "contraband",
+        "count": 1,
+        "id": "ender_rune",
+        "item": "irons_spellbooks:ender_rune",
+        "stock": 2,
+        "tier": 3
+      },
+      {
+        "base": {
+          "bronze": 40
+        },
+        "category": "contraband",
+        "count": 4,
+        "id": "steel_thread4",
+        "item": "tensura:steel_thread",
+        "stock": 8,
+        "tier": 2
+      },
+      {
+        "base": {
+          "bronze": 300
+        },
+        "category": "contraband",
+        "count": 1,
+        "id": "spider_dagger",
+        "item": "tensura:spider_dagger",
+        "stock": 1,
+        "tier": 3
+      },
+      {
+        "base": {
+          "bronze": 1500
+        },
+        "category": "contraband",
+        "count": 1,
+        "id": "anti_magic_mask",
+        "item": "tensura:anti_magic_mask",
+        "stock": 1,
+        "tier": 4
+      },
+      {
+        "base": {
           "bronze": 30
         },
         "category": "rumours",
@@ -16592,6 +17031,59 @@ const TtlData = {
         "id": "dwarf_village_chandler",
         "market": "dwarf_village",
         "title": "Road Chandler"
+      },
+      {
+        "buys": true,
+        "goods": [
+          "scroll_oakskin_2",
+          "scroll_icicle_3",
+          "scroll_lightning_lance_2",
+          "scroll_chain_lightning_2",
+          "nature_rune",
+          "ice_rune",
+          "lightning_rune",
+          "oakskin_elixir",
+          "evasion_elixir",
+          "rare_ink",
+          "druidic_spell_book"
+        ],
+        "id": "elmine_spellwright",
+        "market": "elmine",
+        "title": "Elven Spellwright"
+      },
+      {
+        "buys": true,
+        "goods": [
+          "lead2",
+          "hay4",
+          "barrel4",
+          "white_wool8",
+          "rope",
+          "torches16",
+          "saddle",
+          "compass",
+          "map",
+          "bread4"
+        ],
+        "id": "coleus_caravan",
+        "market": "coleus",
+        "title": "Caravan Post"
+      },
+      {
+        "buys": true,
+        "goods": [
+          "invisibility_elixir",
+          "steel_thread4",
+          "kunai",
+          "blood_rune",
+          "ender_rune",
+          "spider_dagger",
+          "anti_magic_mask",
+          "low_potion"
+        ],
+        "id": "seam_market_fence",
+        "market": "seam_market",
+        "title": "Fence"
       },
       {
         "buys": false,
@@ -18315,6 +18807,9 @@ const TtlData = {
       ]
     },
     "legendary": {
+      "keep_on_scrolls": [
+        "tensura:skill_reset_scroll"
+      ],
       "max_holders": 10,
       "skills": [
         "predator",
@@ -19522,14 +20017,17 @@ const TtlData = {
       "greeting": {
         "ballachia_exchanger": "Coin changed, wants bought, supplies for the road. Ballachia keeps every traveller's purse moving.",
         "blumund_general": "Fresh bread, good rope, honest prices. Well, prices.",
+        "coleus_caravan": "Rope, hay and water barrels. The desert takes the caravans that thought they had enough.",
         "dwarf_road_provisions": "Long road to Dwargon, short road to an empty belly. Bread, torches, rope: dwarven prices, which is to say fair ones.",
         "dwarf_village_chandler": "Picks, shovels and good iron. The road eats tools; the village sells them.",
         "dwargo_smith": "Dwarven steel, stranger. Mind the edge, and mind your purse.",
+        "elmine_spellwright": "The Tree remembers every spell spoken under it. Choose one it will like.",
         "englassia_books": "Inks, books and scrolls. The academy's seal is on every one. Please do not read the spells aloud in here.",
         "laura_hides": "Hides from the great beasts of Eurazania. Carrion's hunters bring them in; I only take the coin.",
         "lubelius_almonry": "The Church feeds the faithful. Bread for the road, and the Light's own apples for those it trusts.",
         "marris_armory": "Falmuth steel and Marris saddles. Human coin only, and the Armory knows a monster when it sees one.",
         "sainte_malukshure_harbour": "Whatever the ships bring in, the harbour sells. Charts, glass and the sea's own shells.",
+        "seam_market_fence": "You did not get this here, and I was never here. Coin first.",
         "siltrosso_fish": "This morning's catch off the Rosso piers. Salted, dried or still flapping."
       }
     }

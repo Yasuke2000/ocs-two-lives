@@ -2456,6 +2456,42 @@
    "bridges": [],
    "receipt": "elmine_world_tree",
    "surface_note": "elmine_tree (25/11/2026): 3-wide quartz/calcite path, built live (world/build/receipts/elmine_world_tree.json)"
+  },
+  {
+   "id": "marris_west_road",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "marris"
+  },
+  {
+   "id": "marris_south_road",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "marris"
+  },
+  {
+   "id": "ballachia_north_road",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "ballachia"
+  },
+  {
+   "id": "ballachia_shelter_trail",
+   "kind": "trail",
+   "half": 1,
+   "corridor": 4,
+   "margin": 2.0,
+   "bridges": [],
+   "receipt": "ballachia"
   }
  ],
  "warnings": [],
@@ -2483,9 +2519,10 @@
   "terrain_phase23": {
    "what": "terrain phases 2 and 3 (08-15/12/2026): live captures of the phase 2 sculpt and the Sacred Mountain fixes, lowland relief and foothill apron, alpine factor 3: world/build/programs/source_sync/terrain_phase23.py; receipt world/build/receipts/terrain_phase23.md",
    "base_ref": "617b4bf1",
-   "result_sha": "9a5b4ee2df8e57104bb7e905c99dcd37b26e5fc06357dbdc0ec972ddeadabd58",
-   "result_rugged_sha": "4cc24449d0fa0d01f04611bd07023305dfd6e193cdb9ab7934d6f9176f8650ba",
+   "result_sha": "e0726061f6131a6d749daa6b0ec2ee21ac1531024cd623232aa64414afb87ba9",
+   "result_rugged_sha": "91186c9b73dcb2663c8833653f870f46645ac166285e44c7c89bc0ca7cac3549",
    "result_water_sha": "8cac50d8ae69b32e37fcbd50581641b176bffb7d6ce68989eb88e16662b45701"
-  }
+  },
+  "market_roads": "the roads to the Marris and Ballachia markets (live since 24/11/2026, the last 60 blocks at Ballachia since 29/12/2026): source_sync/market_roads.py; receipt world/build/receipts/terrain_phase23.md"
  }
 }
