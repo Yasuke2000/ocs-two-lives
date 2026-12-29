@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import sys
 import tomllib
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -116,10 +117,17 @@ def check_config_text() -> None:
             errors.append(f"binary file in pack/config (a mod database?): {p.relative_to(ROOT)}")
 
 
+GENERATORS = ("gen_data.py", "gen_npcs.py", "gen_quests.py", "quest_graph.py", "config_index.py", "build_structures.py", "gen_placements.py",
+              "gen_guild_overrides.py", "gen_modlist.py", "civic_bom.py")
+
+
 def check_generated() -> None:
-    for tool in ("gen_data.py", "gen_npcs.py", "gen_quests.py", "quest_graph.py", "config_index.py", "build_structures.py", "gen_placements.py",
-                 "gen_guild_overrides.py", "gen_modlist.py", "civic_bom.py"):
-        r = subprocess.run([sys.executable, "-I", str(ROOT / "tools" / tool), "--check"], capture_output=True, text=True)
+    # Each `--check` only reads, so they run side by side; the results keep the order above.
+    def one(tool):
+        return subprocess.run([sys.executable, "-I", str(ROOT / "tools" / tool), "--check"], capture_output=True, text=True)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(one, GENERATORS))
+    for r in results:
         if r.returncode != 0:
             errors.append(r.stdout.strip() or r.stderr.strip())
 
