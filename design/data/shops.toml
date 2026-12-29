@@ -852,7 +852,7 @@ buys = true
 [[shop]]
 id = "seam_market_fence"
 market = "seam_market"
-title = "The Fence"
+title = "Fence"
 goods = ["invisibility_elixir", "steel_thread4", "kunai", "blood_rune", "ender_rune", "spider_dagger", "anti_magic_mask", "low_potion"]
 buys = true
 

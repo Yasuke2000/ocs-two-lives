@@ -3454,7 +3454,7 @@ hash = "a5784336ddf8d0889ec4a90fef55943a3bc85c3e1f57a384d422748175540255"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/data.js"
-hash = "4f49a463be3f0531691d5e534086a18568d54c33e8f29f7cd6ea18bc6e8da1bc"
+hash = "32346573bbbdd7c33e693812dd5215d006a17f2b8b4218be8af178243f2cf512"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/dwargon_footprint.js"
@@ -3722,7 +3722,7 @@ hash = "ffa69e65e6a8c1f47be887f34fe2ce0d12394f3a599ebdb106857c84c2bca56c"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/market/politics.js"
-hash = "8db5f5275fca24ea92d0a90a347283b4e6af8b9c36d7cf2699c363cd9df612af"
+hash = "363cff441adcdd19e4e9b8e7b600c5e47d359a0659e0784c8e5066499dd0420f"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/market/road_haste.js"

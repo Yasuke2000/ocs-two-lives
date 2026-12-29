@@ -17083,7 +17083,7 @@ const TtlData = {
         ],
         "id": "seam_market_fence",
         "market": "seam_market",
-        "title": "The Fence"
+        "title": "Fence"
       },
       {
         "buys": false,
