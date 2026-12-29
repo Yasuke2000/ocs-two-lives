@@ -26,6 +26,9 @@ max_holders = 10
 # Optional extra throttle per era on NEW Legendary holders that arrive through a rebirth Legend pick (`grant` with
 # opts.slot); eras reset it (`/ttl era next`). Never above max_holders. 0 = no per-era throttle (the default).
 slots_per_era = 0
+# Tensura's scrolls that wipe skills but may not take a Legendary (#176): it is given back at once. The Character Reset
+# Scroll is not listed: that one starts a soul over, on purpose.
+keep_on_scrolls = ["tensura:skill_reset_scroll"]
 
 # How a unique may change hands (TtlRegistry.transfer(server, from, to, skill, route, reason)); the route is recorded in
 # ttl.reg.history. Other packages add routes here; an unlisted route still works but logs a warning.

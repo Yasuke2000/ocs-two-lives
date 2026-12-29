@@ -48,9 +48,9 @@
   "levelDefaultTraits": {
     "ttl:mortal_realm": [
       {
-        "_comment": "Life 1 overworld: level cap 100 (was 40, issue #144: L2H traits unlock at their own min levels, 20 to 600, and most trait drops need the level 50-100 traits; 40 left only the six cheapest). Levels still grow from 0 at Wayfarer's Rest with distance from 0,0 (+6 per 1000 blocks) and the soul's own L2H level, so the hard mobs are the far ones. Max 3 traits (was 2), half the per-level damage bonus kept: one life, a Human body.",
+        "_comment": "Life 1 overworld: no level cap of its own (issue #174; it was 40, then 100 with #144): 3000 is l2hostility-server.toml's maxMobLevel. Levels still grow from 0 at Wayfarer's Rest with distance from 0,0 (+6 per 1000 blocks) and the soul's own L2H level, so the hard mobs are the far ones. Max 3 traits (was 2), half the per-level damage bonus kept: one life, a Human body.",
         "difficulty": { "min": 0, "base": 0, "variation": 0.0, "scale": 0.0, "apply_chance": 1.0, "trait_chance": 1.0, "suppression": 0.0 },
-        "maxLevel": 100,
+        "maxLevel": 3000,
         "maxTraitCount": 3,
         "attackScale": 0.5,
         "healthScale": 1.0
@@ -58,9 +58,9 @@
     ],
     "ttl:mortal_nether": [
       {
-        "_comment": "Life 1 nether: level cap 150 (was 50, #144), max 4 traits (was 3), half the per-level damage bonus.",
+        "_comment": "Life 1 nether: no level cap of its own (#174, was 150), max 4 traits (was 3), half the per-level damage bonus.",
         "difficulty": { "min": 0, "base": 0, "variation": 0.0, "scale": 0.0, "apply_chance": 1.0, "trait_chance": 1.0, "suppression": 0.0 },
-        "maxLevel": 150,
+        "maxLevel": 3000,
         "maxTraitCount": 4,
         "attackScale": 0.5,
         "healthScale": 1.0
@@ -68,9 +68,9 @@
     ],
     "ttl:mortal_end": [
       {
-        "_comment": "Life 1 end: level cap 200 (was 60, #144), max 4 traits (was 3), half the per-level damage bonus.",
+        "_comment": "Life 1 end: no level cap of its own (#174, was 200), max 4 traits (was 3), half the per-level damage bonus.",
         "difficulty": { "min": 0, "base": 0, "variation": 0.0, "scale": 0.0, "apply_chance": 1.0, "trait_chance": 1.0, "suppression": 0.0 },
-        "maxLevel": 200,
+        "maxLevel": 3000,
         "maxTraitCount": 4,
         "attackScale": 0.5,
         "healthScale": 1.0

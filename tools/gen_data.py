@@ -2716,6 +2716,11 @@ def check_shops(shops: dict, data: dict) -> None:
             raise SystemExit(f"market.toml: market {m['id']}: anchor {m.get('anchor')!r} is not in anchors.toml")
         if m.get("faction") and fac_ids and m["faction"] not in fac_ids:
             raise SystemExit(f"market.toml: market {m['id']}: faction {m['faction']!r} is not in factions.toml")
+        if "min_band" in m and (m["min_band"] not in SHOP_BANDS or not m.get("faction")):
+            raise SystemExit(f"market.toml: market {m['id']}: min_band is one of {SHOP_BANDS} and needs a faction")
+        for f, v in m.get("purchase_rep", {}).items():
+            if (fac_ids and f not in fac_ids) or not is_int(v):
+                raise SystemExit(f"market.toml: market {m['id']}: purchase_rep: {f} must be a factions.toml id with an integer")
         for c in m.get("specialities", []) + m.get("imports", []):
             if c not in cats:
                 raise SystemExit(f"market.toml: market {m['id']}: category {c!r} is not a shops.toml [[category]]")

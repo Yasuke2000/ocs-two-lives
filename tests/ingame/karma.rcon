@@ -124,7 +124,7 @@ ttlbot remove TtlBotKarmaD
 ttlbot spawn TtlBotKarmaF
 @sleep 2
 ttl reset TtlBotKarmaF
-# Exploration: distinct 64x64 squares, 64 "blocks" each, at most 30 new squares per day.
+# Exploration: distinct 64x64 squares, 64 "blocks" each, no daily cap (#175).
 ttl karma TtlBotKarmaF expect far 0
 ttl karma TtlBotKarmaF explore 100 100
 ttl karma TtlBotKarmaF expect far 64
@@ -133,14 +133,14 @@ ttl karma TtlBotKarmaF expect far 64
 ttl karma TtlBotKarmaF explore 1000 1000
 ttl karma TtlBotKarmaF expect far 128
 ttl karma TtlBotKarmaF explore 5000 5000 40
-ttl karma TtlBotKarmaF expect cells 30
-ttl karma TtlBotKarmaF expect far 1920
-# Kills: 100000 kills of nothing in particular count as 200 (other_max); 400 zombies count as 80 (max per kind).
+ttl karma TtlBotKarmaF expect cells 42
+ttl karma TtlBotKarmaF expect far 2688
+# Kills: 100000 kills of nothing in particular count as 200 (other_max); 400 zombies count as 250 (max per kind).
 ttl karma TtlBotKarmaF set mob_kills 100000
 ttl karma TtlBotKarmaF expect kills 200
 ttl karma TtlBotKarmaF set kill.zombie 400
 ttl karma TtlBotKarmaF set mob_kills 400
-ttl karma TtlBotKarmaF expect kills 80
+ttl karma TtlBotKarmaF expect kills 250
 ttl karma TtlBotKarmaF set kill.zombie 0
 ttl karma TtlBotKarmaF set mob_kills 50
 ttl karma TtlBotKarmaF expect kills 50

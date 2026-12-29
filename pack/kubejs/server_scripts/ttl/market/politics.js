@@ -243,6 +243,11 @@ const TtlPolitics = {
       var shut = rm === 'always' || !fac || TtlRep.rank(TtlRep.band(player, fac)) <= TtlRep.rank(rm)
       if (shut) return rm === 'always' ? 'The clerks here serve no monster.' : `They serve no monster at ${TtlRep.band(player, fac)} standing.`
     }
+    // market.toml `min_band`: a market that opens only at this band with its faction (the Seam Market Court).
+    var mb = String(market.min_band || '')
+    if (mb && market.faction && TtlRep.rank(TtlRep.band(player, String(market.faction))) < TtlRep.rank(mb)) {
+      return 'The Fence looks through you. Nobody here knows your name yet.'
+    }
     for (var i = 0; i < this.refusalFns.length; i++) {
       try {
         var r = this.refusalFns[i](server, player, market)

@@ -143,6 +143,15 @@ ServerEvents.commandRegistry(event => {
     return 1
   }
 
+  // Test hook: what the use-item event does around a Skill Reset Scroll (a bot cannot hold right click).
+  var registryKeep = after => ctx => {
+    var server = ctx.source.getServer()
+    var target = Arguments.PLAYER.getResult(ctx, 'target')
+    if (after) say(ctx, `registry: given back to ${target.username}: ${TtlRegistry.keepAfter(server, target).join(', ') || 'nothing'}`)
+    else say(ctx, `registry: ${TtlRegistry.keepBefore(server, target)} Legendary noted for ${target.username}`)
+    return 1
+  }
+
   var registryMigrate = ctx => {
     var n = TtlRegistry.migrate(ctx.source.getServer(), true)
     say(ctx, `Migrated ${n} name-keyed record${n === 1 ? '' : 's'} to UUIDs`)
@@ -328,6 +337,9 @@ ServerEvents.commandRegistry(event => {
       .then(Commands.literal('sweep').executes(logged(registrySweep)))
       .then(Commands.literal('migrate').executes(logged(registryMigrate)))
       .then(Commands.literal('testclear').executes(logged(registryTestClear)))
+      .then(Commands.literal('keep')
+        .then(Commands.literal('before').then(playerArg().executes(logged(registryKeep(false)))))
+        .then(Commands.literal('after').then(playerArg().executes(logged(registryKeep(true))))))
       .then(Commands.literal('seen')
         .then(playerArg().then(Commands.argument('days', Arguments.INTEGER.create(event)).executes(logged(registrySeen)))))
       .then(Commands.literal('legacy')

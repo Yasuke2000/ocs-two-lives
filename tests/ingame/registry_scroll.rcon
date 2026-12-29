@@ -1,0 +1,36 @@
+# #176: a Skill Reset Scroll wipes every skill but may not take a Legendary unique. A bot cannot hold right click, so
+# `registry keep before|after` stands for what the use-item event does, with Tensura's own wipe (`tensura reset <p> skill`,
+# the scroll's code) in between. Expect: the Legendary and its record are back, the Common unique and its record are not
+# protected, and a Legendary lost any other way stays lost. No "ttl:" failure lines.
+ttlbot spawn TtlBotScr
+@sleep 4
+ttl registry testclear
+ttl registry legendcap 10 0
+ttl grant TtlBotScr great_sage
+ttl registry expect has TtlBotScr great_sage true
+ttl registry keep before TtlBotScr
+tensura reset TtlBotScr skill
+ttl registry expect has TtlBotScr great_sage false
+ttl registry keep after TtlBotScr
+@sleep 1
+ttl registry expect has TtlBotScr great_sage true
+ttl registry expect holds TtlBotScr great_sage true
+ttl registry expect count great_sage 1
+# The server stops between the wipe and the give-back: the next reconcile (login) settles it.
+ttl registry keep before TtlBotScr
+tensura reset TtlBotScr skill
+ttl reconcile TtlBotScr
+ttl registry expect has TtlBotScr great_sage true
+ttl registry expect holds TtlBotScr great_sage true
+# Let go too early: nothing was wiped, nothing is granted twice.
+ttl registry keep before TtlBotScr
+ttl registry keep after TtlBotScr
+ttl registry expect count great_sage 1
+# Lost without a scroll (stolen, taken by staff): gone, and the record goes with it.
+tensura edit ability revoke TtlBotScr tensura:great_sage
+ttl reconcile TtlBotScr
+ttl registry expect has TtlBotScr great_sage false
+ttl registry expect holds TtlBotScr great_sage false
+ttl registry legendcap reset
+ttl reset TtlBotScr
+ttlbot remove TtlBotScr

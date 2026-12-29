@@ -26,6 +26,9 @@
 //                     Keyed by era, so a new era starts with all slots free without any reset
 // Uniques gained outside the registry (the Great Sage scene's wishes, Tensura's own Reset Counter bonus unique,
 // admin commands) are caught by reconcile(), which reads what players really hold through TtlManas.
+// Tensura's Skill Reset Scroll wipes every skill: keepBefore() notes the Legendary uniques a soul holds when the scroll
+// is used (`ttl.reg.keep` on the player), keepAfter() gives back the ones it took, with their record untouched (#176).
+// Only for skills.toml [legendary] keep_on_scrolls: a Legendary that is stolen, absorbed or revoked stays gone.
 // Callers may still pass a player NAME where a holder is asked for (available/draw): resolve() maps it to a UUID.
 // Test bots (TtlBot*) and real players count in separate pools (owner decision 20/11/2026): every cap, the Legendary
 // ceiling and reconcile's "over its cap" see only holders of the asker's own kind (scoped()). Bots share the one
@@ -560,14 +563,53 @@ const TtlRegistry = {
     console.info(`[ttl] registry: revoked all uniques of ${player.username} (${held.length})`)
   },
 
+  // ---- the Skill Reset Scroll keeps a Legendary (#176) --------------------------------------------------
+
+  keepScroll(itemId) {
+    return ((TtlData.skills.legendary || {}).keep_on_scrolls || []).indexOf(String(itemId)) >= 0
+  },
+
+  // Before the scroll works: the Legendary uniques this soul is on record for and really holds. Returns how many.
+  keepBefore(server, player) {
+    var actual = TtlManas.uniques(player)
+    if (actual === null) return 0
+    var keep = this.heldBy(this.records(server), this.uid(player))
+      .filter(s => this.rarityOf(s) === 'legendary' && actual.indexOf(s) >= 0)
+    if (keep.length > 0) player.persistentData.putString('ttl.reg.keep', keep.join(','))
+    return keep.length
+  },
+
+  // After it: what is still on record but gone from the soul comes back. Returns the skills given back.
+  keepAfter(server, player) {
+    var raw = String(player.persistentData.getString('ttl.reg.keep') || '')
+    if (!raw) return []
+    var actual = TtlManas.uniques(player)
+    if (actual === null) return []
+    player.persistentData.remove('ttl.reg.keep')
+    var name = player.username
+    var mine = this.heldBy(this.records(server), this.uid(player))
+    var back = raw.split(',').filter(s => mine.indexOf(s) >= 0 && actual.indexOf(s) < 0)
+    back.forEach(skill => {
+      server.runCommandSilent(`quietly tensura edit ability grant ${name} ${skill}`)
+      TtlCorridor.voice(server, name, `${TtlCorridor.title(skill)} is bound to your soul. The scroll could not take it.`)
+      console.info(`[ttl] registry: ${name} keeps Legendary ${skill} through a skill reset scroll`)
+    })
+    if (back.length > 0) this.remember(server, player)
+    return back
+  },
+
   // Brings the holder map in line with what the player really holds. A unique gained outside the registry
   // (a Great Sage wish, the bonus unique of Tensura's Reset Counter, an admin command) is recorded while its rarity
   // has room; over the cap, or a Legendary nobody granted, it is taken back and a free unique of the same rarity
   // is given instead, so a wish is never simply lost. Records that were returned to the pool while the player was
   // away are settled first: the skill is taken from them now, with a Voice line.
   reconcile(server, player) {
+    // A scroll used a moment ago (or just before a crash): settle it first, or its Legendary would count as lost.
+    var kept = this.keepAfter(server, player)
     var actual = TtlManas.uniques(player)
     if (actual === null) return
+    // Inside a command (/ttl reconcile) the give-back is queued until that command ends: count it as held already.
+    kept.forEach(s => { if (actual.indexOf(s) < 0) actual.push(s) })
     var name = player.username
     var id = this.uid(player)
     var self = this
@@ -869,6 +911,26 @@ const TtlRegistry = {
     this.save(server, recs)
     return n
   }
+}
+
+// Letting go of the scroll fires NeoForge's use-item Stop event just before Tensura wipes the skills. Reached through
+// NativeEvents like Tombstone's CaptureSoulEvent. A scroll let go too early changes nothing: keepAfter finds all there.
+try {
+  var TtlUseItemStop = Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent$Stop')
+  NativeEvents.onEvent(TtlUseItemStop, event => {
+    try {
+      var p = event.getEntity()
+      if (!p || !p.isPlayer() || !p.getServer()) return
+      if (!TtlRegistry.keepScroll(event.getItem().id)) return
+      var server = p.getServer()
+      if (TtlRegistry.keepBefore(server, p) === 0) return
+      server.scheduleInTicks(5, () => TtlRegistry.keepAfter(server, p))
+    } catch (e) {
+      console.error(`[ttl] registry: the skill reset scroll check failed: ${e}`)
+    }
+  })
+} catch (e) {
+  console.error(`[ttl] registry: cannot watch the skill reset scroll, it would take a Legendary unique: ${e}`)
 }
 
 // Names and last-seen at login; reconcile shortly after (the Great Sage scene needs a moment to settle).

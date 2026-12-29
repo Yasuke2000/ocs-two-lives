@@ -392,6 +392,8 @@ const TtlShop = {
         console.error(`[ttl] shop: after-purchase hook of ${shop.id} failed: ${e}`)
       }
     }
+    var prep = this.market(shop.market).purchase_rep || {} // market.toml: what others think of trading here (the Church, the Seam Market)
+    Object.keys(prep).forEach(f => TtlRep.add(server, player, f, Number(prep[f]), `trade at ${shop.market}`))
     if (typeof TtlMarket !== 'undefined') TtlMarket.sold(server, shop.market, price) // EP2: trade moves prosperity
     if (typeof TtlBook !== 'undefined') { // chapter 25 (quests/book.js)
       if (!this.market(shop.market).roving) TtlBook.markets(player, shop.market)

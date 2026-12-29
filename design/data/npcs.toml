@@ -688,6 +688,33 @@ shop = "dwarf_village_chandler"
 description = "A dwarf road chandler in the dwarf village: picks, shovels, iron and coal for the road."
 dialog = { title = "Road Chandler", browse = "Browse wares", leave = "Goodbye" }
 
+[[kind]]
+id = "shop_elmine_spellwright"
+name = "Elven Spellwright"
+name_color = "#27AE60"
+skin = "PROFESSOR_01"
+shop = "elmine_spellwright"
+description = "An elven spellwright in the house below the Divine Tree of Elmine: nature, ice and lightning, written small. Better work needs a better name."
+dialog = { title = "Elven Spellwright", browse = "Browse wares", leave = "Goodbye" }
+
+[[kind]]
+id = "shop_coleus_caravan"
+name = "Caravan Master"
+name_color = "#D68910"
+skin = "ZURI"
+shop = "coleus_caravan"
+description = "The caravan master at the foot of the palace stair in Coleus: leads, hay, barrels and rope for the desert road."
+dialog = { title = "Caravan Post", browse = "Browse wares", leave = "Goodbye" }
+
+[[kind]]
+id = "shop_seam_market_fence"
+name = "The Fence"
+name_color = "#566573"
+skin = "KNIGHT_02"
+shop = "seam_market_fence"
+description = "A hooded trader behind a striped stall in the Seam Market Court. Serves only friends of the Outcast Society, and the Church hears of it."
+dialog = { title = "The Fence", browse = "Browse wares", leave = "Goodbye" }
+
 # ---------------------------------------------------------------------------------------------------------------------
 # Cast spots. Blueprint coordinates, y = the walking layer (the block layer the NPC stands in). Tempest offsets are blueprint
 # coordinates minus the arrival point (45, 5, 57). Every build / Tempest spot was checked against its structure file (--spots).
@@ -1359,6 +1386,45 @@ x = 1003
 y = 72
 z = -1003
 yaw = 0
+
+# Elven Spellwright: inside the house on the lowest terrace, facing its door (door x -1467, z 1544).
+[[spot]]
+id = "shop_elmine_spellwright"
+kind = "shop_elmine_spellwright"
+tag = "ttl.npc.shop_elmine_spellwright"
+enabled = true
+dim = "minecraft:overworld"
+anchor = "world"
+x = -1467
+y = 86
+z = 1549
+yaw = 180
+
+# Caravan Master: on the forecourt beside the east lantern at the foot of the palace stair, facing the road south.
+[[spot]]
+id = "shop_coleus_caravan"
+kind = "shop_coleus_caravan"
+tag = "ttl.npc.shop_coleus_caravan"
+enabled = true
+dim = "minecraft:overworld"
+anchor = "world"
+x = -3511
+y = 69
+z = -826
+yaw = 0
+
+# The Fence: behind the counter of the north-west stall (counter x 3134, z -921..-918), facing the lane.
+[[spot]]
+id = "shop_seam_market_fence"
+kind = "shop_seam_market_fence"
+tag = "ttl.npc.shop_seam_market_fence"
+enabled = true
+dim = "minecraft:overworld"
+anchor = "world"
+x = 3133
+y = 70
+z = -920
+yaw = -90
 
 # Tribe chiefs (GD-T2, tribes/tribes.js; design/data/tribes.toml `chief`): tame NoAI statues of the tribe's own Tensura
 # entity, kept by the tribes loop at the tribe's own-world spot (design/data/own/spots.toml role `tribe`), not by a [[spot]]
