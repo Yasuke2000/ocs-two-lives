@@ -1,0 +1,16 @@
+{
+ "name": "p2_canaat",
+ "j0": 1009,
+ "i0": 1975,
+ "shape": [
+  126,
+  154
+ ],
+ "pixels": 11163,
+ "plans": [
+  "canaat3"
+ ],
+ "boxes": [],
+ "water": false,
+ "encoding": "round((H + 64) * 16), H = first air; 0 = not captured"
+}

@@ -1726,27 +1726,27 @@ hash = "1b063b6c76b770b9db28bd3106ef7e4d8c4e3152c5dbef61b404ef28d622501b"
 
 [[files]]
 file = "config/ttl/world/exclude.png"
-hash = "1803ce5f076d65b703f685b4505a3f9c099e661899e0d2d89a1490049a45d08b"
+hash = "cce9de9ea750c15ed8dca1b66589aaea7714517fd6891b976aaa77be74572dd0"
 
 [[files]]
 file = "config/ttl/world/height.png"
-hash = "9a5b4ee2df8e57104bb7e905c99dcd37b26e5fc06357dbdc0ec972ddeadabd58"
+hash = "e0726061f6131a6d749daa6b0ec2ee21ac1531024cd623232aa64414afb87ba9"
 
 [[files]]
 file = "config/ttl/world/index.json"
-hash = "6a2d42b29cdd44c24ec4b5a98430bb4cafddda03a472a0e234392bfdf0f8d032"
+hash = "9afcd792f934462a7e623d513d094d6c5eab8e9d50a46bc373b88ebf90bafdc0"
 
 [[files]]
 file = "config/ttl/world/road.png"
-hash = "0a3fa2ba0ed20f7e21048794ecc4ef7bb45f3a78c3a22ef3750bf321acda95f2"
+hash = "bce1d824fe83e9f0749fae4ec82fe5a8a3c5e9907602cbf51ad2dff8c4571999"
 
 [[files]]
 file = "config/ttl/world/roads.json"
-hash = "84da3bf25a234357297a51958f0bee803bd4bae9e0f47add434b1f394ce21685"
+hash = "b11edc018467f0b82f9515714f86cca384b4a5b1bbb31bcc434f196039275ea3"
 
 [[files]]
 file = "config/ttl/world/rugged.png"
-hash = "4cc24449d0fa0d01f04611bd07023305dfd6e193cdb9ab7934d6f9176f8650ba"
+hash = "91186c9b73dcb2663c8833653f870f46645ac166285e44c7c89bc0ca7cac3549"
 
 [[files]]
 file = "config/ttl/world/sites.json"
@@ -3450,7 +3450,7 @@ hash = "3d73977d12555ff820bbd48574a4ba41857487cceb6430dc6ad1b7cf7e2106ce"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/market_graph.js"
-hash = "0b8ce3cda9510c8e84426a8b66c1f20c94984ed3ae650059e861e54214932435"
+hash = "052957b2f321301afa6c21d331e954ffe67e34c140efae77c1290c2ba496b7df"
 
 [[files]]
 file = "kubejs/server_scripts/ttl/generated/mortal_spawn_footprint.js"

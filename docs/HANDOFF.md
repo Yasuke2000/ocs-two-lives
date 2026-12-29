@@ -1,5 +1,17 @@
 # Handoff — current state of the work (update this when you stop)
 
+## 29/12 — Canaat design 3 placed, roads to the Marris and Ballachia markets (branch `canaat-roads`, Claude, for Yasuke)
+
+**Read the last section of `world/build/receipts/terrain_phase23.md` first.**
+
+- **Canaat design 3 is on live** (5,059,712 cells, 0 missing), all seven streams run, height and rugged rasters recaptured.
+- **The stair to the Dragon's Nest was damaged by it and repaired** (153 cells). The protection mask does not know that stair: add it to
+  `mask.py` before any new terrain job there, and compare built blocks, support and headroom before and after each job.
+- **Roads**: Marris and Ballachia had roads on live since 24/11 that were not in roads.json. `source_sync/market_roads.py` enters them;
+  the missing end at Ballachia (round the town hall to the street) was laid. All ten markets are joined now (9 links each).
+- **Works in game only after a deploy** (market_graph.js, roads.json, rasters). Then run `road_charter` and `nation_market`: not run yet.
+- `forceload remove all` can leave a chunk behind: always follow it with `forceload query`.
+
 ## 23/12 — terrain: four areas restored, Laura, the holy lake and the Dwargon gate placed (branch `terrain-phase23`, Claude, for Yasuke)
 
 **Read the last section of `world/build/receipts/terrain_phase23.md` first**: numbers, flaws, undo, what waits for the owner.
@@ -14,8 +26,7 @@
 - **The closed springs stay closed** (owner, 23/12).
 - **Rolling lowland hills placed on 24/12** (approved; `regen.py --rolling 25`, seven tiles, x 2048..2815, z -2560..-1793), read
   back, raster recaptured, 17 springs that woke up closed.
-- **Waits for the owner, not placed**: the third Canaat design (`canaat2.py`, pictures `9_redesign3_canaat_*`; the streams are back;
-  the foot still runs into the shallow sea). Place the plan in terrain2/rd/canaat3: its water was run on the local server.
+- The third Canaat design was placed on 29/12, see above.
 - Khusha and the rest of the Great Holy Mountain: leave as they are.
 - **`tools/check.sh` on this branch fails only where main fails too** (12 tests: lerfing_quests, world_sites, map_check, dwargon_carve,
   dwarven_arena, forge).
