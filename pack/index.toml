@@ -2842,7 +2842,7 @@ hash = "031ca3f63e21a0a7ebbbb316fab928f27a9544afc6ce68dd0acf8776a74e3bdc"
 
 [[files]]
 file = "kubejs/data/ttl/worldgen/configured_feature/design_road.json"
-hash = "0585084a5f103f0e494027c04792ef8c501d2dbe0d64f256b0fe4fbe1e5c471c"
+hash = "716a9d8d8254aeb0cab041bbf977e84bfc51bb14dbb9a45158d615e840cfc94f"
 
 [[files]]
 file = "kubejs/data/ttl/worldgen/configured_feature/design_water.json"

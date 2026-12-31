@@ -9,7 +9,14 @@
           "minecraft:coarse_dirt": 10,
           "minecraft:cobblestone": 8
         },
-        "slab": "minecraft:cobblestone_slab"
+        "slab": "minecraft:cobblestone_slab",
+        "edge": {
+          "minecraft:stone_bricks": 50,
+          "minecraft:mossy_stone_bricks": 25,
+          "minecraft:cracked_stone_bricks": 10,
+          "minecraft:mossy_cobblestone": 15
+        },
+        "stairs": "minecraft:cobblestone_stairs"
       },
       "J": {
         "surface": {
@@ -18,7 +25,14 @@
           "minecraft:coarse_dirt": 10,
           "minecraft:cobblestone": 8
         },
-        "slab": "minecraft:cobblestone_slab"
+        "slab": "minecraft:cobblestone_slab",
+        "edge": {
+          "minecraft:stone_bricks": 50,
+          "minecraft:mossy_stone_bricks": 25,
+          "minecraft:cracked_stone_bricks": 10,
+          "minecraft:mossy_cobblestone": 15
+        },
+        "stairs": "minecraft:cobblestone_stairs"
       },
       "D": {
         "surface": {
@@ -28,7 +42,14 @@
           "minecraft:tuff": 15,
           "minecraft:gravel": 15
         },
-        "slab": "minecraft:andesite_slab"
+        "slab": "minecraft:andesite_slab",
+        "edge": {
+          "minecraft:stone_bricks": 45,
+          "minecraft:polished_andesite": 25,
+          "minecraft:cracked_stone_bricks": 15,
+          "minecraft:tuff_bricks": 15
+        },
+        "stairs": "minecraft:andesite_stairs"
       },
       "trail": {
         "surface": {
@@ -48,7 +69,19 @@
     "bridge": {
       "deck": "minecraft:spruce_planks",
       "railing": "minecraft:spruce_fence",
-      "pillar": "minecraft:spruce_log"
+      "pillar": "minecraft:spruce_log",
+      "pillar_every": 5,
+      "lantern_every": 10
+    },
+    "embankment": "minecraft:cobblestone",
+    "wall": "minecraft:cobblestone_wall",
+    "wall_drop": 3,
+    "bridge_main": {
+      "deck": "minecraft:stone_bricks",
+      "railing": "minecraft:stone_brick_wall",
+      "pillar": "minecraft:stone_bricks",
+      "pillar_every": 6,
+      "lantern_every": 12
     }
   }
 }
